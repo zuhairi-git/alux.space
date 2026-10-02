@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { Poppins, Roboto, Tajawal } from "next/font/google";
 import "./globals.css";
 import "./no-glow.css";
@@ -158,6 +159,12 @@ export default function RootLayout({
             </AnalyticsProvider>
           </LanguageProvider>
         </ThemeProvider>
+        {/* MaxiPulse analytics: page views on load and on every client-side navigation. */}
+        <Script
+          src="https://maxipulse.vercel.app/script.js"
+          data-website-id="alux-space"
+          strategy="afterInteractive"
+        />
       </body>
     </html>
   );
