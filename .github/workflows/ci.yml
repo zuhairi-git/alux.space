@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Lint, type-check and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      # Puppeteer is a dev dependency no build step uses; skip its browser download.
+      PUPPETEER_SKIP_DOWNLOAD: 'true'
+      NEXT_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Text integrity
+        run: npm run lint:text
+
+      - name: Locale parity
+        run: npm run lint:locales
+
+      - name: ESLint
+        run: npm run lint
+
+      - name: Type-check
+        run: npx tsc --noEmit
+
+      # `npm run build` detects CI and runs next build, the html lang/dir
+      # injection and the SEO build checks directly (see scripts/run-build.js).
+      - name: Build static export
+        run: npm run build

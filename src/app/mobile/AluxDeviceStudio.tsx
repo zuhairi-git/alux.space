@@ -150,15 +150,25 @@ function DeviceHardwareShell({
 
 export default function AluxDeviceStudio({ children }: { children: React.ReactNode }) {
   const pathname = usePathname() || '';
-  const [isEmbedded, setIsEmbedded] = useState(false);
+  // The presentation mode is only knowable in the browser (query string and
+  // viewport width). Until it is known the prototype is not rendered at all, so
+  // the app mounts exactly once, in the right wrapper, instead of mounting in
+  // every wrapper and hiding the spares with CSS.
+  const [mode, setMode] = useState<'pending' | 'embed' | 'phone' | 'studio'>('pending');
   const [compareSideBySide, setCompareSideBySide] = useState(false);
   const [showNotes, setShowNotes] = useState(false);
 
   useEffect(() => {
-    if (typeof window !== 'undefined') {
-      const params = new URLSearchParams(window.location.search);
-      setIsEmbedded(params.get('embed') === '1');
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('embed') === '1') {
+      setMode('embed');
+      return;
     }
+    const desktopQuery = window.matchMedia('(min-width: 768px)');
+    const sync = () => setMode(desktopQuery.matches ? 'studio' : 'phone');
+    sync();
+    desktopQuery.addEventListener('change', sync);
+    return () => desktopQuery.removeEventListener('change', sync);
   }, []);
 
   const platform: 'ios' | 'android' = pathname.includes('/android') ? 'android' : 'ios';
@@ -172,8 +182,12 @@ export default function AluxDeviceStudio({ children }: { children: React.ReactNo
 
   const siblingHref = `/mobile/${studioMeta.slug}/${siblingPlatform}`;
 
+  if (mode === 'pending') {
+    return <div className="min-h-screen w-full bg-[#07080F]" aria-busy="true" />;
+  }
+
   // Embedded inside case study iframe -> render pure edge-to-edge screen with status bar chrome
-  if (isEmbedded) {
+  if (mode === 'embed') {
     return (
       <div className="mobile-frame w-full h-[100dvh] overflow-hidden relative bg-background text-foreground font-sans">
         <style>{`
@@ -305,12 +319,15 @@ export default function AluxDeviceStudio({ children }: { children: React.ReactNo
       </header>
 
       {/* Real Phone View (< 768px): Pure 100dvh Native Edge-to-Edge Experience */}
-      <div className="md:hidden mobile-frame w-full h-[100dvh] overflow-hidden relative bg-background text-foreground">
-        {children}
-      </div>
+      {mode === 'phone' && (
+        <div className="mobile-frame w-full h-[100dvh] overflow-hidden relative bg-background text-foreground">
+          {children}
+        </div>
+      )}
 
       {/* Desktop Studio Stage (>= 768px) */}
-      <div className="hidden md:flex flex-1 items-center justify-center gap-8 px-6 py-8 overflow-x-auto">
+      {mode === 'studio' && (
+      <div className="flex flex-1 items-center justify-center gap-8 px-6 py-8 overflow-x-auto">
         {/* Primary Active Device */}
         <div className="flex flex-col items-center gap-3">
           {compareSideBySide && (
@@ -372,6 +389,7 @@ export default function AluxDeviceStudio({ children }: { children: React.ReactNo
           </aside>
         )}
       </div>
+      )}
     </div>
   );
 }

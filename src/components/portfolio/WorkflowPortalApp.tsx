@@ -183,7 +183,10 @@ export default function WorkflowPortalApp() {
   const [isEmbedded, setIsEmbedded] = useState(false);
   const [activeTab, setActiveTab] = useState<PortalTab>('overview');
   const [railCollapsed, setRailCollapsed] = useState(false);
-  const [copilotOpen, setCopilotOpen] = useState(true);
+  // null = not yet decided: the drawer follows the viewport through CSS (docked
+  // from lg up, closed below), so neither phones nor desktops see it jump after
+  // hydration. The mount effect below then resolves it to a real boolean.
+  const [copilotOpen, setCopilotOpen] = useState<boolean | null>(null);
   const [period, setPeriod] = useState<'7d' | '30d' | 'QTD'>('30d');
   const [searchQuery, setSearchQuery] = useState('');
 
@@ -203,10 +206,9 @@ export default function WorkflowPortalApp() {
   useEffect(() => {
     if (typeof window === 'undefined') return;
     const params = new URLSearchParams(window.location.search);
-    setIsEmbedded(params.get('embed') === '1');
-    if (params.get('embed') === '1') {
-      setCopilotOpen(false);
-    }
+    const embedded = params.get('embed') === '1';
+    setIsEmbedded(embedded);
+    setCopilotOpen(!embedded && window.matchMedia('(min-width: 1024px)').matches);
     const tabParam = params.get('tab') as PortalTab | null;
     if (tabParam && NAV_SECTIONS.some((s) => s.key === tabParam)) {
       setActiveTab(tabParam);
@@ -751,8 +753,10 @@ export default function WorkflowPortalApp() {
         </main>
 
         {/* Zone 3: Docked Context-Aware AI Copilot Drawer */}
-        {copilotOpen && (
-          <aside className="w-80 lg:w-96 shrink-0 border-s border-[var(--border-subtle)] bg-[var(--surface-1)] flex flex-col">
+        {copilotOpen !== false && (
+          <aside
+            className={`${copilotOpen === null ? 'hidden lg:flex' : 'flex'} w-80 lg:w-96 shrink-0 border-s border-[var(--border-subtle)] bg-[var(--surface-1)] flex-col`}
+          >
             <div className="p-4 border-b border-[var(--border-subtle)] flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <Icon name="auto_awesome" size="sm" tone="primary" />

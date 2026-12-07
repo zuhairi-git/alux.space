@@ -2,6 +2,8 @@
  * Date formatting utilities
  */
 
+import { getLocaleConfig } from '@/i18n';
+
 /**
  * Format a date string or Date object to a human-readable format
  * @param date - ISO date string or Date object
@@ -16,14 +18,18 @@ export function formatDate(date: string | Date, locale: string = 'en'): string {
     return date.toString();
   }
   
+  // Publication dates are stored as midnight UTC. Formatting in UTC keeps the
+  // day the same for every visitor and for the build machine, so the server
+  // render and the client render always agree.
   const options: Intl.DateTimeFormatOptions = {
     year: 'numeric',
     month: 'long',
     day: 'numeric',
+    timeZone: 'UTC',
   };
-  
+
   try {
-    return new Intl.DateTimeFormat(locale === 'fi' ? 'fi-FI' : 'en-US', options).format(dateObj);
+    return new Intl.DateTimeFormat(getLocaleConfig(locale).dateLocale, options).format(dateObj);
   } catch {
     // Fallback to English if locale is not supported
     return new Intl.DateTimeFormat('en-US', options).format(dateObj);

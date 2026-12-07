@@ -14,16 +14,27 @@ import { i18n, isLocale, getLocaleConfig } from '@/i18n';
  * those un-prefixed paths was being exported as a second, permanently-English
  * copy of the page. Same job, done client-side, without the duplicate content.
  */
-export default function LocaleRedirect({ path = '' }: { path?: string }) {
+export default function LocaleRedirect({
+  path = '',
+  locale,
+}: {
+  path?: string;
+  /**
+   * Pin the destination locale instead of detecting it. Use this when the
+   * retired URL already carried a locale (e.g. /fi/portfolio/collaboration),
+   * so the visitor stays in the language they were reading.
+   */
+  locale?: string;
+}) {
   const router = useRouter();
-  const [target, setTarget] = useState(`/${i18n.defaultLocale}${path}`);
+  const pinned = isLocale(locale) ? locale : null;
+  const [target, setTarget] = useState(`/${pinned ?? i18n.defaultLocale}${path}`);
 
   useEffect(() => {
-    const preferred = detectLocale();
-    const destination = `/${preferred}${path}`;
+    const destination = `/${pinned ?? detectLocale()}${path}`;
     setTarget(destination);
     router.replace(destination);
-  }, [router, path]);
+  }, [router, path, pinned]);
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-[var(--background)]">

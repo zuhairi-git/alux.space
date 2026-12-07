@@ -290,17 +290,6 @@ export const componentRegistry: ComponentEntry[] = [
 
   // ─── Section-level ──────────────────────────────────────
   {
-    name: 'Hero',
-    path: 'src/components/hero/Hero.tsx',
-    category: 'section',
-    props: [
-      { name: 'config', type: 'HeroConfig', default: 'required', description: 'Hero configuration object' },
-    ],
-    tokens: ['--gradient-start', '--gradient-mid', '--gradient-end'],
-    a11y: ['role="banner"', 'aria-label="Hero section"'],
-    variants: ['default', 'minimal', 'creative', 'design', 'unified'],
-  },
-  {
     name: 'Navigation',
     path: 'src/components/Navigation.tsx',
     category: 'section',

@@ -21,12 +21,14 @@ export default function IntelligenceByDesignClient() {
       meta: [
         { label: 'Environment', value: 'Enterprise Analytics SaaS', icon: 'insights' },
         { label: 'Role', value: 'Product Owner & Lead Designer', icon: 'groups' },
-        { label: 'Time-to-Insight', value: '-40% Measured Reduction', icon: 'schedule' },
+        { label: 'Time-to-Insight', value: '-40% · Illustrative', icon: 'schedule' },
         { label: 'SUS Score Lift', value: '67 → 81 (+14 pts)', icon: 'trending_up' },
       ],
       s1: 'Strategic Problem & Anti-Gimmick Mandate',
       s2: 'Before vs. After Workflow Telemetry',
       s3: 'Validated Product Outcomes',
+      illustrative: 'Illustrative',
+      illustrativeNote: 'Illustrative timings, not production telemetry',
     },
     fi: {
       title: 'Intelligence by Design',
@@ -36,12 +38,14 @@ export default function IntelligenceByDesignClient() {
       meta: [
         { label: 'Ympäristö', value: 'Yritysanalytiikka SaaS', icon: 'insights' },
         { label: 'Rooli', value: 'Tuoteomistaja & Pääsuunnittelija', icon: 'groups' },
-        { label: 'Raportointiaika', value: '-40 % mitattu säästö', icon: 'schedule' },
+        { label: 'Raportointiaika', value: '-40 % · suuntaa-antava', icon: 'schedule' },
         { label: 'SUS-käytettävyys', value: '67 → 81 (+14 pistettä)', icon: 'trending_up' },
       ],
       s1: 'Strateginen haaste: Ei päälleliimattua tekoälyä',
       s2: 'Ennen vs. Jälkeen -työnkulkuvertailu',
       s3: 'Validoidut tulokset',
+      illustrative: 'Suuntaa-antava',
+      illustrativeNote: 'Suuntaa-antavat ajat, ei tuotantodataa',
     },
     ar: {
       title: 'الذكاء في صميم التصميم (Intelligence by Design)',
@@ -51,12 +55,14 @@ export default function IntelligenceByDesignClient() {
       meta: [
         { label: 'البيئة', value: 'منصة تحليلات مؤسسية SaaS', icon: 'insights' },
         { label: 'الدور', value: 'مالك منتج وقائد تصميم', icon: 'groups' },
-        { label: 'زمن استخراج الرؤى', value: 'انخفاض مُقاس بنسبة 40%', icon: 'schedule' },
+        { label: 'زمن استخراج الرؤى', value: 'انخفاض 40% · رقم توضيحي', icon: 'schedule' },
         { label: 'مؤشر سهولة الاستخدام SUS', value: 'ارتفاع من 67 إلى 81', icon: 'trending_up' },
       ],
       s1: 'التحدي الاستراتيجي: ذكاء مدمج لا استعراضي',
       s2: 'مقارنة سير العمل قبل وبعد الدمج الذكي',
       s3: 'النتائج المُحققة والمقاسة',
+      illustrative: 'رقم توضيحي',
+      illustrativeNote: 'أزمنة توضيحية وليست قياسات فعلية من المنصة',
     },
   }[locale as 'en' | 'fi' | 'ar'] ?? {
     title: 'Intelligence by Design',
@@ -66,6 +72,8 @@ export default function IntelligenceByDesignClient() {
     s1: 'Problem',
     s2: 'Workflow Comparison',
     s3: 'Outcomes',
+    illustrative: 'Illustrative',
+    illustrativeNote: 'Illustrative timings, not production telemetry',
   };
 
   const steps =
@@ -106,7 +114,7 @@ export default function IntelligenceByDesignClient() {
         <CaseStudySection title={copy.s2} number={2} icon="insights">
           <div className="surface-panel rounded-3xl p-6 sm:p-8 space-y-6 border-[var(--border-strong)]" dir="ltr">
             <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[var(--border-subtle)]">
-              <div className="flex gap-2">
+              <div className="flex flex-wrap gap-2">
                 <Button
                   variant={workflowMode === 'legacy' ? 'primary' : 'tertiary'}
                   size="sm"
@@ -124,6 +132,13 @@ export default function IntelligenceByDesignClient() {
                   Embedded AI Workflow (20 min · -84% active toil)
                 </Button>
               </div>
+              <p
+                className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--muted-foreground)]"
+                dir={locale === 'ar' ? 'rtl' : 'ltr'}
+              >
+                <Icon name="info" size="xs" />
+                <span>{copy.illustrativeNote}</span>
+              </p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -148,7 +163,7 @@ export default function IntelligenceByDesignClient() {
         <CaseStudySection title={copy.s3} number={3} icon="verified">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {[
-              { value: '-40%', label: 'End-to-end reduction in report generation time across 8 usability benchmark participants', icon: 'schedule' },
+              { value: '-40%', label: 'End-to-end reduction in report generation time across 8 usability benchmark participants', icon: 'schedule', illustrative: true },
               { value: '3 → 0', label: 'Manual CSV export-and-recode handoffs eliminated from open-text analysis', icon: 'check_circle' },
               { value: '67 → 81', label: 'System Usability Scale (SUS) improvement driven by inline verbatim citations', icon: 'trending_up' },
             ].map((item) => (
@@ -156,8 +171,15 @@ export default function IntelligenceByDesignClient() {
                 <div className="h-10 w-10 rounded-xl bg-[var(--primary)]/12 text-[var(--primary)] flex items-center justify-center">
                   <Icon name={item.icon} size="sm" />
                 </div>
-                <div className="font-mono-tabular text-3xl font-extrabold text-[var(--primary)]">
-                  {item.value}
+                <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                  <span className="font-mono-tabular text-3xl font-extrabold text-[var(--primary)]">
+                    {item.value}
+                  </span>
+                  {'illustrative' in item && item.illustrative && (
+                    <span className="rounded-full border border-[var(--border-subtle)] px-2.5 py-0.5 text-xs font-medium text-[var(--muted-foreground)]">
+                      {copy.illustrative}
+                    </span>
+                  )}
                 </div>
                 <p className="text-sm text-[var(--muted-foreground)] leading-relaxed">{item.label}</p>
               </div>

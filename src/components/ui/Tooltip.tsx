@@ -1,6 +1,6 @@
 ﻿'use client';
 
-import React, { useRef, useState, useEffect } from 'react';
+import React, { useId, useRef, useState, useEffect } from 'react';
 
 interface TooltipProps {
   text: string;
@@ -15,7 +15,9 @@ const Tooltip: React.FC<TooltipProps> = ({ text, children, className = '', id })
   const [isMobile, setIsMobile] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const tooltipRef = useRef<HTMLDivElement>(null);
-  const tooltipId = id || `tooltip-${Math.random().toString(36).substr(2, 9)}`;  
+  // useId is stable between the server render and hydration; a random id is not.
+  const generatedId = useId();
+  const tooltipId = id || `tooltip-${generatedId}`;
 
   useEffect(() => {
     // Detect mobile devices (pointer: coarse covers most touch devices)

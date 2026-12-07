@@ -52,7 +52,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Add portfolio case studies for each locale
   const portfolioPages = [
     '/portfolio/accessibility',
-    '/portfolio/collaboration', 
+    '/portfolio/workflow',
     '/portfolio/jobseeking'
   ];
 

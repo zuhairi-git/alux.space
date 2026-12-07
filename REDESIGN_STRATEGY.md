@@ -1,0 +1,544 @@
+# ALUX.SPACE — Ecosystem Redesign Strategy
+
+> **Companion to** [REDESIGN_MASTERPLAN.md](REDESIGN_MASTERPLAN.md). The masterplan says *what* each surface should become. This document adds what it leaves open: a measured audit of where the site stands after the first iteration, a full typography system, the rest of the design-system specification, an identity model for individual projects, adaptive rules per screen size, and a re-baselined roadmap with dependencies and exit criteria.
+>
+> **Audited:** commit `8fe75da` ("First iteration"), 7 Dec 2026 — source code plus rendered pages at 1440 px and 375 px, Cosmic theme, `en` and `ar`.
+
+---
+
+## 1. Where the site stands
+
+The first iteration touched every phase of the masterplan at once. The shell, home, hub and blog now look like one product on desktop. What it did not do is finish any layer: the foundations are still bypassed by most components, so the consistency is hand-painted rather than systemic.
+
+### 1.1 Masterplan status
+
+| Masterplan item | State now | What remains |
+| :--- | :--- | :--- |
+| Fonts swapped to Plus Jakarta Sans / Inter / JetBrains Mono / IBM Plex Sans Arabic | Loaded | Variables are still named `--font-poppins`, `--font-roboto`, `--font-tajawal`. The type scale is not applied (see §3). |
+| Unified navigation, `Cmd+K`, mini-player | Shipped | Every page logs a hydration error from `Tooltip` (`Math.random()` id, `ui/Tooltip.tsx:18`). |
+| Single homepage | Live page is `HomeModern` | `HomeClassic`, `HomeDesignSwitch` and four hero variants are still in the repo, unused (about 1,300 lines). |
+| Non-locale routes consolidated | `/blog` stubs redirect | `/portfolio/collaboration` still renders the Workflow study a second time. |
+| Blog: magazine index, TOC, 68ch measure | Shipped | Content still lives in one 1,105-line `data.ts`. No next/previous, no related posts, no Article structured data. |
+| One audio engine | Not done | Three engines exist. Two independent players render on the same episode page. |
+| Prompt Lab | Shipped with 5 blueprints | A case study advertises "30+ blueprints". |
+| Portfolio in three tiers, all studies published | Shipped | 11 studies exist, not 12. Copy is inline. Six older studies have no Arabic. |
+| Case Study Kit | Partly | Fake "100%" bars remain in Workflow, Market Intelligence and Accessibility. No chapter rail. `CaseStudySection` ignores its `accent` prop and prints "0N · SECTION" in English. |
+| Device Studio | Shipped | App content mounts twice at every width. No safe-area insets. OS switch loses tab and theme. No theme control. |
+| iOS vs Android differentiation | Bottom nav only | Headers, sheets and controls are the same component with different radii. |
+| Workflow portal decomposed | 2,047 → 827 lines, token-pure | Back/Forward does not move between tabs. Copilot drawer is open by default and covers the screen on a phone. English only. |
+| Healthcare simulator | Embedded | ±5 buttons instead of sliders; weights can exceed 100%. The executive deck sits outside `src/app` and is unreachable. |
+| PromptForge and Axiom workbenches | Inline demos | Several controls do nothing. Axiom computes no contrast. |
+| Trilingual | Locale JSON has parity (112 keys each) | 112 keys is a small fraction of the copy. Most text is inline in components. |
+
+### 1.2 Measured findings
+
+| Area | Finding | Evidence |
+| :--- | :--- | :--- |
+| Type sizes | About 650 hand-written sizes (`text-[10px]` and similar) across 58 files, in 26 distinct values, on top of 12 Tailwind steps | 150 uses of 10 px, 126 of 11 px, 12 below 10 px |
+| Type tokens | The fluid tokens `--text-hero` … `--text-h4` are each referenced once in components. The `Text` primitive is used only on the `/design` showcase | grep of `src/**/*.tsx` |
+| Small text | 13–15% of visible characters on Home and the hub are under 12 px; 19–25% inside the mobile prototypes | computed styles, both widths |
+| Sizes per page | 9–14 distinct sizes on every page sampled at 1440 px | computed styles |
+| Weight | `font-bold` is the most used weight class (436), ahead of semibold (319) and medium (222) | grep |
+| Mono | `font-mono` appears 207 times and `uppercase` 136 times. Mono carries 15–18% of text on Home, the hub and the portal | grep, computed styles |
+| Line length | Blog body is 36 em wide (about 72 characters). Axiom's lead paragraph is 53 em at 18 px (about 105). A 14 px paragraph on Home runs 46 em (about 92) | computed styles at 1440 px |
+| Refinements | No `text-wrap: balance` or `pretty` anywhere. `tabular-nums` used 5 times. One measure constraint in the whole codebase | grep |
+| Theme logic | 636 theme ternaries in 30 files, almost all in `/mobile` and `PodcastPlayer` | grep |
+| Touch targets | At 375 px, 62% of interactive elements on Home, 75% on the hub and all 29 in the portal are under 40 px in one dimension | bounding boxes |
+| Layout | `xl:` is used 16 times, `2xl:` never, container queries never | grep |
+| Accessibility | Zero `aria-*` or `role` attributes in any mobile app view. Sheets have no dialog role or focus trap | subagent audit |
+| Credibility | Intelligence by Design states "−40%" in the headline and "125 → 20 min, −84%" in the demo. Several studies show round placeholder percentages | `IntelligenceByDesignClient.tsx:116,124,151` |
+| Hygiene | 13 build and lint logs and 128 SEO audit reports are tracked in git. No tests, no CI | `git ls-files` |
+| Assets | `public/audio` and `public/podcasts` hold 88 MB, including `.wav` files. 9 images exceed 400 KB | `du` |
+
+The conclusion that shapes everything below: **the next step is not more surface redesign. It is making the foundations binding, then letting each surface inherit them.** Typography is where that gap is widest and most visible, so it leads.
+
+---
+
+## 2. Strategy in five commitments
+
+1. **Typography carries the identity.** Colour and glass effects are available to anyone. A disciplined, recognisable type voice across three scripts is not. Every surface is judged first on its type.
+2. **One house, many rooms.** The site has one voice. Case studies may tint it. Prototype apps may replace it entirely, but only inside their frame (§5).
+3. **Three contexts, three scales.** Reading pages, product UI and device prototypes have different typographic needs. Each gets its own scale; none borrows from another (§3.3).
+4. **Rules are enforced by tooling, not by review.** A token nobody is forced to use is a suggestion. Lint rules, a restricted Tailwind theme and visual snapshots make the system binding (§3.9, §8).
+5. **Proof over polish.** Every number shown is sourced or labelled as illustrative. Every control in a demo does something. A smaller honest demo beats a larger decorative one.
+
+---
+
+## 3. Typography system
+
+### 3.1 Diagnosis
+
+The fonts changed; the typography did not. Three problems account for nearly everything in §1.2:
+
+- **No binding scale.** Sizes are chosen per element, so hierarchy differs from page to page and 38 sizes are in circulation.
+- **Hierarchy by weight and caps.** With sizes this close together (10, 11, 11.5, 12, 13, 14), emphasis falls to bold, uppercase and monospace. All three are overused as a result, and the page reads as uniformly loud.
+- **One scale for three jobs.** The same ad hoc sizes serve essays, an admin portal and simulated iOS screens. None of the three is right.
+
+### 3.2 Families and roles
+
+Keep the four families already loaded. They are well chosen; they need roles and limits.
+
+| Role | Family | Used for | Not used for |
+| :--- | :--- | :--- | :--- |
+| **Display** | Plus Jakarta Sans (variable, 200–800) | Page titles, section headings, pull quotes, the hero statement | Anything under 18 px; body text; UI labels |
+| **Text** | Inter (variable, `wght` 100–900, `opsz` 14–32) | Body, UI, captions, navigation, forms | Headings above 32 px |
+| **Mono** | JetBrains Mono (variable, 100–800) | Code, prompts, tickers, table numerals, keyboard hints, the kicker | Running text; more than one line; decoration |
+| **Arabic** | IBM Plex Sans Arabic (static 400–700) | All Arabic text, headings and body | — |
+
+**Rename the variables in Phase 1.** `--font-poppins` currently resolves to Plus Jakarta Sans and `--font-roboto` to Inter. Rename to `--font-display`, `--font-text`, `--font-mono`, `--font-arabic`, keep the old names as aliases for one release, then delete them. Remove the stray `--font-geist-*` references.
+
+**Add one indirection: `--font-reading`.** Alias it to `--font-text` today and use it only for article and case-study prose. It costs nothing and lets a reading serif be trialled later (Source Serif 4 and Newsreader both have optical-size axes and are available through `next/font`) without touching a component. Recommendation: do not add a fifth family now. Earn it after the scale is in place (decision D1, §10).
+
+**Loading:**
+
+- Request Inter with `axes: ['opsz']`. It is currently loaded without the optical-size axis, so 12 px captions and 32 px headings use the same drawing.
+- Add `latin-ext` to the three Latin families. Finnish itself is covered by `latin`, but names and loanwords (š, ž) are not.
+- IBM Plex Sans Arabic has no 800. Headings are set at 800 today, so Arabic silently renders at 700. Set Arabic headings to 700 explicitly and make that the designed weight.
+- Preload Display and Text only. Mono and Arabic load on demand (`preload: false`), Arabic only when `lang="ar"`.
+- Turn on Inter's features once, globally, using the set the masterplan names (`cv02`, `cv03`, `cv04`, `cv11`), and add `'tnum', 'zero'` in the data utility class.
+
+### 3.3 Three scales
+
+#### A. Editorial scale — Home, blog, case-study prose, hub
+
+Fluid between 375 px and 1440 px. The current tokens use a bare `vw` middle value (`clamp(3rem, 6vw, 5rem)`), which does not respond to browser zoom. These use `rem + vw`, which does.
+
+| Token | Size (375 → 1440) | `clamp()` | Line height | Tracking | Weight | Family |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `display` | 40 → 72 | `clamp(2.5rem, 1.796rem + 3.005vw, 4.5rem)` | 1.04 | −0.035em | 700 | Display |
+| `h1` | 32 → 48 | `clamp(2rem, 1.648rem + 1.502vw, 3rem)` | 1.1 | −0.03em | 700 | Display |
+| `h2` | 24 → 32 | `clamp(1.5rem, 1.324rem + 0.751vw, 2rem)` | 1.18 | −0.02em | 600 | Display |
+| `h3` | 20 → 24 | `clamp(1.25rem, 1.162rem + 0.376vw, 1.5rem)` | 1.25 | −0.015em | 600 | Display |
+| `h4` | 18 | fixed | 1.35 | −0.01em | 600 | Display |
+| `lead` | 18 → 20 | `clamp(1.125rem, 1.081rem + 0.188vw, 1.25rem)` | 1.5 | 0 | 400 | Text |
+| `reading` | 17 → 19 | `clamp(1.0625rem, 1.019rem + 0.188vw, 1.1875rem)` | 1.7 | 0 | 400 | Reading |
+| `body` | 16 | fixed | 1.6 | 0 | 400 | Text |
+| `body-sm` | 14 | fixed | 1.5 | 0 | 400 | Text |
+| `caption` | 13 | fixed | 1.45 | +0.005em | 400 / 500 | Text |
+| `micro` | 12 | fixed | 1.35 | +0.01em | 500 | Text |
+| `kicker` | 12 | fixed | 1.3 | +0.12em, uppercase | 500 | Mono |
+| `metric` | 28 → 40 | `clamp(1.75rem, 1.486rem + 1.127vw, 2.5rem)` | 1.0 | −0.02em | 600 | Text, tabular |
+
+Thirteen roles, and a page should use no more than eight of them. **12 px is the floor on the site.** Nothing renders smaller.
+
+#### B. Interface scale — portal, workbenches, studio chrome, dense site UI
+
+Fixed sizes. Product UI should not reflow its type with the viewport.
+
+| Token | Size / line | Weight | Use |
+| :--- | :--- | :--- | :--- |
+| `ui-title` | 20 / 28 | 600 | View titles |
+| `ui-heading` | 16 / 24 | 600 | Panel and card headings |
+| `ui-body` | 14 / 20 | 400 | Default text, table cells |
+| `ui-label` | 13 / 18 | 500 | Buttons, tabs, form labels |
+| `ui-meta` | 12 / 16 | 400 / 500 | Timestamps, helper text, badges |
+| `ui-data` | 13 / 18 | 500, Mono, tabular | Table numerals, ids, tickers |
+| `ui-metric` | 28 / 32 | 600, tabular | KPI values |
+
+#### C. Device scales — inside the phone frames only
+
+Today the prototypes are set in Inter at 10–15 px, with a fifth to a quarter of text under 12 px. No iOS or Android app looks like that, and it undercuts the fidelity the prototypes exist to prove. Use each platform's own scale, by name.
+
+| iOS (Dynamic Type, default size) | pt | | Android (Material 3) | sp |
+| :--- | :--- | :--- | :--- | :--- |
+| Large Title | 34 | | Headline Large / Medium / Small | 32 / 28 / 24 |
+| Title 1 / 2 / 3 | 28 / 22 / 20 | | Title Large / Medium / Small | 22 / 16 / 14 |
+| Headline (semibold) | 17 | | Body Large / Medium / Small | 16 / 14 / 12 |
+| Body | 17 | | Label Large / Medium / Small | 14 / 12 / 11 |
+| Callout / Subheadline | 16 / 15 | | | |
+| Footnote | 13 | | | |
+| Caption 1 / 2 | 12 / 11 | | | |
+
+- **Floor inside a frame is 11**, the smallest step either platform defines. The 7–10 px text goes.
+- **iOS font stack:** `-apple-system, 'SF Pro Text', var(--font-text)`. On Apple hardware this renders in San Francisco; elsewhere it falls back to Inter, which is close in proportion.
+- **Android font:** Roboto Flex (available through `next/font`, with an optical-size axis), loaded only on Android routes. Google Sans Flex would be closer to Material 3 Expressive, but it is not in the installed `next/font` catalogue; check its licence and availability before relying on it (decision D4).
+- Body at 17 on iOS and 16/14 on Android is one of the clearest differences between the platforms. Showing it is part of the case.
+
+### 3.4 Weight
+
+Three weights per family, each with a job.
+
+| Weight | Job |
+| :--- | :--- |
+| 400 | All running text |
+| 500 | Labels, emphasis inside UI, captions that must stand out |
+| 600 | Headings from `h2` down, buttons, KPI values |
+| 700 | `display` and `h1` only |
+
+Retire 800 and 900 (51 uses today). Bold inside a paragraph is 600, not 700. Most of the 436 `font-bold` uses become 600 or disappear once size does the work.
+
+### 3.5 Spacing, case and measure
+
+- **Tracking is tied to size**, not chosen per element: negative for display sizes, zero for body, slightly positive under 13 px. It lives in the token, so `tracking-*` classes are not written by hand.
+- **Uppercase is reserved for the kicker**, 12 px and one line. Badges, buttons, table headers and metadata use sentence case.
+- **One kicker per section at most.** Mono outside code, data and the kicker is not allowed. This alone should take mono from roughly 16% of the homepage to under 5%.
+- **Measure:** `reading` text 60–72 characters (`max-inline-size: 68ch`); `lead` 45–60 (`52ch`); card descriptions 35–50. No paragraph on the site is unconstrained. Fixes Axiom, Home and the other long lines listed in §1.2.
+- **Phone reading size is 17 px, not 18.** At 375 px the article body is 18 px and about 37 characters per line. Dropping one pixel gives roughly 40 and fewer ragged breaks.
+- **Wrapping:** `text-wrap: balance` on all headings and kickers; `text-wrap: pretty` on prose.
+- **Hyphenation:** `hyphens: auto` for `:lang(fi)` prose and card text. Finnish compounds break layouts on narrow cards without it. Off for headings above `h3`, off for English.
+- **Vertical rhythm:** paragraph spacing 1em in prose. Headings sit closer to what follows than to what precedes: `h2` 2.5em above and 0.75em below, `h3` 2em and 0.5em.
+- **Numerals:** `tabular-nums` on everything that updates, aligns or compares — KPIs, tables, tickers, timestamps, reading time, audio position. Slashed zero in mono.
+
+### 3.6 Arabic
+
+Arabic is not a translated skin on the Latin system. It needs its own values for most of the above.
+
+| Property | Latin | Arabic |
+| :--- | :--- | :--- |
+| Tracking | per token | **always 0**; letter-spacing breaks joined letterforms |
+| Uppercase | kicker only | never; the kicker becomes Plex Arabic 500 at 13 px |
+| Italic | allowed for emphasis | never; use weight 600 or colour |
+| Size | per token | ×1.06 on `body` and below, ×1.0 on headings |
+| Line height | per token | `reading` 1.85, `body` 1.75, headings +0.12 over Latin |
+| Heading weight | 600 / 700 | 600 / 700; never synthesised 800 |
+| Measure | 68ch | 60ch; Arabic words are shorter but the script is denser |
+| Numerals | lining | Western digits (already set through `ar-u-nu-latn`) |
+
+Mixed text: Latin runs inside Arabic (product names, code, tickers) are wrapped in `<bdi>` and fall through to Inter by listing it after Plex Arabic in the stack. Mono blocks stay `dir="ltr"`. The global rule at `globals.css:27` sets `line-height: 1.72` on `:root:lang(ar)`; replace it with the per-token values above so headings are not set as loosely as body.
+
+### 3.7 Type as a project voice
+
+Individual projects can have a voice without new fonts, using three levers the system already owns:
+
+- **Display treatment:** weight (600 or 700), tracking (−0.04em tight and confident, or −0.01em open and calm), and case.
+- **Numeral style:** mono tabular for data-led projects, proportional for narrative ones.
+- **Kicker style:** mono uppercase (default), or sentence-case Text for warmer projects.
+
+These are set per project next to the accent colour (§5.2). The body text never changes.
+
+### 3.8 Migration map
+
+| Today | Becomes |
+| :--- | :--- |
+| `text-[7px]` – `text-[9px]` (12 uses) | Removed. The element is redesigned or dropped. |
+| `text-[10px]`, `text-[11px]` on the site | `micro` (12) |
+| `text-[10px]`, `text-[11px]` in device frames (about 250) | Caption 2 / Label Small (11) |
+| `0.72rem` kicker (11.5 px) | `kicker` (12) |
+| `text-[12px]`, `text-xs` | `micro` or `ui-meta` |
+| `text-[13px]` | `caption` or `ui-label` |
+| `text-[14px]`, `text-sm` | `body-sm` or `ui-body` |
+| `text-[15px]` – `text-[17px]` in device frames | Subheadline / Callout / Body by platform |
+| `text-[18px]`, `text-lg` | `lead` or `h4` by role |
+| `text-xl` – `text-9xl` on headings | `h3` … `display` by semantic level |
+| `font-extrabold`, `font-black` | 700 on `display`/`h1`, otherwise 600 |
+
+About 460 of the roughly 650 arbitrary sizes are in `/mobile`, so that area is migrated with the app rebuild in Phase 5 rather than by codemod. The remaining 190 are a Phase 1 task.
+
+### 3.9 Making it binding
+
+1. **Tokens** in `tokens.css` as composite roles (`--type-h2-size`, `-line`, `-track`, `-weight`).
+2. **Utilities**: one class per role (`type-h2`, `type-reading`, `type-ui-label`) that sets all four properties together, so size cannot be applied without its line height and tracking.
+3. **Primitives**: extend the existing `Text` component to the full role list, add `Heading` with a separate `level` (semantics) and `size` (appearance), and `Prose` for long-form content.
+4. **Tailwind**: restrict `theme.fontSize` to the role names so `text-sm` and friends stop resolving outside `/mobile`.
+5. **Lint**: add `design-system/no-arbitrary-type` beside the two existing custom rules. It rejects `text-[…px|rem]`, `tracking-[…]`, `leading-[…]`, `font-extrabold`, `font-black`, and `uppercase` outside the kicker utility.
+6. **Specimen**: a `/design/typography` page showing every role in all three scripts and all three themes, with the measured character count per line. It doubles as the visual-regression baseline.
+7. **Budgets** in CI (§9): sizes per page, share of text under 12 px, share of mono.
+
+---
+
+## 4. Design system beyond type
+
+The masterplan covers colour, surfaces and motion. These are the parts it does not specify.
+
+### 4.1 Layout and breakpoints
+
+| Tier | Width | Tailwind | Grid | Margins | Behaviour |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Compact** | < 640 | base | 4 columns, 16 gutter | 20 | One column. Bottom-anchored navigation and actions. Sheets instead of popovers. |
+| **Medium** | 640 – 1023 | `sm`, `md` | 8 columns, 20 gutter | 32 | Two columns where content allows. Side rails collapse to icons or sheets. |
+| **Expanded** | 1024 – 1439 | `lg`, `xl` | 12 columns, 24 gutter | 48 | Full layouts. Sticky side rails. Hover affordances. |
+| **Wide** | ≥ 1440 | `2xl` (set to 1440) | 12 columns, 24 gutter | auto, max 1280 content | Adds, never stretches: compare mode, margin notes, a second rail. |
+
+- **Content widths:** prose 68ch; standard page 1120 px; wide (hub, portal) 1280 px; full-bleed only for the stage and hero media.
+- **Container queries** for anything reused at different widths: hub cards (one, two or three per row), the prototype stage (page, embed, compare) and KPI tiles. There are none today, which is why the stage uses fixed 640–780 px heights.
+- **Spacing:** the `--space-*` scale already exists. Section rhythm is fixed at three steps — 64, 96 and 128 px on expanded; 48, 64 and 80 px on compact — instead of per-section padding.
+- **Radius:** four values in use — 8 (controls), 16 (cards), 24 (panels and stages), full (pills). The current 32 px card radius is heavy on compact screens; drop cards to 16 there.
+
+### 4.2 Touch and pointer
+
+- Minimum interactive size 44 × 44 px on compact and medium, 32 × 32 px with 8 px spacing on pointer devices. WCAG 2.2 AA requires 24 × 24; 44 is the platform norm and the target here.
+- Visual size and hit area are separate. Small pills keep their look and gain padding or a `::before` hit area.
+- Hover is never the only way to reach something. Tooltips have a focus equivalent; hover previews have a tap equivalent.
+
+### 4.3 Component inventory
+
+| Layer | Components | State |
+| :--- | :--- | :--- |
+| **Primitives** | Text, Heading, Prose, Button, IconButton, Link, Input, Select, Toggle, Badge, Tabs, Tooltip, Modal, Sheet, Popover, Skeleton, Divider, Avatar | Most exist in `ui/`. Missing: Heading, Prose, Sheet, Popover, IconButton. Tooltip needs `useId`. |
+| **Editorial** | Kicker, PageHeader, Callout, PullQuote, Figure, MarginNote, CodeBlock, StatRow, Byline, TableOfContents, ReadingProgress, NextPrev | TOC and ReadingProgress exist. The rest are embedded in `BlogContent` and need extracting. |
+| **Case study** | CaseHero, ChapterRail, Chapter, DecisionRecord, TradeoffMatrix, BeforeAfter, MetricBlock (with source), PrototypeStage, ArchitectureExplorer, NextCase | Hero, Section and Stage exist. Others are new. |
+| **Application** | AppShell, Rail, Toolbar, DataTable, Drawer, CommandMenu, KPI, EmptyState, Toast | Inline in `WorkflowPortalApp`. Extract when the second desktop app needs them. |
+| **Device** | DeviceFrame, PlatformHeader, PlatformTabBar, PlatformSheet, PlatformList, PlatformControl | Only `PlatformBottomNav` exists. |
+
+Every component has the same definition of done: all states (default, hover, focus-visible, pressed, disabled, loading, empty, error), three themes, both directions, compact and expanded, reduced motion, and an entry on `/design`.
+
+### 4.4 Icons
+
+Two systems are in use: 295 `<Icon>` references that map Material names to a Font Awesome duotone kit, and 53 direct `MaterialSymbol` references. Standardise on `<Icon>`, migrate the 53, and remove the Material Symbols font and its Tailwind plugin. Icon sizes follow the text they sit beside: 16 with 13–14 px text, 20 with 16–18 px, 24 standalone. Device frames are the exception: SF-style glyphs on iOS and Material Symbols on Android are part of platform fidelity, loaded only on those routes.
+
+### 4.5 Colour and theme, two additions
+
+- **A fourth semantic layer for projects** (§5.2), so project colour never leaks into the site's own tokens.
+- **Contrast for text on media.** Case-study heroes place titles over photographs with a flat dark overlay, and the result is dim in the Cosmic theme. Use a scrim token with a tested minimum of 4.5:1 for the title, or move the title off the image on compact screens.
+
+---
+
+## 5. Identity architecture
+
+The brief asks for consistency across the ecosystem while individual projects keep their own identities. Without a rule, that turns into either sameness or a relapse into fragmentation. The rule is three levels of expression.
+
+### 5.1 Three levels
+
+| Level | Where | What may change | What may not |
+| :--- | :--- | :--- | :--- |
+| **1 · House** | Shell, Home, blog, audio, lab, hub, `/design` | Nothing. One type voice, one accent per theme. | — |
+| **2 · Tinted** | Each case-study page and its hub card | Project accent, display treatment, kicker style, cover art, one motif | Body type, navigation, layout grid, component shapes, theme surfaces |
+| **3 · Sovereign** | Inside a device frame or app shell | Everything: name, mark, palette, platform typography, tone of voice | Nothing outside the frame. Studio chrome stays Level 1. |
+
+The frame is the border. A visitor always knows whether they are reading Ali's site or using one of the products.
+
+### 5.2 Level 2 mechanics
+
+A case-study root sets `data-project="<slug>"`, which scopes a small token set: `--project-accent`, `--project-accent-contrast`, `--project-tint` (a 6–10% surface wash), `--project-display-weight`, `--project-display-track` and `--project-kicker`. Each accent is defined three times, once per theme, and must pass 4.5:1 against that theme's surface.
+
+Allowed uses: the hero kicker and rule, key metrics, chart series one, the stage outline, the chapter rail's active marker, the hub card's hover edge. Not allowed: body text, links in prose, buttons outside the stage, navigation. `CaseStudySection` already accepts an `accent` prop and discards it; this gives it something to do.
+
+### 5.3 Proposed project identities
+
+Starting points for review, not final palettes.
+
+| Project | Character | Accent family | Type voice | Motif |
+| :--- | :--- | :--- | :--- | :--- |
+| Workflow Platform | Calm enterprise | Cobalt | 600, open tracking; sentence-case kicker | Lanes |
+| Market Intelligence | Institutional terminal | Amber on graphite | Mono tabular numerals lead | Sparkline |
+| Career Coach | Warm, encouraging | Coral | 600, open; sentence-case kicker | Match ring |
+| Healthcare Prioritization | Clinical clarity | Teal | 600, neutral | Priority matrix |
+| Inclusive Design System | Maximum legibility | Ink with focus yellow | 700, generous size | Focus ring |
+| Game Strategy | Playful, systemic | Magenta | 700, tight | Economy curve |
+| PromptForge | Workbench | Orange on graphite | Mono kicker and labels | Split pane |
+| Axiom | Blueprint | Cyan | 600, tight; mono tokens | Token grid |
+| Delegate | Measured trust | Green-to-amber scale | 600, neutral | Dial |
+| Intelligence by Design | Telemetry | Violet | Mono tabular numerals | Before/after bars |
+| Prompt as UX | Conversational | Soft blue | 600, open; sentence-case kicker | Turn pair |
+
+Covers are currently stock photographs, several reused in style. Replace them with a generated cover system: project motif, project accent, project name set in the display face. It is cheaper to maintain, consistent, legible at card size and unmistakably the site's own.
+
+### 5.4 Level 3: the apps
+
+None of the three mobile apps has its own accent or mark; all use the site's `--primary` and Ali's portrait as the user avatar, and Market Intelligence shows "Ali Al-Zuhairi" in its header. Each app gets a product name, a simple mark, its own palette for light and dark, the platform type scale from §3.3 C, and fictional users. The site's three themes stop applying inside the frame: apps follow light and dark only, as real apps do. The studio chrome around the frame keeps the site theme.
+
+---
+
+## 6. Surface strategies
+
+Only what the masterplan does not already settle, or what the audit changes.
+
+### 6.1 Main website
+
+- **Home.** Fourteen sizes on one page become eight. The four stat tiles and the flagship cards each carry a kicker; keep one per section. The hero paragraph and the 14 px explanatory paragraphs get measures. On compact screens the first viewport is the statement, one line of support and one primary action; the secondary action and `⌘K` hint move below.
+- **Navigation.** Compact: a bottom bar with four destinations (Work, Writing, Listening, Lab) and a menu sheet for theme, language and search. The current top controls are under 40 px.
+- **Footer** becomes the colophon: typefaces, build, languages, last updated. A site about craft should state its materials.
+- **Delete** `HomeClassic`, `HomeDesignSwitch`, the unused hero variants, `WorkExperienceWizard` and the code only they reach.
+
+### 6.2 Blog
+
+- **Authoring.** The body parser splits on the word "chapter" anywhere in the text (`BlogContent.tsx:20`) and assigns icons by keyword. Move to MDX, or typed blocks, with explicit components. Each post gets ISO dates (the Arabic post currently emits today's date in `<time>` because the localised string cannot be parsed), a category, an optional `audio` field and a `related` list. The audio map hard-coded in two components moves into this data.
+- **Index.** The lead essay is whichever post is first in the array. Sort by date and add an explicit `featured` flag. With five posts, drop search and eight topic chips for a short topic list; restore them past about twelve posts.
+- **Article.** Chapter headings are centred cards with a numbered tile; on a phone the heading collides with the floating back-to-top button. Return headings to left-aligned text in the prose column with a small numeral. Add next and previous, two related posts, Article structured data and a reading-time-remaining indicator. Only one `h1` per page (there are two today).
+- **Reading mode.** The article page is where a quieter surface matters most. In all three themes the prose column sits on the calmest surface tier with no gradient behind text.
+- **Language coverage** is shown honestly: the index marks which languages each post exists in, rather than falling back silently.
+
+### 6.3 Audio
+
+One engine: the existing `AudioPlayerContext` and mini-player. `ui/AudioPlayer.tsx` (1,108 lines) is replaced on the episode page by a full-size view of the same context. `PodcastPlayer.tsx` (1,237 lines) is deleted with `HomeClassic`. The 88 MB of audio is transcoded to a streaming-friendly format (AAC or Opus, mono, about 64 kbps for speech); the `.wav` files leave the repository.
+
+### 6.4 Prompt Lab
+
+The lab works. Reconcile the "30+ blueprints" claim with the five that exist, either by writing more or changing the claim. Set prompt bodies in Mono at `ui-body` with a 72-character wrap. Sixty percent of the page is mono today, which is right for the prompt and wrong for its description.
+
+### 6.5 Portfolio hub
+
+- Data moves out of `page.tsx` into the content layer. The unused card fields (`gradient`, `status`, `tags`, `date`) are either rendered or removed.
+- Tier and search state go in the URL so a filtered view can be shared.
+- Platform pills show an "opens in new tab" icon but navigate in place; make the icon true or remove it.
+- Flagship cards become wider and carry a live or recorded preview. Tier 2 and 3 cards are typographic: project motif, name, one-line outcome.
+- Compact: one column, covers at 16:9, metric chips reduced to the single strongest number.
+
+### 6.6 Case studies
+
+One anatomy (the masterplan's six chapters), with the differences coming from §5 and from each study's own artefact.
+
+| Study | Keep | Change |
+| :--- | :--- | :--- |
+| **Workflow Platform** | Stage with portal, iOS, Android | Remove the four "100%" bars and the generic Discover/Define/Develop/Deliver row. Add the decisions that shaped the portal. Redirect `/collaboration`. |
+| **Market Intelligence** | Trust and citation material | Prototypes appear twice (section 3 and section 7); keep the stage. Resolve "In Progress" against "Published". Replace the animated percentage bars. |
+| **Career Coach** | Personas, AI capabilities | Resolve "inProgress" user testing. Fix `space-x-*` for RTL. |
+| **Healthcare** | Simulator | Move the simulator before Outcomes. Sliders with weights normalised to 100%. Bring the deck into the route tree and link it. Add the missing social image. |
+| **Inclusive Design System** | Principles, system detail | It has no interaction at all. Add the audit sandbox it promises. Source or drop the "100% WCAG" claims. |
+| **Game Strategy** | Persona switcher | Ten sections is too many; merge to six. Add the economy visuals the hub card promises. |
+| **PromptForge** | Split-pane workbench | Wire up the dead controls. Expand section 2 beyond one paragraph. |
+| **Axiom** | Inspector | Compute real contrast. Make zoom a real 200%. Add the remediation view. |
+| **Delegate** | Autonomy dial | Add consequences to each setting: what the agent does, what the human sees. |
+| **Intelligence by Design** | Before/after | Fix the contradictory numbers. Let the toggle wrap on compact. |
+| **Prompt as UX** | Comparator | Tie to the Prompt Lab with real examples. |
+
+Across all eleven:
+
+- **Numbers.** Every metric has a `source` field: measured, estimated or illustrative. The component renders illustrative figures with a visible label. This is the single most important credibility fix on the site (decision D2).
+- **Chapter rail.** On expanded screens, a sticky left rail lists chapter names with the active one marked in the project accent. On compact, it collapses to a top bar showing the current chapter and a sheet of the rest.
+- **Stage on compact.** A 780 px phone frame inside a phone page is a scroll trap. Show a poster with one action, "Open prototype", which opens the app full-screen with a clear way back.
+- **Localisation.** Section kickers and auto-generated ids currently assume English; ids come from stable keys, not translated titles.
+
+### 6.7 Mobile prototype apps
+
+The largest gap between claim and delivery. The site says "native iOS 26 Liquid Glass" and "Android 16 Material 3 Expressive"; the code shares one component tree with different corner radii.
+
+1. **Rebuild on platform primitives** — header, tab bar, sheet, list row, segmented control and chip, each with an iOS and an Android implementation behind one interface. Views are written once against the interface.
+2. **Type and colour** from §3.3 C and §5.4. This removes most of the 636 theme ternaries, because apps stop supporting the Cosmic theme.
+3. **State in the URL** (`?tab=…&theme=…`), so switching OS keeps the visitor's place and compare mode can stay in sync.
+4. **One mount.** The studio renders children twice and hides one copy with CSS. Render once and change the wrapper.
+5. **Safe areas and viewport units** throughout; the apps must be usable on a real phone.
+6. **Accessibility from zero:** tab bars with proper roles and current state, sheets as dialogs with focus trapped and returned, labelled icon buttons, a reduced-motion path.
+7. **Intro.** Non-blocking: the app is visible immediately, with the tour as an overlay the visitor chooses. Remember the choice in `localStorage`, not per session.
+8. **Studio controls** gain light/dark for the app, and the "Case Study" link respects the current locale instead of `/en`.
+
+Order: Workflow first (it shares a stage with the portal and has the most views), then Market Intelligence (a single 1,100-line file that bypasses the shared theme), then Career Coach.
+
+### 6.8 Desktop applications
+
+- **Workflow portal.** Copilot closed by default below expanded; a full-height sheet on compact. `popstate` handling so Back works. Search available at every width. Then the masterplan's table features: sort, filter, selection, detail drawer. Set it entirely in the Interface scale.
+- **Healthcare workbench and deck.** Move `src/task/app/presentation` into the route tree, theme it with tokens, and link it from the case study.
+- **PromptForge and Axiom.** Smaller and real beats larger and staged. Axiom's contrast check should run the same function the `/design` page uses.
+- **`/design`.** At 3,501 lines it is the largest file in the repository. Split by topic, starting with the typography specimen (§3.9), which is needed in Phase 1 regardless.
+
+---
+
+## 7. Adaptive behaviour by surface
+
+| Surface | Compact | Medium | Expanded | Wide |
+| :--- | :--- | :--- | :--- | :--- |
+| **Shell** | Bottom bar, menu sheet | Top bar, condensed | Floating top bar with `⌘K` | Same |
+| **Home** | Single column; statement first | Two-column bento | Full bento, portrait beside statement | Same, capped at 1280 |
+| **Blog index** | List with thumbnails | Two-column cards | Lead essay plus two columns | Lead plus three |
+| **Article** | Prose only; TOC in a sheet; share at the end | Prose with TOC in a collapsible top bar | Prose with sticky TOC rail | Adds margin notes |
+| **Hub** | One column | Two columns | Flagship row plus three columns | Same |
+| **Case study** | Chapter bar; stage as poster | Chapter bar; stage inline, one device | Chapter rail; stage inline | Adds iOS and Android side by side |
+| **Device studio** | App full-screen, floating exit pill | Framed device, controls below | Framed device, controls above | Compare mode |
+| **Portal** | Tab strip, cards instead of tables, Copilot sheet | Icon rail, tables scroll | Full rail, table, drawer | Table plus persistent inspector |
+| **Workbenches** | Stacked panes with a pane switcher | Stacked | Split pane | Split pane with inspector |
+
+Two rules sit above the table. Content order never changes between tiers, only arrangement. And no feature is desktop-only without a stated compact equivalent; compare mode's equivalent is the OS switch.
+
+---
+
+## 8. Engineering foundations
+
+| Item | Why | Phase |
+| :--- | :--- | :--- |
+| **Content layer** `src/content/{blog,portfolio,audio,prompts}` with typed schemas and per-locale files | Unblocks Arabic, removes inline copy, makes the hub, `⌘K`, sitemap and related links read from one source | 2 |
+| **Hydration fixes**: `useId` in Tooltip; ISO dates in blog data | Errors on every page today | 0 |
+| **Dead code removal** (about 2,650 lines plus `PodcastPlayer` and `src/podcast`) | Halves the surface the type migration must touch | 0 |
+| **Repository hygiene**: untrack 13 logs and 128 audit reports; consolidate 13 status docs in `src/docs` | Noise in every diff and search | 0 |
+| **CI**: lint, type-check, locale check, build | Nothing guards `main` today | 0 |
+| **Playwright**: smoke test per route and locale; visual snapshots of the type specimen and six key pages at 375 and 1440 | The only practical way to hold a type system across three themes and three scripts | 1 |
+| **Budget script** reusing the audit measurements in §1.2 | Turns this document's findings into regressions that fail a build | 1 |
+| **Metadata**: `generateMetadata` on the portal, Arabic metadata on all case studies, the missing healthcare image, Article and CreativeWork structured data | Gaps found in the audit | 2–4 |
+| **Media pipeline**: responsive images at build time; transcoded audio | Static export has no runtime optimisation | 3 |
+| **Code splitting**: prototypes and workbenches load on interaction or when scrolled into view | Case-study prose should paint without waiting for an app | 4–6 |
+
+---
+
+## 9. Roadmap
+
+Re-baselined from the masterplan's seven phases. The sequence changes for one reason: surfaces were redesigned before the foundations were binding, so the foundations come first now, and the surface phases become mostly adoption.
+
+### 9.1 Dependencies
+
+```mermaid
+flowchart LR
+    P0["Phase 0\nStabilise"] --> P1["Phase 1\nType and foundations"]
+    P0 --> P2["Phase 2\nContent layer"]
+    P1 --> P3["Phase 3\nReading surfaces"]
+    P2 --> P3
+    P1 --> P4["Phase 4\nPortfolio and case studies"]
+    P2 --> P4
+    P1 --> P5["Phase 5\nMobile apps"]
+    P1 --> P6["Phase 6\nDesktop apps"]
+    P4 --> P6
+    P3 --> P7["Phase 7\nLocalisation and launch"]
+    P4 --> P7
+    P5 --> P7
+    P6 --> P7
+```
+
+Phases 1 and 2 run in parallel. So do 4 and 5: they touch different directories.
+
+### 9.2 Phases
+
+Size is relative effort: S is days, M is one to two weeks, L is three or more, for one person working with an AI pair.
+
+| Phase | Size | Scope | Exit criteria |
+| :--- | :--- | :--- | :--- |
+| **0 · Stabilise** | S | Hydration fixes. Delete dead code. Redirect `/collaboration`. Copilot closed on compact. Single mount in the studio. Fix contradictory figures. Untrack logs. CI. | Zero console errors on any route. Repository has no unused components. CI green on `main`. |
+| **1 · Type and foundations** | M | Type tokens, utilities, `Text`/`Heading`/`Prose`. Font loading and variable rename. Lint rule and Tailwind restriction. Specimen page. Migrate about 190 arbitrary sizes outside `/mobile`. Breakpoint tiers and container queries on card and stage. Touch-target pass on the shell. Icon consolidation. Project token mechanism. Visual snapshots. | No arbitrary type classes outside `/mobile`. At most 9 sizes per page. No text under 12 px on the site. Mono under 6% on Home. All shell controls at least 44 px on compact. Specimen approved in three scripts. |
+| **2 · Content layer** | M | Schemas and migration for blog, portfolio, audio and prompts. Hub, `⌘K` and sitemap read from it. Metric `source` field. Coverage flags per locale. | No narrative copy in `.tsx` for blog or hub. `data.ts` deleted. Build fails on a missing required field. |
+| **3 · Reading surfaces** | M | Blog authoring format and components. Article layout per §6.2. Single audio engine and transcoded files. Prompt Lab type pass. Home adoption. | One `h1` per page. Article measure 60–72 characters at every width. One audio element in the DOM. Lighthouse 95+ on Home and an article. |
+| **4 · Portfolio** | L | Hub from content. Chapter rail, decision record, metric block, cover system. Eleven studies moved to the kit with project identities, flagships first. Stage poster on compact. | No placeholder bars. Every metric labelled. Each study visibly distinct at card and hero size while passing the same snapshots for body type. |
+| **5 · Mobile apps** | L | Platform primitives. Device type scales. App identities. URL state. Safe areas. Accessibility. Non-blocking intro. Workflow, then Market Intelligence, then Career Coach. | No text under 11 in a frame. iOS and Android differ in header, tab bar, sheet and controls. OS switch preserves state. Keyboard-operable end to end. Fewer than 30 theme ternaries. |
+| **6 · Desktop apps** | M–L | Portal responsiveness and history, then table features. Healthcare workbench and deck. PromptForge and Axiom made real. `/design` split. | Portal usable at 375 px. Back and Forward work. No inert controls. No file over 400 lines. |
+| **7 · Localisation and launch** | M | Arabic and Finnish review by a fluent reader, starting with headings. RTL pass. Media and bundle audit. Screen-reader sweep. Remove the machine-translation badge where copy has been reviewed. | Budgets in §9.4 met in all three locales. |
+
+### 9.3 Milestones
+
+| Milestone | After | What can be shown |
+| :--- | :--- | :--- |
+| **M1 · Clean base** | Phase 0 | A site with no errors and half the legacy code gone |
+| **M2 · The type system** | Phase 1 | The specimen page; Home and shell visibly calmer; a build that rejects off-scale type |
+| **M3 · The reading experience** | Phases 2–3 | Blog and audio as a finished editorial product |
+| **M4 · The flagship** | Workflow through Phases 4, 5 and 6 | One project complete end to end: study, iOS, Android, portal. The template for the other ten |
+| **M5 · The portfolio** | Phases 4–6 complete | All eleven studies and all apps |
+| **M6 · Launch** | Phase 7 | Three languages, budgets met |
+
+M4 is worth protecting. Taking one project all the way through before spreading across eleven exposes every weakness in the kit while it is still cheap to change.
+
+### 9.4 Budgets
+
+| Measure | Now | Target |
+| :--- | :--- | :--- |
+| Arbitrary type classes | about 650 | 0 |
+| Distinct sizes per page | 9–14 | ≤ 8 editorial, ≤ 6 interface |
+| Text under 12 px (site) | 2–15% | 0 |
+| Text under 11 in device frames | present | 0 |
+| Mono share on Home | 16% | ≤ 5% |
+| Characters per line, prose | 72–105 | 60–72 |
+| Rendered weights in use | 6 | 4 |
+| Theme ternaries | 636 | < 30 |
+| Interactive elements under 44 px on compact | 60–100% | 0 |
+| Console errors per page | ≥ 1 | 0 |
+| Audio and podcast payload | 88 MB | < 25 MB |
+| Largest component file | 3,501 lines | ≤ 400 |
+| Automated tests | 0 | Smoke on every route; snapshots on 7 pages × 2 widths × 3 themes |
+
+### 9.5 Risks
+
+| Risk | Mitigation |
+| :--- | :--- |
+| The type migration changes the look of pages that currently seem finished | Do it behind snapshots, one surface at a time, starting with Home, where the gain is most obvious |
+| Platform fidelity in Phase 5 grows without limit | Fix the primitive list at six; anything beyond it waits |
+| Content migration stalls on translation | Schema allows a locale to be absent; the UI states coverage rather than faking it |
+| Eleven project identities drift into eleven designs | Level 2 limits what a project may change; snapshots hold body type constant |
+| Scope returns to breadth before depth | M4 gate: no second flagship until the first is complete |
+
+---
+
+## 10. Decisions needed
+
+| # | Decision | Recommendation |
+| :--- | :--- | :--- |
+| **D1** | Add a reading serif for long-form prose? | Not yet. Ship `--font-reading` as an alias and trial a serif on one article after Phase 3. |
+| **D2** | Which case-study figures are measured, estimated or illustrative? | Only Ali can answer. Until then, treat all as illustrative and label them. |
+| **D3** | Eleven case studies or twelve? | Eleven. Redirect `/collaboration` to `/workflow` and correct the count in the masterplan. |
+| **D4** | Android prototype typeface | Roboto Flex now; revisit Google Sans Flex once its licence and availability are confirmed. |
+| **D5** | Do prototype apps keep the Cosmic theme? | No. Light and dark only inside the frame; Cosmic stays on the studio chrome. |
+| **D6** | Stock photography or generated covers for projects? | Generated cover system (§5.3). |
+| **D7** | The masterplan's open questions on default theme and Arabic scope for prototype data | Still open. Recommendation: keep Cosmic as default; keep prototype data in English with localised studio chrome. |
