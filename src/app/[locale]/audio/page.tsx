@@ -1,7 +1,7 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import AudioLibraryClient from './AudioLibraryClient';
-import { audioLibraryConfig } from '@/data/audioLibrary';
+import { audioLibraryConfig } from '@/content/audio';
 
 const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://alux.space';
 

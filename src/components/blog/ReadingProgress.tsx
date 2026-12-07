@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { durationSeconds } from '@/design-system';
 import { useLanguage } from '@/context/LanguageContext';
+import { getTranslation } from '@/utils/translations';
 import { LiveRegion } from '../ui/LiveRegion';
 
 export function ReadingProgress() {
@@ -11,6 +12,8 @@ export function ReadingProgress() {
   const [mounted, setMounted] = useState(false);
   const [announcement, setAnnouncement] = useState('');
   const { locale, isRtl } = useLanguage();
+  const t = (key: string, values?: Record<string, string | number>) =>
+    getTranslation(locale, key, values);
 
   useEffect(() => {
     setMounted(true);
@@ -24,7 +27,9 @@ export function ReadingProgress() {
         // Announce progress at 25%, 50%, 75%, and 100%
         const progressPercent = Math.round(progress * 100);
         if (progressPercent === 25 || progressPercent === 50 || progressPercent === 75 || progressPercent === 100) {
-          setAnnouncement(`${locale === 'fi' ? 'Lukeminen edennyt' : 'Reading progress'} ${progressPercent}%`);
+          setAnnouncement(
+            getTranslation(locale, 'blog.aria.progressAnnounce', { percent: progressPercent })
+          );
         }
       }
     };
@@ -43,11 +48,11 @@ export function ReadingProgress() {
       <div 
         className="fixed top-0 start-0 w-full h-1 z-50"
         role="progressbar"
-        aria-label={locale === 'fi' ? 'Lukemisen edistyminen' : 'Reading progress'}
+        aria-label={t('blog.aria.progress')}
         aria-valuemin={0}
         aria-valuemax={100}
         aria-valuenow={Math.round(scrollProgress * 100)}
-        aria-valuetext={`${Math.round(scrollProgress * 100)}% ${locale === 'fi' ? 'luettu' : 'read'}`}
+        aria-valuetext={t('blog.aria.progressValue', { percent: Math.round(scrollProgress * 100) })}
       >
         <motion.div
           className="h-full bg-gradient-to-r from-start to-end"

@@ -67,7 +67,8 @@ export function getTranslation(
   // Handle placeholder replacements if provided
   if (placeholders && typeof result === 'string') {
     Object.entries(placeholders).forEach(([placeholder, value]) => {
-      result = result.replace(new RegExp(`{{${placeholder}}}`, 'g'), String(value));
+      // split/join, not replace(): a value such as a post title may contain `$`.
+      result = result.split(`{{${placeholder}}}`).join(String(value));
     });
   }
   

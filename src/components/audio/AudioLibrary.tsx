@@ -6,7 +6,7 @@ import Image from 'next/image';
 import { Button, Icon, Input } from '@/design-system';
 import { useLanguage } from '@/context/LanguageContext';
 import { useGlobalAudio } from '@/context/AudioPlayerContext';
-import { audioLibrary, getAudioCategories } from '@/data/audioLibrary';
+import { audioLibrary, getAudioCategories } from '@/content/audio';
 import { localizePath } from '@/i18n';
 
 export default function AudioLibrary() {

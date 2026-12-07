@@ -38,6 +38,9 @@ jobs:
       - name: Locale parity
         run: npm run lint:locales
 
+      - name: Content
+        run: npm run lint:content
+
       - name: ESLint
         run: npm run lint
 

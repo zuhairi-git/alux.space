@@ -7,7 +7,7 @@ import { Button, Icon } from '@/design-system';
 import { useLanguage } from '@/context/LanguageContext';
 import { useGlobalAudio } from '@/context/AudioPlayerContext';
 import { AudioMetadata } from '@/types/audio';
-import { getAudioLanguages, getAudioVersion, getRelatedAudio } from '@/data/audioLibrary';
+import { getAudioLanguages, getAudioVersion, getRelatedAudio } from '@/content/audio';
 import AudioPlayer from '@/components/ui/AudioPlayer';
 import { localizePath } from '@/i18n';
 

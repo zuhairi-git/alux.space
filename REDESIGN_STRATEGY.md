@@ -2,7 +2,7 @@
 
 > **Companion to** [REDESIGN_MASTERPLAN.md](REDESIGN_MASTERPLAN.md). The masterplan says *what* each surface should become. This document adds what it leaves open: a measured audit of where the site stands after the first iteration, a full typography system, the rest of the design-system specification, an identity model for individual projects, adaptive rules per screen size, and a re-baselined roadmap with dependencies and exit criteria.
 >
-> **Status (7 Dec 2026):** Phase 0 done. Phase 1 built and awaiting review. Details in [§9.0 Progress](#90-progress).
+> **Status (7 Dec 2026):** Phase 0 done. Phase 1 built and awaiting review. Phase 2 built, not yet committed. Details in [§9.0 Progress](#90-progress).
 >
 > **Audited:** commit `8fe75da` ("First iteration"), 7 Dec 2026 — source code plus rendered pages at 1440 px and 375 px, Cosmic theme, `en` and `ar`.
 
@@ -461,9 +461,9 @@ Last updated 7 Dec 2026. Measurements are from rendered pages in the Cosmic them
 | Phase | Status | Where it stands |
 | :--- | :--- | :--- |
 | **0 · Stabilise** | Done, two items open | Committed in `e0434a8`. Open: a route-by-route console sweep, and five unused files left in place. |
-| **1 · Type and foundations** | Built, awaiting review | In the working tree, not committed. Five of six exit criteria met; the sixth is the specimen review, which is yours. One case study is over the size limit. |
-| **2 · Content layer** | Not started | Can start now; it does not depend on Phase 1. |
-| **3 – 7** | Not started | |
+| **1 · Type and foundations** | Built, awaiting review | Committed in `d8faa42`. Five of six exit criteria met; the sixth is the specimen review, which is yours. One case study is over the size limit. |
+| **2 · Content layer** | Built | In the working tree, not committed. All three exit criteria met. Case-study body copy stays inline until Phase 4. |
+| **3 – 7** | Not started | Phase 3 can start: it depended on Phases 1 and 2. |
 
 #### Phase 0 · Stabilise
 
@@ -532,6 +532,53 @@ Budgets (§9.4), measured after Phase 1:
 | Shell controls under 44 px at 375 | 15 of 20 | 0 of 36 | 0 |
 | Hand-picked sizes inside `/mobile` | about 475 | 478 | 0 (Phase 5) |
 
+#### Phase 2 · Content layer
+
+Everything published that is not interface text now lives in `src/content`. How to add to it is in [src/content/README.md](src/content/README.md).
+
+- [x] **Schemas** (`src/content/schema.ts`): one definition each for a post, a project, an audio item and a prompt, and a `Localized` text type with English required. A content file with a missing or misspelt field does not compile.
+- [x] **Blog**: `data.ts` (1,105 lines) is deleted. Each post is a directory holding `post.ts` and one Markdown body per language (5 posts, 12 bodies). A post has one ISO date, a reading time in minutes, an optional `featured` flag, an `audio` reference and `relatedProjects`. The index sorts by date and the featured post leads.
+- [x] **Portfolio**: 11 project files. The hub, `⌘K` and the related links at the end of an article read them. The unused card fields (`gradient`, `status`, `tags`, `date`) are removed.
+- [x] **Audio** (5 items) and **prompts** (5 blueprints) moved out of `src/data/audioLibrary.ts` and `PromptGallery.tsx`. The two hard-coded post-to-audio maps are replaced by the post's `audio` field.
+- [x] **Metric `source`**: hub chips are split into figures and highlights. All 8 figures are marked `illustrative` until decision D2 is answered. The chip carries the source as `data-source`; nothing is shown to the visitor yet.
+- [x] **Coverage per locale**: a post lists the languages it is written in (en 5, fi 4, ar 3) and a project lists the languages its case study is written in (en 11, fi 11, ar 5).
+- [x] **`⌘K`** builds its prototype and case-study entries from content (18 hard-coded entries removed). It also lists essays now, which its placeholder already promised.
+- [x] **Sitemap** generated from content: 64 URLs. It lists a page only in the languages the page is written in. The old one had 42 URLs, including two sections and four case studies that do not exist, and none of the real case studies.
+- [x] **Interface text** for the hub and the blog moved from inline ternaries to the locale files: 50 keys added per language (112 → 162).
+- [x] **Validation** (`scripts/validate-content.js`, `npm run lint:content`): runs in `prebuild`, `precommit` and CI.
+
+| Exit criterion | Result |
+| :--- | :--- |
+| No narrative copy in `.tsx` for blog or hub | Met. No locale ternaries and no Finnish or Arabic strings remain in the blog components, the blog routes, the hub page, `PortfolioClient` or `PortfolioCard` (about 50 before). |
+| `data.ts` deleted | Met. |
+| Build fails on a missing required field | Met, and tested three ways: removing `cover` from a project fails the type-check; removing a Markdown body fails `lint:content`; a wrong letter case in an asset path fails `lint:content`. |
+
+Checked after the migration: lint, type-check, locale parity, content validation and the static build all pass (114 pages). The visible text of the hub and of all 15 article pages was compared with the previous build. Article bodies and the hub are identical. The differences are the intended ones, listed below.
+
+What a visitor can notice:
+
+- The blog index is ordered by date. Before, it followed the order of the array.
+- The two case-study cards at the end of an article show the project's own title and summary, in the visitor's language. Before, they were fixed English text.
+- An essay that exists only in English shows its reading time in the visitor's language on Finnish and Arabic pages.
+- The Arabic blog index has an Arabic page title and description.
+
+Left for later, on purpose:
+
+- **Case-study body copy** is still inline in the eleven `*Client.tsx` files. It moves when the studies move to the kit in Phase 4.
+- **The visible label on illustrative figures.** The data is in place; the metric block that shows it is Phase 4.
+- **`category` and related posts.** Not added to the schema until the Phase 3 article layout uses them.
+- **Article bodies** still pass through the keyword parser in `BlogContent.tsx`. The authoring format is Phase 3.
+- **Navigation and Footer** keep their own lists of case studies.
+- **Audio library and Prompt Lab interface text** is still inline (33 ternaries), and their content is English only.
+- **`src/data/homeCopy.ts` and `src/data/podcasts.ts`** are untouched. The second leaves with `PodcastPlayer` in Phase 3.
+- **Metadata items in §8** (Arabic metadata on case studies, portal metadata, the healthcare social image).
+
+Found along the way:
+
+- The share buttons on articles asked for four translation keys that did not exist, so screen readers announced the key names. Added in all three languages.
+- "30+ Blueprints" on the Prompt as UX card is now recorded as an illustrative figure. The lab still has five (§6.4).
+- `seo/automation.ts` (615 lines) is not imported by anything.
+
 ### 9.1 Dependencies
 
 ```mermaid
@@ -557,13 +604,13 @@ Phases 1 and 2 run in parallel. So do 4 and 5: they touch different directories.
 
 Size is relative effort: S is days, M is one to two weeks, L is three or more, for one person working with an AI pair.
 
-✅ done · 🟡 built, awaiting review. See §9.0 for what is open in each.
+✅ done · 🟡 built, awaiting review or commit. See §9.0 for what is open in each.
 
 | Phase | Size | Scope | Exit criteria |
 | :--- | :--- | :--- | :--- |
 | **0 · Stabilise** ✅ | S | Hydration fixes. Delete dead code. Redirect `/collaboration`. Copilot closed on compact. Single mount in the studio. Fix contradictory figures. Untrack logs. CI. | Zero console errors on any route. Repository has no unused components. CI green on `main`. |
 | **1 · Type and foundations** 🟡 | M | Type tokens, utilities, `Text`/`Heading`/`Prose`. Font loading and variable rename. Lint rule and Tailwind restriction. Specimen page. Migrate about 190 arbitrary sizes outside `/mobile`. Breakpoint tiers and container queries on card and stage. Touch-target pass on the shell. Icon consolidation. Project token mechanism. Visual snapshots. | No arbitrary type classes outside `/mobile`. At most 9 sizes per page. No text under 12 px on the site. Mono under 6% on Home. All shell controls at least 44 px on compact. Specimen approved in three scripts. |
-| **2 · Content layer** | M | Schemas and migration for blog, portfolio, audio and prompts. Hub, `⌘K` and sitemap read from it. Metric `source` field. Coverage flags per locale. | No narrative copy in `.tsx` for blog or hub. `data.ts` deleted. Build fails on a missing required field. |
+| **2 · Content layer** 🟡 | M | Schemas and migration for blog, portfolio, audio and prompts. Hub, `⌘K` and sitemap read from it. Metric `source` field. Coverage flags per locale. | No narrative copy in `.tsx` for blog or hub. `data.ts` deleted. Build fails on a missing required field. |
 | **3 · Reading surfaces** | M | Blog authoring format and components. Article layout per §6.2. Single audio engine and transcoded files. Prompt Lab type pass. Home adoption. | One `h1` per page. Article measure 60–72 characters at every width. One audio element in the DOM. Lighthouse 95+ on Home and an article. |
 | **4 · Portfolio** | L | Hub from content. Chapter rail, decision record, metric block, cover system. Eleven studies moved to the kit with project identities, flagships first. Stage poster on compact. | No placeholder bars. Every metric labelled. Each study visibly distinct at card and hero size while passing the same snapshots for body type. |
 | **5 · Mobile apps** | L | Platform primitives. Device type scales. App identities. URL state. Safe areas. Accessibility. Non-blocking intro. Workflow, then Market Intelligence, then Career Coach. | No text under 11 in a frame. iOS and Android differ in header, tab bar, sheet and controls. OS switch preserves state. Keyboard-operable end to end. Fewer than 30 theme ternaries. |

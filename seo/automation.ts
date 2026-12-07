@@ -6,7 +6,8 @@
 import { MetadataRoute } from 'next';
 import fs from 'fs/promises';
 import path from 'path';
-import { posts } from '../src/app/blog/posts/data';
+import { isPostTranslated, postCopy, posts } from '../src/content/blog';
+import { readPostBody } from '../src/content/blog/body';
 import { seoConfig } from './config';
 
 // Types for SEO audit results
@@ -115,8 +116,7 @@ export class SEOAutomation {
     posts.forEach(post => {
       seoConfig.languages.forEach(lang => {
         // Get the publish date for last modified
-        const publishDate = post.content[lang as keyof typeof post.content]?.publishedDate || 
-                           post.content.en.publishedDate;
+        const publishDate = post.date;
         
         sitemap.push({
           url: `${this.baseUrl}/${lang}/blog/${post.slug}`,
@@ -172,7 +172,7 @@ export class SEOAutomation {
 
       // Check for meta data
       seoConfig.languages.forEach(lang => {
-        const content = post.content[lang as keyof typeof post.content];
+        const content = isPostTranslated(post, lang) ? postCopy(post, lang) : undefined;
         if (!content) {
           issues.push({
             severity: 'warning',
@@ -243,8 +243,9 @@ export class SEOAutomation {
             fix: 'Shorten title to prevent truncation in search results'
           });
         }        // Count content length
-        if (content.content) {
-          totalContentLength += content.content.length;
+        const body = readPostBody(post.slug, lang);
+        if (body) {
+          totalContentLength += body.length;
         }
       });
 

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import LocaleRedirect from '@/components/ui/LocaleRedirect';
 import { i18n } from '@/i18n';
-import { posts } from '../posts/data';
+import { posts } from '@/content/blog';
 
 const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://alux.space';
 

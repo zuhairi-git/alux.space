@@ -10,37 +10,12 @@ import { useLanguage } from '@/context/LanguageContext';
 import { useTranslations } from '@/hooks/useTranslations';
 import { useGlobalAudio } from '@/context/AudioPlayerContext';
 import { localizePath } from '@/i18n';
-import { Post } from '@/app/blog/posts/data';
+import { leadPost as pickLeadPost, postCopy, posts } from '@/content/blog';
+import { topicLabel } from '@/content/blog/topics';
+import { getAudioBySlug } from '@/content/audio';
+import { readingTimeLabel } from '@/utils/readingTime';
 
-interface ClientBlogPageProps {
-  posts: Post[];
-}
-
-const AUDIO_POST_MAP: Record<string, { src: string; duration: string }> = {
-  'sharpened-by-machine': {
-    src: '/audio/blog/Sharpened-by-the-Machine_ AI-and-Human-Development.mp3',
-    duration: '12:15',
-  },
-  'primitive-human': {
-    src: '/audio/blog/embracing-the-era-of-ai-en.mp3',
-    duration: '08:45',
-  },
-};
-
-const TOPIC_TRANSLATIONS: Record<string, { en: string; fi: string; ar: string }> = {
-  'Artificial Intelligence': { en: 'Artificial Intelligence', fi: 'Tekoäly', ar: 'الذكاء الاصطناعي' },
-  Technology: { en: 'Technology', fi: 'Teknologia', ar: 'التقنية' },
-  Productivity: { en: 'Productivity', fi: 'Tuottavuus', ar: 'الإنتاجية' },
-  Future: { en: 'Future', fi: 'Tulevaisuus', ar: 'المستقبل' },
-  Ethics: { en: 'Ethics', fi: 'Etiikka', ar: 'الأخلاقيات' },
-  Education: { en: 'Education', fi: 'Koulutus', ar: 'التعليم' },
-  Innovation: { en: 'Innovation', fi: 'Innovaatio', ar: 'الابتكار' },
-  'Design Process': { en: 'Design Process', fi: 'Suunnitteluprosessi', ar: 'منهجية التصميم' },
-  Creativity: { en: 'Creativity', fi: 'Luovuus', ar: 'الإبداع' },
-  'Critical Thinking': { en: 'Critical Thinking', fi: 'Kriittinen ajattelu', ar: 'التفكير النقدي' },
-};
-
-export default function ClientBlogPage({ posts }: ClientBlogPageProps) {
+export default function ClientBlogPage() {
   const { locale } = useLanguage();
   const { t } = useTranslations(locale);
   const { currentTrack, isPlaying, playTrack } = useGlobalAudio();
@@ -59,13 +34,7 @@ export default function ClientBlogPage({ posts }: ClientBlogPageProps) {
       .sort((a, b) => b[1] - a[1])
       .slice(0, 8)
       .map(([tag]) => tag);
-  }, [posts]);
-
-  const translateTopic = (tag: string) => {
-    const entry = TOPIC_TRANSLATIONS[tag];
-    if (!entry) return tag;
-    return entry[locale as keyof typeof entry] ?? entry.en;
-  };
+  }, []);
 
   const filteredPosts = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -73,54 +42,27 @@ export default function ClientBlogPage({ posts }: ClientBlogPageProps) {
       const matchesTopic = !selectedTopic || post.tags.includes(selectedTopic);
       if (!matchesTopic) return false;
       if (!q) return true;
-      const loc = post.content[locale as keyof typeof post.content] || post.content.en;
+      const copy = postCopy(post, locale);
       return (
-        loc.title.toLowerCase().includes(q) ||
-        loc.description.toLowerCase().includes(q) ||
+        copy.title.toLowerCase().includes(q) ||
+        copy.description.toLowerCase().includes(q) ||
         post.tags.some((tag) => tag.toLowerCase().includes(q))
       );
     });
-  }, [locale, posts, searchQuery, selectedTopic]);
+  }, [locale, searchQuery, selectedTopic]);
 
-  const leadPost = filteredPosts[0] ?? null;
-  const gridPosts = filteredPosts.slice(1);
+  // The featured post leads; without one in the current filter, the newest does.
+  const leadPost = pickLeadPost(filteredPosts);
+  const gridPosts = filteredPosts.filter((post) => post !== leadPost);
 
-  const ui = {
-    kicker:
-      locale === 'fi'
-        ? 'ESSEET & KENTTÄMUISTIINPANOT'
-        : locale === 'ar'
-        ? 'مقالات وتأملات معمقة'
-        : 'ESSAYS & FIELD NOTES',
-    all: locale === 'fi' ? 'Kaikki aiheet' : locale === 'ar' ? 'جميع المواضيع' : 'All Topics',
-    searchPlaceholder:
-      locale === 'fi'
-        ? 'Hae esseitä aiheella tai otsikolla...'
-        : locale === 'ar'
-        ? 'ابحث في المقالات والمواضيع...'
-        : 'Search essays by topic or thesis...',
-    leadBadge:
-      locale === 'fi' ? 'PÄÄKIRJOITUS' : locale === 'ar' ? 'المقال الرئيسي' : 'LEAD ESSAY',
-    readArticle:
-      locale === 'fi' ? 'Lue artikkeli' : locale === 'ar' ? 'اقرأ المقال' : 'Read Essay',
-    listenNow:
-      locale === 'fi' ? 'Kuuntele' : locale === 'ar' ? 'استمع للمقال' : 'Listen',
-    pauseAudio:
-      locale === 'fi' ? 'Keskeytä' : locale === 'ar' ? 'إيقاف مؤقت' : 'Pause',
-    empty:
-      locale === 'fi'
-        ? 'Ei hakua vastaavia artikkeleita.'
-        : locale === 'ar'
-        ? 'لا توجد مقالات مطابقة لبحثك.'
-        : 'No essays match your current filter.',
-  };
+  const searchPlaceholder = t('blogPage.searchPlaceholder');
 
   return (
     <main className="min-h-screen pt-28 md:pt-36 pb-20 bg-background text-foreground" role="main">
       <div className="container mx-auto px-4 max-w-6xl space-y-12">
         {/* Editorial Masthead */}
         <header className="max-w-3xl space-y-3">
-          <p className="editorial-kicker">{ui.kicker}</p>
+          <p className="editorial-kicker">{t('blogPage.kicker')}</p>
           <h1 className="text-4xl sm:text-5xl font-bold tracking-tight leading-[1.1]">
             {t('blogPage.title')}
           </h1>
@@ -138,7 +80,7 @@ export default function ClientBlogPage({ posts }: ClientBlogPageProps) {
               onClick={() => setSelectedTopic(null)}
               className="rounded-xl shrink-0"
             >
-              <span>{ui.all}</span>
+              <span>{t('blogPage.allTopics')}</span>
               <span className="font-mono-tabular type-micro opacity-75">{posts.length}</span>
             </Button>
             {topTopics.map((topic) => (
@@ -149,7 +91,7 @@ export default function ClientBlogPage({ posts }: ClientBlogPageProps) {
                 onClick={() => setSelectedTopic(topic === selectedTopic ? null : topic)}
                 className="rounded-xl shrink-0"
               >
-                {translateTopic(topic)}
+                {topicLabel(topic, locale)}
               </Button>
             ))}
           </div>
@@ -159,16 +101,16 @@ export default function ClientBlogPage({ posts }: ClientBlogPageProps) {
               type="search"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder={ui.searchPlaceholder}
-              aria-label={ui.searchPlaceholder}
+              placeholder={searchPlaceholder}
+              aria-label={searchPlaceholder}
             />
           </div>
         </div>
 
         {/* Lead Essay Feature */}
         {leadPost && (() => {
-          const loc = leadPost.content[locale as keyof typeof leadPost.content] || leadPost.content.en;
-          const audioMeta = AUDIO_POST_MAP[leadPost.slug];
+          const copy = postCopy(leadPost, locale);
+          const narration = leadPost.audio ? getAudioBySlug(leadPost.audio) : null;
           const isLeadAudioPlaying = currentTrack?.id === leadPost.slug && isPlaying;
 
           return (
@@ -176,7 +118,7 @@ export default function ClientBlogPage({ posts }: ClientBlogPageProps) {
               <div className="lg:col-span-6 relative min-h-[260px] lg:min-h-[380px] bg-[var(--surface-2)]">
                 <Image
                   src={leadPost.image}
-                  alt={loc.title}
+                  alt={copy.title}
                   fill
                   priority
                   sizes="(max-width: 1024px) 100vw, 560px"
@@ -188,21 +130,21 @@ export default function ClientBlogPage({ posts }: ClientBlogPageProps) {
                 <div className="space-y-4">
                   <div className="flex flex-wrap items-center gap-2.5">
                     <span className="editorial-kicker px-2.5 py-1 rounded-md bg-[var(--primary)]/12">
-                      {ui.leadBadge}
+                      {t('blogPage.leadBadge')}
                     </span>
                     <span className="font-mono-tabular text-xs text-[var(--muted-foreground)]">
-                      {loc.readTime}
+                      {readingTimeLabel(t, leadPost.readingMinutes)}
                     </span>
                   </div>
 
                   <Link href={localizePath(`/blog/${leadPost.slug}`, locale)} className="block group">
                     <h2 className="text-2xl sm:text-3xl font-bold tracking-tight leading-snug group-hover:text-[var(--primary)] transition-colors">
-                      {loc.title}
+                      {copy.title}
                     </h2>
                   </Link>
 
                   <p className="text-sm sm:text-base text-[var(--muted-foreground)] leading-relaxed line-clamp-3">
-                    {loc.description}
+                    {copy.description}
                   </p>
 
                   <div className="flex flex-wrap gap-1.5 pt-1">
@@ -211,7 +153,7 @@ export default function ClientBlogPage({ posts }: ClientBlogPageProps) {
                         key={tag}
                         className="text-xs px-2.5 py-1 rounded-lg surface-elevated text-[var(--muted-foreground)]"
                       >
-                        {translateTopic(tag)}
+                        {topicLabel(tag, locale)}
                       </span>
                     ))}
                   </div>
@@ -222,30 +164,30 @@ export default function ClientBlogPage({ posts }: ClientBlogPageProps) {
                     href={localizePath(`/blog/${leadPost.slug}`, locale)}
                     className="inline-flex items-center gap-2 h-10 px-5 rounded-xl [background:var(--btn-primary-gradient)] text-[var(--text-on-primary)] text-xs sm:text-sm font-semibold shadow-sm hover:opacity-95 transition-opacity"
                   >
-                    <span>{ui.readArticle}</span>
+                    <span>{t('blogPage.readEssay')}</span>
                     <Icon name="arrow_forward" size="xs" className="rtl-mirror" />
                   </Link>
 
-                  {audioMeta && (
+                  {narration && (
                     <Button
                       variant="secondary"
                       size="md"
                       onClick={() =>
                         playTrack({
                           id: leadPost.slug,
-                          title: loc.title,
-                          subtitle: 'Ali Al-Zuhairi · Essay Narration',
-                          src: audioMeta.src,
-                          slug: leadPost.slug === 'sharpened-by-machine' ? 'sharpened-by-machine' : 'embracing-ai-era',
-                          durationLabel: audioMeta.duration,
+                          title: copy.title,
+                          subtitle: `${leadPost.author} · ${t('blog.audioEssay')}`,
+                          src: narration.filePath,
+                          slug: narration.slug,
+                          durationLabel: narration.duration,
                         })
                       }
                       leftIcon={<Icon name={isLeadAudioPlaying ? 'stop' : 'play_arrow'} size="xs" />}
                       className="rounded-xl"
                     >
-                      <span>{isLeadAudioPlaying ? ui.pauseAudio : ui.listenNow}</span>
+                      <span>{isLeadAudioPlaying ? t('blogPage.pause') : t('blogPage.listen')}</span>
                       <span className="font-mono-tabular type-micro opacity-75">
-                        {audioMeta.duration}
+                        {narration.duration}
                       </span>
                     </Button>
                   )}
@@ -259,7 +201,7 @@ export default function ClientBlogPage({ posts }: ClientBlogPageProps) {
         <AnimatePresence mode="wait">
           {filteredPosts.length === 0 ? (
             <div className="surface-panel rounded-2xl p-12 text-center text-sm text-[var(--muted-foreground)]">
-              {ui.empty}
+              {t('blogPage.empty')}
             </div>
           ) : (
             gridPosts.length > 0 && (
@@ -272,17 +214,17 @@ export default function ClientBlogPage({ posts }: ClientBlogPageProps) {
                 className="grid grid-cols-1 md:grid-cols-2 gap-6"
               >
                 {gridPosts.map((post, idx) => {
-                  const loc = post.content[locale as keyof typeof post.content] || post.content.en;
+                  const copy = postCopy(post, locale);
                   return (
                     <BlogCard
                       key={post.slug}
                       post={{
                         slug: post.slug,
-                        title: loc.title,
-                        description: loc.description,
+                        title: copy.title,
+                        description: copy.description,
                         image: post.image,
-                        publishedDate: loc.publishedDate,
-                        readTime: loc.readTime,
+                        publishedDate: post.date,
+                        readTime: readingTimeLabel(t, post.readingMinutes),
                         tags: post.tags,
                       }}
                       index={idx + 1}

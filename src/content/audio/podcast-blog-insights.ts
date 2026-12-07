@@ -1,0 +1,44 @@
+import type { AudioItem } from '../schema';
+
+const audio: AudioItem = {
+  id: 'podcast-blog-insights',
+  title: 'Blog & Insights',
+  description: 'In this episode, we delve into the core principles of thought, learning, and perspective in design leadership, product management, and the dynamic intersection of creativity and technology.',
+  fileName: 'blog-insights-en.wav',
+  filePath: '/podcasts/en/blog-insights-en.wav',
+  duration: '04:49',
+  category: 'Podcast',
+  tags: ['Podcast', 'Blog', 'Insights', 'AI', 'Technology', 'Development'],
+  publishedDate: '2025-05-21',
+  author: 'Ali Al-Zuhairi',
+  coverImage: '/podcasts/podcast.png',
+  language: 'en',
+  featured: true,
+  slug: 'podcast-blog-insights',
+  seoTitle: 'Blog & Insights | Ali Al-Zuhairi',
+  seoDescription: 'Podcast episode: Blog & Insights available in English and Finnish.',
+  socialImage: '/podcasts/podcast.png',
+  format: 'WAV',
+  bitrate: '128kbps',
+  isMultiLanguage: true,
+  versions: [
+    {
+      language: 'en',
+      fileName: 'blog-insights-en.wav',
+      filePath: '/podcasts/en/blog-insights-en.wav',
+      duration: '04:49',
+      seoTitle: 'Blog & Insights (Podcast, EN) | Ali Al-Zuhairi',
+      seoDescription: 'Podcast episode: Blog & Insights (English).',
+    },
+    {
+      language: 'fi',
+      fileName: 'blog-insights-fi.wav',
+      filePath: '/podcasts/fi/blog-insights-fi.wav',
+      duration: '04:49',
+      seoTitle: 'Blog & Insights (Podcast, FI) | Ali Al-Zuhairi',
+      seoDescription: 'Podcast episode: Blog & Insights (Finnish).',
+    },
+  ],
+};
+
+export default audio;

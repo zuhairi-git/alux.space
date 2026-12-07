@@ -1,7 +1,12 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { getAudioBySlug, audioLibrary, getAudioBySlugAndLanguage } from '@/data/audioLibrary';
+import {
+  audioLibrary,
+  audioPageLocales,
+  getAudioBySlug,
+  getAudioBySlugAndLanguage,
+} from '@/content/audio';
 import AudioPageClient from './AudioPageClient';
 
 const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://alux.space';
@@ -11,10 +16,9 @@ interface AudioPageProps {
 }
 
 export async function generateStaticParams() {
-  const locales = ['en', 'fi'];
   const params = [];
-  
-  for (const locale of locales) {
+
+  for (const locale of audioPageLocales) {
     for (const audio of audioLibrary) {
       params.push({
         locale,

@@ -7,6 +7,7 @@ import { motion } from 'framer-motion';
 import { durationSeconds, transition as t } from '@/design-system';
 import Badge from '@/components/ui/Badge';
 import { useLanguage } from '@/context/LanguageContext';
+import { useTranslations } from '@/hooks/useTranslations';
 import { useAnalyticsTracking } from '../../../seo/AnalyticsProvider';
 import { formatDate, toISOString } from '@/utils/dateUtils';
 import Icon from '@/components/ui/Icon';
@@ -27,6 +28,7 @@ interface BlogCardProps {
 
 const BlogCard: React.FC<BlogCardProps> = ({ post, viewMode = 'standard' }) => {
   const { locale } = useLanguage();
+  const { t: translate } = useTranslations(locale);
   const { trackEvent } = useAnalyticsTracking();
   const localizedPostUrl = `/${locale}/blog/${post.slug}`;
   
@@ -34,7 +36,12 @@ const BlogCard: React.FC<BlogCardProps> = ({ post, viewMode = 'standard' }) => {
   const isoDate = toISOString(post.publishedDate);
 
   const getArticleAriaLabel = () => {
-    return `Read article: ${post.title}. Published on ${displayDate}. ${post.readTime} read. Tags: ${post.tags.join(', ')}.`;
+    return translate('blog.aria.cardLabel', {
+      title: post.title,
+      date: displayDate,
+      readingTime: post.readTime,
+      tags: post.tags.join(', '),
+    });
   };
 
   // Featured view — full-width hero card for the latest post
@@ -77,7 +84,7 @@ const BlogCard: React.FC<BlogCardProps> = ({ post, viewMode = 'standard' }) => {
                 {/* Category badge */}
                 <div className="absolute top-4 start-4 z-10">
                   <Badge variant="gradient">
-                    {post.tags[0] || 'Blog'}
+                    {post.tags[0]}
                   </Badge>
                 </div>
               </div>
@@ -171,14 +178,14 @@ const BlogCard: React.FC<BlogCardProps> = ({ post, viewMode = 'standard' }) => {
             <div className="relative h-full flex flex-col justify-end p-7 z-10">
               {/* Badge */}
               <div className="absolute top-4 end-4">
-                <Badge variant="gradient" aria-label={`Category: ${post.tags[0] || 'Blog'}`}>
-                  {post.tags[0] || 'Blog'}
+                <Badge variant="gradient" aria-label={translate('blog.aria.category', { name: post.tags[0] })}>
+                  {post.tags[0]}
                 </Badge>
               </div>
 
               <div className="flex flex-wrap gap-2 mb-3">
                 {post.tags.slice(1, 3).map((tag, idx) => (
-                  <Badge key={idx} variant="glass" aria-label={`Tag: ${tag}`}>{tag}</Badge>
+                  <Badge key={idx} variant="glass" aria-label={translate('blog.aria.tag', { name: tag })}>{tag}</Badge>
                 ))}
               </div>
 
@@ -199,13 +206,13 @@ const BlogCard: React.FC<BlogCardProps> = ({ post, viewMode = 'standard' }) => {
                 <time 
                   dateTime={isoDate}
                   className="text-on-dark/60"
-                  aria-label={`Published on ${displayDate}`}
+                  aria-label={translate('blog.aria.publishedOn', { date: displayDate })}
                 >
                   {displayDate}
                 </time>
                 <span 
                   className="flex items-center text-on-dark/60"
-                  aria-label={`Reading time: ${post.readTime}`}
+                  aria-label={`${translate('blog.aria.readTime')}: ${post.readTime}`}
                 >
                   <svg className="w-4 h-4 me-1.5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
                     <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clipRule="evenodd" />
@@ -263,8 +270,8 @@ const BlogCard: React.FC<BlogCardProps> = ({ post, viewMode = 'standard' }) => {
             
             {/* Category badge */}
             <div className="absolute top-3 end-3 z-10">
-              <Badge variant="gradient" aria-label={`Category: ${post.tags[0] || 'Blog'}`}>
-                {post.tags[0] || 'Blog'}
+              <Badge variant="gradient" aria-label={translate('blog.aria.category', { name: post.tags[0] })}>
+                {post.tags[0]}
               </Badge>
             </div>
           </div>
@@ -286,7 +293,7 @@ const BlogCard: React.FC<BlogCardProps> = ({ post, viewMode = 'standard' }) => {
 
             {/* Tags */}
             {post.tags.length > 1 && (
-              <div className="flex flex-wrap gap-1.5 mb-4" role="list" aria-label="Article tags">
+              <div className="flex flex-wrap gap-1.5 mb-4" role="list" aria-label={translate('blog.aria.tags')}>
                 {post.tags.slice(1, 3).map((tag, idx) => (
                   <span key={idx} role="listitem">
                     <Badge variant="default" size="sm">{tag}</Badge>

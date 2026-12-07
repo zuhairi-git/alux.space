@@ -10,8 +10,14 @@ import BlogContent from '@/components/blog/BlogContent';
 import BlogTableOfContents from '@/components/blog/BlogTableOfContents';
 import { ReadingProgress } from '@/components/blog/ReadingProgress';
 import Icon from '@/components/ui/Icon';
-import { posts } from '../../../blog/posts/data';
 import { i18n, alternateLanguages, getLocaleConfig, localizePath } from '@/i18n';
+import { getTranslation } from '@/utils/translations';
+import { readingTimeLabel } from '@/utils/readingTime';
+import { getPost, isPostTranslated, postCopy, posts } from '@/content/blog';
+import { readPostBody } from '@/content/blog/body';
+import { getAudioBySlug } from '@/content/audio';
+import { getProject, projectPath } from '@/content/portfolio';
+import { localize, type Project } from '@/content/schema';
 
 export function generateStaticParams() {
   const staticParams = [];
@@ -29,36 +35,36 @@ export async function generateMetadata({
   params: Promise<{ slug: string; locale: string }>;
 }): Promise<Metadata> {
   const { slug, locale } = await params;
-  const post = posts.find((p) => p.slug === slug);
-  if (!post || !post.content) {
+  const post = getPost(slug);
+  if (!post) {
     return { title: 'Post Not Found' };
   }
 
-  const localeContent = post.content[locale as keyof typeof post.content] || post.content.en;
+  const copy = postCopy(post, locale);
   const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://alux.space';
   const postUrl = `${baseUrl}/${locale}/blog/${slug}`;
   const imageUrl = post.image.startsWith('http') ? post.image : `${baseUrl}${post.image}`;
 
   return {
-    title: `${localeContent.title} | Ali Al-Zuhairi`,
-    description: localeContent.description || '',
-    authors: [{ name: 'Ali Al-Zuhairi', url: baseUrl }],
+    title: `${copy.title} | Ali Al-Zuhairi`,
+    description: copy.description,
+    authors: [{ name: post.author, url: baseUrl }],
     openGraph: {
-      title: localeContent.title,
-      description: localeContent.description,
+      title: copy.title,
+      description: copy.description,
       type: 'article',
       url: postUrl,
       siteName: 'Ali Al-Zuhairi',
       locale: getLocaleConfig(locale).ogLocale,
-      publishedTime: localeContent.publishedDate,
-      authors: ['Ali Al-Zuhairi'],
-      tags: post.tags || [],
-      images: [{ url: imageUrl, width: 1500, height: 1000, alt: localeContent.title }],
+      publishedTime: new Date(post.date).toISOString(),
+      authors: [post.author],
+      tags: post.tags,
+      images: [{ url: imageUrl, width: 1500, height: 1000, alt: copy.title }],
     },
     twitter: {
       card: 'summary_large_image',
-      title: localeContent.title,
-      description: localeContent.description,
+      title: copy.title,
+      description: copy.description,
       creator: '@alialzuhairi',
       site: '@alialzuhairi',
       images: [imageUrl],
@@ -76,37 +82,25 @@ export default async function BlogPost({
   params: Promise<{ slug: string; locale: string }>;
 }) {
   const { slug, locale } = await params;
-  const post = posts.find((p) => p.slug === slug);
-  if (!post || !post.content) {
+  const post = getPost(slug);
+  const body = post ? readPostBody(post.slug, locale) : null;
+  if (!post || body === null) {
     notFound();
     return null;
   }
 
+  const t = (key: string, values?: Record<string, string | number>) =>
+    getTranslation(locale, key, values);
+
   const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://alux.space';
   const shareUrl = `${baseUrl}/${locale}/blog/${slug}`;
-  const localeContent = post.content[locale as keyof typeof post.content] || post.content.en;
-  const isUsingFallback = !post.content[locale as keyof typeof post.content];
+  const copy = postCopy(post, locale);
+  const isUsingFallback = !isPostTranslated(post, locale);
 
-  const fallbackBanner =
-    locale === 'fi'
-      ? 'Tämä essee näytetään englanninkielisenä alkuperäisversiona.'
-      : locale === 'ar'
-      ? 'يُعرض هذا المقال بنسخته الإنجليزية الأصلية ريثما تكتمل المراجعة العربية.'
-      : '';
-
-  const authorBio =
-    locale === 'fi'
-      ? 'Tuoteomistaja ja muotoilujohtaja Helsingissä — erikoistunut AI-natiiviin UX-arkkitehtuuriin, suunnittelujärjestelmiin ja monialustaisiin tuotteisiin.'
-      : locale === 'ar'
-      ? 'مالك منتج وقائد تصميم في هلسنكي — متخصص في تجارب الذكاء الاصطناعي وأنظمة التصميم والمنصات الرقمية.'
-      : 'Product Owner and Design Leader in Helsinki — specializing in AI-native UX architecture, design systems, and multi-platform product ecosystems.';
-
-  const relatedBridgeTitle =
-    locale === 'fi'
-      ? 'Jatka käytäntöön: Tutustu interaktiivisiin tapaustutkimuksiin'
-      : locale === 'ar'
-      ? 'من الفكرة إلى التطبيق: استكشف دراسات الحالة التفاعلية'
-      : 'From Thesis to Product: Explore Related Case Studies';
+  const narration = post.audio ? getAudioBySlug(post.audio) : null;
+  const relatedProjects = (post.relatedProjects ?? [])
+    .map(getProject)
+    .filter((project): project is Project => Boolean(project));
 
   return (
     <main className="min-h-screen bg-background text-foreground">
@@ -118,60 +112,59 @@ export default async function BlogPost({
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             {/* Main Editorial Column */}
             <div className="lg:col-span-8 min-w-0">
-              <BlogPostClient shareUrl={shareUrl} title={localeContent.title}>
-                {isUsingFallback && locale !== 'en' && fallbackBanner && (
+              <BlogPostClient shareUrl={shareUrl} title={copy.title}>
+                {isUsingFallback && (
                   <div className="mb-6 p-4 rounded-2xl surface-panel border-[var(--border-strong)] flex items-center gap-3 text-xs sm:text-sm text-[var(--muted-foreground)]">
                     <Icon name="info" size="sm" tone="primary" />
-                    <span>{fallbackBanner}</span>
+                    <span>{t('blog.fallbackNotice')}</span>
                   </div>
                 )}
 
                 <BlogPostHeader
-                  title={localeContent.title}
-                  description={localeContent.description}
-                  publishedDate={localeContent.publishedDate}
-                  readTime={localeContent.readTime}
+                  title={copy.title}
+                  description={copy.description}
+                  publishedDate={post.date}
+                  readTime={readingTimeLabel(t, post.readingMinutes)}
                   author={post.author}
                   tags={post.tags}
                   image={post.image}
                   slug={post.slug}
+                  narration={
+                    narration
+                      ? { src: narration.filePath, duration: narration.duration, slug: narration.slug }
+                      : undefined
+                  }
                 />
 
                 <div className="max-w-[68ch]">
-                  <BlogContent content={localeContent.content} />
+                  <BlogContent content={body} />
                 </div>
 
                 {/* Related Case Studies Bridge */}
-                <section className="mt-14 pt-10 border-t border-[var(--border-subtle)] space-y-4">
-                  <p className="editorial-kicker">{relatedBridgeTitle}</p>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <Link
-                      href={localizePath('/portfolio/prompt-as-ux', locale)}
-                      className="surface-panel rounded-2xl p-5 hover:border-[var(--primary)]/50 transition-colors group"
-                    >
-                      <div className="editorial-kicker mb-1">AI-NATIVE UX</div>
-                      <div className="font-bold text-base group-hover:text-[var(--primary)] transition-colors">
-                        Prompt as UX &amp; Conversational Ergonomics
-                      </div>
-                      <p className="text-xs text-[var(--muted-foreground)] mt-1">
-                        Interactive study on intent scaffolding, failure recovery, and human judgment.
-                      </p>
-                    </Link>
-
-                    <Link
-                      href={localizePath('/portfolio/workflow', locale)}
-                      className="surface-panel rounded-2xl p-5 hover:border-[var(--primary)]/50 transition-colors group"
-                    >
-                      <div className="editorial-kicker mb-1">LIVE ECOSYSTEM</div>
-                      <div className="font-bold text-base group-hover:text-[var(--primary)] transition-colors">
-                        Workflow Platform (iOS · Android · Web)
-                      </div>
-                      <p className="text-xs text-[var(--muted-foreground)] mt-1">
-                        See how AI copilot assistance works across three live platform prototypes.
-                      </p>
-                    </Link>
-                  </div>
-                </section>
+                {relatedProjects.length > 0 && (
+                  <section className="mt-14 pt-10 border-t border-[var(--border-subtle)] space-y-4">
+                    <p className="editorial-kicker">{t('blog.relatedCases')}</p>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      {relatedProjects.map((project) => (
+                        <Link
+                          key={project.slug}
+                          href={localizePath(projectPath(project), locale)}
+                          className="surface-panel rounded-2xl p-5 hover:border-[var(--primary)]/50 transition-colors group"
+                        >
+                          <div className="editorial-kicker mb-1">
+                            {t(`portfolioPage.tiers.${project.tier}.badge`)}
+                          </div>
+                          <div className="font-bold text-base group-hover:text-[var(--primary)] transition-colors">
+                            {localize(project.title, locale)}
+                          </div>
+                          <p className="text-xs text-[var(--muted-foreground)] mt-1 line-clamp-2">
+                            {localize(project.summary, locale)}
+                          </p>
+                        </Link>
+                      ))}
+                    </div>
+                  </section>
+                )}
 
                 {/* Author Colophon */}
                 <section className="mt-10 surface-panel rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row gap-5 items-start">
@@ -187,7 +180,7 @@ export default async function BlogPost({
                   <div className="space-y-2">
                     <div className="font-bold text-lg">{post.author}</div>
                     <p className="text-sm text-[var(--muted-foreground)] leading-relaxed">
-                      {authorBio}
+                      {t('blog.authorBio')}
                     </p>
                   </div>
                 </section>
@@ -196,7 +189,7 @@ export default async function BlogPost({
 
             {/* Sticky Desktop Table of Contents */}
             <div className="hidden lg:block lg:col-span-4">
-              <BlogTableOfContents content={localeContent.content} />
+              <BlogTableOfContents content={body} />
             </div>
           </div>
         </div>

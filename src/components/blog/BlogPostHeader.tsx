@@ -19,20 +19,9 @@ interface BlogPostHeaderProps {
   tags: string[];
   image: string;
   slug?: string;
+  /** The audio item that narrates this post, when there is one. */
+  narration?: { src: string; duration?: string; slug: string };
 }
-
-const AUDIO_MAP: Record<string, { src: string; duration: string; audioSlug: string }> = {
-  'primitive-human': {
-    src: '/audio/blog/embracing-the-era-of-ai-en.mp3',
-    duration: '08:45',
-    audioSlug: 'embracing-ai-era',
-  },
-  'sharpened-by-machine': {
-    src: '/audio/blog/Sharpened-by-the-Machine_ AI-and-Human-Development.mp3',
-    duration: '12:15',
-    audioSlug: 'sharpened-by-machine',
-  },
-};
 
 export default function BlogPostHeader({
   title,
@@ -43,6 +32,7 @@ export default function BlogPostHeader({
   tags,
   image,
   slug,
+  narration,
 }: BlogPostHeaderProps) {
   const { locale } = useLanguage();
   const { t } = useTranslations(locale);
@@ -50,25 +40,7 @@ export default function BlogPostHeader({
 
   const displayDate = formatDate(publishedDate, locale);
   const isoDate = toISOString(publishedDate);
-  const audioMeta = slug ? AUDIO_MAP[slug] : undefined;
   const isThisAudioPlaying = Boolean(slug && currentTrack?.id === slug && isPlaying);
-
-  const backLabel =
-    locale === 'fi'
-      ? 'Takaisin kirjoituksiin'
-      : locale === 'ar'
-      ? 'العودة إلى جميع المقالات'
-      : 'Back to all essays';
-
-  const listenLabel =
-    locale === 'fi'
-      ? 'Kuuntele artikkeli minisoittimessa'
-      : locale === 'ar'
-      ? 'استمع إلى السرد الصوتي للمقال'
-      : 'Listen to Audio Narration';
-
-  const pauseLabel =
-    locale === 'fi' ? 'Keskeytä äänentoisto' : locale === 'ar' ? 'إيقاف مؤقت' : 'Pause Narration';
 
   return (
     <header className="mb-10 space-y-6" role="banner">
@@ -78,7 +50,7 @@ export default function BlogPostHeader({
           className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-[var(--muted-foreground)] hover:text-[var(--primary)] transition-colors"
         >
           <Icon name="arrow_back" size="xs" className="rtl-mirror" />
-          <span>{backLabel}</span>
+          <span>{t('blog.back')}</span>
         </Link>
       </nav>
 
@@ -135,7 +107,7 @@ export default function BlogPostHeader({
           )}
         </div>
 
-        {audioMeta && slug && (
+        {narration && slug && (
           <Button
             variant={isThisAudioPlaying ? 'primary' : 'secondary'}
             size="sm"
@@ -143,17 +115,17 @@ export default function BlogPostHeader({
               playTrack({
                 id: slug,
                 title,
-                subtitle: `${author} · Audio Essay`,
-                src: audioMeta.src,
-                slug: audioMeta.audioSlug,
-                durationLabel: audioMeta.duration,
+                subtitle: `${author} · ${t('blog.audioEssay')}`,
+                src: narration.src,
+                slug: narration.slug,
+                durationLabel: narration.duration,
               })
             }
             leftIcon={<Icon name={isThisAudioPlaying ? 'stop' : 'play_arrow'} size="xs" />}
             className="rounded-xl shrink-0"
           >
-            <span>{isThisAudioPlaying ? pauseLabel : listenLabel}</span>
-            <span className="font-mono-tabular type-micro opacity-80">{audioMeta.duration}</span>
+            <span>{isThisAudioPlaying ? t('blog.pauseNarration') : t('blog.listenNarration')}</span>
+            <span className="font-mono-tabular type-micro opacity-80">{narration.duration}</span>
           </Button>
         )}
       </div>

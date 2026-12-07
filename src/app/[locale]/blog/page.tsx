@@ -1,9 +1,9 @@
 import React from 'react';
 import { Metadata } from 'next';
 import ClientBlogPage from '@/components/blog/ClientBlogPage';
-import { posts } from '../../blog/posts/data';
 import Navigation from '@/components/Navigation';
 import { i18n, alternateLanguages, getLocaleConfig } from '@/i18n';
+import { getTranslation } from '@/utils/translations';
 
 // Add the required generateStaticParams function for static site generation
 export function generateStaticParams() {
@@ -17,25 +17,16 @@ const ogImage = `${baseUrl}/images/blog/blog-cover.jpg`;
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const url = `${baseUrl}/${locale}/blog`;
-  
-  const localizedMetadata = {
-    en: {
-      title: 'Blog & Insights | Ali Al-Zuhairi',
-      description: 'Thoughts, learnings, and perspectives on design leadership, product management, and the intersection of creativity and technology.',
-    },    fi: {
-      title: 'Blogi & Näkemykset | Ali Al-Zuhairi',
-      description: 'Ajatuksia, oppimista ja näkökulmia suunnittelujohtajuuteen, tuotehallintaan ja luovuuden ja teknologian risteyskohtaan.',
-    }
-  };
-  
-  const metadata = localizedMetadata[locale as keyof typeof localizedMetadata] || localizedMetadata.en;
-    return {
-    title: metadata.title,
-    description: metadata.description,
+  const title = getTranslation(locale, 'blogPage.metaTitle');
+  const description = getTranslation(locale, 'blogPage.metaDescription');
+
+  return {
+    title,
+    description,
     metadataBase: new URL(baseUrl),
     openGraph: {
-      title: metadata.title,
-      description: metadata.description,
+      title,
+      description,
       type: 'website',
       url: url,
       siteName: 'Ali Al-Zuhairi',
@@ -45,15 +36,15 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
           url: ogImage,
           width: 1200,
           height: 630,
-          alt: metadata.title,
+          alt: title,
           type: 'image/jpeg'
         }
       ]
     },
     twitter: {
       card: 'summary_large_image',
-      title: metadata.title,
-      description: metadata.description,
+      title,
+      description,
       site: '@alialzuhairi',
       creator: '@alialzuhairi',
       images: [ogImage]
@@ -65,13 +56,11 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   };
 }
 
-export default async function BlogPage({ params }: { params: Promise<{ locale: string }> }) {
-  await params; // locale is provided by root layout context
-
+export default function BlogPage() {
   return (
     <>
       <Navigation />
-      <ClientBlogPage posts={posts} />
+      <ClientBlogPage />
     </>
   );
 }

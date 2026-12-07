@@ -23,6 +23,7 @@
     "sections": {
       "prototypes": "Interactive Prototype Applications",
       "portfolio": "Portfolio Case Studies",
+      "writing": "Essays",
       "navigation": "Pages & Studios",
       "actions": "Theme & Language"
     },
@@ -107,7 +108,17 @@
   },
   "blogPage": {
     "title": "Writing & Essays",
-    "description": "Field notes and essays on product ownership, design systems, AI-native UX, and leading multi-disciplinary teams."
+    "description": "Field notes and essays on product ownership, design systems, AI-native UX, and leading multi-disciplinary teams.",
+    "metaTitle": "Blog & Insights | Ali Al-Zuhairi",
+    "metaDescription": "Thoughts, learnings, and perspectives on design leadership, product management, and the intersection of creativity and technology.",
+    "kicker": "ESSAYS & FIELD NOTES",
+    "allTopics": "All Topics",
+    "searchPlaceholder": "Search essays by topic or thesis...",
+    "leadBadge": "LEAD ESSAY",
+    "readEssay": "Read Essay",
+    "listen": "Listen",
+    "pause": "Pause",
+    "empty": "No essays match your current filter."
   },
   "blog": {
     "aria": {
@@ -125,8 +136,30 @@
       "shareAudio": "Share Audio",
       "copyAudioLink": "Copy audio link",
       "audioLinkCopied": "Audio link copied to clipboard!",
-      "downloadAudio": "Download audio file"
-    }
+      "downloadAudio": "Download audio file",
+      "socialShare": "Share this article",
+      "shareButtons": "Share buttons",
+      "shareOn": "Share on",
+      "mobileShareButtons": "Share buttons, mobile",
+      "cardLabel": "Read article: {{title}}. Published on {{date}}. {{readingTime}}. Tags: {{tags}}.",
+      "category": "Category: {{name}}",
+      "tag": "Tag: {{name}}",
+      "publishedOn": "Published on {{date}}",
+      "progress": "Reading progress",
+      "progressAnnounce": "Reading progress {{percent}}%",
+      "progressValue": "{{percent}}% read"
+    },
+    "back": "Back to all essays",
+    "listenNarration": "Listen to Audio Narration",
+    "pauseNarration": "Pause Narration",
+    "audioEssay": "Audio Essay",
+    "readingTime": "{{minutes}} min read",
+    "readingTimeLong": "{{minutes}} min read",
+    "onThisPage": "On This Page",
+    "readingProgress": "Reading Progress",
+    "fallbackNotice": "This essay is shown in its original English version.",
+    "authorBio": "Product Owner and Design Leader in Helsinki — specializing in AI-native UX architecture, design systems, and multi-platform product ecosystems.",
+    "relatedCases": "From Thesis to Product: Explore Related Case Studies"
   },
   "promptsPage": {
     "title": "AI UX & Prompt Lab",
@@ -158,5 +191,34 @@
   },
   "translationBadge": {
     "machineTranslated": "Translated with AI"
+  },
+  "portfolioPage": {
+    "metaTitle": "Portfolio & Live Applications | Ali Al-Zuhairi",
+    "metaDescription": "Explore {{count}} UX design, AI product architecture, and product leadership case studies with live iOS 26, Android 16, and desktop prototypes.",
+    "kicker": "PORTFOLIO & LIVE PRODUCT ECOSYSTEMS",
+    "title": "Selected Work, Systems & Live Applications",
+    "description": "{{count}} published studies spanning multi-platform product ecosystems (iOS 26, Android 16 & Web), regulated product strategy simulators, and AI-native UX workbenches.",
+    "searchPlaceholder": "Search case studies or platforms...",
+    "explore": "Explore Case Study",
+    "tiers": {
+      "all": {
+        "tab": "All Work"
+      },
+      "flagship": {
+        "tab": "Flagship Ecosystems",
+        "heading": "01 · Flagship Multi-Platform Product Ecosystems",
+        "badge": "Flagship"
+      },
+      "strategy": {
+        "tab": "Strategy & Systems",
+        "heading": "02 · Product Strategy, Governance & Design Systems",
+        "badge": "Strategy"
+      },
+      "ai-ux": {
+        "tab": "AI-Native UX & Labs",
+        "heading": "03 · AI-Native UX Series & Interactive Desktop Labs",
+        "badge": "AI UX"
+      }
+    }
   }
 }

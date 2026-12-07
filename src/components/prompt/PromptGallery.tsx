@@ -7,141 +7,10 @@ import { Button, Icon, Input } from '@/design-system';
 import { useLanguage } from '@/context/LanguageContext';
 import { useTranslations } from '@/hooks/useTranslations';
 import { localizePath } from '@/i18n';
+import { PROMPT_CATEGORIES, prompts } from '@/content/prompts';
+import type { PromptBlueprint } from '@/content/schema';
 
-interface PromptBlueprint {
-  id: string;
-  category: 'Product Strategy' | 'Design Systems' | 'Agentic UX' | 'UI Architecture' | 'UX Research';
-  title: string;
-  summary: string;
-  modelFit: string;
-  variables: { key: string; defaultVal: string }[];
-  template: string;
-  expectedArtifact: string;
-}
-
-const PROMPT_BLUEPRINTS: PromptBlueprint[] = [
-  {
-    id: 'rice-compliance-matrix',
-    category: 'Product Strategy',
-    title: 'Regulated SaaS Backlog Trade-Off Synthesizer',
-    summary:
-      'Evaluates competing feature requests against clinical/enterprise compliance risk, tech debt reduction, and ARR impact.',
-    modelFit: 'Claude Opus / Gemini Pro / o3',
-    variables: [
-      { key: 'domain', defaultVal: 'Healthcare SaaS' },
-      { key: 'constraint', defaultVal: 'EU MDR & GDPR audit in 8 weeks' },
-    ],
-    template: `Act as a Principal Product Owner in {{domain}} operating under {{constraint}}.
-
-Evaluate the backlog candidates below across four weighted dimensions:
-1. Regulatory & Patient/User Safety Risk (35%)
-2. Core Workflow Friction Reduction (25%)
-3. Architectural Debt Paydown (20%)
-4. Net Retention / ARR Expansion (20%)
-
-Return:
-- A ranked decision matrix with explicit trade-offs
-- Stakeholder objection-handling talking points for Sales vs. Engineering
-- Clear "What We Are Saying NO To This Quarter" rationale.`,
-    expectedArtifact: 'Ranked Decision Matrix + Executive Alignment Memo',
-  },
-  {
-    id: 'semantic-token-architect',
-    category: 'Design Systems',
-    title: 'Multi-Theme Semantic Token & WCAG 2.2 Auditor',
-    summary:
-      'Generates a 4-tier semantic CSS variable architecture across Light, Dark, and High-Chroma themes with guaranteed AA/AAA contrast.',
-    modelFit: 'Claude Sonnet / Gemini Pro',
-    variables: [
-      { key: 'brandHue', defaultVal: 'Indigo & Emerald' },
-      { key: 'wcagTarget', defaultVal: 'WCAG 2.2 AA (4.5:1 text, 3:1 UI)' },
-    ],
-    template: `Design a zero-ternary semantic CSS custom-property token layer anchored on {{brandHue}} targeting {{wcagTarget}}.
-
-Define four strict surface tiers:
-- --surface-canvas (page ground)
-- --surface-1 (quiet card container)
-- --surface-2 (nested interactive control)
-- --surface-floating (translucent omnibar / sheet)
-
-For every surface tier, output exact foreground, muted-foreground, and border tokens with computed contrast ratios, plus RTL logical property rules.`,
-    expectedArtifact: 'tokens.css Specification + Contrast Verification Table',
-  },
-  {
-    id: 'agentic-autonomy-guardrails',
-    category: 'Agentic UX',
-    title: 'Human-in-the-Loop Autonomy & Reversibility Spec',
-    summary:
-      'Defines confidence thresholds, inline source citations, confirmation gates, and undo choreography for multi-step AI agents.',
-    modelFit: 'Any Frontier Reasoning Model',
-    variables: [
-      { key: 'agentTask', defaultVal: 'Automated Sprint Triage & Stakeholder Nudges' },
-      { key: 'riskTolerance', defaultVal: 'Zero unsanctioned external messages' },
-    ],
-    template: `Architect the human-in-the-loop interaction contract for an AI agent handling: {{agentTask}}.
-Hard guardrail: {{riskTolerance}}.
-
-Specify three progressive autonomy modes:
-1. Suggest Mode (Read-only synthesis + cited sources)
-2. Stage Mode (Drafts payload in preview drawer; requires 1-tap human approval)
-3. Autopilot Mode (Bounded execution with 30-second Undo toast & immutable audit log)
-
-Detail empty, low-confidence, partial-failure, and citation-mismatch UI states.`,
-    expectedArtifact: 'Agent UX State Machine + Trust & Audit UI Spec',
-  },
-  {
-    id: 'dual-os-mobile-spec',
-    category: 'UI Architecture',
-    title: 'iOS 26 Liquid Glass vs. Android 16 M3 Expressive Translator',
-    summary:
-      'Translates a single product user story into authentic platform-native navigation, surface physics, and sheet ergonomics.',
-    modelFit: 'Gemini Pro / Claude Sonnet',
-    variables: [
-      { key: 'featureFlow', defaultVal: 'Real-Time Earnings Call AI Briefing & Price Alert Sheet' },
-      { key: 'density', defaultVal: 'High-density institutional mobile' },
-    ],
-    template: `Translate "{{featureFlow}}" ({{density}}) into native dual-platform UI specifications:
-
-1. iOS 26 Liquid Glass:
-   - Collapsing Large Title -> frosted inline nav bar
-   - Floating bottom capsule tab bar with specular lens highlight
-   - Stacked modal sheet with parent scale-down (0.94) and spring detents
-
-2. Android 16 Material 3 Expressive:
-   - Tonal surface container hierarchy (lowest -> highest, zero muddy blur)
-   - M3 Navigation Bar with 64x32 stadium indicator + contextual Extended FAB
-   - Morphing corner radii on chip selection and spatial spring physics.`,
-    expectedArtifact: 'Side-by-Side Platform Component & Motion Spec',
-  },
-  {
-    id: 'adversarial-research-sparring',
-    category: 'UX Research',
-    title: 'Adversarial Product Thesis & Blind-Spot Interrogator',
-    summary:
-      'Uses AI as a rigorous intellectual adversary to stress-test product hypotheses, usability assumptions, and adoption risks.',
-    modelFit: 'Claude Opus / o3 / Gemini Pro',
-    variables: [
-      { key: 'hypothesis', defaultVal: 'Adding an AI Copilot sidebar will cut analyst research time by 40%' },
-      { key: 'persona', defaultVal: 'Skeptical Senior Portfolio Manager' },
-    ],
-    template: `Do NOT agree with my hypothesis: "{{hypothesis}}".
-
-Adopt the perspective of a {{persona}} under intense time pressure.
-1. Identify the top 4 failure modes where this feature creates cognitive overhead or distrust.
-2. Steel-man a non-AI workflow improvement that could achieve 80% of the value at 20% of the complexity.
-3. Propose 3 falsifiable usability test tasks that would prove or disprove genuine user trust within 10 minutes.`,
-    expectedArtifact: 'Pre-Mortem Risk Brief + Falsifiable Usability Protocol',
-  },
-];
-
-const CATEGORIES = [
-  'All',
-  'Product Strategy',
-  'Design Systems',
-  'Agentic UX',
-  'UI Architecture',
-  'UX Research',
-] as const;
+const CATEGORIES = ['All', ...PROMPT_CATEGORIES] as const;
 
 export default function PromptGallery() {
   const { locale } = useLanguage();
@@ -163,7 +32,7 @@ export default function PromptGallery() {
 
   const filtered = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    return PROMPT_BLUEPRINTS.filter((bp) => {
+    return prompts.filter((bp) => {
       const catOk = selectedCategory === 'All' || bp.category === selectedCategory;
       if (!catOk) return false;
       if (!q) return true;

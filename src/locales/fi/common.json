@@ -23,6 +23,7 @@
     "sections": {
       "prototypes": "Interaktiiviset prototyyppisovellukset",
       "portfolio": "Portfolion tapaustutkimukset",
+      "writing": "Esseet",
       "navigation": "Sivut & Studiot",
       "actions": "Teema & Kieli"
     },
@@ -107,7 +108,17 @@
   },
   "blogPage": {
     "title": "Kirjoitukset & Esseet",
-    "description": "Näkemyksiä ja kenttämuistiinpanoja tuoteomistajuudesta, suunnittelujärjestelmistä, tekoälynatiivista UX:stä ja tiimien johtamisesta."
+    "description": "Näkemyksiä ja kenttämuistiinpanoja tuoteomistajuudesta, suunnittelujärjestelmistä, tekoälynatiivista UX:stä ja tiimien johtamisesta.",
+    "metaTitle": "Blogi & Näkemykset | Ali Al-Zuhairi",
+    "metaDescription": "Ajatuksia, oppimista ja näkökulmia suunnittelujohtajuuteen, tuotehallintaan ja luovuuden ja teknologian risteyskohtaan.",
+    "kicker": "ESSEET & KENTTÄMUISTIINPANOT",
+    "allTopics": "Kaikki aiheet",
+    "searchPlaceholder": "Hae esseitä aiheella tai otsikolla...",
+    "leadBadge": "PÄÄKIRJOITUS",
+    "readEssay": "Lue artikkeli",
+    "listen": "Kuuntele",
+    "pause": "Keskeytä",
+    "empty": "Ei hakua vastaavia artikkeleita."
   },
   "blog": {
     "aria": {
@@ -125,8 +136,30 @@
       "shareAudio": "Jaa äänite",
       "copyAudioLink": "Kopioi äänitteen linkki",
       "audioLinkCopied": "Äänitteen linkki kopioitu leikepöydälle!",
-      "downloadAudio": "Lataa äänitiedosto"
-    }
+      "downloadAudio": "Lataa äänitiedosto",
+      "socialShare": "Jaa tämä artikkeli",
+      "shareButtons": "Jakopainikkeet",
+      "shareOn": "Jaa palvelussa",
+      "mobileShareButtons": "Jakopainikkeet, mobiili",
+      "cardLabel": "Lue artikkeli: {{title}}. Julkaistu {{date}}. {{readingTime}}. Tunnisteet: {{tags}}.",
+      "category": "Luokka: {{name}}",
+      "tag": "Tunniste: {{name}}",
+      "publishedOn": "Julkaistu {{date}}",
+      "progress": "Lukemisen edistyminen",
+      "progressAnnounce": "Lukeminen edennyt {{percent}} %",
+      "progressValue": "{{percent}} % luettu"
+    },
+    "back": "Takaisin kirjoituksiin",
+    "listenNarration": "Kuuntele artikkeli minisoittimessa",
+    "pauseNarration": "Keskeytä äänentoisto",
+    "audioEssay": "Ääniessee",
+    "readingTime": "{{minutes}} min lukuaika",
+    "readingTimeLong": "{{minutes}} min lukuaika",
+    "onThisPage": "Sisällysluettelo",
+    "readingProgress": "Lukutilanne",
+    "fallbackNotice": "Tämä essee näytetään englanninkielisenä alkuperäisversiona.",
+    "authorBio": "Tuoteomistaja ja muotoilujohtaja Helsingissä — erikoistunut AI-natiiviin UX-arkkitehtuuriin, suunnittelujärjestelmiin ja monialustaisiin tuotteisiin.",
+    "relatedCases": "Jatka käytäntöön: Tutustu interaktiivisiin tapaustutkimuksiin"
   },
   "promptsPage": {
     "title": "AI UX & Kehotelaboratorio",
@@ -158,5 +191,34 @@
   },
   "translationBadge": {
     "machineTranslated": "Käännetty tekoälyllä"
+  },
+  "portfolioPage": {
+    "metaTitle": "Portfolio & Interaktiiviset Sovellukset | Ali Al-Zuhairi",
+    "metaDescription": "Tutustu {{count}} UX-suunnittelun, tekoälyarkkitehtuurin ja tuotejohtajuuden tapaustutkimukseen sekä eläviin iOS-, Android- ja työpöytäprototyyppeihin.",
+    "kicker": "PORTFOLIO & INTERAKTIIVISET SOVELLUKSET",
+    "title": "Valitut työt, järjestelmät & live-prototyypit",
+    "description": "{{count}} julkaistua tapaustutkimusta: kolmesta monialustaisesta tuoteekosysteemistä (iOS 26, Android 16 & Web) strategisiin simulaattoreihin ja AI-natiiveihin UX-työkaluihin.",
+    "searchPlaceholder": "Hae projekteja tai alustoja...",
+    "explore": "Avaa tapaustutkimus",
+    "tiers": {
+      "all": {
+        "tab": "Kaikki"
+      },
+      "flagship": {
+        "tab": "Live-ekosysteemit",
+        "heading": "01 · Lippulaivaekosysteemit (iOS 26 · Android 16 · Web)",
+        "badge": "Lippulaiva"
+      },
+      "strategy": {
+        "tab": "Strategia & Järjestelmät",
+        "heading": "02 · Tuotestrategia, Priorisointi & Design Systemit",
+        "badge": "Strategia"
+      },
+      "ai-ux": {
+        "tab": "AI-natiivi UX & Studiot",
+        "heading": "03 · AI-natiivi UX -sarja & Työpöytätyökalut",
+        "badge": "AI-UX"
+      }
+    }
   }
 }

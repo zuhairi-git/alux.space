@@ -2,6 +2,7 @@
 
 import React, { useEffect, useMemo, useState } from 'react';
 import { useLanguage } from '@/context/LanguageContext';
+import { useTranslations } from '@/hooks/useTranslations';
 import Icon from '@/components/ui/Icon';
 
 interface TocItem {
@@ -33,6 +34,7 @@ function extractSections(content: string): TocItem[] {
 
 export default function BlogTableOfContents({ content }: { content: string }) {
   const { locale } = useLanguage();
+  const { t } = useTranslations(locale);
   const sections = useMemo(() => extractSections(content), [content]);
   const [activeId, setActiveId] = useState<string>(sections[0]?.id ?? '');
   const [scrollPct, setScrollPct] = useState(0);
@@ -58,10 +60,8 @@ export default function BlogTableOfContents({ content }: { content: string }) {
 
   if (sections.length === 0) return null;
 
-  const headingLabel =
-    locale === 'fi' ? 'Sisällysluettelo' : locale === 'ar' ? 'فهرس المقال' : 'On This Page';
-  const progressLabel =
-    locale === 'fi' ? 'Lukutilanne' : locale === 'ar' ? 'تقدم القراءة' : 'Reading Progress';
+  const headingLabel = t('blog.onThisPage');
+  const progressLabel = t('blog.readingProgress');
 
   return (
     <aside aria-label={headingLabel} className="sticky top-28 space-y-4">

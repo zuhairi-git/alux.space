@@ -9,6 +9,9 @@ import { useTranslations } from '@/hooks/useTranslations';
 import { i18n, LOCALE_CONFIG, localizePath, type Locale } from '@/i18n';
 import Icon from '@/components/ui/Icon';
 import FocusTrap from '@/components/ui/FocusTrap';
+import { projectPath, prototypes, publishedProjects } from '@/content/portfolio';
+import { postCopy, posts } from '@/content/blog';
+import { localize } from '@/content/schema';
 
 export const OPEN_COMMAND_MENU_EVENT = 'alux:open-command-menu';
 
@@ -20,7 +23,7 @@ export function triggerCommandMenu() {
 
 interface CommandItem {
   id: string;
-  group: 'prototypes' | 'portfolio' | 'navigation' | 'actions';
+  group: 'prototypes' | 'portfolio' | 'writing' | 'navigation' | 'actions';
   title: string;
   subtitle: string;
   icon: string;
@@ -83,189 +86,48 @@ export default function CommandMenu() {
 
   const items = useMemo<CommandItem[]>(() => {
     const list: CommandItem[] = [
-      // Live Prototype Apps
-      {
-        id: 'proto-workflow-portal',
-        group: 'prototypes',
-        title: 'Workflow Collaboration Portal',
-        subtitle: 'Desktop Web Workspace · Copilot, KPIs, Workspaces & Audit Logs',
-        icon: 'laptop_windows',
-        badge: 'Desktop App',
-        keywords: 'workflow admin portal desktop web collaboration copilot table',
-        onSelect: () => navigate('/portfolio/workflow/admin'),
-      },
-      {
-        id: 'proto-workflow-ios',
-        group: 'prototypes',
-        title: 'Workflow Platform — iOS 26',
-        subtitle: 'Liquid Glass Mobile App · Alux Device Studio',
-        icon: 'ios',
-        badge: 'iOS 26',
-        keywords: 'workflow ios iphone liquid glass mobile prototype',
-        onSelect: () => navigate('/mobile/workflow/ios', true),
-      },
-      {
-        id: 'proto-workflow-android',
-        group: 'prototypes',
-        title: 'Workflow Platform — Android 16',
-        subtitle: 'Material 3 Expressive Mobile App · Alux Device Studio',
-        icon: 'android',
-        badge: 'Android 16',
-        keywords: 'workflow android pixel material expressive mobile prototype',
-        onSelect: () => navigate('/mobile/workflow/android', true),
-      },
-      {
-        id: 'proto-market-ios',
-        group: 'prototypes',
-        title: 'AI Market Intelligence — iOS 26',
-        subtitle: 'Financial Terminal, Scrubbable Charts & Cited Copilot',
-        icon: 'candlestick_chart',
-        badge: 'iOS 26',
-        keywords: 'market intelligence finance stocks nvda ios mobile prototype',
-        onSelect: () => navigate('/mobile/market-intelligence/ios', true),
-      },
-      {
-        id: 'proto-market-android',
-        group: 'prototypes',
-        title: 'AI Market Intelligence — Android 16',
-        subtitle: 'Material 3 Expressive Financial Research App',
-        icon: 'insights',
-        badge: 'Android 16',
-        keywords: 'market intelligence finance stocks android mobile prototype',
-        onSelect: () => navigate('/mobile/market-intelligence/android', true),
-      },
-      {
-        id: 'proto-jobs-ios',
-        group: 'prototypes',
-        title: 'Career Coach & Job Seeker — iOS 26',
-        subtitle: 'Explainable Match Scoring & Mock Interview Coach',
-        icon: 'work_history',
-        badge: 'iOS 26',
-        keywords: 'job seeker career coach cv ios mobile prototype',
-        onSelect: () => navigate('/mobile/jobseeking/ios', true),
-      },
-      {
-        id: 'proto-jobs-android',
-        group: 'prototypes',
-        title: 'Career Coach & Job Seeker — Android 16',
-        subtitle: 'Material 3 Expressive Local Job Discovery',
-        icon: 'work',
-        badge: 'Android 16',
-        keywords: 'job seeker career coach android mobile prototype',
-        onSelect: () => navigate('/mobile/jobseeking/android', true),
-      },
+      // Live prototype apps, from the portfolio content
+      ...prototypes.map(
+        ({ project, prototype }): CommandItem => ({
+          id: `proto-${prototype.id}`,
+          group: 'prototypes',
+          title: `${localize(project.title, locale)} — ${prototype.label}`,
+          subtitle: prototype.summary,
+          icon: prototype.icon,
+          badge: prototype.label,
+          keywords: prototype.keywords.join(' '),
+          onSelect: () => navigate(prototype.href, !prototype.localizedRoute),
+        })
+      ),
 
-      // Portfolio Case Studies
-      {
-        id: 'cs-workflow',
-        group: 'portfolio',
-        title: t('portfolio.cases.collaboration'),
-        subtitle: 'Multi-platform AI workspace ecosystem (iOS, Android, Desktop)',
-        icon: 'groups',
-        badge: 'Flagship',
-        keywords: 'workflow collaboration platform case study',
-        onSelect: () => navigate('/portfolio/workflow'),
-      },
-      {
-        id: 'cs-market',
-        group: 'portfolio',
-        title: t('portfolio.cases.marketIntelligence'),
-        subtitle: 'Source-grounded financial AI research experience',
-        icon: 'candlestick_chart',
-        badge: 'Flagship',
-        keywords: 'market intelligence financial enterprise case study',
-        onSelect: () => navigate('/portfolio/market-intelligence'),
-      },
-      {
-        id: 'cs-jobs',
-        group: 'portfolio',
-        title: t('portfolio.cases.jobseeking'),
-        subtitle: 'Explainable job matching & conversational career coaching',
-        icon: 'work_history',
-        badge: 'Flagship',
-        keywords: 'job seeking career coach case study',
-        onSelect: () => navigate('/portfolio/jobseeking'),
-      },
-      {
-        id: 'cs-healthcare',
-        group: 'portfolio',
-        title: t('portfolio.cases.healthcare'),
-        subtitle: 'Backlog trade-off simulator, compliance governance & executive deck',
-        icon: 'verified',
-        badge: 'Strategy + Sim',
-        keywords: 'healthcare prioritization buddy compliance simulator deck',
-        onSelect: () => navigate('/portfolio/healthcare-prioritization'),
-      },
-      {
-        id: 'cs-accessibility',
-        group: 'portfolio',
-        title: t('portfolio.cases.accessibility'),
-        subtitle: 'WCAG 2.2 AA design system governance from the ground up',
-        icon: 'accessibility_new',
-        badge: 'Systems',
-        keywords: 'inclusive accessibility wcag design system',
-        onSelect: () => navigate('/portfolio/accessibility'),
-      },
-      {
-        id: 'cs-game',
-        group: 'portfolio',
-        title: t('portfolio.cases.gameStrategy'),
-        subtitle: 'Player retention telemetry, personas & launch strategy',
-        icon: 'rocket_launch',
-        badge: 'Strategy',
-        keywords: 'game strategy retention telemetry',
-        onSelect: () => navigate('/portfolio/game-strategy'),
-      },
-      {
-        id: 'cs-promptforge',
-        group: 'portfolio',
-        title: t('portfolio.cases.promptforge'),
-        subtitle: 'Interactive desktop Prompt-to-Tokenized-UI studio',
-        icon: 'auto_awesome',
-        badge: 'AI Lab',
-        keywords: 'promptforge studio prompt ui generator',
-        onSelect: () => navigate('/portfolio/promptforge'),
-      },
-      {
-        id: 'cs-axiom',
-        group: 'portfolio',
-        title: t('portfolio.cases.axiom'),
-        subtitle: 'AI-embedded design tokens & automated accessibility inspector',
-        icon: 'token',
-        badge: 'AI Systems',
-        keywords: 'axiom ai design system tokens inspector',
-        onSelect: () => navigate('/portfolio/axiom'),
-      },
-      {
-        id: 'cs-delegate',
-        group: 'portfolio',
-        title: t('portfolio.cases.delegate'),
-        subtitle: 'Human-in-the-loop autonomy & trust tiers for AI agents',
-        icon: 'smart_toy',
-        badge: 'AI UX',
-        keywords: 'delegate agentic workflows autonomy trust',
-        onSelect: () => navigate('/portfolio/delegate'),
-      },
-      {
-        id: 'cs-intelligence',
-        group: 'portfolio',
-        title: t('portfolio.cases.intelligenceByDesign'),
-        subtitle: 'Measuring real product adoption & latency-trust trade-offs in AI',
-        icon: 'insights',
-        badge: 'AI Telemetry',
-        keywords: 'intelligence by design metrics adoption',
-        onSelect: () => navigate('/portfolio/intelligence-by-design'),
-      },
-      {
-        id: 'cs-prompt-ux',
-        group: 'portfolio',
-        title: t('portfolio.cases.promptAsUx'),
-        subtitle: 'Conversational scaffolding, intent repair & structured prompts',
-        icon: 'edit_document',
-        badge: 'AI Essay',
-        keywords: 'prompt as ux conversational ergonomics',
-        onSelect: () => navigate('/portfolio/prompt-as-ux'),
-      },
+      // Case studies, from the portfolio content
+      ...publishedProjects.map(
+        (project): CommandItem => ({
+          id: `cs-${project.slug}`,
+          group: 'portfolio',
+          title: localize(project.title, locale),
+          subtitle: localize(project.summary, locale),
+          icon: project.icon,
+          badge: t(`portfolioPage.tiers.${project.tier}.badge`),
+          keywords: project.keywords.join(' '),
+          onSelect: () => navigate(projectPath(project)),
+        })
+      ),
+
+      // Essays, from the blog content
+      ...posts.map((post): CommandItem => {
+        const copy = postCopy(post, locale);
+        return {
+          id: `post-${post.slug}`,
+          group: 'writing',
+          title: copy.title,
+          subtitle: copy.description,
+          icon: 'article',
+          badge: post.date.slice(0, 4),
+          keywords: post.tags.join(' '),
+          onSelect: () => navigate(`/blog/${post.slug}`),
+        };
+      }),
 
       // Core Pages
       {
@@ -281,7 +143,7 @@ export default function CommandMenu() {
         id: 'nav-portfolio',
         group: 'navigation',
         title: t('nav.portfolio'),
-        subtitle: 'All 11 case studies & interactive product prototypes',
+        subtitle: `All ${publishedProjects.length} case studies & interactive product prototypes`,
         icon: 'work',
         keywords: 'portfolio all projects work',
         onSelect: () => navigate('/portfolio'),
@@ -383,7 +245,7 @@ export default function CommandMenu() {
   }, [query]);
 
   const grouped = useMemo(() => {
-    const order: CommandItem['group'][] = ['prototypes', 'portfolio', 'navigation', 'actions'];
+    const order: CommandItem['group'][] = ['prototypes', 'portfolio', 'writing', 'navigation', 'actions'];
     return order
       .map((group) => ({
         group,

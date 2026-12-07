@@ -4,7 +4,7 @@
  */
 
 import { seoConfig } from './config';
-import { posts } from '../src/app/blog/posts/data';
+import { getPost, postCopy } from '../src/content/blog';
 
 export interface StructuredDataOptions {
   url: string;
@@ -235,10 +235,11 @@ export class StructuredDataGenerator {
     author?: string;
     tags?: string[];
   }): Record<string, any> {
-    const post = posts.find(p => p.slug === options.slug);
+    const post = getPost(options.slug);
     if (!post) return {};
 
-    const content = post.content[options.language as keyof typeof post.content] || post.content.en;
+    const content = postCopy(post, options.language || 'en');
+    const publishedDate = new Date(post.date).toISOString();
 
     return {
       '@context': 'https://schema.org',
@@ -270,16 +271,16 @@ export class StructuredDataGenerator {
           height: 60
         }
       },
-      datePublished: content.publishedDate,
-      dateModified: options.modifiedDate || content.publishedDate,
+      datePublished: publishedDate,
+      dateModified: options.modifiedDate || publishedDate,
       mainEntityOfPage: {
         '@type': 'WebPage',
         '@id': options.url
       },
       articleSection: post.tags?.[0] || 'Technology',
-      keywords: post.tags?.join(', ') || seoConfig.keywords.primary.join(', '),      articleBody: content.content?.substring(0, 500) + '...',
-      wordCount: content.content?.length || 0,
-      timeRequired: content.readTime || 'PT5M',
+      keywords: post.tags?.join(', ') || seoConfig.keywords.primary.join(', '),
+      // ISO 8601 duration, from the post's reading time.
+      timeRequired: `PT${post.readingMinutes}M`,
       inLanguage: options.language || 'en',
       isAccessibleForFree: true,
       url: options.url,
