@@ -231,17 +231,31 @@ module.exports = {
         },
       },
       
-      // Typography
-      fontFamily: {
-        poppins: ['var(--font-poppins)', 'sans-serif'],
-        roboto: ['var(--font-roboto)', 'sans-serif'],
-        tajawal: ['var(--font-tajawal)', 'sans-serif'],
-        'material-symbols': ['var(--material-symbols)', 'sans-serif'],
+      // Breakpoint tiers (REDESIGN_STRATEGY.md §4.1):
+      //   compact  < 640         base styles
+      //   medium   640 – 1023    sm, md
+      //   expanded 1024 – 1439   lg, xl
+      //   wide     >= 1440       2xl
+      // Tailwind's 2xl is 1536 by default; the wide tier starts at 1440.
+      screens: {
+        '2xl': '1440px',
       },
       
-      // Font variations for Material Symbols
-      fontVariationSettings: {
-        'material-default': `'FILL' var(--material-symbols-fill), 'wght' var(--material-symbols-weight), 'GRAD' var(--material-symbols-grade), 'opsz' var(--material-symbols-optical-size)`,
+      // Typography
+      fontFamily: {
+        // Roles. `font-heading` / `font-body` / `font-reading` switch to the
+        // Arabic face under :lang(ar); see src/design-system/tokens.css §3.
+        heading: ['var(--font-heading)'],
+        body: ['var(--font-body)'],
+        reading: ['var(--font-reading)'],
+        // Specific faces, for the rare case a role is wrong.
+        display: ['var(--font-display)'],
+        text: ['var(--font-text)'],
+        arabic: ['var(--font-arabic)'],
+        // Deprecated names from before the typeface change.
+        poppins: ['var(--font-display)'],
+        roboto: ['var(--font-text)'],
+        tajawal: ['var(--font-arabic)'],
       },
       
       // Background gradients used in hero sections and cards
@@ -409,22 +423,6 @@ module.exports = {
     // Custom plugin for theme-specific utilities
     function({ addUtilities, addComponents, theme }) {
       addUtilities({
-        // Material Symbols utilities
-        '.material-symbols': {
-          fontFamily: 'var(--material-symbols)',
-          fontWeight: 'var(--material-symbols-weight)',
-          fontStyle: 'normal',
-          fontSize: '24px',
-          lineHeight: '1',
-          letterSpacing: 'normal',
-          textTransform: 'none',
-          display: 'inline-block',
-          whiteSpace: 'nowrap',
-          wordWrap: 'normal',
-          direction: 'ltr',
-          fontVariationSettings: `'FILL' var(--material-symbols-fill), 'wght' var(--material-symbols-weight), 'GRAD' var(--material-symbols-grade), 'opsz' var(--material-symbols-optical-size)`,
-        },
-        
         // Perspective utilities
         '.perspective-500': { perspective: '500px' },
         '.perspective-1000': { perspective: '1000px' },

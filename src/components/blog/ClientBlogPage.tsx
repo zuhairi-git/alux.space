@@ -121,7 +121,7 @@ export default function ClientBlogPage({ posts }: ClientBlogPageProps) {
         {/* Editorial Masthead */}
         <header className="max-w-3xl space-y-3">
           <p className="editorial-kicker">{ui.kicker}</p>
-          <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight leading-[1.1]">
+          <h1 className="text-4xl sm:text-5xl font-bold tracking-tight leading-[1.1]">
             {t('blogPage.title')}
           </h1>
           <p className="text-base sm:text-lg text-[var(--muted-foreground)] leading-relaxed">
@@ -139,7 +139,7 @@ export default function ClientBlogPage({ posts }: ClientBlogPageProps) {
               className="rounded-xl shrink-0"
             >
               <span>{ui.all}</span>
-              <span className="font-mono-tabular text-[11px] opacity-75">{posts.length}</span>
+              <span className="font-mono-tabular type-micro opacity-75">{posts.length}</span>
             </Button>
             {topTopics.map((topic) => (
               <Button
@@ -187,7 +187,7 @@ export default function ClientBlogPage({ posts }: ClientBlogPageProps) {
               <div className="lg:col-span-6 p-6 sm:p-8 lg:p-10 flex flex-col justify-between gap-6">
                 <div className="space-y-4">
                   <div className="flex flex-wrap items-center gap-2.5">
-                    <span className="editorial-kicker text-[10px] px-2.5 py-1 rounded-md bg-[var(--primary)]/12">
+                    <span className="editorial-kicker px-2.5 py-1 rounded-md bg-[var(--primary)]/12">
                       {ui.leadBadge}
                     </span>
                     <span className="font-mono-tabular text-xs text-[var(--muted-foreground)]">
@@ -244,7 +244,7 @@ export default function ClientBlogPage({ posts }: ClientBlogPageProps) {
                       className="rounded-xl"
                     >
                       <span>{isLeadAudioPlaying ? ui.pauseAudio : ui.listenNow}</span>
-                      <span className="font-mono-tabular text-[11px] opacity-75">
+                      <span className="font-mono-tabular type-micro opacity-75">
                         {audioMeta.duration}
                       </span>
                     </Button>

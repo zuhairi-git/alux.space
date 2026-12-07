@@ -8,7 +8,7 @@ import { useParams } from 'next/navigation';
 import { useLanguage } from '@/context/LanguageContext';
 import { AudioMetadata } from '@/types/audio';
 import Badge from '@/components/ui/Badge';
-import MaterialSymbol from '@/components/ui/MaterialSymbol';
+import Icon from '@/components/ui/Icon';
 
 interface AudioCardProps {
   audio: AudioMetadata;
@@ -59,7 +59,7 @@ const AudioCard: React.FC<AudioCardProps> = ({
               />
               {audio.featured && (
                 <div className="absolute top-1 end-1">
-                  <MaterialSymbol className="text-ds-gold-400 text-sm">star</MaterialSymbol>
+                  <Icon name="star" className="text-ds-gold-400 text-sm" />
                 </div>
               )}
             </div>
@@ -83,7 +83,7 @@ const AudioCard: React.FC<AudioCardProps> = ({
                 {/* Play Icon Visual Indicator */}
                 {showPlayButton && (
                   <div className={`${PLAY_CLS} w-12 h-12 rounded-full`}>
-                    <MaterialSymbol className="text-xl">play_arrow</MaterialSymbol>
+                    <Icon name="play_arrow" className="text-xl" />
                   </div>
                 )}
               </div>
@@ -116,7 +116,7 @@ const AudioCard: React.FC<AudioCardProps> = ({
           {showPlayButton && (
             <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
               <div className={`${PLAY_CLS} w-16 h-16 rounded-full`}>
-                <MaterialSymbol className="text-2xl">play_arrow</MaterialSymbol>
+                <Icon name="play_arrow" className="text-2xl" />
               </div>
             </div>
           )}
@@ -125,7 +125,7 @@ const AudioCard: React.FC<AudioCardProps> = ({
           {audio.featured && (
             <div className="absolute top-3 end-3">
               <Badge variant="glass">
-                <MaterialSymbol className="text-sm leading-none">star</MaterialSymbol>
+                <Icon name="star" className="text-sm leading-none" />
                 Featured
               </Badge>
             </div>
@@ -163,7 +163,7 @@ const AudioCard: React.FC<AudioCardProps> = ({
           {/* Meta Info */}
           <div className="flex items-center justify-between text-sm text-[var(--foreground)] opacity-50">
             <span className="flex items-center gap-1">
-              <MaterialSymbol className="text-sm">calendar_today</MaterialSymbol>
+              <Icon name="calendar_today" className="text-sm" />
               {new Date(audio.publishedDate).toLocaleDateString()}
             </span>
             <Badge variant={langBadgeVariant} size="sm">{langBadgeText}</Badge>

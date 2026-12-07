@@ -72,20 +72,20 @@ export default function Footer() {
             <Link
               href={localizedHref('/')}
               aria-label="Alux home"
-              className="inline-flex items-center gap-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary"
+              className="inline-flex items-center gap-3 max-md:min-h-11 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary"
             >
               <BrandLogo size="md" tone="primary" label="none" />
               <div>
-                <div className="font-bold text-lg tracking-tight text-[var(--foreground)]">
+                <div className="type-h4 text-[var(--foreground)]">
                   Ali Al-Zuhairi
                 </div>
-                <div className="text-xs text-[var(--muted-foreground)]">
+                <div className="type-micro text-[var(--muted-foreground)]">
                   {t('footer.profession')} · {t('footer.location')}
                 </div>
               </div>
             </Link>
 
-            <p className="text-sm leading-relaxed text-[var(--muted-foreground)] max-w-md">
+            <p className="type-body-sm text-[var(--muted-foreground)] max-w-md">
               {t('home.about.quote')}
             </p>
 
@@ -99,7 +99,7 @@ export default function Footer() {
                   trackSocialShare('LinkedIn', 'profile_visit', 'https://www.linkedin.com/in/ali-zuhairi/');
                   trackEvent('social_click', 'footer', 'LinkedIn');
                 }}
-                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl surface-elevated text-xs font-semibold text-[var(--foreground)] hover:border-[var(--primary)]/50 hover:text-[var(--primary)] transition-colors"
+                className="inline-flex items-center gap-2 px-3.5 py-2 max-md:min-h-11 rounded-xl surface-elevated type-micro font-semibold text-[var(--foreground)] hover:border-[var(--primary)]/50 hover:text-[var(--primary)] transition-colors"
               >
                 <Icon name="open_in_new" size="xs" />
                 <span>LinkedIn</span>
@@ -112,7 +112,7 @@ export default function Footer() {
                 className="rounded-xl border border-[var(--border-subtle)]"
               >
                 <span>{t('nav.search')}</span>
-                <kbd className="font-mono-tabular text-[10px] opacity-60">⌘K</kbd>
+                <kbd className="font-mono-tabular type-micro opacity-60">⌘K</kbd>
               </Button>
             </div>
           </div>
@@ -121,13 +121,13 @@ export default function Footer() {
           <div className="md:col-span-3">
             <h4 className="editorial-kicker mb-4">{t('footer.quickLinks')}</h4>
             <nav aria-label={t('footer.aria.quickLinks')}>
-              <ul className="space-y-2.5">
+              <ul className="md:space-y-2.5">
                 {ecosystemLinks.map((link) => (
                   <li key={link.href}>
                     <Link
                       href={localizedHref(link.href)}
                       onClick={() => handleFooterLinkClick(t(link.textKey), link.href)}
-                      className="text-sm text-[var(--muted-foreground)] hover:text-[var(--primary)] transition-colors inline-flex items-center gap-1.5"
+                      className="type-body-sm text-[var(--muted-foreground)] hover:text-[var(--primary)] transition-colors inline-flex items-center gap-1.5 max-md:min-h-11 max-md:min-w-11"
                     >
                       <span>{t(link.textKey)}</span>
                     </Link>
@@ -141,13 +141,13 @@ export default function Footer() {
           <div className="md:col-span-4">
             <h4 className="editorial-kicker mb-4">{t('footer.portfolio')}</h4>
             <nav aria-label={t('footer.aria.portfolioLinks')}>
-              <ul className="space-y-2.5">
+              <ul className="md:space-y-2.5">
                 {flagshipLinks.map((link) => (
                   <li key={link.href}>
                     <Link
                       href={localizedHref(link.href)}
                       onClick={() => handleFooterLinkClick(t(link.textKey), link.href)}
-                      className="text-sm text-[var(--muted-foreground)] hover:text-[var(--primary)] transition-colors inline-flex items-center gap-1.5"
+                      className="type-body-sm text-[var(--muted-foreground)] hover:text-[var(--primary)] transition-colors inline-flex items-center gap-1.5 max-md:min-h-11 max-md:min-w-11"
                     >
                       <span>{t(link.textKey)}</span>
                     </Link>
@@ -159,11 +159,11 @@ export default function Footer() {
         </div>
 
         {/* Bottom Legal & Status Bar */}
-        <div className="pt-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs text-[var(--muted-foreground)]">
+        <div className="pt-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 type-micro text-[var(--muted-foreground)]">
           <div>
             &copy; {currentYear} Ali Al-Zuhairi. {t('footer.copyright')}
           </div>
-          <div className="flex flex-wrap items-center gap-4 font-mono-tabular">
+          <div className="flex flex-wrap items-center gap-4">
             <span>EN · FI · AR (RTL)</span>
             <span>Alux Foundations 2.0</span>
           </div>

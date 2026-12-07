@@ -172,7 +172,7 @@ export default function IntelligenceByDesignClient() {
                   <Icon name={item.icon} size="sm" />
                 </div>
                 <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                  <span className="font-mono-tabular text-3xl font-extrabold text-[var(--primary)]">
+                  <span className="font-mono-tabular text-3xl font-bold text-[var(--primary)]">
                     {item.value}
                   </span>
                   {'illustrative' in item && item.illustrative && (

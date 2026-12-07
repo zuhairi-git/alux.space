@@ -166,7 +166,7 @@ export default function PromptAsUxClient() {
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
               {/* Naive */}
               <div className="rounded-2xl surface-elevated p-5 space-y-3 border border-[var(--color-error-border)]">
-                <div className="editorial-kicker text-[10px] text-[var(--color-error)]">
+                <div className="editorial-kicker text-[var(--color-error)]">
                   UNSTRUCTURED PROMPT
                 </div>
                 <pre className="font-mono-tabular text-xs p-3 rounded-xl bg-[var(--surface-1)] whitespace-pre-wrap">
@@ -179,7 +179,7 @@ export default function PromptAsUxClient() {
 
               {/* UX-Architected */}
               <div className="rounded-2xl surface-elevated p-5 space-y-3 border border-[var(--color-success-border)]">
-                <div className="editorial-kicker text-[10px] text-[var(--color-success)]">
+                <div className="editorial-kicker text-[var(--color-success)]">
                   UX-ARCHITECTED SPECIFICATION
                 </div>
                 <pre className="font-mono-tabular text-xs p-3 rounded-xl bg-[var(--surface-1)] whitespace-pre-wrap leading-relaxed">

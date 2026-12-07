@@ -12,7 +12,7 @@ import CaseStudyHero from './CaseStudyHero';
 import CaseStudySection, { CaseStudyItem } from './CaseStudySection';
 import CaseStudyProgress from './CaseStudyProgress';
 import InteractivePrototypeStage from './InteractivePrototypeStage';
-import MaterialSymbol from '@/components/ui/MaterialSymbol';
+import Icon from '@/components/ui/Icon';
 
 export default function WorkflowClient() {
 
@@ -358,7 +358,7 @@ export default function WorkflowClient() {
                         transition={{ delay: index * 0.1 }}
                       >
                         <div className="flex-shrink-0 h-10 w-10 flex items-center justify-center text-primary bg-primary/10 rounded-full group-hover:bg-primary/15 transition-colors">
-                          <MaterialSymbol className="text-xl">{item.icon}</MaterialSymbol>
+                          <Icon name={item.icon} className="text-xl" />
                         </div>
                         <div>
                           <h4 className="text-base font-medium text-primary mb-1">{item.title}</h4>
@@ -417,13 +417,13 @@ export default function WorkflowClient() {
                           </div>
 
                           <div className="flex items-baseline gap-2 mb-6 pb-6 border-b border-current/[0.06]">
-                            <span className="text-[11px] font-bold uppercase tracking-[0.15em] text-primary/80 flex-shrink-0">{locale === 'fi' ? "Piirteet" : "Traits"}</span>
+                            <span className="type-ui-meta font-bold uppercase tracking-[0.15em] text-primary/80 flex-shrink-0">{locale === 'fi' ? "Piirteet" : "Traits"}</span>
                             <span className="text-sm opacity-60">{persona.traits.join(' · ')}</span>
                           </div>
 
                           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
                             <div className="border-s-2 border-primary/20 ps-4">
-                              <h4 className="text-[11px] font-bold uppercase tracking-[0.15em] text-primary/80 mb-3">{locale === 'fi' ? "Tarpeet" : "Needs"}</h4>
+                              <h4 className="type-ui-meta font-bold uppercase tracking-[0.15em] text-primary/80 mb-3">{locale === 'fi' ? "Tarpeet" : "Needs"}</h4>
                               <ul className="space-y-1.5">
                                 {persona.needs.map((need, i) => (
                                   <li key={i} className="text-sm leading-relaxed opacity-70">{need}</li>
@@ -432,7 +432,7 @@ export default function WorkflowClient() {
                             </div>
 
                             <div className="border-s-2 border-primary/20 ps-4">
-                              <h4 className="text-[11px] font-bold uppercase tracking-[0.15em] text-primary/80 mb-3">{locale === 'fi' ? "Tavoitteet" : "Goals"}</h4>
+                              <h4 className="type-ui-meta font-bold uppercase tracking-[0.15em] text-primary/80 mb-3">{locale === 'fi' ? "Tavoitteet" : "Goals"}</h4>
                               <ul className="space-y-1.5">
                                 {persona.goals.map((goal, i) => (
                                   <li key={i} className="text-sm leading-relaxed opacity-70">{goal}</li>
@@ -441,7 +441,7 @@ export default function WorkflowClient() {
                             </div>
 
                             <div className="border-s-2 border-primary/20 ps-4">
-                              <h4 className="text-[11px] font-bold uppercase tracking-[0.15em] text-primary/80 mb-3">{locale === 'fi' ? "Kipupisteet" : "Pain Points"}</h4>
+                              <h4 className="type-ui-meta font-bold uppercase tracking-[0.15em] text-primary/80 mb-3">{locale === 'fi' ? "Kipupisteet" : "Pain Points"}</h4>
                               <ul className="space-y-1.5">
                                 {persona.painPoints.map((point, i) => (
                                   <li key={i} className="text-sm leading-relaxed opacity-70">{point}</li>
@@ -492,7 +492,7 @@ export default function WorkflowClient() {
                         transition={{ delay: index * 0.08 }}
                       >
                         <div className="flex-shrink-0 h-10 w-10 flex items-center justify-center text-primary bg-primary/10 rounded-full group-hover:bg-primary/15 transition-colors">
-                          <MaterialSymbol className="text-xl">{req.icon}</MaterialSymbol>
+                          <Icon name={req.icon} className="text-xl" />
                         </div>
                         <div>
                           <h4 className="text-base font-semibold text-primary mb-1">{req.title}</h4>
@@ -535,7 +535,7 @@ export default function WorkflowClient() {
                           className="theme-card-flex p-3 rounded-lg flex items-center gap-3 hover:border-primary/20 transition-colors"
                         >
                           <div className="h-8 w-8 flex items-center justify-center text-primary bg-primary/10 rounded-full flex-shrink-0">
-                            <MaterialSymbol className="text-base">{focus.icon}</MaterialSymbol>
+                            <Icon name={focus.icon} className="text-base" />
                           </div>
                           <span className="opacity-80 text-sm">{focus.area}</span>
                         </div>
@@ -584,7 +584,7 @@ export default function WorkflowClient() {
                   >
                     <div className="flex items-start gap-4">
                       <div className="flex-shrink-0 h-10 w-10 flex items-center justify-center text-primary bg-primary/10 rounded-full">
-                        <MaterialSymbol className="text-xl">{item.icon}</MaterialSymbol>
+                        <Icon name={item.icon} className="text-xl" />
                       </div>
                       <div className="flex-grow">
                         <h3 className="text-base font-semibold text-primary mb-1">{item.title}</h3>

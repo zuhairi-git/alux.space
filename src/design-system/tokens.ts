@@ -253,10 +253,14 @@ export const semantic = {
 // ─── Typography ─────────────────────────────────────────────
 
 export const fontFamily = {
-  poppins:  'var(--font-poppins)',
-  roboto:   'var(--font-roboto)',
-  tajawal:  'var(--font-tajawal)',
+  // Roles: these switch to the Arabic face under :lang(ar).
+  heading:  'var(--font-heading)',
+  body:     'var(--font-body)',
+  reading:  'var(--font-reading)',
+  kicker:   'var(--font-kicker)',
+  // Specific faces.
   display:  'var(--font-display)',
+  text:     'var(--font-text)',
   sans:     'var(--font-sans)',
   arabic:   'var(--font-arabic)',
   mono:     'var(--font-mono)',

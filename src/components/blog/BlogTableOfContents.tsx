@@ -67,8 +67,8 @@ export default function BlogTableOfContents({ content }: { content: string }) {
     <aside aria-label={headingLabel} className="sticky top-28 space-y-4">
       <div className="surface-panel rounded-2xl p-5">
         <div className="flex items-center justify-between gap-2 mb-3">
-          <span className="editorial-kicker text-[10px]">{headingLabel}</span>
-          <span className="font-mono-tabular text-[11px] text-[var(--muted-foreground)]">
+          <span className="editorial-kicker">{headingLabel}</span>
+          <span className="font-mono-tabular type-micro text-[var(--muted-foreground)]">
             {scrollPct}%
           </span>
         </div>
@@ -98,7 +98,7 @@ export default function BlogTableOfContents({ content }: { content: string }) {
                         : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--foreground)]/5'
                     }`}
                   >
-                    <span className="font-mono-tabular text-[10px] mt-0.5 opacity-70">
+                    <span className="font-mono-tabular type-micro mt-0.5 opacity-70">
                       0{sec.index}
                     </span>
                     <span className="leading-snug">{sec.title}</span>
@@ -109,7 +109,7 @@ export default function BlogTableOfContents({ content }: { content: string }) {
           </ul>
         </nav>
 
-        <div className="mt-4 pt-3 border-t border-[var(--border-subtle)] flex items-center gap-2 text-[11px] text-[var(--muted-foreground)]">
+        <div className="mt-4 pt-3 border-t border-[var(--border-subtle)] flex items-center gap-2 type-micro text-[var(--muted-foreground)]">
           <Icon name="auto_stories" size="xs" tone="primary" />
           <span>{sections.length} chapters</span>
         </div>

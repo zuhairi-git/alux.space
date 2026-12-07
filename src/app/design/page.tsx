@@ -38,7 +38,7 @@ import {
   motionDistance,
 } from '@/design-system';
 import type { ComponentEntry } from '@/design-system';
-import MaterialSymbol from '@/components/ui/MaterialSymbol';
+
 import AnimatedSection from '@/components/AnimatedSection';
 import CodeSnippet from '@/components/CodeSnippet';
 import PodcastPlayer from '@/components/PodcastPlayer';
@@ -358,7 +358,7 @@ function CopyButton({ text }: { text: string }) {
   return (
     <button
       onClick={handleCopy}
-      className="text-[10px] opacity-0 group-hover:opacity-60 hover:!opacity-100 transition-opacity font-mono cursor-pointer"
+      className="type-ui-meta opacity-0 group-hover:opacity-60 hover:!opacity-100 transition-opacity font-mono cursor-pointer"
       title={`Copy ${text}`}
     >
       {copied ? '?' : 'copy'}
@@ -375,8 +375,8 @@ function Swatch({ cssVar, label, description }: { cssVar: string; label: string;
         className="w-12 h-12 rounded-lg border border-[var(--card-border)] shadow-sm"
         style={{ backgroundColor: `var(${cssVar})` }}
       />
-      <span className="text-[10px] text-center opacity-70 leading-tight">{label}</span>
-      {description && <span className="text-[9px] text-center opacity-40 leading-tight -mt-0.5">{description}</span>}
+      <span className="type-ui-meta text-center opacity-70 leading-tight">{label}</span>
+      {description && <span className="type-ui-meta text-center opacity-40 leading-tight -mt-0.5">{description}</span>}
       <CopyButton text={cssVar} />
     </div>
   );
@@ -389,7 +389,7 @@ function ShadowSwatch({ cssVar, label }: { cssVar: string; label: string }) {
         className="w-16 h-16 rounded-lg bg-[var(--card-from-bg)] border border-[var(--card-border)]"
         style={{ boxShadow: `var(${cssVar})` }}
       />
-      <span className="text-[10px] text-center opacity-70">{label}</span>
+      <span className="type-ui-meta text-center opacity-70">{label}</span>
       <CopyButton text={cssVar} />
     </div>
   );
@@ -415,7 +415,7 @@ function RadiusSwatch({ cssVar, label }: { cssVar: string; label: string }) {
         className="w-14 h-14 border-2 border-primary/50 bg-primary/10"
         style={{ borderRadius: `var(${cssVar})` }}
       />
-      <span className="text-[10px] text-center opacity-70">{label}</span>
+      <span className="type-ui-meta text-center opacity-70">{label}</span>
       <CopyButton text={cssVar} />
     </div>
   );
@@ -461,7 +461,7 @@ function ComponentCard({ entry }: { entry: ComponentEntry }) {
           <h4 className="font-semibold text-base">{entry.name}</h4>
           <span className="text-xs opacity-50 font-mono">{entry.path}</span>
         </div>
-        <MaterialSymbol className="text-sm opacity-40">{open ? 'expand_less' : 'expand_more'}</MaterialSymbol>
+        <Icon name={open ? 'expand_less' : 'expand_more'} className="text-sm opacity-40" />
       </button>
 
       {open && (
@@ -470,7 +470,7 @@ function ComponentCard({ entry }: { entry: ComponentEntry }) {
           {entry.variants.length > 0 && (
             <div className="flex flex-wrap gap-1.5">
               {entry.variants.map(v => (
-                <span key={v} className="px-2 py-0.5 text-[11px] font-mono rounded-full bg-primary/10 text-primary">
+                <span key={v} className="px-2 py-0.5 type-ui-meta font-mono rounded-full bg-primary/10 text-primary">
                   {v}
                 </span>
               ))}
@@ -486,7 +486,7 @@ function ComponentCard({ entry }: { entry: ComponentEntry }) {
               <span className="text-xs font-medium opacity-60">Tokens:</span>
               <div className="flex flex-wrap gap-1 mt-1">
                 {entry.tokens.map(t => (
-                  <code key={t} className="text-[10px] px-1.5 py-0.5 rounded bg-foreground/8 font-mono">{t}</code>
+                  <code key={t} className="type-ui-meta px-1.5 py-0.5 rounded bg-foreground/8 font-mono">{t}</code>
                 ))}
               </div>
             </div>
@@ -517,12 +517,12 @@ function DemoSection({ children, code, language = 'tsx' }: { children: React.Rea
         {children}
       </div>
       <div className="flex items-center justify-between px-4 py-2 border-t border-[var(--card-border)] bg-foreground/[0.025]">
-        <span className="text-[10px] font-mono uppercase tracking-widest opacity-30">Preview</span>
+        <span className="type-ui-meta font-mono uppercase tracking-widest opacity-30">Preview</span>
         <button
           onClick={() => setShowCode(!showCode)}
           className="inline-flex items-center gap-1.5 text-xs font-medium text-primary opacity-70 hover:opacity-100 transition-opacity cursor-pointer"
         >
-          <MaterialSymbol className="text-sm">{showCode ? 'visibility_off' : 'code'}</MaterialSymbol>
+          <Icon name={showCode ? 'visibility_off' : 'code'} className="text-sm" />
           {showCode ? 'Hide code' : 'View code'}
         </button>
       </div>
@@ -587,7 +587,7 @@ function StateBadgesShowcase() {
               <td className="py-3 px-4 text-center">
                 <Badge variant={s.key} dot>{s.dotLabel}</Badge>
               </td>
-              <td className="py-3 ps-4 opacity-35 font-mono text-[10px]">--color-{s.key}-*</td>
+              <td className="py-3 ps-4 opacity-35 font-mono type-ui-meta">--color-{s.key}-*</td>
             </tr>
           ))}
         </tbody>
@@ -659,24 +659,24 @@ function ColorsSection() {
                   <div className="flex items-center gap-2 min-w-0">
                     <div className="w-7 h-7 shrink-0 rounded-md" style={{ background: `var(--color-${state}-bg)` }} />
                     <div className="min-w-0">
-                      <div className="font-mono text-[10px] opacity-50 truncate">--color-{state}-bg</div>
-                      <div className="font-mono text-[10px] truncate" style={{ color: `var(--color-${state})` }}>--color-{state}</div>
+                      <div className="font-mono type-ui-meta opacity-50 truncate">--color-{state}-bg</div>
+                      <div className="font-mono type-ui-meta truncate" style={{ color: `var(--color-${state})` }}>--color-{state}</div>
                     </div>
                   </div>
                   {/* Outline */}
                   <div className="flex items-center gap-2 min-w-0">
                     <div className="w-7 h-7 shrink-0 rounded-md" style={{ border: `2px solid var(--color-${state}-border)` }} />
                     <div className="min-w-0">
-                      <div className="font-mono text-[10px] opacity-50 truncate">--color-{state}-border</div>
-                      <div className="font-mono text-[10px] truncate" style={{ color: `var(--color-${state})` }}>--color-{state}</div>
+                      <div className="font-mono type-ui-meta opacity-50 truncate">--color-{state}-border</div>
+                      <div className="font-mono type-ui-meta truncate" style={{ color: `var(--color-${state})` }}>--color-{state}</div>
                     </div>
                   </div>
                   {/* Soft */}
                   <div className="flex items-center gap-2 min-w-0">
                     <div className="w-7 h-7 shrink-0 rounded-md" style={{ background: `var(--color-${state}-soft-bg)` }} />
                     <div className="min-w-0">
-                      <div className="font-mono text-[10px] opacity-50 truncate">--color-{state}-soft-bg</div>
-                      <div className="font-mono text-[10px] truncate" style={{ color: `var(--color-${state}-soft)` }}>--color-{state}-soft</div>
+                      <div className="font-mono type-ui-meta opacity-50 truncate">--color-{state}-soft-bg</div>
+                      <div className="font-mono type-ui-meta truncate" style={{ color: `var(--color-${state}-soft)` }}>--color-{state}-soft</div>
                     </div>
                   </div>
                 </div>
@@ -707,7 +707,7 @@ function TonalPaletteStrip({ role, label, description }: { role: string; label: 
           >
             {/* Tone number — always shown */}
             <span
-              className="text-[8px] font-mono leading-none select-none"
+              className="type-ui-meta font-mono leading-none select-none"
               style={{ color: tone <= 50 ? 'rgba(255,255,255,0.7)' : 'rgba(0,0,0,0.5)' }}
             >
               {tone}
@@ -715,7 +715,7 @@ function TonalPaletteStrip({ role, label, description }: { role: string; label: 
             {/* "40" default marker */}
             {tone === 40 && (
               <span
-                className="absolute top-1 start-0 end-0 text-center text-[7px] font-bold uppercase tracking-widest leading-none select-none"
+                className="absolute top-1 start-0 end-0 text-center type-ui-meta font-bold uppercase tracking-widest leading-none select-none"
                 style={{ color: 'rgba(255,255,255,0.55)' }}
               >
                 default
@@ -724,7 +724,7 @@ function TonalPaletteStrip({ role, label, description }: { role: string; label: 
             {/* Copyable token on hover */}
             <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
               <span
-                className="text-[9px] font-mono px-1 py-0.5 rounded"
+                className="type-ui-meta font-mono px-1 py-0.5 rounded"
                 style={{
                   background: tone <= 50 ? 'rgba(255,255,255,0.15)' : 'rgba(0,0,0,0.12)',
                   color: tone <= 50 ? '#ffffff' : '#000000', // eslint-disable-line design-system/no-hardcoded-colors -- swatch contrast
@@ -737,7 +737,7 @@ function TonalPaletteStrip({ role, label, description }: { role: string; label: 
         ))}
       </div>
       {/* Token name hint */}
-      <p className="text-[10px] font-mono text-[var(--primary)] opacity-60">
+      <p className="type-ui-meta font-mono text-[var(--primary)] opacity-60">
         --palette-{role}-40 (per-theme overridden in tokens.css)
       </p>
     </div>
@@ -1029,8 +1029,8 @@ function TextColorsSection() {
               </div>
               {/* Token info strip */}
               <div className="px-4 py-3 bg-[var(--card-from-bg)] border-t border-[var(--card-border)]">
-                <code className="text-[11px] font-mono text-[var(--primary)] opacity-80 block">{t.token}</code>
-                <span className="text-[10px] opacity-40 font-mono block mt-0.5">{t.tailwind}</span>
+                <code className="type-ui-meta font-mono text-[var(--primary)] opacity-80 block">{t.token}</code>
+                <span className="type-ui-meta opacity-40 font-mono block mt-0.5">{t.tailwind}</span>
               </div>
             </div>
           ))}
@@ -1144,7 +1144,7 @@ function TextSection() {
   return (
     <div className="space-y-6">
       <p className="text-sm opacity-60">
-        All 10 typography variants from the <code className="text-xs opacity-80">Text</code> component.
+        The original ten variants of the <code className="text-xs opacity-80">Text</code> component.
         Each renders the semantic HTML tag for its scale by default.
       </p>
       <div className="space-y-4">
@@ -1221,7 +1221,7 @@ function MotionSection() {
           <div key={item.name} className="theme-card-flex p-4 rounded-xl group">
             <span className="mb-1 text-xs font-mono opacity-60">{item.name}</span>
             <span className="text-sm font-medium">{item.value}</span>
-            <span className="mt-2 text-[11px] font-mono opacity-45">{item.token}</span>
+            <span className="mt-2 type-ui-meta font-mono opacity-45">{item.token}</span>
           </div>
         ))}
       </div>
@@ -1266,13 +1266,13 @@ function GradientsSection() {
             {g.foreground ? (
               <div className="absolute inset-0 flex items-end justify-between p-3" style={{ color: g.foreground }}>
                 <span className="text-sm font-semibold">Readable cosmic text</span>
-                <span className="text-[11px] font-mono opacity-80">{g.foregroundToken}</span>
+                <span className="type-ui-meta font-mono opacity-80">{g.foregroundToken}</span>
               </div>
             ) : null}
           </div>
           <span className="text-xs font-medium opacity-60">{g.label}</span>
-          <span className="text-[11px] font-mono opacity-45 text-center">{g.token}</span>
-          {g.note ? <span className="text-[11px] leading-5 opacity-55 text-center">{g.note}</span> : null}
+          <span className="type-ui-meta font-mono opacity-45 text-center">{g.token}</span>
+          {g.note ? <span className="type-ui-meta leading-5 opacity-55 text-center">{g.note}</span> : null}
         </div>
       ))}
     </div>
@@ -1531,7 +1531,7 @@ function ButtonsSection() {
           <div className="grid gap-3 sm:grid-cols-3">
             {iconButtonSizes.map(size => (
               <div key={size} className="rounded-xl border border-[var(--card-border)] bg-[var(--card-from-bg)] p-4">
-                <div className="mb-3 text-[11px] font-mono opacity-50">size=&quot;{size}&quot;</div>
+                <div className="mb-3 type-ui-meta font-mono opacity-50">size=&quot;{size}&quot;</div>
                 <div className="flex flex-wrap items-center gap-3">
                   <Button variant="icon" size={size} aria-label="Close">
                     <ButtonIcon name="close" buttonSize={size} emphasis="icon-only" />
@@ -1559,7 +1559,7 @@ function ButtonsSection() {
             <Button variant="secondary" size="md">Medium</Button>
             <Button variant="secondary" size="lg">Large</Button>
           </div>
-          <p className="text-[11px] opacity-40 mt-2">Inline button icons follow <span className="font-mono">--btn-content-icon-size-*</span>; icon-only buttons follow <span className="font-mono">--btn-icon-only-icon-size-*</span>.</p>
+          <p className="type-ui-meta opacity-40 mt-2">Inline button icons follow <span className="font-mono">--btn-content-icon-size-*</span>; icon-only buttons follow <span className="font-mono">--btn-icon-only-icon-size-*</span>.</p>
         </div>
         <Divider />
         {/* On-image */}
@@ -1581,7 +1581,7 @@ function ButtonsSection() {
               </Button>
             </div>
           </div>
-          <p className="text-[11px] opacity-40 mt-2">Glass and overlay continue to handle text buttons. Icon-only buttons can use the same DS overlay tokens without raw color values.</p>
+          <p className="type-ui-meta opacity-40 mt-2">Glass and overlay continue to handle text buttons. Icon-only buttons can use the same DS overlay tokens without raw color values.</p>
         </div>
         <Divider />
         {/* States */}
@@ -1589,7 +1589,7 @@ function ButtonsSection() {
           <h4 className="text-xs font-medium opacity-50 uppercase tracking-wider mb-3">States</h4>
           <div className="space-y-3">
             <div>
-              <p className="text-[11px] opacity-40 mb-2">Loading — active state, full opacity</p>
+              <p className="type-ui-meta opacity-40 mb-2">Loading — active state, full opacity</p>
               <div className="flex flex-wrap gap-3">
                 <Button loading>Saving…</Button>
                 <Button variant="secondary" loading>Loading…</Button>
@@ -1598,7 +1598,7 @@ function ButtonsSection() {
               </div>
             </div>
             <div>
-              <p className="text-[11px] opacity-40 mb-2">Disabled — inactive state, dimmed</p>
+              <p className="type-ui-meta opacity-40 mb-2">Disabled — inactive state, dimmed</p>
               <div className="flex flex-wrap gap-3">
                 <Button disabled>Disabled</Button>
                 <Button variant="secondary" disabled>Disabled</Button>
@@ -1718,7 +1718,7 @@ function BadgesSection() {
             boxShadow: '0 0 14px var(--color-success-bg)',
           }}
         >
-          <MaterialSymbol className="!text-[11px]">verified</MaterialSymbol>
+          <Icon name="verified" className="!text-xs" />
           Accomplished
         </span>
         {/* In Progress */}
@@ -1745,7 +1745,7 @@ function BadgesSection() {
             borderColor: 'var(--color-info-border)',
           }}
         >
-          <MaterialSymbol className="!text-[11px]">schedule</MaterialSymbol>
+          <Icon name="schedule" className="!text-xs" />
           Coming Soon
         </span>
       </div>
@@ -1768,13 +1768,13 @@ function InputsSection() {
         <Input
           label="Search"
           placeholder="Search..."
-          leftIcon={<MaterialSymbol className="text-[18px]">search</MaterialSymbol>}
+          leftIcon={<Icon name="search" className="text-[length:var(--icon-size-md)]" />}
         />
         <Input
           label="Password"
           type="password"
           placeholder="Enter password"
-          rightIcon={<MaterialSymbol className="text-[18px]">visibility</MaterialSymbol>}
+          rightIcon={<Icon name="visibility" className="text-[length:var(--icon-size-md)]" />}
         />
         <Input
           label="Name"
@@ -1901,7 +1901,7 @@ function LogoSection() {
           <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-4">
             {sizeLabelPairs.map(({ size, label }) => (
               <div key={`${size}-${label}`} className="rounded-xl border border-[var(--card-border)] bg-[var(--card-from-bg)] p-5">
-                <div className="text-[11px] font-mono opacity-45">size=&quot;{size}&quot; label=&quot;{label}&quot;</div>
+                <div className="type-ui-meta font-mono opacity-45">size=&quot;{size}&quot; label=&quot;{label}&quot;</div>
                 <div className="mt-2 text-xs opacity-55">{label === 'none' ? 'Mark only' : 'Brand lockup'}</div>
                 <div className="mt-6 flex min-h-24 items-center">
                   <BrandLogo size={size} tone="primary" label={label} />
@@ -1914,7 +1914,7 @@ function LogoSection() {
         <div>
           <h4 className="text-xs font-medium opacity-50 uppercase tracking-wider mb-3">Signature Variant</h4>
           <div className="rounded-xl border border-[var(--card-border)] bg-[var(--card-from-bg)] p-5 sm:p-6">
-            <div className="text-[11px] font-mono opacity-45">size=&quot;xl&quot; label=&quot;signature&quot;</div>
+            <div className="type-ui-meta font-mono opacity-45">size=&quot;xl&quot; label=&quot;signature&quot;</div>
             <div className="mt-2 text-xs opacity-55">Extended authored lockup for personal identity placements.</div>
             <div className="mt-6 flex min-h-24 items-center">
               <BrandLogo size="xl" tone="primary" label="signature" />
@@ -1926,15 +1926,15 @@ function LogoSection() {
           <h4 className="text-xs font-medium opacity-50 uppercase tracking-wider mb-3">Theme-Resolved Tones</h4>
           <div className="grid gap-3 md:grid-cols-3">
             <div className="rounded-xl border border-[var(--card-border)] bg-[var(--card-from-bg)] p-5">
-              <div className="text-[11px] font-mono opacity-45 mb-4">tone=&quot;primary&quot;</div>
+              <div className="type-ui-meta font-mono opacity-45 mb-4">tone=&quot;primary&quot;</div>
               <BrandLogo size="lg" tone="primary" label="brand" />
             </div>
             <div className="rounded-xl border border-[var(--card-border)] bg-[var(--card-from-bg)] p-5">
-              <div className="text-[11px] font-mono opacity-45 mb-4">tone=&quot;accent&quot;</div>
+              <div className="type-ui-meta font-mono opacity-45 mb-4">tone=&quot;accent&quot;</div>
               <BrandLogo size="lg" tone="accent" label="brand" />
             </div>
             <div className="rounded-xl border border-[var(--card-border)] bg-[var(--card-from-bg)] p-5">
-              <div className="text-[11px] font-mono opacity-45 mb-4">tone=&quot;foreground&quot;</div>
+              <div className="type-ui-meta font-mono opacity-45 mb-4">tone=&quot;foreground&quot;</div>
               <BrandLogo size="lg" tone="foreground" label="brand" />
             </div>
           </div>
@@ -2141,7 +2141,7 @@ function CardsTimelineSection() {
                       surfaceTone="primary"
                       className="shadow-[0_18px_34px_-24px_color-mix(in_srgb,var(--primary)_70%,transparent)]"
                     />
-                    <span className="rounded-full border border-[color:color-mix(in_srgb,var(--primary)_20%,var(--card-border))] bg-[color:color-mix(in_srgb,var(--primary)_9%,transparent)] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--primary)]">
+                    <span className="rounded-full border border-[color:color-mix(in_srgb,var(--primary)_20%,var(--card-border))] bg-[color:color-mix(in_srgb,var(--primary)_9%,transparent)] px-2 py-0.5 type-ui-meta font-semibold uppercase tracking-[0.18em] text-[var(--primary)]">
                       {phase.step}
                     </span>
                   </div>
@@ -2153,7 +2153,7 @@ function CardsTimelineSection() {
                         surfaceTone="primary"
                         className="shadow-[0_16px_28px_-24px_color-mix(in_srgb,var(--primary)_70%,transparent)]"
                       />
-                      <span className="rounded-full border border-[color:color-mix(in_srgb,var(--primary)_20%,var(--card-border))] bg-[color:color-mix(in_srgb,var(--primary)_9%,transparent)] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--primary)]">
+                      <span className="rounded-full border border-[color:color-mix(in_srgb,var(--primary)_20%,var(--card-border))] bg-[color:color-mix(in_srgb,var(--primary)_9%,transparent)] px-2 py-0.5 type-ui-meta font-semibold uppercase tracking-[0.18em] text-[var(--primary)]">
                         {phase.step}
                       </span>
                     </div>
@@ -2311,20 +2311,18 @@ function CardsContentSection() {
               href={item.href}
               className="theme-card-flex p-5 rounded-xl hover:border-primary/40 transition-colors group"
             >
-              <MaterialSymbol className="text-2xl text-primary/60 group-hover:text-primary mb-3 block">
-                {item.icon}
-              </MaterialSymbol>
+              <Icon name={item.icon} className="text-2xl text-primary/60 group-hover:text-primary mb-3 block" />
               <h4 className="font-semibold text-sm font-mono mb-1">{item.label}</h4>
               <p className="text-xs opacity-60 leading-relaxed mb-3">{item.desc}</p>
-              <code className="text-[10px] px-1.5 py-0.5 rounded bg-foreground/8 font-mono block truncate opacity-70 mb-1">
+              <code className="type-ui-meta px-1.5 py-0.5 rounded bg-foreground/8 font-mono block truncate opacity-70 mb-1">
                 {item.importLine}
               </code>
-              <code className="text-[10px] px-1.5 py-0.5 rounded bg-primary/10 text-primary font-mono block truncate">
+              <code className="type-ui-meta px-1.5 py-0.5 rounded bg-primary/10 text-primary font-mono block truncate">
                 {item.prop}
               </code>
               <span className="text-xs text-primary mt-3 flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
                 View live examples{' '}
-                <MaterialSymbol className="text-sm">arrow_forward</MaterialSymbol>
+                <Icon name="arrow_forward" className="text-sm" />
               </span>
             </a>
           ))}
@@ -3132,7 +3130,7 @@ function ContributingSection() {
       {steps.map(step => (
         <div key={step.title} className="theme-card-flex p-5 rounded-xl">
           <div className="flex items-center gap-2 mb-3">
-            <MaterialSymbol className="text-primary text-xl">{step.icon}</MaterialSymbol>
+            <Icon name={step.icon} className="text-primary text-xl" />
             <h4 className="text-sm font-semibold">{step.title}</h4>
           </div>
           <ol className="list-decimal list-inside space-y-1 text-sm opacity-70">
@@ -3149,7 +3147,7 @@ function LintRulesSection() {
     <div className="space-y-4">
       <div className="theme-card-flex p-5 rounded-xl space-y-3">
         <div className="flex items-center gap-2">
-          <MaterialSymbol className="text-primary">rule</MaterialSymbol>
+          <Icon name="rule" className="text-primary" />
           <h4 className="text-sm font-semibold">design-system/no-hardcoded-colors</h4>
         </div>
         <div className="grid grid-cols-2 gap-4 text-sm">
@@ -3188,7 +3186,7 @@ function LintRulesSection() {
             'Build passes: npm run build',
           ].map(item => (
             <li key={item} className="flex items-start gap-2">
-              <MaterialSymbol className="text-[16px] text-primary mt-0.5">check_box_outline_blank</MaterialSymbol>
+              <Icon name="check_box_outline_blank" className="text-[length:var(--icon-size-sm)] text-primary mt-0.5" />
               <span className="opacity-70">{item}</span>
             </li>
           ))}
@@ -3235,7 +3233,7 @@ function BackgroundPreviewToggle({
         }`}
         aria-pressed={mode === 'theme'}
       >
-        <MaterialSymbol className="text-sm">palette</MaterialSymbol>
+        <Icon name="palette" className="text-sm" />
         Theme BG
       </button>
       <button
@@ -3247,7 +3245,7 @@ function BackgroundPreviewToggle({
         }`}
         aria-pressed={mode === 'image'}
       >
-        <MaterialSymbol className="text-sm">image</MaterialSymbol>
+        <Icon name="image" className="text-sm" />
         Image BG
       </button>
     </div>
@@ -3430,9 +3428,7 @@ function OverviewGrid() {
                 className="theme-card-flex p-4 rounded-xl flex flex-col items-center gap-2 text-center
                            hover:border-primary/40 transition-colors group"
               >
-                <MaterialSymbol className="text-2xl opacity-50 group-hover:opacity-100 group-hover:text-primary transition-all">
-                  {item.icon}
-                </MaterialSymbol>
+                <Icon name={item.icon} className="text-2xl opacity-50 group-hover:opacity-100 group-hover:text-primary transition-all" />
                 <span className="text-sm font-medium">{item.label}</span>
               </a>
             ))}

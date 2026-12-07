@@ -92,8 +92,8 @@ export default function GlobalMiniPlayer() {
                 </button>
                 <div className="min-w-0">
                   <div className="flex items-center gap-2">
-                    <span className="editorial-kicker text-[10px]">{t('audioDock.nowPlaying')}</span>
-                    <span className="font-mono-tabular text-[11px] text-[var(--muted-foreground)]" dir="ltr">
+                    <span className="editorial-kicker">{t('audioDock.nowPlaying')}</span>
+                    <span className="font-mono-tabular type-ui-meta text-[var(--muted-foreground)]" dir="ltr">
                       {formatClock(currentTime)} / {duration > 0 ? formatClock(duration) : (currentTrack.durationLabel ?? '--:--')}
                     </span>
                   </div>

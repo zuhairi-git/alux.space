@@ -52,6 +52,10 @@ export default function PortfolioCard({ item }: PortfolioCardProps) {
       ? item.link
       : `/${locale}${item.link.replace(/^\/(en|fi|ar)/, '')}`;
 
+  // The last path segment is the project slug, which switches on that
+  // project's accent for the card (src/design-system/projects.css).
+  const projectSlug = item.link.replace(/\/+$/, '').split('/').pop();
+
   const readLabel =
     locale === 'fi'
       ? 'Avaa tapaustutkimus'
@@ -60,13 +64,19 @@ export default function PortfolioCard({ item }: PortfolioCardProps) {
       : 'Explore Case Study';
 
   return (
-    <article className="h-full surface-panel rounded-3xl overflow-hidden flex flex-col justify-between group hover:border-[var(--primary)]/50 hover:-translate-y-0.5 transition-all duration-300">
-      <div>
+    // The card is a size container: its layout follows its own width, not the
+    // viewport, so it works one, two or three to a row.
+    <article
+      data-project={projectSlug}
+      className="@container/card h-full surface-panel rounded-3xl overflow-hidden flex flex-col justify-between group hover:border-[var(--project-accent)]/50 hover:-translate-y-0.5 transition-all duration-300"
+    >
+      {/* From 36rem wide the image sits beside the text. */}
+      <div className="@xl/card:grid @xl/card:grid-cols-[2fr_3fr] @xl/card:items-stretch">
         {/* Image Header */}
         <Link
           href={cardLink}
           onClick={() => trackEvent('portfolio_card_click', 'portfolio', title)}
-          className="block relative aspect-[16/10] w-full overflow-hidden bg-[var(--surface-2)]"
+          className="block relative aspect-[16/10] @xl/card:aspect-auto @xl/card:min-h-60 w-full overflow-hidden bg-[var(--surface-2)]"
         >
           {item.photo?.url && (
             <Image
@@ -88,7 +98,7 @@ export default function PortfolioCard({ item }: PortfolioCardProps) {
               {item.metrics.map((m) => (
                 <span
                   key={m}
-                  className="font-mono-tabular text-[11px] font-semibold px-2.5 py-0.5 rounded-lg bg-black/65 backdrop-blur-md text-white border border-white/15"
+                  className="type-micro nums-tabular font-semibold px-2.5 py-0.5 rounded-lg bg-black/65 backdrop-blur-md text-white border border-white/15"
                 >
                   {m}
                 </span>
@@ -98,13 +108,13 @@ export default function PortfolioCard({ item }: PortfolioCardProps) {
         </Link>
 
         {/* Body */}
-        <div className="p-6 space-y-2.5">
+        <div className="p-5 @sm/card:p-6 @xl/card:p-8 space-y-2.5 @xl/card:self-center">
           <Link href={cardLink} className="block">
-            <h3 className="text-xl font-bold tracking-tight text-[var(--foreground)] group-hover:text-[var(--primary)] transition-colors">
+            <h3 className="type-h4 @xl/card:type-h3 text-[var(--foreground)] group-hover:text-[var(--project-accent)] transition-colors">
               {title}
             </h3>
           </Link>
-          <p className="text-sm text-[var(--muted-foreground)] leading-relaxed line-clamp-3">
+          <p className="type-body-sm text-[var(--muted-foreground)] measure-card line-clamp-3 @xl/card:line-clamp-4">
             {desc}
           </p>
 
@@ -115,7 +125,7 @@ export default function PortfolioCard({ item }: PortfolioCardProps) {
                 <Link
                   key={p.href}
                   href={p.href}
-                  className="inline-flex items-center gap-1 font-mono-tabular text-[11px] font-semibold px-2.5 py-1 rounded-lg surface-elevated hover:border-[var(--primary)]/50 hover:text-[var(--primary)] transition-colors"
+                  className="inline-flex items-center gap-1 max-md:min-h-11 type-micro font-semibold px-2.5 py-1 rounded-lg surface-elevated hover:border-[var(--primary)]/50 hover:text-[var(--primary)] transition-colors"
                 >
                   <span>{p.label}</span>
                   <Icon name="open_in_new" size="xs" />
@@ -126,8 +136,8 @@ export default function PortfolioCard({ item }: PortfolioCardProps) {
         </div>
       </div>
 
-      <div className="px-6 pb-5 pt-3 border-t border-[var(--border-subtle)] flex items-center justify-between text-xs font-semibold text-[var(--primary)]">
-        <Link href={cardLink} className="inline-flex items-center gap-1.5 hover:underline">
+      <div className="px-5 @sm/card:px-6 @xl/card:px-8 pb-5 pt-3 max-md:py-1 border-t border-[var(--border-subtle)] flex items-center justify-between type-micro font-semibold text-[var(--primary)]">
+        <Link href={cardLink} className="inline-flex items-center gap-1.5 max-md:min-h-11 hover:underline">
           <span>{readLabel}</span>
           <Icon name="arrow_forward" size="xs" className="rtl-mirror" />
         </Link>

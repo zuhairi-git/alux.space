@@ -17,6 +17,8 @@
     "lint:locales": "node scripts/validate-locales.js",
     "start": "next start",
     "lint": "next lint",
+    "snapshots:baseline": "node scripts/visual-snapshots.js baseline",
+    "snapshots:compare": "node scripts/visual-snapshots.js compare",
     "seo:audit": "node scripts/seo-dev.js audit",
     "seo:monitor": "node scripts/seo-dev.js monitor",
     "seo:watch": "node scripts/seo-dev.js watch",

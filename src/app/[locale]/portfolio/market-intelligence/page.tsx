@@ -1,6 +1,7 @@
 import MarketIntelligenceClient from '@/components/portfolio/MarketIntelligenceClient';
 import { Metadata } from 'next';
 import { i18n, alternateLanguages } from '@/i18n';
+import ProjectScope from '@/components/portfolio/ProjectScope';
 
 export async function generateStaticParams() {
   return i18n.locales.map((locale) => ({
@@ -62,5 +63,9 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 
 export default async function MarketIntelligencePage({ params }: { params: Promise<{ locale: string }> }) {
   await params; // locale is provided by root layout context
-  return <MarketIntelligenceClient />;
+  return (
+    <ProjectScope project="market-intelligence">
+      <MarketIntelligenceClient />
+    </ProjectScope>
+  );
 }

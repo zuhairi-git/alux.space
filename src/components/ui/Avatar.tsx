@@ -2,7 +2,7 @@
 
 import React from 'react';
 import Image from 'next/image';
-import MaterialSymbol from '@/components/ui/MaterialSymbol';
+import Icon from '@/components/ui/Icon';
 
 type AvatarSize = 'sm' | 'md' | 'lg' | 'xl';
 type AvatarStatus = 'online' | 'offline' | 'away' | undefined;
@@ -67,9 +67,7 @@ export default function Avatar({
             {initials.slice(0, 2).toUpperCase()}
           </span>
         ) : (
-          <MaterialSymbol className={`text-[var(--primary)] opacity-60 ${s.text}`}>
-            person
-          </MaterialSymbol>
+          <Icon name="person" className={`text-[var(--primary)] opacity-60 ${s.text}`} />
         )}
       </div>
 

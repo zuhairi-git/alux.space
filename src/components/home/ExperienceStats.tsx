@@ -107,15 +107,15 @@ export default function ExperienceStats() {
             <div className="relative">
               <p className="flex items-baseline gap-1.5 pe-11">
                 <span
-                  className={`font-mono-tabular text-3xl md:text-4xl font-extrabold leading-none tracking-tight bg-gradient-to-r ${hue.number} bg-clip-text text-transparent`}
+                  className={`type-metric bg-gradient-to-r ${hue.number} bg-clip-text text-transparent`}
                 >
                   {value}
                 </span>
-                <span className="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">
+                <span className="type-micro text-[var(--muted-foreground)]">
                   {yearsWord}
                 </span>
               </p>
-              <p className="mt-2 text-sm font-semibold text-[var(--foreground)]">{label}</p>
+              <p className="mt-2 type-body-sm font-semibold text-[var(--foreground)]">{label}</p>
 
               <div className="flex gap-1 mt-3.5" aria-hidden="true">
                 {Array.from({ length: MAX_YEARS }, (_, i) => (

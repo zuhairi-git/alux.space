@@ -75,7 +75,7 @@ export default function AudioLibrary() {
         {/* Studio Header */}
         <header className="max-w-3xl space-y-3">
           <p className="editorial-kicker">{ui.kicker}</p>
-          <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight leading-[1.1]">
+          <h1 className="text-4xl sm:text-5xl font-bold tracking-tight leading-[1.1]">
             {ui.title}
           </h1>
           <p className="text-base sm:text-lg text-[var(--muted-foreground)] leading-relaxed">
@@ -100,14 +100,14 @@ export default function AudioLibrary() {
 
               <div className="lg:col-span-8 space-y-4">
                 <div className="flex flex-wrap items-center gap-2.5">
-                  <span className="font-mono-tabular text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full bg-white/15">
+                  <span className="font-mono-tabular type-micro font-bold uppercase tracking-widest px-2.5 py-1 rounded-full bg-white/15">
                     {ui.featured}
                   </span>
                   <span className="font-mono-tabular text-xs text-white/85">
                     {featuredEpisode.duration} · {featuredEpisode.format ?? 'MP3'}
                   </span>
                   {featuredEpisode.isMultiLanguage && (
-                    <span className="font-mono-tabular text-[10px] px-2 py-0.5 rounded bg-white/15">
+                    <span className="font-mono-tabular type-micro px-2 py-0.5 rounded bg-white/15">
                       EN + FI
                     </span>
                   )}
@@ -163,7 +163,7 @@ export default function AudioLibrary() {
               className="rounded-xl shrink-0"
             >
               <span>{ui.all}</span>
-              <span className="font-mono-tabular text-[11px] opacity-75">{audioLibrary.length}</span>
+              <span className="font-mono-tabular type-micro opacity-75">{audioLibrary.length}</span>
             </Button>
             {categories.map((cat) => (
               <Button
@@ -212,12 +212,12 @@ export default function AudioLibrary() {
                   </div>
                   <div className="min-w-0 flex-1 space-y-1.5">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="editorial-kicker text-[10px]">{ep.category}</span>
-                      <span className="font-mono-tabular text-[11px] text-[var(--muted-foreground)]">
+                      <span className="editorial-kicker">{ep.category}</span>
+                      <span className="font-mono-tabular type-micro text-[var(--muted-foreground)]">
                         · {ep.duration}
                       </span>
                       {ep.isMultiLanguage && (
-                        <span className="font-mono-tabular text-[10px] px-1.5 py-0.5 rounded bg-[var(--primary)]/12 text-[var(--primary)]">
+                        <span className="font-mono-tabular type-micro px-1.5 py-0.5 rounded bg-[var(--primary)]/12 text-[var(--primary)]">
                           EN/FI
                         </span>
                       )}

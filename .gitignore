@@ -54,3 +54,6 @@ next-env.d.ts
 
 # generated on every build by scripts/seo-build.js and scripts/seo-dev.js
 /seo/reports/
+
+# Visual snapshots (scripts/visual-snapshots.js): local baselines and diffs
+/.snapshots/

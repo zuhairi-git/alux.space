@@ -3,7 +3,7 @@
 import React, { useMemo, useState } from 'react';
 import { MotionDiv, Button } from '@/design-system';
 import type { Testimonial } from './TestimonialCarousel';
-import MaterialSymbol from '@/components/ui/MaterialSymbol';
+import Icon from '@/components/ui/Icon';
 
 // Words to exclude from the cloud
 const STOP_WORDS = new Set([
@@ -84,7 +84,7 @@ export default function TestimonialWordCloud({ testimonials }: Props) {
               title={`"${word}" — ${count} occurrence${count > 1 ? 's' : ''}`}
             >
               <span
-                className="inline-flex items-center rounded-full text-[10px] font-medium px-2.5 py-1 border whitespace-nowrap cursor-default select-none transition-all duration-200 hover:opacity-100"
+                className="inline-flex items-center rounded-full type-micro font-medium px-2.5 py-1 border whitespace-nowrap cursor-default select-none transition-all duration-200 hover:opacity-100"
                 style={{
                   color:       isHighlight ? 'var(--primary)' : 'var(--foreground)',
                   borderColor: isHighlight ? 'color-mix(in srgb, var(--primary) 40%, transparent)' : 'var(--card-border)',
@@ -104,16 +104,14 @@ export default function TestimonialWordCloud({ testimonials }: Props) {
         onClick={() => setVisible(v => !v)}
         aria-expanded={visible}
         aria-controls="testimonial-wordcloud"
-        className="!h-auto !min-h-0 !rounded-full !text-[10px] uppercase tracking-widest !px-2.5 !py-1 !border gap-1.5"
+        className="!h-auto !min-h-0 !rounded-full !type-micro uppercase tracking-widest !px-2.5 !py-1 !border gap-1.5"
         style={{
           color:       'var(--muted-foreground)',
           borderColor: 'var(--card-border)',
           background:  visible ? 'var(--card-from-bg)' : 'transparent',
         }}
       >
-        <MaterialSymbol className="text-[13px]">
-          {visible ? 'label_off' : 'label'}
-        </MaterialSymbol>
+        <Icon name={visible ? 'label_off' : 'label'} className="text-[length:var(--icon-size-xs)]" />
         {visible ? 'Hide keywords' : 'Show keywords'}
       </Button>
     </div>

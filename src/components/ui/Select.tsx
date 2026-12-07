@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useRef, useEffect, useCallback, forwardRef } from 'react';
-import MaterialSymbol from '@/components/ui/MaterialSymbol';
+import Icon from '@/components/ui/Icon';
 
 export interface SelectOption {
   value: string;
@@ -134,7 +134,7 @@ const Select = forwardRef<HTMLDivElement, SelectProps>(
             onKeyDown={handleKeyDown}
             className={[
               'w-full h-10 flex items-center justify-between',
-              'px-3.5 text-[14px] rounded-md',
+              'px-3.5 type-ui-body rounded-md',
               'border transition-all duration-150 ease-out',
               'bg-[var(--background)] text-[var(--foreground)]',
               'focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--primary)]/30 focus-visible:ring-offset-0',
@@ -152,11 +152,8 @@ const Select = forwardRef<HTMLDivElement, SelectProps>(
             <span className={selectedOption ? '' : 'opacity-50'}>
               {selectedOption?.label ?? placeholder}
             </span>
-            <MaterialSymbol
-              className={`text-[18px] opacity-50 transition-transform duration-200 ${open ? 'rotate-180' : ''}`}
-            >
-              expand_more
-            </MaterialSymbol>
+            <Icon name="expand_more"
+              className={`text-[length:var(--icon-size-md)] opacity-50 transition-transform duration-200 ${open ? 'rotate-180' : ''}`} />
           </button>
 
           {open && (

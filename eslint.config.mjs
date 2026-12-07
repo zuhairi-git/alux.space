@@ -3,6 +3,7 @@ import { fileURLToPath } from "url";
 import { FlatCompat } from "@eslint/eslintrc";
 import noHardcodedColors from "./eslint-rules/no-hardcoded-colors.js";
 import noRawHtmlElements from "./eslint-rules/no-raw-html-elements.js";
+import noArbitraryType from "./eslint-rules/no-arbitrary-type.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -26,12 +27,16 @@ const eslintConfig = [
         rules: {
           "no-hardcoded-colors": noHardcodedColors,
           "no-raw-html-elements": noRawHtmlElements,
+          "no-arbitrary-type": noArbitraryType,
         },
       },
     },
     rules: {
       "design-system/no-hardcoded-colors": "error",
       "design-system/no-raw-html-elements": "error",
+      // Sizes, weights and families are enforced now. Hand-picked tracking and
+      // line height are switched on per surface as each adopts the type scale.
+      "design-system/no-arbitrary-type": "error",
     },
   },
   {
@@ -40,6 +45,9 @@ const eslintConfig = [
     rules: {
       "design-system/no-hardcoded-colors": "off",
       "design-system/no-raw-html-elements": "off",
+      // Device prototypes use the platform type scales (iOS / Material),
+      // which are defined with the prototype apps.
+      "design-system/no-arbitrary-type": "off",
     },
   },
 ];

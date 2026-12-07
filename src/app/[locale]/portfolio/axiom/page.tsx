@@ -1,6 +1,7 @@
 import { Metadata } from 'next';
 import { i18n, alternateLanguages } from '@/i18n';
 import AxiomClient from '@/components/portfolio/AxiomClient';
+import ProjectScope from '@/components/portfolio/ProjectScope';
 
 // Required for static site generation with internationalized routes
 export function generateStaticParams() {
@@ -54,5 +55,9 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 
 export default async function AxiomPage({ params }: { params: Promise<{ locale: string }> }) {
     await params; // locale is provided by root layout context
-    return <AxiomClient />;
+    return (
+        <ProjectScope project="axiom">
+            <AxiomClient />
+        </ProjectScope>
+    );
 }

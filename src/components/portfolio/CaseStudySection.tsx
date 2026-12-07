@@ -11,7 +11,13 @@ interface CaseStudySectionProps {
   number?: number;
   id?: string;
   children: React.ReactNode;
-  accent?: string;
+  /**
+   * `project` (the default) marks the section with the project accent from
+   * the surrounding ProjectScope. `neutral` leaves it in the house colours,
+   * for a section that should recede. Older values such as "primary" are
+   * treated as `project`.
+   */
+  accent?: 'project' | 'neutral' | (string & {});
   className?: string;
   showDivider?: boolean;
 }
@@ -22,9 +28,11 @@ const CaseStudySection: React.FC<CaseStudySectionProps> = ({
   number,
   id,
   children,
+  accent = 'project',
   className = '',
   showDivider = true,
 }) => {
+  const neutral = accent === 'neutral';
   const sectionId = id || title.toLowerCase().replace(/[^a-z0-9]+/g, '-');
 
   return (
@@ -37,23 +45,36 @@ const CaseStudySection: React.FC<CaseStudySectionProps> = ({
       className={`mb-16 md:mb-24 relative ${className}`}
     >
       {showDivider && (
-        <div className="max-w-5xl mx-auto mb-8 pb-4 border-b border-[var(--border-subtle)] flex items-end justify-between gap-4">
+        <div className="relative max-w-5xl mx-auto mb-8 pb-4 border-b border-[var(--border-subtle)] flex items-end justify-between gap-4">
+          {/* A short length of the project accent on the section rule. */}
+          {!neutral && (
+            <span
+              aria-hidden="true"
+              className="absolute -bottom-px start-0 h-0.5 w-12 rounded-full bg-[var(--project-accent)]"
+            />
+          )}
           <div className="space-y-1.5">
             <div className="flex items-center gap-2">
               {number !== undefined ? (
-                <span className="editorial-kicker">
-                  {number < 10 ? `0${number}` : number} · SECTION
+                <span className="editorial-kicker nums-tabular" data-accent={neutral ? 'neutral' : undefined}>
+                  {number < 10 ? `0${number}` : number}
                 </span>
               ) : (
                 icon && <Icon name={icon} size="xs" tone="primary" />
               )}
             </div>
-            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--foreground)]">
+            <h2 className="type-h2 text-[var(--foreground)]">
               {title}
             </h2>
           </div>
           {icon && number !== undefined && (
-            <span className="hidden sm:inline-flex h-10 w-10 rounded-xl bg-[var(--primary)]/10 text-[var(--primary)] items-center justify-center shrink-0">
+            <span
+              className={`hidden sm:inline-flex h-10 w-10 rounded-xl items-center justify-center shrink-0 ${
+                neutral
+                  ? 'bg-[var(--surface-2)] text-[var(--muted-foreground)]'
+                  : 'bg-[var(--project-tint)] text-[var(--project-accent)]'
+              }`}
+            >
               <Icon name={icon} size="sm" />
             </span>
           )}

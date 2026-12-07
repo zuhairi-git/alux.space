@@ -449,7 +449,7 @@ export default function CommandMenu() {
                 <button
                   type="button"
                   onClick={closeMenu}
-                  className="font-mono-tabular text-[11px] px-2 py-1 rounded-md border border-[var(--border-subtle)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer"
+                  className="font-mono-tabular type-ui-meta px-2 py-1 rounded-md border border-[var(--border-subtle)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer"
                 >
                   {t('command.hintClose')}
                 </button>
@@ -464,7 +464,7 @@ export default function CommandMenu() {
                 ) : (
                   grouped.map((section) => (
                     <div key={section.group} className="mb-3 last:mb-0">
-                      <div className="px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">
+                      <div className="px-3 py-1.5 type-ui-meta font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">
                         {section.label}
                       </div>
                       <div className="space-y-0.5">
@@ -501,7 +501,7 @@ export default function CommandMenu() {
                                 </div>
                               </div>
                               {entry.badge && (
-                                <span className="font-mono-tabular text-[11px] px-2 py-0.5 rounded-md bg-[var(--surface-2)] border border-[var(--border-subtle)] text-[var(--muted-foreground)] shrink-0">
+                                <span className="font-mono-tabular type-ui-meta px-2 py-0.5 rounded-md bg-[var(--surface-2)] border border-[var(--border-subtle)] text-[var(--muted-foreground)] shrink-0">
                                   {entry.badge}
                                 </span>
                               )}
@@ -515,7 +515,7 @@ export default function CommandMenu() {
               </div>
 
               {/* Footer Hints */}
-              <div className="px-4 py-2.5 border-t border-[var(--border-subtle)] bg-[var(--surface-2)]/60 flex items-center justify-between text-[11px] text-[var(--muted-foreground)]">
+              <div className="px-4 py-2.5 border-t border-[var(--border-subtle)] bg-[var(--surface-2)]/60 flex items-center justify-between type-ui-meta text-[var(--muted-foreground)]">
                 <div className="flex items-center gap-4">
                   <span className="inline-flex items-center gap-1.5">
                     <kbd className="font-mono-tabular px-1.5 py-0.5 rounded bg-[var(--surface-1)] border border-[var(--border-subtle)]">↑↓</kbd>

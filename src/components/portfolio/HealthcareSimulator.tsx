@@ -131,7 +131,7 @@ export default function HealthcareSimulator() {
     <div className="surface-panel rounded-3xl p-6 sm:p-8 space-y-6 border-[var(--border-strong)]" dir="ltr">
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-[var(--border-subtle)]">
         <div className="space-y-1">
-          <span className="editorial-kicker text-[10px]">DESKTOP DECISION WORKBENCH</span>
+          <span className="editorial-kicker">DESKTOP DECISION WORKBENCH</span>
           <h3 className="text-xl sm:text-2xl font-bold tracking-tight">{heading}</h3>
           <p className="text-xs sm:text-sm text-[var(--muted-foreground)]">
             Adjust strategic weights across Patient Safety, Clinical UX, Tech Debt, and ARR to see how Q3 sprint commitments shift.
@@ -169,7 +169,7 @@ export default function HealthcareSimulator() {
                 <Icon name={dim.icon} size="xs" tone="primary" />
                 {dim.label}
               </span>
-              <span className="font-mono-tabular text-sm font-extrabold text-[var(--primary)]">
+              <span className="font-mono-tabular text-sm font-bold text-[var(--primary)]">
                 {weights[dim.key]}%
               </span>
             </div>
@@ -210,7 +210,7 @@ export default function HealthcareSimulator() {
             >
               <div className="flex items-start gap-3.5 min-w-0">
                 <span
-                  className={`font-mono-tabular text-xs font-extrabold h-8 w-8 rounded-xl flex items-center justify-center shrink-0 ${
+                  className={`font-mono-tabular text-xs font-bold h-8 w-8 rounded-xl flex items-center justify-center shrink-0 ${
                     committed
                       ? 'bg-[var(--primary)] text-[var(--text-on-primary)]'
                       : 'bg-[var(--surface-2)] text-[var(--muted-foreground)]'
@@ -225,7 +225,7 @@ export default function HealthcareSimulator() {
                     </span>
                     <h4 className="font-bold text-sm sm:text-base">{item.title}</h4>
                     <span
-                      className={`font-mono-tabular text-[10px] px-2 py-0.5 rounded-md font-bold ${
+                      className={`font-mono-tabular type-ui-meta px-2 py-0.5 rounded-md font-bold ${
                         committed
                           ? 'bg-[var(--color-success-bg)] text-[var(--color-success)]'
                           : 'bg-[var(--surface-2)] text-[var(--muted-foreground)]'
@@ -240,14 +240,14 @@ export default function HealthcareSimulator() {
 
               <div className="flex items-center gap-4 shrink-0 font-mono-tabular text-xs">
                 <div className="text-end">
-                  <div className="text-[10px] text-[var(--muted-foreground)]">EFFORT</div>
+                  <div className="type-ui-meta text-[var(--muted-foreground)]">EFFORT</div>
                   <div className="font-bold">{item.effortSprints} sprints</div>
                 </div>
                 <div className="text-end">
-                  <div className="text-[10px] text-[var(--muted-foreground)]">WEIGHTED</div>
+                  <div className="type-ui-meta text-[var(--muted-foreground)]">WEIGHTED</div>
                   <div className="font-bold">{item.weightedScore}/100</div>
                 </div>
-                <div className="px-3 py-1.5 rounded-xl bg-[var(--primary)]/12 text-[var(--primary)] font-extrabold text-sm">
+                <div className="px-3 py-1.5 rounded-xl bg-[var(--primary)]/12 text-[var(--primary)] font-bold text-sm">
                   {item.priorityIndex}
                 </div>
               </div>

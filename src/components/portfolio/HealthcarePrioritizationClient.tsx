@@ -9,7 +9,7 @@ import CaseStudyHero from './CaseStudyHero';
 import CaseStudySection from './CaseStudySection';
 import CaseStudyProgress from './CaseStudyProgress';
 import HealthcareSimulator from './HealthcareSimulator';
-import MaterialSymbol from '@/components/ui/MaterialSymbol';
+import Icon from '@/components/ui/Icon';
 
 export default function HealthcarePrioritizationClient() {
   const { locale } = useLanguage();
@@ -276,10 +276,10 @@ export default function HealthcarePrioritizationClient() {
                         >
                           <div className="flex justify-between items-center mb-1">
                             <div className="flex items-center gap-2">
-                                <MaterialSymbol className="text-[14px] opacity-60">sell</MaterialSymbol>
+                                <Icon name="sell" className="text-[length:var(--icon-size-xs)] opacity-60" />
                                 <span className="text-xs font-mono font-medium opacity-60">{item.id}</span>
                             </div>
-                            <span className={`text-[10px] uppercase font-bold px-2.5 py-1 rounded-full ${
+                            <span className={`type-ui-meta uppercase font-bold px-2.5 py-1 rounded-full ${
                                 item.priorityLevel === 'Critical' ? 'bg-ds-error/10 text-ds-error border border-ds-error/20' : 
                                 item.priorityLevel === 'Medium' ? 'bg-ds-warning/10 text-ds-warning border border-ds-warning/20' : 
                                 item.priorityLevel === 'Low' ? 'bg-ds-success/10 text-ds-success border border-ds-success/20' : 
@@ -293,7 +293,7 @@ export default function HealthcarePrioritizationClient() {
                           </div>
 
                           <div className="mt-auto pt-3 flex items-center justify-between border-t border-[var(--card-border)]/50">
-                            <div className="px-2.5 py-1 rounded-md text-[10px] uppercase font-bold tracking-wider bg-[var(--primary)]/10 text-[var(--primary)] border border-[var(--primary)]/20">
+                            <div className="px-2.5 py-1 rounded-md type-ui-meta uppercase font-bold tracking-wider bg-[var(--primary)]/10 text-[var(--primary)] border border-[var(--primary)]/20">
                               {item.status}
                             </div>
                           </div>

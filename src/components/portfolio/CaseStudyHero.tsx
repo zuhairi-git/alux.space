@@ -49,7 +49,7 @@ export default function CaseStudyHero({
       <nav aria-label="Portfolio breadcrumb">
         <Link
           href={localizePath('/portfolio', locale)}
-          className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-[var(--muted-foreground)] hover:text-[var(--primary)] transition-colors"
+          className="inline-flex items-center gap-2 max-md:min-h-11 type-body-sm font-semibold text-[var(--muted-foreground)] hover:text-[var(--primary)] transition-colors"
         >
           <Icon name="arrow_back" size="xs" className="rtl-mirror" />
           <span>{backLabel}</span>
@@ -84,11 +84,11 @@ export default function CaseStudyHero({
             </div>
           )}
 
-          <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.08] text-white max-w-4xl">
+          <h1 className="type-h1 project-title text-white max-w-4xl">
             {title}
           </h1>
 
-          <p className="text-base sm:text-lg text-white/85 max-w-3xl leading-relaxed">
+          <p className="type-lead text-white/85 measure-reading">
             {subtitle}
           </p>
 
@@ -152,12 +152,12 @@ export default function CaseStudyHero({
               key={i}
               className="surface-panel rounded-2xl p-4 flex items-start gap-3"
             >
-              <span className="h-9 w-9 rounded-xl bg-[var(--primary)]/12 text-[var(--primary)] flex items-center justify-center shrink-0">
+              <span className="h-9 w-9 rounded-xl bg-[var(--project-tint)] text-[var(--project-accent)] flex items-center justify-center shrink-0">
                 <Icon name={item.icon} size="sm" />
               </span>
               <div className="min-w-0">
-                <span className="editorial-kicker text-[10px] block">{item.label}</span>
-                <p className="text-xs sm:text-sm font-semibold text-[var(--foreground)] mt-0.5 leading-snug">
+                <span className="type-micro block text-[var(--muted-foreground)]">{item.label}</span>
+                <p className="type-body-sm font-semibold text-[var(--foreground)] mt-0.5 leading-snug">
                   {item.value}
                 </p>
               </div>

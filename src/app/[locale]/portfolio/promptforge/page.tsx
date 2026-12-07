@@ -1,6 +1,7 @@
 import { Metadata } from 'next';
 import { i18n, alternateLanguages } from '@/i18n';
 import PromptForgeClient from '@/components/portfolio/PromptForgeClient';
+import ProjectScope from '@/components/portfolio/ProjectScope';
 
 // Required for static site generation with internationalized routes
 export function generateStaticParams() {
@@ -55,5 +56,9 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 
 export default async function PromptForgePage({ params }: { params: Promise<{ locale: string }> }) {
     await params; // locale is provided by root layout context
-    return <PromptForgeClient />;
+    return (
+        <ProjectScope project="promptforge">
+            <PromptForgeClient />
+        </ProjectScope>
+    );
 }

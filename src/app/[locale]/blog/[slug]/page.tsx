@@ -149,7 +149,7 @@ export default async function BlogPost({
                       href={localizePath('/portfolio/prompt-as-ux', locale)}
                       className="surface-panel rounded-2xl p-5 hover:border-[var(--primary)]/50 transition-colors group"
                     >
-                      <div className="editorial-kicker text-[10px] mb-1">AI-NATIVE UX</div>
+                      <div className="editorial-kicker mb-1">AI-NATIVE UX</div>
                       <div className="font-bold text-base group-hover:text-[var(--primary)] transition-colors">
                         Prompt as UX &amp; Conversational Ergonomics
                       </div>
@@ -162,7 +162,7 @@ export default async function BlogPost({
                       href={localizePath('/portfolio/workflow', locale)}
                       className="surface-panel rounded-2xl p-5 hover:border-[var(--primary)]/50 transition-colors group"
                     >
-                      <div className="editorial-kicker text-[10px] mb-1">LIVE ECOSYSTEM</div>
+                      <div className="editorial-kicker mb-1">LIVE ECOSYSTEM</div>
                       <div className="font-bold text-base group-hover:text-[var(--primary)] transition-colors">
                         Workflow Platform (iOS · Android · Web)
                       </div>

@@ -2,6 +2,8 @@
 
 > **Companion to** [REDESIGN_MASTERPLAN.md](REDESIGN_MASTERPLAN.md). The masterplan says *what* each surface should become. This document adds what it leaves open: a measured audit of where the site stands after the first iteration, a full typography system, the rest of the design-system specification, an identity model for individual projects, adaptive rules per screen size, and a re-baselined roadmap with dependencies and exit criteria.
 >
+> **Status (7 Dec 2026):** Phase 0 done. Phase 1 built and awaiting review. Details in [§9.0 Progress](#90-progress).
+>
 > **Audited:** commit `8fe75da` ("First iteration"), 7 Dec 2026 — source code plus rendered pages at 1440 px and 375 px, Cosmic theme, `en` and `ar`.
 
 ---
@@ -452,6 +454,84 @@ Two rules sit above the table. Content order never changes between tiers, only a
 
 Re-baselined from the masterplan's seven phases. The sequence changes for one reason: surfaces were redesigned before the foundations were binding, so the foundations come first now, and the surface phases become mostly adoption.
 
+### 9.0 Progress
+
+Last updated 7 Dec 2026. Measurements are from rendered pages in the Cosmic theme, `en`, at 1280 px unless a width is given.
+
+| Phase | Status | Where it stands |
+| :--- | :--- | :--- |
+| **0 · Stabilise** | Done, two items open | Committed in `e0434a8`. Open: a route-by-route console sweep, and five unused files left in place. |
+| **1 · Type and foundations** | Built, awaiting review | In the working tree, not committed. Five of six exit criteria met; the sixth is the specimen review, which is yours. One case study is over the size limit. |
+| **2 · Content layer** | Not started | Can start now; it does not depend on Phase 1. |
+| **3 – 7** | Not started | |
+
+#### Phase 0 · Stabilise
+
+- [x] Hydration fixes: `Tooltip` ids use `useId`; blog dates stored as ISO and formatted per locale in UTC.
+- [x] Dead code deleted: 2,940 lines across 16 files (`HomeClassic`, `HomeDesignSwitch`, the hero variants, `WorkExperienceWizard` and what only they reached).
+- [x] `/portfolio/collaboration` redirects to `/portfolio/workflow`; sitemap updated.
+- [x] Portal Copilot closed by default below 1024 px.
+- [x] Device Studio mounts the app once (was twice).
+- [x] The conflicting −40% and −84% figures on Intelligence by Design are both labelled illustrative. Decision D2 (which figures are measured) is still open, and the section title and intro still describe the numbers as validated.
+- [x] 13 build and lint logs and `seo/reports` untracked and git-ignored.
+- [x] CI workflow added (`.github/workflows/ci.yml`): text, locales, lint, type-check, build.
+
+| Exit criterion | Result |
+| :--- | :--- |
+| Zero console errors on any route | Partly verified. The two known hydration errors are gone on the routes tested; a sweep of every route has not been run. |
+| Repository has no unused components | Not met. Left in place: `PodcastPlayer.tsx` (still shown on `/design`, goes in Phase 3), `hooks/useScreenAwareDropdown.ts`, `utils/unsplash.ts`, `utils/touchUtils.ts`, `types/collaboration.ts`. |
+| CI green on `main` | Not verified. The workflow exists; the same five checks pass locally. |
+
+#### Phase 1 · Type and foundations
+
+- [x] **Type tokens** (`src/design-system/tokens.css` §3): role families, the editorial and interface scales, measures, and a separate Arabic set. The old `--font-poppins` / `--font-roboto` / `--font-tajawal` names remain as deprecated aliases.
+- [x] **Utilities** (`src/design-system/typography.css`): `type-*` roles, `nums-tabular`, `measure-*`, plus global rules for balanced headings, Finnish hyphenation and Arabic.
+- [x] **Primitives**: `Text` (rewritten), `Heading`, `Prose`; registered in the component registry.
+- [x] **Font loading**: Inter with the optical-size axis, `latin-ext` on the Latin faces, Arabic and Mono not preloaded, neutral variable names.
+- [x] **Lint rule** `design-system/no-arbitrary-type`, set to error: hand-picked sizes, weights above 700 and typeface names. Zero violations; one documented exception (a decorative quote mark).
+- [x] **Specimen** at `/design/typography`: every role in English, Finnish and Arabic, with the computed values printed beside each sample.
+- [x] **Migration** outside `/mobile`: 118 sizes onto roles, 13 icon sizes onto icon tokens, 37 kicker overrides removed, 26 weights brought down to 700 or onto a named step.
+- [x] **Home** on the editorial scale; **shell** (navigation, footer) on the interface scale. Card-level kickers on Home became quiet labels, leaving one kicker per section.
+- [x] **Touch targets**: the two smaller button sizes grow to 44 px on small screens and touch devices; footer links, theme and language switches and the mobile sheet links are 44 px below 768.
+- [x] **Breakpoint tiers**: `2xl` now starts at 1440. **Container queries** on the hub card (image moves beside the text from 36rem) and the prototype stage (layout and frame height follow the stage's own width).
+- [x] **Icons**: 45 `MaterialSymbol` references moved to `Icon`; the unused Material Symbols Tailwind config removed. Two references remain inside device prototypes, as §4.4 intends.
+- [x] **Project tokens** (`src/design-system/projects.css`, `ProjectScope`): all 11 case studies carry `data-project`. 33 accents (11 projects × 3 themes), each checked at 4.5:1 or better against its theme's background and both surface levels. Used so far by the kicker, the section marker and rule, the hero meta icons and the hub card hover. `CaseStudySection`'s `accent` prop now does something.
+- [x] **Visual snapshots** (`scripts/visual-snapshots.js`; `npm run snapshots:baseline`, `npm run snapshots:compare`): 11 routes at 375 and 1440, with a pixel diff and a threshold.
+
+| Exit criterion | Result |
+| :--- | :--- |
+| No arbitrary type classes outside `/mobile` | Met for sizes, weights and families (enforced by lint). Hand-picked tracking (20) and line height (5) remain; that part of the rule is off until the surfaces that use them are migrated. |
+| At most 9 sizes per page | Met on Home (9; 8 at 375), an article (9), blog index (6), audio (6), hub (5), Prompt Lab (5). Not met on the Workflow case study (10); case studies move to the scale in Phase 4. |
+| No text under 12 px on the site | Met: 0% on the eight routes measured. |
+| Mono under 6% on Home | Met: 3.3% (was 16%). Uppercase fell from 9.1% to 3.4%. |
+| All shell controls at least 44 px on compact | Met at 375 px: 36 of 36 on Home with the navigation sheet open. Not measured: the command menu and the mini-player. |
+| Specimen approved in three scripts | Waiting for review. |
+
+Left for later, on purpose:
+
+- **Tailwind size restriction.** Removing `text-xs` … `text-9xl` would break the surfaces that have not migrated yet. It follows Phases 3 and 4.
+- **Tracking and line-height enforcement**, for the same reason.
+- **KPI tile container queries** (§4.1). The tiles are rebuilt in Phase 4.
+- **Snapshots across three themes** (§9.4). The tool captures one theme today, and no baseline has been saved yet.
+- **The device scale** (§3.3 C) and the 478 hand-picked sizes inside `/mobile`: Phase 5.
+
+Found along the way:
+
+- The static export has no font preload links. This predates Phase 1 (the previous layout builds the same way), so first paint always shows fallback type before the web fonts arrive. Worth fixing in Phase 3 with the Lighthouse work.
+- The Arabic Workflow case study shows its hero title, subtitle and meta labels in English. This is content, not type: Phase 2.
+- Prompt Lab is 60% mono, because prompts are set as code. The Phase 3 type pass should decide whether that is right.
+
+Budgets (§9.4), measured after Phase 1:
+
+| Measure | Was | Now | Target |
+| :--- | :--- | :--- | :--- |
+| Hand-picked sizes outside `/mobile` | about 175 | 1 (documented exception) | 0 |
+| Distinct sizes, Home | 14 | 9 | ≤ 8 |
+| Text under 12 px (site) | 2–15% | 0 | 0 |
+| Mono share on Home | 16% | 3.3% | ≤ 5% |
+| Shell controls under 44 px at 375 | 15 of 20 | 0 of 36 | 0 |
+| Hand-picked sizes inside `/mobile` | about 475 | 478 | 0 (Phase 5) |
+
 ### 9.1 Dependencies
 
 ```mermaid
@@ -477,10 +557,12 @@ Phases 1 and 2 run in parallel. So do 4 and 5: they touch different directories.
 
 Size is relative effort: S is days, M is one to two weeks, L is three or more, for one person working with an AI pair.
 
+✅ done · 🟡 built, awaiting review. See §9.0 for what is open in each.
+
 | Phase | Size | Scope | Exit criteria |
 | :--- | :--- | :--- | :--- |
-| **0 · Stabilise** | S | Hydration fixes. Delete dead code. Redirect `/collaboration`. Copilot closed on compact. Single mount in the studio. Fix contradictory figures. Untrack logs. CI. | Zero console errors on any route. Repository has no unused components. CI green on `main`. |
-| **1 · Type and foundations** | M | Type tokens, utilities, `Text`/`Heading`/`Prose`. Font loading and variable rename. Lint rule and Tailwind restriction. Specimen page. Migrate about 190 arbitrary sizes outside `/mobile`. Breakpoint tiers and container queries on card and stage. Touch-target pass on the shell. Icon consolidation. Project token mechanism. Visual snapshots. | No arbitrary type classes outside `/mobile`. At most 9 sizes per page. No text under 12 px on the site. Mono under 6% on Home. All shell controls at least 44 px on compact. Specimen approved in three scripts. |
+| **0 · Stabilise** ✅ | S | Hydration fixes. Delete dead code. Redirect `/collaboration`. Copilot closed on compact. Single mount in the studio. Fix contradictory figures. Untrack logs. CI. | Zero console errors on any route. Repository has no unused components. CI green on `main`. |
+| **1 · Type and foundations** 🟡 | M | Type tokens, utilities, `Text`/`Heading`/`Prose`. Font loading and variable rename. Lint rule and Tailwind restriction. Specimen page. Migrate about 190 arbitrary sizes outside `/mobile`. Breakpoint tiers and container queries on card and stage. Touch-target pass on the shell. Icon consolidation. Project token mechanism. Visual snapshots. | No arbitrary type classes outside `/mobile`. At most 9 sizes per page. No text under 12 px on the site. Mono under 6% on Home. All shell controls at least 44 px on compact. Specimen approved in three scripts. |
 | **2 · Content layer** | M | Schemas and migration for blog, portfolio, audio and prompts. Hub, `⌘K` and sitemap read from it. Metric `source` field. Coverage flags per locale. | No narrative copy in `.tsx` for blog or hub. `data.ts` deleted. Build fails on a missing required field. |
 | **3 · Reading surfaces** | M | Blog authoring format and components. Article layout per §6.2. Single audio engine and transcoded files. Prompt Lab type pass. Home adoption. | One `h1` per page. Article measure 60–72 characters at every width. One audio element in the DOM. Lighthouse 95+ on Home and an article. |
 | **4 · Portfolio** | L | Hub from content. Chapter rail, decision record, metric block, cover system. Eleven studies moved to the kit with project identities, flagships first. Stage poster on compact. | No placeholder bars. Every metric labelled. Each study visibly distinct at card and hero size while passing the same snapshots for body type. |

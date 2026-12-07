@@ -1,6 +1,7 @@
 import GameStrategyClient from '@/components/portfolio/GameStrategyClient';
 import { Metadata } from 'next';
 import { i18n, alternateLanguages } from '@/i18n';
+import ProjectScope from '@/components/portfolio/ProjectScope';
 
 export function generateStaticParams() {
   return i18n.locales.map(locale => ({ locale }));
@@ -46,5 +47,9 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 
 export default async function GameStrategyPage({ params }: { params: Promise<{ locale: string }> }) {
   await params;
-  return <GameStrategyClient />;
+  return (
+    <ProjectScope project="game-strategy">
+      <GameStrategyClient />
+    </ProjectScope>
+  );
 }

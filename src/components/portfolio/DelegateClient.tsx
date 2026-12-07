@@ -206,7 +206,7 @@ export default function DelegateClient() {
             <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
               <div className="md:col-span-7 space-y-4">
                 <div className="flex items-center justify-between">
-                  <span className="editorial-kicker text-[10px]">{activeSpec.badge}</span>
+                  <span className="editorial-kicker">{activeSpec.badge}</span>
                   <span className="font-mono-tabular text-xs px-2.5 py-1 rounded-md bg-[var(--primary)]/12 text-[var(--primary)]">
                     {activeSpec.confidenceFloor}
                   </span>

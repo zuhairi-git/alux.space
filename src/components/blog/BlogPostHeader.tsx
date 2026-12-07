@@ -97,7 +97,7 @@ export default function BlogPostHeader({
       <h1
         id="blog-title"
         tabIndex={-1}
-        className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-[1.12] text-[var(--foreground)]"
+        className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-[1.12] text-[var(--foreground)]"
       >
         {title}
       </h1>
@@ -153,7 +153,7 @@ export default function BlogPostHeader({
             className="rounded-xl shrink-0"
           >
             <span>{isThisAudioPlaying ? pauseLabel : listenLabel}</span>
-            <span className="font-mono-tabular text-[11px] opacity-80">{audioMeta.duration}</span>
+            <span className="font-mono-tabular type-micro opacity-80">{audioMeta.duration}</span>
           </Button>
         )}
       </div>

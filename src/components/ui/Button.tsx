@@ -89,7 +89,7 @@ const buttonIconSlotClassName = [
 const variantClasses: Record<ButtonVariant, string> = {
   // ── Primary: uses gradient token (solid in light/dark, vivid gradient in colorful) ──
   primary: [
-    'relative [background:var(--btn-primary-gradient)] text-[var(--text-on-primary)] font-[500]',
+    'relative [background:var(--btn-primary-gradient)] text-[var(--text-on-primary)] font-medium',
     'shadow-[0_1px_2px_rgba(0,0,0,0.1),0_4px_16px_var(--btn-primary-bg)]/20',
     'overflow-hidden',
     'hover:[background:var(--btn-primary-gradient-hover)] hover:shadow-[0_2px_4px_rgba(0,0,0,0.15),0_6px_20px_var(--btn-primary-bg)]/30 hover:-translate-y-[1px]',
@@ -100,7 +100,7 @@ const variantClasses: Record<ButtonVariant, string> = {
   secondary: [
     'bg-gradient-to-r from-[var(--primary)]/10 to-[var(--gradient-mid)]/10 backdrop-blur-sm',
     'border border-[var(--card-border)]',
-    'text-[var(--primary)] font-[500]',
+    'text-[var(--primary)] font-medium',
     'hover:from-[var(--primary)]/20 hover:to-[var(--gradient-mid)]/20 hover:border-[var(--primary)]/50 hover:-translate-y-[1px]',
     'active:translate-y-0 active:scale-[0.98]',
   ].join(' '),
@@ -108,7 +108,7 @@ const variantClasses: Record<ButtonVariant, string> = {
   // ── Tertiary: refined text-only ─────────────────────
   tertiary: [
     'bg-transparent',
-    'text-[var(--foreground)]/70 font-[500]',
+    'text-[var(--foreground)]/70 font-medium',
     'hover:text-[var(--btn-primary-bg)] hover:bg-[var(--btn-primary-bg)]/[0.06]',
     'active:bg-[var(--btn-primary-bg)]/[0.10] active:scale-[0.98]',
   ].join(' '),
@@ -125,13 +125,13 @@ const variantClasses: Record<ButtonVariant, string> = {
   outline: [
     'bg-gradient-to-r from-[var(--primary)]/10 to-[var(--gradient-mid)]/10 backdrop-blur-sm',
     'border border-[var(--card-border)]',
-    'text-[var(--primary)] font-[500]',
+    'text-[var(--primary)] font-medium',
     'hover:from-[var(--primary)]/20 hover:to-[var(--gradient-mid)]/20 hover:border-[var(--primary)]/50 hover:-translate-y-[1px]',
     'active:translate-y-0 active:scale-[0.98]',
   ].join(' '),
   ghost: [
     'bg-transparent',
-    'text-[var(--foreground)]/70 font-[500]',
+    'text-[var(--foreground)]/70 font-medium',
     'hover:text-[var(--btn-primary-bg)] hover:bg-[var(--btn-primary-bg)]/[0.06]',
     'active:bg-[var(--btn-primary-bg)]/[0.10] active:scale-[0.98]',
   ].join(' '),
@@ -149,7 +149,7 @@ const variantClasses: Record<ButtonVariant, string> = {
   glass: [
     'bg-[var(--primary)]/30 backdrop-blur-sm',
     'border border-[var(--primary)]/40',
-    'text-[var(--text-on-dark)] font-[500]',
+    'text-[var(--text-on-dark)] font-medium',
     'hover:bg-[var(--primary)]/45 hover:border-[var(--primary)]/55 hover:-translate-y-[1px]',
     'active:translate-y-0 active:scale-[0.98]',
   ].join(' '),
@@ -158,7 +158,7 @@ const variantClasses: Record<ButtonVariant, string> = {
   overlay: [
     'bg-[var(--btn-overlay-bg)] backdrop-blur-sm',
     'border border-[var(--btn-overlay-border)]',
-    'text-[var(--btn-overlay-text)] font-[500]',
+    'text-[var(--btn-overlay-text)] font-medium',
     'hover:bg-[var(--btn-overlay-bg-hover)] hover:border-[var(--btn-overlay-border)] hover:-translate-y-[1px]',
     'active:translate-y-0 active:scale-[0.98]',
   ].join(' '),

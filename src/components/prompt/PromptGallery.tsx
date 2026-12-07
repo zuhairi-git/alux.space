@@ -230,7 +230,7 @@ export default function PromptGallery() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
           <div className="lg:col-span-8 space-y-3">
             <p className="editorial-kicker">{ui.kicker}</p>
-            <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight leading-[1.1]">
+            <h1 className="text-4xl sm:text-5xl font-bold tracking-tight leading-[1.1]">
               {t('promptsPage.title')}
             </h1>
             <p className="text-base sm:text-lg text-[var(--muted-foreground)] leading-relaxed">
@@ -295,7 +295,7 @@ export default function PromptGallery() {
                 <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
                   <div className="space-y-1.5 max-w-2xl">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="editorial-kicker text-[10px] px-2.5 py-1 rounded-md bg-[var(--primary)]/12">
+                      <span className="editorial-kicker px-2.5 py-1 rounded-md bg-[var(--primary)]/12">
                         {bp.category}
                       </span>
                       <span className="font-mono-tabular text-xs text-[var(--muted-foreground)]">
@@ -331,7 +331,7 @@ export default function PromptGallery() {
                         <div key={v.key} className="space-y-1">
                           <label
                             htmlFor={stateKey}
-                            className="block font-mono-tabular text-[11px] text-[var(--primary)]"
+                            className="block font-mono-tabular type-micro text-[var(--primary)]"
                           >
                             {`{{${v.key}}}`}
                           </label>

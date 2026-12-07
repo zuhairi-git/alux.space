@@ -11,7 +11,6 @@ import CaseStudySection, { CaseStudyItem } from './CaseStudySection';
 import CaseStudyProgress from './CaseStudyProgress';
 import InteractivePrototypeStage from './InteractivePrototypeStage';
 import Icon from '@/components/ui/Icon';
-import MaterialSymbol from '@/components/ui/MaterialSymbol';
 
 // Animated counter component for live metrics feel
 function AnimatedCounter({ target, suffix = '', prefix = '' }: { target: number; suffix?: string; prefix?: string }) {
@@ -41,7 +40,7 @@ function PulseDot({ color = 'bg-[var(--primary)]' }: { color?: string }) {
 
 export default function MarketIntelligenceClient() {
     // Tajawal is self-hosted by next/font in the root layout and exposed as
-    // --font-tajawal — no runtime <link> injection needed.
+    // --font-arabic — no runtime <link> injection needed.
     const { locale } = useLanguage();
 
     // Get localized text content
@@ -404,7 +403,7 @@ export default function MarketIntelligenceClient() {
                                             className={`group p-6 rounded-3xl bg-[var(--card-from-bg)] border border-[var(--card-border)] hover:border-[var(--primary)]/30 hover:shadow-lg transition-all duration-300 relative overflow-hidden flex flex-col justify-between ${index === 4 ? 'sm:col-span-2 lg:col-span-2' : ''}`}
                                         >
                                             {/* Large background number */}
-                                            <div className="absolute -bottom-4 -end-4 text-[var(--primary)]/5 text-[6rem] font-black pointer-events-none group-hover:text-[var(--primary)]/10 group-hover:scale-110 transition-all duration-500">
+                                            <div className="absolute -bottom-4 -end-4 text-[var(--primary)]/5 text-8xl font-bold pointer-events-none group-hover:text-[var(--primary)]/10 group-hover:scale-110 transition-all duration-500">
                                                 {index + 1}
                                             </div>
                                             
@@ -509,7 +508,7 @@ export default function MarketIntelligenceClient() {
                                                 <div className={`h-10 w-10 flex items-center justify-center rounded-2xl ${proto.iconBg}`}>
                                                     {proto.icon}
                                                 </div>
-                                                <span className={`text-[11px] font-bold px-2.5 py-1 rounded-lg ${proto.badgeClass}`}>{proto.badge}</span>
+                                                <span className={`type-ui-meta font-bold px-2.5 py-1 rounded-lg ${proto.badgeClass}`}>{proto.badge}</span>
                                             </div>
                                             <h3 className="text-lg font-semibold mb-2 text-[var(--foreground)]">{proto.title}</h3>
                                             <p className="text-sm mb-6 flex-grow text-[var(--muted-foreground)]">{proto.description}</p>
@@ -573,7 +572,7 @@ export default function MarketIntelligenceClient() {
                                                     </div>
                                                 </div>
                                                 <div className="flex gap-1.5 ps-2">
-                                                    <span className="text-[10px] text-[var(--muted-foreground)] border border-[var(--card-border)] px-2 py-0.5 rounded-full">Apple 10-Q ↗</span>
+                                                    <span className="type-ui-meta text-[var(--muted-foreground)] border border-[var(--card-border)] px-2 py-0.5 rounded-full">Apple 10-Q ↗</span>
                                                 </div>
                                             </div>
                                         </motion.div>
@@ -602,7 +601,7 @@ export default function MarketIntelligenceClient() {
                                                     { label: locale === 'fi' ? 'Negatiivinen' : 'Bearish', pct: 10, color: 'bg-[var(--foreground)]/20' },
                                                 ].map((s) => (
                                                     <div key={s.label} className="flex items-center gap-2">
-                                                        <span className="text-[11px] text-[var(--muted-foreground)] w-16 shrink-0">{s.label}</span>
+                                                        <span className="type-ui-meta text-[var(--muted-foreground)] w-16 shrink-0">{s.label}</span>
                                                         <div className="flex-1 h-1.5 rounded-full bg-[var(--card-border)] overflow-hidden">
                                                             <motion.div
                                                                 className={`h-full rounded-full ${s.color}`}
@@ -612,10 +611,10 @@ export default function MarketIntelligenceClient() {
                                                                 transition={{ type: 'spring', stiffness: 80, damping: 18, delay: 0.3 }}
                                                             />
                                                         </div>
-                                                        <span className="text-[11px] font-semibold text-[var(--foreground)] tabular-nums w-8 text-end">{s.pct}%</span>
+                                                        <span className="type-ui-meta font-semibold text-[var(--foreground)] tabular-nums w-8 text-end">{s.pct}%</span>
                                                     </div>
                                                 ))}
-                                                <p className="text-[10px] text-[var(--muted-foreground)] flex items-center gap-1.5 pt-1">
+                                                <p className="type-ui-meta text-[var(--muted-foreground)] flex items-center gap-1.5 pt-1">
                                                     <PulseDot color="bg-[var(--primary)]" />
                                                     <span>{locale === 'fi' ? 'Päivitetty juuri nyt' : 'Updated just now'}</span>
                                                 </p>
@@ -643,13 +642,13 @@ export default function MarketIntelligenceClient() {
                                                 <div className="flex items-center gap-3 px-3 py-2.5 rounded-xl bg-[var(--primary)]/10 border border-[var(--primary)]/20">
                                                     <div className="min-w-0">
                                                         <p className="text-xs font-semibold text-[var(--foreground)] truncate">MSFT earnings beat — +4.2%</p>
-                                                        <p className="text-[10px] text-[var(--primary)] font-medium">2 min ago · {locale === 'fi' ? 'Korkea' : 'High priority'}</p>
+                                                        <p className="type-ui-meta text-[var(--primary)] font-medium">2 min ago · {locale === 'fi' ? 'Korkea' : 'High priority'}</p>
                                                     </div>
                                                 </div>
                                                 <div className="flex items-center gap-3 px-3 py-2.5 rounded-xl bg-[var(--card-to-bg)] border border-[var(--card-border)]">
                                                     <div className="min-w-0">
                                                         <p className="text-xs font-medium text-[var(--muted-foreground)] truncate">Fed holds rates at 4.5%</p>
-                                                        <p className="text-[10px] text-[var(--muted-foreground)]/60">18 min ago</p>
+                                                        <p className="type-ui-meta text-[var(--muted-foreground)]/60">18 min ago</p>
                                                     </div>
                                                 </div>
                                             </div>
@@ -674,7 +673,7 @@ export default function MarketIntelligenceClient() {
                                             {/* Mini audio briefing card */}
                                             <div className="px-3.5 py-3 rounded-xl bg-[var(--card-to-bg)] border border-[var(--card-border)] flex items-center gap-3">
                                                 <div className="w-9 h-9 rounded-full bg-[var(--primary)]/10 text-[var(--primary)] border border-[var(--primary)]/20 flex items-center justify-center shrink-0">
-                                                    <MaterialSymbol className="text-sm">play_arrow</MaterialSymbol>
+                                                    <Icon name="play_arrow" className="text-sm" />
                                                 </div>
                                                 <div className="flex-1 min-w-0">
                                                     <p className="text-xs font-semibold text-[var(--foreground)] truncate">
@@ -686,7 +685,7 @@ export default function MarketIntelligenceClient() {
                                                         ))}
                                                     </div>
                                                 </div>
-                                                <span className="text-[10px] text-[var(--muted-foreground)] tabular-nums shrink-0">3:42</span>
+                                                <span className="type-ui-meta text-[var(--muted-foreground)] tabular-nums shrink-0">3:42</span>
                                             </div>
                                         </motion.div>
 

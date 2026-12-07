@@ -184,13 +184,13 @@ export default function AxiomClient() {
               {/* AI Telemetry Readout */}
               <div className="lg:col-span-5 space-y-3 text-xs sm:text-sm">
                 <div className="rounded-2xl surface-elevated p-4 space-y-1.5">
-                  <div className="editorial-kicker text-[10px]">AST LINT GUARDRAIL</div>
+                  <div className="editorial-kicker">AST LINT GUARDRAIL</div>
                   <p className="text-[var(--muted-foreground)]">
                     <code>no-hardcoded-colors</code> &amp; <code>no-raw-html-elements</code> block non-tokenized UI in CI.
                   </p>
                 </div>
                 <div className="rounded-2xl surface-elevated p-4 space-y-1.5">
-                  <div className="editorial-kicker text-[10px]">OPTICAL &amp; RTL ADAPTATION</div>
+                  <div className="editorial-kicker">OPTICAL &amp; RTL ADAPTATION</div>
                   <p className="text-[var(--muted-foreground)]">
                     Logical properties (<code>ps-</code>, <code>pe-</code>, <code>start-</code>, <code>end-</code>) and directional icon mirroring adapt zero-JS on <code>&lt;html dir=&quot;rtl&quot;&gt;</code>.
                   </p>

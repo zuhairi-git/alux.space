@@ -109,14 +109,14 @@ export default function HomeModern() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             {/* Left Editorial Thesis */}
             <div className="lg:col-span-7 space-y-6">
-              <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full surface-panel text-xs font-medium text-[var(--foreground)]/90">
+              <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full surface-panel type-micro text-[var(--foreground)]/90">
                 <span className="h-2 w-2 rounded-full bg-[var(--color-success)] animate-pulse" />
                 <span>{copy.statusBadge}</span>
               </div>
 
               <p className="editorial-kicker">{copy.heroEyebrow}</p>
 
-              <h1 className="text-4xl sm:text-5xl lg:text-[3.55rem] font-extrabold tracking-tight leading-[1.08]">
+              <h1 className="type-display">
                 {copy.heroTitlePre}
                 <span className="bg-gradient-to-r from-[var(--primary)] via-[var(--gradient-mid)] to-[var(--gradient-end)] bg-clip-text text-transparent">
                   {copy.heroTitleHighlight}
@@ -124,7 +124,7 @@ export default function HomeModern() {
                 {copy.heroTitlePost}
               </h1>
 
-              <p className="text-base sm:text-lg text-[var(--muted-foreground)] leading-relaxed max-w-2xl">
+              <p className="type-lead text-[var(--muted-foreground)] measure-lead">
                 {copy.heroDescription}
               </p>
 
@@ -132,7 +132,7 @@ export default function HomeModern() {
                 <Link
                   href={localizePath('/portfolio', locale)}
                   onClick={() => trackEvent('hero_cta_portfolio', 'home', locale)}
-                  className="inline-flex items-center gap-2 h-12 px-6 rounded-xl [background:var(--btn-primary-gradient)] text-[var(--text-on-primary)] font-semibold text-sm shadow-lg hover:opacity-95 transition-all"
+                  className="inline-flex items-center gap-2 h-12 px-6 rounded-xl [background:var(--btn-primary-gradient)] text-[var(--text-on-primary)] type-body-sm font-semibold shadow-lg hover:opacity-95 transition-all"
                 >
                   <span>{copy.ctaPrimary}</span>
                   <Icon name="arrow_forward" size="sm" className="rtl-mirror" />
@@ -141,7 +141,7 @@ export default function HomeModern() {
                 <a
                   href="#flagship-ecosystems"
                   onClick={() => trackEvent('hero_cta_prototypes', 'home', locale)}
-                  className="inline-flex items-center gap-2 h-12 px-5 rounded-xl surface-panel hover:border-[var(--primary)]/50 text-sm font-semibold text-[var(--foreground)] transition-colors"
+                  className="inline-flex items-center gap-2 h-12 px-5 rounded-xl surface-panel hover:border-[var(--primary)]/50 type-body-sm font-semibold text-[var(--foreground)] transition-colors"
                 >
                   <Icon name="ios" size="sm" tone="primary" />
                   <span>{copy.ctaPrototypes}</span>
@@ -154,7 +154,7 @@ export default function HomeModern() {
                   leftIcon={<Icon name="search" size="sm" />}
                   className="rounded-xl border border-[var(--border-subtle)] hidden sm:inline-flex"
                 >
-                  <span className="font-mono-tabular text-xs text-[var(--muted-foreground)]">⌘K</span>
+                  <span className="font-mono-tabular type-micro text-[var(--muted-foreground)]">⌘K</span>
                 </Button>
               </div>
             </div>
@@ -174,16 +174,16 @@ export default function HomeModern() {
                   <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/80 via-black/35 to-transparent" />
                   <div className="absolute bottom-3.5 inset-x-3.5 flex items-end justify-between gap-3 text-white">
                     <div>
-                      <div className="text-base font-bold leading-tight">Ali Al-Zuhairi</div>
-                      <div className="text-xs text-white/80">{copy.portraitRole}</div>
+                      <div className="type-body font-bold leading-tight">Ali Al-Zuhairi</div>
+                      <div className="type-micro text-white/80">{copy.portraitRole}</div>
                     </div>
-                    <span className="font-mono-tabular text-[11px] px-2.5 py-1 rounded-lg bg-black/55 backdrop-blur-md border border-white/15">
+                    <span className="type-micro px-2.5 py-1 rounded-lg bg-black/55 backdrop-blur-md border border-white/15">
                       {copy.portraitLocation}
                     </span>
                   </div>
                 </div>
 
-                <div className="mt-3.5 px-1 flex items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
+                <div className="mt-3.5 px-1 flex items-center justify-between gap-2 type-micro text-[var(--muted-foreground)]">
                   <span className="inline-flex items-center gap-1.5">
                     <Icon name="verified" size="xs" tone="primary" />
                     <span>{copy.portraitCaption}</span>
@@ -210,10 +210,10 @@ export default function HomeModern() {
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
               <div className="max-w-2xl space-y-2.5">
                 <p className="editorial-kicker">{copy.flagshipKicker}</p>
-                <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">
+                <h2 className="type-h2">
                   {copy.flagshipTitle}
                 </h2>
-                <p className="text-sm sm:text-base text-[var(--muted-foreground)]">
+                <p className="type-body text-[var(--muted-foreground)] measure-reading">
                   {copy.flagshipSubtitle}
                 </p>
               </div>
@@ -230,7 +230,7 @@ export default function HomeModern() {
                       onClick={() => setActiveEcosystemId(eco.id)}
                       className="rounded-xl"
                     >
-                      <span className="font-mono-tabular text-[11px] opacity-75">0{idx + 1}</span>
+                      <span className="type-micro nums-tabular opacity-75">0{idx + 1}</span>
                       <span>{eco.title.split(' ')[0]}</span>
                     </Button>
                   );
@@ -251,11 +251,11 @@ export default function HomeModern() {
                 {/* Left Narrative + Metrics + Direct App Launchers */}
                 <div className="lg:col-span-7 space-y-6">
                   <div className="space-y-2">
-                    <span className="editorial-kicker">{activeEcosystem.kicker}</span>
-                    <h3 className="text-2xl sm:text-3xl font-bold tracking-tight">
+                    <span className="type-micro text-[var(--primary)]">{activeEcosystem.kicker}</span>
+                    <h3 className="type-h3">
                       {activeEcosystem.title}
                     </h3>
-                    <p className="text-sm sm:text-base text-[var(--muted-foreground)] leading-relaxed">
+                    <p className="type-body text-[var(--muted-foreground)] measure-reading">
                       {activeEcosystem.thesis}
                     </p>
                   </div>
@@ -267,10 +267,10 @@ export default function HomeModern() {
                         key={metric.label}
                         className="rounded-2xl surface-elevated p-3.5 text-start"
                       >
-                        <div className="font-mono-tabular text-xl sm:text-2xl font-extrabold text-[var(--primary)]">
+                        <div className="type-h3 nums-tabular text-[var(--primary)]">
                           {metric.value}
                         </div>
-                        <div className="text-xs text-[var(--muted-foreground)] mt-0.5">
+                        <div className="type-micro text-[var(--muted-foreground)] mt-0.5">
                           {metric.label}
                         </div>
                       </div>
@@ -280,7 +280,7 @@ export default function HomeModern() {
                   {/* Architectural Highlights */}
                   <ul className="space-y-2">
                     {activeEcosystem.highlights.map((bullet) => (
-                      <li key={bullet} className="flex items-start gap-2.5 text-sm text-[var(--foreground)]/90">
+                      <li key={bullet} className="flex items-start gap-2.5 type-body-sm text-[var(--foreground)]/90">
                         <Icon name="check_circle" size="sm" tone="primary" className="mt-0.5 shrink-0" />
                         <span>{bullet}</span>
                       </li>
@@ -298,11 +298,11 @@ export default function HomeModern() {
                           <Link
                             key={plat.id}
                             href={targetHref}
-                            className="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl surface-elevated hover:border-[var(--primary)]/60 hover:text-[var(--primary)] transition-colors text-xs sm:text-sm font-semibold"
+                            className="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl surface-elevated hover:border-[var(--primary)]/60 hover:text-[var(--primary)] transition-colors type-body-sm font-semibold"
                           >
                             <Icon name={plat.icon} size="sm" tone="primary" />
                             <span>{plat.label}</span>
-                            <span className="font-mono-tabular text-[10px] px-2 py-0.5 rounded-md bg-[var(--primary)]/12 text-[var(--primary)]">
+                            <span className="type-micro px-2 py-0.5 rounded-md bg-[var(--primary)]/12 text-[var(--primary)]">
                               {plat.badge}
                             </span>
                           </Link>
@@ -313,7 +313,7 @@ export default function HomeModern() {
                     <div>
                       <Link
                         href={localizePath(activeEcosystem.caseStudyHref, locale)}
-                        className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--primary)] hover:underline"
+                        className="inline-flex items-center gap-2 type-body-sm font-semibold text-[var(--primary)] hover:underline"
                       >
                         <span>{copy.flagshipReadCase}</span>
                         <Icon name="arrow_forward" size="xs" className="rtl-mirror" />
@@ -335,10 +335,10 @@ export default function HomeModern() {
                     <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" />
                     <div className="absolute bottom-4 inset-x-4 flex items-center justify-between gap-3">
                       <div className="text-white">
-                        <div className="font-mono-tabular text-[10px] uppercase tracking-wider text-white/75">
+                        <div className="type-micro text-white/75">
                           Alux Device &amp; Web Studio
                         </div>
-                        <div className="text-sm font-bold">{activeEcosystem.title}</div>
+                        <div className="type-body-sm font-semibold">{activeEcosystem.title}</div>
                       </div>
                       <Link
                         href={
@@ -346,7 +346,7 @@ export default function HomeModern() {
                             ? activeEcosystem.platforms[0].href
                             : localizePath(activeEcosystem.platforms[0].href, locale)
                         }
-                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white text-black text-xs font-bold hover:opacity-90 transition-opacity shrink-0"
+                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white text-black type-micro font-semibold hover:opacity-90 transition-opacity shrink-0"
                       >
                         <span>{copy.flagshipTryApp}</span>
                         <Icon name="open_in_new" size="xs" />
@@ -366,16 +366,16 @@ export default function HomeModern() {
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
             <div className="max-w-2xl space-y-2">
               <p className="editorial-kicker">{copy.strategicKicker}</p>
-              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">
+              <h2 className="type-h2">
                 {copy.strategicTitle}
               </h2>
-              <p className="text-sm sm:text-base text-[var(--muted-foreground)]">
+              <p className="type-body text-[var(--muted-foreground)] measure-reading">
                 {copy.strategicSubtitle}
               </p>
             </div>
             <Link
               href={localizePath('/portfolio', locale)}
-              className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--primary)] hover:underline shrink-0"
+              className="inline-flex items-center gap-2 type-body-sm font-semibold text-[var(--primary)] hover:underline shrink-0"
             >
               <span>{copy.strategicViewAll}</span>
               <Icon name="arrow_forward" size="xs" className="rtl-mirror" />
@@ -394,20 +394,20 @@ export default function HomeModern() {
                     <span className="h-10 w-10 rounded-xl bg-[var(--primary)]/12 text-[var(--primary)] flex items-center justify-center">
                       <Icon name={item.icon} size="sm" />
                     </span>
-                    <span className="font-mono-tabular text-[11px] px-2.5 py-1 rounded-lg bg-[var(--surface-2)] border border-[var(--border-subtle)] text-[var(--muted-foreground)]">
+                    <span className="type-micro px-2.5 py-1 rounded-lg bg-[var(--surface-2)] border border-[var(--border-subtle)] text-[var(--muted-foreground)]">
                       {item.badge}
                     </span>
                   </div>
-                  <div className="editorial-kicker text-[10px] mb-1.5">{item.kicker}</div>
-                  <h3 className="text-lg font-bold tracking-tight group-hover:text-[var(--primary)] transition-colors mb-2">
+                  <div className="type-micro text-[var(--primary)] mb-1.5">{item.kicker}</div>
+                  <h3 className="type-h4 group-hover:text-[var(--primary)] transition-colors mb-2">
                     {item.title}
                   </h3>
-                  <p className="text-sm text-[var(--muted-foreground)] leading-relaxed">
+                  <p className="type-body-sm text-[var(--muted-foreground)]">
                     {item.summary}
                   </p>
                 </div>
 
-                <div className="mt-5 pt-4 border-t border-[var(--border-subtle)] flex items-center justify-between text-xs font-semibold text-[var(--primary)]">
+                <div className="mt-5 pt-4 border-t border-[var(--border-subtle)] flex items-center justify-between type-micro font-semibold text-[var(--primary)]">
                   <span>{copy.flagshipReadCase}</span>
                   <Icon
                     name="arrow_forward"
@@ -430,7 +430,7 @@ export default function HomeModern() {
           <div className="container mx-auto px-4 max-w-6xl space-y-8">
             <div className="max-w-2xl space-y-2">
               <p className="editorial-kicker">{copy.ledgerKicker}</p>
-              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">
+              <h2 className="type-h2">
                 {copy.ledgerTitle}
               </h2>
             </div>
@@ -438,11 +438,11 @@ export default function HomeModern() {
             {/* Row 1: Philosophy (7 cols) + Current Leadership Role (5 cols) */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
               <div className="lg:col-span-7 surface-panel rounded-3xl p-6 sm:p-8 space-y-4">
-                <h3 className="text-xl sm:text-2xl font-bold tracking-tight">
+                <h3 className="type-h3">
                   {copy.aboutHeading}
                 </h3>
                 {copy.aboutParagraphs.map((para) => (
-                  <p key={para} className="text-sm sm:text-base text-[var(--muted-foreground)] leading-relaxed">
+                  <p key={para} className="type-body text-[var(--muted-foreground)]">
                     {para}
                   </p>
                 ))}
@@ -450,9 +450,9 @@ export default function HomeModern() {
                   {copy.spokenLanguages.map((lang) => (
                     <span
                       key={lang.code}
-                      className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl surface-elevated text-xs"
+                      className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl surface-elevated type-micro"
                     >
-                      <strong className="font-mono-tabular text-[var(--primary)]">{lang.code}</strong>
+                      <strong className="font-semibold text-[var(--primary)]">{lang.code}</strong>
                       <span className="font-semibold">{lang.name}</span>
                       <span className="text-[var(--muted-foreground)]">· {lang.level}</span>
                     </span>
@@ -462,18 +462,18 @@ export default function HomeModern() {
 
               <div className="lg:col-span-5 surface-panel rounded-3xl p-6 sm:p-8 flex flex-col justify-between border-[var(--border-strong)]">
                 <div className="space-y-3">
-                  <div className="inline-flex items-center gap-2 editorial-kicker text-[10px]">
+                  <div className="inline-flex items-center gap-2 type-micro text-[var(--primary)]">
                     <span className="h-2 w-2 rounded-full bg-[var(--color-success)]" />
                     <span>{copy.nowBadge}</span>
                   </div>
-                  <h3 className="text-xl sm:text-2xl font-bold">{copy.nowRole}</h3>
-                  <div className="flex items-center justify-between text-xs font-mono-tabular text-[var(--muted-foreground)] pb-2 border-b border-[var(--border-subtle)]">
+                  <h3 className="type-h3">{copy.nowRole}</h3>
+                  <div className="flex items-center justify-between type-micro nums-tabular text-[var(--muted-foreground)] pb-2 border-b border-[var(--border-subtle)]">
                     <span>{copy.nowCompany}</span>
                     <span>{copy.nowPeriod}</span>
                   </div>
                   <ul className="space-y-2.5 pt-1">
                     {copy.nowBullets.map((point) => (
-                      <li key={point} className="flex items-start gap-2.5 text-sm text-[var(--foreground)]/90">
+                      <li key={point} className="flex items-start gap-2.5 type-body-sm text-[var(--foreground)]/90">
                         <Icon name="check" size="xs" tone="primary" className="mt-1 shrink-0" />
                         <span>{point}</span>
                       </li>
@@ -485,7 +485,7 @@ export default function HomeModern() {
 
             {/* Row 2: Career Trajectory Ledger */}
             <div id="work-experience" className="surface-panel rounded-3xl p-6 sm:p-8">
-              <h3 className="text-lg sm:text-xl font-bold mb-6">{copy.careerHeading}</h3>
+              <h3 className="type-h4 mb-6">{copy.careerHeading}</h3>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
                 {copy.careerEntries.map((entry, idx) => (
                   <div
@@ -494,18 +494,18 @@ export default function HomeModern() {
                   >
                     <div>
                       <div className="flex items-center justify-between gap-2 mb-3">
-                        <span className="font-mono-tabular text-xs font-bold text-[var(--primary)]">
+                        <span className="type-micro nums-tabular font-bold text-[var(--primary)]">
                           0{idx + 1}
                         </span>
-                        <span className="font-mono-tabular text-[11px] text-[var(--muted-foreground)]">
+                        <span className="type-micro nums-tabular text-[var(--muted-foreground)]">
                           {entry.period}
                         </span>
                       </div>
-                      <h4 className="text-base font-bold text-[var(--foreground)]">{entry.role}</h4>
-                      <div className="text-xs font-semibold text-[var(--primary)] mt-0.5 mb-3">
+                      <h4 className="type-body font-semibold text-[var(--foreground)]">{entry.role}</h4>
+                      <div className="type-micro font-semibold text-[var(--primary)] mt-0.5 mb-3">
                         {entry.company}
                       </div>
-                      <p className="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">
+                      <p className="type-body-sm text-[var(--muted-foreground)]">
                         {entry.impact}
                       </p>
                     </div>
@@ -517,15 +517,15 @@ export default function HomeModern() {
             {/* Row 3: Core Capabilities + Ecosystem Tooling */}
             <div id="strengths-skills" className="grid grid-cols-1 lg:grid-cols-12 gap-6">
               <div className="lg:col-span-7 surface-panel rounded-3xl p-6 sm:p-8">
-                <h3 className="text-lg sm:text-xl font-bold mb-5">{copy.capabilitiesHeading}</h3>
+                <h3 className="type-h4 mb-5">{copy.capabilitiesHeading}</h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {copy.capabilities.map((cap) => (
                     <div key={cap.title} className="rounded-2xl surface-elevated p-4 space-y-2">
                       <div className="h-9 w-9 rounded-xl bg-[var(--primary)]/12 text-[var(--primary)] flex items-center justify-center">
                         <Icon name={cap.icon} size="sm" />
                       </div>
-                      <h4 className="text-sm font-bold">{cap.title}</h4>
-                      <p className="text-xs text-[var(--muted-foreground)] leading-relaxed">
+                      <h4 className="type-body-sm font-semibold">{cap.title}</h4>
+                      <p className="type-body-sm text-[var(--muted-foreground)]">
                         {cap.desc}
                       </p>
                     </div>
@@ -535,16 +535,16 @@ export default function HomeModern() {
 
               <div className="lg:col-span-5 surface-panel rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
                 <div>
-                  <h3 className="text-lg sm:text-xl font-bold mb-5">{copy.stackHeading}</h3>
+                  <h3 className="type-h4 mb-5">{copy.stackHeading}</h3>
                   <div className="space-y-4">
                     {copy.stackGroups.map((group) => (
                       <div key={group.label}>
-                        <div className="editorial-kicker text-[10px] mb-2">{group.label}</div>
+                        <div className="type-micro text-[var(--muted-foreground)] mb-2">{group.label}</div>
                         <div className="flex flex-wrap gap-1.5">
                           {group.items.map((tool) => (
                             <span
                               key={tool}
-                              className="font-mono-tabular text-xs px-2.5 py-1 rounded-lg surface-elevated text-[var(--foreground)]/85"
+                              className="type-micro px-2.5 py-1 rounded-lg surface-elevated text-[var(--foreground)]/85"
                             >
                               {tool}
                             </span>
@@ -565,7 +565,7 @@ export default function HomeModern() {
         <section id="podcast" className="container mx-auto px-4 max-w-6xl py-16 md:py-24">
           <div className="max-w-2xl space-y-2 mb-10">
             <p className="editorial-kicker">{copy.editorialKicker}</p>
-            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">
+            <h2 className="type-h2">
               {copy.editorialTitle}
             </h2>
           </div>
@@ -574,14 +574,14 @@ export default function HomeModern() {
             {/* Featured Essay Card */}
             <div className="lg:col-span-7 surface-panel rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
               <div className="space-y-3">
-                <span className="editorial-kicker text-[10px]">{copy.featuredEssayBadge}</span>
-                <h3 className="text-2xl font-bold tracking-tight leading-snug">
+                <span className="type-micro text-[var(--primary)]">{copy.featuredEssayBadge}</span>
+                <h3 className="type-h3">
                   {copy.featuredEssayTitle}
                 </h3>
-                <p className="text-sm sm:text-base text-[var(--muted-foreground)] leading-relaxed">
+                <p className="type-body text-[var(--muted-foreground)] measure-reading">
                   {copy.featuredEssayDesc}
                 </p>
-                <div className="font-mono-tabular text-xs text-[var(--muted-foreground)] pt-1">
+                <div className="type-micro nums-tabular text-[var(--muted-foreground)] pt-1">
                   {copy.featuredEssayMeta}
                 </div>
               </div>
@@ -589,14 +589,14 @@ export default function HomeModern() {
               <div className="pt-6 mt-6 border-t border-[var(--border-subtle)] flex flex-wrap items-center justify-between gap-3">
                 <Link
                   href={localizePath('/blog/sharpened-by-machine', locale)}
-                  className="inline-flex items-center gap-2 text-sm font-bold text-[var(--primary)] hover:underline"
+                  className="inline-flex items-center gap-2 type-body-sm font-semibold text-[var(--primary)] hover:underline"
                 >
                   <span>{copy.featuredEssayCta}</span>
                   <Icon name="arrow_forward" size="xs" className="rtl-mirror" />
                 </Link>
                 <Link
                   href={localizePath('/blog', locale)}
-                  className="text-xs font-semibold text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
+                  className="type-micro font-semibold text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
                 >
                   {copy.allEssaysCta}
                 </Link>
@@ -607,17 +607,17 @@ export default function HomeModern() {
             <div className="lg:col-span-5 rounded-3xl p-6 sm:p-8 [background:var(--gradient-cosmic)] text-[var(--text-on-cosmic)] shadow-xl flex flex-col justify-between">
               <div className="space-y-3">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono-tabular text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full bg-white/15">
+                  <span className="type-micro font-semibold px-2.5 py-1 rounded-full bg-white/15">
                     {copy.featuredAudioBadge}
                   </span>
-                  <span className="font-mono-tabular text-xs text-white/85">
+                  <span className="type-micro nums-tabular text-white/85">
                     {copy.featuredAudioDuration}
                   </span>
                 </div>
-                <h3 className="text-xl sm:text-2xl font-bold leading-snug text-white">
+                <h3 className="type-h3 text-white">
                   {copy.featuredAudioTitle}
                 </h3>
-                <p className="text-sm text-white/85 leading-relaxed">
+                <p className="type-body-sm text-white/85">
                   {copy.featuredAudioDesc}
                 </p>
               </div>
@@ -635,7 +635,7 @@ export default function HomeModern() {
 
                 <Link
                   href={localizePath('/audio', locale)}
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-white/90 hover:text-white underline-offset-4 hover:underline"
+                  className="inline-flex items-center gap-1.5 type-micro font-semibold text-white/90 hover:text-white underline-offset-4 hover:underline"
                 >
                   <span>{copy.openAudioStudioCta}</span>
                   <Icon name="arrow_forward" size="xs" className="rtl-mirror" />
@@ -652,7 +652,7 @@ export default function HomeModern() {
           <div>
             <div className="mb-8 space-y-2">
               <p className="editorial-kicker">{copy.endorsementsKicker}</p>
-              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">
+              <h2 className="type-h2">
                 {t('home.testimonials.title')}
               </h2>
             </div>
@@ -667,10 +667,10 @@ export default function HomeModern() {
           {/* Closing Contact Ledger */}
           <div className="surface-panel rounded-3xl p-8 sm:p-10 lg:p-12 flex flex-col lg:flex-row lg:items-center justify-between gap-8 border-[var(--border-strong)]">
             <div className="max-w-2xl space-y-2.5">
-              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">
+              <h2 className="type-h3">
                 {copy.contactTitle}
               </h2>
-              <p className="text-sm sm:text-base text-[var(--muted-foreground)] leading-relaxed">
+              <p className="type-body text-[var(--muted-foreground)] measure-reading">
                 {copy.contactBody}
               </p>
             </div>
@@ -680,14 +680,14 @@ export default function HomeModern() {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackEvent('cta_linkedin_click', 'home', locale)}
-                className="inline-flex items-center gap-2 h-11 px-5 rounded-xl [background:var(--btn-primary-gradient)] text-[var(--text-on-primary)] text-sm font-semibold shadow-md hover:opacity-95 transition-opacity"
+                className="inline-flex items-center gap-2 h-11 px-5 rounded-xl [background:var(--btn-primary-gradient)] text-[var(--text-on-primary)] type-body-sm font-semibold shadow-md hover:opacity-95 transition-opacity"
               >
                 <span>{copy.contactLinkedin}</span>
                 <Icon name="open_in_new" size="xs" />
               </a>
               <Link
                 href="/design"
-                className="inline-flex items-center gap-2 h-11 px-5 rounded-xl surface-elevated hover:border-[var(--primary)]/50 text-sm font-semibold transition-colors"
+                className="inline-flex items-center gap-2 h-11 px-5 rounded-xl surface-elevated hover:border-[var(--primary)]/50 type-body-sm font-semibold transition-colors"
               >
                 <Icon name="palette" size="sm" tone="primary" />
                 <span>{copy.contactDesignSystem}</span>

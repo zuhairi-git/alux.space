@@ -105,7 +105,7 @@ export default function LanguageSwitcher() {
             aria-expanded={open}
             aria-label={`${t('languageSwitcher.title')}: ${activeConfig.englishLabel}`}
             className={`
-              relative flex items-center justify-center w-10 h-10 rounded-full transition-all duration-200 font-bold text-sm
+              relative flex items-center justify-center w-10 h-10 max-md:w-11 max-md:h-11 rounded-full transition-all duration-200 type-ui-body font-bold
               focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2
               ${triggerStyles}
             `}

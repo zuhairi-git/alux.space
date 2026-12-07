@@ -91,13 +91,14 @@ export default function TestimonialCarousel({
             {/* Decorative open-quote mark — inside card, clipped safely */}
             <span
               aria-hidden="true"
+              // eslint-disable-next-line design-system/no-arbitrary-type -- decorative quote mark, not text
               className="absolute -top-4 -start-2 text-[9rem] md:text-[12rem] leading-none font-serif text-[var(--primary)] opacity-10 select-none pointer-events-none"
             >
               &ldquo;
             </span>
             {/* Quote text — scrollable if text overflows */}
             <div className="flex-1 overflow-y-auto pe-1 mb-6 scrollbar-thin">
-              <p className="text-xs md:text-sm leading-relaxed text-foreground">
+              <p className="type-body-sm text-foreground measure-reading">
                 {highlightText(current.text, highlights)}
               </p>
             </div>
@@ -111,8 +112,8 @@ export default function TestimonialCarousel({
                 </span>
               </div>
               <div>
-                <p className="text-sm font-semibold text-foreground leading-tight">{current.name}</p>
-                <p className="text-xs text-[var(--muted-foreground)] mt-0.5">{current.position}</p>
+                <p className="type-body-sm font-semibold text-foreground leading-tight">{current.name}</p>
+                <p className="type-micro text-[var(--muted-foreground)] mt-0.5">{current.position}</p>
               </div>
             </div>
           </MotionDiv>

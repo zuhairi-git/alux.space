@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { usePathname, useSearchParams } from 'next/navigation';
 import { useState, useCallback, Suspense, useMemo, useRef } from 'react';
 import ThemeSwitch from '@/components/ThemeSwitch';
-import MaterialSymbol from '@/components/ui/MaterialSymbol';
+import Icon from '@/components/ui/Icon';
 
 /* ── Sidebar nav structure ──────────────────────────────── */
 
@@ -33,7 +33,7 @@ const sidebarNav: NavGroup[] = [
       { label: 'Radius',      section: 'radius',      icon: 'rounded_corner' },
       { label: 'Shadows',     section: 'shadows',     icon: 'layers' },
       { label: 'Spacing',     section: 'spacing',     icon: 'space_bar' },
-      { label: 'Typography',  section: 'typography',  icon: 'text_fields' },
+      { label: 'Typography',  href: '/design/typography', icon: 'text_fields' },
     ],
   },
   {
@@ -143,13 +143,13 @@ function DesignLayoutInner({ children }: { children: React.ReactNode }) {
           className="p-1.5 rounded-lg hover:bg-foreground/8 transition-colors"
           aria-label="Toggle sidebar"
         >
-          <MaterialSymbol className="text-xl">{sidebarOpen ? 'close' : 'menu'}</MaterialSymbol>
+          <Icon name={sidebarOpen ? 'close' : 'menu'} className="text-xl" />
         </button>
         <h1 className="font-heading text-lg font-bold flex-1" style={{ textShadow: 'none' }}>
           Design System
         </h1>
         <Link href="/" className="p-1.5 rounded-lg hover:bg-foreground/8 transition-colors opacity-60 hover:opacity-100" aria-label="Back to site">
-          <MaterialSymbol className="text-xl">home</MaterialSymbol>
+          <Icon name="home" className="text-xl" />
         </Link>
         <ThemeSwitch />
       </div>
@@ -168,7 +168,7 @@ function DesignLayoutInner({ children }: { children: React.ReactNode }) {
           {/* Desktop header */}
           <div className="hidden lg:block shrink-0 px-5 pt-6 pb-3">
             <Link href="/design" className="block" onClick={handleNavClick}>
-              <span className="editorial-kicker text-[10px]">ALUX FOUNDATIONS 2.0</span>
+              <span className="editorial-kicker">ALUX FOUNDATIONS 2.0</span>
               <h1 className="font-heading text-xl font-bold mt-0.5" style={{ textShadow: 'none' }}>
                 Design System Studio
               </h1>
@@ -178,13 +178,13 @@ function DesignLayoutInner({ children }: { children: React.ReactNode }) {
               <button
                 type="button"
                 onClick={() => setPreviewDir((d) => (d === 'ltr' ? 'rtl' : 'ltr'))}
-                className="font-mono-tabular text-[11px] px-2.5 py-1 rounded-lg bg-foreground/[0.06] border border-[var(--card-border)] hover:border-primary/50 transition-colors cursor-pointer"
+                className="font-mono-tabular type-ui-meta px-2.5 py-1 rounded-lg bg-foreground/[0.06] border border-[var(--card-border)] hover:border-primary/50 transition-colors cursor-pointer"
               >
                 Dir: {previewDir.toUpperCase()}
               </button>
               <Link
                 href="/en/portfolio/axiom"
-                className="text-[11px] px-2.5 py-1 rounded-lg bg-primary/10 text-primary font-semibold hover:bg-primary/20 transition-colors"
+                className="type-ui-meta px-2.5 py-1 rounded-lg bg-primary/10 text-primary font-semibold hover:bg-primary/20 transition-colors"
               >
                 Axiom Study →
               </Link>
@@ -194,7 +194,7 @@ function DesignLayoutInner({ children }: { children: React.ReactNode }) {
           {/* Search input */}
           <div className="shrink-0 px-3 pb-3">
             <div className="relative">
-              <MaterialSymbol className="absolute start-2.5 top-1/2 -translate-y-1/2 text-[16px] opacity-40 pointer-events-none">search</MaterialSymbol>
+              <Icon name="search" className="absolute start-2.5 top-1/2 -translate-y-1/2 text-[length:var(--icon-size-sm)] opacity-40 pointer-events-none" />
               <input
                 ref={searchRef}
                 type="search"
@@ -207,15 +207,15 @@ function DesignLayoutInner({ children }: { children: React.ReactNode }) {
               {searchQuery && (
                 <button
                   onClick={() => setSearchQuery('')}
-                  className="absolute end-2 top-1/2 -translate-y-1/2 text-[14px] opacity-40 hover:opacity-80 transition-opacity"
+                  className="absolute end-2 top-1/2 -translate-y-1/2 type-ui-body opacity-40 hover:opacity-80 transition-opacity"
                   aria-label="Clear search"
                 >
-                  <MaterialSymbol className="text-[16px]">close</MaterialSymbol>
+                  <Icon name="close" className="text-[length:var(--icon-size-sm)]" />
                 </button>
               )}
             </div>
             {searchQuery && (
-              <p className="text-[10px] opacity-40 mt-1 px-1">
+              <p className="type-ui-meta opacity-40 mt-1 px-1">
                 {totalMatches} result{totalMatches !== 1 ? 's' : ''}
               </p>
             )}
@@ -225,7 +225,7 @@ function DesignLayoutInner({ children }: { children: React.ReactNode }) {
           <nav className="flex-1 min-h-0 overflow-y-auto px-3 py-1 space-y-5">
             {filteredGroups.map((group) => (
               <div key={group.title}>
-                <span className="px-2 text-[11px] font-semibold uppercase tracking-wider opacity-40">
+                <span className="px-2 type-ui-meta font-semibold uppercase tracking-wider opacity-40">
                   {group.title}
                 </span>
                 <ul className="mt-1.5 space-y-0.5">
@@ -245,7 +245,7 @@ function DesignLayoutInner({ children }: { children: React.ReactNode }) {
                             }
                           `}
                         >
-                          <MaterialSymbol className="text-[18px]">{item.icon}</MaterialSymbol>
+                          <Icon name={item.icon} className="text-[length:var(--icon-size-md)]" />
                           {item.label}
                         </Link>
                       </li>
@@ -264,11 +264,11 @@ function DesignLayoutInner({ children }: { children: React.ReactNode }) {
                 className="p-1.5 rounded-lg opacity-60 hover:opacity-100 hover:bg-foreground/8 transition-colors"
                 aria-label="Back to site"
               >
-                <MaterialSymbol className="text-[20px]">home</MaterialSymbol>
+                <Icon name="home" className="text-[length:var(--icon-size-md)]" />
               </Link>
               <ThemeSwitch />
             </div>
-            <p className="text-[10px] opacity-30 px-2.5 mt-3">
+            <p className="type-ui-meta opacity-30 px-2.5 mt-3">
               Tokens in <code>design-system/tokens.css</code>
             </p>
           </div>

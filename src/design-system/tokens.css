@@ -835,17 +835,150 @@
 
 /* -------------------------------------------------------
    3. TYPOGRAPHY
+   See REDESIGN_STRATEGY.md §3. Three rules hold everywhere:
+     - a size never travels without its line height, tracking and weight
+       (use the type-* utilities in typography.css, or <Text>/<Heading>);
+     - 12px is the smallest text on the site;
+     - Arabic has its own values (bottom of this block), not a translation
+       of the Latin ones.
    ------------------------------------------------------- */
 :root {
-  --font-poppins:  'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-  --font-roboto:   'Inter', system-ui, -apple-system, sans-serif;
-  --font-tajawal:  'IBM Plex Sans Arabic', 'Tajawal', sans-serif;
-  --font-display:  var(--font-poppins);
-  --font-sans:     var(--font-roboto);
-  --font-arabic:   var(--font-tajawal);
-  --font-mono:     'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  /* ── Families, by role ─────────────────────────────────────────────────
+     The names match what next/font registers in src/app/layout.tsx; the
+     "Fallback" faces are next/font's metric-adjusted system fallbacks. */
+  --font-display:  'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', system-ui, -apple-system, sans-serif;
+  --font-text:     'Inter', 'Inter Fallback', system-ui, -apple-system, sans-serif;
+  --font-mono:     'JetBrains Mono', 'JetBrains Mono Fallback', ui-monospace, SFMono-Regular, monospace;
+  --font-arabic:   'IBM Plex Sans Arabic', 'Inter', 'Inter Fallback', system-ui, sans-serif;
+  /* Long-form prose. An alias today, so a reading face can be trialled later
+     by changing this one line. */
+  --font-reading:  var(--font-text);
 
-  /* Type scale (major third — 1.25 ratio) */
+  /* Role to family, switched as a set for Arabic below. */
+  --font-heading:  var(--font-display);
+  --font-body:     var(--font-text);
+  --font-kicker:   var(--font-mono);
+  --font-sans:     var(--font-text);
+
+  /* Deprecated names from before the typeface change. They no longer describe
+     the fonts they point at; remove once nothing references them. */
+  --font-poppins:  var(--font-display);
+  --font-roboto:   var(--font-text);
+  --font-tajawal:  var(--font-arabic);
+
+  /* ── A. Editorial scale: Home, blog, case-study prose, hub ─────────────
+     Fluid between 375px and 1440px. rem + vw (not bare vw) so the text
+     still responds to browser zoom. */
+  --type-display-size:   clamp(2.5rem, 1.796rem + 3.005vw, 4.5rem);    /* 40 to 72 */
+  --type-display-line:   1.04;
+  --type-display-track:  -0.035em;
+  --type-display-weight: 700;
+
+  --type-h1-size:        clamp(2rem, 1.648rem + 1.502vw, 3rem);        /* 32 to 48 */
+  --type-h1-line:        1.1;
+  --type-h1-track:       -0.03em;
+  --type-h1-weight:      700;
+
+  --type-h2-size:        clamp(1.5rem, 1.324rem + 0.751vw, 2rem);      /* 24 to 32 */
+  --type-h2-line:        1.18;
+  --type-h2-track:       -0.02em;
+  --type-h2-weight:      600;
+
+  --type-h3-size:        clamp(1.25rem, 1.162rem + 0.376vw, 1.5rem);   /* 20 to 24 */
+  --type-h3-line:        1.25;
+  --type-h3-track:       -0.015em;
+  --type-h3-weight:      600;
+
+  --type-h4-size:        1.125rem;                                     /* 18 */
+  --type-h4-line:        1.35;
+  --type-h4-track:       -0.01em;
+  --type-h4-weight:      600;
+
+  --type-lead-size:      clamp(1.125rem, 1.081rem + 0.188vw, 1.25rem); /* 18 to 20 */
+  --type-lead-line:      1.5;
+  --type-lead-track:     0em;
+  --type-lead-weight:    400;
+
+  --type-reading-size:   clamp(1.0625rem, 1.019rem + 0.188vw, 1.1875rem); /* 17 to 19 */
+  --type-reading-line:   1.7;
+  --type-reading-track:  0em;
+  --type-reading-weight: 400;
+
+  --type-body-size:      1rem;                                         /* 16 */
+  --type-body-line:      1.6;
+  --type-body-track:     0em;
+  --type-body-weight:    400;
+
+  --type-body-sm-size:   0.875rem;                                     /* 14 */
+  --type-body-sm-line:   1.5;
+  --type-body-sm-track:  0em;
+  --type-body-sm-weight: 400;
+
+  --type-caption-size:   0.8125rem;                                    /* 13 */
+  --type-caption-line:   1.45;
+  --type-caption-track:  0.005em;
+  --type-caption-weight: 400;
+
+  --type-micro-size:     0.75rem;                                      /* 12, the floor */
+  --type-micro-line:     1.35;
+  --type-micro-track:    0.01em;
+  --type-micro-weight:   500;
+
+  --type-kicker-size:    0.75rem;                                      /* 12 */
+  --type-kicker-line:    1.3;
+  --type-kicker-track:   0.12em;
+  --type-kicker-weight:  500;
+  --type-kicker-case:    uppercase;
+
+  --type-metric-size:    clamp(1.75rem, 1.486rem + 1.127vw, 2.5rem);   /* 28 to 40 */
+  --type-metric-line:    1;
+  --type-metric-track:   -0.02em;
+  --type-metric-weight:  600;
+
+  /* ── B. Interface scale: portal, workbenches, studio chrome ────────────
+     Fixed. Product UI does not reflow its type with the viewport. */
+  --type-ui-title-size:     1.25rem;    /* 20 / 28 */
+  --type-ui-title-line:     1.4;
+  --type-ui-title-track:    -0.01em;
+  --type-ui-title-weight:   600;
+
+  --type-ui-heading-size:   1rem;       /* 16 / 24 */
+  --type-ui-heading-line:   1.5;
+  --type-ui-heading-track:  -0.005em;
+  --type-ui-heading-weight: 600;
+
+  --type-ui-body-size:      0.875rem;   /* 14 / 20 */
+  --type-ui-body-line:      1.43;
+  --type-ui-body-track:     0em;
+  --type-ui-body-weight:    400;
+
+  --type-ui-label-size:     0.8125rem;  /* 13 / 18 */
+  --type-ui-label-line:     1.385;
+  --type-ui-label-track:    0em;
+  --type-ui-label-weight:   500;
+
+  --type-ui-meta-size:      0.75rem;    /* 12 / 16 */
+  --type-ui-meta-line:      1.334;
+  --type-ui-meta-track:     0.005em;
+  --type-ui-meta-weight:    400;
+
+  --type-ui-data-size:      0.8125rem;  /* 13 / 18, mono, tabular */
+  --type-ui-data-line:      1.385;
+  --type-ui-data-track:     0em;
+  --type-ui-data-weight:    500;
+
+  --type-ui-metric-size:    1.75rem;    /* 28 / 32, tabular */
+  --type-ui-metric-line:    1.143;
+  --type-ui-metric-track:   -0.02em;
+  --type-ui-metric-weight:  600;
+
+  /* ── Measure (line length) ───────────────────────────────────────────── */
+  --measure-reading: 68ch;
+  --measure-lead:    52ch;
+  --measure-card:    46ch;
+
+  /* ── Legacy scale ──────────────────────────────────────────────────────
+     Still referenced by older components. New code uses the roles above. */
   --font-size-xs:   0.75rem;   /* 12px */
   --font-size-sm:   0.875rem;  /* 14px */
   --font-size-base: 1rem;      /* 16px */
@@ -856,30 +989,70 @@
   --font-size-4xl:  2.25rem;   /* 36px */
   --font-size-5xl:  3rem;      /* 48px */
 
-  /* Line heights */
   --leading-tight:  1.25;
   --leading-snug:   1.375;
   --leading-normal: 1.5;
   --leading-relaxed:1.625;
 
-  /* Font weights */
   --font-normal:    400;
   --font-medium:    500;
   --font-semibold:  600;
   --font-bold:      700;
 
-  /* Letter spacing */
   --ls-tight:    -0.025em;
   --ls-normal:    0em;
   --ls-wide:      0.04em;
   --ls-wider:     0.08em;
 
-  /* Fluid heading sizes (clamp: min / preferred / max) */
-  --text-hero:  clamp(3rem, 6vw, 5rem);
-  --text-h1:    clamp(2rem, 4vw, 3rem);
-  --text-h2:    clamp(1.5rem, 3vw, 2.25rem);
-  --text-h3:    clamp(1.25rem, 2vw, 1.75rem);
-  --text-h4:    clamp(1rem, 1.5vw, 1.25rem);
+  --text-hero:  var(--type-display-size);
+  --text-h1:    var(--type-h1-size);
+  --text-h2:    var(--type-h2-size);
+  --text-h3:    var(--type-h3-size);
+  --text-h4:    var(--type-h4-size);
+}
+
+/* ── Arabic ──────────────────────────────────────────────────────────────
+   - No tracking, ever: letter-spacing pulls joined letterforms apart.
+   - No uppercase: the script has no case, so the kicker changes face instead.
+   - Looser leading for the taller ascenders, descenders and diacritics.
+   - Small sizes step up about 6%: Plex Arabic reads smaller than Inter at
+     the same pixel size.
+   - IBM Plex Sans Arabic stops at 700.
+   The second selector gives an Arabic passage inside an English or Finnish
+   page (a quotation, the specimen page) the same values. */
+:root:lang(ar),
+[lang='ar'] {
+  --font-heading:  var(--font-arabic);
+  --font-body:     var(--font-arabic);
+  --font-reading:  var(--font-arabic);
+  --font-kicker:   var(--font-arabic);
+  --font-sans:     var(--font-arabic);
+
+  --type-display-track: 0em;  --type-display-line: 1.2;
+  --type-h1-track:      0em;  --type-h1-line:      1.25;
+  --type-h2-track:      0em;  --type-h2-line:      1.3;
+  --type-h3-track:      0em;  --type-h3-line:      1.4;
+  --type-h4-track:      0em;  --type-h4-line:      1.5;
+  --type-lead-line:     1.7;
+  --type-reading-line:  1.85;
+  --type-body-size:     1.0625rem;  --type-body-line:    1.75;
+  --type-body-sm-size:  0.9375rem;  --type-body-sm-line: 1.7;
+  --type-caption-size:  0.875rem;   --type-caption-line: 1.6;  --type-caption-track: 0em;
+  --type-micro-size:    0.8125rem;  --type-micro-line:   1.5;  --type-micro-track:   0em;
+  --type-kicker-size:   0.8125rem;  --type-kicker-line:  1.5;  --type-kicker-track:  0em;
+  --type-kicker-case:   none;
+  --type-metric-track:  0em;
+
+  --type-ui-title-track:   0em;  --type-ui-title-line:   1.5;
+  --type-ui-heading-track: 0em;  --type-ui-heading-line: 1.6;
+  --type-ui-body-size:     0.9375rem;  --type-ui-body-line:  1.6;
+  --type-ui-label-size:    0.875rem;   --type-ui-label-line: 1.5;
+  --type-ui-meta-size:     0.8125rem;  --type-ui-meta-line:  1.5;  --type-ui-meta-track: 0em;
+  --type-ui-metric-track:  0em;
+
+  --measure-reading: 60ch;
+
+  --ls-tight: 0em;  --ls-wide: 0em;  --ls-wider: 0em;
 }
 
 /* -------------------------------------------------------
@@ -937,9 +1110,9 @@
   --btn-gap-md: 0.5rem;
   --btn-gap-lg: 0.625rem;
 
-  --btn-font-size-sm: 13px;
-  --btn-font-size-md: 14px;
-  --btn-font-size-lg: 15px;
+  --btn-font-size-sm: var(--type-ui-body-size);
+  --btn-font-size-md: var(--type-ui-body-size);
+  --btn-font-size-lg: var(--type-body-size);
 
   --btn-radius-sm: var(--radius-md);
   --btn-radius-md: var(--radius-md);
@@ -952,6 +1125,16 @@
   --btn-icon-only-icon-size-sm: var(--icon-size-sm);
   --btn-icon-only-icon-size-md: var(--icon-size-md);
   --btn-icon-only-icon-size-lg: var(--icon-size-lg);
+}
+
+/* Touch: on small screens and on any touch-first device, the two smaller
+   button sizes grow to the 44px minimum target (WCAG 2.5.5, and both
+   platform guidelines). Their type and padding stay the same. */
+@media (max-width: 639.98px), (pointer: coarse) {
+  :root {
+    --btn-height-sm: 2.75rem;
+    --btn-height-md: 2.75rem;
+  }
 }
 
 /* -------------------------------------------------------

@@ -2,7 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
-import MaterialSymbol from '@/components/ui/MaterialSymbol';
+import Icon from '@/components/ui/Icon';
 
 export interface BreadcrumbItem {
   label: string;
@@ -21,9 +21,7 @@ export default function Breadcrumb({
   className = '',
 }: BreadcrumbProps) {
   const separatorEl = separator || (
-    <MaterialSymbol className="text-[14px] opacity-30">
-      chevron_right
-    </MaterialSymbol>
+    <Icon name="chevron_right" className="text-[length:var(--icon-size-xs)] opacity-30" />
   );
 
   return (

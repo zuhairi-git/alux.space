@@ -6,7 +6,7 @@ import { useTheme } from '@/context/ThemeContext';
 import type { Theme } from '@/context/ThemeContext';
 import Tooltip from './ui/Tooltip';
 import { LiveRegion } from './ui/LiveRegion';
-import MaterialSymbol from '@/components/ui/MaterialSymbol';
+import Icon from '@/components/ui/Icon';
 
 export default function ThemeSwitch() {
   const { theme, setTheme } = useTheme();
@@ -33,7 +33,7 @@ export default function ThemeSwitch() {
             <button
               onClick={() => handleThemeChange(t.value as Theme)}
               className={`
-                relative flex items-center justify-center w-8 h-8 rounded-full transition-all duration-200
+                relative flex items-center justify-center w-8 h-8 max-md:w-11 max-md:h-11 rounded-full transition-all duration-200
                 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-1
                 ${!isActive && 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}
               `}
@@ -55,14 +55,11 @@ export default function ThemeSwitch() {
                   transition={{ type: "spring", stiffness: 500, damping: 30 }}
                 />
               )}
-              <MaterialSymbol className={`text-[18px] relative z-10
+              <Icon name={t.icon} className={`text-[length:var(--icon-size-md)] relative z-10
                 ${isActive
                   ? (t.value === 'colorful' ? 'text-white' : t.value === 'light' ? 'text-[var(--primary)]' : 'text-[var(--primary)]')
                   : ''
-                }`}
-              >
-                {t.icon}
-              </MaterialSymbol>
+                }`} />
             </button>
           </Tooltip>
         );

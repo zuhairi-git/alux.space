@@ -43,7 +43,7 @@ interface BadgeProps {
 }
 
 const sizeClasses: Record<BadgeSize, string> = {
-  sm: 'px-2 py-0.5 text-[10px]',
+  sm: 'px-2 py-0.5 type-ui-meta',
   md: 'px-2.5 py-1 text-xs',
 };
 

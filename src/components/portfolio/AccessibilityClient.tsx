@@ -8,11 +8,10 @@ import Navigation from '@/components/Navigation';
 import CaseStudyHero from './CaseStudyHero';
 import CaseStudySection, { CaseStudyItem } from './CaseStudySection';
 import CaseStudyProgress from './CaseStudyProgress';
-import MaterialSymbol from '@/components/ui/MaterialSymbol';
 
 export default function AccessibilityClient() {
   // Tajawal is self-hosted by next/font in the root layout and exposed as
-  // --font-tajawal — no runtime <link> injection needed.
+  // --font-arabic — no runtime <link> injection needed.
   const { locale } = useLanguage();
 
   // Get localized text content
@@ -426,7 +425,6 @@ export default function AccessibilityClient() {
     }
   ];
 
-
   return (
     <div className="min-h-screen transition-colors duration-300 bg-[var(--background)] text-[var(--foreground)]">
       <Navigation />
@@ -696,14 +694,14 @@ export default function AccessibilityClient() {
 
                               {/* Traits — inline text, not pills */}
                               <div className="flex items-baseline gap-2 mb-6 pb-6 border-b border-current/[0.06]">
-                                <span className="text-[11px] font-bold uppercase tracking-[0.15em] text-ds-warning flex-shrink-0">Traits</span>
+                                <span className="type-ui-meta font-bold uppercase tracking-[0.15em] text-ds-warning flex-shrink-0">Traits</span>
                                 <span className="text-sm opacity-60">{persona.traits.join(' · ')}</span>
                               </div>
 
                               {/* Detail columns — inline-start border accent, no boxes */}
                               <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
                                 <div className="border-s-2 border-ds-emerald-600/30 ps-4">
-                                  <h4 className="text-[11px] font-bold uppercase tracking-[0.15em] text-ds-success mb-3">Needs</h4>
+                                  <h4 className="type-ui-meta font-bold uppercase tracking-[0.15em] text-ds-success mb-3">Needs</h4>
                                   <ul className="space-y-1.5">
                                     {persona.needs.map((need, i) => (
                                       <li key={i} className="text-sm leading-relaxed opacity-70">{need}</li>
@@ -712,7 +710,7 @@ export default function AccessibilityClient() {
                                 </div>
 
                                 <div className="border-s-2 border-[var(--primary)]/30 ps-4">
-                                  <h4 className="text-[11px] font-bold uppercase tracking-[0.15em] text-[var(--primary)] mb-3">Goals</h4>
+                                  <h4 className="type-ui-meta font-bold uppercase tracking-[0.15em] text-[var(--primary)] mb-3">Goals</h4>
                                   <ul className="space-y-1.5">
                                     {persona.goals.map((goal, i) => (
                                       <li key={i} className="text-sm leading-relaxed opacity-70">{goal}</li>
@@ -721,7 +719,7 @@ export default function AccessibilityClient() {
                                 </div>
 
                                 <div className="border-s-2 border-ds-pink-500/30 ps-4">
-                                  <h4 className="text-[11px] font-bold uppercase tracking-[0.15em] text-ds-pink-500 mb-3">Pain Points</h4>
+                                  <h4 className="type-ui-meta font-bold uppercase tracking-[0.15em] text-ds-pink-500 mb-3">Pain Points</h4>
                                   <ul className="space-y-1.5">
                                     {persona.pains.map((pain, i) => (
                                       <li key={i} className="text-sm leading-relaxed opacity-70">{pain}</li>
@@ -772,7 +770,7 @@ export default function AccessibilityClient() {
                     ].map((req, index) => (
                       <div key={index} className={`p-5 rounded-2xl bg-[var(--card-from-bg)]`}>
                         <div className={`w-10 h-10 rounded-full bg-gradient-to-r ${req.gradient} flex items-center justify-center mb-3`}>
-                            <MaterialSymbol className="text-white text-xl">{req.icon}</MaterialSymbol>
+                            <Icon name={req.icon} className="text-white text-xl" />
                           </div>
                         <h3 className={`text-lg font-bold mb-3 text-[var(--foreground)]`}>{req.title}</h3>
                         <p className={`opacity-80 text-[var(--foreground)]`}>{req.desc}</p>

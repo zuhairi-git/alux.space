@@ -3,7 +3,6 @@
 import React, { useState } from 'react';
 import Button from '@/components/ui/Button';
 import Icon from '@/components/ui/Icon';
-import MaterialSymbol from '@/components/ui/MaterialSymbol';
 
 type AlertVariant = 'info' | 'success' | 'warning' | 'error';
 
@@ -74,9 +73,7 @@ export default function Alert({
       ].join(' ')}
     >
       {/* Icon */}
-      <MaterialSymbol className={`text-xl shrink-0 mt-0.5 ${styles.text}`}>
-        {styles.icon}
-      </MaterialSymbol>
+      <Icon name={styles.icon} className={`text-xl shrink-0 mt-0.5 ${styles.text}`} />
 
       {/* Content */}
       <div className="flex-1 min-w-0">

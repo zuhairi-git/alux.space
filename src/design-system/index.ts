@@ -101,7 +101,11 @@ export {
 
 // ── Typography & Content ──────────────────────────────────────────────────
 export { default as Text }           from '@/components/ui/Text';
-export type { TextVariant }          from '@/components/ui/Text';
+export type { TextVariant, TextTone, TextMeasure, TextProps } from '@/components/ui/Text';
+export { default as Heading }        from '@/components/ui/Heading';
+export type { HeadingLevel, HeadingSize, HeadingProps } from '@/components/ui/Heading';
+export { default as Prose }          from '@/components/ui/Prose';
+export type { ProseProps }           from '@/components/ui/Prose';
 export { default as QuoteBlock }     from '@/components/ui/QuoteBlock';
 export { default as ChapterDivider } from '@/components/ui/ChapterDivider';
 export { default as ImageSection }   from '@/components/ui/ImageSection';

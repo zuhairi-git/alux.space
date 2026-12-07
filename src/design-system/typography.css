@@ -1,0 +1,432 @@
+/* ============================================================
+   ALUX TYPOGRAPHY — role utilities and global text behaviour
+   ============================================================
+   One utility per type role. Each sets family, size, line height,
+   tracking and weight together, reading the values from tokens.css
+   (so Arabic, which overrides the tokens, needs no extra classes).
+
+   These are Tailwind `@utility` rules, which means:
+     - variants work:           md:type-h2, hover:type-ui-label
+     - single-property classes  still win when placed alongside:
+                                `type-micro font-semibold` is 600.
+
+   Use them through <Text> / <Heading> / <Prose> where you can
+   (src/components/ui), and directly where a component already
+   owns its element.
+
+   Scales (REDESIGN_STRATEGY.md §3.3):
+     A. Editorial  — type-display … type-kicker, type-metric
+     B. Interface  — type-ui-*
+     C. Device     — defined with the prototype apps, not here
+   ============================================================ */
+
+/* ── A. Editorial ─────────────────────────────────────────── */
+
+@utility type-display {
+  font-family: var(--font-heading);
+  font-size: var(--type-display-size);
+  line-height: var(--type-display-line);
+  letter-spacing: var(--type-display-track);
+  font-weight: var(--type-display-weight);
+}
+
+@utility type-h1 {
+  font-family: var(--font-heading);
+  font-size: var(--type-h1-size);
+  line-height: var(--type-h1-line);
+  letter-spacing: var(--type-h1-track);
+  font-weight: var(--type-h1-weight);
+}
+
+@utility type-h2 {
+  font-family: var(--font-heading);
+  font-size: var(--type-h2-size);
+  line-height: var(--type-h2-line);
+  letter-spacing: var(--type-h2-track);
+  font-weight: var(--type-h2-weight);
+}
+
+@utility type-h3 {
+  font-family: var(--font-heading);
+  font-size: var(--type-h3-size);
+  line-height: var(--type-h3-line);
+  letter-spacing: var(--type-h3-track);
+  font-weight: var(--type-h3-weight);
+}
+
+@utility type-h4 {
+  font-family: var(--font-heading);
+  font-size: var(--type-h4-size);
+  line-height: var(--type-h4-line);
+  letter-spacing: var(--type-h4-track);
+  font-weight: var(--type-h4-weight);
+}
+
+@utility type-lead {
+  font-family: var(--font-body);
+  font-size: var(--type-lead-size);
+  line-height: var(--type-lead-line);
+  letter-spacing: var(--type-lead-track);
+  font-weight: var(--type-lead-weight);
+}
+
+/* Article and case-study prose. */
+@utility type-reading {
+  font-family: var(--font-reading);
+  font-size: var(--type-reading-size);
+  line-height: var(--type-reading-line);
+  letter-spacing: var(--type-reading-track);
+  font-weight: var(--type-reading-weight);
+}
+
+@utility type-body {
+  font-family: var(--font-body);
+  font-size: var(--type-body-size);
+  line-height: var(--type-body-line);
+  letter-spacing: var(--type-body-track);
+  font-weight: var(--type-body-weight);
+}
+
+@utility type-body-sm {
+  font-family: var(--font-body);
+  font-size: var(--type-body-sm-size);
+  line-height: var(--type-body-sm-line);
+  letter-spacing: var(--type-body-sm-track);
+  font-weight: var(--type-body-sm-weight);
+}
+
+@utility type-caption {
+  font-family: var(--font-body);
+  font-size: var(--type-caption-size);
+  line-height: var(--type-caption-line);
+  letter-spacing: var(--type-caption-track);
+  font-weight: var(--type-caption-weight);
+}
+
+/* The smallest text on the site: 12px. */
+@utility type-micro {
+  font-family: var(--font-body);
+  font-size: var(--type-micro-size);
+  line-height: var(--type-micro-line);
+  letter-spacing: var(--type-micro-track);
+  font-weight: var(--type-micro-weight);
+}
+
+/* The one place uppercase and mono are used for labelling.
+   At most one per section. In Arabic it drops case, tracking and mono. */
+@utility type-kicker {
+  font-family: var(--font-kicker);
+  font-size: var(--type-kicker-size);
+  line-height: var(--type-kicker-line);
+  letter-spacing: var(--type-kicker-track);
+  font-weight: var(--type-kicker-weight);
+  text-transform: var(--type-kicker-case);
+}
+
+/* Headline numbers. */
+@utility type-metric {
+  font-family: var(--font-body);
+  font-size: var(--type-metric-size);
+  line-height: var(--type-metric-line);
+  letter-spacing: var(--type-metric-track);
+  font-weight: var(--type-metric-weight);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* ── B. Interface ─────────────────────────────────────────── */
+
+@utility type-ui-title {
+  font-family: var(--font-heading);
+  font-size: var(--type-ui-title-size);
+  line-height: var(--type-ui-title-line);
+  letter-spacing: var(--type-ui-title-track);
+  font-weight: var(--type-ui-title-weight);
+}
+
+@utility type-ui-heading {
+  font-family: var(--font-body);
+  font-size: var(--type-ui-heading-size);
+  line-height: var(--type-ui-heading-line);
+  letter-spacing: var(--type-ui-heading-track);
+  font-weight: var(--type-ui-heading-weight);
+}
+
+@utility type-ui-body {
+  font-family: var(--font-body);
+  font-size: var(--type-ui-body-size);
+  line-height: var(--type-ui-body-line);
+  letter-spacing: var(--type-ui-body-track);
+  font-weight: var(--type-ui-body-weight);
+}
+
+@utility type-ui-label {
+  font-family: var(--font-body);
+  font-size: var(--type-ui-label-size);
+  line-height: var(--type-ui-label-line);
+  letter-spacing: var(--type-ui-label-track);
+  font-weight: var(--type-ui-label-weight);
+}
+
+@utility type-ui-meta {
+  font-family: var(--font-body);
+  font-size: var(--type-ui-meta-size);
+  line-height: var(--type-ui-meta-line);
+  letter-spacing: var(--type-ui-meta-track);
+  font-weight: var(--type-ui-meta-weight);
+}
+
+/* Ids, tickers, table numerals. */
+@utility type-ui-data {
+  font-family: var(--font-mono);
+  font-size: var(--type-ui-data-size);
+  line-height: var(--type-ui-data-line);
+  letter-spacing: var(--type-ui-data-track);
+  font-weight: var(--type-ui-data-weight);
+  font-variant-numeric: tabular-nums slashed-zero;
+}
+
+@utility type-ui-metric {
+  font-family: var(--font-body);
+  font-size: var(--type-ui-metric-size);
+  line-height: var(--type-ui-metric-line);
+  letter-spacing: var(--type-ui-metric-track);
+  font-weight: var(--type-ui-metric-weight);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* ── Helpers ──────────────────────────────────────────────── */
+
+/* Anything that updates, aligns or is compared: KPIs, tables,
+   timestamps, reading time, audio position. */
+@utility nums-tabular {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+@utility measure-reading {
+  max-inline-size: var(--measure-reading);
+}
+
+@utility measure-lead {
+  max-inline-size: var(--measure-lead);
+}
+
+@utility measure-card {
+  max-inline-size: var(--measure-card);
+}
+
+/* ── Global text behaviour ────────────────────────────────── */
+
+@layer base {
+  html {
+    /* Inter character variants: open 4, 6 and 9 (cv02–cv04), which stay
+       distinct at small sizes, and the single-storey a (cv11). Fonts
+       without these features ignore the setting. */
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+    /* Lets variable fonts with an optical-size axis (Inter) pick the
+       right drawing for each size. */
+    font-optical-sizing: auto;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  /* Headings break into lines of even length; prose avoids orphans. */
+  h1, h2, h3, h4, h5, h6 {
+    text-wrap: balance;
+  }
+
+  p, li, blockquote, figcaption {
+    text-wrap: pretty;
+  }
+
+  /* Finnish compounds are long enough to break narrow columns. Hyphenate
+     running text, but never headings: a hyphenated title reads as an error. */
+  :lang(fi) p,
+  :lang(fi) li {
+    hyphens: auto;
+    hyphenate-limit-chars: 10 4 4;
+  }
+
+  :lang(fi) h1,
+  :lang(fi) h2,
+  :lang(fi) h3 {
+    hyphens: manual;
+  }
+
+  /* Arabic: never tracked, never italic, never synthesised bolder than
+     the family provides. Utilities such as tracking-wide and uppercase are
+     written for Latin and must not leak into Arabic text. */
+  :lang(ar) *:not([dir='ltr'], [dir='ltr'] *, code, pre, kbd, samp) {
+    letter-spacing: 0 !important;
+  }
+
+  :lang(ar) * {
+    font-synthesis: none;
+  }
+
+  /* An Arabic passage inside a page in another language picks up the Arabic
+     tokens (tokens.css), so re-apply the two properties body set from them. */
+  [lang='ar'] {
+    font-family: var(--font-body);
+    line-height: var(--type-body-line);
+  }
+
+  :lang(ar) em,
+  :lang(ar) i,
+  :lang(ar) cite {
+    font-style: normal;
+    font-weight: 600;
+  }
+
+  /* Code, data and Latin fragments inside Arabic (anything marked dir="ltr")
+     are excluded above, so they keep their own tracking. */
+
+  code, pre, kbd, samp {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums slashed-zero;
+    font-feature-settings: normal;
+  }
+}
+
+/* ── Prose ────────────────────────────────────────────────────
+   Long-form text: articles and case-study narrative. Applied by
+   <Prose> (src/components/ui/Prose.tsx). It styles plain elements,
+   so content needs no classes of its own, and every selector is
+   wrapped in :where() so a utility on a child still wins.
+   ──────────────────────────────────────────────────────────── */
+
+@layer components {
+  .alux-prose {
+    font-family: var(--font-reading);
+    font-size: var(--type-reading-size);
+    line-height: var(--type-reading-line);
+    letter-spacing: var(--type-reading-track);
+    font-weight: var(--type-reading-weight);
+    color: var(--foreground);
+    max-inline-size: var(--measure-reading);
+  }
+
+  /* Vertical rhythm: one rule spaces every block from the one before it. */
+  .alux-prose > :where(* + *) {
+    margin-block-start: 1.25em;
+  }
+
+  .alux-prose :where(h2) {
+    font-family: var(--font-heading);
+    font-size: var(--type-h2-size);
+    line-height: var(--type-h2-line);
+    letter-spacing: var(--type-h2-track);
+    font-weight: var(--type-h2-weight);
+    margin-block-start: 2.2em;
+    scroll-margin-block-start: 6rem;
+  }
+
+  .alux-prose :where(h3) {
+    font-family: var(--font-heading);
+    font-size: var(--type-h3-size);
+    line-height: var(--type-h3-line);
+    letter-spacing: var(--type-h3-track);
+    font-weight: var(--type-h3-weight);
+    margin-block-start: 1.8em;
+    scroll-margin-block-start: 6rem;
+  }
+
+  .alux-prose :where(h4) {
+    font-family: var(--font-heading);
+    font-size: var(--type-h4-size);
+    line-height: var(--type-h4-line);
+    letter-spacing: var(--type-h4-track);
+    font-weight: var(--type-h4-weight);
+    margin-block-start: 1.6em;
+  }
+
+  /* A heading belongs to what follows it. */
+  .alux-prose :where(h2, h3, h4) + :where(*) {
+    margin-block-start: 0.6em;
+  }
+
+  .alux-prose :where(ul, ol) {
+    padding-inline-start: 1.4em;
+  }
+
+  .alux-prose :where(ul) {
+    list-style: disc;
+  }
+
+  .alux-prose :where(ol) {
+    list-style: decimal;
+  }
+
+  .alux-prose :where(li + li) {
+    margin-block-start: 0.4em;
+  }
+
+  .alux-prose :where(li)::marker {
+    color: var(--muted-foreground);
+  }
+
+  .alux-prose :where(a) {
+    color: var(--primary);
+    text-decoration-line: underline;
+    text-decoration-thickness: 0.06em;
+    text-underline-offset: 0.18em;
+  }
+
+  .alux-prose :where(a:hover) {
+    text-decoration-thickness: 0.12em;
+  }
+
+  .alux-prose :where(strong, b) {
+    font-weight: 600;
+  }
+
+  .alux-prose :where(blockquote) {
+    border-inline-start: 2px solid var(--primary);
+    padding-inline-start: 1.1em;
+    font-size: var(--type-lead-size);
+    line-height: var(--type-lead-line);
+    color: var(--foreground);
+  }
+
+  .alux-prose :where(figcaption, small) {
+    font-family: var(--font-body);
+    font-size: var(--type-caption-size);
+    line-height: var(--type-caption-line);
+    color: var(--muted-foreground);
+  }
+
+  .alux-prose :where(code) {
+    font-size: 0.9em;
+  }
+
+  .alux-prose :where(pre) {
+    font-size: var(--type-ui-data-size);
+    line-height: 1.6;
+    overflow-x: auto;
+    max-inline-size: none;
+  }
+
+  .alux-prose :where(hr) {
+    border-color: var(--border-subtle);
+    margin-block: 2.5em;
+  }
+
+  /* Tables, figures and embeds may run wider than the text column. */
+  .alux-prose :where(table) {
+    font-family: var(--font-body);
+    font-size: var(--type-body-sm-size);
+    line-height: var(--type-body-sm-line);
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+
+  /* Interface-density prose: help text, panel copy. */
+  .alux-prose-ui {
+    font-family: var(--font-body);
+    font-size: var(--type-ui-body-size);
+    line-height: 1.6;
+    max-inline-size: var(--measure-reading);
+  }
+
+  .alux-prose-ui > :where(* + *) {
+    margin-block-start: 0.9em;
+  }
+}

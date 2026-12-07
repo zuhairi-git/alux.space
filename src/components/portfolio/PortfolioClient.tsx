@@ -150,7 +150,7 @@ export default function PortfolioClient({ items }: Props) {
         {/* Masthead */}
         <header className="max-w-3xl space-y-3">
           <p className="editorial-kicker">{ui.kicker}</p>
-          <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight leading-[1.08]">
+          <h1 className="text-4xl sm:text-5xl font-bold tracking-tight leading-[1.08]">
             {ui.title}
           </h1>
           <p className="text-base sm:text-lg text-[var(--muted-foreground)] leading-relaxed">
@@ -170,7 +170,7 @@ export default function PortfolioClient({ items }: Props) {
                 className="rounded-xl shrink-0"
               >
                 <span>{tab.label}</span>
-                <span className="font-mono-tabular text-[11px] opacity-75">{tab.count}</span>
+                <span className="font-mono-tabular type-micro opacity-75">{tab.count}</span>
               </Button>
             ))}
           </div>

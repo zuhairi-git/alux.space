@@ -76,7 +76,7 @@ export default function AudioPage({ audio: originalAudio }: AudioPageProps) {
 
             <div className="md:col-span-8 space-y-4">
               <div className="flex flex-wrap items-center gap-2.5">
-                <span className="editorial-kicker text-[10px] px-2.5 py-1 rounded-md bg-[var(--primary)]/12">
+                <span className="editorial-kicker px-2.5 py-1 rounded-md bg-[var(--primary)]/12">
                   {audio.category}
                 </span>
                 <span className="font-mono-tabular text-xs text-[var(--muted-foreground)]">
@@ -84,7 +84,7 @@ export default function AudioPage({ audio: originalAudio }: AudioPageProps) {
                 </span>
               </div>
 
-              <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+              <h1 className="text-3xl sm:text-4xl font-bold tracking-tight leading-tight">
                 {audio.title}
               </h1>
               <p className="text-sm sm:text-base text-[var(--muted-foreground)] leading-relaxed">
@@ -173,7 +173,7 @@ export default function AudioPage({ audio: originalAudio }: AudioPageProps) {
                   className="surface-panel rounded-2xl p-4 hover:border-[var(--primary)]/50 transition-colors flex flex-col justify-between gap-3 group"
                 >
                   <div>
-                    <div className="editorial-kicker text-[10px] mb-1">
+                    <div className="editorial-kicker mb-1">
                       {rel.category} · {rel.duration}
                     </div>
                     <div className="font-bold text-sm group-hover:text-[var(--primary)] transition-colors">

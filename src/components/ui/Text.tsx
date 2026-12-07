@@ -1,40 +1,119 @@
-'use client';
-
 import React from 'react';
 
+/**
+ * Text — the type scale as a component.
+ *
+ * Each variant is one role from the scale in src/design-system/tokens.css §3
+ * and sets family, size, line height, tracking and weight together. Arabic
+ * values come from the tokens, so nothing here branches on locale.
+ *
+ *   <Text variant="lead" measure="lead">…</Text>
+ *   <Text variant="kicker" tone="primary">Case study</Text>
+ *   <Text variant="ui-data" as="td">1,204</Text>
+ *
+ * For headings use <Heading>, which keeps the document outline (h1–h6)
+ * separate from the visual size.
+ */
+
 export type TextVariant =
-  | 'hero'
+  // A. Editorial
+  | 'display'
   | 'h1' | 'h2' | 'h3' | 'h4'
-  | 'body' | 'body-sm'
-  | 'caption' | 'label' | 'overline';
+  | 'lead' | 'reading' | 'body' | 'body-sm'
+  | 'caption' | 'micro' | 'kicker' | 'metric'
+  // B. Interface
+  | 'ui-title' | 'ui-heading' | 'ui-body' | 'ui-label' | 'ui-meta' | 'ui-data' | 'ui-metric'
+  // Deprecated names, kept so existing callers keep working.
+  | 'hero' | 'label' | 'overline';
 
-interface TextProps {
+export type TextTone = 'inherit' | 'default' | 'muted' | 'primary';
+export type TextMeasure = 'reading' | 'lead' | 'card';
+
+type TextOwnProps = {
   variant?: TextVariant;
-  /** Override the rendered HTML element. Defaults to the semantic tag for each variant. */
+  /** Override the rendered element. Defaults to the natural tag for the variant. */
   as?: React.ElementType;
+  /** Text colour. `inherit` (the default) leaves colour to the parent. */
+  tone?: TextTone;
+  /** Cap the line length, in characters, for comfortable reading. */
+  measure?: TextMeasure;
+  /** Fixed-width digits, for numbers that update or line up in columns. */
+  tabular?: boolean;
   className?: string;
-  id?: string;
-  children: React.ReactNode;
-}
-
-const variantDefaults: Record<TextVariant, { tag: React.ElementType; cls: string }> = {
-  hero:     { tag: 'h1',    cls: 'text-[length:var(--text-hero)] font-bold    leading-[var(--leading-tight)]   tracking-[var(--ls-tight)]  font-[family-name:var(--font-poppins)]' },
-  h1:       { tag: 'h1',    cls: 'text-[length:var(--text-h1)]  font-bold    leading-[var(--leading-tight)]   tracking-[var(--ls-tight)]  font-[family-name:var(--font-poppins)]' },
-  h2:       { tag: 'h2',    cls: 'text-[length:var(--text-h2)]  font-semibold leading-[var(--leading-tight)]  tracking-[var(--ls-tight)]  font-[family-name:var(--font-poppins)]' },
-  h3:       { tag: 'h3',    cls: 'text-[length:var(--text-h3)]  font-semibold leading-[var(--leading-snug)]   tracking-[var(--ls-tight)]  font-[family-name:var(--font-poppins)]' },
-  h4:       { tag: 'h4',    cls: 'text-[length:var(--text-h4)]  font-medium   leading-[var(--leading-snug)]   font-[family-name:var(--font-poppins)]' },
-  body:     { tag: 'p',     cls: 'text-[length:var(--font-size-base)] leading-[var(--leading-normal)]' },
-  'body-sm':{ tag: 'p',     cls: 'text-[length:var(--font-size-sm)]  leading-[var(--leading-normal)]' },
-  caption:  { tag: 'span',  cls: 'text-[length:var(--font-size-xs)]  leading-[var(--leading-normal)] opacity-70' },
-  label:    { tag: 'label', cls: 'text-[length:var(--font-size-xs)]  font-medium   tracking-[var(--ls-wide)]  uppercase' },
-  overline: { tag: 'span',  cls: 'text-[length:var(--font-size-xs)]  font-semibold tracking-[var(--ls-wider)] uppercase opacity-60' },
+  children?: React.ReactNode;
 };
 
-export default function Text({ variant = 'body', as, className, id, children }: TextProps) {
-  const { tag: DefaultTag, cls } = variantDefaults[variant];
-  const Tag = as ?? DefaultTag;
+export type TextProps = TextOwnProps &
+  Omit<React.HTMLAttributes<HTMLElement>, keyof TextOwnProps> & {
+    /** Passed through when `as="label"`. */
+    htmlFor?: string;
+  };
+
+// The class names are written out in full so Tailwind can see them.
+export const TEXT_VARIANTS: Record<TextVariant, { tag: React.ElementType; cls: string }> = {
+  display:      { tag: 'h1',   cls: 'type-display' },
+  h1:           { tag: 'h1',   cls: 'type-h1' },
+  h2:           { tag: 'h2',   cls: 'type-h2' },
+  h3:           { tag: 'h3',   cls: 'type-h3' },
+  h4:           { tag: 'h4',   cls: 'type-h4' },
+  lead:         { tag: 'p',    cls: 'type-lead' },
+  reading:      { tag: 'p',    cls: 'type-reading' },
+  body:         { tag: 'p',    cls: 'type-body' },
+  'body-sm':    { tag: 'p',    cls: 'type-body-sm' },
+  caption:      { tag: 'span', cls: 'type-caption' },
+  micro:        { tag: 'span', cls: 'type-micro' },
+  kicker:       { tag: 'p',    cls: 'type-kicker' },
+  metric:       { tag: 'span', cls: 'type-metric' },
+  'ui-title':   { tag: 'h2',   cls: 'type-ui-title' },
+  'ui-heading': { tag: 'h3',   cls: 'type-ui-heading' },
+  'ui-body':    { tag: 'p',    cls: 'type-ui-body' },
+  'ui-label':   { tag: 'span', cls: 'type-ui-label' },
+  'ui-meta':    { tag: 'span', cls: 'type-ui-meta' },
+  'ui-data':    { tag: 'span', cls: 'type-ui-data' },
+  'ui-metric':  { tag: 'span', cls: 'type-ui-metric' },
+  // Deprecated aliases.
+  hero:         { tag: 'h1',    cls: 'type-display' },
+  label:        { tag: 'label', cls: 'type-ui-label' },
+  overline:     { tag: 'span',  cls: 'type-kicker' },
+};
+
+const TONES: Record<TextTone, string> = {
+  inherit: '',
+  default: 'text-[var(--foreground)]',
+  muted:   'text-[var(--muted-foreground)]',
+  primary: 'text-[var(--primary)]',
+};
+
+const MEASURES: Record<TextMeasure, string> = {
+  reading: 'measure-reading',
+  lead:    'measure-lead',
+  card:    'measure-card',
+};
+
+export default function Text({
+  variant = 'body',
+  as,
+  tone = 'inherit',
+  measure,
+  tabular,
+  className,
+  children,
+  ...rest
+}: TextProps) {
+  const { tag, cls } = TEXT_VARIANTS[variant];
+  const Tag = as ?? tag;
+  const classes = [
+    cls,
+    TONES[tone],
+    measure ? MEASURES[measure] : '',
+    tabular ? 'nums-tabular' : '',
+    className,
+  ]
+    .filter(Boolean)
+    .join(' ');
+
   return (
-    <Tag id={id} className={[cls, className].filter(Boolean).join(' ')}>
+    <Tag className={classes} {...rest}>
       {children}
     </Tag>
   );

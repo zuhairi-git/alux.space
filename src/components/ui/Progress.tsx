@@ -78,7 +78,7 @@ export default function Progress({
           />
         </svg>
         {showValue && (
-          <span className="absolute text-[10px] font-semibold text-[var(--foreground)]">
+          <span className="absolute type-ui-meta font-semibold text-[var(--foreground)]">
             {Math.round(percentage)}%
           </span>
         )}

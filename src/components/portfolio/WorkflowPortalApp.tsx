@@ -376,7 +376,7 @@ export default function WorkflowPortalApp() {
               </div>
               <div className="min-w-0">
                 <div className="text-xs font-bold truncate">Ali Al-Zuhairi</div>
-                <div className="font-mono-tabular text-[10px] text-[var(--color-success)]">
+                <div className="font-mono-tabular type-ui-meta text-[var(--color-success)]">
                   Admin · Helsinki
                 </div>
               </div>
@@ -415,8 +415,8 @@ export default function WorkflowPortalApp() {
             <div className="space-y-6">
               <div className="flex flex-wrap items-center justify-between gap-4">
                 <div>
-                  <span className="editorial-kicker text-[10px]">WORKSPACE TELEMETRY</span>
-                  <h1 className="text-2xl font-extrabold tracking-tight">Executive Overview</h1>
+                  <span className="editorial-kicker">WORKSPACE TELEMETRY</span>
+                  <h1 className="text-2xl font-bold tracking-tight">Executive Overview</h1>
                 </div>
                 <div className="flex items-center gap-1 p-1 rounded-xl surface-panel">
                   {(['7d', '30d', 'QTD'] as const).map((p) => (
@@ -466,10 +466,10 @@ export default function WorkflowPortalApp() {
                       <span>{kpi.label}</span>
                       <Icon name={kpi.icon} size="xs" tone="primary" />
                     </div>
-                    <div className="font-mono-tabular text-2xl sm:text-3xl font-extrabold text-[var(--foreground)]">
+                    <div className="font-mono-tabular text-2xl sm:text-3xl font-bold text-[var(--foreground)]">
                       {kpi.val}
                     </div>
-                    <div className="font-mono-tabular text-[11px] text-[var(--primary)]">
+                    <div className="font-mono-tabular type-ui-meta text-[var(--primary)]">
                       {kpi.delta}
                     </div>
                   </div>
@@ -541,7 +541,7 @@ export default function WorkflowPortalApp() {
                 <div className="xl:col-span-5 surface-panel rounded-2xl p-5 flex flex-col justify-between gap-4 border-[var(--border-strong)]">
                   <div className="space-y-3">
                     <div className="flex items-center justify-between">
-                      <span className="editorial-kicker text-[10px]">SELECTED WORKSPACE INSPECTOR</span>
+                      <span className="editorial-kicker">SELECTED WORKSPACE INSPECTOR</span>
                       <span className="font-mono-tabular text-xs text-[var(--muted-foreground)]">
                         {selectedWorkspace.openReviews} open reviews
                       </span>
@@ -652,7 +652,7 @@ export default function WorkflowPortalApp() {
                     <div>
                       <div className="font-bold text-sm">{member.name}</div>
                       <div className="text-xs text-[var(--muted-foreground)]">{member.role}</div>
-                      <div className="font-mono-tabular text-[11px] text-[var(--primary)] mt-1">
+                      <div className="font-mono-tabular type-ui-meta text-[var(--primary)] mt-1">
                         {member.workspace}
                       </div>
                     </div>
@@ -667,7 +667,7 @@ export default function WorkflowPortalApp() {
           {activeTab === 'copilot-logs' && (
             <div className="surface-panel rounded-2xl p-5 sm:p-6 space-y-4">
               <div>
-                <span className="editorial-kicker text-[10px]">AI GOVERNANCE &amp; TRACEABILITY</span>
+                <span className="editorial-kicker">AI GOVERNANCE &amp; TRACEABILITY</span>
                 <h1 className="text-xl font-bold">Copilot Prompt &amp; Citation Audit Logs</h1>
               </div>
               <div className="space-y-3">
@@ -700,7 +700,7 @@ export default function WorkflowPortalApp() {
           {activeTab === 'automations' && (
             <div className="surface-panel rounded-2xl p-5 sm:p-6 space-y-4">
               <div>
-                <span className="editorial-kicker text-[10px]">DETERMINISTIC WORKFLOW TRIGGERS</span>
+                <span className="editorial-kicker">DETERMINISTIC WORKFLOW TRIGGERS</span>
                 <h1 className="text-xl font-bold">AI Alert &amp; Automation Rules</h1>
               </div>
               <div className="space-y-3">
@@ -787,7 +787,7 @@ export default function WorkflowPortalApp() {
               ))}
 
               <div className="pt-2 space-y-1.5">
-                <div className="editorial-kicker text-[10px]">QUICK PROMPTS</div>
+                <div className="editorial-kicker">QUICK PROMPTS</div>
                 {[
                   'Identify top sprint blockers & risks',
                   'Give me a summary for selected workspace',

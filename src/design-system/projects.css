@@ -1,0 +1,187 @@
+/* ============================================================
+   ALUX PROJECT IDENTITY — the "tinted" level
+   ============================================================
+   A case study may carry its own accent and a little of its own
+   voice, inside the house layout and type. This file is the whole
+   mechanism (REDESIGN_STRATEGY.md §5).
+
+   A case-study root sets data-project="<slug>" (see
+   src/components/portfolio/ProjectScope.tsx). Everything inside can
+   then read:
+
+     --project-accent            the project colour, per theme
+     --project-accent-contrast   text placed on the accent
+     --project-tint              a faint wash of the accent, for surfaces
+     --project-rule              the accent at a strength for borders
+     --project-display-weight    weight of the case-study title
+     --project-display-track     tracking of the case-study title
+     --project-kicker-family     face of the kicker (mono or text)
+     --project-kicker-case       uppercase or none
+     --project-kicker-track      tracking of the kicker
+
+   Outside a project the tokens fall back to the house values, so a
+   component can use them unconditionally.
+
+   Use the accent for: the kicker, the section marker and rule, key
+   metrics, the first chart series, the prototype stage outline, the
+   hub card's hover edge.
+   Do not use it for: body text, links in prose, navigation, or
+   buttons outside the prototype stage.
+
+   Every accent below was checked at 4.5:1 or better against the
+   background and both surface levels of its theme. Re-check when
+   changing one. The palettes are starting points for review.
+   ============================================================ */
+
+:root {
+  --project-accent:          var(--primary);
+  --project-accent-contrast: var(--text-on-primary);
+  --project-tint:            color-mix(in oklab, var(--project-accent) 8%, transparent);
+  --project-rule:            color-mix(in oklab, var(--project-accent) 45%, transparent);
+
+  --project-display-weight:  var(--type-display-weight);
+  --project-display-track:   var(--type-display-track);
+  --project-kicker-family:   var(--font-kicker);
+  --project-kicker-case:     var(--type-kicker-case);
+  --project-kicker-track:    var(--type-kicker-track);
+}
+
+/* The derived tokens are restated on the project root so they are computed
+   from that project's accent rather than inherited from the page. */
+[data-project] {
+  --project-accent-contrast: #ffffff;
+  --project-tint:            color-mix(in oklab, var(--project-accent) 8%, transparent);
+  --project-rule:            color-mix(in oklab, var(--project-accent) 45%, transparent);
+}
+
+.theme-dark [data-project],
+.theme-colorful [data-project] {
+  --project-accent-contrast: #0b0d12;
+}
+
+/* ── Voices ──────────────────────────────────────────────────
+   Three kicker treatments are shared between projects. */
+
+/* Sentence-case label in the text face: the calmer, product-led studies. */
+[data-project='workflow'],
+[data-project='jobseeking'],
+[data-project='prompt-as-ux'],
+[data-project='healthcare-prioritization'],
+[data-project='delegate'] {
+  --project-kicker-family: var(--font-body);
+  --project-kicker-case:   none;
+  --project-kicker-track:  0.01em;
+}
+
+/* Heavier, tighter titles. */
+[data-project='accessibility'],
+[data-project='game-strategy'] {
+  --project-display-weight: 700;
+}
+
+[data-project='game-strategy'],
+[data-project='axiom'] {
+  --project-display-track: -0.04em;
+}
+
+/* Open titles at semibold. */
+[data-project='workflow'],
+[data-project='jobseeking'],
+[data-project='prompt-as-ux'] {
+  --project-display-weight: 600;
+  --project-display-track:  -0.02em;
+}
+
+[data-project='healthcare-prioritization'],
+[data-project='delegate'],
+[data-project='axiom'] {
+  --project-display-weight: 600;
+}
+
+/* Arabic never tracks and has no case, whatever the project asks for. */
+:lang(ar) [data-project],
+[data-project]:lang(ar) {
+  --project-display-track: 0em;
+  --project-kicker-track:  0em;
+  --project-kicker-case:   none;
+  --project-kicker-family: var(--font-arabic);
+}
+
+/* ── Accents ─────────────────────────────────────────────────
+   One line per theme: light, then dark (Obsidian), then colorful
+   (Cosmic). */
+
+/* Workflow Platform: cobalt */
+[data-project='workflow']                   { --project-accent: #1d4ed8; }
+.theme-dark [data-project='workflow']       { --project-accent: #60a5fa; }
+.theme-colorful [data-project='workflow']   { --project-accent: #7aa7ff; }
+
+/* Market Intelligence: amber */
+[data-project='market-intelligence']                 { --project-accent: #92400e; }
+.theme-dark [data-project='market-intelligence']     { --project-accent: #fbbf24; }
+.theme-colorful [data-project='market-intelligence'] { --project-accent: #fbbf24; }
+
+/* Career Coach: coral */
+[data-project='jobseeking']                 { --project-accent: #c2412d; }
+.theme-dark [data-project='jobseeking']     { --project-accent: #ff8f78; }
+.theme-colorful [data-project='jobseeking'] { --project-accent: #ff9a85; }
+
+/* Healthcare Prioritization: teal */
+[data-project='healthcare-prioritization']                 { --project-accent: #0f766e; }
+.theme-dark [data-project='healthcare-prioritization']     { --project-accent: #2dd4bf; }
+.theme-colorful [data-project='healthcare-prioritization'] { --project-accent: #2dd4bf; }
+
+/* Inclusive Design System: ink, with focus yellow on dark */
+[data-project='accessibility']                 { --project-accent: #1f2937; }
+.theme-dark [data-project='accessibility']     { --project-accent: #facc15; }
+.theme-colorful [data-project='accessibility'] { --project-accent: #fde047; }
+
+/* Game Strategy: magenta */
+[data-project='game-strategy']                 { --project-accent: #a21caf; }
+.theme-dark [data-project='game-strategy']     { --project-accent: #e879f9; }
+.theme-colorful [data-project='game-strategy'] { --project-accent: #f0abfc; }
+
+/* PromptForge: orange */
+[data-project='promptforge']                 { --project-accent: #c2410c; }
+.theme-dark [data-project='promptforge']     { --project-accent: #fb923c; }
+.theme-colorful [data-project='promptforge'] { --project-accent: #fdba74; }
+
+/* Axiom: cyan */
+[data-project='axiom']                 { --project-accent: #0e7490; }
+.theme-dark [data-project='axiom']     { --project-accent: #22d3ee; }
+.theme-colorful [data-project='axiom'] { --project-accent: #67e8f9; }
+
+/* Delegate: green */
+[data-project='delegate']                 { --project-accent: #166534; }
+.theme-dark [data-project='delegate']     { --project-accent: #4ade80; }
+.theme-colorful [data-project='delegate'] { --project-accent: #4ade80; }
+
+/* Intelligence by Design: violet */
+[data-project='intelligence-by-design']                 { --project-accent: #6d28d9; }
+.theme-dark [data-project='intelligence-by-design']     { --project-accent: #a78bfa; }
+.theme-colorful [data-project='intelligence-by-design'] { --project-accent: #c4b5fd; }
+
+/* Prompt as UX: soft blue */
+[data-project='prompt-as-ux']                 { --project-accent: #0369a1; }
+.theme-dark [data-project='prompt-as-ux']     { --project-accent: #7dd3fc; }
+.theme-colorful [data-project='prompt-as-ux'] { --project-accent: #7dd3fc; }
+
+/* ── Where the tokens land ───────────────────────────────────
+   Inside a project, the kicker takes the project's colour and voice. */
+[data-project] .editorial-kicker {
+  color: var(--project-accent);
+  font-family: var(--project-kicker-family);
+  text-transform: var(--project-kicker-case);
+  letter-spacing: var(--project-kicker-track);
+}
+
+/* A section that opts out of the accent (CaseStudySection accent="neutral"). */
+[data-project] .editorial-kicker[data-accent='neutral'] {
+  color: var(--muted-foreground);
+}
+
+/* The case-study title. */
+[data-project] .project-title {
+  font-weight: var(--project-display-weight);
+  letter-spacing: var(--project-display-track);
+}

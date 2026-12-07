@@ -85,13 +85,15 @@ export default function InteractivePrototypeStage({
   };
 
   return (
-    <div className="surface-panel rounded-3xl p-5 sm:p-8 space-y-6 border-[var(--border-strong)]">
+    // A size container: the stage is placed in pages, embeds and compare views
+    // of different widths, so its layout follows its own width.
+    <div className="@container/stage surface-panel rounded-3xl p-5 sm:p-8 space-y-6 border-[var(--border-strong)]">
       {/* Toolbar */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-[var(--border-subtle)]">
+      <div className="flex flex-col @3xl/stage:flex-row @3xl/stage:items-center justify-between gap-4 pb-5 border-b border-[var(--border-subtle)]">
         <div className="space-y-1">
-          <span className="editorial-kicker text-[10px]">{ui.kicker}</span>
-          <h3 className="text-xl sm:text-2xl font-bold tracking-tight">{ui.heading}</h3>
-          <p className="text-xs sm:text-sm text-[var(--muted-foreground)]">{ui.sub}</p>
+          <span className="editorial-kicker">{ui.kicker}</span>
+          <h3 className="type-h3">{ui.heading}</h3>
+          <p className="type-body-sm text-[var(--muted-foreground)]">{ui.sub}</p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
@@ -122,7 +124,7 @@ export default function InteractivePrototypeStage({
               size="sm"
               onClick={() => setCompareDualMobile((c) => !c)}
               leftIcon={<Icon name="contrast" size="xs" />}
-              className="rounded-xl hidden xl:inline-flex"
+              className="rounded-xl hidden @4xl/stage:inline-flex"
             >
               {compareDualMobile ? ui.compareOn : ui.compareOff}
             </Button>
@@ -132,14 +134,14 @@ export default function InteractivePrototypeStage({
 
       {/* Interactive Stage Viewport */}
       {compareDualMobile && iosVariant && androidVariant ? (
-        <div className="grid grid-cols-1 xl:grid-cols-2 gap-6 items-start" dir="ltr">
+        <div className="grid grid-cols-1 @4xl/stage:grid-cols-2 gap-6 items-start" dir="ltr">
           {[iosVariant, androidVariant].map((v) => (
             <div key={v.id} className="space-y-3">
               <div className="flex items-center justify-between px-2">
                 <div className="flex items-center gap-2">
                   <Icon name={v.kind === 'ios' ? 'ios' : 'android'} size="sm" tone="primary" />
                   <span className="font-bold text-sm">{v.label}</span>
-                  <span className="font-mono-tabular text-[11px] px-2 py-0.5 rounded bg-[var(--primary)]/12 text-[var(--primary)]">
+                  <span className="font-mono-tabular type-ui-meta px-2 py-0.5 rounded bg-[var(--primary)]/12 text-[var(--primary)]">
                     {v.badge}
                   </span>
                 </div>
@@ -151,7 +153,7 @@ export default function InteractivePrototypeStage({
                   <Icon name="open_in_new" size="xs" />
                 </Link>
               </div>
-              <div className="mx-auto w-full max-w-[400px] h-[760px] rounded-[44px] overflow-hidden border-[6px] border-[var(--border-strong)] bg-[var(--surface-2)] shadow-2xl">
+              <div className="mx-auto w-full max-w-[400px] aspect-[400/760] rounded-[44px] overflow-hidden border-[6px] border-[var(--border-strong)] bg-[var(--surface-2)] shadow-2xl">
                 <iframe
                   src={v.embedUrl}
                   title={v.label}
@@ -182,7 +184,7 @@ export default function InteractivePrototypeStage({
           </div>
           <div
             dir="ltr"
-            className="w-full h-[640px] rounded-2xl overflow-hidden border border-[var(--border-strong)] bg-[var(--surface-2)] shadow-2xl"
+            className="w-full h-[clamp(480px,66cqw,720px)] rounded-2xl overflow-hidden border border-[var(--border-strong)] bg-[var(--surface-2)] shadow-2xl"
           >
             <iframe
               src={current.embedUrl}
@@ -193,11 +195,11 @@ export default function InteractivePrototypeStage({
           </div>
         </div>
       ) : (
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div className="grid grid-cols-1 @3xl/stage:grid-cols-12 gap-8 items-center">
           {/* Embedded Mobile Device Frame */}
-          <div className="lg:col-span-7 flex justify-center" dir="ltr">
+          <div className="@3xl/stage:col-span-7 flex justify-center" dir="ltr">
             <div
-              className={`w-full max-w-[392px] h-[780px] overflow-hidden border-[7px] border-[var(--border-strong)] bg-[var(--surface-2)] shadow-2xl relative ${
+              className={`w-full max-w-[392px] aspect-[392/780] overflow-hidden border-[7px] border-[var(--border-strong)] bg-[var(--surface-2)] shadow-2xl relative ${
                 current.kind === 'ios' ? 'rounded-[50px]' : 'rounded-[36px]'
               }`}
             >
@@ -211,13 +213,13 @@ export default function InteractivePrototypeStage({
           </div>
 
           {/* Right UX Craft Explanation Column */}
-          <div className="lg:col-span-5 space-y-5">
+          <div className="@3xl/stage:col-span-5 space-y-5">
             <div className="space-y-2">
               <span className="font-mono-tabular text-xs px-2.5 py-1 rounded-md bg-[var(--primary)]/12 text-[var(--primary)] font-bold">
                 {current.badge}
               </span>
-              <h4 className="text-xl font-bold">{current.label}</h4>
-              <p className="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">
+              <h4 className="type-h4">{current.label}</h4>
+              <p className="type-micro text-[var(--muted-foreground)]">
                 {ui.uxNotes}
               </p>
             </div>
@@ -226,7 +228,7 @@ export default function InteractivePrototypeStage({
               {current.highlights.map((note) => (
                 <li
                   key={note}
-                  className="rounded-2xl surface-elevated p-3.5 flex items-start gap-2.5 text-xs sm:text-sm text-[var(--foreground)]/90 leading-relaxed"
+                  className="rounded-2xl surface-elevated p-3.5 flex items-start gap-2.5 type-body-sm text-[var(--foreground)]/90"
                 >
                   <Icon name="verified" size="sm" tone="primary" className="mt-0.5 shrink-0" />
                   <span>{note}</span>

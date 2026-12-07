@@ -130,7 +130,7 @@ export default function Navigation() {
               className="inline-flex items-center gap-2.5 ps-1 pe-2 py-1 rounded-xl hover:bg-[var(--foreground)]/5 transition-colors"
             >
               <BrandLogo size="sm" tone="primary" label="none" />
-              <span className="font-semibold text-sm tracking-tight text-[var(--foreground)]">
+              <span className="font-semibold type-ui-body tracking-tight text-[var(--foreground)]">
                 Ali Al-Zuhairi
               </span>
             </Link>
@@ -150,7 +150,7 @@ export default function Navigation() {
                       <Link
                         href={localizedHref(item.href)}
                         onClick={() => setWorkMenuOpen(false)}
-                        className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-medium transition-colors ${
+                        className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl type-ui-body font-medium transition-colors ${
                           active
                             ? 'bg-[var(--primary)]/14 text-[var(--primary)]'
                             : 'text-[var(--foreground)]/75 hover:text-[var(--foreground)] hover:bg-[var(--foreground)]/5'
@@ -172,7 +172,7 @@ export default function Navigation() {
                     key={item.href}
                     href={localizedHref(item.href)}
                     onClick={() => trackEvent('nav_click', 'navigation', item.href)}
-                    className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-medium transition-colors ${
+                    className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl type-ui-body font-medium transition-colors ${
                       active
                         ? 'bg-[var(--primary)]/14 text-[var(--primary)]'
                         : 'text-[var(--foreground)]/75 hover:text-[var(--foreground)] hover:bg-[var(--foreground)]/5'
@@ -194,10 +194,10 @@ export default function Navigation() {
                 leftIcon={<Icon name="search" size="xs" />}
                 className="border border-[var(--border-subtle)] bg-[var(--surface-2)]/70 rounded-xl px-3"
               >
-                <span className="hidden lg:inline text-xs text-[var(--muted-foreground)]">
+                <span className="hidden lg:inline type-ui-meta text-[var(--muted-foreground)]">
                   {t('nav.search')}
                 </span>
-                <kbd className="font-mono-tabular text-[10px] px-1.5 py-0.5 rounded bg-[var(--surface-1)] border border-[var(--border-subtle)] text-[var(--muted-foreground)]">
+                <kbd className="font-mono-tabular type-ui-meta px-1.5 py-0.5 rounded bg-[var(--surface-1)] border border-[var(--border-subtle)] text-[var(--muted-foreground)]">
                   ⌘K
                 </kbd>
               </Button>
@@ -222,10 +222,10 @@ export default function Navigation() {
                   {/* Column 1: Flagship Product Ecosystems */}
                   <div className="col-span-5 pe-3 border-e border-[var(--border-subtle)]">
                     <div className="flex items-center justify-between mb-3">
-                      <span className="editorial-kicker text-[10px]">{t('nav.liveApps')}</span>
+                      <span className="editorial-kicker">{t('nav.liveApps')}</span>
                       <Link
                         href={localizedHref('/portfolio')}
-                        className="text-xs font-medium text-[var(--primary)] hover:underline inline-flex items-center gap-1"
+                        className="type-ui-meta font-medium text-[var(--primary)] hover:underline inline-flex items-center gap-1"
                       >
                         <span>{t('portfolio.overview')}</span>
                         <Icon name="arrow_forward" size="xs" className="rtl-mirror" />
@@ -242,12 +242,12 @@ export default function Navigation() {
                             <span className="h-9 w-9 rounded-xl bg-[var(--primary)]/12 text-[var(--primary)] flex items-center justify-center shrink-0">
                               <Icon name={entry.icon} size="sm" />
                             </span>
-                            <span className="text-sm font-semibold text-[var(--foreground)] group-hover:text-[var(--primary)] truncate">
+                            <span className="type-ui-body font-semibold text-[var(--foreground)] group-hover:text-[var(--primary)] truncate">
                               {t(entry.labelKey)}
                             </span>
                           </div>
                           {entry.badge && (
-                            <span className="font-mono-tabular text-[10px] px-2 py-0.5 rounded-md bg-[var(--surface-2)] border border-[var(--border-subtle)] text-[var(--muted-foreground)] shrink-0">
+                            <span className="type-ui-meta px-2 py-0.5 rounded-md bg-[var(--surface-2)] border border-[var(--border-subtle)] text-[var(--muted-foreground)] shrink-0">
                               {entry.badge}
                             </span>
                           )}
@@ -259,7 +259,7 @@ export default function Navigation() {
                   {/* Column 2: Strategy & Systems */}
                   <div className="col-span-4 pe-3 border-e border-[var(--border-subtle)]">
                     <div className="mb-3">
-                      <span className="editorial-kicker text-[10px]">{t('nav.strategyCases')}</span>
+                      <span className="editorial-kicker">{t('nav.strategyCases')}</span>
                     </div>
                     <div className="space-y-1.5">
                       {STRATEGY_SYSTEMS.map((entry) => (
@@ -270,12 +270,12 @@ export default function Navigation() {
                         >
                           <div className="flex items-center gap-2.5 min-w-0">
                             <Icon name={entry.icon} size="sm" tone="primary" />
-                            <span className="text-sm font-medium text-[var(--foreground)]/90 group-hover:text-[var(--primary)] truncate">
+                            <span className="type-ui-body font-medium text-[var(--foreground)]/90 group-hover:text-[var(--primary)] truncate">
                               {t(entry.labelKey)}
                             </span>
                           </div>
                           {entry.badge && (
-                            <span className="font-mono-tabular text-[10px] text-[var(--muted-foreground)] shrink-0">
+                            <span className="type-ui-meta text-[var(--muted-foreground)] shrink-0">
                               {entry.badge}
                             </span>
                           )}
@@ -287,7 +287,7 @@ export default function Navigation() {
                       >
                         <div className="flex items-center gap-2.5">
                           <Icon name="palette" size="sm" tone="primary" />
-                          <span className="text-xs font-semibold text-[var(--foreground)]">
+                          <span className="type-ui-meta font-semibold text-[var(--foreground)]">
                             {t('nav.designSystem')}
                           </span>
                         </div>
@@ -299,7 +299,7 @@ export default function Navigation() {
                   {/* Column 3: AI-Native UX Series */}
                   <div className="col-span-3">
                     <div className="mb-3">
-                      <span className="editorial-kicker text-[10px]">{t('nav.aiSeries')}</span>
+                      <span className="editorial-kicker">{t('nav.aiSeries')}</span>
                     </div>
                     <div className="space-y-1">
                       {AI_UX_SERIES.map((entry) => (
@@ -308,11 +308,11 @@ export default function Navigation() {
                           href={localizedHref(entry.href)}
                           className="flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg hover:bg-[var(--foreground)]/5 transition-colors group"
                         >
-                          <span className="text-xs font-medium text-[var(--foreground)]/85 group-hover:text-[var(--primary)] truncate">
+                          <span className="type-ui-meta font-medium text-[var(--foreground)]/85 group-hover:text-[var(--primary)] truncate">
                             {t(entry.labelKey)}
                           </span>
                           {entry.badge && (
-                            <span className="font-mono-tabular text-[9px] px-1.5 py-0.5 rounded bg-[var(--primary)]/12 text-[var(--primary)] shrink-0">
+                            <span className="type-ui-meta px-1.5 py-0.5 rounded bg-[var(--primary)]/12 text-[var(--primary)] shrink-0">
                               {entry.badge}
                             </span>
                           )}
@@ -351,7 +351,7 @@ export default function Navigation() {
                 <div className="flex items-center justify-between gap-3 mb-5 pb-4 border-b border-[var(--border-subtle)]">
                   <div className="flex items-center gap-2.5">
                     <BrandLogo size="sm" tone="primary" label="none" />
-                    <span className="font-semibold text-sm">Ali Al-Zuhairi</span>
+                    <span className="font-semibold type-ui-body">Ali Al-Zuhairi</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <ThemeSwitch />
@@ -376,7 +376,7 @@ export default function Navigation() {
 
                 <div className="space-y-4">
                   <div>
-                    <div className="editorial-kicker text-[10px] mb-2">{t('nav.liveApps')}</div>
+                    <div className="editorial-kicker mb-2">{t('nav.liveApps')}</div>
                     <div className="grid grid-cols-1 gap-1.5">
                       {FLAGSHIP_ECOSYSTEMS.map((entry) => (
                         <Link
@@ -384,8 +384,8 @@ export default function Navigation() {
                           href={localizedHref(entry.href)}
                           className="flex items-center justify-between p-3 rounded-xl surface-panel"
                         >
-                          <span className="text-sm font-medium">{t(entry.labelKey)}</span>
-                          <span className="font-mono-tabular text-[10px] text-[var(--muted-foreground)]">
+                          <span className="type-ui-body font-medium">{t(entry.labelKey)}</span>
+                          <span className="type-ui-meta text-[var(--muted-foreground)]">
                             {entry.badge}
                           </span>
                         </Link>
@@ -394,13 +394,13 @@ export default function Navigation() {
                   </div>
 
                   <div>
-                    <div className="editorial-kicker text-[10px] mb-2">{t('nav.aiSeries')}</div>
+                    <div className="editorial-kicker mb-2">{t('nav.aiSeries')}</div>
                     <div className="grid grid-cols-2 gap-1.5">
                       {[...STRATEGY_SYSTEMS, ...AI_UX_SERIES].map((entry) => (
                         <Link
                           key={entry.href}
                           href={localizedHref(entry.href)}
-                          className="p-2.5 rounded-xl surface-panel text-xs font-medium truncate"
+                          className="px-2.5 py-3.5 rounded-xl surface-panel type-ui-meta font-medium truncate"
                         >
                           {t(entry.labelKey)}
                         </Link>
@@ -432,7 +432,7 @@ export default function Navigation() {
               <Link
                 key={item.href}
                 href={localizedHref(item.href)}
-                className={`flex flex-col items-center justify-center gap-0.5 px-3 py-1.5 rounded-xl text-[11px] font-medium transition-colors ${
+                className={`flex flex-col items-center justify-center gap-0.5 px-3 py-1.5 rounded-xl type-ui-meta font-medium transition-colors ${
                   active ? 'text-[var(--primary)] bg-[var(--primary)]/12' : 'text-[var(--muted-foreground)]'
                 }`}
               >

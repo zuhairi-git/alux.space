@@ -185,7 +185,7 @@ export default function PromptForgeClient() {
                     variant={activeOutputTab === tab ? 'primary' : 'tertiary'}
                     size="sm"
                     onClick={() => setActiveOutputTab(tab)}
-                    className="rounded-lg uppercase font-mono-tabular text-[11px]"
+                    className="rounded-lg uppercase font-mono-tabular type-ui-meta"
                   >
                     {tab === 'preview' ? 'UI Preview' : tab === 'tokens' ? 'Token JSON' : 'WCAG Audit'}
                   </Button>
@@ -197,7 +197,7 @@ export default function PromptForgeClient() {
               {/* Left Pane: Structured Intent Composer */}
               <div className="lg:col-span-5 p-6 border-b lg:border-b-0 lg:border-e border-[var(--border-subtle)] space-y-5">
                 <div>
-                  <div className="editorial-kicker text-[10px] mb-2">1 · PRESET BRIEF</div>
+                  <div className="editorial-kicker mb-2">1 · PRESET BRIEF</div>
                   <div className="flex flex-col gap-1.5">
                     {(Object.keys(SCENARIOS) as ScenarioId[]).map((id) => (
                       <Button
@@ -214,7 +214,7 @@ export default function PromptForgeClient() {
                 </div>
 
                 <div>
-                  <label htmlFor="pf-intent" className="editorial-kicker text-[10px] block mb-2">
+                  <label htmlFor="pf-intent" className="editorial-kicker block mb-2">
                     2 · PRODUCT INTENT PROMPT
                   </label>
                   <Input
@@ -227,7 +227,7 @@ export default function PromptForgeClient() {
 
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <div className="editorial-kicker text-[10px] mb-2">3 · TARGET OS</div>
+                    <div className="editorial-kicker mb-2">3 · TARGET OS</div>
                     <div className="flex flex-col gap-1.5">
                       {(
                         [
@@ -250,7 +250,7 @@ export default function PromptForgeClient() {
                   </div>
 
                   <div>
-                    <div className="editorial-kicker text-[10px] mb-2">4 · DENSITY</div>
+                    <div className="editorial-kicker mb-2">4 · DENSITY</div>
                     <div className="flex flex-col gap-1.5">
                       {(['spacious', 'compact'] as const).map((d) => (
                         <Button
@@ -281,10 +281,10 @@ export default function PromptForgeClient() {
                     } ${density === 'compact' ? 'p-4 space-y-3' : 'p-6 space-y-4'}`}
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="editorial-kicker text-[10px]">
+                      <span className="editorial-kicker">
                         {platform.toUpperCase()} · TOKENIZED SPEC
                       </span>
-                      <span className="font-mono-tabular text-[11px] px-2 py-0.5 rounded bg-[var(--color-success-bg)] text-[var(--color-success)] font-semibold">
+                      <span className="font-mono-tabular type-ui-meta px-2 py-0.5 rounded bg-[var(--color-success-bg)] text-[var(--color-success)] font-semibold">
                         AA Verified
                       </span>
                     </div>
@@ -297,7 +297,7 @@ export default function PromptForgeClient() {
                     </div>
 
                     <div className="rounded-xl surface-elevated p-3.5 flex items-baseline justify-between gap-3">
-                      <span className="font-mono-tabular text-2xl font-extrabold text-[var(--primary)]">
+                      <span className="font-mono-tabular text-2xl font-bold text-[var(--primary)]">
                         {spec.metricPrimary}
                       </span>
                       <span className="text-xs font-semibold text-[var(--foreground)]/85">
@@ -305,7 +305,7 @@ export default function PromptForgeClient() {
                       </span>
                     </div>
 
-                    <div className="text-[11px] font-mono-tabular px-3 py-2 rounded-lg bg-[var(--primary)]/10 text-[var(--primary)] flex items-center gap-2">
+                    <div className="type-ui-meta font-mono-tabular px-3 py-2 rounded-lg bg-[var(--primary)]/10 text-[var(--primary)] flex items-center gap-2">
                       <Icon name="verified" size="xs" />
                       <span>{spec.citation}</span>
                     </div>

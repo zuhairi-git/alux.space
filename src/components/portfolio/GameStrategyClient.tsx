@@ -6,7 +6,7 @@ import { delaySeconds, transition as t } from '@/design-system';
 import Navigation from '@/components/Navigation';
 import Image from 'next/image';
 import { IconSurface } from '@/components/ui/Icon';
-import MaterialSymbol from '@/components/ui/MaterialSymbol';
+import Icon from '@/components/ui/Icon';
 import { useTheme } from '@/context/ThemeContext';
 import { useLanguage } from '@/context/LanguageContext';
 import CaseStudyHero from './CaseStudyHero';
@@ -528,7 +528,7 @@ export default function GameStrategyClient() {
                             surfaceTone="primary"
                             className="shadow-[0_18px_34px_-24px_color-mix(in_srgb,var(--primary)_70%,transparent)]"
                           />
-                          <span className="rounded-full border border-[color:color-mix(in_srgb,var(--primary)_20%,var(--card-border))] bg-[color:color-mix(in_srgb,var(--primary)_9%,transparent)] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--primary)]">
+                          <span className="rounded-full border border-[color:color-mix(in_srgb,var(--primary)_20%,var(--card-border))] bg-[color:color-mix(in_srgb,var(--primary)_9%,transparent)] px-2 py-0.5 type-ui-meta font-semibold uppercase tracking-[0.18em] text-[var(--primary)]">
                             {phaseNumber}
                           </span>
                         </div>
@@ -546,7 +546,7 @@ export default function GameStrategyClient() {
                                       surfaceTone="primary"
                                       className="shadow-[0_16px_28px_-24px_color-mix(in_srgb,var(--primary)_70%,transparent)]"
                                     />
-                                    <span className="rounded-full border border-[color:color-mix(in_srgb,var(--primary)_20%,var(--card-border))] bg-[color:color-mix(in_srgb,var(--primary)_9%,transparent)] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--primary)]">
+                                    <span className="rounded-full border border-[color:color-mix(in_srgb,var(--primary)_20%,var(--card-border))] bg-[color:color-mix(in_srgb,var(--primary)_9%,transparent)] px-2 py-0.5 type-ui-meta font-semibold uppercase tracking-[0.18em] text-[var(--primary)]">
                                       {phaseNumber}
                                     </span>
                                   </div>
@@ -593,7 +593,7 @@ export default function GameStrategyClient() {
                         <div className="flex-1">
                           <div className="flex items-center justify-between mb-1">
                             <h4 className="text-base font-bold text-foreground">{item.model}</h4>
-                            <span className={`text-lg font-extrabold ${c.iconText}`}>{item.revenue}</span>
+                            <span className={`text-lg font-bold ${c.iconText}`}>{item.revenue}</span>
                           </div>
                           <p className="text-sm leading-relaxed text-[var(--muted-foreground)]">{item.desc}</p>
                         </div>
@@ -829,7 +829,7 @@ export default function GameStrategyClient() {
                         <div key={i} className={`p-5 rounded-xl ${surfaceBg}`}>
                           <div className="flex items-center gap-3 mb-4">
                             <div className={`w-8 h-8 rounded-lg flex items-center justify-center ${c.iconBg}`}>
-                              <MaterialSymbol className={`text-sm ${c.iconText}`}>{col.icon}</MaterialSymbol>
+                              <Icon name={col.icon} className={`text-sm ${c.iconText}`} />
                             </div>
                             <h5 className="text-sm font-bold text-foreground">{col.title}</h5>
                           </div>
@@ -837,7 +837,7 @@ export default function GameStrategyClient() {
                             {col.connections.map((conn, j) => (
                               <div key={j} className="flex items-center gap-2 text-xs">
                                 <span className={`flex-shrink-0 px-2 py-1 rounded ${c.iconBg} ${c.iconText} font-medium`}>{conn.from}</span>
-                                <MaterialSymbol className="text-sm text-[var(--muted-foreground)]">arrow_forward</MaterialSymbol>
+                                <Icon name="arrow_forward" className="text-sm text-[var(--muted-foreground)]" />
                                 <span className="text-[var(--muted-foreground)]">{conn.to}</span>
                               </div>
                             ))}
@@ -872,7 +872,7 @@ export default function GameStrategyClient() {
                     >
                       <div className="theme-card-content p-6 text-center">
                         <div className={`w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-4 ${c.iconBg}`}>
-                          <MaterialSymbol className={`text-2xl ${c.iconText}`}>{takeaway.icon}</MaterialSymbol>
+                          <Icon name={takeaway.icon} className={`text-2xl ${c.iconText}`} />
                         </div>
                         <h4 className="text-lg font-bold mb-2 text-foreground">{takeaway.title}</h4>
                         <p className="text-sm leading-relaxed text-[var(--muted-foreground)]">{takeaway.desc}</p>

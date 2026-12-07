@@ -20,29 +20,43 @@ import { structuredDataGenerator } from "../../seo/structured-data";
 // Self-hosted Font Awesome kit (Duotone Thin) — see public/fa-kit-60396e54cd-web
 const fontAwesomeBase = '/fa-kit-60396e54cd-web/css';
 
-const poppins = Plus_Jakarta_Sans({
-  variable: "--font-poppins",
-  subsets: ["latin"],
+// Typefaces. Roles (display / text / mono / arabic) are assigned in
+// src/design-system/tokens.css, which refers to these families by name; the
+// `variable` here only exposes each face for debugging and one-off use.
+// latin-ext covers Finnish and Nordic names beyond the basic Latin set.
+
+// Display: headings from 18px up.
+const displayFace = Plus_Jakarta_Sans({
+  variable: "--face-jakarta",
+  subsets: ["latin", "latin-ext"],
   display: 'swap',
 });
 
-const roboto = Inter({
-  variable: "--font-roboto",
-  subsets: ["latin"],
+// Text: body and UI. The optical-size axis gives small captions and large
+// headings different drawings of the same letters.
+const textFace = Inter({
+  variable: "--face-inter",
+  subsets: ["latin", "latin-ext"],
+  axes: ["opsz"],
   display: 'swap',
 });
 
-const tajawal = IBM_Plex_Sans_Arabic({
-  variable: "--font-tajawal",
+// Arabic: static weights only, and 700 is the heaviest it has. Not preloaded,
+// so English and Finnish pages don't pay for it.
+const arabicFace = IBM_Plex_Sans_Arabic({
+  variable: "--face-plex-arabic",
   weight: ['400', '500', '600', '700'],
   subsets: ["arabic"],
   display: 'swap',
+  preload: false,
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-mono",
-  subsets: ["latin"],
+// Mono: code, data and the kicker. Never above the fold on its own.
+const monoFace = JetBrains_Mono({
+  variable: "--face-jetbrains-mono",
+  subsets: ["latin", "latin-ext"],
   display: 'swap',
+  preload: false,
 });
 
 const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://alux.space';
@@ -152,7 +166,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className={`${poppins.variable} ${roboto.variable} ${tajawal.variable} ${jetbrainsMono.variable}`}>
+      <body className={`${displayFace.variable} ${textFace.variable} ${arabicFace.variable} ${monoFace.variable}`}>
         <ThemeProvider>
           <LanguageProvider>
             <AudioPlayerProvider>
