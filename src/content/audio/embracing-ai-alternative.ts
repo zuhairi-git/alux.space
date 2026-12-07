@@ -4,9 +4,9 @@ const audio: AudioItem = {
   id: 'embracing-ai-alternative',
   title: 'Embracing AI - Original (2023)',
   description: 'An alternative perspective on embracing artificial intelligence in our daily lives and professional endeavors.',
-  fileName: 'embracing-ai.mp3',
-  filePath: '/audio/blog/embracing-ai.mp3',
-  duration: '7:32',
+  fileName: 'embracing-ai-alternative.m4a',
+  filePath: '/audio/embracing-ai-alternative.m4a',
+  duration: '11:28',
   category: 'AI & Technology',
   tags: ['AI', 'Technology', 'Innovation', 'Future', 'Adaptation'],
   publishedDate: '2023-06-20',
@@ -18,8 +18,8 @@ const audio: AudioItem = {
   seoTitle: 'Embracing AI - Original (2023) | Ali Al-Zuhairi',
   seoDescription: 'An alternative take on integrating artificial intelligence into our daily lives and work.',
   socialImage: '/images/blog/aivshuman.jpg',
-  format: 'MP3',
-  bitrate: '128kbps',
+  format: 'M4A',
+  bitrate: '64kbps',
 };
 
 export default audio;

@@ -1,4 +1,4 @@
-import WorkflowClient from '@/components/portfolio/WorkflowClient';
+import CaseStudyArticle from '@/components/portfolio/CaseStudyArticle';
 import { Metadata } from 'next';
 import { i18n, alternateLanguages } from '@/i18n';
 import ProjectScope from '@/components/portfolio/ProjectScope';
@@ -63,7 +63,7 @@ export default async function WorkflowPage({ params }: { params: Promise<{ local
     await params; // locale is provided by root layout context
     return (
         <ProjectScope project="workflow">
-            <WorkflowClient />
+            <CaseStudyArticle slug="workflow" />
         </ProjectScope>
     );
 }

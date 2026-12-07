@@ -13,7 +13,7 @@ import podcastDailyRhythm from './podcast-daily-rhythm';
 import podcastBlogInsights from './podcast-blog-insights';
 
 export const audioLibraryConfig: AudioLibraryInfo = {
-  title: 'Ali Al-Zuhairi Audio Library',
+  title: 'Podcast & Audio Articles',
   description:
     'A collection of audio content including podcasts, blog narrations, and insights on design, technology, and innovation.',
   author: 'Ali Al-Zuhairi',

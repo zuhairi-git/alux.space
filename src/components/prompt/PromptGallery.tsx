@@ -55,54 +55,19 @@ export default function PromptGallery() {
     }
   };
 
-  const ui = {
-    kicker:
-      locale === 'fi'
-        ? 'AI UX & KEHOTEARKKITEHTUURI'
-        : locale === 'ar'
-        ? 'مختبر هندسة الأوامر وتجربة الذكاء الاصطناعي'
-        : 'AI UX & PROMPT ARCHITECTURE LAB',
-    copyBtn: locale === 'fi' ? 'Kopioi kehote' : locale === 'ar' ? 'نسخ الأمر المهيكل' : 'Copy Prompt',
-    copiedBtn: locale === 'fi' ? 'Kopioitu!' : locale === 'ar' ? 'تم النسخ!' : 'Copied!',
-    customizeVars:
-      locale === 'fi'
-        ? 'Muokkaa muuttujia livenä:'
-        : locale === 'ar'
-        ? 'خصّص المتغيرات مباشرة:'
-        : 'Customize variables live:',
-    studioCta:
-      locale === 'fi'
-        ? 'Avaa PromptForge Desktop Studio'
-        : locale === 'ar'
-        ? 'افتح استوديو PromptForge التفاعلي'
-        : 'Open PromptForge Desktop Studio',
-    essayCta:
-      locale === 'fi'
-        ? 'Lue: Prompt as UX -tutkimus'
-        : locale === 'ar'
-        ? 'اقرأ دراسة: الأوامر كتجربة مستخدم'
-        : 'Read: Prompt as UX Case Study',
-    searchPlaceholder:
-      locale === 'fi'
-        ? 'Hae kehotemalleja...'
-        : locale === 'ar'
-        ? 'ابحث في قوالب الأوامر...'
-        : 'Search prompt blueprints...',
-  };
+  const searchPlaceholder = t('promptsPage.searchPlaceholder');
 
   return (
     <div className="min-h-screen bg-background text-foreground">
       <Navigation />
 
-      <main className="pt-28 md:pt-36 pb-24 container mx-auto px-4 max-w-6xl space-y-10">
+      <main className="pt-10 md:pt-36 pb-24 container mx-auto px-4 max-w-6xl space-y-10">
         {/* Header + PromptForge Studio Bridge */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
           <div className="lg:col-span-8 space-y-3">
-            <p className="editorial-kicker">{ui.kicker}</p>
-            <h1 className="text-4xl sm:text-5xl font-bold tracking-tight leading-[1.1]">
-              {t('promptsPage.title')}
-            </h1>
-            <p className="text-base sm:text-lg text-[var(--muted-foreground)] leading-relaxed">
+            <p className="editorial-kicker">{t('promptsPage.kicker')}</p>
+            <h1 className="type-h1">{t('promptsPage.title')}</h1>
+            <p className="type-lead measure-lead text-[var(--muted-foreground)]">
               {t('promptsPage.subtitle')}
             </p>
           </div>
@@ -110,32 +75,37 @@ export default function PromptGallery() {
           <div className="lg:col-span-4 flex flex-wrap lg:justify-end gap-2.5">
             <Link
               href={localizePath('/portfolio/promptforge', locale)}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl [background:var(--btn-primary-gradient)] text-[var(--text-on-primary)] text-xs sm:text-sm font-semibold shadow-md hover:opacity-95 transition-opacity"
+              className="inline-flex items-center gap-2 min-h-11 px-4 rounded-xl [background:var(--btn-primary-gradient)] text-[var(--text-on-primary)] type-ui-label font-semibold shadow-md hover:opacity-95 transition-opacity"
             >
               <Icon name="auto_awesome" size="xs" />
-              <span>{ui.studioCta}</span>
+              <span>{t('promptsPage.studioCta')}</span>
             </Link>
             <Link
               href={localizePath('/portfolio/prompt-as-ux', locale)}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl surface-panel hover:border-[var(--primary)]/50 text-xs sm:text-sm font-semibold transition-colors"
+              className="inline-flex items-center gap-2 min-h-11 px-4 rounded-xl surface-panel hover:border-[var(--primary)]/50 type-ui-label font-semibold transition-colors"
             >
-              <span>{ui.essayCta}</span>
+              <span>{t('promptsPage.essayCta')}</span>
             </Link>
           </div>
         </div>
 
         {/* Category & Search Toolbar */}
         <div className="surface-panel rounded-2xl p-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0 no-scrollbar">
+          <div
+            role="group"
+            aria-label={t('promptsPage.categories')}
+            className="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0 no-scrollbar"
+          >
             {CATEGORIES.map((cat) => (
               <Button
                 key={cat}
                 variant={selectedCategory === cat ? 'primary' : 'tertiary'}
                 size="sm"
+                aria-pressed={selectedCategory === cat}
                 onClick={() => setSelectedCategory(cat)}
                 className="rounded-xl shrink-0"
               >
-                {cat}
+                {cat === 'All' ? t('promptsPage.allCategories') : cat}
               </Button>
             ))}
           </div>
@@ -145,8 +115,8 @@ export default function PromptGallery() {
               type="search"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder={ui.searchPlaceholder}
-              aria-label={ui.searchPlaceholder}
+              placeholder={searchPlaceholder}
+              aria-label={searchPlaceholder}
             />
           </div>
         </div>
@@ -159,22 +129,17 @@ export default function PromptGallery() {
             return (
               <article
                 key={bp.id}
-                className="surface-panel rounded-3xl p-6 sm:p-8 space-y-5 border-[var(--border-subtle)] hover:border-[var(--primary)]/40 transition-colors"
+                className="surface-panel rounded-3xl max-sm:rounded-2xl p-6 sm:p-8 space-y-5 border-[var(--border-subtle)]"
               >
                 <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
-                  <div className="space-y-1.5 max-w-2xl">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="editorial-kicker px-2.5 py-1 rounded-md bg-[var(--primary)]/12">
-                        {bp.category}
-                      </span>
-                      <span className="font-mono-tabular text-xs text-[var(--muted-foreground)]">
-                        {bp.modelFit}
-                      </span>
-                    </div>
-                    <h2 className="text-xl sm:text-2xl font-bold tracking-tight">{bp.title}</h2>
-                    <p className="text-sm text-[var(--muted-foreground)] leading-relaxed">
+                  <div className="space-y-1.5">
+                    {/* One kicker; the model fit is plain supporting text, not mono. */}
+                    <p className="editorial-kicker">{bp.category}</p>
+                    <h2 className="type-h3">{bp.title}</h2>
+                    <p className="type-body-sm measure-reading text-[var(--muted-foreground)]">
                       {bp.summary}
                     </p>
+                    <p className="type-caption text-[var(--muted-foreground)]">{bp.modelFit}</p>
                   </div>
 
                   <Button
@@ -184,24 +149,21 @@ export default function PromptGallery() {
                     leftIcon={<Icon name={isCopied ? 'check' : 'content_copy'} size="xs" />}
                     className="rounded-xl shrink-0 self-start"
                   >
-                    {isCopied ? ui.copiedBtn : ui.copyBtn}
+                    {isCopied ? t('promptsPage.copiedBtn') : t('promptsPage.copyBtn')}
                   </Button>
                 </div>
 
                 {/* Live Variable Slot Editor */}
-                <div className="rounded-2xl surface-elevated p-4 space-y-3" dir="ltr">
-                  <div className="text-xs font-semibold text-[var(--muted-foreground)]">
-                    {ui.customizeVars}
+                <div className="rounded-2xl surface-elevated p-4 space-y-3">
+                  <div className="type-ui-label text-[var(--muted-foreground)]">
+                    {t('promptsPage.customizeVars')}
                   </div>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3" dir="ltr">
                     {bp.variables.map((v) => {
                       const stateKey = `${bp.id}:${v.key}`;
                       return (
                         <div key={v.key} className="space-y-1">
-                          <label
-                            htmlFor={stateKey}
-                            className="block font-mono-tabular type-micro text-[var(--primary)]"
-                          >
+                          <label htmlFor={stateKey} className="block type-ui-data text-[var(--primary)]">
                             {`{{${v.key}}}`}
                           </label>
                           <Input
@@ -218,20 +180,22 @@ export default function PromptGallery() {
                   </div>
                 </div>
 
-                {/* Rendered Prompt Code Block */}
+                {/* The prompt: mono at interface size, wrapped at 72 characters. */}
                 <pre
                   dir="ltr"
-                  className="rounded-2xl bg-[var(--surface-2)] border border-[var(--border-subtle)] p-4 sm:p-5 overflow-x-auto text-xs sm:text-sm font-mono-tabular leading-relaxed text-[var(--foreground)]/90 whitespace-pre-wrap"
+                  tabIndex={0}
+                  className="rounded-2xl bg-[var(--surface-2)] border border-[var(--border-subtle)] p-4 sm:p-5 overflow-x-auto type-ui-body font-mono-tabular text-[var(--foreground)] whitespace-pre-wrap"
                 >
-                  {resolved}
+                  <code className="block max-w-[72ch]">{resolved}</code>
                 </pre>
 
-                <div className="flex items-center justify-between text-xs text-[var(--muted-foreground)] pt-1">
-                  <span className="inline-flex items-center gap-1.5">
-                    <Icon name="verified" size="xs" tone="primary" />
-                    <span>Output Artifact: <strong className="text-[var(--foreground)]">{bp.expectedArtifact}</strong></span>
+                <p className="flex items-center gap-1.5 type-caption text-[var(--muted-foreground)]">
+                  <Icon name="verified" size="xs" tone="primary" />
+                  <span>
+                    {t('promptsPage.artifact')}:{' '}
+                    <strong className="text-[var(--foreground)]">{bp.expectedArtifact}</strong>
                   </span>
-                </div>
+                </p>
               </article>
             );
           })}

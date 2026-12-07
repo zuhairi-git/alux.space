@@ -33,16 +33,24 @@ const CaseStudySection: React.FC<CaseStudySectionProps> = ({
   showDivider = true,
 }) => {
   const neutral = accent === 'neutral';
-  const sectionId = id || title.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+  // A numbered section is a chapter. Its id comes from its position, not its
+  // translated title, so a link to a chapter works in every language.
+  const isChapter = number !== undefined;
+  const chapterNumber = isChapter ? String(number).padStart(2, '0') : undefined;
+  const sectionId =
+    id || (isChapter ? `chapter-${number}` : title.toLowerCase().replace(/[^a-z0-9]+/g, '-'));
 
   return (
     <motion.section
       id={sectionId}
+      // Read by <ChapterRail>, which lists every chapter on the page.
+      data-chapter={chapterNumber}
+      data-chapter-title={isChapter ? title : undefined}
       initial={{ opacity: 0, y: 12 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-60px' }}
       transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
-      className={`mb-16 md:mb-24 relative ${className}`}
+      className={`mb-16 md:mb-24 relative scroll-mt-28 ${className}`}
     >
       {showDivider && (
         <div className="relative max-w-5xl mx-auto mb-8 pb-4 border-b border-[var(--border-subtle)] flex items-end justify-between gap-4">
@@ -57,7 +65,7 @@ const CaseStudySection: React.FC<CaseStudySectionProps> = ({
             <div className="flex items-center gap-2">
               {number !== undefined ? (
                 <span className="editorial-kicker nums-tabular" data-accent={neutral ? 'neutral' : undefined}>
-                  {number < 10 ? `0${number}` : number}
+                  {chapterNumber}
                 </span>
               ) : (
                 icon && <Icon name={icon} size="xs" tone="primary" />

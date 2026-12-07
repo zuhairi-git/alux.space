@@ -21,6 +21,8 @@ interface BlogCardProps {
     publishedDate: string;
     readTime: string;
     tags: string[];
+    /** Languages the post is written in, as display codes: EN, FI, AR. */
+    languages?: string[];
   };
   index: number;
   viewMode?: 'standard' | 'overlay' | 'featured';
@@ -313,6 +315,14 @@ const BlogCard: React.FC<BlogCardProps> = ({ post, viewMode = 'standard' }) => {
                   {displayDate}
                 </time>
               </div>
+              {post.languages && post.languages.length > 0 && (
+                <span
+                  className="text-[var(--muted-foreground)]"
+                  title={translate('blogPage.languages', { languages: post.languages.join(', ') })}
+                >
+                  {post.languages.join(' · ')}
+                </span>
+              )}
               <div className="flex items-center gap-1.5">
                 <Icon name="schedule" className="text-sm opacity-40" />
                 <span className="text-[var(--muted-foreground)]">

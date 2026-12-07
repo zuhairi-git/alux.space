@@ -10,7 +10,7 @@ import { useLanguage } from '@/context/LanguageContext';
 import Navigation from '@/components/Navigation';
 import CaseStudyHero from './CaseStudyHero';
 import CaseStudySection, { CaseStudyItem } from './CaseStudySection';
-import CaseStudyProgress from './CaseStudyProgress';
+import ChapterRail from './ChapterRail';
 import InteractivePrototypeStage from './InteractivePrototypeStage';
 import Icon from '@/components/ui/Icon';
 
@@ -238,9 +238,9 @@ export default function JobSeekingClient() {
           }`}
       >
         <Navigation />
-        <CaseStudyProgress />
+        <ChapterRail />
 
-        <main className="pt-24 pb-16">
+        <main className="pt-10 md:pt-24 pb-16">
           <div className="max-w-6xl mx-auto px-6">
             {/* Hero Section */}
             <CaseStudyHero

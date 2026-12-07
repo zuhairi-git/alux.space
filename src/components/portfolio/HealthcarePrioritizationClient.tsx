@@ -7,7 +7,7 @@ import { useLanguage } from '@/context/LanguageContext';
 import Navigation from '@/components/Navigation';
 import CaseStudyHero from './CaseStudyHero';
 import CaseStudySection from './CaseStudySection';
-import CaseStudyProgress from './CaseStudyProgress';
+import ChapterRail from './ChapterRail';
 import HealthcareSimulator from './HealthcareSimulator';
 import Icon from '@/components/ui/Icon';
 
@@ -179,9 +179,9 @@ export default function HealthcarePrioritizationClient() {
   return (
     <div className="min-h-screen transition-colors duration-300 bg-[var(--background)] text-[var(--foreground)]">
       <Navigation />
-      <CaseStudyProgress />
+      <ChapterRail />
 
-      <main className="pt-24 pb-16">
+      <main className="pt-10 md:pt-24 pb-16">
         <div className="max-w-6xl mx-auto px-6">
           {/* Hero Section */}
           <CaseStudyHero

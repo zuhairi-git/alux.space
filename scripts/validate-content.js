@@ -8,10 +8,15 @@
  *   Blog       every post directory is registered and its slug matches;
  *              dates are real; each language in `copy` has a Markdown body and
  *              each body is listed in `copy`; cover, audio and related case
- *              studies resolve; at most one post is featured
+ *              studies resolve; at most one post is featured; every body
+ *              uses only the article format (src/content/blog/markdown.ts)
  *   Portfolio  slugs are unique and have a route; covers exist; every figure
  *              states its source; prototypes point at real routes
- *   Audio      slugs are unique; audio files and covers exist
+ *   Studies    a study exists in exactly the languages its project lists;
+ *              every language has the same chapters; the prototype stage
+ *              names real prototypes; persona photos exist
+ *   Audio      slugs are unique; audio files and covers exist; recordings are
+ *              compressed (.m4a) and together stay under the payload budget
  *   Prompts    ids are unique; template variables and declared variables agree
  *
  * Files under /public are matched case-sensitively, because the site is
@@ -146,7 +151,8 @@ function coverage(items, localesOfItem, locales) {
 
 function checkBlog(locales, audioSlugs, projectSlugs) {
   const collection = load('blog/index.ts');
-  if (!collection) return;
+  const format = load('blog/markdown.ts');
+  if (!collection || !format) return;
   const posts = collection.posts;
   const blogDir = path.join(CONTENT, 'blog');
 
@@ -199,6 +205,10 @@ function checkBlog(locales, audioSlugs, projectSlugs) {
         errors.push(`${where}: copy lists "${locale}" but ${rel(body)} does not exist`);
       } else if (fs.readFileSync(body, 'utf8').trim().length === 0) {
         errors.push(`${where}: ${rel(body)} is empty`);
+      } else {
+        for (const problem of format.parseArticle(fs.readFileSync(body, 'utf8')).problems) {
+          errors.push(`${where}: ${locale}.md ${problem}`);
+        }
       }
     }
     for (const file of fs.readdirSync(directory)) {
@@ -210,6 +220,11 @@ function checkBlog(locales, audioSlugs, projectSlugs) {
 
     if (post.audio !== undefined && !audioSlugs.includes(post.audio)) {
       errors.push(`${where}: audio "${post.audio}" is not an item in src/content/audio`);
+    }
+    for (const slug of post.related || []) {
+      if (slug === post.slug || !posts.some((candidate) => candidate.slug === slug)) {
+        errors.push(`${where}: related post "${slug}" is not another post in src/content/blog`);
+      }
     }
     for (const slug of post.relatedProjects || []) {
       if (!projectSlugs.includes(slug)) {
@@ -233,6 +248,11 @@ function checkBlog(locales, audioSlugs, projectSlugs) {
 const PORTFOLIO_REDIRECTS = ['collaboration'];
 const METRIC_SOURCES = ['measured', 'estimated', 'illustrative'];
 
+// Recordings are speech: AAC, mono, about 64 kbps (see src/content/README.md).
+// The budget is the one in the redesign strategy, §9.4.
+const AUDIO_EXTENSION = '.m4a';
+const AUDIO_BUDGET_MB = 25;
+
 function checkPortfolio(locales) {
   const collection = load('portfolio/index.ts');
   if (!collection) return [];
@@ -244,7 +264,7 @@ function checkPortfolio(locales) {
   // Every project file is registered.
   for (const file of fs.readdirSync(path.join(CONTENT, 'portfolio'))) {
     const slug = file.replace(/\.ts$/, '');
-    if (file === 'index.ts' || !file.endsWith('.ts')) continue;
+    if (file === 'index.ts' || file === 'studies.ts' || !file.endsWith('.ts')) continue;
     if (!projects.some((project) => project.slug === slug)) {
       errors.push(
         `portfolio/${file}: not registered in src/content/portfolio/index.ts, or its slug is not "${slug}"`
@@ -317,6 +337,74 @@ function checkPortfolio(locales) {
   return projects.map((project) => project.slug);
 }
 
+/* ── Case studies ────────────────────────────────────────────────────────── */
+
+function checkStudies() {
+  const collection = load('portfolio/studies.ts');
+  const portfolio = load('portfolio/index.ts');
+  if (!collection || !portfolio) return;
+
+  const entries = Object.entries(collection.caseStudies);
+  for (const [slug, languages] of entries) {
+    const where = `study/${slug}`;
+    const project = portfolio.projects.find((candidate) => candidate.slug === slug);
+    if (!project) {
+      errors.push(`${where}: no project "${slug}" in src/content/portfolio`);
+      continue;
+    }
+
+    const written = Object.keys(languages).sort();
+    const listed = [...(project.translated || [])].sort();
+    if (written.join() !== listed.join()) {
+      errors.push(
+        `${where}: written in [${written.join(', ')}] but the project lists translated [${listed.join(', ')}]`
+      );
+    }
+
+    const prototypeIds = (project.prototypes || []).map((prototype) => prototype.id);
+    const english = languages.en;
+    const englishKeys = english ? english.chapters.map((chapter) => chapter.key).join() : '';
+
+    for (const [locale, study] of Object.entries(languages)) {
+      const at = `${where}/${locale}`;
+      requireText(study, ['title', 'subtitle'], at);
+      const keys = study.chapters.map((chapter) => chapter.key);
+      requireUnique(keys, `${at}: chapter key`);
+      if (keys.join() !== englishKeys) {
+        errors.push(`${at}: chapters [${keys.join(', ')}] differ from English [${englishKeys}]`);
+      }
+
+      for (const chapter of study.chapters) {
+        requireText(chapter, ['key', 'title'], `${at}: chapter`);
+        for (const block of chapter.blocks) {
+          if (block.type === 'metrics') {
+            for (const metric of block.items) {
+              if (!METRIC_SOURCES.includes(metric.source)) {
+                errors.push(`${at}: figure "${metric.label}" needs a source (${METRIC_SOURCES.join(', ')})`);
+              }
+            }
+          }
+          if (block.type === 'personas') {
+            for (const persona of block.items) {
+              requirePublicFile(persona.photo, `${at}: persona ${persona.name}`);
+            }
+          }
+          if (block.type === 'stage') {
+            for (const id of [...Object.keys(block.labels), ...Object.keys(block.notes), ...Object.keys(block.badges)]) {
+              if (!prototypeIds.includes(id)) {
+                errors.push(`${at}: stage refers to prototype "${id}", which the project does not have`);
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  const total = load('portfolio/index.ts').projects.length;
+  console.log(`[validate-content] case studies as content: ${entries.length} of ${total}`);
+}
+
 /* ── Audio ───────────────────────────────────────────────────────────────── */
 
 function checkAudio() {
@@ -349,7 +437,29 @@ function checkAudio() {
     }
   }
 
-  console.log(`[validate-content] audio: ${items.length} items`);
+  // Format and total size of every recording the content refers to.
+  const recordings = new Set();
+  for (const item of items) {
+    recordings.add(item.filePath);
+    for (const version of item.versions || []) recordings.add(version.filePath);
+  }
+  let bytes = 0;
+  for (const file of recordings) {
+    if (!isText(file)) continue;
+    if (!file.toLowerCase().endsWith(AUDIO_EXTENSION)) {
+      errors.push(`audio: "${file}" is not ${AUDIO_EXTENSION}; transcode it before adding it (src/content/README.md)`);
+    }
+    const full = path.join(PUBLIC, file);
+    if (fs.existsSync(full)) bytes += fs.statSync(full).size;
+  }
+  const megabytes = bytes / (1024 * 1024);
+  if (megabytes > AUDIO_BUDGET_MB) {
+    errors.push(`audio: recordings total ${megabytes.toFixed(1)} MB, over the ${AUDIO_BUDGET_MB} MB budget`);
+  }
+
+  console.log(
+    `[validate-content] audio: ${items.length} items, ${recordings.size} recordings, ${megabytes.toFixed(1)} MB`
+  );
   return items.map((item) => item.slug);
 }
 
@@ -397,6 +507,7 @@ function main() {
   const locales = readLocales();
   const audioSlugs = checkAudio();
   const projectSlugs = checkPortfolio(locales);
+  checkStudies();
   checkBlog(locales, audioSlugs, projectSlugs);
   checkPrompts();
 

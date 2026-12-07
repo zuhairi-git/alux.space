@@ -197,7 +197,7 @@ export default function Navigation() {
                 <span className="hidden lg:inline type-ui-meta text-[var(--muted-foreground)]">
                   {t('nav.search')}
                 </span>
-                <kbd className="font-mono-tabular type-ui-meta px-1.5 py-0.5 rounded bg-[var(--surface-1)] border border-[var(--border-subtle)] text-[var(--muted-foreground)]">
+                <kbd aria-hidden="true" className="font-mono-tabular type-ui-meta px-1.5 py-0.5 rounded bg-[var(--surface-1)] border border-[var(--border-subtle)] text-[var(--muted-foreground)]">
                   ⌘K
                 </kbd>
               </Button>
@@ -216,7 +216,7 @@ export default function Navigation() {
                 exit={{ opacity: 0, y: 6, scale: 0.99 }}
                 transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
                 onMouseLeave={() => setWorkMenuOpen(false)}
-                className="mt-2 surface-floating rounded-2xl p-5 shadow-2xl border border-[var(--border-strong)]"
+                className="mt-2 surface-menu rounded-2xl p-5 shadow-2xl"
               >
                 <div className="grid grid-cols-12 gap-5">
                   {/* Column 1: Flagship Product Ecosystems */}
@@ -345,7 +345,7 @@ export default function Navigation() {
                 exit={{ y: '100%' }}
                 transition={{ type: 'spring', stiffness: 360, damping: 34 }}
                 onClick={(e) => e.stopPropagation()}
-                className="w-full max-h-[82dvh] overflow-y-auto surface-floating rounded-t-3xl p-5 pb-8 border-t border-[var(--border-strong)]"
+                className="w-full max-h-[82dvh] overflow-y-auto surface-menu rounded-t-3xl p-5 pb-8"
               >
                 <div className="w-10 h-1 rounded-full bg-[var(--foreground)]/20 mx-auto mb-5" />
                 <div className="flex items-center justify-between gap-3 mb-5 pb-4 border-b border-[var(--border-subtle)]">

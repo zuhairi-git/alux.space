@@ -5,10 +5,11 @@ import Link from 'next/link';
 import Navigation from '@/components/Navigation';
 import CaseStudyHero from './CaseStudyHero';
 import CaseStudySection from './CaseStudySection';
-import CaseStudyProgress from './CaseStudyProgress';
+import ChapterRail from './ChapterRail';
 import { Button, Icon } from '@/design-system';
 import { useLanguage } from '@/context/LanguageContext';
 import { localizePath } from '@/i18n';
+import { prompts } from '@/content/prompts';
 
 const COMPARISONS = [
   {
@@ -61,7 +62,7 @@ export default function PromptAsUxClient() {
         { label: 'Discipline', value: 'Conversational & Intent UX', icon: 'edit_document' },
         { label: 'Role', value: 'UX Researcher & Strategist', icon: 'psychology' },
         { label: 'Artifact', value: '5-Pillar Intent Framework', icon: 'architecture' },
-        { label: 'Live Companion', value: '30+ Annotated Blueprints', icon: 'auto_awesome' },
+        { label: 'Live Companion', value: `${prompts.length} Annotated Blueprints`, icon: 'auto_awesome' },
       ],
       s1: 'Mapping Classic UX to Intent Architecture',
       s2: 'Interactive Naive vs. UX-Structured Comparator',
@@ -77,7 +78,7 @@ export default function PromptAsUxClient() {
         { label: 'Osa-alue', value: 'Keskustelullinen & Intent-UX', icon: 'edit_document' },
         { label: 'Rooli', value: 'UX-tutkija & Strategi', icon: 'psychology' },
         { label: 'Malli', value: '5 pilarin kehotearkkitehtuuri', icon: 'architecture' },
-        { label: 'Kirjasto', value: '30+ dokumentoitua kehotetta', icon: 'auto_awesome' },
+        { label: 'Kirjasto', value: `${prompts.length} dokumentoitua kehotetta`, icon: 'auto_awesome' },
       ],
       s1: 'Klassisen UX:n ja kehotearkkitehtuurin yhteys',
       s2: 'Interaktiivinen vertailu: Heikko vs. UX-jäsennetty kehote',
@@ -93,7 +94,7 @@ export default function PromptAsUxClient() {
         { label: 'التخصص', value: 'تجربة التفاعل اللغوي والقصدي', icon: 'edit_document' },
         { label: 'الدور', value: 'باحث واستراتيجي تجربة المستخدم', icon: 'psychology' },
         { label: 'الإطار', value: 'نموذج الركائز الخمس للأوامر', icon: 'architecture' },
-        { label: 'التطبيق الحي', value: 'أكثر من 30 قالباً مشروحاً', icon: 'auto_awesome' },
+        { label: 'التطبيق الحي', value: `قوالب مشروحة: ${prompts.length}`, icon: 'auto_awesome' },
       ],
       s1: 'الموازاة بين هندسة الواجهات وهندسة الأوامر',
       s2: 'مقارنة تفاعلية: الأمر العفوي مقابل الأمر المعماري',
@@ -113,10 +114,10 @@ export default function PromptAsUxClient() {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <CaseStudyProgress />
+      <ChapterRail />
       <Navigation />
 
-      <main className="pt-28 md:pt-36 pb-24 container mx-auto px-4 max-w-6xl">
+      <main className="pt-10 md:pt-36 pb-24 container mx-auto px-4 max-w-6xl">
         <CaseStudyHero
           title={copy.title}
           subtitle={copy.subtitle}

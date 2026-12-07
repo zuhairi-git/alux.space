@@ -2,6 +2,12 @@
 /**
  * Runs `npm run build` in a separate cloned workspace to avoid
  * .next / watcher conflicts with a running dev server.
+ *
+ * The clone is brought to the current commit and then made to match the
+ * working tree file by file: changed and new files are copied, removed files
+ * are removed. Copying, rather than applying a patch, is what makes binary
+ * changes (audio, images) carry over. If the working tree cannot be mirrored
+ * the build stops; it never falls back to building an older state.
  */
 const { execSync } = require('child_process');
 const path = require('path');
@@ -15,7 +21,35 @@ function run(cmd, cwd) {
   execSync(cmd, { cwd, stdio: 'inherit' });
 }
 
-// 1. Clone or update
+/** Paths from a NUL-separated git listing. */
+function list(cmd) {
+  return execSync(cmd, { cwd: ROOT, maxBuffer: 64 * 1024 * 1024 })
+    .toString()
+    .split('\0')
+    .filter(Boolean);
+}
+
+/** Make the clone's files match the working tree. */
+function mirrorWorkingTree() {
+  const removed = list('git diff --name-only --diff-filter=D -z HEAD');
+  const changed = list('git diff --name-only --diff-filter=ACMRT -z HEAD');
+  const untracked = list('git ls-files --others --exclude-standard -z');
+
+  for (const file of removed) {
+    fs.rmSync(path.join(BUILD_DIR, file), { force: true });
+  }
+  for (const file of [...changed, ...untracked]) {
+    const dest = path.join(BUILD_DIR, file);
+    fs.mkdirSync(path.dirname(dest), { recursive: true });
+    fs.copyFileSync(path.join(ROOT, file), dest);
+  }
+
+  console.log(
+    `Mirrored the working tree: ${changed.length} changed, ${untracked.length} new, ${removed.length} removed.`
+  );
+}
+
+// 1. Clone, or bring the existing clone to the current commit
 if (!fs.existsSync(BUILD_DIR)) {
   console.log(`Cloning into ${BUILD_DIR} …`);
   run(`git clone . "${BUILD_DIR}"`, ROOT);
@@ -31,40 +65,20 @@ if (!fs.existsSync(BUILD_DIR)) {
   run('git clean -fd', BUILD_DIR);
   // Pull latest committed changes
   run('git pull --ff-only', BUILD_DIR);
-  // Sync uncommitted changes to tracked files (staged + unstaged) via a temporary patch
-  try {
-    const diff = execSync('git diff HEAD', { cwd: ROOT });
-    if (diff.length > 0) {
-      const patchFile = path.join(BUILD_DIR, '.tmp-build-patch');
-      fs.writeFileSync(patchFile, diff);
-      run(`git apply --allow-empty .tmp-build-patch`, BUILD_DIR);
-      fs.unlinkSync(patchFile);
-      console.log('Applied uncommitted changes.');
-    }
-  } catch {
-    console.warn('⚠  Could not apply uncommitted diff — building from last commit.');
-  }
-
-  // Copy new untracked files not yet committed (new components, pages, etc.)
-  try {
-    const newFiles = execSync('git ls-files --others --exclude-standard', { cwd: ROOT })
-      .toString().trim().split('\n').filter(Boolean);
-    for (const file of newFiles) {
-      const src = path.join(ROOT, file);
-      const dest = path.join(BUILD_DIR, file);
-      fs.mkdirSync(path.dirname(dest), { recursive: true });
-      fs.copyFileSync(src, dest);
-    }
-    if (newFiles.length > 0) console.log(`Copied ${newFiles.length} new untracked file(s).`);
-  } catch {
-    console.warn('⚠  Could not copy new untracked files.');
-  }
 }
 
-// 2. Install dependencies
+// 2. Carry over everything that is not committed yet
+try {
+  mirrorWorkingTree();
+} catch (error) {
+  console.error(`\n✖ Could not mirror the working tree into the build clone: ${error.message}\n`);
+  process.exit(1);
+}
+
+// 3. Install dependencies
 run('npm install', BUILD_DIR);
 
-// 3. Build
+// 4. Build
 run('npm run build', BUILD_DIR);
 
 console.log('\n✅  Isolated build finished successfully.\n');

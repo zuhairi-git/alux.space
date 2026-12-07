@@ -41,7 +41,6 @@ import type { ComponentEntry } from '@/design-system';
 
 import AnimatedSection from '@/components/AnimatedSection';
 import CodeSnippet from '@/components/CodeSnippet';
-import PodcastPlayer from '@/components/PodcastPlayer';
 import SectionAccents from '@/components/SectionAccents';
 import { useTheme } from '@/context/ThemeContext';
 
@@ -2992,28 +2991,6 @@ function RegistrySection({ categoryKey }: { categoryKey: ComponentEntry['categor
 
 /* -- Governance sections -------------------------------- */
 
-function PodcastPlayerSection() {
-  return (
-    <div className="space-y-10">
-      <div>
-        <h4 className="text-sm font-medium mb-3 opacity-60">Live Demo</h4>
-        <p className="text-sm opacity-70 mb-4">
-          Full-featured podcast player used in the hero section. All colors adapt via{' '}
-          <code className="font-mono text-xs bg-[var(--card-from-bg)] px-1.5 py-0.5 rounded">--primary</code>{' '}
-          and{' '}
-          <code className="font-mono text-xs bg-[var(--card-from-bg)] px-1.5 py-0.5 rounded">--gradient-*</code>{' '}
-          semantic tokens — switch the theme to see the palette adapt automatically.
-        </p>
-        <DemoSection code={`<PodcastPlayer />`}>
-          <div className="max-w-sm mx-auto">
-            <PodcastPlayer />
-          </div>
-        </DemoSection>
-      </div>
-    </div>
-  );
-}
-
 function ConventionsSection() {
   return (
     <div className="space-y-6">
@@ -3322,8 +3299,6 @@ const allSections: SectionDef[] = [
   { key: 'progress',   title: 'Progress',                   render: () => <ProgressSection /> },
   { key: 'breadcrumbs',title: 'Breadcrumbs',                render: () => <BreadcrumbSection /> },
   { key: 'text',       title: 'Text Component',             render: () => <TextSection /> },
-  // Section-Level
-  { key: 'podcast-player', title: 'Podcast Player',           render: () => <PodcastPlayerSection /> },
   // Registry
   ...registryCategories.map(c => ({
     key: c.key === 'primitive' ? 'primitives' : c.key,
@@ -3372,7 +3347,6 @@ function OverviewGrid() {
         { key: 'inputs',          icon: 'text_fields',            label: 'Inputs' },
         { key: 'logo',            icon: 'branding_watermark',     label: 'Logo' },
         { key: 'modals',          icon: 'open_in_new',            label: 'Modals' },
-        { key: 'podcast-player',  icon: 'podcasts',               label: 'Podcast Player' },
         { key: 'progress',        icon: 'donut_large',            label: 'Progress' },
         { key: 'quotes',          icon: 'format_quote',           label: 'Quotes' },
         { key: 'testimonials',    icon: 'chat_bubble',            label: 'Testimonials' },
@@ -3452,9 +3426,9 @@ function DesignPageContent() {
   if (!activeDef) {
     return (
       <div>
-        <h2 className="text-2xl font-bold mb-2" style={{ textShadow: 'none' }}>
+        <h1 className="text-2xl font-bold mb-2" style={{ textShadow: 'none' }}>
           Design System
-        </h2>
+        </h1>
         <p className="opacity-70 max-w-2xl text-sm mb-8">
           A living catalogue of design tokens, components, and patterns used across alux.space.
           Select a section from the sidebar, or browse below.
@@ -3467,9 +3441,9 @@ function DesignPageContent() {
   return (
     <div>
       <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <h2 className="text-2xl font-bold" style={{ textShadow: 'none' }}>
+        <h1 className="text-2xl font-bold" style={{ textShadow: 'none' }}>
           {activeDef.title}
-        </h2>
+        </h1>
         {canTogglePreviewBackground && (
           <BackgroundPreviewToggle mode={previewBackgroundMode} onModeChange={setPreviewBackgroundMode} />
         )}

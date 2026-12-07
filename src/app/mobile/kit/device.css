@@ -1,0 +1,1200 @@
+/*
+ * Device kit — everything that renders inside a prototype frame.
+ *
+ * REDESIGN_STRATEGY.md §3.3 C (device type scales), §5.4 (Level 3: the apps)
+ * and §6.7 (platform primitives).
+ *
+ * A prototype app is sovereign inside its frame: it does not use the site's
+ * themes, type scale or accent. Everything here is scoped to `.device`, which
+ * `DeviceApp` renders with four attributes:
+ *
+ *   data-os            ios | android        platform type scale, shapes, chrome
+ *   data-scheme        light | dark         apps have two schemes, as real apps do
+ *   data-presentation  frame | phone | embed   where the safe areas come from
+ *   data-app           <slug>               informational; the accent is set inline
+ *
+ * The app's accent arrives as three inline variables: --d-accent,
+ * --d-accent-fill and --d-on-accent.
+ */
+
+/* ── 1. Root ─────────────────────────────────────────────────────────────── */
+
+.device {
+  position: relative;
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  /* cqw / cqh inside the app measure the screen, not the browser window. */
+  container-type: size;
+  background: var(--d-bg);
+  color: var(--d-fg);
+  font-family: var(--d-font);
+  font-size: var(--d-body-size);
+  line-height: var(--d-body-lh);
+  -webkit-font-smoothing: antialiased;
+  text-align: start;
+  text-shadow: none;
+  --d-here: var(--d-bg);
+}
+
+.device *,
+.device *::before,
+.device *::after {
+  box-sizing: border-box;
+}
+
+/* Kept at the weight of one class, so any rule below can override it. */
+.device :where(button, input) {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+}
+
+.device button {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Headings take the app's text colour, not the colour the site gives its own. */
+.device :where(h1, h2, h3, h4) {
+  color: inherit;
+  text-shadow: none;
+}
+
+.device :focus-visible {
+  outline: 2px solid var(--d-accent);
+  outline-offset: 2px;
+}
+
+.device .d-sr {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ── 2. Safe areas ───────────────────────────────────────────────────────── */
+
+/* In the studio's drawn hardware: status bar above, gesture bar below. */
+.device[data-presentation='frame'][data-os='ios'] { --safe-top: 50px; --safe-bottom: 22px; }
+.device[data-presentation='frame'][data-os='android'] { --safe-top: 36px; --safe-bottom: 14px; }
+
+/* Inside a case-study stage: the stage draws the camera cut-out only. */
+.device[data-presentation='embed'][data-os='ios'] { --safe-top: 42px; --safe-bottom: 16px; }
+.device[data-presentation='embed'][data-os='android'] { --safe-top: 30px; --safe-bottom: 10px; }
+
+/* On a real phone: the device's own insets, plus room for the studio's exit pill. */
+.device[data-presentation='phone'] {
+  --safe-top: calc(env(safe-area-inset-top, 0px) + 52px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* ── 3. Platform: type scale, shape, chrome metrics ──────────────────────── */
+
+/*
+ * Semantic roles, each mapped to a named platform style.
+ *
+ *   role          iOS (Dynamic Type, default)   Android (Material 3)
+ *   dt-display    Large Title 34/41             Headline Medium 28/36
+ *   dt-metric     Title 1 28/34                 Headline Medium 28/36
+ *   dt-title      Title 2 22/28                 Title Large 22/28
+ *   dt-headline   Headline 17/22 semibold       Title Medium 16/24
+ *   dt-body       Body 17/22                    Body Large 16/24
+ *   dt-callout    Subheadline 15/20             Body Medium 14/20
+ *   dt-footnote   Footnote 13/18                Body Small 12/16
+ *   dt-caption    Caption 1 12/16               Label Medium 12/16
+ *   dt-micro      Caption 2 11/13               Label Small 11/16
+ *   dt-label      Body 17/22 semibold           Label Large 14/20
+ *   dt-label-sm   Subheadline 15/20 semibold    Label Large 14/20
+ *   dt-section    Footnote 13/18                Title Small 14/20
+ *
+ * The floor is 11, the smallest step either platform defines.
+ */
+
+.device[data-os='ios'] {
+  --d-font: -apple-system, 'SF Pro Text', 'SF Pro Display', var(--font-text), sans-serif;
+
+  --d-display-size: 34px;  --d-display-lh: 41px;  --d-display-w: 700; --d-display-ls: 0.011em;
+  --d-metric-size: 28px;   --d-metric-lh: 34px;   --d-metric-w: 700;  --d-metric-ls: 0.013em;
+  --d-title-size: 22px;    --d-title-lh: 28px;    --d-title-w: 700;   --d-title-ls: -0.012em;
+  --d-headline-size: 17px; --d-headline-lh: 22px; --d-headline-w: 600; --d-headline-ls: -0.024em;
+  --d-body-size: 17px;     --d-body-lh: 22px;     --d-body-w: 400;    --d-body-ls: -0.024em;
+  --d-callout-size: 15px;  --d-callout-lh: 20px;  --d-callout-w: 400; --d-callout-ls: -0.016em;
+  --d-footnote-size: 13px; --d-footnote-lh: 18px; --d-footnote-w: 400; --d-footnote-ls: -0.006em;
+  --d-caption-size: 12px;  --d-caption-lh: 16px;  --d-caption-w: 400; --d-caption-ls: 0;
+  --d-micro-size: 11px;    --d-micro-lh: 13px;    --d-micro-w: 500;   --d-micro-ls: 0.006em;
+  --d-label-size: 17px;    --d-label-lh: 22px;    --d-label-w: 600;   --d-label-ls: -0.024em;
+  --d-label-sm-size: 15px; --d-label-sm-lh: 20px; --d-label-sm-w: 600; --d-label-sm-ls: -0.016em;
+  --d-section-size: 13px;  --d-section-lh: 18px;  --d-section-w: 400; --d-section-ls: -0.006em;
+  --d-strong-w: 600;
+
+  --d-r-card: 22px;
+  --d-r-tile: 12px;
+  --d-r-sheet: 34px;
+  --d-r-field: 12px;
+
+  /* Navigation bar 44 + large title 52. */
+  --d-header-h: calc(var(--safe-top) + 96px);
+  /* Floating capsule 62 + 8 below + 14 clear above. */
+  --d-tabbar-h: calc(var(--safe-bottom) + 84px);
+  --d-gutter: 16px;
+}
+
+.device[data-os='android'] {
+  --d-font: var(--face-roboto-flex), 'Roboto Flex', Roboto, var(--font-text), sans-serif;
+
+  --d-display-size: 28px;  --d-display-lh: 36px;  --d-display-w: 400; --d-display-ls: 0;
+  --d-metric-size: 28px;   --d-metric-lh: 36px;   --d-metric-w: 400;  --d-metric-ls: 0;
+  --d-title-size: 22px;    --d-title-lh: 28px;    --d-title-w: 400;   --d-title-ls: 0;
+  --d-headline-size: 16px; --d-headline-lh: 24px; --d-headline-w: 500; --d-headline-ls: 0.009em;
+  --d-body-size: 16px;     --d-body-lh: 24px;     --d-body-w: 400;    --d-body-ls: 0.031em;
+  --d-callout-size: 14px;  --d-callout-lh: 20px;  --d-callout-w: 400; --d-callout-ls: 0.018em;
+  --d-footnote-size: 12px; --d-footnote-lh: 16px; --d-footnote-w: 400; --d-footnote-ls: 0.033em;
+  --d-caption-size: 12px;  --d-caption-lh: 16px;  --d-caption-w: 500; --d-caption-ls: 0.042em;
+  --d-micro-size: 11px;    --d-micro-lh: 16px;    --d-micro-w: 500;   --d-micro-ls: 0.045em;
+  --d-label-size: 14px;    --d-label-lh: 20px;    --d-label-w: 500;   --d-label-ls: 0.007em;
+  --d-label-sm-size: 14px; --d-label-sm-lh: 20px; --d-label-sm-w: 500; --d-label-sm-ls: 0.007em;
+  --d-section-size: 14px;  --d-section-lh: 20px;  --d-section-w: 500; --d-section-ls: 0.007em;
+  --d-strong-w: 500;
+
+  --d-r-card: 20px;
+  --d-r-tile: 12px;
+  --d-r-sheet: 28px;
+  --d-r-field: 4px;
+
+  /* Top app bar 64. */
+  --d-header-h: calc(var(--safe-top) + 64px);
+  /* Navigation bar 80. */
+  --d-tabbar-h: calc(var(--safe-bottom) + 80px);
+  --d-gutter: 16px;
+}
+
+.device .dt-display,
+.device .dt-metric,
+.device .dt-title,
+.device .dt-headline,
+.device .dt-body,
+.device .dt-callout,
+.device .dt-footnote,
+.device .dt-caption,
+.device .dt-micro,
+.device .dt-label,
+.device .dt-label-sm,
+.device .dt-section {
+  font-family: var(--d-font);
+  text-transform: none;
+}
+
+.device .dt-display  { font-size: var(--d-display-size);  line-height: var(--d-display-lh);  font-weight: var(--d-display-w);  letter-spacing: var(--d-display-ls); }
+.device .dt-metric   { font-size: var(--d-metric-size);   line-height: var(--d-metric-lh);   font-weight: var(--d-metric-w);   letter-spacing: var(--d-metric-ls); font-variant-numeric: tabular-nums; }
+.device .dt-title    { font-size: var(--d-title-size);    line-height: var(--d-title-lh);    font-weight: var(--d-title-w);    letter-spacing: var(--d-title-ls); }
+.device .dt-headline { font-size: var(--d-headline-size); line-height: var(--d-headline-lh); font-weight: var(--d-headline-w); letter-spacing: var(--d-headline-ls); }
+.device .dt-body     { font-size: var(--d-body-size);     line-height: var(--d-body-lh);     font-weight: var(--d-body-w);     letter-spacing: var(--d-body-ls); }
+.device .dt-callout  { font-size: var(--d-callout-size);  line-height: var(--d-callout-lh);  font-weight: var(--d-callout-w);  letter-spacing: var(--d-callout-ls); }
+.device .dt-footnote { font-size: var(--d-footnote-size); line-height: var(--d-footnote-lh); font-weight: var(--d-footnote-w); letter-spacing: var(--d-footnote-ls); }
+.device .dt-caption  { font-size: var(--d-caption-size);  line-height: var(--d-caption-lh);  font-weight: var(--d-caption-w);  letter-spacing: var(--d-caption-ls); }
+.device .dt-micro    { font-size: var(--d-micro-size);    line-height: var(--d-micro-lh);    font-weight: var(--d-micro-w);    letter-spacing: var(--d-micro-ls); }
+.device .dt-label    { font-size: var(--d-label-size);    line-height: var(--d-label-lh);    font-weight: var(--d-label-w);    letter-spacing: var(--d-label-ls); }
+.device .dt-label-sm { font-size: var(--d-label-sm-size); line-height: var(--d-label-sm-lh); font-weight: var(--d-label-sm-w); letter-spacing: var(--d-label-sm-ls); }
+.device .dt-section  { font-size: var(--d-section-size);  line-height: var(--d-section-lh);  font-weight: var(--d-section-w);  letter-spacing: var(--d-section-ls); }
+
+/* Emphasis inside running text: semibold on iOS, medium on Android. */
+.device .dt-strong { font-weight: var(--d-strong-w); }
+.device .dt-num { font-variant-numeric: tabular-nums; }
+
+/* ── 4. Colour: neutrals per platform and scheme ─────────────────────────── */
+
+/* iOS: system grouped backgrounds, label colours and fills. Secondary label is
+   set solid, and darker than the system's, so it holds 4.5:1 on every surface. */
+.device[data-os='ios'][data-scheme='light'] {
+  color-scheme: light;
+  --d-bg: #f2f2f7;
+  --d-surface: #ffffff;
+  --d-sheet: #f2f2f7;
+  --d-raised: #ffffff;
+  --d-fill: rgba(118, 118, 128, 0.12);
+  --d-fill-strong: rgba(118, 118, 128, 0.2);
+  --d-sep: rgba(60, 60, 67, 0.2);
+  --d-outline: rgba(60, 60, 67, 0.3);
+  --d-fg: #0a0a0c;
+  --d-fg-2: #5a5a63;
+  --d-fg-3: #8e8e93;
+  --d-bar: rgba(247, 247, 250, 0.72);
+  --d-glass: rgba(255, 255, 255, 0.66);
+  --d-glass-edge: rgba(255, 255, 255, 0.9);
+  --d-glass-shadow: 0 8px 28px rgba(15, 23, 42, 0.14);
+  --d-thumb: #ffffff;
+  --d-scrim: rgba(0, 0, 0, 0.3);
+  --d-good: #116030;
+  --d-warn: #8f5200;
+  --d-bad: #ad1d13;
+}
+
+.device[data-os='ios'][data-scheme='dark'] {
+  color-scheme: dark;
+  --d-bg: #000000;
+  --d-surface: #1c1c1e;
+  --d-sheet: #1c1c1e;
+  --d-raised: #2c2c2e;
+  --d-fill: rgba(118, 118, 128, 0.24);
+  --d-fill-strong: rgba(118, 118, 128, 0.36);
+  --d-sep: rgba(84, 84, 88, 0.65);
+  --d-outline: rgba(84, 84, 88, 0.9);
+  --d-fg: #ffffff;
+  --d-fg-2: #b0b0b8;
+  --d-fg-3: #6e6e76;
+  --d-bar: rgba(22, 22, 24, 0.7);
+  --d-glass: rgba(44, 44, 48, 0.66);
+  --d-glass-edge: rgba(255, 255, 255, 0.14);
+  --d-glass-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+  --d-thumb: #636366;
+  --d-scrim: rgba(0, 0, 0, 0.5);
+  --d-good: #4cd07d;
+  --d-warn: #f2b544;
+  --d-bad: #ff958c;
+}
+
+/* Android: Material 3 tonal surfaces. No blur and no translucency. */
+.device[data-os='android'][data-scheme='light'] {
+  color-scheme: light;
+  --d-bg: #faf8ff;
+  --d-surface: #eeedf4;
+  --d-sheet: #f4f3fa;
+  --d-raised: #e8e7ef;
+  --d-fill: #e3e1e9;
+  --d-fill-strong: #d9d9e0;
+  --d-sep: #c5c6d0;
+  --d-outline: #757780;
+  --d-fg: #1a1b21;
+  --d-fg-2: #44464f;
+  --d-fg-3: #757780;
+  --d-bar: #eeedf4;
+  --d-scrim: rgba(0, 0, 0, 0.32);
+  --d-good: #18693a;
+  --d-warn: #7a4a00;
+  --d-bad: #a01212;
+}
+
+.device[data-os='android'][data-scheme='dark'] {
+  color-scheme: dark;
+  --d-bg: #111318;
+  --d-surface: #1d2024;
+  --d-sheet: #191c20;
+  --d-raised: #282a2f;
+  --d-fill: #33353a;
+  --d-fill-strong: #3e4046;
+  --d-sep: #44474f;
+  --d-outline: #8e9099;
+  --d-fg: #e2e2e9;
+  --d-fg-2: #c4c6d0;
+  --d-fg-3: #8e9099;
+  --d-bar: #1d2024;
+  --d-scrim: rgba(0, 0, 0, 0.5);
+  --d-good: #7bdb9c;
+  --d-warn: #f5bd6f;
+  --d-bad: #ffb4ab;
+}
+
+/* Derived from the app's accent. iOS tints with the accent itself; Android
+   builds a container tone and puts a darker (or lighter) accent on it. */
+.device[data-os='ios'] {
+  --d-accent-tint: color-mix(in srgb, var(--d-accent) 15%, transparent);
+  --d-on-accent-tint: var(--d-accent);
+}
+.device[data-os='android'][data-scheme='light'] {
+  --d-accent-tint: color-mix(in srgb, var(--d-accent) 16%, var(--d-bg));
+  --d-on-accent-tint: color-mix(in srgb, var(--d-accent) 45%, #000000);
+}
+.device[data-os='android'][data-scheme='dark'] {
+  --d-accent-tint: color-mix(in srgb, var(--d-accent) 26%, var(--d-bg));
+  --d-on-accent-tint: color-mix(in srgb, var(--d-accent) 55%, #ffffff);
+}
+
+.device .d-fg { color: var(--d-fg); }
+.device .d-fg2 { color: var(--d-fg-2); }
+.device .d-fg3 { color: var(--d-fg-3); }
+.device .d-accent { color: var(--d-accent); }
+.device .d-good { color: var(--d-good); }
+.device .d-warn { color: var(--d-warn); }
+.device .d-bad { color: var(--d-bad); }
+
+.device .d-card {
+  background: var(--d-surface);
+  border-radius: var(--d-r-card);
+}
+.device .d-tile { border-radius: var(--d-r-tile); }
+.device .d-fill { background: var(--d-fill); }
+.device .d-tint { background: var(--d-accent-tint); color: var(--d-on-accent-tint); }
+
+/* Status badge: a tinted capsule on iOS, a tonal label on Android. */
+.device .d-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  white-space: nowrap;
+  background: color-mix(in srgb, currentColor 14%, transparent);
+}
+.device[data-os='ios'] .d-badge { border-radius: 999px; font-weight: 600; }
+.device[data-os='android'] .d-badge { border-radius: 8px; }
+
+.device .d-avatar {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: var(--d-accent-tint);
+  color: var(--d-on-accent-tint);
+  font-weight: var(--d-strong-w);
+}
+
+.device .d-scroll-x {
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin-inline: calc(var(--d-gutter) * -1);
+  padding-inline: var(--d-gutter);
+  scroll-padding-inline: var(--d-gutter);
+}
+
+/* ── 5. Screen ───────────────────────────────────────────────────────────── */
+
+.dk-content {
+  position: absolute;
+  inset: 0;
+}
+
+.dk-screen {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  padding: calc(var(--d-header-h) + 8px) var(--d-gutter) calc(var(--d-tabbar-h) + 16px);
+}
+
+/* A screen that manages its own scrolling (a chat with a composer). */
+.dk-screen[data-fixed='true'] {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding-inline: 0;
+  padding-block-end: var(--d-tabbar-h);
+}
+
+/* ── 6. Header ───────────────────────────────────────────────────────────── */
+
+.dk-header {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  z-index: 30;
+  padding-block-start: var(--safe-top);
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.dk-header-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dk-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-inline-start: auto;
+}
+
+.dk-header-btn {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: none;
+  padding: 0;
+}
+
+/* The account avatar in the bar: 32 or 36 drawn, 44 or more to touch. */
+.dk-header-bar > button.d-avatar { position: relative; }
+.dk-header-bar > button.d-avatar::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+}
+
+.dk-header-dot {
+  position: absolute;
+  inset-block-start: 8px;
+  inset-inline-end: 8px;
+  inline-size: 8px;
+  block-size: 8px;
+  border-radius: 999px;
+  background: var(--d-bad);
+}
+
+/* iOS: a 44pt bar with glass buttons, and a large title that gives way to an
+   inline one once content scrolls under the bar. */
+.device[data-os='ios'] .dk-header-bar {
+  block-size: 44px;
+  padding-inline: 16px;
+}
+.device[data-os='ios'] .dk-header-btn {
+  inline-size: 36px;
+  block-size: 36px;
+  border-radius: 999px;
+  background: var(--d-glass);
+  border: 0.5px solid var(--d-glass-edge);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  color: var(--d-accent);
+}
+/* 36 drawn, 44 to touch. */
+.device[data-os='ios'] .dk-header-btn::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+}
+.device[data-os='ios'] .dk-header-inline {
+  position: absolute;
+  inset-inline: 96px;
+  inset-block-start: 50%;
+  transform: translateY(-50%);
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  opacity: 0;
+  transition: opacity 0.18s ease;
+}
+.device[data-os='ios'] .dk-header-large {
+  block-size: 52px;
+  padding: 3px 16px 8px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: opacity 0.18s ease;
+}
+.device[data-os='ios'] .dk-header[data-scrolled='true'] {
+  background: var(--d-bar);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  box-shadow: 0 0.5px 0 var(--d-sep);
+  /* The bar keeps only its 44pt row; the large title has scrolled away. */
+  block-size: calc(var(--safe-top) + 44px);
+  overflow: hidden;
+}
+.device[data-os='ios'] .dk-header[data-scrolled='true'] .dk-header-inline { opacity: 1; }
+.device[data-os='ios'] .dk-header[data-scrolled='true'] .dk-header-large { opacity: 0; }
+
+/* Android: a 64dp top app bar. The title stays where it is; the bar takes the
+   surface-container tone once content scrolls under it. */
+.device[data-os='android'] .dk-header {
+  background: var(--d-bg);
+}
+.device[data-os='android'] .dk-header[data-scrolled='true'] {
+  background: var(--d-surface);
+}
+.device[data-os='android'] .dk-header-bar {
+  block-size: 64px;
+  padding-inline: 8px 4px;
+  gap: 4px;
+}
+.device[data-os='android'] .dk-header-title {
+  padding-inline: 8px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.device[data-os='android'] .dk-header-btn {
+  inline-size: 48px;
+  block-size: 48px;
+  border-radius: 999px;
+  color: var(--d-fg-2);
+}
+.device[data-os='android'] .dk-header-btn:active { background: var(--d-fill); }
+.device[data-os='android'] .dk-header-dot { inset-block-start: 12px; inset-inline-end: 12px; }
+
+/* ── 7. Tab bar ──────────────────────────────────────────────────────────── */
+
+.dk-tabbar {
+  position: absolute;
+  z-index: 30;
+  display: flex;
+  align-items: stretch;
+}
+
+.dk-tab {
+  position: relative;
+  flex: 1 1 0;
+  min-inline-size: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: none;
+  padding: 0;
+  color: var(--d-fg-2);
+}
+.dk-tab[aria-selected='true'] { color: var(--d-accent); }
+
+.dk-tab-badge {
+  position: absolute;
+  inset-block-start: -2px;
+  inset-inline-end: -8px;
+  min-inline-size: 16px;
+  block-size: 16px;
+  padding-inline: 4px;
+  border-radius: 999px;
+  background: var(--d-bad);
+  color: var(--d-bg);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* iOS: a floating glass capsule above the home indicator. The selected tab
+   sits in a lens that slides between tabs. */
+.device[data-os='ios'] .dk-tabbar {
+  inset-inline: 16px;
+  inset-block-end: calc(var(--safe-bottom) + 8px);
+  block-size: 62px;
+  padding: 4px;
+  border-radius: 31px;
+  background: var(--d-glass);
+  border: 0.5px solid var(--d-glass-edge);
+  box-shadow: var(--d-glass-shadow);
+  backdrop-filter: blur(28px) saturate(190%);
+  -webkit-backdrop-filter: blur(28px) saturate(190%);
+}
+.device[data-os='ios'] .dk-tab {
+  gap: 3px;
+  border-radius: 27px;
+}
+.device[data-os='ios'] .dk-tab-lens {
+  position: absolute;
+  inset: 0;
+  border-radius: 27px;
+  background: var(--d-fill-strong);
+}
+.device[data-os='ios'] .dk-tab-icon,
+.device[data-os='ios'] .dk-tab-label {
+  position: relative;
+}
+
+/* Android: a full-width navigation bar. The selected tab's icon sits in a
+   64 × 32 pill; the label below is set heavier. */
+.device[data-os='android'] .dk-tabbar {
+  inset-inline: 0;
+  inset-block-end: 0;
+  block-size: var(--d-tabbar-h);
+  padding: 0 4px var(--safe-bottom);
+  background: var(--d-bar);
+}
+.device[data-os='android'] .dk-tab {
+  gap: 4px;
+}
+.device[data-os='android'] .dk-tab[aria-selected='true'] {
+  color: var(--d-fg);
+}
+.device[data-os='android'] .dk-tab-icon {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 64px;
+  block-size: 32px;
+  border-radius: 999px;
+}
+.device[data-os='android'] .dk-tab-lens {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: var(--d-accent-tint);
+}
+.device[data-os='android'] .dk-tab[aria-selected='true'] .dk-tab-icon { color: var(--d-on-accent-tint); }
+.device[data-os='android'] .dk-tab[aria-selected='true'] .dk-tab-label { font-weight: 700; }
+
+/* ── 8. Sheet ────────────────────────────────────────────────────────────── */
+
+.dk-sheet-host {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+}
+.dk-sheet-host > * { pointer-events: auto; }
+
+.dk-sheet-scrim {
+  position: absolute;
+  inset: 0;
+  background: var(--d-scrim);
+}
+
+.dk-sheet {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  max-block-size: 88cqh;
+  display: flex;
+  flex-direction: column;
+  background: var(--d-sheet);
+  border-start-start-radius: var(--d-r-sheet);
+  border-start-end-radius: var(--d-r-sheet);
+  outline: none;
+  /* Rows and cards inside a sheet step up one surface level. */
+  --d-surface: var(--d-raised);
+  --d-here: var(--d-sheet);
+}
+
+.dk-sheet-body {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  padding: 4px var(--d-gutter) calc(var(--safe-bottom) + 20px);
+}
+
+/* iOS: grabber, centred title, a close button at the trailing edge. */
+.device[data-os='ios'] .dk-sheet-grabber {
+  inline-size: 36px;
+  block-size: 5px;
+  margin: 6px auto 0;
+  border-radius: 999px;
+  background: var(--d-fg-3);
+  opacity: 0.5;
+}
+.device[data-os='ios'] .dk-sheet-head {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 52px;
+  padding-inline: 56px;
+  text-align: center;
+}
+.device[data-os='ios'] .dk-sheet-close {
+  position: absolute;
+  inset-inline-end: 14px;
+  inline-size: 30px;
+  block-size: 30px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--d-fill-strong);
+  color: var(--d-fg-2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.device[data-os='ios'] .dk-sheet-close::after {
+  content: '';
+  position: absolute;
+  inset: -7px;
+}
+
+/* Android: a drag handle that is also the close control, and a start-aligned
+   title. No close button: the scrim, the handle and Back dismiss it. */
+.device[data-os='android'] .dk-sheet-handle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 100%;
+  block-size: 36px;
+  border: 0;
+  background: none;
+  padding: 0;
+  border-start-start-radius: var(--d-r-sheet);
+  border-start-end-radius: var(--d-r-sheet);
+}
+.device[data-os='android'] .dk-sheet-handle::before {
+  content: '';
+  inline-size: 32px;
+  block-size: 4px;
+  border-radius: 999px;
+  background: var(--d-fg-2);
+  opacity: 0.4;
+}
+.device[data-os='android'] .dk-sheet-head {
+  padding: 0 24px 12px;
+}
+.device[data-os='android'] .dk-sheet-body {
+  padding-inline: 24px;
+}
+
+/* ── 9. List ─────────────────────────────────────────────────────────────── */
+
+.dk-list-header {
+  color: var(--d-fg-2);
+}
+.dk-list-footer {
+  color: var(--d-fg-2);
+  padding: 8px 16px 0;
+}
+
+.dk-row {
+  display: flex;
+  align-items: center;
+  inline-size: 100%;
+  border: 0;
+  background: none;
+  text-align: start;
+  color: inherit;
+}
+.dk-row-main {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  display: flex;
+  align-items: center;
+}
+.dk-row-text {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+}
+.dk-row-title,
+.dk-row-subtitle {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.dk-row-subtitle { color: var(--d-fg-2); }
+.dk-row-trailing {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--d-fg-2);
+}
+.dk-row-leading { flex: none; display: flex; }
+
+/* iOS: an inset grouped list. One rounded container, hairline separators that
+   start at the text, and a chevron on rows that lead somewhere. */
+.device[data-os='ios'] .dk-list-header { padding: 0 16px 6px; }
+.device[data-os='ios'] .dk-list-rows {
+  background: var(--d-surface);
+  border-radius: var(--d-r-card);
+  overflow: hidden;
+}
+.device[data-os='ios'] .dk-row {
+  min-block-size: 44px;
+  padding-inline-start: 16px;
+  gap: 12px;
+}
+.device[data-os='ios'] .dk-row-main {
+  align-self: stretch;
+  gap: 8px;
+  padding-block: 10px;
+  padding-inline-end: 16px;
+  box-shadow: 0 0.5px 0 var(--d-sep);
+}
+.device[data-os='ios'] .dk-list-rows > :last-child .dk-row-main,
+.device[data-os='ios'] .dk-list-rows > .dk-row:last-child .dk-row-main { box-shadow: none; }
+.device[data-os='ios'] .dk-row:is(button):active { background: var(--d-fill); }
+.device[data-os='ios'] .dk-row-chevron { color: var(--d-fg-3); }
+
+/* Android: separate list items. Each row is its own surface, two pixels
+   apart, with the group's outer corners rounded. No separators, no chevrons. */
+.device[data-os='android'] .dk-list-header { padding: 0 4px 8px; color: var(--d-accent); }
+.device[data-os='android'] .dk-list-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.device[data-os='android'] .dk-row {
+  min-block-size: 56px;
+  padding: 8px 16px;
+  gap: 16px;
+  background: var(--d-surface);
+  border-radius: 4px;
+}
+.device[data-os='android'] .dk-list-rows > :first-child,
+.device[data-os='android'] .dk-list-rows > :first-child .dk-row {
+  border-start-start-radius: 16px;
+  border-start-end-radius: 16px;
+}
+.device[data-os='android'] .dk-list-rows > :last-child,
+.device[data-os='android'] .dk-list-rows > :last-child .dk-row {
+  border-end-start-radius: 16px;
+  border-end-end-radius: 16px;
+}
+.device[data-os='android'] .dk-row-main { gap: 16px; }
+.device[data-os='android'] .dk-row:is(button):active { background: var(--d-raised); }
+.device[data-os='android'] .dk-row-chevron { display: none; }
+
+/* ── 10. Controls ────────────────────────────────────────────────────────── */
+
+/* Button */
+.dk-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 0;
+  border-radius: 999px;
+  min-inline-size: 36px;
+  white-space: nowrap;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+.dk-button[data-block='true'] { inline-size: 100%; }
+.dk-button:disabled { opacity: 0.4; cursor: default; }
+.dk-button[data-variant='filled'] { background: var(--d-accent-fill); color: var(--d-on-accent); }
+.dk-button[data-variant='tinted'] { background: var(--d-accent-tint); color: var(--d-on-accent-tint); }
+.dk-button[data-variant='plain'] { background: none; color: var(--d-accent); }
+.dk-button[data-variant='gray'] { background: var(--d-fill); color: var(--d-fg); }
+
+.device[data-os='ios'] .dk-button[data-size='lg'] { min-block-size: 50px; padding-inline: 20px; }
+.device[data-os='ios'] .dk-button[data-size='md'] { min-block-size: 36px; padding-inline: 14px; }
+.device[data-os='ios'] .dk-button[data-variant='plain'] { padding-inline: 4px; }
+.device[data-os='ios'] .dk-button:not(:disabled):active { opacity: 0.6; }
+
+.device[data-os='android'] .dk-button[data-size='lg'] { min-block-size: 56px; padding-inline: 24px; }
+.device[data-os='android'] .dk-button[data-size='md'] { min-block-size: 40px; padding-inline: 16px; }
+.device[data-os='android'] .dk-button[data-variant='plain'] { padding-inline: 12px; }
+.device[data-os='android'] .dk-button:not(:disabled):active { transform: scale(0.97); }
+
+/* 36 or 40 drawn, 44 or 48 to touch. */
+.dk-button[data-size='md']::after {
+  content: '';
+  position: absolute;
+  inset: -4px 0;
+}
+
+/* Segmented control */
+.dk-seg {
+  position: relative;
+  display: flex;
+  inline-size: 100%;
+}
+.dk-seg-item {
+  position: relative;
+  flex: 1 1 0;
+  min-inline-size: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 0;
+  background: none;
+  padding: 0 4px;
+  white-space: nowrap;
+}
+.dk-seg-item > span { position: relative; }
+/* 32 or 40 drawn, 44 or more to touch. */
+.dk-seg-item::after {
+  content: '';
+  position: absolute;
+  inset: -6px 0;
+}
+
+/* iOS: a grey track with a thumb that slides to the selected segment. */
+.device[data-os='ios'] .dk-seg {
+  block-size: 36px;
+  padding: 2px;
+  border-radius: 999px;
+  background: var(--d-fill);
+}
+.device[data-os='ios'] .dk-seg-item {
+  border-radius: 999px;
+  color: var(--d-fg);
+  font-size: var(--d-footnote-size);
+  line-height: var(--d-footnote-lh);
+  font-weight: 500;
+}
+.device[data-os='ios'] .dk-seg-item[aria-checked='true'] { font-weight: 600; }
+.device[data-os='ios'] .dk-seg-thumb {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: var(--d-thumb);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14), 0 0 0 0.5px rgba(0, 0, 0, 0.04);
+}
+.device[data-os='ios'] .dk-seg-check { display: none; }
+
+/* Android: outlined segmented buttons. The selected segment fills with the
+   container tone and gains a check mark. */
+.device[data-os='android'] .dk-seg {
+  block-size: 40px;
+  border: 1px solid var(--d-outline);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.device[data-os='android'] .dk-seg-item {
+  color: var(--d-fg);
+  font-size: var(--d-label-size);
+  line-height: var(--d-label-lh);
+  font-weight: var(--d-label-w);
+  letter-spacing: var(--d-label-ls);
+}
+.device[data-os='android'] .dk-seg-item + .dk-seg-item { border-inline-start: 1px solid var(--d-outline); }
+.device[data-os='android'] .dk-seg-item[aria-checked='true'] {
+  background: var(--d-accent-tint);
+  color: var(--d-on-accent-tint);
+}
+.device[data-os='android'] .dk-seg-thumb { display: none; }
+.device[data-os='android'] .dk-seg-item:focus-visible { outline-offset: -3px; }
+
+/* Chip */
+.dk-chip {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  border: 0;
+}
+/* 32 or 34 drawn, 44 or 48 to touch. */
+.dk-chip::after {
+  content: '';
+  position: absolute;
+  inset: -8px 0;
+}
+
+/* iOS has no chip. The equivalent is a capsule button: grey when idle, filled
+   with the accent when selected. */
+.device[data-os='ios'] .dk-chip {
+  block-size: 34px;
+  padding-inline: 14px;
+  border-radius: 999px;
+  background: var(--d-fill);
+  color: var(--d-fg);
+  font-size: var(--d-callout-size);
+  line-height: var(--d-callout-lh);
+  font-weight: 500;
+  letter-spacing: var(--d-callout-ls);
+}
+.device[data-os='ios'] .dk-chip[aria-pressed='true'] {
+  background: var(--d-accent-fill);
+  color: var(--d-on-accent);
+}
+.device[data-os='ios'] .dk-chip-check { display: none; }
+.device[data-os='ios'] .dk-chip:active { opacity: 0.6; }
+
+/* Android: a Material chip. Outlined when idle; selected, it fills with the
+   container tone, drops the outline and gains a check mark. */
+.device[data-os='android'] .dk-chip {
+  block-size: 32px;
+  padding-inline: 16px;
+  border-radius: 8px;
+  background: none;
+  box-shadow: inset 0 0 0 1px var(--d-outline);
+  color: var(--d-fg-2);
+  font-size: var(--d-label-size);
+  line-height: var(--d-label-lh);
+  font-weight: var(--d-label-w);
+  letter-spacing: var(--d-label-ls);
+}
+.device[data-os='android'] .dk-chip[aria-pressed='true'] {
+  padding-inline-start: 8px;
+  background: var(--d-accent-tint);
+  box-shadow: none;
+  color: var(--d-on-accent-tint);
+}
+.device[data-os='android'] .dk-chip:active { background: var(--d-fill); }
+
+/* Text field */
+.dk-field { display: block; }
+.dk-field-input {
+  inline-size: 100%;
+  border: 0;
+  outline: none;
+  background: none;
+  color: var(--d-fg);
+}
+.dk-field-input::placeholder { color: var(--d-fg-3); opacity: 1; }
+
+/* iOS: a label above a filled row. */
+.device[data-os='ios'] .dk-field-label {
+  display: block;
+  padding: 0 16px 6px;
+  color: var(--d-fg-2);
+  font-size: var(--d-footnote-size);
+  line-height: var(--d-footnote-lh);
+  letter-spacing: var(--d-footnote-ls);
+}
+.device[data-os='ios'] .dk-field-box {
+  display: flex;
+  align-items: center;
+  min-block-size: 44px;
+  padding-inline: 16px;
+  border-radius: var(--d-r-field);
+  background: var(--d-surface);
+}
+.device[data-os='ios'] .dk-field-box:focus-within {
+  box-shadow: 0 0 0 2px var(--d-accent);
+}
+
+/* Android: an outlined text field with the label sitting in the outline. */
+.device[data-os='android'] .dk-field {
+  position: relative;
+  padding-block-start: 8px;
+}
+.device[data-os='android'] .dk-field-label {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 12px;
+  padding-inline: 4px;
+  background: var(--d-here);
+  color: var(--d-fg-2);
+  font-size: var(--d-footnote-size);
+  line-height: var(--d-footnote-lh);
+  letter-spacing: var(--d-footnote-ls);
+}
+.device[data-os='android'] .dk-field-box {
+  display: flex;
+  align-items: center;
+  min-block-size: 56px;
+  padding-inline: 16px;
+  border-radius: var(--d-r-field);
+  box-shadow: inset 0 0 0 1px var(--d-outline);
+}
+.device[data-os='android'] .dk-field-box:focus-within {
+  box-shadow: inset 0 0 0 2px var(--d-accent);
+}
+.device[data-os='android'] .dk-field:focus-within .dk-field-label { color: var(--d-accent); }
+
+/* Search field: a filled rounded field on iOS, a 56dp search bar on Android. */
+.dk-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--d-fg-2);
+}
+.device[data-os='ios'] .dk-search {
+  min-block-size: 44px;
+  padding-inline: 12px;
+  border-radius: 999px;
+  background: var(--d-fill);
+}
+.device[data-os='android'] .dk-search {
+  min-block-size: 56px;
+  padding-inline: 16px;
+  gap: 16px;
+  border-radius: 999px;
+  background: var(--d-raised);
+}
+.dk-search:focus-within { box-shadow: 0 0 0 2px var(--d-accent); }
+
+/* ── 10b. Conversation ───────────────────────────────────────────────────── */
+
+.dk-chat-log {
+  flex: 1 1 auto;
+  min-block-size: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  padding: 8px var(--d-gutter) 12px;
+}
+.dk-chat-turn {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-inline-size: 86%;
+}
+.dk-chat-turn[data-role='user'] { align-self: flex-end; align-items: flex-end; }
+.dk-chat-turn[data-role='assistant'] { align-self: flex-start; align-items: flex-start; }
+.dk-bubble {
+  padding: 10px 14px;
+  border-radius: 20px;
+}
+.dk-chat-turn[data-role='user'] .dk-bubble {
+  background: var(--d-accent-fill);
+  color: var(--d-on-accent);
+  border-end-end-radius: 6px;
+}
+.dk-chat-turn[data-role='assistant'] .dk-bubble {
+  background: var(--d-surface);
+  border-end-start-radius: 6px;
+}
+.dk-citation {
+  display: flex;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: var(--d-accent-tint);
+}
+
+/* The composer sits above the tab bar: a glass capsule on iOS, a filled
+   field with a round send button on Android. */
+.dk-composer {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px var(--d-gutter);
+}
+.dk-composer-field {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  border: 0;
+  outline: none;
+  color: var(--d-fg);
+}
+.dk-composer-field::placeholder { color: var(--d-fg-2); opacity: 1; }
+.dk-composer-field:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--d-accent); }
+.dk-composer-send {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 999px;
+  background: var(--d-accent-fill);
+  color: var(--d-on-accent);
+}
+.dk-composer-send:disabled { opacity: 0.4; cursor: default; }
+.device[data-os='ios'] .dk-composer-field {
+  min-block-size: 44px;
+  padding-inline: 16px;
+  border-radius: 999px;
+  background: var(--d-fill);
+}
+.device[data-os='ios'] .dk-composer-send { inline-size: 44px; block-size: 44px; }
+.device[data-os='android'] .dk-composer-field {
+  min-block-size: 56px;
+  padding-inline: 20px;
+  border-radius: 28px;
+  background: var(--d-raised);
+}
+.device[data-os='android'] .dk-composer-send { inline-size: 56px; block-size: 56px; border-radius: 16px; }
+
+/* ── 11. Tour prompt ─────────────────────────────────────────────────────── */
+
+.dk-tour-prompt {
+  position: absolute;
+  inset-inline: 16px;
+  inset-block-end: calc(var(--d-tabbar-h) + 8px);
+  z-index: 35;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 8px 8px 16px;
+  background: var(--d-raised);
+  color: var(--d-fg);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+}
+/* Above the composer on a screen that has one. */
+.device:has(.dk-composer) .dk-tour-prompt { inset-block-end: calc(var(--d-tabbar-h) + 80px); }
+.device[data-os='ios'] .dk-tour-prompt { border-radius: 999px; }
+.device[data-os='android'] .dk-tour-prompt { border-radius: 16px; }
+.device[data-os='ios'][data-scheme='light'] .dk-tour-prompt { background: #ffffff; }
+
+/* ── 12. Motion ──────────────────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  .device *,
+  .device *::before,
+  .device *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

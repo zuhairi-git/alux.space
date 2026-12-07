@@ -5,12 +5,14 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Button, Icon, Input } from '@/design-system';
 import { useLanguage } from '@/context/LanguageContext';
+import { useTranslations } from '@/hooks/useTranslations';
 import { useGlobalAudio } from '@/context/AudioPlayerContext';
 import { audioLibrary, getAudioCategories } from '@/content/audio';
 import { localizePath } from '@/i18n';
 
 export default function AudioLibrary() {
   const { locale } = useLanguage();
+  const { t } = useTranslations(locale);
   const { currentTrack, isPlaying, playTrack } = useGlobalAudio();
 
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
@@ -38,39 +40,19 @@ export default function AudioLibrary() {
   );
 
   const ui = {
-    kicker:
-      locale === 'fi'
-        ? 'ÄÄNISTUDIO & PODCAST'
-        : locale === 'ar'
-        ? 'الاستوديو الصوتي والبودكاست'
-        : 'AUDIO STUDIO & PODCAST',
-    title:
-      locale === 'fi'
-        ? 'Kuuntelu & Äänisyvennykset'
-        : locale === 'ar'
-        ? 'المكتبة الصوتية والحلقات المعمقة'
-        : 'Listening & Audio Deep-Dives',
-    subtitle:
-      locale === 'fi'
-        ? 'Käynnistä mikä tahansa jakso ja jatka kuuntelua saumattomasti kelluvan minisoittimen avulla selatessasi sivustoa.'
-        : locale === 'ar'
-        ? 'شغّل أي حلقة صوتية وواصل الاستماع بسلاسة عبر المشغل المصغر العائم أثناء تصفح دراسات الحالة والمقالات.'
-        : 'Start any episode or essay narration here—playback continues seamlessly in the floating dock while you explore case studies.',
-    all: locale === 'fi' ? 'Kaikki jaksot' : locale === 'ar' ? 'جميع الحلقات' : 'All Episodes',
-    search:
-      locale === 'fi'
-        ? 'Hae jaksoja tai aiheita...'
-        : locale === 'ar'
-        ? 'ابحث في الحلقات الصوتية...'
-        : 'Search episodes or topics...',
-    play: locale === 'fi' ? 'Toista' : locale === 'ar' ? 'تشغيل' : 'Play Episode',
-    pause: locale === 'fi' ? 'Keskeytä' : locale === 'ar' ? 'إيقاف مؤقت' : 'Pause',
-    details: locale === 'fi' ? 'Jaksosivu' : locale === 'ar' ? 'تفاصيل الحلقة' : 'Episode Notes',
-    featured: locale === 'fi' ? 'SUOSITELTU JAKSO' : locale === 'ar' ? 'حلقة مميزة' : 'FEATURED EPISODE',
+    kicker: t('audioPage.kicker'),
+    title: t('audioPage.title'),
+    subtitle: t('audioPage.subtitle'),
+    all: t('audioPage.all'),
+    search: t('audioPage.search'),
+    play: t('audioPage.play'),
+    pause: t('audioPage.pause'),
+    details: t('audioPage.details'),
+    featured: t('audioPage.featured'),
   };
 
   return (
-    <div className="min-h-screen bg-background text-foreground pt-28 md:pt-36 pb-24">
+    <div className="min-h-screen bg-background text-foreground pt-10 md:pt-36 pb-24">
       <div className="container mx-auto px-4 max-w-6xl space-y-10">
         {/* Studio Header */}
         <header className="max-w-3xl space-y-3">
@@ -104,7 +86,7 @@ export default function AudioLibrary() {
                     {ui.featured}
                   </span>
                   <span className="font-mono-tabular text-xs text-white/85">
-                    {featuredEpisode.duration} · {featuredEpisode.format ?? 'MP3'}
+                    {featuredEpisode.duration} · {featuredEpisode.format ?? 'M4A'}
                   </span>
                   {featuredEpisode.isMultiLanguage && (
                     <span className="font-mono-tabular type-micro px-2 py-0.5 rounded bg-white/15">

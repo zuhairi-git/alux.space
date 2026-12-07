@@ -98,11 +98,11 @@ export async function generateMetadata({ params }: AudioPageProps): Promise<Meta
     other: {
       // Audio-specific metadata
       'audio:src': `${baseUrl}${audio.filePath}`,
-      'audio:type': audio.format || 'audio/mpeg',
+      'audio:type': 'audio/mp4',
       
       // Structured data for audio
       'og:audio': `${baseUrl}${audio.filePath}`,
-      'og:audio:type': audio.format === 'MP3' ? 'audio/mpeg' : 'audio/wav',
+      'og:audio:type': 'audio/mp4',
       
       // Additional metadata
       'article:published_time': audio.publishedDate,

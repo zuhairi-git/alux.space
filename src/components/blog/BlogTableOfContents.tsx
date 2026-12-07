@@ -1,49 +1,41 @@
 'use client';
 
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useLanguage } from '@/context/LanguageContext';
 import { useTranslations } from '@/hooks/useTranslations';
 import Icon from '@/components/ui/Icon';
+import type { OutlineEntry } from '@/content/blog/markdown';
 
-interface TocItem {
-  id: string;
-  title: string;
-  index: number;
+interface BlogTableOfContentsProps {
+  sections: OutlineEntry[];
+  /** Id of the element that holds the article text; progress is measured against it. */
+  articleId: string;
+  readingMinutes: number;
 }
 
-function extractSections(content: string): TocItem[] {
-  const splitPattern = /Chapter\s+|^##\s+/im;
-  if (!content.match(splitPattern)) return [];
-  const parts = content.split(splitPattern);
-  return parts.slice(1).map((section, idx) => {
-    const titleMatch = section.match(/^(.*?)\n/);
-    let rawTitle = titleMatch ? titleMatch[1].trim() : `Section ${idx + 1}`;
-    const numberWordMatch = rawTitle.match(
-      /^(zero|one|two|tow|three|four|five|six|seven|eight|nine|ten|\d+)[\s\-:.]*(.*)$/i
-    );
-    if (numberWordMatch && numberWordMatch[2].length > 0) {
-      rawTitle = numberWordMatch[2].trim();
-    }
-    return {
-      id: `section-${idx}`,
-      title: rawTitle,
-      index: idx + 1,
-    };
-  });
-}
-
-export default function BlogTableOfContents({ content }: { content: string }) {
+/**
+ * The sticky rail beside an article on wide screens: the numbered sections,
+ * the active one, and how much reading is left.
+ */
+export default function BlogTableOfContents({
+  sections,
+  articleId,
+  readingMinutes,
+}: BlogTableOfContentsProps) {
   const { locale } = useLanguage();
   const { t } = useTranslations(locale);
-  const sections = useMemo(() => extractSections(content), [content]);
   const [activeId, setActiveId] = useState<string>(sections[0]?.id ?? '');
-  const [scrollPct, setScrollPct] = useState(0);
+  const [progress, setProgress] = useState(0);
 
   useEffect(() => {
     const onScroll = () => {
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      if (docHeight > 0) {
-        setScrollPct(Math.min(100, Math.max(0, Math.round((window.scrollY / docHeight) * 100))));
+      const article = document.getElementById(articleId);
+      if (article) {
+        // 0 when the article's first line reaches the middle of the screen,
+        // 1 when its last line does.
+        const rect = article.getBoundingClientRect();
+        const read = (window.innerHeight / 2 - rect.top) / Math.max(rect.height, 1);
+        setProgress(Math.min(1, Math.max(0, read)));
       }
       for (let i = sections.length - 1; i >= 0; i--) {
         const el = document.getElementById(sections[i].id);
@@ -56,63 +48,68 @@ export default function BlogTableOfContents({ content }: { content: string }) {
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
     return () => window.removeEventListener('scroll', onScroll);
-  }, [sections]);
+  }, [articleId, sections]);
 
   if (sections.length === 0) return null;
 
-  const headingLabel = t('blog.onThisPage');
-  const progressLabel = t('blog.readingProgress');
+  const percent = Math.round(progress * 100);
+  const minutesLeft = Math.ceil(readingMinutes * (1 - progress));
 
   return (
-    <aside aria-label={headingLabel} className="sticky top-28 space-y-4">
+    <aside aria-label={t('blog.onThisPage')} className="sticky top-28 space-y-4">
       <div className="surface-panel rounded-2xl p-5">
         <div className="flex items-center justify-between gap-2 mb-3">
-          <span className="editorial-kicker">{headingLabel}</span>
-          <span className="font-mono-tabular type-micro text-[var(--muted-foreground)]">
-            {scrollPct}%
-          </span>
+          <span className="editorial-kicker">{t('blog.onThisPage')}</span>
+          <span className="type-ui-data text-[var(--muted-foreground)]">{percent}%</span>
         </div>
 
         {/* Progress Track */}
         <div
-          aria-label={progressLabel}
+          role="progressbar"
+          aria-label={t('blog.readingProgress')}
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={percent}
           className="h-1 w-full rounded-full bg-[var(--surface-2)] overflow-hidden mb-4"
         >
           <div
             className="h-full bg-[var(--primary)] transition-[width] duration-150"
-            style={{ width: `${scrollPct}%` }}
+            style={{ width: `${percent}%` }}
           />
         </div>
 
-        <nav>
-          <ul className="space-y-1.5">
-            {sections.map((sec) => {
-              const active = sec.id === activeId;
+        <nav aria-label={t('blog.onThisPage')}>
+          <ol className="space-y-1">
+            {sections.map((section) => {
+              const active = section.id === activeId;
               return (
-                <li key={sec.id}>
+                <li key={section.id}>
                   <a
-                    href={`#${sec.id}`}
-                    className={`flex items-start gap-2.5 px-2.5 py-1.5 rounded-xl text-xs transition-colors ${
+                    href={`#${section.id}`}
+                    aria-current={active ? 'location' : undefined}
+                    className={`flex items-start gap-2.5 px-2.5 py-1.5 rounded-xl type-ui-label transition-colors ${
                       active
-                        ? 'bg-[var(--primary)]/12 text-[var(--primary)] font-semibold'
+                        ? 'bg-[var(--primary)]/12 text-[var(--primary)]'
                         : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--foreground)]/5'
                     }`}
                   >
-                    <span className="font-mono-tabular type-micro mt-0.5 opacity-70">
-                      0{sec.index}
+                    <span aria-hidden="true" className="type-ui-data">
+                      {String(section.number).padStart(2, '0')}
                     </span>
-                    <span className="leading-snug">{sec.title}</span>
+                    <span>{section.title}</span>
                   </a>
                 </li>
               );
             })}
-          </ul>
+          </ol>
         </nav>
 
-        <div className="mt-4 pt-3 border-t border-[var(--border-subtle)] flex items-center gap-2 type-micro text-[var(--muted-foreground)]">
-          <Icon name="auto_stories" size="xs" tone="primary" />
-          <span>{sections.length} chapters</span>
-        </div>
+        {minutesLeft > 0 && (
+          <div className="mt-4 pt-3 border-t border-[var(--border-subtle)] flex items-center gap-2 type-ui-meta nums-tabular text-[var(--muted-foreground)]">
+            <Icon name="schedule" size="xs" tone="primary" />
+            <span>{t('blog.minutesLeft', { minutes: minutesLeft })}</span>
+          </div>
+        )}
       </div>
     </aside>
   );

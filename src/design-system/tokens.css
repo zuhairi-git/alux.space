@@ -973,9 +973,12 @@
   --type-ui-metric-weight:  600;
 
   /* ── Measure (line length) ───────────────────────────────────────────── */
-  --measure-reading: 68ch;
-  --measure-lead:    52ch;
-  --measure-card:    46ch;
+  /* `ch` is the width of "0", which in Inter is about 1.3 average letters, so
+     these are set by measured characters per line, not by the number in `ch`:
+     reading 60–72, lead 45–60, card 35–50 (strategy §3.5). */
+  --measure-reading: 52ch;
+  --measure-lead:    42ch;
+  --measure-card:    34ch;
 
   /* ── Legacy scale ──────────────────────────────────────────────────────
      Still referenced by older components. New code uses the roles above. */
@@ -1050,7 +1053,7 @@
   --type-ui-meta-size:     0.8125rem;  --type-ui-meta-line:  1.5;  --type-ui-meta-track: 0em;
   --type-ui-metric-track:  0em;
 
-  --measure-reading: 60ch;
+  --measure-reading: 50ch;
 
   --ls-tight: 0em;  --ls-wide: 0em;  --ls-wider: 0em;
 }

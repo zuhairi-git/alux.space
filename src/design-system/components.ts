@@ -323,28 +323,14 @@ export const componentRegistry: ComponentEntry[] = [
     variants: ['fade-in', 'slide-up', 'slide-down'],
   },
   {
-    name: 'PodcastPlayer',
-    path: 'src/components/PodcastPlayer.tsx',
+    name: 'StudioPlayer',
+    path: 'src/components/ui/StudioPlayer.tsx',
     category: 'section',
     props: [
-      { name: 'initialEpisodeId', type: 'string', default: 'undefined', description: 'Episode ID to start with' },
+      { name: 'track', type: 'GlobalAudioTrack', default: 'required', description: 'The item to play; playback runs in the shared audio engine' },
     ],
-    tokens: ['--primary', '--background'],
-    a11y: ['ARIA labels on controls', 'Live region announcements', 'Keyboard support'],
-    variants: [],
-  },
-  {
-    name: 'AudioPlayer',
-    path: 'src/components/ui/AudioPlayer.tsx',
-    category: 'section',
-    props: [
-      { name: 'src', type: 'string', default: 'required', description: 'Audio file URL' },
-      { name: 'title', type: 'string', default: 'undefined', description: 'Audio title' },
-      { name: 'category', type: 'string', default: 'undefined', description: 'Audio category' },
-      { name: 'language', type: "'en' | 'fi' | 'ar'", default: "'en'", description: 'Audio language' },
-    ],
-    tokens: ['--primary', '--background', '--foreground'],
-    a11y: ['ARIA labels on controls', 'Live region announcements', 'Keyboard support'],
+    tokens: ['--primary', '--surface-2'],
+    a11y: ['Native range input for position', 'Labelled transport buttons', '44px controls', 'Left-to-right transport in every language'],
     variants: [],
   },
 
@@ -473,7 +459,7 @@ export const componentRegistry: ComponentEntry[] = [
       { name: 'children', type: 'React.ReactNode', default: 'required', description: 'Plain elements: p, h2, h3, ul, blockquote, figure, pre' },
     ],
     tokens: ['--type-reading-*', '--measure-reading', '--font-reading', '--type-h2-*', '--type-h3-*', '--type-caption-*'],
-    a11y: ['Line length capped at about 68 characters (60 in Arabic)', 'Links are underlined, not colour-only'],
+    a11y: ['Line length capped at about 66 characters', 'Links are underlined, not colour-only'],
     variants: ['reading', 'ui'],
   },
   {

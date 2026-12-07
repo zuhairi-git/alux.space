@@ -54,7 +54,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       })
     ),
 
-    // Essays
+    // Articles
     ...posts.flatMap((post) =>
       localized(`/blog/${post.slug}`, postLocales(post), {
         lastModified: new Date(post.date),

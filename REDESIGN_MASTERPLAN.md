@@ -338,7 +338,7 @@ Because `next.config.js` uses `output: 'export'` (`images: { unoptimized: true }
 
 ## 11. Phased Execution Roadmap
 
-> **Progress (7 Dec 2026):** the roadmap was re-baselined in [REDESIGN_STRATEGY.md §9](REDESIGN_STRATEGY.md#9-roadmap), which puts foundations ahead of surfaces. Progress is tracked there: Phase 0 (Stabilise) is done, Phase 1 (Type and foundations) is built and awaiting review, and Phase 2 (Content layer) is built. In terms of the phases below, that covers the typography and token half of Phase 1, the homepage consolidation in Phase 2, and the move of blog, portfolio, audio and prompt content out of components.
+> **Progress (7 Dec 2026):** the roadmap was re-baselined in [REDESIGN_STRATEGY.md §9](REDESIGN_STRATEGY.md#9-roadmap), which puts foundations ahead of surfaces. Progress is tracked there: Phases 0 (Stabilise) and 2 (Content layer) are done, Phase 1 (Type and foundations) is built and awaiting review, Phase 3 (Reading surfaces) is built, with its mobile performance target not yet met, and Phase 4 (Portfolio) is in progress: the case-study kit, the hub and the Workflow study are done. Phase 5 (Mobile apps) is in progress too: the device kit, the studio and the Workflow app are done. In terms of the phases below, that covers the typography and token half of Phase 1, the homepage consolidation in Phase 2, the move of blog, portfolio, audio and prompt content out of components, and the blog, audio and Prompt Lab work in Phase 2 below.
 
 Each phase is scoped to ship cleanly, pass `npm run precommit` and `npm run build`, and leave the site in a deployable state at every milestone.
 

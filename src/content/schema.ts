@@ -46,6 +46,8 @@ export interface Post {
   author: string;
   /** Cover image, as a path under /public. */
   image: string;
+  /** Credit line shown under the cover, when the image requires one. */
+  imageCredit?: string;
   tags: string[];
   /** Estimated reading time in whole minutes. */
   readingMinutes: number;
@@ -55,6 +57,8 @@ export interface Post {
   audio?: string;
   /** Slugs of case studies linked from the end of the article. */
   relatedProjects?: string[];
+  /** Slugs of posts to suggest. Without it, posts that share the most tags are used. */
+  related?: string[];
   /**
    * Title and description per language. Every language listed here must have
    * a `<locale>.md` body beside post.ts, and every body must be listed here.
@@ -153,3 +157,79 @@ export interface PromptBlueprint {
   /** Prompt text. Every `{{key}}` must be declared in `variables`. */
   template: string;
 }
+
+/* ── Case studies ─────────────────────────────────────────────────────────── */
+
+/**
+ * A case study is a short brief and a list of chapters; a chapter is a list
+ * of blocks. The kit in src/components/portfolio renders each block type, so
+ * a study is written as content and never lays itself out.
+ *
+ * One file per language: src/content/portfolio/<slug>/<locale>.ts.
+ */
+export interface CaseStudy {
+  title: string;
+  /** One line under the title. */
+  subtitle: string;
+  /** Disciplines or roles, shown as small tags in the hero. */
+  roles: string[];
+  /** The fact strip under the hero: type of project, timeline, tools. */
+  facts: { icon: string; label: string; value: string }[];
+  actions: {
+    /** Label of the button that jumps to the prototype chapter. */
+    prototype?: string;
+    /** Label of the link to the design system. */
+    designSystem?: string;
+  };
+  chapters: CaseStudyChapter[];
+}
+
+export interface CaseStudyChapter {
+  /** Stable key, the same in every language. */
+  key: string;
+  title: string;
+  icon?: string;
+  blocks: StudyBlock[];
+}
+
+export interface Persona {
+  name: string;
+  role: string;
+  /** Portrait, as a path under /public. */
+  photo: string;
+  traits: string[];
+  needs: string[];
+  goals: string[];
+  painPoints: string[];
+}
+
+export type StudyBlock =
+  /** Running text. The first prose block of a study may be marked as its lead. */
+  | { type: 'prose'; paragraphs: string[]; lead?: boolean }
+  /** A sub-heading inside a chapter. */
+  | { type: 'heading'; text: string }
+  | { type: 'list'; items: string[] }
+  /** Short items with an icon: requirements, recommendations, deliverables. */
+  | { type: 'features'; items: { icon: string; title: string; text?: string }[] }
+  /** Small labelled chips: focus areas, platforms. */
+  | { type: 'chips'; items: { icon: string; label: string }[] }
+  /** A labelled statement set apart from the text: a test scenario, a constraint. */
+  | { type: 'note'; label: string; text: string }
+  | {
+      type: 'personas';
+      labels: { traits: string; needs: string; goals: string; painPoints: string };
+      items: Persona[];
+    }
+  /** Figures. Each one states where it comes from. */
+  | { type: 'metrics'; items: { value: string; label: string; source: MetricSource }[] }
+  /**
+   * The running prototypes of the project. Labels and notes are keyed by the
+   * prototype ids in the project file.
+   */
+  | {
+      type: 'stage';
+      intro?: string;
+      labels: Record<string, string>;
+      badges: Record<string, string>;
+      notes: Record<string, string[]>;
+    };

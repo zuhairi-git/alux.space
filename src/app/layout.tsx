@@ -23,12 +23,13 @@ const fontAwesomeBase = '/fa-kit-60396e54cd-web/css';
 // Typefaces. Roles (display / text / mono / arabic) are assigned in
 // src/design-system/tokens.css, which refers to these families by name; the
 // `variable` here only exposes each face for debugging and one-off use.
-// latin-ext covers Finnish and Nordic names beyond the basic Latin set.
+// `subsets` chooses what is preloaded, not what is available: latin-ext (names
+// and loanwords beyond basic Latin) still loads on demand through unicode-range.
 
 // Display: headings from 18px up.
 const displayFace = Plus_Jakarta_Sans({
   variable: "--face-jakarta",
-  subsets: ["latin", "latin-ext"],
+  subsets: ["latin"],
   display: 'swap',
 });
 
@@ -36,7 +37,7 @@ const displayFace = Plus_Jakarta_Sans({
 // headings different drawings of the same letters.
 const textFace = Inter({
   variable: "--face-inter",
-  subsets: ["latin", "latin-ext"],
+  subsets: ["latin"],
   axes: ["opsz"],
   display: 'swap',
 });
@@ -188,7 +189,7 @@ export default function RootLayout({
         <Script
           src="https://maxipulse.vercel.app/script.js"
           data-website-id="alux-space"
-          strategy="afterInteractive"
+          strategy="lazyOnload"
         />
       </body>
     </html>

@@ -1,8 +1,6 @@
-Koneen teroittama: Kuinka tekoälyn haastaminen tekee meistä inhimillisempiä
-
-Image by freepik
-
-"Älykkyys ei ole vastausten omaamista. Se on kaiken kyseenalaistamisen taitoa—jopa koneen, joka näyttää tietävän kaiken."
+> "Älykkyys ei ole vastausten omaamista. Se on kaiken kyseenalaistamisen taitoa—jopa koneen, joka näyttää tietävän kaiken."
+>
+> — Ali
 
 Emme ole täällä sopeutuaksemme tekoälyyn.
 Olemme täällä kohtaamassa sen.

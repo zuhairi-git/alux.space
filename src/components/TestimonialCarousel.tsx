@@ -76,7 +76,9 @@ export default function TestimonialCarousel({
   return (
     <div className="flex flex-col items-center gap-12">
       {/* Quote card — fixed height so text scrolls without pushing surrounding content */}
-      <div className="relative w-full max-w-3xl h-[380px] md:h-[320px]">
+      {/* Clipped sideways: the card slides in from 40px, which would otherwise
+          widen the page for a moment on a phone. */}
+      <div className="relative w-full max-w-3xl h-[380px] md:h-[320px] overflow-x-clip">
         <AnimatePresence mode="wait" custom={direction}>
           <MotionDiv
             key={active}
@@ -131,7 +133,7 @@ export default function TestimonialCarousel({
               <button
                 key={i}
                 onClick={() => goTo(i)}
-                aria-label={`View testimonial from ${t.name}`}
+                aria-pressed={isActive}
                 className="relative flex flex-col items-center gap-2 transition-all duration-300 focus:outline-none"
               >
                 <MotionDiv
@@ -143,12 +145,16 @@ export default function TestimonialCarousel({
                     border border-[var(--card-border)] transition-opacity duration-300 w-12 h-12 text-sm
                   `}
                 >
-                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-[var(--gradient-start)] to-[var(--gradient-end)]">
+                  <span
+                    aria-hidden="true"
+                    className="text-transparent bg-clip-text bg-gradient-to-r from-[var(--gradient-start)] to-[var(--gradient-end)]"
+                  >
                     {initials}
                   </span>
                 </MotionDiv>
+                {/* 0.75, not 0.45: the name has to stay readable when it is not the active one. */}
                 <MotionSpan
-                  animate={{ opacity: isActive ? 1 : 0.45 }}
+                  animate={{ opacity: isActive ? 1 : 0.75 }}
                   transition={{ duration: 0.3 }}
                   className="text-xs font-medium text-[var(--foreground)] whitespace-nowrap"
                 >

@@ -5,6 +5,7 @@ const post: Post = {
   date: '2025-06-20',
   author: 'Ali Al-Zuhairi',
   image: '/images/blog/AI/female-ai.jpg',
+  imageCredit: 'Image by freepik',
   tags: [
     'Artificial Intelligence',
     'Human Development',

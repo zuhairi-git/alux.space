@@ -234,6 +234,8 @@ export class StructuredDataGenerator {
     slug: string;
     author?: string;
     tags?: string[];
+    /** Words in the article body, when the caller has parsed it. */
+    wordCount?: number;
   }): Record<string, any> {
     const post = getPost(options.slug);
     if (!post) return {};
@@ -250,8 +252,6 @@ export class StructuredDataGenerator {
       image: {
         '@type': 'ImageObject',
         url: post.image.startsWith('http') ? post.image : `${this.baseUrl}${post.image}`,
-        width: 1200,
-        height: 630,
         caption: content.title
       },
       author: {
@@ -281,17 +281,13 @@ export class StructuredDataGenerator {
       keywords: post.tags?.join(', ') || seoConfig.keywords.primary.join(', '),
       // ISO 8601 duration, from the post's reading time.
       timeRequired: `PT${post.readingMinutes}M`,
+      ...(options.wordCount ? { wordCount: options.wordCount } : {}),
       inLanguage: options.language || 'en',
       isAccessibleForFree: true,
       url: options.url,
       potentialAction: {
         '@type': 'ReadAction',
         target: [options.url]
-      },
-      interactionStatistic: {
-        '@type': 'InteractionCounter',
-        interactionType: 'https://schema.org/ReadAction',
-        userInteractionCount: 0 // Update with actual data
       }
     };
   }

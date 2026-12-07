@@ -21,6 +21,8 @@ if (isBuildRunner || isCI) {
   // Must run against the exported HTML — see scripts/inject-html-lang.js for why
   // <html lang/dir> can't be set from the layout under `output: 'export'`.
   run('node scripts/inject-html-lang.js');
+  // Windows builds come out without font preload links; see the script for why.
+  run('node scripts/inject-font-preloads.js');
   run('node scripts/seo-build.js');
 } else {
   console.log('Local main-workspace build detected; using isolated build runner to avoid .next cache conflicts.');

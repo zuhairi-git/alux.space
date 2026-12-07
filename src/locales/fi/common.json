@@ -2,8 +2,8 @@
   "nav": {
     "home": "Etusivu",
     "portfolio": "Portfolio",
-    "blog": "Kirjoitukset",
-    "audio": "Kuuntelu",
+    "blog": "Artikkelit",
+    "audio": "Podcast",
     "prompts": "AI-laboratorio",
     "workExperience": "Työkokemus",
     "digitalDreams": "Filosofia",
@@ -23,7 +23,7 @@
     "sections": {
       "prototypes": "Interaktiiviset prototyyppisovellukset",
       "portfolio": "Portfolion tapaustutkimukset",
-      "writing": "Esseet",
+      "writing": "Artikkelit",
       "navigation": "Sivut & Studiot",
       "actions": "Teema & Kieli"
     },
@@ -38,7 +38,9 @@
     "Rewind": "15 sekuntia taaksepäin",
     "forward": "15 sekuntia eteenpäin",
     "openStudio": "Avaa äänistudio",
-    "dismiss": "Sulje soitin"
+    "dismiss": "Sulje soitin",
+    "position": "Toiston kohta",
+    "speed": "Toistonopeus {{rate}}×"
   },
   "portfolio": {
     "overview": "Valitut Projektit",
@@ -67,7 +69,7 @@
       "intro": "Olen Ali, Helsingissä toimiva tuoteomistaja ja muotoilujohtaja. Urani Damaskoksesta Helsinkiin rakentuu tuotestrategian, järjestelmäarkkitehtuurin ja viimeistellyn käyttökokemuksen risteyskohtaan.",
       "quote": "Suunnittelua siellä, missä strateginen tuotejohtajuus kohtaa rauhallisen ja luotettavan tekoälyn.",
       "second": "Viimeisen vuosikymmenen aikana Webropolilla ja Reslink Solutionsilla olen johtanut monialaisia tuotekehitys- ja suunnittelutiimejä muuttaen vaativat yrityshaasteet yhtenäisiksi suunnittelujärjestelmiksi ja älykkäiksi työnkuluiksi.",
-      "third": "Tuotekehityksen ohella kirjoitan esseitä tekoälynatiivista UX-suunnittelusta, tuotan äänisisältöjä ja rakennan vuorovaikutteisia monialustaprototyyppejä."
+      "third": "Tuotekehityksen ohella kirjoitan artikkeleita tekoälynatiivista UX-suunnittelusta, teen podcastia ja rakennan vuorovaikutteisia monialustaprototyyppejä."
     },
     "workExperience": {
       "title": "Urapolku",
@@ -107,24 +109,26 @@
     "intro": "Kahdelle mobiilialustalle suunniteltu sovellus, joka tekee paikallisten ja joustavien töiden löytämisestä läpinäkyvää yhdistämällä selitettävän sopivuuslaskennan ja tekoälyvalmentajan."
   },
   "blogPage": {
-    "title": "Kirjoitukset & Esseet",
+    "title": "Artikkelit & näkemykset",
     "description": "Näkemyksiä ja kenttämuistiinpanoja tuoteomistajuudesta, suunnittelujärjestelmistä, tekoälynatiivista UX:stä ja tiimien johtamisesta.",
-    "metaTitle": "Blogi & Näkemykset | Ali Al-Zuhairi",
+    "metaTitle": "Artikkelit & näkemykset | Ali Al-Zuhairi",
     "metaDescription": "Ajatuksia, oppimista ja näkökulmia suunnittelujohtajuuteen, tuotehallintaan ja luovuuden ja teknologian risteyskohtaan.",
-    "kicker": "ESSEET & KENTTÄMUISTIINPANOT",
+    "kicker": "ARTIKKELIT & KENTTÄMUISTIINPANOT",
     "allTopics": "Kaikki aiheet",
-    "searchPlaceholder": "Hae esseitä aiheella tai otsikolla...",
-    "leadBadge": "PÄÄKIRJOITUS",
-    "readEssay": "Lue artikkeli",
+    "searchPlaceholder": "Hae artikkeleita aiheen mukaan...",
+    "leadBadge": "NOSTO",
+    "readArticle": "Lue artikkeli",
     "listen": "Kuuntele",
     "pause": "Keskeytä",
-    "empty": "Ei hakua vastaavia artikkeleita."
+    "empty": "Ei hakua vastaavia artikkeleita.",
+    "topics": "Aiheet",
+    "languages": "Saatavilla kielillä: {{languages}}"
   },
   "blog": {
     "aria": {
       "listenToArticle": "Kuuntele artikkeli",
       "breadcrumb": "Blogin murupolku",
-      "backToBlog": "Takaisin kaikkiin kirjoituksiin",
+      "backToBlog": "Takaisin kaikkiin artikkeleihin",
       "tags": "Artikkelin aihetunnisteet",
       "articleMeta": "Artikkelin metatiedot",
       "authorPhoto": "Kirjoittajan valokuva",
@@ -147,23 +151,40 @@
       "publishedOn": "Julkaistu {{date}}",
       "progress": "Lukemisen edistyminen",
       "progressAnnounce": "Lukeminen edennyt {{percent}} %",
-      "progressValue": "{{percent}} % luettu"
+      "progressValue": "{{percent}} % luettu",
+      "postNavigation": "Uudemmat ja vanhemmat artikkelit"
     },
-    "back": "Takaisin kirjoituksiin",
+    "back": "Takaisin artikkeleihin",
     "listenNarration": "Kuuntele artikkeli minisoittimessa",
     "pauseNarration": "Keskeytä äänentoisto",
-    "audioEssay": "Ääniessee",
+    "audioVersion": "Ääniversio",
     "readingTime": "{{minutes}} min lukuaika",
     "readingTimeLong": "{{minutes}} min lukuaika",
     "onThisPage": "Sisällysluettelo",
     "readingProgress": "Lukutilanne",
-    "fallbackNotice": "Tämä essee näytetään englanninkielisenä alkuperäisversiona.",
+    "fallbackNotice": "Tämä artikkeli näytetään englanninkielisenä alkuperäisversiona.",
     "authorBio": "Tuoteomistaja ja muotoilujohtaja Helsingissä — erikoistunut AI-natiiviin UX-arkkitehtuuriin, suunnittelujärjestelmiin ja monialustaisiin tuotteisiin.",
-    "relatedCases": "Jatka käytäntöön: Tutustu interaktiivisiin tapaustutkimuksiin"
+    "relatedCases": "Jatka käytäntöön: Tutustu interaktiivisiin tapaustutkimuksiin",
+    "minutesLeft": "{{minutes}} min jäljellä",
+    "newer": "Uudempi artikkeli",
+    "older": "Vanhempi artikkeli",
+    "relatedArticles": "Aiheeseen liittyvät artikkelit",
+    "share": "Jaa",
+    "backToTop": "Takaisin ylös"
   },
   "promptsPage": {
     "title": "AI UX & Kehotelaboratorio",
-    "subtitle": "Tuotantokäytössä testattuja kehotearkkitehtuureja, agenttirajoitteita ja jäsennettyjä UI-työnkulkuja"
+    "subtitle": "Tuotantokäytössä testattuja kehotearkkitehtuureja, agenttirajoitteita ja jäsennettyjä UI-työnkulkuja",
+    "kicker": "AI UX & KEHOTEARKKITEHTUURI",
+    "copyBtn": "Kopioi kehote",
+    "copiedBtn": "Kopioitu!",
+    "customizeVars": "Muokkaa muuttujia livenä:",
+    "studioCta": "Avaa PromptForge Desktop Studio",
+    "essayCta": "Lue: Prompt as UX -tutkimus",
+    "searchPlaceholder": "Hae kehotemalleja...",
+    "artifact": "Tuotos",
+    "allCategories": "Kaikki",
+    "categories": "Luokat"
   },
   "footer": {
     "copyright": "Kaikki oikeudet pidätetään.",
@@ -219,6 +240,51 @@
         "heading": "03 · AI-natiivi UX -sarja & Työpöytätyökalut",
         "badge": "AI-UX"
       }
-    }
+    },
+    "filters": "Suodata työn tyypin mukaan",
+    "empty": "Haku ei tuottanut tuloksia."
+  },
+  "audioPage": {
+    "kicker": "ÄÄNISTUDIO & PODCAST",
+    "title": "Podcast & ääniartikkelit",
+    "subtitle": "Käynnistä mikä tahansa jakso ja jatka kuuntelua saumattomasti kelluvan minisoittimen avulla selatessasi sivustoa.",
+    "all": "Kaikki jaksot",
+    "search": "Hae jaksoja tai aiheita...",
+    "play": "Toista",
+    "pause": "Keskeytä",
+    "details": "Jaksosivu",
+    "featured": "SUOSITELTU JAKSO",
+    "back": "Takaisin äänistudioon",
+    "related": "Seuraavaksi kuunteluun",
+    "track": "Ääniraita",
+    "download": "Lataa {{format}}",
+    "listen": "Kuuntele",
+    "notFound": "Äänitettä ei löytynyt"
+  },
+  "stage": {
+    "kicker": "INTERAKTIIVINEN LIVE-STUDIO",
+    "heading": "Kokeile elävää sovellusta suoraan tällä sivulla",
+    "sub": "Vaihda iOS 26 Liquid Glassin, Android 16 Material 3 Expressiven tai työpöytäportaalin välillä.",
+    "compareOn": "Sulje rinnakkaisvertailu",
+    "compareOff": "Vertaa iOS vs. Android rinnakkain",
+    "openStudio": "Avaa täydessä studiossa",
+    "uxNotes": "Alustakohtaiset UX-ratkaisut",
+    "openPrototype": "Avaa prototyyppi",
+    "posterHint": "Prototyyppi avautuu puhelimessa koko näytölle.",
+    "choose": "Prototyyppi"
+  },
+  "caseStudy": {
+    "back": "Takaisin portfolioon",
+    "chapters": "Luvut",
+    "progress": "Lukemisen edistyminen",
+    "chapterOf": "{{current}} / {{total}}",
+    "fallbackNotice": "Tätä tapaustutkimusta ei ole vielä käännetty, joten se näytetään englanniksi.",
+    "figuresNote": "Tämän tapaustutkimuksen luvut ovat havainnollistavia, ellei lukua ole merkitty mitatuksi."
+  },
+  "metric": {
+    "illustrative": "Havainnollistava",
+    "estimated": "Arvio",
+    "illustrativeHint": "Esimerkkiluku, ei mitattu tulos.",
+    "estimatedHint": "Arvio, ei mitattu tulos."
   }
 }

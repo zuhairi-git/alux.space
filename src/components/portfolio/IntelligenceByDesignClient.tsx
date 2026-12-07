@@ -4,7 +4,8 @@ import React, { useState } from 'react';
 import Navigation from '@/components/Navigation';
 import CaseStudyHero from './CaseStudyHero';
 import CaseStudySection from './CaseStudySection';
-import CaseStudyProgress from './CaseStudyProgress';
+import ChapterRail from './ChapterRail';
+import MetricBlock from './MetricBlock';
 import { Button, Icon } from '@/design-system';
 import { useLanguage } from '@/context/LanguageContext';
 
@@ -91,10 +92,10 @@ export default function IntelligenceByDesignClient() {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <CaseStudyProgress />
+      <ChapterRail />
       <Navigation />
 
-      <main className="pt-28 md:pt-36 pb-24 container mx-auto px-4 max-w-6xl">
+      <main className="pt-10 md:pt-36 pb-24 container mx-auto px-4 max-w-6xl">
         <CaseStudyHero
           title={copy.title}
           subtitle={copy.subtitle}
@@ -167,22 +168,8 @@ export default function IntelligenceByDesignClient() {
               { value: '3 → 0', label: 'Manual CSV export-and-recode handoffs eliminated from open-text analysis', icon: 'check_circle' },
               { value: '67 → 81', label: 'System Usability Scale (SUS) improvement driven by inline verbatim citations', icon: 'trending_up' },
             ].map((item) => (
-              <div key={item.value} className="surface-panel rounded-2xl p-6 space-y-3">
-                <div className="h-10 w-10 rounded-xl bg-[var(--primary)]/12 text-[var(--primary)] flex items-center justify-center">
-                  <Icon name={item.icon} size="sm" />
-                </div>
-                <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                  <span className="font-mono-tabular text-3xl font-bold text-[var(--primary)]">
-                    {item.value}
-                  </span>
-                  {'illustrative' in item && item.illustrative && (
-                    <span className="rounded-full border border-[var(--border-subtle)] px-2.5 py-0.5 text-xs font-medium text-[var(--muted-foreground)]">
-                      {copy.illustrative}
-                    </span>
-                  )}
-                </div>
-                <p className="text-sm text-[var(--muted-foreground)] leading-relaxed">{item.label}</p>
-              </div>
+              // Until the figures are confirmed as measured, every one is shown as illustrative.
+              <MetricBlock key={item.value} value={item.value} label={item.label} source="illustrative" />
             ))}
           </div>
         </CaseStudySection>

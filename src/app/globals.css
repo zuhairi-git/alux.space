@@ -35,6 +35,115 @@
   box-shadow: inset 0 1px 0 0 var(--specular-top, transparent), var(--surface-shadow-md);
 }
 
+/* Menus that open over the page: the floating surface, opaque. Translucency
+   behind a list of links lets the page's own text show through the menu. */
+.surface-menu {
+  background-color: var(--surface-1);
+  border: 1px solid var(--border-strong, var(--card-border));
+  box-shadow: inset 0 1px 0 0 var(--specular-top, transparent), var(--surface-shadow-lg);
+}
+
+/* The break between the sections of an article (ChapterDivider). */
+.chapter-divider {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-block: 4.5rem 2rem;
+  padding-block-start: 0.5rem;
+}
+.chapter-divider__wash {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: 0;
+  block-size: 6rem;
+  border-start-start-radius: 2rem;
+  border-start-end-radius: 2rem;
+  pointer-events: none;
+  opacity: 0.8;
+  background-image: linear-gradient(to bottom, color-mix(in srgb, var(--primary) 18%, transparent) 0%, color-mix(in srgb, var(--primary-glow, var(--primary)) 16%, transparent) 38%, transparent 100%);
+}
+.chapter-divider > :not(.chapter-divider__wash) { position: relative; }
+.chapter-divider__rule {
+  display: flex;
+  align-items: center;
+  inline-size: 100%;
+  max-inline-size: 36rem;
+  margin-block-end: 2rem;
+}
+.chapter-divider__line {
+  flex: 1 1 0;
+  block-size: 1px;
+  background-image: linear-gradient(to right, transparent 0%, color-mix(in srgb, var(--primary) 42%, transparent) 52%, color-mix(in srgb, var(--primary-600, var(--primary)) 72%, transparent) 100%);
+}
+.chapter-divider__line--end { transform: scaleX(-1); }
+.chapter-divider__dots {
+  display: flex;
+  gap: 0.5rem;
+  padding-inline: 0.75rem;
+}
+.chapter-divider__dots > span {
+  inline-size: 6px;
+  block-size: 6px;
+  border-radius: 999px;
+  opacity: 0.7;
+  animation: chapter-divider-breathe 2s ease-in-out infinite alternate;
+}
+.chapter-divider__dots > span:nth-child(1) { background: var(--primary-300, var(--primary)); }
+.chapter-divider__dots > span:nth-child(2) { background: var(--primary); animation-delay: 0.3s; }
+.chapter-divider__dots > span:nth-child(3) { background: var(--primary-700, var(--primary)); animation-delay: 0.6s; }
+@keyframes chapter-divider-breathe {
+  from { transform: scale(1); opacity: 0.55; }
+  to { transform: scale(1.18); opacity: 0.85; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .chapter-divider__dots > span { animation: none; }
+}
+.chapter-divider__tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 5rem;
+  block-size: 5rem;
+  margin-block-end: 1rem;
+  border-radius: var(--icon-surface-radius-xl, 1.5rem);
+  color: var(--primary);
+  background-image: linear-gradient(180deg, color-mix(in srgb, var(--primary) 14%, var(--surface-1)) 0%, color-mix(in srgb, var(--surface-1) 94%, transparent) 100%);
+  border: 1px solid color-mix(in srgb, var(--primary) 22%, var(--card-border));
+  box-shadow: 0 20px 40px -28px color-mix(in srgb, var(--primary) 60%, transparent);
+}
+.chapter-divider__tile > span { opacity: 0.9; line-height: 1; }
+.chapter-divider__title {
+  margin: 0;
+  color: var(--foreground);
+  text-wrap: balance;
+  scroll-margin-block-start: 6rem;
+}
+.chapter-divider__title:focus { outline: none; }
+.chapter-divider__accent {
+  display: block;
+  inline-size: 56%;
+  max-inline-size: 20rem;
+  block-size: 2px;
+  margin-block: 0.5rem 1.25rem;
+  border-radius: 999px;
+  background-image: linear-gradient(90deg, color-mix(in srgb, var(--primary-400, var(--primary)) 48%, transparent) 0%, var(--primary) 48%, color-mix(in srgb, var(--primary-700, var(--primary)) 58%, transparent) 100%);
+}
+.chapter-divider__top {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  min-block-size: 2.75rem;
+  padding-inline: 0.5rem;
+  color: var(--muted-foreground);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+.chapter-divider__top:hover { color: var(--primary); }
+/* What follows a divider starts close to it, as text does after a heading. */
+.alux-prose > .chapter-divider + * { margin-block-start: 0.5rem; }
+
 .surface-floating {
   background-color: var(--surface-floating);
   backdrop-filter: blur(20px) saturate(160%);

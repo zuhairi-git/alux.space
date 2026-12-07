@@ -145,9 +145,10 @@ function DesignLayoutInner({ children }: { children: React.ReactNode }) {
         >
           <Icon name={sidebarOpen ? 'close' : 'menu'} className="text-xl" />
         </button>
-        <h1 className="font-heading text-lg font-bold flex-1" style={{ textShadow: 'none' }}>
+        {/* A label, not a heading: each design page has its own h1. */}
+        <p className="font-heading text-lg font-bold flex-1" style={{ textShadow: 'none' }}>
           Design System
-        </h1>
+        </p>
         <Link href="/" className="p-1.5 rounded-lg hover:bg-foreground/8 transition-colors opacity-60 hover:opacity-100" aria-label="Back to site">
           <Icon name="home" className="text-xl" />
         </Link>
@@ -169,9 +170,9 @@ function DesignLayoutInner({ children }: { children: React.ReactNode }) {
           <div className="hidden lg:block shrink-0 px-5 pt-6 pb-3">
             <Link href="/design" className="block" onClick={handleNavClick}>
               <span className="editorial-kicker">ALUX FOUNDATIONS 2.0</span>
-              <h1 className="font-heading text-xl font-bold mt-0.5" style={{ textShadow: 'none' }}>
+              <p className="font-heading text-xl font-bold mt-0.5" style={{ textShadow: 'none' }}>
                 Design System Studio
-              </h1>
+              </p>
               <p className="text-xs opacity-60 mt-1">Paper · Obsidian · Cosmic · RTL</p>
             </Link>
             <div className="mt-3 flex items-center gap-1.5">

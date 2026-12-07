@@ -6,6 +6,12 @@
       "runtimeExecutable": "node",
       "runtimeArgs": ["node_modules/next/dist/bin/next", "dev", "-p", "3210"],
       "port": 3210
+    },
+    {
+      "name": "alux-export",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["scripts/serve-export.js", "../build-runner/out", "3220"],
+      "port": 3220
     }
   ]
 }

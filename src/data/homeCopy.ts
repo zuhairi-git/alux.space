@@ -76,17 +76,12 @@ export interface HomeLocaleCopy {
 
   editorialKicker: string;
   editorialTitle: string;
-  featuredEssayBadge: string;
-  featuredEssayTitle: string;
-  featuredEssayDesc: string;
-  featuredEssayMeta: string;
-  featuredEssayCta: string;
-  allEssaysCta: string;
+  featuredArticleBadge: string;
+  featuredArticleCta: string;
+  allArticlesCta: string;
 
   featuredAudioBadge: string;
-  featuredAudioTitle: string;
   featuredAudioDesc: string;
-  featuredAudioDuration: string;
   playAudioCta: string;
   pauseAudioCta: string;
   openAudioStudioCta: string;
@@ -309,21 +304,15 @@ export const HOME_COPY: Record<'en' | 'fi' | 'ar', HomeLocaleCopy> = {
       { code: 'AR', name: 'العربية', level: 'Native Fluency' },
     ],
 
-    editorialKicker: '04 · WRITING & VOICE',
-    editorialTitle: 'Essays & audio deep-dives on human judgment in the AI era.',
-    featuredEssayBadge: 'FEATURED ESSAY · 8 MIN READ',
-    featuredEssayTitle: 'Sharpened by the Machine: How Challenging AI Makes Us More Human',
-    featuredEssayDesc:
-      'Why treating AI as an intellectual sparring adversary—rather than a shortcut—preserves critical depth, sharper product decisions, and original craft.',
-    featuredEssayMeta: 'AI Strategy · Critical Thinking · Product Leadership',
-    featuredEssayCta: 'Read Full Essay',
-    allEssaysCta: 'Browse All Essays',
+    editorialKicker: '04 · ARTICLES & PODCAST',
+    editorialTitle: 'Articles and podcast episodes on human judgment in the AI era.',
+    featuredArticleBadge: 'Featured article',
+    featuredArticleCta: 'Read article',
+    allArticlesCta: 'Browse all articles',
 
     featuredAudioBadge: 'AUDIO NARRATION · PERSISTENT PLAYER',
-    featuredAudioTitle: 'Listen: Sharpened by the Machine',
     featuredAudioDesc:
       'Start the studio narration here and keep listening seamlessly via the floating mini-player while you browse case studies.',
-    featuredAudioDuration: '12:15',
     playAudioCta: 'Play Episode Now',
     pauseAudioCta: 'Pause Playback',
     openAudioStudioCta: 'Open Audio Studio',
@@ -546,21 +535,15 @@ export const HOME_COPY: Record<'en' | 'fi' | 'ar', HomeLocaleCopy> = {
       { code: 'AR', name: 'العربية', level: 'Äidinkieli' },
     ],
 
-    editorialKicker: '04 · KIRJOITUKSET & ÄÄNI',
-    editorialTitle: 'Esseitä ja äänisyvennyksiä ihmisen harkintakyvystä tekoälyn aikakaudella.',
-    featuredEssayBadge: 'NOSTO · 8 MIN LUKUAIA',
-    featuredEssayTitle: 'Sharpened by the Machine: Kuinka tekoälyn haastaminen tekee meistä inhimillisempiä',
-    featuredEssayDesc:
-      'Miksi tekoälyn käyttäminen älyllisenä sparrausvastustajana oikopolun sijaan vahvistaa kriittistä ajattelua ja päätöksentekoa.',
-    featuredEssayMeta: 'Tekoälystrategia · Kriittinen ajattelu · Tuotejohtajuus',
-    featuredEssayCta: 'Lue koko essee',
-    allEssaysCta: 'Selaa kaikkia kirjoituksia',
+    editorialKicker: '04 · ARTIKKELIT & PODCAST',
+    editorialTitle: 'Artikkeleita ja podcast-jaksoja ihmisen harkintakyvystä tekoälyn aikakaudella.',
+    featuredArticleBadge: 'Nosto',
+    featuredArticleCta: 'Lue artikkeli',
+    allArticlesCta: 'Selaa kaikkia artikkeleita',
 
     featuredAudioBadge: 'ÄÄNIVERSIO · JATKUVA MINISOITIN',
-    featuredAudioTitle: 'Kuuntele: Sharpened by the Machine',
     featuredAudioDesc:
       'Käynnistä äänikerronta tästä ja jatka kuuntelua saumattomasti kelluvan minisoittimen avulla selatessasi portfoliota.',
-    featuredAudioDuration: '12:15',
     playAudioCta: 'Toista jakso nyt',
     pauseAudioCta: 'Keskeytä toisto',
     openAudioStudioCta: 'Avaa äänistudio',
@@ -783,21 +766,15 @@ export const HOME_COPY: Record<'en' | 'fi' | 'ar', HomeLocaleCopy> = {
       { code: 'FI', name: 'Suomi', level: 'كفاءة مهنية' },
     ],
 
-    editorialKicker: '04 · المقالات والصوتيات',
-    editorialTitle: 'مقالات وحلقات صوتية حول الحكم البشري في عصر الذكاء الاصطناعي.',
-    featuredEssayBadge: 'مقال مميز · 8 دقائق قراءة',
-    featuredEssayTitle: 'صقلته الآلة: كيف يجعلنا تحدي الذكاء الاصطناعي أكثر إنسانية',
-    featuredEssayDesc:
-      'لماذا يضمن التعامل مع الذكاء الاصطناعي كخصم فكري للمساءلة — لا كطريق مختصر — الحفاظ على عمق التفكير وجودة القرار.',
-    featuredEssayMeta: 'استراتيجية الذكاء الاصطناعي · التفكير النقدي · قيادة المنتج',
-    featuredEssayCta: 'اقرأ المقال كاملاً',
-    allEssaysCta: 'تصفح جميع المقالات',
+    editorialKicker: '04 · المقالات والبودكاست',
+    editorialTitle: 'مقالات وحلقات بودكاست حول الحكم البشري في عصر الذكاء الاصطناعي.',
+    featuredArticleBadge: 'مقال مميز',
+    featuredArticleCta: 'اقرأ المقال كاملاً',
+    allArticlesCta: 'تصفح جميع المقالات',
 
     featuredAudioBadge: 'سرد صوتي · مشغل مصغر مستمر',
-    featuredAudioTitle: 'استمع: Sharpened by the Machine',
     featuredAudioDesc:
       'ابدأ الاستماع من هنا وواصل التصفح بحرية عبر المشغل الصوتي العائم أسفل الشاشة أثناء استكشاف المشاريع.',
-    featuredAudioDuration: '12:15',
     playAudioCta: 'شغّل الحلقة الآن',
     pauseAudioCta: 'إيقاف مؤقت',
     openAudioStudioCta: 'افتح الاستوديو الصوتي',

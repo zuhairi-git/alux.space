@@ -71,7 +71,6 @@ export default function Footer() {
           <div className="md:col-span-5 space-y-4">
             <Link
               href={localizedHref('/')}
-              aria-label="Alux home"
               className="inline-flex items-center gap-3 max-md:min-h-11 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary"
             >
               <BrandLogo size="md" tone="primary" label="none" />
@@ -112,14 +111,14 @@ export default function Footer() {
                 className="rounded-xl border border-[var(--border-subtle)]"
               >
                 <span>{t('nav.search')}</span>
-                <kbd className="font-mono-tabular type-micro opacity-60">⌘K</kbd>
+                <kbd className="font-mono-tabular type-micro">⌘K</kbd>
               </Button>
             </div>
           </div>
 
           {/* Ecosystem Links */}
           <div className="md:col-span-3">
-            <h4 className="editorial-kicker mb-4">{t('footer.quickLinks')}</h4>
+            <h2 className="editorial-kicker mb-4">{t('footer.quickLinks')}</h2>
             <nav aria-label={t('footer.aria.quickLinks')}>
               <ul className="md:space-y-2.5">
                 {ecosystemLinks.map((link) => (
@@ -139,7 +138,7 @@ export default function Footer() {
 
           {/* Flagship Portfolio Links */}
           <div className="md:col-span-4">
-            <h4 className="editorial-kicker mb-4">{t('footer.portfolio')}</h4>
+            <h2 className="editorial-kicker mb-4">{t('footer.portfolio')}</h2>
             <nav aria-label={t('footer.aria.portfolioLinks')}>
               <ul className="md:space-y-2.5">
                 {flagshipLinks.map((link) => (

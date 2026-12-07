@@ -51,11 +51,21 @@ export class Analytics {
   public init(): void {
     if (typeof window === 'undefined' || this.isInitialized) return;
 
-    // Load gtag script
-    const script = document.createElement('script');
-    script.async = true;
-    script.src = `https://www.googletagmanager.com/gtag/js?id=${this.gaId}`;
-    document.head.appendChild(script);
+    // Load the gtag script once the page has loaded and the browser is idle.
+    // Events queue in dataLayer until then, so nothing is lost; the page just
+    // does not compete with analytics while it is becoming interactive.
+    const loadScript = () => {
+      const script = document.createElement('script');
+      script.async = true;
+      script.src = `https://www.googletagmanager.com/gtag/js?id=${this.gaId}`;
+      document.head.appendChild(script);
+    };
+    const whenIdle = () =>
+      'requestIdleCallback' in window
+        ? window.requestIdleCallback(loadScript, { timeout: 4000 })
+        : setTimeout(loadScript, 2000);
+    if (document.readyState === 'complete') whenIdle();
+    else window.addEventListener('load', whenIdle, { once: true });
 
     // Initialize dataLayer
     window.dataLayer = window.dataLayer || [];

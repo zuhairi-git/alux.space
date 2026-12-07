@@ -7,7 +7,8 @@ import { useLanguage } from '@/context/LanguageContext';
 import Navigation from '@/components/Navigation';
 import CaseStudyHero from './CaseStudyHero';
 import CaseStudySection, { CaseStudyItem } from './CaseStudySection';
-import CaseStudyProgress from './CaseStudyProgress';
+import ChapterRail from './ChapterRail';
+import MetricBlock from './MetricBlock';
 
 export default function AccessibilityClient() {
   // Tajawal is self-hosted by next/font in the root layout and exposed as
@@ -428,8 +429,8 @@ export default function AccessibilityClient() {
   return (
     <div className="min-h-screen transition-colors duration-300 bg-[var(--background)] text-[var(--foreground)]">
       <Navigation />
-      <CaseStudyProgress />
-      <main className="pt-24 pb-16">
+      <ChapterRail />
+      <main className="pt-10 md:pt-24 pb-16">
         <div className="max-w-6xl mx-auto px-6">
           <CaseStudyHero
             title={content.title}
@@ -595,19 +596,18 @@ export default function AccessibilityClient() {
                   <div className={`p-6 rounded-2xl mb-6 bg-[var(--card-from-bg)]`}>
                     <h3 className={`text-lg font-bold mb-4 text-[var(--foreground)]`}>{content.participantFeedback}</h3>
 
-                    <div className="grid md:grid-cols-4 gap-6 mb-6">
+                    <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
                       {[{ label: content.accessibilityValue, value: "92%",  },
                       { label: content.usabilityScore, value: "88%",  },
                       { label: content.inclusionApproval, value: "95%",  },
                       { label: content.complianceRating, value: "100%",  }
-                      ].map((metric, index) => (
-                        <div key={index} className="text-center">
-                          
-                          <div className={`text-2xl font-bold mb-1 text-[var(--foreground)]`}>
-                            {metric.value}
-                          </div>
-                          <p className={`text-sm opacity-80 text-[var(--foreground)]`}>{metric.label}</p>
-                        </div>
+                      ].map((metric) => (
+                        <MetricBlock
+                          key={metric.label}
+                          value={metric.value}
+                          label={metric.label}
+                          source="illustrative"
+                        />
                       ))}
                     </div>
 

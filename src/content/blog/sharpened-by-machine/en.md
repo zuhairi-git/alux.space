@@ -1,6 +1,6 @@
-Sharpened by the Machine: How Challenging AI Makes Us More Human
-
-"Intelligence is not about having the answers. It's about knowing how to question everything—even the machine that seems to know it all."
+> "Intelligence is not about having the answers. It's about knowing how to question everything—even the machine that seems to know it all."
+>
+> — Ali
 
 We are not here to adapt to artificial intelligence.
 We are here to confront it.

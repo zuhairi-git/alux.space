@@ -114,7 +114,7 @@ export default function CommandMenu() {
         })
       ),
 
-      // Essays, from the blog content
+      // Articles, from the blog content
       ...posts.map((post): CommandItem => {
         const copy = postCopy(post, locale);
         return {

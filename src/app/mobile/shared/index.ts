@@ -1,5 +1,5 @@
 // Shared mobile prototype utilities
-export { Icon, Sparkline, springPresets, getTabTransitionVariants, getTabDirection, headerSubVariants, headerTitleVariants, stagger, fadeUp, workspaces, teamActivity, mockResponses, suggestedPrompts, alerts } from './mobile-utils';
+export { Icon, Sparkline, springPresets, getTabTransitionVariants, getTabDirection, headerSubVariants, headerTitleVariants, stagger, fadeUp } from './mobile-utils';
 export type { TabType } from './mobile-utils';
 export { MobileIntroScreen } from './MobileIntroScreen';
 export type { MobileIntroConfig, IntroAITip, IntroFeature } from './MobileIntroScreen';

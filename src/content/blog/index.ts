@@ -43,6 +43,34 @@ export function isPostTranslated(post: Post, locale: string): boolean {
   return postLocales(post).includes(locale as Locale);
 }
 
+/** The posts published just after and just before this one. */
+export function adjacentPosts(post: Post): { newer: Post | null; older: Post | null } {
+  const index = posts.findIndex((candidate) => candidate.slug === post.slug);
+  return {
+    newer: index > 0 ? posts[index - 1] : null,
+    older: index >= 0 && index < posts.length - 1 ? posts[index + 1] : null,
+  };
+}
+
+/**
+ * Posts to suggest after this one: the post's own `related` list when it has
+ * one, otherwise the posts that share the most tags, newest first.
+ */
+export function relatedPosts(post: Post, limit = 2): Post[] {
+  if (post.related) {
+    return post.related
+      .map(getPost)
+      .filter((candidate): candidate is Post => Boolean(candidate))
+      .slice(0, limit);
+  }
+
+  const shared = (candidate: Post) => candidate.tags.filter((tag) => post.tags.includes(tag)).length;
+  return posts
+    .filter((candidate) => candidate.slug !== post.slug && shared(candidate) > 0)
+    .sort((a, b) => shared(b) - shared(a) || b.date.localeCompare(a.date))
+    .slice(0, limit);
+}
+
 /** Title and description for a locale, falling back to English. */
 export function postCopy(post: Post, locale: string): PostCopy {
   return localize(post.copy, locale);

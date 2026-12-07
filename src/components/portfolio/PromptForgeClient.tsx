@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import Navigation from '@/components/Navigation';
 import CaseStudyHero from './CaseStudyHero';
 import CaseStudySection from './CaseStudySection';
-import CaseStudyProgress from './CaseStudyProgress';
+import ChapterRail from './ChapterRail';
 import { Button, Icon, Input } from '@/design-system';
 import { useLanguage } from '@/context/LanguageContext';
 
@@ -153,10 +153,10 @@ export default function PromptForgeClient() {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <CaseStudyProgress />
+      <ChapterRail />
       <Navigation />
 
-      <main className="pt-28 md:pt-36 pb-24 container mx-auto px-4 max-w-6xl">
+      <main className="pt-10 md:pt-36 pb-24 container mx-auto px-4 max-w-6xl">
         <CaseStudyHero
           title={copy.title}
           subtitle={copy.subtitle}

@@ -2,7 +2,7 @@
 
 > **Companion to** [REDESIGN_MASTERPLAN.md](REDESIGN_MASTERPLAN.md). The masterplan says *what* each surface should become. This document adds what it leaves open: a measured audit of where the site stands after the first iteration, a full typography system, the rest of the design-system specification, an identity model for individual projects, adaptive rules per screen size, and a re-baselined roadmap with dependencies and exit criteria.
 >
-> **Status (7 Dec 2026):** Phase 0 done. Phase 1 built and awaiting review. Phase 2 built, not yet committed. Details in [§9.0 Progress](#90-progress).
+> **Status (7 Dec 2026):** Phases 0 and 2 done. Phase 1 built and awaiting review. Phase 3 built; its Lighthouse performance target is not met on mobile. Phase 4 in progress: the kit, the hub and the first flagship are done. Details in [§9.0 Progress](#90-progress).
 >
 > **Audited:** commit `8fe75da` ("First iteration"), 7 Dec 2026 — source code plus rendered pages at 1440 px and 375 px, Cosmic theme, `en` and `ar`.
 
@@ -460,10 +460,13 @@ Last updated 7 Dec 2026. Measurements are from rendered pages in the Cosmic them
 
 | Phase | Status | Where it stands |
 | :--- | :--- | :--- |
-| **0 · Stabilise** | Done, two items open | Committed in `e0434a8`. Open: a route-by-route console sweep, and five unused files left in place. |
+| **0 · Stabilise** | Done, one item open | Committed in `e0434a8`. Open: a console sweep of every route. The unused files were removed in Phase 3. |
 | **1 · Type and foundations** | Built, awaiting review | Committed in `d8faa42`. Five of six exit criteria met; the sixth is the specimen review, which is yours. One case study is over the size limit. |
-| **2 · Content layer** | Built | In the working tree, not committed. All three exit criteria met. Case-study body copy stays inline until Phase 4. |
-| **3 – 7** | Not started | Phase 3 can start: it depended on Phases 1 and 2. |
+| **2 · Content layer** | Done | Committed in `fb2827d`. All three exit criteria met. Case-study body copy stays inline until Phase 4. |
+| **3 · Reading surfaces** | Built, one criterion not met | In the working tree, not committed. Three of four exit criteria met. The fourth, Lighthouse 95+, is met except for performance, where mobile scores 40–62. |
+| **4 · Portfolio** | In progress | In the working tree, not committed. The kit, the hub and the first flagship (Workflow) are done; ten studies still run on their own components. One exit criterion met, one met in part, one not met. |
+| **5 · Mobile apps** | In progress | In the working tree, not committed. The device kit, the studio and the first app (Workflow, now "Lanes") are done; Market Intelligence and Career Coach still run on the old three-theme system. Three of five exit criteria met for Workflow, one verified in part, one not met. |
+| **6 – 7** | Not started | Phase 6 waits for Phase 4. |
 
 #### Phase 0 · Stabilise
 
@@ -479,7 +482,7 @@ Last updated 7 Dec 2026. Measurements are from rendered pages in the Cosmic them
 | Exit criterion | Result |
 | :--- | :--- |
 | Zero console errors on any route | Partly verified. The two known hydration errors are gone on the routes tested; a sweep of every route has not been run. |
-| Repository has no unused components | Not met. Left in place: `PodcastPlayer.tsx` (still shown on `/design`, goes in Phase 3), `hooks/useScreenAwareDropdown.ts`, `utils/unsplash.ts`, `utils/touchUtils.ts`, `types/collaboration.ts`. |
+| Repository has no unused components | Met in Phase 3. `PodcastPlayer.tsx`, `hooks/useScreenAwareDropdown.ts`, `utils/unsplash.ts`, `utils/touchUtils.ts` and `types/collaboration.ts` were removed there. |
 | CI green on `main` | Not verified. The workflow exists; the same five checks pass locally. |
 
 #### Phase 1 · Type and foundations
@@ -517,9 +520,9 @@ Left for later, on purpose:
 
 Found along the way:
 
-- The static export has no font preload links. This predates Phase 1 (the previous layout builds the same way), so first paint always shows fallback type before the web fonts arrive. Worth fixing in Phase 3 with the Lighthouse work.
+- The static export has no font preload links. This predates Phase 1 (the previous layout builds the same way), so first paint always shows fallback type before the web fonts arrive. Fixed in Phase 3: the cause was a Next.js path test that fails on Windows builds.
 - The Arabic Workflow case study shows its hero title, subtitle and meta labels in English. This is content, not type: Phase 2.
-- Prompt Lab is 60% mono, because prompts are set as code. The Phase 3 type pass should decide whether that is right.
+- Prompt Lab is 60% mono, because prompts are set as code. Decided in Phase 3: the prompts stay mono, everything around them moved to the text face (56% after the pass, almost all of it prompt text).
 
 Budgets (§9.4), measured after Phase 1:
 
@@ -579,6 +582,218 @@ Found along the way:
 - "30+ Blueprints" on the Prompt as UX card is now recorded as an illustrative figure. The lab still has five (§6.4).
 - `seo/automation.ts` (615 lines) is not imported by anything.
 
+A correction to the check above: the comparison with the previous build covered the hub and each article's header and table of contents, not the article text, because the text was rendered in the browser and was never in the built HTML. The 12 Markdown bodies were later compared directly with the strings they came from and are identical.
+
+#### Phase 3 · Reading surfaces
+
+- [x] **Article format** (`src/content/blog/markdown.ts`): a small, explicit subset of Markdown parsed into typed blocks. The keyword parser (`BlogContent.tsx`, 462 lines) is deleted: nothing is a heading because of a word in it. A body that steps outside the format fails `lint:content`.
+- [x] **Article text is in the HTML.** It is rendered on the server by `ArticleBody` inside `Prose`. Before, the text appeared only after JavaScript ran, so it was missing from the static pages.
+- [x] **Article layout** (§6.2): one `h1`; section headings left-aligned with a small numeral; the first paragraph set as the lead; newer and older links; two related essays; a table of contents that is a rail on wide screens and a closed panel below; time left to read; sharing after the text where there is no margin for the rail; Article structured data on all 15 article pages.
+- [x] **Three essays restructured** to the format without rewriting a sentence: the repeated title line removed, quotes marked as quotes, and "Embracing the Era of AI" given real headings and lists. "Image by freepik", which sat in the Finnish text, is now the post's image credit.
+- [x] **Blog index**: a short topic list with counts; search returns when there are more than 12 posts; each post shows the languages it is written in.
+- [x] **One audio engine.** The audio page uses `StudioPlayer`, a full-size view of the same engine as the mini-player. `ui/AudioPlayer.tsx` (1,108 lines), `PodcastPlayer.tsx` (1,237 lines), `src/podcast`, `src/data/podcasts.ts` and the helpers only they used are deleted.
+- [x] **Prompt Lab type pass**: prompt bodies in mono at interface size, wrapped at 72 characters; titles, summaries and model notes in the text face. The "30+ blueprints" claim now states the number in the lab.
+- [x] **Home** takes its featured essay and narration from content instead of its own copy of them.
+- [x] **Interface text** for the audio library, audio page and Prompt Lab moved to the locale files (162 → 197 keys per language).
+- [x] **Reading surfaces on the type scale**: blog index, article, audio page and Prompt Lab use type roles throughout.
+- [x] **Font preloads**: the display and text faces are preloaded on every page (two files, 100 kB). A build made on Windows had none, because of a path test in Next.js that only matches forward slashes; `scripts/inject-font-preloads.js` adds them after the build when they are missing.
+- [x] **Audio transcoded.** The six recordings are AAC, mono, 64 kbps, in `public/audio/<slug>.m4a`: 78.6 MB → 19.8 MB, every duration unchanged. The `.wav` and `.mp3` originals are removed, along with an unused second copy of one of them. `lint:content` now rejects a recording that is not `.m4a` and fails above 25 MB in total. The command is in `src/content/README.md`.
+- [x] **Lighthouse run** on Home and an article, three runs each, mobile and desktop. Results below.
+
+| Exit criterion | Result |
+| :--- | :--- |
+| One `h1` per page | Met on all 67 content pages, and on `/design` and its sub-pages, which had two or three. Not met inside the device studio (two: the studio's and the app's), which is Phase 5. |
+| Article measure 60–72 characters at every width | Met from 768 px up: median 67–68 characters per full line in English, with 76–88% of lines inside the range (was a median of 80). Finnish runs shorter, median 60–61, because of long words. Not met on a phone, where the screen allows about 41; §3.5 expects that. |
+| One audio element in the DOM | Met. There is no `<audio>` element on any page, before or after playback starts; the single engine lives in memory and the mini-player takes over when the visitor leaves the audio page. |
+| Lighthouse 95+ on Home and an article | Met for accessibility, best practices and SEO. Not met for performance: desktop is at or just under the line, mobile is far below it. See below. |
+
+Measured after the phase, in the built pages at 375 and 1280 px: no console errors on the nine pages sampled; no text under 12 px; no layout shift on Home or an article (CLS 0); 8 sizes on Home and on an article at 375 px, 9 at 1280 px (budget 8).
+
+Lighthouse 13, against the built export served locally with compression, median of three runs. Two rounds were run; where they differ, both are given. Single runs vary by about five points on this machine.
+
+| Page | Performance, mobile | Performance, desktop | Accessibility | Best practices | SEO |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| Home | 40–45 | 88–95 | 100 (was 95) | 100 | 100 |
+| Article | 58–62 | 93–95 | 100 on mobile, 96 on desktop (was 89) | 100 | 100 |
+
+Why mobile performance is low, from the reports:
+
+- **First paint at 4.7 s.** Five stylesheets must arrive before anything is drawn, the largest being the site's own (44 kB compressed) and Font Awesome's (37 kB compressed, 192 kB raw, for about 317 icons in use).
+- **Home blocks the main thread for 1.2–1.8 s** while it starts up. Home is one 700-line client component with animation throughout; an article blocks for 0.3 s.
+- **The icon font is 561 kB**, the largest single download on every page.
+
+What was done about it here: the portrait on Home went from 364 kB to 63 kB and the 36 px author avatar from 364 kB to 5 kB; Google Analytics and MaxiPulse now load once the page is idle; the accessibility failures Lighthouse found are fixed. These cut 300 kB from Home and raised accessibility to 100, but did not move the performance score, which is decided by first paint and main-thread time.
+
+What would move it, in order of effect: subset Font Awesome to the icons in use (stylesheet and font together about 600 kB smaller); render Home's static sections on the server so less JavaScript runs at start; merge or inline the critical stylesheet. None of these is done.
+
+Three measure tokens were wrong, and are corrected. Phase 1 set line lengths in `ch` on the assumption that one `ch` is one character. It is the width of "0", about 1.3 average letters in Inter, so `68ch` gave 80 characters. The tokens are now set from measurement: reading `52ch`, lead `42ch`, card `34ch`, Arabic reading `50ch`. This narrows paragraphs wherever those measures are used, including Home and the case studies.
+
+Also fixed along the way:
+
+- **Audio durations were wrong.** Five of six did not match their files: "Sharpened by the Machine" was listed at 12:15 and runs 5:12; "The Circle of Daily Rhythm" at 12:30 and runs 3:54. They are now the decoded lengths.
+- **Home scrolled sideways on a phone** for a moment each time a testimonial slid in. The carousel is clipped.
+- **Phone pages started 112 px down**, reserving room for a top bar that does not exist below 768 px. Reduced to 40 px on the six pages of this phase.
+- **The `⌘K` hint showed on phones** on Home, where there is no keyboard.
+- **Back-to-top sat on the phone navigation bar.** Moved above it.
+- **Text inputs** are 44 px high on phones (were 40).
+- **The share rail overlapped the text** between 1024 and 1280 px. It appears only when there is a margin for it.
+- **The isolated build could build the wrong code.** It carried uncommitted work into its clone as a text patch, and when the patch could not apply (any binary change, such as removing audio) it built the last commit instead and still reported success. It now copies and removes files one by one, and stops if it cannot.
+- **Accessibility failures found by Lighthouse**: an invalid ARIA role on the author name, footer headings that skipped levels, labels that did not contain their visible text, and three places where text was dimmed below the contrast minimum.
+
+Left for later, on purpose:
+
+- **`category` on posts.** The first tag still does that job.
+- **Hub and case studies** keep the 112 px top space on phones until Phase 4.
+- **Sizes per page**: 9 on Home and on articles at desktop widths, one over budget.
+- **`blog.aria.*` keys** that only the deleted audio player used remain in the locale files.
+
+For you to look at:
+
+- **"Embracing the Era of AI".** I turned its labels into headings by reading their intent: "AI" and "Human" became sub-headings. The author should confirm that reading. One heading has a typo, "Robotics Ruls for Human", which I left.
+- **Audio addresses changed.** The recordings moved from `/audio/blog/*.mp3` and `/podcasts/<lang>/*.wav` to `/audio/<slug>.m4a`. Any link to an old file from outside the site, such as a podcast directory, now fails. The originals are in git history if they are needed.
+- **The language switcher's label.** Lighthouse still flags it on desktop: it reads "Language: English" to assistive technology while showing "EN". It is in the shell and was left.
+
+Changed after your review (7 Dec):
+
+- **The chapter divider is back** between article sections, at your request: two rules meeting at three dots, a numbered tile, the heading centred under it with an accent rule, and a link back to the top. This reverses the left-aligned headings above (§6.2). It is rebuilt as a server component: the heading is in the HTML and visible before any script runs (the old one faded in from invisible), the dots stop for reduced motion, the type is on the scale, and the link back to the top is translated and goes to the page's main landmark, which the article page now has (the old link pointed at an anchor that did not exist, and so did the skip link).
+- **New names for the reading surfaces.** Writing is now **Articles** (Artikkelit, المقالات), Listening is **Podcast** (البودكاست), and "essay" is "article" throughout: Read article, Featured article, Related articles, Audio version, Back to all articles, and the page titles. Three locale keys are renamed with them (`readArticle`, `audioVersion`, `relatedArticles`). The routes stay `/blog` and `/audio`, so no address changes.
+- **Menus are opaque.** The Portfolio menu and the phone menu sheet used the translucent floating surface, so the page showed through behind the links. They now use the solid surface of each theme (`.surface-menu`); the top bar keeps its glass.
+
+Still open: page titles on the article and podcast pages repeat the site name ("… | Ali Al-Zuhairi | Ali Al-Zuhairi"); this predates the change.
+
+#### Phase 4 · Portfolio (in progress)
+
+The phase is sized L. This pass did what reaches every study at once, then took one flagship all the way through, as §9.3 asks for M4.
+
+Reaches all eleven studies, through the components they share:
+
+- [x] **Chapter rail** (`ChapterRail`, replacing `CaseStudyProgress`): a progress line at every width; from 1440 px a rail in the left margin listing every chapter with the active one in the project accent; below that a bar with the current chapter that opens the rest. It finds the chapters itself, so every study has it.
+- [x] **Stable chapter addresses.** A chapter's id is its number or key, not its translated title, so a link to a chapter works in every language.
+- [x] **Cover system** (`ProjectCover`): one drawn motif per project, in that project's accent, on a wash of the same colour (§5.3). It replaces the stock photographs on hub cards and in every hero. The photographs are still used for social sharing images.
+- [x] **Hero without a photograph behind the title.** The title sits on a plain surface in the theme's own text colour, beside the cover, so its contrast no longer depends on an image (§4.5).
+- [x] **Stage poster on compact.** Below 768 px the prototype stage shows a poster, the platform notes and one "Open prototype" action. Nothing is embedded, so the app is not loaded until asked for. From 768 px the prototype runs in place as before.
+- [x] **Metric block** (`MetricBlock`, `SourceTag`): a figure, what it counts, and a visible "Illustrative" or "Estimate" tag unless it is measured.
+- [x] **A figures note under every hero**: figures are illustrative unless marked as measured. It stays until decision D2 is answered.
+- [x] **Interface text** of the hero and the stage moved to the locale files (197 → 219 keys per language).
+
+Hub:
+
+- [x] Figures on cards carry their source tag. On a phone a card shows its first chip only.
+- [x] The tier filter and the search are in the address (`?tier=…&q=…`), so a filtered view can be shared.
+- [x] Flagships are one to a row with the cover beside the text; the other two tiers are compact cards.
+- [x] Prototype links show the platform's icon. They showed an "opens in new tab" icon and opened in place.
+- [x] Type roles throughout; phone pages no longer start 112 px down (also fixed on all eleven studies).
+
+First flagship, Workflow:
+
+- [x] **Written as content.** `src/content/portfolio/workflow/en.ts` and `fi.ts`: a brief and six chapters of typed blocks, rendered by `CaseStudyArticle`. `WorkflowClient.tsx` (673 lines) is deleted. All 109 strings in each language were checked against the component they came from.
+- [x] **The four "100%" bars and the generic Discover / Define / Develop / Deliver row are gone.** The delivery items remain as a plain list of what was delivered.
+- [x] **Its four percentages are metric blocks marked illustrative.**
+- [x] **The Arabic page says it is in English.** Workflow is not translated into Arabic; the page showed English copy under Arabic navigation without saying so.
+- [x] `lint:content` checks studies: written in exactly the languages the project lists, the same chapters in each, prototypes that exist, persona photos that exist.
+
+Other studies, where it was mechanical:
+
+- [x] **Market Intelligence**: the four animated percentage bars are metric blocks marked illustrative.
+- [x] **Inclusive Design System**: the four bare percentages, including "100%", are metric blocks marked illustrative.
+- [x] **Intelligence by Design**: all three outcome figures are metric blocks marked illustrative; one was labelled before.
+
+| Exit criterion | Result |
+| :--- | :--- |
+| No placeholder bars | Met. None remain in the eleven studies. |
+| Every metric labelled | Met in part. Every study carries the figures note, and the discrete figures in four studies are tagged one by one. Figures written into running text and into the fact strips of the other studies are covered only by the note. |
+| Each study visibly distinct at card and hero size while passing the same snapshots for body type | Distinct: met. Eleven motifs and eleven accents, checked in the dark and light themes. Same body type: not met. Titles and chapter headings share one scale across all eleven (45.6 and 30.8 px at 1280), but body text is 14, 16 or 18 px depending on the study. Only Workflow is on the kit's prose. |
+
+Checked in the built pages: one `h1`, a cover, the figures note and working chapters on all eleven studies; no console errors; no sideways overflow at 375 px; the hub filter restores from the address; no prototype is embedded at 375 px.
+
+Not done:
+
+- **Ten studies still run on their own components.** Moving each one to content is the bulk of the phase. Market Intelligence and Career Coach come next, as the other two flagships.
+- **Decision record.** Not built, because there is nothing to put in it: the studies state requirements and outcomes, not the options that were weighed. It needs three to five real decisions per flagship from the author.
+- **Trade-off matrix, before/after, architecture explorer, next-case link** (§4.3).
+- **Flagship card previews.** The cards are wider but show the cover, not a live or recorded preview.
+- **The hub's cover photographs** are no longer shown anywhere on the site except as sharing images. They are still in `public/`.
+- **Visual snapshots**: no baseline has been saved, so "the same snapshots" cannot be asserted by tooling yet.
+
+For you to look at:
+
+- **The covers.** Decision D6 recommended generated covers and was never confirmed. They are now live on the hub and in every hero. If you prefer photographs, the change is contained in `ProjectCover`, `PortfolioCard` and `CaseStudyHero`.
+- **Workflow's chapter order.** The study's own section titles are kept, reordered to brief, people, research, prototypes, requirements, delivery. The platform notes under the prototypes are English in the Finnish version, as they were.
+- **"In Progress"** is still the timeline on Market Intelligence, and user testing is "In progress" on Career Coach, on pages listed as published (§6.6).
+
+#### Phase 5 · Mobile apps (in progress)
+
+The phase is sized L. This pass built what every app will stand on, then moved one app onto it completely, as §9.3 asks for M4 and §6.7 orders: Workflow first.
+
+The device kit (`src/app/mobile/kit`), which reaches every app that adopts it:
+
+- [x] **Six platform primitives**, one interface each with an iOS and an Android build behind it: header, tab bar, sheet, list, segmented control and chip. A button, a text field and a search field sit beside them, because the sheets could not be written without them. The list stops there (§9.5).
+- [x] **Device type scales** (§3.3 C). Twelve roles (`dt-display` … `dt-micro`), each mapped to a named platform style: Body is 17/22 on iOS and 16/24 on Android, the smallest step is 11 on both. iOS uses the system face on Apple hardware and falls back to Inter; Android uses Roboto Flex, loaded only by the Android route.
+- [x] **Light and dark only** inside a frame (decision D5 acted on). Neutral palettes per platform and scheme; the app supplies one accent per platform and scheme. All 196 text-on-surface pairs across the four palettes, including tinted badges, are at 4.5:1 or better.
+- [x] **State in the address** (`?tab=…&view=…&theme=…`). A link opens on that view, switching platform keeps it, and two devices side by side follow each other in both directions without reloading.
+- [x] **Safe areas** from one pair of variables, set by where the app is shown: the studio's drawn hardware, a case-study stage, or a real phone (the device's own insets). Lengths inside an app measure the screen, not the browser window.
+- [x] **Accessibility**: the tab bar is a tab list (one Tab stop, arrows, Home and End, current tab announced); sheets are modal dialogs (focus moves in, Tab stays in, Escape closes, focus returns, the app behind is inert); every icon button is labelled; a reduced-motion setting is honoured in script and in CSS.
+- [x] **Non-blocking tour.** The app is usable from the first frame. A first-time visitor gets a small prompt above the tab bar; taking or dismissing it is remembered in `localStorage`. The tour is a sheet, reopened from the studio or from the app's Profile. There is no prompt inside a case-study stage.
+- [x] **Lint**: `design-system/no-arbitrary-type` is an error again in the kit and in Workflow.
+
+The studio (`AluxDeviceStudio`):
+
+- [x] A **light / dark control** for the app in the frame. The studio chrome keeps the site's theme.
+- [x] The **platform switch keeps the visitor's place**.
+- [x] **Case Study and Web Portal links use the visitor's language** instead of `/en`.
+- [x] **On a phone**: a floating pill with the way back and the other platform, which is compare mode's equivalent there (§7). Before, a phone visitor had no way out of a prototype.
+- [x] Studio chrome type is on the interface scale.
+
+Workflow, now **Lanes**:
+
+- [x] **Its own identity** (§5.4): a product name, a mark (three offset lanes, the project's motif), a cobalt palette for each platform and scheme, and a fictional signed-in user. Ali's name and portrait no longer appear in it.
+- [x] **All five screens written once** against the kit: Home (four layouts), Spaces, Copilot, Alerts, Profile, and the four quick-action sheets. About 1,480 lines became about 1,410, with no theme branching and no platform branching for style.
+- [x] **Search in Spaces filters the list.** It was a picture of a search field.
+- [x] **Copilot** announces a reply once, when complete, and stops typing when the visitor leaves the tab (the timer used to keep running).
+- [x] Appearance is a segmented control in Profile; the theme-picker modal and the "Colorful" theme are gone.
+
+| Exit criterion | Result |
+| :--- | :--- |
+| No text under 11 in a frame | Met in Workflow: 11 is the smallest size on all 16 views (8 screens and layouts × 2 schemes) on each platform. Not met in the other two apps: 34 hand-picked sizes under 11 remain there (61 before). |
+| iOS and Android differ in header, tab bar, sheet and controls | Met in Workflow. Header: large title that collapses to an inline one, against a 64dp top app bar. Tab bar: floating glass capsule against a full-width bar with a pill. Sheet: grabber, centred title and close button, against a drag handle and start-aligned title. Controls: sliding thumb against outlined segments with a check; capsule against outlined chip; filled row against outlined field. |
+| OS switch preserves state | Met in Workflow: tab, Home layout and light or dark. |
+| Keyboard-operable end to end | Verified in part. Tested in the browser: arrow keys on the tab list, focus into a sheet, Tab kept inside it, Escape, focus back to the opener. Every control is a real button or input and none is unlabelled (checked on all 16 views per platform). Not done: a pass through every screen by hand with a keyboard and a screen reader. |
+| Fewer than 30 theme ternaries | Not met: 385 remain in `/mobile`, down from 589. Workflow and the kit have none; Career Coach has 166, Market Intelligence 72, and the shared theme files those two still use 147. Counted as conditions on `isLight`, `isColorful`, `themeMode` and `selectedTheme`; §9.4's 636 was counted more broadly. |
+
+Checked in the built pages, on both platforms in light and dark: one `h1` on every view; no console errors; no control under 44 px to touch, except Android's segmented buttons at their specified 40; the app in the studio frame, side by side in compare mode, full-screen at 375 px, and embedded in the Workflow case study's stage. Lint, type-check, content validation and the static build pass.
+
+Budgets (§9.4), measured after this pass:
+
+| Measure | Was | Now | Target |
+| :--- | :--- | :--- | :--- |
+| Hand-picked sizes inside `/mobile` | 478 | 312 (0 in Workflow) | 0 |
+| Text under 11 in device frames | 61 classes | 34 (0 in Workflow) | 0 |
+| Theme ternaries in `/mobile` | 589 | 385 (0 in Workflow) | < 30 |
+
+Not done:
+
+- **Market Intelligence and Career Coach.** Both still use the old theme object, three themes, the blocking intro (remembered per session) and Ali's name and portrait. Market Intelligence is next (§6.7). `src/app/mobile/shared` goes when both have moved.
+- **Platform icons.** Both platforms still draw Font Awesome glyphs. §4.4 asks for SF-style glyphs on iOS and Material Symbols on Android, loaded only on those routes.
+- **An entry on `/design`** for the kit (§4.3's definition of done). The `/design` split is Phase 6.
+- **Gestures**: sheets do not drag to dismiss.
+- **A real phone.** The full-screen presentation was checked at an emulated 375 × 812, not on a device, so the safe-area insets were zero.
+- **Studio chrome** is English only (decision D7 is open).
+- **In compare mode** the second device uses the stage's safe areas inside the studio's hardware, so its header sits 8 px higher than the first device's.
+- **Visual snapshots**: none of the app.
+- The last three spacing changes (the phone pill's clearance, its label kept on one line, the chip's touch area) were made after the final browser check.
+
+For you to look at:
+
+- **The name "Lanes"**, the mark and the user "Noor Hale". §5.4 calls for a product name and fictional users; these are proposals. They are in `src/app/mobile/workflow/app.tsx`.
+- **Home's four layouts** (Bento, Feed, Focus, Pulse) are kept. A real app would ship one; they stay as a design exploration unless you would rather cut them.
+- **Decisions D4 and D5** are now acted on as recommended: Roboto Flex on Android, light and dark only inside the frame.
+- **`scripts/serve-export.js`** and an `alux-export` preview entry are new. They serve the isolated build for checking when a dev server already holds this folder.
+
+Found along the way:
+
+- The site's heading colour reached into the frames. In a light app on the dark site, every heading was near-white on white. The kit now sets it.
+- "Live" rooms in the Join sheet used an icon name with no glyph, so the tile was empty.
+
 ### 9.1 Dependencies
 
 ```mermaid
@@ -604,16 +819,16 @@ Phases 1 and 2 run in parallel. So do 4 and 5: they touch different directories.
 
 Size is relative effort: S is days, M is one to two weeks, L is three or more, for one person working with an AI pair.
 
-✅ done · 🟡 built, awaiting review or commit. See §9.0 for what is open in each.
+✅ done · 🟡 built, awaiting review or commit · 🔷 in progress. See §9.0 for what is open in each.
 
 | Phase | Size | Scope | Exit criteria |
 | :--- | :--- | :--- | :--- |
 | **0 · Stabilise** ✅ | S | Hydration fixes. Delete dead code. Redirect `/collaboration`. Copilot closed on compact. Single mount in the studio. Fix contradictory figures. Untrack logs. CI. | Zero console errors on any route. Repository has no unused components. CI green on `main`. |
 | **1 · Type and foundations** 🟡 | M | Type tokens, utilities, `Text`/`Heading`/`Prose`. Font loading and variable rename. Lint rule and Tailwind restriction. Specimen page. Migrate about 190 arbitrary sizes outside `/mobile`. Breakpoint tiers and container queries on card and stage. Touch-target pass on the shell. Icon consolidation. Project token mechanism. Visual snapshots. | No arbitrary type classes outside `/mobile`. At most 9 sizes per page. No text under 12 px on the site. Mono under 6% on Home. All shell controls at least 44 px on compact. Specimen approved in three scripts. |
-| **2 · Content layer** 🟡 | M | Schemas and migration for blog, portfolio, audio and prompts. Hub, `⌘K` and sitemap read from it. Metric `source` field. Coverage flags per locale. | No narrative copy in `.tsx` for blog or hub. `data.ts` deleted. Build fails on a missing required field. |
-| **3 · Reading surfaces** | M | Blog authoring format and components. Article layout per §6.2. Single audio engine and transcoded files. Prompt Lab type pass. Home adoption. | One `h1` per page. Article measure 60–72 characters at every width. One audio element in the DOM. Lighthouse 95+ on Home and an article. |
-| **4 · Portfolio** | L | Hub from content. Chapter rail, decision record, metric block, cover system. Eleven studies moved to the kit with project identities, flagships first. Stage poster on compact. | No placeholder bars. Every metric labelled. Each study visibly distinct at card and hero size while passing the same snapshots for body type. |
-| **5 · Mobile apps** | L | Platform primitives. Device type scales. App identities. URL state. Safe areas. Accessibility. Non-blocking intro. Workflow, then Market Intelligence, then Career Coach. | No text under 11 in a frame. iOS and Android differ in header, tab bar, sheet and controls. OS switch preserves state. Keyboard-operable end to end. Fewer than 30 theme ternaries. |
+| **2 · Content layer** ✅ | M | Schemas and migration for blog, portfolio, audio and prompts. Hub, `⌘K` and sitemap read from it. Metric `source` field. Coverage flags per locale. | No narrative copy in `.tsx` for blog or hub. `data.ts` deleted. Build fails on a missing required field. |
+| **3 · Reading surfaces** 🟡 | M | Blog authoring format and components. Article layout per §6.2. Single audio engine and transcoded files. Prompt Lab type pass. Home adoption. | One `h1` per page. Article measure 60–72 characters at every width. One audio element in the DOM. Lighthouse 95+ on Home and an article. |
+| **4 · Portfolio** 🔷 | L | Hub from content. Chapter rail, decision record, metric block, cover system. Eleven studies moved to the kit with project identities, flagships first. Stage poster on compact. | No placeholder bars. Every metric labelled. Each study visibly distinct at card and hero size while passing the same snapshots for body type. |
+| **5 · Mobile apps** 🔷 | L | Platform primitives. Device type scales. App identities. URL state. Safe areas. Accessibility. Non-blocking intro. Workflow, then Market Intelligence, then Career Coach. | No text under 11 in a frame. iOS and Android differ in header, tab bar, sheet and controls. OS switch preserves state. Keyboard-operable end to end. Fewer than 30 theme ternaries. |
 | **6 · Desktop apps** | M–L | Portal responsiveness and history, then table features. Healthcare workbench and deck. PromptForge and Axiom made real. `/design` split. | Portal usable at 375 px. Back and Forward work. No inert controls. No file over 400 lines. |
 | **7 · Localisation and launch** | M | Arabic and Finnish review by a fluent reader, starting with headings. RTL pass. Media and bundle audit. Screen-reader sweep. Remove the machine-translation badge where copy has been reviewed. | Budgets in §9.4 met in all three locales. |
 

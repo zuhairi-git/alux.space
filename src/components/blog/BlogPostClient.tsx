@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
 import {
   TwitterShareButton,
   TwitterIcon,
@@ -10,7 +9,6 @@ import {
   FacebookShareButton,
   FacebookIcon,
 } from 'next-share';
-import { useTheme } from '@/context/ThemeContext';
 import { useLanguage } from '@/context/LanguageContext';
 import { useTranslations } from '@/hooks/useTranslations';
 
@@ -20,119 +18,69 @@ interface BlogPostClientProps {
   title: string;
 }
 
+const BUTTON =
+  'flex items-center justify-center size-11 rounded-full surface-elevated hover:border-[var(--primary)]/50 transition-colors';
+
+function ShareButtons({ shareUrl, title, shareOn }: { shareUrl: string; title: string; shareOn: string }) {
+  return (
+    <>
+      <TwitterShareButton url={shareUrl} title={title} aria-label={`${shareOn} Twitter`}>
+        <span className={BUTTON}>
+          <TwitterIcon size={24} round />
+        </span>
+      </TwitterShareButton>
+      <LinkedinShareButton url={shareUrl} title={title} aria-label={`${shareOn} LinkedIn`}>
+        <span className={BUTTON}>
+          <LinkedinIcon size={24} round />
+        </span>
+      </LinkedinShareButton>
+      <FacebookShareButton url={shareUrl} quote={title} aria-label={`${shareOn} Facebook`}>
+        <span className={BUTTON}>
+          <FacebookIcon size={24} round />
+        </span>
+      </FacebookShareButton>
+    </>
+  );
+}
+
+/**
+ * Wraps an article with its share controls: a rail in the page margin once the
+ * reader has scrolled, and a row after the article where there is no margin to
+ * hold it (below 1280px the rail would sit on top of the text).
+ */
 export default function BlogPostClient({ children, shareUrl, title }: BlogPostClientProps) {
-  const [scrollPosition, setScrollPosition] = useState(0);
-  const [mounted, setMounted] = useState(false);
-  const { theme } = useTheme();
+  const [scrolled, setScrolled] = useState(false);
   const { locale } = useLanguage();
   const { t } = useTranslations(locale);
-  
-  // Keep colorful theme dark, only light theme is treated differently
-  const isLight = theme === 'light';
+  const shareOn = t('blog.aria.shareOn');
 
   useEffect(() => {
-    setMounted(true);
-    if (typeof window !== 'undefined') {
-      const handleScroll = () => {
-        setScrollPosition(window.scrollY);
-      };
-
-      window.addEventListener('scroll', handleScroll);
-      return () => window.removeEventListener('scroll', handleScroll);
-    }
+    const handleScroll = () => setScrolled(window.scrollY > 300);
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
+    return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  if (!mounted) return <>{children}</>;
-
   return (
-    <div className="relative">      {/* Social share sidebar - visible once scrolled */}
-      {scrollPosition > 300 && (
-        <motion.div
-          initial={{ opacity: 0, x: -20 }}
-          animate={{ opacity: 1, x: 0 }}
-          className="fixed start-4 top-1/2 transform -translate-y-1/2 hidden lg:flex flex-col gap-3 z-10"
-          role="complementary"
+    <div className="relative">
+      {scrolled && (
+        <nav
           aria-label={t('blog.aria.socialShare')}
+          className="fixed start-4 top-1/2 -translate-y-1/2 hidden xl:flex flex-col gap-2 z-10"
         >
-          <div className={`w-px h-12 bg-gradient-to-b from-transparent ${isLight ? 'via-primary/20' : 'via-primary/30'} to-transparent mx-auto`} aria-hidden="true" />
-          
-          <nav 
-            className="flex flex-col gap-2 items-center"
-            role="navigation"
-            aria-label={t('blog.aria.shareButtons')}
-          >
-            <TwitterShareButton 
-              url={shareUrl} 
-              title={title}
-              aria-label={`${t('blog.aria.shareOn')} Twitter`}
-            >
-              <div className={`p-2 bg-[var(--card-from-bg)] backdrop-blur-md rounded-full hover:bg-primary/20 transition-colors shadow-sm focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background`}>
-                <TwitterIcon size={24} round />
-              </div>
-            </TwitterShareButton>
-            
-            <LinkedinShareButton 
-              url={shareUrl} 
-              title={title}
-              aria-label={`${t('blog.aria.shareOn')} LinkedIn`}
-            >
-              <div className={`p-2 bg-[var(--card-from-bg)] backdrop-blur-md rounded-full hover:bg-primary/20 transition-colors shadow-sm focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background`}>
-                <LinkedinIcon size={24} round />
-              </div>
-            </LinkedinShareButton>
-            
-            <FacebookShareButton 
-              url={shareUrl} 
-              quote={title}
-              aria-label={`${t('blog.aria.shareOn')} Facebook`}
-            >
-              <div className={`p-2 bg-[var(--card-from-bg)] backdrop-blur-md rounded-full hover:bg-primary/20 transition-colors shadow-sm focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background`}>
-                <FacebookIcon size={24} round />
-              </div>
-            </FacebookShareButton>
-          </nav>
-          
-          <div className={`w-px h-12 bg-gradient-to-b from-transparent ${isLight ? 'via-primary/20' : 'via-primary/30'} to-transparent mx-auto`} aria-hidden="true" />
-        </motion.div>
+          <ShareButtons shareUrl={shareUrl} title={title} shareOn={shareOn} />
+        </nav>
       )}
-        {/* Mobile share buttons - at the top */}
-      <nav 
-        className="flex gap-3 mb-8 lg:hidden"
-        role="navigation"
-        aria-label={t('blog.aria.mobileShareButtons')}
-      >
-        <TwitterShareButton 
-          url={shareUrl} 
-          title={title}
-          aria-label={`${t('blog.aria.shareOn')} Twitter`}
-        >
-          <div className={`p-2 bg-[var(--card-from-bg)] backdrop-blur-md rounded-full hover:bg-primary/20 transition-colors shadow-sm focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background`}>
-            <TwitterIcon size={28} round />
-          </div>
-        </TwitterShareButton>
-        
-        <LinkedinShareButton 
-          url={shareUrl} 
-          title={title}
-          aria-label={`${t('blog.aria.shareOn')} LinkedIn`}
-        >
-          <div className={`p-2 bg-[var(--card-from-bg)] backdrop-blur-md rounded-full hover:bg-primary/20 transition-colors shadow-sm focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background`}>
-            <LinkedinIcon size={28} round />
-          </div>
-        </LinkedinShareButton>
-        
-        <FacebookShareButton 
-          url={shareUrl} 
-          quote={title}
-          aria-label={`${t('blog.aria.shareOn')} Facebook`}
-        >
-          <div className={`p-2 bg-[var(--card-from-bg)] backdrop-blur-md rounded-full hover:bg-primary/20 transition-colors shadow-sm focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background`}>
-            <FacebookIcon size={28} round />
-          </div>
-        </FacebookShareButton>
-      </nav>
-      
+
       {children}
+
+      <nav
+        aria-label={t('blog.aria.socialShare')}
+        className="mt-10 flex items-center gap-3 xl:hidden"
+      >
+        <span className="type-ui-label text-[var(--muted-foreground)]">{t('blog.share')}</span>
+        <ShareButtons shareUrl={shareUrl} title={title} shareOn={shareOn} />
+      </nav>
     </div>
   );
 }

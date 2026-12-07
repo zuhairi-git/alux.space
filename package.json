@@ -9,7 +9,7 @@
     "dev": "node scripts/dev-with-open.js",
     "prebuild": "node scripts/validate-text-integrity.js && node scripts/validate-locales.js && node scripts/validate-content.js",
     "build": "node scripts/run-build.js",
-    "build:direct": "next build && node scripts/inject-html-lang.js && node scripts/seo-build.js",
+    "build:direct": "next build && node scripts/inject-html-lang.js && node scripts/inject-font-preloads.js && node scripts/seo-build.js",
     "postbuild": "node -e \"const fs = require('fs'); fs.rmSync('out/cache', { recursive: true, force: true });\"",
     "build:clean": "Remove-Item -Recurse -Force .next -ErrorAction SilentlyContinue; echo done",
     "clean:out-cache": "node -e \"const fs = require('fs'); fs.rmSync('out/cache', { recursive: true, force: true });\"",

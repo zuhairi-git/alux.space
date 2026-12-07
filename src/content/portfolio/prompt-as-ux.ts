@@ -22,8 +22,9 @@ const project: Project = {
   },
   metrics: [
     {
-      text: { en: '30+ Blueprints' },
-      source: 'illustrative',
+      // The number of blueprints in the Prompt Lab (src/content/prompts).
+      text: { en: '5 Blueprints' },
+      source: 'measured',
     },
   ],
   highlights: ['Before/After Lab'],

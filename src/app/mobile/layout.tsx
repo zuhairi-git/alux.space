@@ -1,6 +1,7 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import AluxDeviceStudio from './AluxDeviceStudio';
+import './kit/device.css';
 
 export const metadata: Metadata = {
   title: 'Interactive Mobile Prototype | Alux Device Studio',

@@ -46,7 +46,8 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
             aria-describedby={describedBy}
             className={[
               // 16px on small screens: iOS zooms the page when a focused field is smaller.
-              'w-full h-10 px-3.5 type-body md:type-ui-body',
+              // 44px on touch-sized screens, 40px with a pointer.
+              'w-full h-11 md:h-10 px-3.5 type-body md:type-ui-body',
               'bg-[var(--background)] text-[var(--foreground)]',
               'border rounded-md',
               'shadow-sm',

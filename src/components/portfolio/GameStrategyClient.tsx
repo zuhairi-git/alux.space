@@ -11,7 +11,7 @@ import { useTheme } from '@/context/ThemeContext';
 import { useLanguage } from '@/context/LanguageContext';
 import CaseStudyHero from './CaseStudyHero';
 import CaseStudySection, { CaseStudyItem } from './CaseStudySection';
-import CaseStudyProgress from './CaseStudyProgress';
+import ChapterRail from './ChapterRail';
 
 // ─── User Persona Data ───────────────────────────────────────────────────────
 
@@ -185,8 +185,8 @@ export default function GameStrategyClient() {
   return (
     <div className="min-h-screen bg-background transition-colors duration-300">
       <Navigation />
-      <CaseStudyProgress />
-      <article className="pt-24 pb-16">
+      <ChapterRail />
+      <article className="pt-10 md:pt-24 pb-16">
         <div className="max-w-6xl mx-auto px-6">
 
           {/* ── Hero ──────────────────────────────────────────────────────── */}

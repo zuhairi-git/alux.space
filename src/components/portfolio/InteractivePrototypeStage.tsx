@@ -1,9 +1,12 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { Button, Icon } from '@/design-system';
 import { useLanguage } from '@/context/LanguageContext';
+import { useTranslations } from '@/hooks/useTranslations';
+import ProjectCover from './ProjectCover';
+import { useProject } from './ProjectScope';
 
 export interface PrototypeVariantSpec {
   id: string;
@@ -21,12 +24,38 @@ interface InteractivePrototypeStageProps {
   subtitle?: string;
 }
 
+const KIND_ICON = { ios: 'ios', android: 'android', desktop: 'laptop_windows' } as const;
+
+/** True from the medium breakpoint up. False on the server and on first paint. */
+function useRoomForStage(): boolean {
+  const [room, setRoom] = useState(false);
+  useEffect(() => {
+    const query = window.matchMedia('(min-width: 768px)');
+    const update = () => setRoom(query.matches);
+    update();
+    query.addEventListener('change', update);
+    return () => query.removeEventListener('change', update);
+  }, []);
+  return room;
+}
+
+/**
+ * InteractivePrototypeStage — the running prototype inside a case study.
+ *
+ * From 768px the prototype is embedded and can be used in place. Below that a
+ * device frame inside a phone page is a scroll trap, so the stage shows a
+ * poster with one action that opens the prototype full screen; the app is not
+ * loaded until the visitor asks for it.
+ */
 export default function InteractivePrototypeStage({
   variants,
   title,
   subtitle,
 }: InteractivePrototypeStageProps) {
   const { locale } = useLanguage();
+  const { t } = useTranslations(locale);
+  const project = useProject();
+  const embed = useRoomForStage();
   const [selectedId, setSelectedId] = useState<string>(variants[0]?.id ?? '');
   const [compareDualMobile, setCompareDualMobile] = useState(false);
 
@@ -37,80 +66,58 @@ export default function InteractivePrototypeStage({
 
   if (!current) return null;
 
-  const ui = {
-    kicker:
-      locale === 'fi'
-        ? 'INTERAKTIIVINEN LIVE-STUDIO'
-        : locale === 'ar'
-        ? 'منصة التجربة التفاعلية الحية'
-        : 'LIVE INTERACTIVE STUDIO STAGE',
-    heading:
-      title ||
-      (locale === 'fi'
-        ? 'Kokeile elävää sovellusta suoraan tällä sivulla'
-        : locale === 'ar'
-        ? 'اختبر التطبيق الحي مباشرة داخل دراسة الحالة'
-        : 'Interact with the live application right inside the case study'),
-    sub:
-      subtitle ||
-      (locale === 'fi'
-        ? 'Vaihda iOS 26 Liquid Glassin, Android 16 Material 3 Expressiven tai työpöytäportaalin välillä.'
-        : locale === 'ar'
-        ? 'بدّل مباشرة بين iOS 26 Liquid Glass وAndroid 16 Material 3 Expressive وبوابة المكتب.'
-        : 'Switch seamlessly between iOS 26 Liquid Glass, Android 16 Material 3 Expressive, or the desktop workspace.'),
-    compareOn:
-      locale === 'fi'
-        ? 'Sulje rinnakkaisvertailu'
-        : locale === 'ar'
-        ? 'إغلاق المقارنة الجانبية'
-        : 'Exit Side-by-Side',
-    compareOff:
-      locale === 'fi'
-        ? 'Vertaa iOS vs. Android rinnakkain'
-        : locale === 'ar'
-        ? 'قارن iOS وAndroid جنباً إلى جنب'
-        : 'Compare iOS vs. Android Side-by-Side',
-    openStudio:
-      locale === 'fi'
-        ? 'Avaa täydessä studiossa'
-        : locale === 'ar'
-        ? 'فتح في الاستوديو الكامل'
-        : 'Open Full Studio',
-    uxNotes:
-      locale === 'fi'
-        ? 'Alustakohtaiset UX-ratkaisut'
-        : locale === 'ar'
-        ? 'قرارات التصميم الخاصة بالمنصة'
-        : 'Platform UX Craft Notes',
-  };
+  const openLink = (href: string, label: string) => (
+    <Link
+      href={href}
+      className="inline-flex items-center gap-2 h-11 px-5 rounded-xl [background:var(--btn-primary-gradient)] text-[var(--text-on-primary)] type-ui-label font-semibold shadow-md hover:opacity-95 transition-opacity"
+    >
+      <span>{label}</span>
+      <Icon name="arrow_forward" size="xs" className="rtl-mirror" />
+    </Link>
+  );
+
+  const notes = (
+    <ul className="space-y-3">
+      {current.highlights.map((note) => (
+        <li
+          key={note}
+          className="rounded-2xl surface-elevated p-3.5 flex items-start gap-2.5 type-body-sm text-[var(--foreground)]"
+        >
+          <Icon name="verified" size="sm" tone="primary" className="mt-0.5 shrink-0" />
+          <span>{note}</span>
+        </li>
+      ))}
+    </ul>
+  );
 
   return (
     // A size container: the stage is placed in pages, embeds and compare views
     // of different widths, so its layout follows its own width.
-    <div className="@container/stage surface-panel rounded-3xl p-5 sm:p-8 space-y-6 border-[var(--border-strong)]">
+    <div className="@container/stage surface-panel rounded-3xl max-sm:rounded-2xl p-5 sm:p-8 space-y-6 border-[var(--project-rule)]">
       {/* Toolbar */}
       <div className="flex flex-col @3xl/stage:flex-row @3xl/stage:items-center justify-between gap-4 pb-5 border-b border-[var(--border-subtle)]">
         <div className="space-y-1">
-          <span className="editorial-kicker">{ui.kicker}</span>
-          <h3 className="type-h3">{ui.heading}</h3>
-          <p className="type-body-sm text-[var(--muted-foreground)]">{ui.sub}</p>
+          <span className="editorial-kicker">{t('stage.kicker')}</span>
+          <h3 className="type-h3">{title || t('stage.heading')}</h3>
+          <p className="type-body-sm measure-reading text-[var(--muted-foreground)]">
+            {subtitle || t('stage.sub')}
+          </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div role="group" aria-label={t('stage.choose')} className="flex flex-wrap items-center gap-2">
           {variants.map((v) => {
             const active = !compareDualMobile && v.id === current.id;
-            const iconName =
-              v.kind === 'ios' ? 'ios' : v.kind === 'android' ? 'android' : 'laptop_windows';
             return (
               <Button
                 key={v.id}
                 variant={active ? 'primary' : 'tertiary'}
                 size="sm"
+                aria-pressed={active}
                 onClick={() => {
                   setCompareDualMobile(false);
                   setSelectedId(v.id);
                 }}
-                leftIcon={<Icon name={iconName} size="xs" />}
+                leftIcon={<Icon name={KIND_ICON[v.kind]} size="xs" />}
                 className="rounded-xl border border-[var(--border-subtle)]"
               >
                 <span>{v.label}</span>
@@ -118,48 +125,67 @@ export default function InteractivePrototypeStage({
             );
           })}
 
-          {canCompare && (
+          {canCompare && embed && (
             <Button
               variant={compareDualMobile ? 'primary' : 'secondary'}
               size="sm"
+              aria-pressed={compareDualMobile}
               onClick={() => setCompareDualMobile((c) => !c)}
               leftIcon={<Icon name="contrast" size="xs" />}
               className="rounded-xl hidden @4xl/stage:inline-flex"
             >
-              {compareDualMobile ? ui.compareOn : ui.compareOff}
+              {compareDualMobile ? t('stage.compareOn') : t('stage.compareOff')}
             </Button>
           )}
         </div>
       </div>
 
-      {/* Interactive Stage Viewport */}
-      {compareDualMobile && iosVariant && androidVariant ? (
+      {!embed ? (
+        /* Compact: a poster and one action. Nothing is embedded. */
+        <div className="space-y-5">
+          <div className="flex items-center gap-4">
+            <div
+              className={`relative shrink-0 overflow-hidden border-4 border-[var(--border-strong)] bg-[var(--surface-2)] ${
+                current.kind === 'desktop' ? 'w-32 aspect-[16/10] rounded-xl' : 'w-20 aspect-[392/780] rounded-2xl'
+              }`}
+            >
+              {project && <ProjectCover slug={project} className="absolute inset-0" />}
+            </div>
+            <div className="space-y-1.5 min-w-0">
+              <span className="type-ui-data px-2 py-0.5 rounded-md bg-[var(--project-tint)] text-[var(--project-accent)]">
+                {current.badge}
+              </span>
+              <h4 className="type-h4">{current.label}</h4>
+            </div>
+          </div>
+          {notes}
+          <div className="space-y-2">
+            {openLink(current.href, t('stage.openPrototype'))}
+            <p className="type-caption text-[var(--muted-foreground)]">{t('stage.posterHint')}</p>
+          </div>
+        </div>
+      ) : compareDualMobile && iosVariant && androidVariant ? (
         <div className="grid grid-cols-1 @4xl/stage:grid-cols-2 gap-6 items-start" dir="ltr">
           {[iosVariant, androidVariant].map((v) => (
             <div key={v.id} className="space-y-3">
               <div className="flex items-center justify-between px-2">
                 <div className="flex items-center gap-2">
-                  <Icon name={v.kind === 'ios' ? 'ios' : 'android'} size="sm" tone="primary" />
-                  <span className="font-bold text-sm">{v.label}</span>
-                  <span className="font-mono-tabular type-ui-meta px-2 py-0.5 rounded bg-[var(--primary)]/12 text-[var(--primary)]">
+                  <Icon name={KIND_ICON[v.kind]} size="sm" tone="primary" />
+                  <span className="type-ui-label font-semibold">{v.label}</span>
+                  <span className="type-ui-data px-2 py-0.5 rounded bg-[var(--project-tint)] text-[var(--project-accent)]">
                     {v.badge}
                   </span>
                 </div>
                 <Link
                   href={v.href}
-                  className="text-xs font-semibold text-[var(--primary)] hover:underline inline-flex items-center gap-1"
+                  className="type-ui-label text-[var(--primary)] hover:underline inline-flex items-center gap-1"
                 >
-                  <span>{ui.openStudio}</span>
-                  <Icon name="open_in_new" size="xs" />
+                  <span>{t('stage.openStudio')}</span>
+                  <Icon name="arrow_forward" size="xs" className="rtl-mirror" />
                 </Link>
               </div>
               <div className="mx-auto w-full max-w-[400px] aspect-[400/760] rounded-[44px] overflow-hidden border-[6px] border-[var(--border-strong)] bg-[var(--surface-2)] shadow-2xl">
-                <iframe
-                  src={v.embedUrl}
-                  title={v.label}
-                  loading="lazy"
-                  className="w-full h-full border-0"
-                />
+                <iframe src={v.embedUrl} title={v.label} loading="lazy" className="w-full h-full border-0" />
               </div>
             </div>
           ))}
@@ -169,18 +195,10 @@ export default function InteractivePrototypeStage({
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               <Icon name="laptop_windows" size="sm" tone="primary" />
-              <span className="font-bold text-sm">{current.label}</span>
-              <span className="font-mono-tabular text-xs text-[var(--muted-foreground)]">
-                · {current.badge}
-              </span>
+              <span className="type-ui-label font-semibold">{current.label}</span>
+              <span className="type-ui-meta text-[var(--muted-foreground)]">· {current.badge}</span>
             </div>
-            <Link
-              href={current.href}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl [background:var(--btn-primary-gradient)] text-[var(--text-on-primary)] text-xs font-semibold shadow-sm"
-            >
-              <span>{ui.openStudio}</span>
-              <Icon name="open_in_new" size="xs" />
-            </Link>
+            {openLink(current.href, t('stage.openStudio'))}
           </div>
           <div
             dir="ltr"
@@ -212,39 +230,17 @@ export default function InteractivePrototypeStage({
             </div>
           </div>
 
-          {/* Right UX Craft Explanation Column */}
+          {/* Platform notes */}
           <div className="@3xl/stage:col-span-5 space-y-5">
             <div className="space-y-2">
-              <span className="font-mono-tabular text-xs px-2.5 py-1 rounded-md bg-[var(--primary)]/12 text-[var(--primary)] font-bold">
+              <span className="type-ui-data px-2.5 py-1 rounded-md bg-[var(--project-tint)] text-[var(--project-accent)]">
                 {current.badge}
               </span>
               <h4 className="type-h4">{current.label}</h4>
-              <p className="type-micro text-[var(--muted-foreground)]">
-                {ui.uxNotes}
-              </p>
+              <p className="type-micro text-[var(--muted-foreground)]">{t('stage.uxNotes')}</p>
             </div>
-
-            <ul className="space-y-3">
-              {current.highlights.map((note) => (
-                <li
-                  key={note}
-                  className="rounded-2xl surface-elevated p-3.5 flex items-start gap-2.5 type-body-sm text-[var(--foreground)]/90"
-                >
-                  <Icon name="verified" size="sm" tone="primary" className="mt-0.5 shrink-0" />
-                  <span>{note}</span>
-                </li>
-              ))}
-            </ul>
-
-            <div className="pt-2">
-              <Link
-                href={current.href}
-                className="inline-flex items-center gap-2 h-11 px-5 rounded-xl [background:var(--btn-primary-gradient)] text-[var(--text-on-primary)] text-sm font-semibold shadow-md hover:opacity-95 transition-opacity"
-              >
-                <span>{ui.openStudio}</span>
-                <Icon name="open_in_new" size="xs" />
-              </Link>
-            </div>
+            {notes}
+            <div className="pt-2">{openLink(current.href, t('stage.openStudio'))}</div>
           </div>
         </div>
       )}

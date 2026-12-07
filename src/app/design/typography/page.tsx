@@ -407,7 +407,7 @@ export default function TypographySpecimenPage() {
       {/* Prose */}
       <section>
         <SectionTitle kicker="Reading" title="Prose and measure">
-          Long-form text goes inside Prose, which sets the reading size, caps the line at about 68 characters (60 in
+          Long-form text goes inside Prose, which sets the reading size, caps the line at about 66 characters (52 ch)aracters (60 in
           Arabic) and spaces the blocks.
         </SectionTitle>
         <div lang={script} dir={dir} className="surface-panel rounded-3xl p-6 md:p-10">

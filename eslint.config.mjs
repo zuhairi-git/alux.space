@@ -50,6 +50,15 @@ const eslintConfig = [
       "design-system/no-arbitrary-type": "off",
     },
   },
+  {
+    // The device kit and the apps rebuilt on it set type through the platform
+    // roles in kit/device.css (dt-*). A hand-picked size here is an error
+    // again; the remaining apps join this list as they move to the kit.
+    files: ["src/app/mobile/kit/**/*.{ts,tsx}", "src/app/mobile/workflow/**/*.{ts,tsx}"],
+    rules: {
+      "design-system/no-arbitrary-type": "error",
+    },
+  },
 ];
 
 export default eslintConfig;

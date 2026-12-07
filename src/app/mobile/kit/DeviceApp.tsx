@@ -1,0 +1,187 @@
+'use client';
+
+import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
+import { MotionConfig } from 'framer-motion';
+import { resolveFontAwesomeName } from '@/components/ui/Icon';
+import { useDeviceScheme, type DeviceScheme } from './state';
+
+export type DeviceOS = 'ios' | 'android';
+
+/**
+ * Where the app is being shown, which decides where its safe areas come from:
+ * `frame` inside the studio's drawn hardware, `embed` inside a case-study
+ * stage, `phone` full-screen on the visitor's own device.
+ */
+export type DevicePresentation = 'frame' | 'embed' | 'phone';
+
+/** Set by the Device Studio around whatever app it is showing. */
+export const DevicePresentationContext = createContext<DevicePresentation>('frame');
+
+/** One accent, with the fill it becomes on a button and the text that sits on that fill. */
+export interface DeviceAccent {
+  accent: string;
+  fill: string;
+  onFill: string;
+}
+
+/** An app's own palette: one accent per platform and scheme (§5.4). */
+export type DevicePalette = Record<DeviceOS, Record<DeviceScheme, DeviceAccent>>;
+
+interface DeviceContextValue {
+  os: DeviceOS;
+  scheme: DeviceScheme;
+  setScheme: (scheme: DeviceScheme) => void;
+  presentation: DevicePresentation;
+  /** Whether the current screen has scrolled under the header. */
+  scrolled: boolean;
+  setScrolled: (scrolled: boolean) => void;
+  /** Where sheets are mounted: above the app's content, inside the frame. */
+  sheetHost: HTMLElement | null;
+  /** Sheets report themselves so the content behind them can be made inert. */
+  registerSheet: () => () => void;
+}
+
+const DeviceContext = createContext<DeviceContextValue | null>(null);
+
+export function useDevice(): DeviceContextValue {
+  const value = useContext(DeviceContext);
+  if (!value) throw new Error('useDevice must be used inside <DeviceApp>');
+  return value;
+}
+
+interface DeviceAppProps {
+  app: string;
+  os: DeviceOS;
+  palette: DevicePalette;
+  children: React.ReactNode;
+}
+
+/**
+ * The root of a prototype app. Sets the platform, the scheme and the app's
+ * accent, and gives sheets a place to mount inside the frame.
+ */
+export function DeviceApp({ app, os, palette, children }: DeviceAppProps) {
+  const presentation = useContext(DevicePresentationContext);
+  const [scheme, setScheme] = useDeviceScheme();
+  const [scrolled, setScrolled] = useState(false);
+  const [sheetHost, setSheetHost] = useState<HTMLElement | null>(null);
+  const [openSheets, setOpenSheets] = useState(0);
+
+  const registerSheet = useCallback(() => {
+    setOpenSheets((n) => n + 1);
+    return () => setOpenSheets((n) => Math.max(0, n - 1));
+  }, []);
+
+  const value = useMemo<DeviceContextValue>(
+    () => ({ os, scheme, setScheme, presentation, scrolled, setScrolled, sheetHost, registerSheet }),
+    [os, scheme, setScheme, presentation, scrolled, sheetHost, registerSheet]
+  );
+
+  const accent = palette[os][scheme];
+  const style = {
+    '--d-accent': accent.accent,
+    '--d-accent-fill': accent.fill,
+    '--d-on-accent': accent.onFill,
+  } as React.CSSProperties;
+
+  return (
+    <DeviceContext.Provider value={value}>
+      {/* Honours the visitor's reduced-motion setting for every animation in the app. */}
+      <MotionConfig reducedMotion="user">
+        <div
+          className="device"
+          data-app={app}
+          data-os={os}
+          data-scheme={scheme}
+          data-presentation={presentation}
+          style={style}
+        >
+          <div className="dk-content" inert={openSheets > 0}>
+            {children}
+          </div>
+          <div className="dk-sheet-host" ref={setSheetHost} />
+        </div>
+      </MotionConfig>
+    </DeviceContext.Provider>
+  );
+}
+
+/**
+ * The scrolling body of one screen. It clears the header and the tab bar, and
+ * tells the header when content has scrolled under it.
+ */
+export function DeviceScreen({
+  children,
+  fixed = false,
+  className = '',
+}: {
+  children: React.ReactNode;
+  /** The screen arranges its own scrolling (a chat with a composer). */
+  fixed?: boolean;
+  className?: string;
+}) {
+  const { setScrolled } = useDevice();
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    setScrolled(false);
+    const node = ref.current;
+    if (!node || fixed) return;
+    const onScroll = () => setScrolled(node.scrollTop > 6);
+    node.addEventListener('scroll', onScroll, { passive: true });
+    return () => node.removeEventListener('scroll', onScroll);
+  }, [fixed, setScrolled]);
+
+  return (
+    <div ref={ref} className={`dk-screen ${className}`.trim()} data-fixed={fixed || undefined}>
+      {children}
+    </div>
+  );
+}
+
+/**
+ * An icon inside a device. The size is the glyph's box in px and follows the
+ * text it sits beside: 16 with footnotes, 20 with body, 24 standalone.
+ * Always decorative; the control that holds it carries the label.
+ */
+export function Glyph({ name, size = 20, className = '' }: { name: string; size?: number; className?: string }) {
+  return (
+    <span
+      className={`icon-glyph fa-duotone fa-thin fa-${resolveFontAwesomeName(name)} ${className}`.trim()}
+      style={{ fontSize: size, inlineSize: size, blockSize: size }}
+      aria-hidden="true"
+    />
+  );
+}
+
+/** A small trend line. Takes its colour from the text colour around it. */
+export function Spark({
+  data,
+  width = 80,
+  height = 28,
+  className = '',
+}: {
+  data: number[];
+  width?: number;
+  height?: number;
+  className?: string;
+}) {
+  const min = Math.min(...data);
+  const range = Math.max(...data) - min || 1;
+  const points = data
+    .map((v, i) => `${(i / (data.length - 1)) * width},${height - 2 - ((v - min) / range) * (height - 4)}`)
+    .join(' ');
+  return (
+    <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} className={className} aria-hidden="true">
+      <polygon points={`0,${height} ${points} ${width},${height}`} fill="currentColor" opacity="0.12" />
+      <polyline
+        points={points}
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.75"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}

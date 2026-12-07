@@ -1,32 +1,17 @@
 'use client';
 
-import React, { useState, useEffect, useRef } from 'react';
-import { motion, AnimatePresence, useInView, useMotionValue, useTransform, animate } from 'framer-motion';
+import React, { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { durationSeconds, delaySeconds, stagger, transition as t, getButtonClassName } from '@/design-system';
 import { usePathname } from 'next/navigation';
 import { useLanguage } from '@/context/LanguageContext';
 import Navigation from '@/components/Navigation';
 import CaseStudyHero from './CaseStudyHero';
 import CaseStudySection, { CaseStudyItem } from './CaseStudySection';
-import CaseStudyProgress from './CaseStudyProgress';
+import ChapterRail from './ChapterRail';
+import MetricBlock from './MetricBlock';
 import InteractivePrototypeStage from './InteractivePrototypeStage';
 import Icon from '@/components/ui/Icon';
-
-// Animated counter component for live metrics feel
-function AnimatedCounter({ target, suffix = '', prefix = '' }: { target: number; suffix?: string; prefix?: string }) {
-    const ref = useRef<HTMLSpanElement>(null);
-    const isInView = useInView(ref, { once: true, margin: '-50px' });
-    const count = useMotionValue(0);
-    const rounded = useTransform(count, (v) => `${prefix}${Math.round(v)}${suffix}`);
-
-    useEffect(() => {
-        if (isInView) {
-            animate(count, target, { duration: durationSeconds.cinematic, ease: [0.22, 1, 0.36, 1] });
-        }
-    }, [isInView, count, target]);
-
-    return <motion.span ref={ref}>{rounded}</motion.span>;
-}
 
 // Pulse dot for live indicators
 function PulseDot({ color = 'bg-[var(--primary)]' }: { color?: string }) {
@@ -309,9 +294,9 @@ export default function MarketIntelligenceClient() {
                 </div>
 
                 <Navigation />
-                <CaseStudyProgress />
+                <ChapterRail />
 
-                <main className="pt-24 pb-16 relative z-10">
+                <main className="pt-10 md:pt-24 pb-16 relative z-10">
                     <div className="max-w-6xl mx-auto px-6">
                         <CaseStudyHero
                             title={content.title}
@@ -778,39 +763,20 @@ export default function MarketIntelligenceClient() {
                         {/* ═══ SECTION 6: IMPLEMENTATION PLAN — LIVE METRICS ═══ */}
                         <CaseStudySection title={content.impactTab} number={6} accent="primary">
                             <CaseStudyItem>
-                                <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
+                                {/* Targets for the launch plan, not results: each one says so. */}
+                                <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
                                     {[
                                         { text: content.captureMetric, value: 78 },
                                         { text: content.trustMetric, value: 92 },
                                         { text: content.engagementMetric, value: 65 },
                                         { text: content.retentionMetric, value: 85 },
-                                    ].map((metric, index) => (
-                                        <motion.div
-                                            key={index}
-                                            initial={{ opacity: 0, y: 12, scale: 0.98 }}
-                                            whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                                            viewport={{ once: true }}
-                                            transition={{ type: 'spring', stiffness: 300, damping: 26, mass: 0.8, delay: index * 0.05 }}
-                                            whileHover={{ y: -3, scale: 1.01, transition: { type: 'spring', stiffness: 400, damping: 22 } }}
-                                            className="group relative p-6 rounded-2xl border overflow-hidden transition-all duration-300 bg-[var(--card-from-bg)] border-[var(--card-border)] hover:border-[var(--primary)]/30 hover:shadow-lg"
-                                        >
-                                            <div className="absolute top-0 start-0 end-0 h-[2px] bg-gradient-to-r from-[var(--primary)] to-[var(--gradient-mid)] opacity-0 group-hover:opacity-100 transition-opacity" />
-                                            <p className="font-semibold mb-4 text-sm text-[var(--foreground)]/80">{metric.text}</p>
-
-                                            {/* Animated progress bar */}
-                                            <div className="h-1.5 rounded-full overflow-hidden bg-[var(--card-border)]">
-                                                <motion.div
-                                                    className="h-full rounded-full bg-[var(--primary)]"
-                                                    initial={{ width: '0%' }}
-                                                    whileInView={{ width: `${metric.value}%` }}
-                                                    viewport={{ once: true }}
-                                                    transition={{ type: "spring", stiffness: 60, damping: 18, mass: 1, delay: delaySeconds.md + index * stagger.relaxed }}
-                                                />
-                                            </div>
-                                            <div className="mt-2 text-end text-xs font-medium tabular-nums text-[var(--muted-foreground)]">
-                                                <AnimatedCounter target={metric.value} suffix="%" />
-                                            </div>
-                                        </motion.div>
+                                    ].map((metric) => (
+                                        <MetricBlock
+                                            key={metric.text}
+                                            value={`${metric.value}%`}
+                                            label={metric.text}
+                                            source="illustrative"
+                                        />
                                     ))}
                                 </div>
                             </CaseStudyItem>

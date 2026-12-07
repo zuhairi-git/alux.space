@@ -14,10 +14,13 @@ import { useGlobalAudio } from '@/context/AudioPlayerContext';
 import { triggerCommandMenu } from '@/components/ui/CommandMenu';
 import { localizePath } from '@/i18n';
 import { HOME_COPY } from '@/data/homeCopy';
+import { leadPost, postCopy, posts } from '@/content/blog';
+import { topicLabel } from '@/content/blog/topics';
+import { audioLibrary, getAudioBySlug } from '@/content/audio';
+import { readingTimeLabel } from '@/utils/readingTime';
 import { useAnalyticsTracking } from '../../../seo/AnalyticsProvider';
 
 const LINKEDIN_URL = 'https://www.linkedin.com/in/ali-zuhairi/';
-const FEATURED_AUDIO_SRC = '/audio/blog/Sharpened-by-the-Machine_ AI-and-Human-Development.mp3';
 
 const TESTIMONIALS_BY_LOCALE = {
   en: [
@@ -82,26 +85,36 @@ export default function HomeModern() {
   const activeEcosystem =
     copy.flagships.find((item) => item.id === activeEcosystemId) ?? copy.flagships[0];
 
-  const isFeaturedTrackPlaying =
-    currentTrack?.id === 'sharpened-by-machine' && isPlaying;
+  // The article that leads the blog also leads here, with its narration when it
+  // has one; otherwise the audio card falls back to a featured audio item.
+  const featuredPost = leadPost(posts);
+  const featuredCopy = featuredPost ? postCopy(featuredPost, locale) : null;
+  const narration = featuredPost?.audio ? getAudioBySlug(featuredPost.audio) : null;
+  const featuredAudio = narration ?? audioLibrary.find((audio) => audio.featured) ?? audioLibrary[0];
+  // A narration plays under the post's id, so Home, the blog index and the
+  // article all show the same playing state.
+  const featuredTrackId = narration && featuredPost ? featuredPost.slug : featuredAudio.id;
+  const featuredAudioTitle = narration && featuredCopy ? featuredCopy.title : featuredAudio.title;
+
+  const isFeaturedTrackPlaying = currentTrack?.id === featuredTrackId && isPlaying;
 
   const handleFeaturedAudioToggle = () => {
     playTrack({
-      id: 'sharpened-by-machine',
-      title: 'Sharpened by the Machine: AI & Human Development',
-      subtitle: 'Ali Al-Zuhairi · Audio Essay',
-      src: FEATURED_AUDIO_SRC,
-      slug: 'sharpened-by-machine',
-      durationLabel: copy.featuredAudioDuration,
+      id: featuredTrackId,
+      title: featuredAudioTitle,
+      subtitle: `${featuredAudio.author} · ${t('blog.audioVersion')}`,
+      src: featuredAudio.filePath,
+      slug: featuredAudio.slug,
+      durationLabel: featuredAudio.duration,
     });
-    trackEvent('home_audio_toggle', 'audio', 'sharpened-by-machine');
+    trackEvent('home_audio_toggle', 'audio', featuredAudio.slug);
   };
 
   return (
     <div className="min-h-screen bg-background text-foreground">
       <Navigation />
 
-      <main id="main-content" className="pt-24 md:pt-32 pb-20">
+      <main id="main-content" className="pt-10 md:pt-32 pb-20">
         {/* =========================================================
             00 · EDITORIAL HERO
            ========================================================= */}
@@ -152,7 +165,7 @@ export default function HomeModern() {
                   size="lg"
                   onClick={triggerCommandMenu}
                   leftIcon={<Icon name="search" size="sm" />}
-                  className="rounded-xl border border-[var(--border-subtle)] hidden sm:inline-flex"
+                  className="rounded-xl border border-[var(--border-subtle)] max-sm:hidden"
                 >
                   <span className="font-mono-tabular type-micro text-[var(--muted-foreground)]">⌘K</span>
                 </Button>
@@ -164,7 +177,7 @@ export default function HomeModern() {
               <div className="relative mx-auto max-w-sm lg:max-w-none surface-panel rounded-3xl p-4 sm:p-5">
                 <div className="relative aspect-[4/4.3] w-full overflow-hidden rounded-2xl bg-[var(--surface-2)]">
                   <Image
-                    src="/images/me/ali.png"
+                    src="/images/me/ali.webp"
                     alt="Ali Al-Zuhairi"
                     fill
                     priority
@@ -560,7 +573,7 @@ export default function HomeModern() {
         </section>
 
         {/* =========================================================
-            04 · WRITING & AUDIO STUDIO
+            04 · ARTICLES & PODCAST
            ========================================================= */}
         <section id="podcast" className="container mx-auto px-4 max-w-6xl py-16 md:py-24">
           <div className="max-w-2xl space-y-2 mb-10">
@@ -571,37 +584,42 @@ export default function HomeModern() {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-            {/* Featured Essay Card */}
-            <div className="lg:col-span-7 surface-panel rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
-              <div className="space-y-3">
-                <span className="type-micro text-[var(--primary)]">{copy.featuredEssayBadge}</span>
-                <h3 className="type-h3">
-                  {copy.featuredEssayTitle}
-                </h3>
-                <p className="type-body text-[var(--muted-foreground)] measure-reading">
-                  {copy.featuredEssayDesc}
-                </p>
-                <div className="type-micro nums-tabular text-[var(--muted-foreground)] pt-1">
-                  {copy.featuredEssayMeta}
+            {/* Featured article */}
+            {featuredPost && featuredCopy && (
+              <div className="lg:col-span-7 surface-panel rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+                <div className="space-y-3">
+                  <span className="type-micro nums-tabular text-[var(--primary)]">
+                    {copy.featuredArticleBadge} · {readingTimeLabel(t, featuredPost.readingMinutes)}
+                  </span>
+                  <h3 className="type-h3">{featuredCopy.title}</h3>
+                  <p className="type-body text-[var(--muted-foreground)] measure-reading">
+                    {featuredCopy.description}
+                  </p>
+                  <div className="type-micro text-[var(--muted-foreground)] pt-1">
+                    {featuredPost.tags
+                      .slice(0, 3)
+                      .map((tag) => topicLabel(tag, locale))
+                      .join(' · ')}
+                  </div>
+                </div>
+
+                <div className="pt-6 mt-6 border-t border-[var(--border-subtle)] flex flex-wrap items-center justify-between gap-3">
+                  <Link
+                    href={localizePath(`/blog/${featuredPost.slug}`, locale)}
+                    className="inline-flex items-center gap-2 max-md:min-h-11 type-body-sm font-semibold text-[var(--primary)] hover:underline"
+                  >
+                    <span>{copy.featuredArticleCta}</span>
+                    <Icon name="arrow_forward" size="xs" className="rtl-mirror" />
+                  </Link>
+                  <Link
+                    href={localizePath('/blog', locale)}
+                    className="inline-flex items-center max-md:min-h-11 type-micro font-semibold text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
+                  >
+                    {copy.allArticlesCta}
+                  </Link>
                 </div>
               </div>
-
-              <div className="pt-6 mt-6 border-t border-[var(--border-subtle)] flex flex-wrap items-center justify-between gap-3">
-                <Link
-                  href={localizePath('/blog/sharpened-by-machine', locale)}
-                  className="inline-flex items-center gap-2 type-body-sm font-semibold text-[var(--primary)] hover:underline"
-                >
-                  <span>{copy.featuredEssayCta}</span>
-                  <Icon name="arrow_forward" size="xs" className="rtl-mirror" />
-                </Link>
-                <Link
-                  href={localizePath('/blog', locale)}
-                  className="type-micro font-semibold text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
-                >
-                  {copy.allEssaysCta}
-                </Link>
-              </div>
-            </div>
+            )}
 
             {/* Single Focal Cosmic Audio Card */}
             <div className="lg:col-span-5 rounded-3xl p-6 sm:p-8 [background:var(--gradient-cosmic)] text-[var(--text-on-cosmic)] shadow-xl flex flex-col justify-between">
@@ -611,12 +629,10 @@ export default function HomeModern() {
                     {copy.featuredAudioBadge}
                   </span>
                   <span className="type-micro nums-tabular text-white/85">
-                    {copy.featuredAudioDuration}
+                    {featuredAudio.duration}
                   </span>
                 </div>
-                <h3 className="type-h3 text-white">
-                  {copy.featuredAudioTitle}
-                </h3>
+                <h3 className="type-h3 text-white">{featuredAudioTitle}</h3>
                 <p className="type-body-sm text-white/85">
                   {copy.featuredAudioDesc}
                 </p>

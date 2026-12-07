@@ -2,14 +2,23 @@
 
 import React, { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import Icon from '@/components/ui/Icon';
+import { isLocale } from '@/i18n';
+import { DevicePresentationContext, type DevicePresentation } from './kit/DeviceApp';
+import { REPLAY_TOUR_EVENT } from './kit/DeviceTour';
+import { currentDeviceQuery, useDeviceScheme } from './kit/state';
 
-export const REPLAY_MOBILE_INTRO_EVENT = 'alux:replay-mobile-intro';
+export const REPLAY_MOBILE_INTRO_EVENT = REPLAY_TOUR_EVENT;
 
 interface AppStudioMeta {
   slug: 'workflow' | 'market-intelligence' | 'jobseeking';
   name: string;
+  /** The product's own name inside the frame, once the app has one (§5.4). */
+  product?: string;
+  /** Built on the device kit: follows light and dark, keeps its state in the address. */
+  kit?: boolean;
+  /** Without the locale; the studio adds the visitor's. */
   caseStudyPath: string;
   desktopAppPath?: string;
   uxNotes: { title: string; detail: string }[];
@@ -19,16 +28,18 @@ const APP_STUDIO_CATALOG: Record<string, AppStudioMeta> = {
   workflow: {
     slug: 'workflow',
     name: 'Workflow Platform',
-    caseStudyPath: '/en/portfolio/workflow',
-    desktopAppPath: '/en/portfolio/workflow/admin',
+    product: 'Lanes',
+    kit: true,
+    caseStudyPath: '/portfolio/workflow',
+    desktopAppPath: '/portfolio/workflow/admin',
     uxNotes: [
       {
         title: 'Actionable Morning Briefing',
         detail: 'Surfaces overdue sprint reviews at the top of the viewport so leaders triage blockers in one tap.',
       },
       {
-        title: 'Liquid Glass vs. M3 Expressive Nav',
-        detail: 'iOS 26 floats a translucent specular capsule; Android 16 anchors a solid tonal M3 bar with stadium pills.',
+        title: 'Two platforms, one set of views',
+        detail: 'Header, tab bar, sheets, lists and controls each have an iOS and an Android build. iOS sets body text at 17 on glass chrome; Android at 16 on tonal surfaces.',
       },
       {
         title: 'Context-Grounded Copilot',
@@ -39,7 +50,7 @@ const APP_STUDIO_CATALOG: Record<string, AppStudioMeta> = {
   'market-intelligence': {
     slug: 'market-intelligence',
     name: 'AI Market Intelligence',
-    caseStudyPath: '/en/portfolio/market-intelligence',
+    caseStudyPath: '/portfolio/market-intelligence',
     uxNotes: [
       {
         title: 'Zero-Hallucination Citation UX',
@@ -58,7 +69,7 @@ const APP_STUDIO_CATALOG: Record<string, AppStudioMeta> = {
   jobseeking: {
     slug: 'jobseeking',
     name: 'Career Coach & Job Seeker',
-    caseStudyPath: '/en/portfolio/jobseeking',
+    caseStudyPath: '/portfolio/jobseeking',
     uxNotes: [
       {
         title: 'Explainable Match Scoring',
@@ -150,6 +161,14 @@ function DeviceHardwareShell({
 
 export default function AluxDeviceStudio({ children }: { children: React.ReactNode }) {
   const pathname = usePathname() || '';
+  const router = useRouter();
+  const [scheme, setScheme] = useDeviceScheme();
+  // The site's language is not in a prototype's address, so the way back to
+  // the case study uses the language the visitor last read the site in.
+  const [locale, setLocale] = useState('en');
+  // The second device's address, fixed when compare opens: after that the two
+  // devices follow each other by message, without reloading.
+  const [siblingSrc, setSiblingSrc] = useState<string | null>(null);
   // The presentation mode is only knowable in the browser (query string and
   // viewport width). Until it is known the prototype is not rendered at all, so
   // the app mounts exactly once, in the right wrapper, instead of mounting in
@@ -157,6 +176,15 @@ export default function AluxDeviceStudio({ children }: { children: React.ReactNo
   const [mode, setMode] = useState<'pending' | 'embed' | 'phone' | 'studio'>('pending');
   const [compareSideBySide, setCompareSideBySide] = useState(false);
   const [showNotes, setShowNotes] = useState(false);
+
+  useEffect(() => {
+    try {
+      const stored = window.localStorage.getItem('locale');
+      if (isLocale(stored)) setLocale(stored);
+    } catch {
+      // Storage unavailable: English.
+    }
+  }, []);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -181,6 +209,30 @@ export default function AluxDeviceStudio({ children }: { children: React.ReactNo
   }, [pathname]);
 
   const siblingHref = `/mobile/${studioMeta.slug}/${siblingPlatform}`;
+  const caseStudyHref = `/${locale}${studioMeta.caseStudyPath}`;
+  const title = studioMeta.product ? `${studioMeta.product} · ${studioMeta.name}` : studioMeta.name;
+
+  // Switching platform keeps the visitor's place: the tab, the scheme and
+  // anything else the app keeps in the address travel with the link.
+  const switchTo = (target: 'ios' | 'android') => (event: React.MouseEvent) => {
+    event.preventDefault();
+    setCompareSideBySide(false);
+    router.push(`/mobile/${studioMeta.slug}/${target}${currentDeviceQuery()}`);
+  };
+
+  const toggleCompare = () => {
+    setCompareSideBySide((on) => {
+      if (!on) {
+        const query = currentDeviceQuery();
+        setSiblingSrc(`${siblingHref}?embed=1${query ? `&${query.slice(1)}` : ''}`);
+      }
+      return !on;
+    });
+  };
+
+  const present = (presentation: DevicePresentation, node: React.ReactNode) => (
+    <DevicePresentationContext.Provider value={presentation}>{node}</DevicePresentationContext.Provider>
+  );
 
   if (mode === 'pending') {
     return <div className="min-h-screen w-full bg-[#07080F]" aria-busy="true" />;
@@ -208,7 +260,7 @@ export default function AluxDeviceStudio({ children }: { children: React.ReactNo
             aria-hidden="true"
           />
         )}
-        {children}
+        {present('embed', children)}
       </div>
     );
   }
@@ -225,7 +277,7 @@ export default function AluxDeviceStudio({ children }: { children: React.ReactNo
       <header className="hidden md:flex items-center justify-between gap-4 px-6 py-3 border-b border-white/10 bg-[#0D101B]/90 backdrop-blur-xl sticky top-0 z-50">
         <div className="flex items-center gap-3">
           <Link
-            href={studioMeta.caseStudyPath}
+            href={caseStudyHref}
             className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-slate-200 transition-colors"
           >
             <Icon name="arrow_back" size="xs" />
@@ -233,10 +285,8 @@ export default function AluxDeviceStudio({ children }: { children: React.ReactNo
           </Link>
           <div className="h-4 w-px bg-white/10" />
           <div>
-            <div className="text-[10px] font-mono-tabular uppercase tracking-widest text-violet-300">
-              Alux Device Studio
-            </div>
-            <div className="text-sm font-bold text-white leading-tight">{studioMeta.name}</div>
+            <div className="type-kicker text-violet-300">Alux Device Studio</div>
+            <div className="type-ui-label text-white">{title}</div>
           </div>
         </div>
 
@@ -245,7 +295,8 @@ export default function AluxDeviceStudio({ children }: { children: React.ReactNo
           <div className="flex items-center p-1 rounded-xl bg-white/5 border border-white/10">
             <Link
               href={`/mobile/${studioMeta.slug}/ios`}
-              onClick={() => setCompareSideBySide(false)}
+              onClick={switchTo('ios')}
+              aria-current={platform === 'ios' && !compareSideBySide ? 'page' : undefined}
               className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
                 platform === 'ios' && !compareSideBySide
                   ? 'bg-violet-600 text-white shadow'
@@ -257,7 +308,8 @@ export default function AluxDeviceStudio({ children }: { children: React.ReactNo
             </Link>
             <Link
               href={`/mobile/${studioMeta.slug}/android`}
-              onClick={() => setCompareSideBySide(false)}
+              onClick={switchTo('android')}
+              aria-current={platform === 'android' && !compareSideBySide ? 'page' : undefined}
               className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
                 platform === 'android' && !compareSideBySide
                   ? 'bg-emerald-600 text-white shadow'
@@ -269,9 +321,35 @@ export default function AluxDeviceStudio({ children }: { children: React.ReactNo
             </Link>
           </div>
 
+          {/* Light and dark for the app in the frame. The studio around it keeps the site's theme. */}
+          {studioMeta.kit && (
+            <div
+              role="radiogroup"
+              aria-label="App appearance"
+              className="flex items-center p-1 rounded-xl bg-white/5 border border-white/10"
+            >
+              {(['light', 'dark'] as const).map((option) => (
+                <button
+                  key={option}
+                  type="button"
+                  role="radio"
+                  aria-checked={scheme === option}
+                  onClick={() => setScheme(option)}
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+                    scheme === option ? 'bg-white/15 text-white shadow' : 'text-slate-300 hover:text-white'
+                  }`}
+                >
+                  <Icon name={option === 'light' ? 'light_mode' : 'dark_mode'} size="xs" />
+                  <span>{option === 'light' ? 'Light' : 'Dark'}</span>
+                </button>
+              ))}
+            </div>
+          )}
+
           <button
             type="button"
-            onClick={() => setCompareSideBySide((v) => !v)}
+            onClick={toggleCompare}
+            aria-pressed={compareSideBySide}
             className={`hidden xl:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold border transition-colors cursor-pointer ${
               compareSideBySide
                 ? 'bg-violet-500/20 border-violet-400 text-violet-200'
@@ -284,7 +362,7 @@ export default function AluxDeviceStudio({ children }: { children: React.ReactNo
 
           {studioMeta.desktopAppPath && (
             <Link
-              href={studioMeta.desktopAppPath}
+              href={`/${locale}${studioMeta.desktopAppPath}`}
               className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-slate-200 transition-colors"
             >
               <Icon name="laptop_windows" size="xs" />
@@ -298,6 +376,7 @@ export default function AluxDeviceStudio({ children }: { children: React.ReactNo
           <button
             type="button"
             onClick={() => setShowNotes((v) => !v)}
+            aria-pressed={showNotes}
             className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition-colors cursor-pointer ${
               showNotes
                 ? 'bg-amber-500/20 border-amber-400/50 text-amber-200'
@@ -321,7 +400,29 @@ export default function AluxDeviceStudio({ children }: { children: React.ReactNo
       {/* Real Phone View (< 768px): Pure 100dvh Native Edge-to-Edge Experience */}
       {mode === 'phone' && (
         <div className="mobile-frame w-full h-[100dvh] overflow-hidden relative bg-background text-foreground">
-          {children}
+          {present('phone', children)}
+          {/* The way out, and the other platform: compare mode's equivalent on a phone (§7). */}
+          <nav
+            aria-label="Device Studio"
+            className="fixed left-1/2 -translate-x-1/2 z-[70] flex items-center gap-1 p-1 rounded-full bg-black/75 text-white border border-white/15 backdrop-blur-md shadow-lg"
+            style={{ top: 'calc(env(safe-area-inset-top, 0px) + 4px)' }}
+          >
+            <Link
+              href={caseStudyHref}
+              className="inline-flex items-center gap-1.5 min-h-9 px-3 rounded-full type-ui-meta font-semibold whitespace-nowrap hover:bg-white/10"
+            >
+              <Icon name="arrow_back" size="xs" />
+              <span>Case study</span>
+            </Link>
+            <Link
+              href={siblingHref}
+              onClick={switchTo(siblingPlatform)}
+              className="inline-flex items-center gap-1.5 min-h-9 px-3 rounded-full type-ui-meta font-semibold bg-white/15 hover:bg-white/25"
+            >
+              <Icon name={siblingPlatform} size="xs" />
+              <span>{siblingPlatform === 'ios' ? 'iOS' : 'Android'}</span>
+            </Link>
+          </nav>
         </div>
       )}
 
@@ -335,7 +436,7 @@ export default function AluxDeviceStudio({ children }: { children: React.ReactNo
               {platform === 'ios' ? 'iPhone 17 Pro · iOS 26 Liquid Glass' : 'Pixel 10 Pro · Android 16 M3 Expressive'}
             </span>
           )}
-          <DeviceHardwareShell platform={platform}>{children}</DeviceHardwareShell>
+          <DeviceHardwareShell platform={platform}>{present('frame', children)}</DeviceHardwareShell>
         </div>
 
         {/* Optional Live Sibling OS Comparison Device */}
@@ -348,8 +449,9 @@ export default function AluxDeviceStudio({ children }: { children: React.ReactNo
             </span>
             <DeviceHardwareShell platform={siblingPlatform}>
               <iframe
-                src={`${siblingHref}?embed=1`}
-                title={`${studioMeta.name} (${siblingPlatform})`}
+                src={siblingSrc ?? `${siblingHref}?embed=1`}
+                title={`${title} (${siblingPlatform})`}
+                data-device-sync
                 className="w-full h-full border-0"
               />
             </DeviceHardwareShell>
@@ -360,9 +462,7 @@ export default function AluxDeviceStudio({ children }: { children: React.ReactNo
         {showNotes && (
           <aside className="w-80 shrink-0 rounded-3xl bg-[#111524] border border-white/12 p-6 space-y-4 self-center shadow-2xl">
             <div className="flex items-center justify-between">
-              <span className="text-[11px] font-mono-tabular uppercase tracking-widest text-violet-300">
-                Design Rationale
-              </span>
+              <span className="type-kicker text-violet-300">Design Rationale</span>
               <button
                 type="button"
                 onClick={() => setShowNotes(false)}
@@ -372,7 +472,7 @@ export default function AluxDeviceStudio({ children }: { children: React.ReactNo
                 <Icon name="close" size="xs" />
               </button>
             </div>
-            <h2 className="text-lg font-bold text-white">{studioMeta.name}</h2>
+            <h2 className="type-ui-title text-white">{title}</h2>
             <div className="space-y-3">
               {studioMeta.uxNotes.map((note, idx) => (
                 <div

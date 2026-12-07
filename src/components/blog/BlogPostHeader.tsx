@@ -9,6 +9,7 @@ import { useTranslations } from '@/hooks/useTranslations';
 import { useGlobalAudio } from '@/context/AudioPlayerContext';
 import { localizePath } from '@/i18n';
 import { formatDate, toISOString } from '@/utils/dateUtils';
+import { topicLabel } from '@/content/blog/topics';
 
 interface BlogPostHeaderProps {
   title: string;
@@ -18,6 +19,8 @@ interface BlogPostHeaderProps {
   author: string;
   tags: string[];
   image: string;
+  /** Credit line for the cover image. */
+  imageCredit?: string;
   slug?: string;
   /** The audio item that narrates this post, when there is one. */
   narration?: { src: string; duration?: string; slug: string };
@@ -31,6 +34,7 @@ export default function BlogPostHeader({
   author,
   tags,
   image,
+  imageCredit,
   slug,
   narration,
 }: BlogPostHeaderProps) {
@@ -43,64 +47,59 @@ export default function BlogPostHeader({
   const isThisAudioPlaying = Boolean(slug && currentTrack?.id === slug && isPlaying);
 
   return (
-    <header className="mb-10 space-y-6" role="banner">
+    <header className="mb-10 space-y-6">
       <nav aria-label={t('blog.aria.breadcrumb')}>
         <Link
           href={localizePath('/blog', locale)}
-          className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-[var(--muted-foreground)] hover:text-[var(--primary)] transition-colors"
+          className="inline-flex items-center gap-2 max-md:min-h-11 type-ui-label text-[var(--muted-foreground)] hover:text-[var(--primary)] transition-colors"
         >
           <Icon name="arrow_back" size="xs" className="rtl-mirror" />
           <span>{t('blog.back')}</span>
         </Link>
       </nav>
 
-      <div className="flex flex-wrap gap-2" role="list" aria-label={t('blog.aria.tags')}>
+      <ul className="flex flex-wrap gap-2" aria-label={t('blog.aria.tags')}>
         {tags.slice(0, 5).map((tag) => (
-          <span
+          <li
             key={tag}
-            role="listitem"
-            className="text-xs font-medium px-3 py-1 rounded-full bg-[var(--primary)]/10 text-[var(--primary)]"
+            className="type-micro px-3 py-1 rounded-full bg-[var(--primary)]/10 text-[var(--primary)]"
           >
-            {tag}
-          </span>
+            {topicLabel(tag, locale)}
+          </li>
         ))}
-      </div>
+      </ul>
 
-      <h1
-        id="blog-title"
-        tabIndex={-1}
-        className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-[1.12] text-[var(--foreground)]"
-      >
+      <h1 id="blog-title" tabIndex={-1} className="type-h1 text-[var(--foreground)] focus:outline-none">
         {title}
       </h1>
 
-      <p className="text-lg sm:text-xl text-[var(--muted-foreground)] leading-relaxed" role="doc-subtitle">
+      <p className="type-lead measure-reading text-[var(--muted-foreground)]" role="doc-subtitle">
         {description}
       </p>
 
       {/* Author, Date, Read Time & Persistent Audio Handoff */}
       <div className="surface-panel rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div className="flex flex-wrap items-center gap-4 text-xs sm:text-sm text-[var(--muted-foreground)]">
+        <div className="flex flex-wrap items-center gap-4 type-ui-label text-[var(--muted-foreground)]">
           <div className="flex items-center gap-2.5">
             <div className="relative w-9 h-9 rounded-full overflow-hidden border border-[var(--border-subtle)]">
               <Image
-                src="/images/me/ali.png"
+                src="/images/me/ali-160.webp"
                 alt={`${t('blog.aria.authorPhoto')} ${author}`}
                 fill
                 sizes="36px"
                 className="object-cover"
               />
             </div>
-            <span className="font-semibold text-[var(--foreground)]" role="doc-author">
+            <span className="font-semibold text-[var(--foreground)]">
               {author}
             </span>
           </div>
-          <span className="inline-flex items-center gap-1.5">
+          <span className="inline-flex items-center gap-1.5 nums-tabular">
             <Icon name="calendar_today" size="xs" tone="primary" />
             <time dateTime={isoDate}>{displayDate}</time>
           </span>
           {readTime && (
-            <span className="inline-flex items-center gap-1.5 font-mono-tabular">
+            <span className="inline-flex items-center gap-1.5 nums-tabular">
               <Icon name="schedule" size="xs" tone="primary" />
               <span>{readTime}</span>
             </span>
@@ -115,7 +114,7 @@ export default function BlogPostHeader({
               playTrack({
                 id: slug,
                 title,
-                subtitle: `${author} · ${t('blog.audioEssay')}`,
+                subtitle: `${author} · ${t('blog.audioVersion')}`,
                 src: narration.src,
                 slug: narration.slug,
                 durationLabel: narration.duration,
@@ -125,23 +124,28 @@ export default function BlogPostHeader({
             className="rounded-xl shrink-0"
           >
             <span>{isThisAudioPlaying ? t('blog.pauseNarration') : t('blog.listenNarration')}</span>
-            <span className="font-mono-tabular type-micro opacity-80">{narration.duration}</span>
+            <span className="type-ui-data opacity-80">{narration.duration}</span>
           </Button>
         )}
       </div>
 
       {/* Cover Image */}
       {image && (
-        <div className="relative aspect-[16/9] w-full rounded-3xl overflow-hidden border border-[var(--border-subtle)] bg-[var(--surface-2)] shadow-lg">
-          <Image
-            src={image}
-            alt={`${t('blog.aria.featuredImageFor')} ${title}`}
-            fill
-            priority
-            sizes="(max-width: 1024px) 100vw, 860px"
-            className="object-cover"
-          />
-        </div>
+        <figure className="space-y-2">
+          <div className="relative aspect-[16/9] w-full rounded-3xl max-sm:rounded-2xl overflow-hidden border border-[var(--border-subtle)] bg-[var(--surface-2)]">
+            <Image
+              src={image}
+              alt={`${t('blog.aria.featuredImageFor')} ${title}`}
+              fill
+              priority
+              sizes="(max-width: 1024px) 100vw, 860px"
+              className="object-cover"
+            />
+          </div>
+          {imageCredit && (
+            <figcaption className="type-caption text-[var(--muted-foreground)]">{imageCredit}</figcaption>
+          )}
+        </figure>
       )}
     </header>
   );

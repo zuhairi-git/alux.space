@@ -3,11 +3,12 @@
 import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { motion } from 'framer-motion';
 import { Button, Icon } from '@/design-system';
-import Badge from '@/components/ui/Badge';
 import { useLanguage } from '@/context/LanguageContext';
+import { useTranslations } from '@/hooks/useTranslations';
 import { localizePath } from '@/i18n';
+import ProjectCover from './ProjectCover';
+import { useProject } from './ProjectScope';
 
 interface HeroAction {
   label: string;
@@ -20,12 +21,20 @@ interface HeroAction {
 interface CaseStudyHeroProps {
   title: string;
   subtitle: string;
+  /** Photograph used only when the hero is rendered outside a ProjectScope. */
   image: string;
   tags?: string[];
   actions?: HeroAction[];
   meta?: { label: string; value: string; icon: string }[];
 }
 
+/**
+ * CaseStudyHero — the opening of a case study.
+ *
+ * The title sits on a plain surface, in the theme's own text colour, beside
+ * the project's generated cover. Nothing is set over a photograph, so the
+ * title has the same contrast in every theme (strategy §4.5).
+ */
 export default function CaseStudyHero({
   title,
   subtitle,
@@ -35,72 +44,48 @@ export default function CaseStudyHero({
   meta = [],
 }: CaseStudyHeroProps) {
   const { locale } = useLanguage();
-
-  const backLabel =
-    locale === 'fi'
-      ? 'Takaisin portfolioon'
-      : locale === 'ar'
-      ? 'العودة إلى معرض الأعمال'
-      : 'Back to Selected Works';
+  const { t } = useTranslations(locale);
+  const project = useProject();
 
   return (
     <header className="mb-14 space-y-8">
       {/* Breadcrumb Back Link */}
-      <nav aria-label="Portfolio breadcrumb">
+      <nav aria-label={t('caseStudy.back')}>
         <Link
           href={localizePath('/portfolio', locale)}
-          className="inline-flex items-center gap-2 max-md:min-h-11 type-body-sm font-semibold text-[var(--muted-foreground)] hover:text-[var(--primary)] transition-colors"
+          className="inline-flex items-center gap-2 max-md:min-h-11 type-ui-label text-[var(--muted-foreground)] hover:text-[var(--project-accent)] transition-colors"
         >
           <Icon name="arrow_back" size="xs" className="rtl-mirror" />
-          <span>{backLabel}</span>
+          <span>{t('caseStudy.back')}</span>
         </Link>
       </nav>
 
-      {/* Editorial Brief Hero Split / Frame */}
-      <motion.div
-        initial={{ opacity: 0, y: 14 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-        className="relative min-h-[420px] sm:min-h-[460px] overflow-hidden rounded-3xl border border-[var(--border-strong)] shadow-xl flex items-end"
-      >
-        <Image
-          src={image}
-          alt={title}
-          fill
-          priority
-          sizes="(max-width: 1280px) 100vw, 1152px"
-          className="object-cover"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/55 to-black/15" />
-
-        <div className="relative z-10 w-full p-6 sm:p-10 lg:p-12 space-y-4">
+      <div className="surface-panel rounded-3xl max-sm:rounded-2xl overflow-hidden border-[var(--border-strong)] grid grid-cols-1 lg:grid-cols-12">
+        <div className="order-2 lg:order-1 lg:col-span-7 p-6 sm:p-10 lg:p-12 space-y-4 self-center">
           {tags && tags.length > 0 && (
-            <div className="flex flex-wrap gap-2">
-              {tags.map((tag, i) => (
-                <Badge key={i} variant="glass">
+            <ul className="flex flex-wrap gap-2">
+              {tags.map((tag) => (
+                <li
+                  key={tag}
+                  className="type-micro px-2.5 py-1 rounded-full bg-[var(--project-tint)] text-[var(--project-accent)]"
+                >
                   {tag}
-                </Badge>
+                </li>
               ))}
-            </div>
+            </ul>
           )}
 
-          <h1 className="type-h1 project-title text-white max-w-4xl">
-            {title}
-          </h1>
+          <h1 className="type-h1 project-title text-[var(--foreground)]">{title}</h1>
 
-          <p className="type-lead text-white/85 measure-reading">
-            {subtitle}
-          </p>
+          <p className="type-lead measure-lead text-[var(--muted-foreground)]">{subtitle}</p>
 
           {actions.length > 0 && (
             <div className="pt-2 flex flex-wrap gap-3">
               {actions.map((action, i) => {
                 const variant =
-                  action.variant === 'cosmic' || action.variant === 'prototype'
-                    ? ('cosmic' as const)
-                    : action.variant === 'secondary'
-                    ? ('overlay' as const)
-                    : ('glass' as const);
+                  action.variant === 'cosmic' || action.variant === 'prototype' || action.variant === 'primary'
+                    ? ('primary' as const)
+                    : ('secondary' as const);
                 const icon = <Icon name={action.icon} size="sm" />;
 
                 if (action.href) {
@@ -114,12 +99,7 @@ export default function CaseStudyHero({
                     );
                   }
                   return (
-                    <a
-                      key={i}
-                      href={action.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
+                    <a key={i} href={action.href} target="_blank" rel="noopener noreferrer">
                       <Button variant={variant} leftIcon={icon} className="rounded-xl">
                         {action.label}
                       </Button>
@@ -142,29 +122,47 @@ export default function CaseStudyHero({
             </div>
           )}
         </div>
-      </motion.div>
+
+        <div className="order-1 lg:order-2 lg:col-span-5 relative aspect-[16/9] lg:aspect-auto lg:min-h-80">
+          {project ? (
+            <ProjectCover slug={project} className="absolute inset-0" />
+          ) : (
+            <Image
+              src={image}
+              alt=""
+              fill
+              priority
+              sizes="(max-width: 1024px) 100vw, 480px"
+              className="object-cover"
+            />
+          )}
+        </div>
+      </div>
 
       {/* Executive Metadata Strip */}
       {meta.length > 0 && (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+        <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
           {meta.map((item, i) => (
-            <div
-              key={i}
-              className="surface-panel rounded-2xl p-4 flex items-start gap-3"
-            >
+            <div key={i} className="surface-panel rounded-2xl p-4 flex items-start gap-3">
               <span className="h-9 w-9 rounded-xl bg-[var(--project-tint)] text-[var(--project-accent)] flex items-center justify-center shrink-0">
                 <Icon name={item.icon} size="sm" />
               </span>
               <div className="min-w-0">
-                <span className="type-micro block text-[var(--muted-foreground)]">{item.label}</span>
-                <p className="type-body-sm font-semibold text-[var(--foreground)] mt-0.5 leading-snug">
+                <dt className="type-micro text-[var(--muted-foreground)]">{item.label}</dt>
+                <dd className="type-body-sm font-semibold text-[var(--foreground)] mt-0.5">
                   {item.value}
-                </p>
+                </dd>
               </div>
             </div>
           ))}
-        </div>
+        </dl>
       )}
+
+      {/* Until each figure has a confirmed source (decision D2), the study says so once, up front. */}
+      <p className="flex items-start gap-2 type-caption text-[var(--muted-foreground)]">
+        <Icon name="info" size="xs" className="mt-0.5 shrink-0" />
+        <span>{t('caseStudy.figuresNote')}</span>
+      </p>
     </header>
   );
 }
