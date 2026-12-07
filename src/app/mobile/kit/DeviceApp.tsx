@@ -1,9 +1,15 @@
 'use client';
 
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
-import { MotionConfig } from 'framer-motion';
+import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
 import { resolveFontAwesomeName } from '@/components/ui/Icon';
-import { useDeviceScheme, type DeviceScheme } from './state';
+import {
+  DEVICE_TEXT_SCALE,
+  useDeviceScheme,
+  useDeviceTextSize,
+  type DeviceScheme,
+  type DeviceTextSize,
+} from './state';
 
 export type DeviceOS = 'ios' | 'android';
 
@@ -31,6 +37,9 @@ interface DeviceContextValue {
   os: DeviceOS;
   scheme: DeviceScheme;
   setScheme: (scheme: DeviceScheme) => void;
+  /** Dynamic Type on iOS, Font size on Android. */
+  textSize: DeviceTextSize;
+  setTextSize: (size: DeviceTextSize) => void;
   presentation: DevicePresentation;
   /** Whether the current screen has scrolled under the header. */
   scrolled: boolean;
@@ -39,7 +48,24 @@ interface DeviceContextValue {
   sheetHost: HTMLElement | null;
   /** Sheets report themselves so the content behind them can be made inert. */
   registerSheet: () => () => void;
+  /** A short confirmation: a banner on iOS, a snackbar on Android. */
+  toast: (message: string, options?: ToastOptions) => void;
 }
+
+export type ToastTone = 'success' | 'error' | 'info';
+
+export interface ToastOptions {
+  tone?: ToastTone;
+  /** One thing the visitor can do about it, such as Undo. */
+  action?: { label: string; onPress: () => void };
+}
+
+interface ToastState extends ToastOptions {
+  id: number;
+  message: string;
+}
+
+const TOAST_ICON: Record<ToastTone, string> = { success: 'check_circle', error: 'error', info: 'info' };
 
 const DeviceContext = createContext<DeviceContextValue | null>(null);
 
@@ -66,6 +92,28 @@ export function DeviceApp({ app, os, palette, children }: DeviceAppProps) {
   const [scrolled, setScrolled] = useState(false);
   const [sheetHost, setSheetHost] = useState<HTMLElement | null>(null);
   const [openSheets, setOpenSheets] = useState(0);
+  const [textSize, setTextSize] = useDeviceTextSize();
+  const [toastState, setToastState] = useState<ToastState | null>(null);
+  const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const dismissToast = useCallback(() => {
+    if (toastTimer.current) clearTimeout(toastTimer.current);
+    setToastState(null);
+  }, []);
+
+  const toast = useCallback((message: string, options: ToastOptions = {}) => {
+    if (toastTimer.current) clearTimeout(toastTimer.current);
+    setToastState({ id: Date.now(), message, ...options });
+    // Long enough to read twice; longer when there is something to press.
+    toastTimer.current = setTimeout(() => setToastState(null), options.action ? 6000 : 3200);
+  }, []);
+
+  useEffect(
+    () => () => {
+      if (toastTimer.current) clearTimeout(toastTimer.current);
+    },
+    []
+  );
 
   const registerSheet = useCallback(() => {
     setOpenSheets((n) => n + 1);
@@ -73,8 +121,20 @@ export function DeviceApp({ app, os, palette, children }: DeviceAppProps) {
   }, []);
 
   const value = useMemo<DeviceContextValue>(
-    () => ({ os, scheme, setScheme, presentation, scrolled, setScrolled, sheetHost, registerSheet }),
-    [os, scheme, setScheme, presentation, scrolled, sheetHost, registerSheet]
+    () => ({
+      os,
+      scheme,
+      setScheme,
+      textSize,
+      setTextSize,
+      presentation,
+      scrolled,
+      setScrolled,
+      sheetHost,
+      registerSheet,
+      toast,
+    }),
+    [os, scheme, setScheme, textSize, setTextSize, presentation, scrolled, sheetHost, registerSheet, toast]
   );
 
   const accent = palette[os][scheme];
@@ -82,6 +142,7 @@ export function DeviceApp({ app, os, palette, children }: DeviceAppProps) {
     '--d-accent': accent.accent,
     '--d-accent-fill': accent.fill,
     '--d-on-accent': accent.onFill,
+    '--d-type-scale': DEVICE_TEXT_SCALE[textSize],
   } as React.CSSProperties;
 
   return (
@@ -94,12 +155,50 @@ export function DeviceApp({ app, os, palette, children }: DeviceAppProps) {
           data-os={os}
           data-scheme={scheme}
           data-presentation={presentation}
+          data-text={textSize}
           style={style}
         >
           <div className="dk-content" inert={openSheets > 0}>
             {children}
           </div>
           <div className="dk-sheet-host" ref={setSheetHost} />
+          {/* Always in the tree, so assistive technology hears what is put into it. */}
+          <div className="dk-toast-host" role="status" aria-live="polite">
+            <AnimatePresence>
+              {toastState && (
+                <motion.div
+                  key={toastState.id}
+                  className="dk-toast"
+                  data-tone={toastState.tone ?? 'info'}
+                  initial={{ opacity: 0, y: os === 'ios' ? -16 : 16, scale: os === 'ios' ? 0.94 : 1 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: os === 'ios' ? -12 : 12 }}
+                  transition={
+                    os === 'ios'
+                      ? { type: 'spring', stiffness: 420, damping: 30 }
+                      : { duration: 0.25, ease: [0.05, 0.7, 0.1, 1] }
+                  }
+                >
+                  <span className="dk-toast-icon">
+                    <Glyph name={TOAST_ICON[toastState.tone ?? 'info']} size={os === 'ios' ? 18 : 20} />
+                  </span>
+                  <span className="dk-toast-text dt-callout">{toastState.message}</span>
+                  {toastState.action && (
+                    <button
+                      type="button"
+                      className="dk-toast-action dt-label-sm"
+                      onClick={() => {
+                        toastState.action?.onPress();
+                        dismissToast();
+                      }}
+                    >
+                      {toastState.action.label}
+                    </button>
+                  )}
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
         </div>
       </MotionConfig>
     </DeviceContext.Provider>

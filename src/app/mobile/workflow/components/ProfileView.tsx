@@ -1,16 +1,7 @@
 'use client';
 
 import React from 'react';
-import {
-  DeviceScreen,
-  Glyph,
-  PlatformList,
-  PlatformListRow,
-  PlatformSegmented,
-  replayTour,
-  useDevice,
-  type DeviceScheme,
-} from '../../kit';
+import { DeviceDisplaySettings, DeviceScreen, Glyph, PlatformList, PlatformListRow, replayTour } from '../../kit';
 import { APP_NAME, user } from '../app';
 import { Avatar } from './parts';
 
@@ -25,18 +16,12 @@ const ENGAGEMENT = [
 
 const RING = 'M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831';
 
-const SCHEME_OPTIONS: { value: DeviceScheme; label: string }[] = [
-  { value: 'light', label: 'Light' },
-  { value: 'dark', label: 'Dark' },
-];
-
 export function ProfileView() {
-  const { scheme, setScheme } = useDevice();
   let offset = 0;
 
   return (
     <DeviceScreen>
-      <div className="flex flex-col gap-6">
+      <div className="d-rise flex flex-col gap-6">
         <div className="flex flex-col items-center gap-1 py-2 text-center">
           <Avatar name={user.name} size={88} />
           <h2 className="dt-title mt-2">{user.name}</h2>
@@ -101,12 +86,7 @@ export function ProfileView() {
           </div>
         </section>
 
-        <section>
-          <h3 className="dk-list-header dt-section" id="appearance-label">
-            Appearance
-          </h3>
-          <PlatformSegmented options={SCHEME_OPTIONS} value={scheme} onChange={setScheme} label="Appearance" />
-        </section>
+        <DeviceDisplaySettings />
 
         <PlatformList header="Help" footer={`${APP_NAME} 3.2 · Signed in as ${user.email}`}>
           <PlatformListRow

@@ -2,14 +2,10 @@ import React from 'react';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-    title: 'Job Seeking — iOS Prototype',
-    description: 'iOS Human Interface Guidelines prototype for the Job Seeking App',
+  title: 'Stride for iOS — Career Coach prototype',
+  description: 'The Career Coach job-seeking app on iOS: Dynamic Type sizes, a large-title navigation bar and a floating glass tab bar.',
 };
 
-export default function IOSLayout({
-    children,
-}: {
-    children: React.ReactNode;
-}) {
-    return <>{children}</>;
+export default function IOSLayout({ children }: { children: React.ReactNode }) {
+  return <>{children}</>;
 }

@@ -10,6 +10,7 @@ import {
   PlatformListRow,
   PlatformSegmented,
   PlatformSheet,
+  useDevice,
 } from '../../kit';
 import type { QuickActionKey } from '../data';
 import { Avatar, IconTile } from './parts';
@@ -37,7 +38,7 @@ function Done({
 }) {
   return (
     <div className="flex flex-col items-center gap-3 py-4 text-center" role="status">
-      <span className="d-accent inline-flex">
+      <span className="d-accent d-pop inline-flex">
         <Glyph name={icon} size={48} />
       </span>
       <h3 className="dt-title">{title}</h3>
@@ -104,24 +105,45 @@ const ROOMS = [
   { name: 'UX Research Debrief', host: 'Mia R.', participants: 3, live: true },
 ];
 
+// Room codes look like WF-2024-XK9.
+const ROOM_CODE = /^[A-Z]{2}-\d{4}-[A-Z0-9]{3}$/i;
+
 function JoinRoom({ onClose }: { onClose: () => void }) {
+  const { toast } = useDevice();
   const [code, setCode] = useState('');
-  const [joined, setJoined] = useState(false);
+  const [error, setError] = useState<string | undefined>();
+  const [joined, setJoined] = useState<string | null>(null);
   const [muted, setMuted] = useState(false);
+
+  const joinByCode = () => {
+    if (!ROOM_CODE.test(code.trim())) {
+      setError('That code is not in the right form. It looks like WF-2024-XK9.');
+      return;
+    }
+    setJoined(`Room ${code.trim().toUpperCase()}`);
+  };
 
   if (joined) {
     return (
       <div className="flex flex-col items-center gap-3 py-4 text-center" role="status">
-        <span className="d-good inline-flex">
+        <span className="d-good d-pop inline-flex">
           <Glyph name="groups" size={48} />
         </span>
         <h3 className="dt-title">You’re live</h3>
-        <p className="dt-callout d-fg2">You’ve joined the session. Your camera and mic are ready.</p>
+        <p className="dt-callout d-fg2">
+          You’ve joined <span className="dt-strong d-fg">{joined}</span>. Your microphone is {muted ? 'muted' : 'on'}.
+        </p>
         <div className="mt-2 grid w-full grid-cols-2 gap-3">
-          <PlatformButton size="lg" variant="gray" icon="mic_off" onPress={() => setMuted(!muted)}>
+          <PlatformButton size="lg" variant="gray" icon={muted ? 'mic_off' : 'microphone'} onPress={() => setMuted(!muted)}>
             {muted ? 'Unmute' : 'Mute'}
           </PlatformButton>
-          <PlatformButton size="lg" onPress={onClose}>
+          <PlatformButton
+            size="lg"
+            onPress={() => {
+              toast(`Joined ${joined}`, { tone: 'success' });
+              onClose();
+            }}
+          >
             Enter room
           </PlatformButton>
         </div>
@@ -141,18 +163,23 @@ function JoinRoom({ onClose }: { onClose: () => void }) {
               <span className={`d-badge dt-caption ${room.live ? 'd-good' : 'd-warn'}`}>{room.live ? 'Live' : 'Soon'}</span>
             }
             chevron={false}
-            onPress={() => setJoined(true)}
+            onPress={() => setJoined(room.name)}
           />
         ))}
       </PlatformList>
       <PlatformField
         label="Room code"
         value={code}
-        onChange={setCode}
+        onChange={(next) => {
+          setCode(next);
+          if (error) setError(undefined);
+        }}
         placeholder="e.g. WF-2024-XK9"
+        error={error}
+        hint="Or join with a code someone sent you."
         trailing={
           code.trim() ? (
-            <PlatformButton variant="tinted" onPress={() => setJoined(true)}>
+            <PlatformButton variant="tinted" onPress={joinByCode}>
               Join
             </PlatformButton>
           ) : undefined

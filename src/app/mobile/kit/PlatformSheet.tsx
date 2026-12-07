@@ -1,8 +1,8 @@
 'use client';
 
-import React, { useEffect, useId, useRef } from 'react';
+import React, { useEffect, useId, useLayoutEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, motion, useDragControls, type PanInfo } from 'framer-motion';
 import { Glyph, useDevice } from './DeviceApp';
 
 interface PlatformSheetProps {
@@ -25,21 +25,43 @@ const FOCUSABLE =
  * On both it is a modal dialog: focus moves into it when it opens, Tab stays
  * inside it, Escape closes it, and focus returns to whatever opened it. The
  * app behind it is inert while it is open.
+ *
+ * It can also be pulled down by its top edge (the grabber and title) and let
+ * go: past a third of a screen-thumb's travel, or flicked, it dismisses;
+ * otherwise it springs back. The body keeps its own scrolling.
  */
 export function PlatformSheet({ open, onClose, title, children }: PlatformSheetProps) {
   const { sheetHost, registerSheet } = useDevice();
+
+  // What had focus when the sheet was asked for. Read in a layout effect: the
+  // panel takes focus in an ordinary effect, and a child's effects run before
+  // its parent's, so by then the answer would be the panel itself.
+  const opener = useRef<HTMLElement | null>(null);
+  useLayoutEffect(() => {
+    if (open) opener.current = document.activeElement as HTMLElement | null;
+  }, [open]);
 
   // While open, the app behind is inert. On closing, focus goes back to
   // whatever opened the sheet, one frame later so that element is live again.
   useEffect(() => {
     if (!open) return;
-    const opener = document.activeElement as HTMLElement | null;
     const release = registerSheet();
     return () => {
       release();
-      requestAnimationFrame(() => {
-        if (opener && opener.isConnected) opener.focus();
-      });
+      const target = opener.current;
+      if (!target || target === document.body) return;
+      // The app behind stops being inert a render later, and an inert element
+      // refuses focus without saying so; keep asking for a few frames. Give up
+      // at once if the visitor has put focus somewhere else in the meantime.
+      let tries = 0;
+      const attempt = () => {
+        if (!target.isConnected) return;
+        const active = document.activeElement;
+        if (active && active !== document.body && active !== target && !active.closest('.dk-sheet')) return;
+        target.focus();
+        if (document.activeElement !== target && tries++ < 30) requestAnimationFrame(attempt);
+      };
+      requestAnimationFrame(attempt);
     };
   }, [open, registerSheet]);
 
@@ -60,10 +82,51 @@ function SheetPanel({ onClose, title, children }: Omit<PlatformSheetProps, 'open
   const { os } = useDevice();
   const panel = useRef<HTMLDivElement>(null);
   const titleId = useId();
+  const drag = useDragControls();
+
+  const startDrag = (event: React.PointerEvent) => {
+    // The close button keeps its click. Android's handle is a button too, but
+    // it is the thing to pull: a pull drags, a tap still closes.
+    if ((event.target as HTMLElement).closest('.dk-sheet-close')) return;
+    drag.start(event);
+  };
+
+  const onDragEnd = (_: unknown, info: PanInfo) => {
+    if (info.offset.y > 96 || info.velocity.y > 600) onClose();
+  };
 
   // Take focus on opening.
   useEffect(() => {
     panel.current?.focus();
+  }, []);
+
+  // Keep focus inside while open. When the control that had focus is removed
+  // (a form inside the sheet is submitted and replaced), focus would fall to
+  // the page and the keyboard would lose the sheet; bring it back to the panel.
+  // Escape is listened for on the document for the same reason.
+  const close = useRef(onClose);
+  close.current = onClose;
+  useEffect(() => {
+    const node = panel.current;
+    if (!node) return;
+    const onFocusOut = () => {
+      requestAnimationFrame(() => {
+        if (!node.isConnected) return;
+        const active = document.activeElement;
+        if (!active || active === document.body) node.focus();
+      });
+    };
+    const onDocumentKey = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape' || event.defaultPrevented) return;
+      if (node.contains(document.activeElement)) return; // handled on the panel
+      close.current();
+    };
+    node.addEventListener('focusout', onFocusOut);
+    document.addEventListener('keydown', onDocumentKey);
+    return () => {
+      node.removeEventListener('focusout', onFocusOut);
+      document.removeEventListener('keydown', onDocumentKey);
+    };
   }, []);
 
   const onKeyDown = (event: React.KeyboardEvent) => {
@@ -118,7 +181,14 @@ function SheetPanel({ onClose, title, children }: Omit<PlatformSheetProps, 'open
         exit={{ y: '100%' }}
         transition={rise}
         onKeyDown={onKeyDown}
+        drag="y"
+        dragControls={drag}
+        dragListener={false}
+        dragConstraints={{ top: 0, bottom: 0 }}
+        dragElastic={{ top: 0, bottom: 0.7 }}
+        onDragEnd={onDragEnd}
       >
+        <div className="dk-sheet-top" onPointerDown={startDrag}>
         {os === 'ios' ? (
           <>
             <div className="dk-sheet-grabber" aria-hidden="true" />
@@ -141,6 +211,7 @@ function SheetPanel({ onClose, title, children }: Omit<PlatformSheetProps, 'open
             </div>
           </>
         )}
+        </div>
         <div className="dk-sheet-body">{children}</div>
       </motion.div>
     </>

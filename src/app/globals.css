@@ -144,12 +144,19 @@
 /* What follows a divider starts close to it, as text does after a heading. */
 .alux-prose > .chapter-divider + * { margin-block-start: 0.5rem; }
 
+/* The prefixed blur line goes first. The CSS build keeps only the last of the
+   pair, and Chrome and Firefox read only the unprefixed one; the other way
+   round, the bar loses its blur and the page shows through it. */
 .surface-floating {
   background-color: var(--surface-floating);
-  backdrop-filter: blur(20px) saturate(160%);
   -webkit-backdrop-filter: blur(20px) saturate(160%);
+  backdrop-filter: blur(20px) saturate(160%);
   border: 1px solid var(--border-subtle, var(--card-border));
   box-shadow: inset 0 1px 0 0 var(--specular-top, transparent), var(--surface-shadow-lg);
+}
+/* Without blur the bar is solid, so nothing behind it shows through. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .surface-floating { background-color: var(--surface-1); }
 }
 
 /* Same values as the type-kicker utility, plus the accent colour.

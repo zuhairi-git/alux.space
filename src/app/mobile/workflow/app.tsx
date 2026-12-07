@@ -51,7 +51,7 @@ export const tabs: PlatformTab<TabKey>[] = [
   { key: 'dashboard', icon: 'space_dashboard', label: 'Home' },
   { key: 'workspaces', icon: 'workspaces', label: 'Spaces' },
   { key: 'copilot', icon: 'auto_awesome', label: 'Copilot' },
-  { key: 'notifications', icon: 'notifications', label: 'Alerts', badge: 1 },
+  { key: 'notifications', icon: 'notifications', label: 'Alerts' },
   { key: 'profile', icon: 'person', label: 'Profile' },
 ];
 

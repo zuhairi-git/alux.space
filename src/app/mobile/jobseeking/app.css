@@ -1,0 +1,39 @@
+/*
+ * Stride — the little the device kit does not already provide.
+ * Everything is scoped to this app's frame and uses the kit's variables.
+ */
+
+/* The match ring, the app's motif: a track, an arc and a figure in the middle.
+   It is sized in px × the text-size setting, so the figure never outgrows it. */
+.device[data-app='jobseeking'] .st-ring {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+}
+.device[data-app='jobseeking'] .st-ring > svg {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  /* Start the arc at twelve o'clock. */
+  transform: rotate(-90deg);
+}
+/* The arc draws itself once on arrival, then follows the score when it changes
+   (editing the CV moves every ring). The kit's reduced-motion rule stills both. */
+.device[data-app='jobseeking'] .st-ring-arc {
+  animation: st-ring-draw 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  transition: stroke-dashoffset 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes st-ring-draw {
+  from { stroke-dashoffset: var(--st-ring-len); }
+}
+
+/* A cover note or a bio: the kit's field, holding a textarea instead of an input. */
+.device[data-app='jobseeking'] textarea.dk-field-input {
+  display: block;
+  resize: none;
+  padding-block: 12px;
+  scrollbar-width: none;
+}

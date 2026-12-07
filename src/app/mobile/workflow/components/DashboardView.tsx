@@ -223,7 +223,7 @@ export function DashboardView({ go }: { go: (tab: TabKey) => void }) {
 
   return (
     <DeviceScreen>
-      <div className="flex flex-col gap-4">
+      <div className="d-rise flex flex-col gap-4">
         <PlatformSegmented options={LAYOUT_OPTIONS} value={layout} onChange={setLayout} label="Home layout" />
         {layout === 'bento' && <BentoLayout {...props} />}
         {layout === 'feed' && <FeedLayout {...props} />}

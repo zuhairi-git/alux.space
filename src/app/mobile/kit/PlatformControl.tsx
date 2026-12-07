@@ -19,6 +19,8 @@ interface PlatformButtonProps {
   disabled?: boolean;
   /** Only for a button with no visible text. */
   label?: string;
+  /** Submits the form it sits in, so Return in a field does the same. */
+  submit?: boolean;
 }
 
 /**
@@ -36,11 +38,12 @@ export function PlatformButton({
   block = false,
   disabled = false,
   label,
+  submit = false,
 }: PlatformButtonProps) {
   const glyph = icon && <Glyph name={icon} size={size === 'lg' ? 18 : 16} />;
   return (
     <button
-      type="button"
+      type={submit ? 'submit' : 'button'}
       className={`dk-button ${size === 'lg' ? 'dt-label' : 'dt-label-sm'}`}
       data-variant={variant}
       data-size={size}
@@ -176,16 +179,33 @@ interface PlatformFieldProps {
   placeholder?: string;
   /** A control at the end of the field, such as a button that submits it. */
   trailing?: React.ReactNode;
+  /** What is wrong with the value. Shown under the field and announced. */
+  error?: string;
+  /** A hint under the field when there is no error. */
+  hint?: string;
+  /** The keyboard to offer on a phone. */
+  inputMode?: 'text' | 'decimal' | 'numeric' | 'email';
 }
 
 /**
  * iOS: a label above a filled row, as in a grouped form.
  * Android: an outlined text field with its label sitting in the outline.
  */
-export function PlatformField({ label, value, onChange, placeholder, trailing }: PlatformFieldProps) {
+export function PlatformField({
+  label,
+  value,
+  onChange,
+  placeholder,
+  trailing,
+  error,
+  hint,
+  inputMode = 'text',
+}: PlatformFieldProps) {
   const id = useId();
+  const noteId = `${id}-note`;
+  const note = error ?? hint;
   return (
-    <div className="dk-field">
+    <div className="dk-field" data-invalid={error ? true : undefined}>
       <label htmlFor={id} className="dk-field-label">
         {label}
       </label>
@@ -193,14 +213,56 @@ export function PlatformField({ label, value, onChange, placeholder, trailing }:
         <input
           id={id}
           type="text"
+          inputMode={inputMode}
           className="dk-field-input dt-body"
           value={value}
           placeholder={placeholder}
+          aria-invalid={error ? true : undefined}
+          aria-describedby={note ? noteId : undefined}
           onChange={(event) => onChange(event.target.value)}
         />
         {trailing}
       </div>
+      {note && (
+        <p id={noteId} className="dk-field-note dt-footnote" role={error ? 'alert' : undefined}>
+          {error && <Glyph name="error" size={14} />}
+          {note}
+        </p>
+      )}
     </div>
+  );
+}
+
+// ── Switch ───────────────────────────────────────────────────────────────────
+
+interface PlatformSwitchProps {
+  checked: boolean;
+  onChange: (checked: boolean) => void;
+  /** What the switch turns on, read by assistive technology. */
+  label: string;
+  disabled?: boolean;
+}
+
+/**
+ * A setting that is on or off, taking effect at once.
+ *
+ * iOS: a 51 × 31 capsule whose thumb slides across. Android: a 52 × 32 track
+ * whose handle grows and gains a check mark when on.
+ */
+export function PlatformSwitch({ checked, onChange, label, disabled = false }: PlatformSwitchProps) {
+  const { os } = useDevice();
+  return (
+    <button
+      type="button"
+      role="switch"
+      aria-checked={checked}
+      aria-label={label}
+      disabled={disabled}
+      className="dk-switch"
+      onClick={() => onChange(!checked)}
+    >
+      <span className="dk-switch-thumb">{os === 'android' && checked && <Glyph name="check" size={12} />}</span>
+    </button>
   );
 }
 

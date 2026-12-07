@@ -456,7 +456,7 @@ Re-baselined from the masterplan's seven phases. The sequence changes for one re
 
 ### 9.0 Progress
 
-Last updated 7 Dec 2026. Measurements are from rendered pages in the Cosmic theme, `en`, at 1280 px unless a width is given.
+Last updated 7 Dec 2026 (second pass the same day). Measurements are from rendered pages in the Cosmic theme, `en`, at 1280 px unless a width is given.
 
 | Phase | Status | Where it stands |
 | :--- | :--- | :--- |
@@ -465,8 +465,9 @@ Last updated 7 Dec 2026. Measurements are from rendered pages in the Cosmic them
 | **2 · Content layer** | Done | Committed in `fb2827d`. All three exit criteria met. Case-study body copy stays inline until Phase 4. |
 | **3 · Reading surfaces** | Built, one criterion not met | In the working tree, not committed. Three of four exit criteria met. The fourth, Lighthouse 95+, is met except for performance, where mobile scores 40–62. |
 | **4 · Portfolio** | In progress | In the working tree, not committed. The kit, the hub and the first flagship (Workflow) are done; ten studies still run on their own components. One exit criterion met, one met in part, one not met. |
-| **5 · Mobile apps** | In progress | In the working tree, not committed. The device kit, the studio and the first app (Workflow, now "Lanes") are done; Market Intelligence and Career Coach still run on the old three-theme system. Three of five exit criteria met for Workflow, one verified in part, one not met. |
-| **6 – 7** | Not started | Phase 6 waits for Phase 4. |
+| **5 · Mobile apps** | Built, awaiting review | In the working tree, not committed. All three apps are on the device kit: Lanes, Meridian (Market Intelligence) and Stride (Career Coach). All five exit criteria met in a browser; a real phone and a screen reader are still to do. See "Phase 5 · second pass". |
+| **6 · Desktop apps** | In progress | In the working tree, not committed. The Workflow portal is rebuilt as Lanes for the web. Healthcare, PromptForge, Axiom and the `/design` split are not started. |
+| **7** | Not started | |
 
 #### Phase 0 · Stabilise
 
@@ -793,6 +794,55 @@ Found along the way:
 
 - The site's heading colour reached into the frames. In a light app on the dark site, every heading was near-white on white. The kit now sets it.
 - "Live" rooms in the Join sheet used an icon name with no glyph, so the tile was empty.
+
+#### Phase 5 · second pass (7 Dec 2026)
+
+The other two apps moved onto the kit, and the kit grew where the brief for this pass asked for designed states and accessibility preferences. §9.5 fixed the primitive list at six; four additions were made knowingly and are listed first.
+
+Added to the kit (every app inherits them):
+
+- [x] **Text size.** Three steps (1, 1.12, 1.24) multiplying the platform scale, starting from the browser's own text size, kept in the address (`?text=`). Bars keep their size; content grows.
+- [x] **States.** `DeviceEmpty`, `DeviceSkeleton` with `useStagedLoad`, a toast (`useDevice().toast`, a glass banner on iOS and a snackbar on Android, with an optional Undo), and `error` / `hint` on `PlatformField`.
+- [x] **`PlatformSwitch`** and a shared `DeviceDisplaySettings` block (appearance and text size), so the three profiles cannot drift.
+- [x] **Sheets drag to dismiss**, by the top edge; the body keeps its own scrolling.
+- [x] Press feedback on anything drawn as a surface, a staggered entrance (`d-rise`), and fallbacks for `prefers-contrast: more` and `prefers-reduced-transparency`.
+- [x] Fixed: search and text fields took a tap on one line of text only; focus was lost when a form inside a sheet was replaced; a sheet returned focus to itself rather than to its opener; narrow text buttons were 36 wide to touch.
+
+Market Intelligence, now **Meridian**: its own name, mark (a price line ending on a point), amber palette and fictional user. One 1,100-line file became fourteen. Charts are read point by point by touch, mouse or keyboard. Search, filters and the sector heatmap filter the list. Price alerts have a validated form and can be undone. Copilot shows a confidence figure and its sources, can be stopped, and keeps the conversation across tabs. Quotations attributed to real people and firms were replaced with generic source names.
+
+Career Coach, now **Stride**: its own name, mark (a match ring), coral palette and fictional user. Match scores are computed from the CV and availability (`scoring.ts`) and explained by factor, so editing the CV changes them. Search works, the apply form validates, and applications, saves and alerts can be undone. Three applications that could not be opened are now real jobs.
+
+Lanes: notifications can be cleared and the tab's badge follows; the room code is validated; search has loading and empty states.
+
+Studio: the bar wraps and its labels shorten instead of overflowing between 768 and 1280; the drawn phone scales down to fit the window's height, so the tab bar is no longer below the fold on a laptop; in compare mode the second device takes the same safe areas as the first. `src/app/mobile/shared` is deleted.
+
+| Exit criterion | Result |
+| :--- | :--- |
+| No text under 11 in a frame | Met in all three apps, at the default and the largest text size. |
+| iOS and Android differ in header, tab bar, sheet and controls | Met in all three; the switch and the toast differ too. |
+| OS switch preserves state | Met: tab, view, open sheet, scheme and text size. |
+| Keyboard-operable end to end | Met in a browser: tab list, sheets (focus in, kept in, Escape, back to the opener), segmented controls, switches, chart scrubbing. Not done: a screen reader. |
+| Fewer than 30 theme ternaries | Met: 0 in `/mobile` (was 385). Hand-picked sizes: 0 (was 312). |
+
+Tested in headless Chrome against the dev server: an audit of every tab on both platforms in light and dark (one `h1`, no text under 11, targets of 44 or more, labelled controls, 4.5:1 text contrast, no console errors); scripted flows (Meridian 30 checks, Lanes 12, Stride 97, each on both platforms); the largest text size; reduced motion; the embedded and full-screen presentations; the studio at 768, 1024, 1280 and 1440 wide.
+
+Not done: a real phone; a screen reader; RTL inside the apps; platform icons (§4.4); a multi-line field in the kit (Stride has a local one); visual snapshots of the apps. On Android a snackbar can sit over the lower part of an open sheet.
+
+For you to look at: the names **Meridian** and **Stride**, their marks and users (`app.tsx` in each app); Stride's computed match scores, which differ from the old stored ones.
+
+#### Phase 6 · Workflow portal (7 Dec 2026)
+
+The portal is Lanes for the web: the same name, mark, user and workspaces as the mobile app. The 831-line file became 22 under `src/components/portfolio/workflow-portal`, none over 400 lines.
+
+- [x] **Usable at 375**: a bottom bar, tables as cards with a sort field, search at every width, Copilot as a full-height sheet. An icon rail from 640, the full rail and tables from 1024, Copilot docked from 1440 and closed by default below that.
+- [x] **Back and Forward work**: tab, open row and search query are in the address.
+- [x] **Table features**: sort, filter with counts, selection with a bulk action, a detail drawer.
+- [x] **No inert controls**; loading, empty, error and success states; reduced motion honoured; `/ar` mirrors.
+- [x] Set in the Interface scale, on the workflow project accent.
+
+Tested in headless Chrome: six tabs at 320, 375, 768, 1280 and 1440 in three themes, `/fi` and `/ar`; flows 62 of 62, keyboard 25 of 25, text contrast 5.0:1 or better.
+
+Not done: sort, filter and Copilot's open state are not in the address; a screen reader; Firefox and Safari. Several shared design-system components need attention that the portal works around locally (Button's focus ring, Toggle's 24px target and RTL travel, Badge contrast on its tint in the light theme, Select's 40px height and label-derived id).
 
 ### 9.1 Dependencies
 

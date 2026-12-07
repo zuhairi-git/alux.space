@@ -2,7 +2,9 @@
 
 import React, { useRef, useState } from 'react';
 import {
+  DeviceEmpty,
   DeviceScreen,
+  DeviceSkeleton,
   Glyph,
   PlatformButton,
   PlatformList,
@@ -11,6 +13,7 @@ import {
   PlatformSheet,
   Spark,
   useDevice,
+  useStagedLoad,
 } from '../../kit';
 import { workspaces, type TabKey, type Workspace } from '../data';
 import { IconTile, StatusBadge, activityTone } from './parts';
@@ -19,6 +22,7 @@ const RECENT_DOCS = ['Q4 Sprint Plan', 'Design Tokens v2', 'API Integration Note
 const RECENT_ACTIVITY = ['Sara updated Design Tokens', 'James added 3 tasks', 'Copilot generated a sprint summary'];
 
 function WorkspaceDetail({ workspace, onAsk, onClose }: { workspace: Workspace; onAsk: () => void; onClose: () => void }) {
+  const { toast } = useDevice();
   return (
     <div className="flex flex-col gap-5">
       <div className="flex items-center gap-4">
@@ -63,7 +67,7 @@ function WorkspaceDetail({ workspace, onAsk, onClose }: { workspace: Workspace; 
         <PlatformButton size="lg" variant="tinted" onPress={onAsk}>
           Ask AI
         </PlatformButton>
-        <PlatformButton size="lg" variant="tinted" onPress={onClose}>
+        <PlatformButton size="lg" variant="tinted" onPress={() => toast('Link to the workspace copied', { tone: 'success' })}>
           Share
         </PlatformButton>
       </div>
@@ -78,6 +82,8 @@ export function WorkspacesView({ go }: { go: (tab: TabKey) => void }) {
 
   const term = query.trim().toLowerCase();
   const matches = term ? workspaces.filter((w) => w.name.toLowerCase().includes(term)) : workspaces;
+  // A real app would search on the server; show that moment.
+  const loading = useStagedLoad(term, 360);
 
   // Keep the last workspace while the sheet slides away.
   const last = useRef<Workspace>(workspaces[0]);
@@ -87,27 +93,46 @@ export function WorkspacesView({ go }: { go: (tab: TabKey) => void }) {
 
   return (
     <DeviceScreen>
-      <div className="flex flex-col gap-5">
+      <div className="d-rise flex flex-col gap-5">
         <PlatformSearch value={query} onChange={setQuery} placeholder={os === 'ios' ? 'Search' : 'Search workspaces'} />
 
-        {matches.length > 0 ? (
-          <PlatformList header={os === 'ios' ? 'All spaces' : 'All workspaces'}>
-            {matches.map((workspace) => (
-              <PlatformListRow
-                key={workspace.id}
-                leading={<IconTile icon={workspace.icon} />}
-                title={workspace.name}
-                subtitle={`${workspace.members} members · ${workspace.docs} docs`}
-                trailing={<StatusBadge status={workspace.status} />}
-                onPress={() => setSelected(workspace.id)}
-              />
-            ))}
-          </PlatformList>
-        ) : (
-          <p className="dt-callout d-fg2 py-8 text-center" role="status">
-            No workspaces match “{query.trim()}”.
-          </p>
-        )}
+        <div aria-busy={loading}>
+          {loading ? (
+            <div className="d-card flex flex-col gap-4 p-4" aria-hidden="true">
+              {[0, 1, 2].map((row) => (
+                <div key={row} className="flex items-center gap-3">
+                  <DeviceSkeleton width={40} height={40} radius={12} />
+                  <div className="flex flex-1 flex-col gap-2">
+                    <DeviceSkeleton width="55%" height={14} />
+                    <DeviceSkeleton width="35%" height={12} />
+                  </div>
+                  <DeviceSkeleton width={56} height={20} />
+                </div>
+              ))}
+            </div>
+          ) : matches.length > 0 ? (
+            <PlatformList header={os === 'ios' ? 'All spaces' : 'All workspaces'}>
+              {matches.map((workspace) => (
+                <PlatformListRow
+                  key={workspace.id}
+                  leading={<IconTile icon={workspace.icon} />}
+                  title={workspace.name}
+                  subtitle={`${workspace.members} members · ${workspace.docs} docs`}
+                  trailing={<StatusBadge status={workspace.status} />}
+                  onPress={() => setSelected(workspace.id)}
+                />
+              ))}
+            </PlatformList>
+          ) : (
+            <DeviceEmpty
+              icon="search"
+              title={`No workspaces match “${query.trim()}”`}
+              body="Check the spelling, or search for part of the name."
+              action="Clear search"
+              onAction={() => setQuery('')}
+            />
+          )}
+        </div>
       </div>
 
       <PlatformSheet open={current !== undefined} onClose={() => setSelected(null)} title={shown.name}>

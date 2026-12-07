@@ -97,6 +97,7 @@ export function useDeviceParam<T extends string>(
 export function currentDeviceQuery(): string {
   const params = new URLSearchParams(window.location.search);
   params.delete('embed');
+  params.delete('chrome');
   const query = params.toString();
   return query ? `?${query}` : '';
 }
@@ -136,4 +137,62 @@ export function useDeviceScheme(): [DeviceScheme, (scheme: DeviceScheme) => void
     [setParam]
   );
   return [scheme, set];
+}
+
+// ── Text size ────────────────────────────────────────────────────────────────
+
+/**
+ * The app's text size: Dynamic Type on iOS, Font size on Android. Three steps
+ * are enough to show that every screen reflows; the platform type scale is
+ * multiplied, so the roles keep their relationships.
+ */
+export type DeviceTextSize = 'default' | 'large' | 'xlarge';
+export const DEVICE_TEXT_SIZES: readonly DeviceTextSize[] = ['default', 'large', 'xlarge'];
+export const DEVICE_TEXT_SCALE: Record<DeviceTextSize, number> = { default: 1, large: 1.12, xlarge: 1.24 };
+
+const TEXT_KEY = 'alux:device-text';
+
+/**
+ * Where a prototype starts when the address does not say: the visitor's last
+ * choice, otherwise the text size their browser is set to. Someone who reads
+ * the web at 20px gets the larger step without asking for it.
+ */
+function initialTextSize(): DeviceTextSize {
+  try {
+    const stored = window.localStorage.getItem(TEXT_KEY);
+    if (stored === 'default' || stored === 'large' || stored === 'xlarge') return stored;
+  } catch {
+    // Storage can be unavailable (private mode, embedded contexts).
+  }
+  const probe = document.createElement('span');
+  probe.style.cssText = 'position:absolute;visibility:hidden;font-size:medium';
+  document.body.appendChild(probe);
+  const system = parseFloat(getComputedStyle(probe).fontSize) / 16;
+  probe.remove();
+  if (system >= 1.2) return 'xlarge';
+  if (system >= 1.08) return 'large';
+  return 'default';
+}
+
+let cachedInitialTextSize: DeviceTextSize | null = null;
+
+export function useDeviceTextSize(): [DeviceTextSize, (size: DeviceTextSize) => void] {
+  const [size, setParam] = useDeviceParam<DeviceTextSize>('text', DEVICE_TEXT_SIZES, () => {
+    // Measured once: the fallback is read on every render.
+    if (cachedInitialTextSize === null) cachedInitialTextSize = initialTextSize();
+    return cachedInitialTextSize;
+  });
+  const set = useCallback(
+    (next: DeviceTextSize) => {
+      try {
+        window.localStorage.setItem(TEXT_KEY, next);
+      } catch {
+        // Not remembered; the address still carries it.
+      }
+      cachedInitialTextSize = next;
+      setParam(next);
+    },
+    [setParam]
+  );
+  return [size, set];
 }

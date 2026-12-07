@@ -30,12 +30,14 @@
   background: var(--d-bg);
   color: var(--d-fg);
   font-family: var(--d-font);
-  font-size: var(--d-body-size);
-  line-height: var(--d-body-lh);
+  font-size: calc(var(--d-body-size) * var(--d-type-scale));
+  line-height: calc(var(--d-body-lh) * var(--d-type-scale));
   -webkit-font-smoothing: antialiased;
   text-align: start;
   text-shadow: none;
   --d-here: var(--d-bg);
+  /* Text size: set inline by DeviceApp from the visitor's choice (1, 1.12, 1.24). */
+  --d-type-scale: 1;
 }
 
 .device *,
@@ -112,6 +114,10 @@
  *   dt-section    Footnote 13/18                Title Small 14/20
  *
  * The floor is 11, the smallest step either platform defines.
+ *
+ * Every role is multiplied by --d-type-scale, the app's text-size setting
+ * (Dynamic Type on iOS, Font size on Android). The bars do not scale: both
+ * platforms keep navigation chrome at a fixed size and let content grow.
  */
 
 .device[data-os='ios'] {
@@ -188,18 +194,24 @@
   text-transform: none;
 }
 
-.device .dt-display  { font-size: var(--d-display-size);  line-height: var(--d-display-lh);  font-weight: var(--d-display-w);  letter-spacing: var(--d-display-ls); }
-.device .dt-metric   { font-size: var(--d-metric-size);   line-height: var(--d-metric-lh);   font-weight: var(--d-metric-w);   letter-spacing: var(--d-metric-ls); font-variant-numeric: tabular-nums; }
-.device .dt-title    { font-size: var(--d-title-size);    line-height: var(--d-title-lh);    font-weight: var(--d-title-w);    letter-spacing: var(--d-title-ls); }
-.device .dt-headline { font-size: var(--d-headline-size); line-height: var(--d-headline-lh); font-weight: var(--d-headline-w); letter-spacing: var(--d-headline-ls); }
-.device .dt-body     { font-size: var(--d-body-size);     line-height: var(--d-body-lh);     font-weight: var(--d-body-w);     letter-spacing: var(--d-body-ls); }
-.device .dt-callout  { font-size: var(--d-callout-size);  line-height: var(--d-callout-lh);  font-weight: var(--d-callout-w);  letter-spacing: var(--d-callout-ls); }
-.device .dt-footnote { font-size: var(--d-footnote-size); line-height: var(--d-footnote-lh); font-weight: var(--d-footnote-w); letter-spacing: var(--d-footnote-ls); }
-.device .dt-caption  { font-size: var(--d-caption-size);  line-height: var(--d-caption-lh);  font-weight: var(--d-caption-w);  letter-spacing: var(--d-caption-ls); }
-.device .dt-micro    { font-size: var(--d-micro-size);    line-height: var(--d-micro-lh);    font-weight: var(--d-micro-w);    letter-spacing: var(--d-micro-ls); }
-.device .dt-label    { font-size: var(--d-label-size);    line-height: var(--d-label-lh);    font-weight: var(--d-label-w);    letter-spacing: var(--d-label-ls); }
-.device .dt-label-sm { font-size: var(--d-label-sm-size); line-height: var(--d-label-sm-lh); font-weight: var(--d-label-sm-w); letter-spacing: var(--d-label-sm-ls); }
-.device .dt-section  { font-size: var(--d-section-size);  line-height: var(--d-section-lh);  font-weight: var(--d-section-w);  letter-spacing: var(--d-section-ls); }
+.device .dt-display  { font-size: calc(var(--d-display-size) * var(--d-type-scale));  line-height: calc(var(--d-display-lh) * var(--d-type-scale));  font-weight: var(--d-display-w);  letter-spacing: var(--d-display-ls); }
+.device .dt-metric   { font-size: calc(var(--d-metric-size) * var(--d-type-scale));   line-height: calc(var(--d-metric-lh) * var(--d-type-scale));   font-weight: var(--d-metric-w);   letter-spacing: var(--d-metric-ls); font-variant-numeric: tabular-nums; }
+.device .dt-title    { font-size: calc(var(--d-title-size) * var(--d-type-scale));    line-height: calc(var(--d-title-lh) * var(--d-type-scale));    font-weight: var(--d-title-w);    letter-spacing: var(--d-title-ls); }
+.device .dt-headline { font-size: calc(var(--d-headline-size) * var(--d-type-scale)); line-height: calc(var(--d-headline-lh) * var(--d-type-scale)); font-weight: var(--d-headline-w); letter-spacing: var(--d-headline-ls); }
+.device .dt-body     { font-size: calc(var(--d-body-size) * var(--d-type-scale));     line-height: calc(var(--d-body-lh) * var(--d-type-scale));     font-weight: var(--d-body-w);     letter-spacing: var(--d-body-ls); }
+.device .dt-callout  { font-size: calc(var(--d-callout-size) * var(--d-type-scale));  line-height: calc(var(--d-callout-lh) * var(--d-type-scale));  font-weight: var(--d-callout-w);  letter-spacing: var(--d-callout-ls); }
+.device .dt-footnote { font-size: calc(var(--d-footnote-size) * var(--d-type-scale)); line-height: calc(var(--d-footnote-lh) * var(--d-type-scale)); font-weight: var(--d-footnote-w); letter-spacing: var(--d-footnote-ls); }
+.device .dt-caption  { font-size: calc(var(--d-caption-size) * var(--d-type-scale));  line-height: calc(var(--d-caption-lh) * var(--d-type-scale));  font-weight: var(--d-caption-w);  letter-spacing: var(--d-caption-ls); }
+.device .dt-micro    { font-size: calc(var(--d-micro-size) * var(--d-type-scale));    line-height: calc(var(--d-micro-lh) * var(--d-type-scale));    font-weight: var(--d-micro-w);    letter-spacing: var(--d-micro-ls); }
+.device .dt-label    { font-size: calc(var(--d-label-size) * var(--d-type-scale));    line-height: calc(var(--d-label-lh) * var(--d-type-scale));    font-weight: var(--d-label-w);    letter-spacing: var(--d-label-ls); }
+.device .dt-label-sm { font-size: calc(var(--d-label-sm-size) * var(--d-type-scale)); line-height: calc(var(--d-label-sm-lh) * var(--d-type-scale)); font-weight: var(--d-label-sm-w); letter-spacing: var(--d-label-sm-ls); }
+.device .dt-section  { font-size: calc(var(--d-section-size) * var(--d-type-scale));  line-height: calc(var(--d-section-lh) * var(--d-type-scale));  font-weight: var(--d-section-w);  letter-spacing: var(--d-section-ls); }
+
+/* Navigation chrome keeps its size whatever the text size. */
+.dk-header,
+.dk-tabbar {
+  --d-type-scale: 1;
+}
 
 /* Emphasis inside running text: semibold on iOS, medium on Android. */
 .device .dt-strong { font-weight: var(--d-strong-w); }
@@ -352,6 +364,71 @@
   font-weight: var(--d-strong-w);
 }
 
+/* Anything that can be pressed and is drawn as a surface answers the press:
+   iOS dims it, Android lays a state layer over it. */
+.device :is(button, a).d-card,
+.device .d-press {
+  position: relative;
+  border: 0;
+  transition: opacity 0.15s ease, transform 0.2s cubic-bezier(0.2, 0, 0, 1), background-color 0.15s ease;
+}
+.device[data-os='ios'] :is(button, a).d-card:active,
+.device[data-os='ios'] .d-press:active { opacity: 0.62; transform: scale(0.985); }
+.device[data-os='android'] :is(button, a).d-card::before,
+.device[data-os='android'] .d-press::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: currentColor;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+  pointer-events: none;
+}
+.device[data-os='android'] :is(button, a).d-card:active::before,
+.device[data-os='android'] .d-press:active::before { opacity: 0.1; }
+@media (hover: hover) {
+  .device[data-os='android'] :is(button, a).d-card:hover::before,
+  .device[data-os='android'] .d-press:hover::before { opacity: 0.06; }
+}
+
+/* A value against its maximum. The bar takes the text colour around it. */
+.device .d-meter {
+  display: block;
+  block-size: 6px;
+  border-radius: 999px;
+  background: var(--d-fill-strong);
+  overflow: hidden;
+}
+.device .d-meter > span {
+  display: block;
+  block-size: 100%;
+  border-radius: inherit;
+  background: currentColor;
+  transform-origin: 0 50%;
+  animation: dk-grow 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+[dir='rtl'] .device .d-meter > span { transform-origin: 100% 50%; }
+
+/* A dot that says the figures beside it are live. */
+.device .d-live {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  inline-size: 8px;
+  block-size: 8px;
+  border-radius: 999px;
+  background: currentColor;
+}
+.device .d-live::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: currentColor;
+  animation: dk-ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
 .device .d-scroll-x {
   display: flex;
   overflow-x: auto;
@@ -452,8 +529,8 @@
   border-radius: 999px;
   background: var(--d-glass);
   border: 0.5px solid var(--d-glass-edge);
-  backdrop-filter: blur(20px) saturate(180%);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
   color: var(--d-accent);
 }
 /* 36 drawn, 44 to touch. */
@@ -484,8 +561,8 @@
 }
 .device[data-os='ios'] .dk-header[data-scrolled='true'] {
   background: var(--d-bar);
-  backdrop-filter: blur(24px) saturate(180%);
   -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%);
   box-shadow: 0 0.5px 0 var(--d-sep);
   /* The bar keeps only its 44pt row; the large title has scrolled away. */
   block-size: calc(var(--safe-top) + 44px);
@@ -562,7 +639,11 @@
 }
 
 /* iOS: a floating glass capsule above the home indicator. The selected tab
-   sits in a lens that slides between tabs. */
+   sits in a lens that slides between tabs.
+
+   Wherever glass is blurred in this file, the prefixed line goes first: the
+   CSS build keeps only the last of the pair, and Chrome and Firefox read only
+   the unprefixed one. */
 .device[data-os='ios'] .dk-tabbar {
   inset-inline: 16px;
   inset-block-end: calc(var(--safe-bottom) + 8px);
@@ -572,8 +653,8 @@
   background: var(--d-glass);
   border: 0.5px solid var(--d-glass-edge);
   box-shadow: var(--d-glass-shadow);
-  backdrop-filter: blur(28px) saturate(190%);
   -webkit-backdrop-filter: blur(28px) saturate(190%);
+  backdrop-filter: blur(28px) saturate(190%);
 }
 .device[data-os='ios'] .dk-tab {
   gap: 3px;
@@ -649,7 +730,6 @@
   background: var(--d-sheet);
   border-start-start-radius: var(--d-r-sheet);
   border-start-end-radius: var(--d-r-sheet);
-  outline: none;
   /* Rows and cards inside a sheet step up one surface level. */
   --d-surface: var(--d-raised);
   --d-here: var(--d-sheet);
@@ -661,6 +741,21 @@
   scrollbar-width: none;
   padding: 4px var(--d-gutter) calc(var(--safe-bottom) + 20px);
 }
+
+/* The panel takes focus only so the keyboard starts inside it; it is not a
+   control, so it draws no ring. */
+.device .dk-sheet:focus,
+.device .dk-sheet:focus-visible {
+  outline: none;
+}
+
+/* The top edge is the handle the sheet is pulled down by. */
+.dk-sheet-top {
+  flex: none;
+  touch-action: none;
+  cursor: grab;
+}
+.dk-sheet-top:active { cursor: grabbing; }
 
 /* iOS: grabber, centred title, a close button at the trailing edge. */
 .device[data-os='ios'] .dk-sheet-grabber {
@@ -712,6 +807,13 @@
   padding: 0;
   border-start-start-radius: var(--d-r-sheet);
   border-start-end-radius: var(--d-r-sheet);
+}
+/* 36 drawn, 48 to touch. */
+.device[data-os='android'] .dk-sheet-handle { position: relative; }
+.device[data-os='android'] .dk-sheet-handle::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 -12px;
 }
 .device[data-os='android'] .dk-sheet-handle::before {
   content: '';
@@ -863,7 +965,7 @@
 .dk-button[data-size='md']::after {
   content: '';
   position: absolute;
-  inset: -4px 0;
+  inset: -4px;
 }
 
 /* Segmented control */
@@ -903,8 +1005,8 @@
 .device[data-os='ios'] .dk-seg-item {
   border-radius: 999px;
   color: var(--d-fg);
-  font-size: var(--d-footnote-size);
-  line-height: var(--d-footnote-lh);
+  font-size: calc(var(--d-footnote-size) * var(--d-type-scale));
+  line-height: calc(var(--d-footnote-lh) * var(--d-type-scale));
   font-weight: 500;
 }
 .device[data-os='ios'] .dk-seg-item[aria-checked='true'] { font-weight: 600; }
@@ -927,8 +1029,8 @@
 }
 .device[data-os='android'] .dk-seg-item {
   color: var(--d-fg);
-  font-size: var(--d-label-size);
-  line-height: var(--d-label-lh);
+  font-size: calc(var(--d-label-size) * var(--d-type-scale));
+  line-height: calc(var(--d-label-lh) * var(--d-type-scale));
   font-weight: var(--d-label-w);
   letter-spacing: var(--d-label-ls);
 }
@@ -965,8 +1067,8 @@
   border-radius: 999px;
   background: var(--d-fill);
   color: var(--d-fg);
-  font-size: var(--d-callout-size);
-  line-height: var(--d-callout-lh);
+  font-size: calc(var(--d-callout-size) * var(--d-type-scale));
+  line-height: calc(var(--d-callout-lh) * var(--d-type-scale));
   font-weight: 500;
   letter-spacing: var(--d-callout-ls);
 }
@@ -986,8 +1088,8 @@
   background: none;
   box-shadow: inset 0 0 0 1px var(--d-outline);
   color: var(--d-fg-2);
-  font-size: var(--d-label-size);
-  line-height: var(--d-label-lh);
+  font-size: calc(var(--d-label-size) * var(--d-type-scale));
+  line-height: calc(var(--d-label-lh) * var(--d-type-scale));
   font-weight: var(--d-label-w);
   letter-spacing: var(--d-label-ls);
 }
@@ -1009,14 +1111,20 @@
   color: var(--d-fg);
 }
 .dk-field-input::placeholder { color: var(--d-fg-3); opacity: 1; }
+/* The input fills its box, so the whole field takes the tap, not one line of it. */
+.dk-field-box > .dk-field-input,
+.dk-search > .dk-field-input {
+  align-self: stretch;
+  min-inline-size: 0;
+}
 
 /* iOS: a label above a filled row. */
 .device[data-os='ios'] .dk-field-label {
   display: block;
   padding: 0 16px 6px;
   color: var(--d-fg-2);
-  font-size: var(--d-footnote-size);
-  line-height: var(--d-footnote-lh);
+  font-size: calc(var(--d-footnote-size) * var(--d-type-scale));
+  line-height: calc(var(--d-footnote-lh) * var(--d-type-scale));
   letter-spacing: var(--d-footnote-ls);
 }
 .device[data-os='ios'] .dk-field-box {
@@ -1043,8 +1151,8 @@
   padding-inline: 4px;
   background: var(--d-here);
   color: var(--d-fg-2);
-  font-size: var(--d-footnote-size);
-  line-height: var(--d-footnote-lh);
+  font-size: calc(var(--d-footnote-size) * var(--d-type-scale));
+  line-height: calc(var(--d-footnote-lh) * var(--d-type-scale));
   letter-spacing: var(--d-footnote-ls);
 }
 .device[data-os='android'] .dk-field-box {
@@ -1059,6 +1167,90 @@
   box-shadow: inset 0 0 0 2px var(--d-accent);
 }
 .device[data-os='android'] .dk-field:focus-within .dk-field-label { color: var(--d-accent); }
+
+/* Under the field: a hint, or what is wrong with the value. */
+.dk-field-note {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 16px 0;
+  color: var(--d-fg-2);
+}
+.dk-field[data-invalid='true'] .dk-field-note { color: var(--d-bad); }
+.device[data-os='ios'] .dk-field[data-invalid='true'] .dk-field-box { box-shadow: 0 0 0 2px var(--d-bad); }
+.device[data-os='android'] .dk-field[data-invalid='true'] .dk-field-box { box-shadow: inset 0 0 0 2px var(--d-bad); }
+.device[data-os='android'] .dk-field[data-invalid='true'] .dk-field-label { color: var(--d-bad); }
+
+/* Switch */
+.dk-switch {
+  position: relative;
+  flex: none;
+  border: 0;
+  padding: 0;
+  border-radius: 999px;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+.dk-switch:disabled { opacity: 0.4; cursor: default; }
+/* 31 or 32 drawn, 44 or 48 to touch. */
+.dk-switch::after {
+  content: '';
+  position: absolute;
+  inset: -8px -2px;
+}
+.dk-switch-thumb {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  transition: transform 0.25s cubic-bezier(0.3, 1.3, 0.5, 1), inline-size 0.2s ease, block-size 0.2s ease,
+    inset 0.2s ease, background-color 0.2s ease;
+}
+/* iOS: a capsule; the thumb slides across and the track fills. */
+.device[data-os='ios'] .dk-switch {
+  inline-size: 51px;
+  block-size: 31px;
+  background: var(--d-fill-strong);
+}
+.device[data-os='ios'] .dk-switch[aria-checked='true'] { background: var(--d-accent-fill); }
+.device[data-os='ios'] .dk-switch-thumb {
+  inset-block-start: 2px;
+  inset-inline-start: 2px;
+  inline-size: 27px;
+  block-size: 27px;
+  background: #ffffff;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.22);
+}
+.device[data-os='ios'] .dk-switch[aria-checked='true'] .dk-switch-thumb { transform: translateX(20px); }
+[dir='rtl'] .device[data-os='ios'] .dk-switch[aria-checked='true'] .dk-switch-thumb { transform: translateX(-20px); }
+/* Android: an outlined track; on, it fills and the handle grows and gains a check. */
+.device[data-os='android'] .dk-switch {
+  inline-size: 52px;
+  block-size: 32px;
+  background: var(--d-fill);
+  box-shadow: inset 0 0 0 2px var(--d-outline);
+}
+.device[data-os='android'] .dk-switch[aria-checked='true'] {
+  background: var(--d-accent-fill);
+  box-shadow: none;
+}
+.device[data-os='android'] .dk-switch-thumb {
+  inset-block-start: 8px;
+  inset-inline-start: 8px;
+  inline-size: 16px;
+  block-size: 16px;
+  background: var(--d-outline);
+  color: var(--d-accent-fill);
+}
+.device[data-os='android'] .dk-switch[aria-checked='true'] .dk-switch-thumb {
+  inset-block-start: 4px;
+  inset-inline-start: 4px;
+  inline-size: 24px;
+  block-size: 24px;
+  background: var(--d-on-accent);
+  transform: translateX(20px);
+}
+[dir='rtl'] .device[data-os='android'] .dk-switch[aria-checked='true'] .dk-switch-thumb { transform: translateX(-20px); }
 
 /* Search field: a filled rounded field on iOS, a 56dp search bar on Android. */
 .dk-search {
@@ -1186,7 +1378,187 @@
 .device[data-os='android'] .dk-tour-prompt { border-radius: 16px; }
 .device[data-os='ios'][data-scheme='light'] .dk-tour-prompt { background: #ffffff; }
 
-/* ── 12. Motion ──────────────────────────────────────────────────────────── */
+/* ── 12. States: waiting, empty, failed, confirmed ───────────────────────── */
+
+.dk-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 40px 24px;
+  text-align: center;
+}
+.dk-empty > p { max-inline-size: 30ch; }
+.dk-empty > .dk-button { margin-block-start: 8px; }
+.dk-empty-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 64px;
+  block-size: 64px;
+  margin-block-end: 4px;
+  border-radius: 999px;
+  background: var(--d-fill);
+  color: var(--d-fg-2);
+}
+.dk-empty[data-tone='error'] .dk-empty-icon {
+  background: color-mix(in srgb, var(--d-bad) 14%, transparent);
+  color: var(--d-bad);
+}
+.device[data-os='android'] .dk-empty-icon { border-radius: 20px; }
+
+.dk-skeleton {
+  display: block;
+  border-radius: 8px;
+  background: linear-gradient(100deg, var(--d-fill) 30%, var(--d-fill-strong) 50%, var(--d-fill) 70%);
+  background-size: 300% 100%;
+  animation: dk-shimmer 1.4s ease-in-out infinite;
+}
+
+/* Toast: a glass capsule that drops from under the status bar on iOS; a
+   snackbar that rises above the navigation bar on Android. */
+.dk-toast-host {
+  position: absolute;
+  inset-inline: 0;
+  z-index: 45;
+  display: flex;
+  justify-content: center;
+  padding-inline: 16px;
+  pointer-events: none;
+}
+.device[data-os='ios'] .dk-toast-host { inset-block-start: calc(var(--safe-top) + 4px); }
+.device[data-os='android'] .dk-toast-host { inset-block-end: calc(var(--d-tabbar-h) + 12px); }
+.dk-toast {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-inline-size: 100%;
+  pointer-events: auto;
+  --d-type-scale: 1;
+}
+.dk-toast-icon { display: inline-flex; flex: none; }
+.dk-toast-text { min-inline-size: 0; }
+.dk-toast-action {
+  position: relative;
+  flex: none;
+  border: 0;
+  background: none;
+  padding: 0 4px;
+  margin-inline-start: 4px;
+}
+.dk-toast-action::after {
+  content: '';
+  position: absolute;
+  inset: -12px -8px;
+}
+.device[data-os='ios'] .dk-toast {
+  min-block-size: 44px;
+  padding: 8px 18px 8px 14px;
+  border-radius: 999px;
+  background: var(--d-glass);
+  border: 0.5px solid var(--d-glass-edge);
+  box-shadow: var(--d-glass-shadow);
+  -webkit-backdrop-filter: blur(28px) saturate(190%);
+  backdrop-filter: blur(28px) saturate(190%);
+  color: var(--d-fg);
+}
+.device[data-os='ios'] .dk-toast[data-tone='success'] .dk-toast-icon { color: var(--d-good); }
+.device[data-os='ios'] .dk-toast[data-tone='error'] .dk-toast-icon { color: var(--d-bad); }
+.device[data-os='ios'] .dk-toast[data-tone='info'] .dk-toast-icon { color: var(--d-accent); }
+.device[data-os='ios'] .dk-toast-action { color: var(--d-accent); }
+/* Material's snackbar sits on the inverse surface. */
+.device[data-os='android'] .dk-toast {
+  inline-size: 100%;
+  min-block-size: 48px;
+  padding: 12px 16px;
+  border-radius: 4px;
+  background: var(--d-fg);
+  color: var(--d-bg);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+.device[data-os='android'] .dk-toast-text { flex: 1 1 auto; }
+.device[data-os='android'] .dk-toast-action { color: var(--d-accent-tint); font-weight: 700; }
+.device[data-os='android'][data-scheme='light'] .dk-toast-action { color: color-mix(in srgb, var(--d-accent) 45%, #ffffff); }
+.device[data-os='android'][data-scheme='dark'] .dk-toast-action { color: color-mix(in srgb, var(--d-accent) 45%, #000000); }
+
+/* ── 13. Motion ──────────────────────────────────────────────────────────── */
+
+/* A screen's sections arrive one after another: a short rise on iOS, Material's
+   emphasised deceleration on Android. Transform and opacity only. */
+.device .d-rise > * {
+  animation: dk-rise 0.42s both;
+}
+.device[data-os='ios'] .d-rise > * { animation-timing-function: cubic-bezier(0.2, 0.9, 0.3, 1); }
+.device[data-os='android'] .d-rise > * { animation-timing-function: cubic-bezier(0.05, 0.7, 0.1, 1); }
+.device .d-rise > :nth-child(2) { animation-delay: 0.04s; }
+.device .d-rise > :nth-child(3) { animation-delay: 0.08s; }
+.device .d-rise > :nth-child(4) { animation-delay: 0.12s; }
+.device .d-rise > :nth-child(5) { animation-delay: 0.16s; }
+.device .d-rise > :nth-child(n + 6) { animation-delay: 0.2s; }
+
+@keyframes dk-rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes dk-grow {
+  from { transform: scaleX(0); }
+  to { transform: none; }
+}
+@keyframes dk-ping {
+  75%, 100% { transform: scale(2.6); opacity: 0; }
+}
+@keyframes dk-shimmer {
+  from { background-position: 100% 0; }
+  to { background-position: 0 0; }
+}
+@keyframes dk-pop {
+  0% { transform: scale(0.6); opacity: 0; }
+  60% { transform: scale(1.08); opacity: 1; }
+  100% { transform: none; opacity: 1; }
+}
+.device .d-pop { animation: dk-pop 0.36s cubic-bezier(0.2, 0.9, 0.3, 1) both; }
+
+/*
+ * The three blocks below change the glass tokens. Their selectors carry
+ * [data-scheme] so they outrank the scheme blocks in section 4, which set the
+ * same tokens; without it the tokens keep their translucent values.
+ *
+ * Reduced transparency (on Windows: Transparency effects switched off): the
+ * bars keep their blur and the glass gets denser, so what is behind them reads
+ * as colour and never as text.
+ */
+@media (prefers-reduced-transparency: reduce) {
+  .device[data-os='ios'][data-scheme='light'] {
+    --d-glass: rgba(255, 255, 255, 0.86);
+    --d-bar: rgba(247, 247, 250, 0.9);
+  }
+  .device[data-os='ios'][data-scheme='dark'] {
+    --d-glass: rgba(44, 44, 48, 0.86);
+    --d-bar: rgba(22, 22, 24, 0.9);
+  }
+}
+/* Someone who asked their system for more contrast gets solid chrome and
+   stronger separators instead of glass. */
+@media (prefers-contrast: more) {
+  .device[data-os='ios'][data-scheme] {
+    --d-glass: var(--d-raised);
+    --d-bar: var(--d-surface);
+    --d-sep: var(--d-fg-3);
+  }
+  .device[data-os='ios'][data-scheme] :is(.dk-tabbar, .dk-header-btn, .dk-toast) {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    border: 1px solid var(--d-fg-2);
+  }
+}
+/* A browser that cannot blur gets solid chrome too: glass without blur lets
+   the screen's text read straight through the bars. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .device[data-os='ios'][data-scheme] {
+    --d-glass: var(--d-raised);
+    --d-bar: var(--d-surface);
+  }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .device *,
@@ -1197,4 +1569,7 @@
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+  /* A live dot and a skeleton stay still rather than flash once. */
+  .device .d-live::after { animation: none !important; opacity: 0; }
+  .device .dk-skeleton { animation: none !important; background: var(--d-fill); }
 }

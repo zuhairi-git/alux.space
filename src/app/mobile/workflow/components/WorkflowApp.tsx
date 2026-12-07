@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   DeviceApp,
@@ -14,7 +14,7 @@ import {
   type DeviceOS,
 } from '../../kit';
 import { APP_ID, palette, tabs, titles, tour, user } from '../app';
-import { TAB_KEYS, type TabKey } from '../data';
+import { TAB_KEYS, alerts, type TabKey } from '../data';
 import { CopilotView } from './CopilotView';
 import { DashboardView } from './DashboardView';
 import { NotificationsView } from './NotificationsView';
@@ -41,6 +41,9 @@ function WorkflowScreens() {
   // The tab lives in the address: a link opens on it, and switching between
   // iOS and Android in the studio keeps it.
   const [tab, setTab] = useDeviceParam<TabKey>('tab', TAB_KEYS, 'dashboard');
+  // Cleared notifications are held here, so the badge on the tab follows them.
+  const [cleared, setCleared] = useState<number[]>([]);
+  const urgent = alerts.filter((alert) => alert.priority === 'critical' && !cleared.includes(alert.id)).length;
 
   return (
     <>
@@ -69,13 +72,19 @@ function WorkflowScreens() {
             {tab === 'dashboard' && <DashboardView go={setTab} />}
             {tab === 'workspaces' && <WorkspacesView go={setTab} />}
             {tab === 'copilot' && <CopilotView />}
-            {tab === 'notifications' && <NotificationsView go={setTab} />}
+            {tab === 'notifications' && <NotificationsView go={setTab} cleared={cleared} setCleared={setCleared} />}
             {tab === 'profile' && <ProfileView />}
           </motion.div>
         </AnimatePresence>
       </main>
 
-      <PlatformTabBar tabs={tabs} active={tab} onSelect={setTab} label="Sections" idBase={APP_ID} />
+      <PlatformTabBar
+        tabs={tabs.map((item) => (item.key === 'notifications' ? { ...item, badge: urgent || undefined } : item))}
+        active={tab}
+        onSelect={setTab}
+        label="Sections"
+        idBase={APP_ID}
+      />
       <DeviceTour app={APP_ID} content={tour} />
     </>
   );

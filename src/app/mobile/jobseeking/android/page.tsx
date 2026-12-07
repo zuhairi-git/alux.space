@@ -1,8 +1,7 @@
 'use client';
 
 import { JobSeekingApp } from '../components';
-import { androidTheme } from '../../shared';
 
-export default function JobSeekingAndroidApp() {
-    return <JobSeekingApp theme={androidTheme} />;
+export default function AndroidApp() {
+  return <JobSeekingApp os="android" />;
 }

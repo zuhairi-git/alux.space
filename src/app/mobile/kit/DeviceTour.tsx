@@ -20,6 +20,8 @@ export interface DeviceTourContent {
   mark: React.ReactNode;
   features: { icon: string; label: string; desc: string }[];
   tips: { icon: string; title: string; body: string }[];
+  /** The heading above the tips. Defaults to "Try asking Copilot". */
+  tipsTitle?: string;
 }
 
 const seenKey = (app: string) => `alux:device-tour:${app}`;
@@ -108,7 +110,7 @@ export function DeviceTour({ app, content }: { app: string; content: DeviceTourC
             ))}
           </PlatformList>
 
-          <PlatformList header="Try asking Copilot">
+          <PlatformList header={content.tipsTitle ?? 'Try asking Copilot'}>
             {content.tips.map((tip) => (
               <PlatformListRow
                 key={tip.title}

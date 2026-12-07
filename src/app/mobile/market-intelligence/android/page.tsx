@@ -2,7 +2,6 @@
 
 import { MarketIntelligenceApp } from '../components';
 
-export default function MarketIntelligenceAndroidApp() {
-    return <MarketIntelligenceApp os="android" />;
+export default function AndroidApp() {
+  return <MarketIntelligenceApp os="android" />;
 }
-

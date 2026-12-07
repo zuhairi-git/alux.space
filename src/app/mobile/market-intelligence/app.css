@@ -1,0 +1,93 @@
+/*
+ * Meridian — what the app adds to the device kit. Scoped to its own frame.
+ * Type roles, colours and platform chrome all come from kit/device.css.
+ */
+
+/* Figures lead (§5.3): set in the monospace face with tabular numerals, so
+   columns of prices line up and a changing value does not shift its neighbours. */
+.device[data-app='market-intelligence'] .mi-num {
+  font-family: 'SF Mono', ui-monospace, 'Roboto Mono', var(--font-mono), monospace;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+}
+
+/* Chart: the plot reveals from the leading edge when its data changes. */
+.device[data-app='market-intelligence'] .mi-chart {
+  position: relative;
+  touch-action: pan-y;
+  cursor: crosshair;
+  border-radius: 8px;
+}
+.device[data-app='market-intelligence'] .mi-chart:focus-visible {
+  outline: 2px solid var(--d-accent);
+  outline-offset: 4px;
+}
+.device[data-app='market-intelligence'] .mi-chart-plot {
+  display: block;
+  inline-size: 100%;
+  animation: mi-reveal 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.device[data-app='market-intelligence'] .mi-chart-cursor {
+  position: absolute;
+  inset-block: 0;
+  inline-size: 1px;
+  background: currentColor;
+  opacity: 0.45;
+  pointer-events: none;
+}
+.device[data-app='market-intelligence'] .mi-chart-dot {
+  position: absolute;
+  inline-size: 10px;
+  block-size: 10px;
+  margin: -5px;
+  border-radius: 999px;
+  background: currentColor;
+  box-shadow: 0 0 0 3px var(--d-here);
+  pointer-events: none;
+}
+@keyframes mi-reveal {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0); }
+}
+[dir='rtl'] .device[data-app='market-intelligence'] .mi-chart-plot { animation-name: mi-reveal-rtl; }
+@keyframes mi-reveal-rtl {
+  from { clip-path: inset(0 0 0 100%); }
+  to { clip-path: inset(0); }
+}
+
+/* Heatmap tile: the wash deepens with the size of the move. The figure stays
+   in the text colour, so it reads at every depth. */
+.device[data-app='market-intelligence'] .mi-heat {
+  background: color-mix(in srgb, var(--mi-heat-tone) var(--mi-heat), var(--d-surface));
+  border-radius: var(--d-r-tile);
+}
+.device[data-app='market-intelligence'] .mi-heat[aria-pressed='true'] {
+  box-shadow: inset 0 0 0 2px var(--d-fg);
+}
+
+/* The trailing column of a ticker row: price over change, right-aligned. */
+.device[data-app='market-intelligence'] .mi-figures {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  color: var(--d-fg);
+}
+
+/* A reply that is still arriving ends in a caret. */
+.device[data-app='market-intelligence'] .mi-caret {
+  display: inline-block;
+  inline-size: 2px;
+  block-size: 1em;
+  margin-inline-start: 2px;
+  vertical-align: text-bottom;
+  background: currentColor;
+  animation: mi-blink 1s steps(2, start) infinite;
+}
+@keyframes mi-blink {
+  to { visibility: hidden; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .device[data-app='market-intelligence'] .mi-chart-plot { animation: none; }
+  .device[data-app='market-intelligence'] .mi-caret { animation: none; }
+}

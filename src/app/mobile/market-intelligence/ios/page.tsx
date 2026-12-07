@@ -2,7 +2,6 @@
 
 import { MarketIntelligenceApp } from '../components';
 
-export default function MarketIntelligenceIOSApp() {
-    return <MarketIntelligenceApp os="ios" />;
+export default function IOSApp() {
+  return <MarketIntelligenceApp os="ios" />;
 }
-
