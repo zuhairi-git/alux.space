@@ -138,14 +138,14 @@ export const androidTheme: MobileTheme = {
         colorful: 'bg-background text-foreground',
     },
     card: {
-        dark: 'bg-ds-dark-3/90 backdrop-blur-xl rounded-[28px] shadow-lg border border-ds-gray-600/30',
-        light: 'bg-ds-gray-50/95 backdrop-blur-xl rounded-[28px] shadow-[0_1px_3px_rgba(0,0,0,0.12),0_1px_2px_rgba(0,0,0,0.06)] border border-ds-gray-200/60',
-        colorful: 'bg-ds-card-colorful-from/60 backdrop-blur-xl rounded-[28px] shadow-lg border border-primary/20',
+        dark: 'bg-[#151A23] rounded-[28px] border border-white/[0.08] shadow-sm',
+        light: 'bg-[#F3F2EC] rounded-[28px] border border-slate-900/[0.07] shadow-[0_1px_2px_rgba(0,0,0,0.05)]',
+        colorful: 'bg-[#151230] rounded-[28px] border border-primary/20 shadow-sm',
     },
     header: {
-        dark: 'bg-ds-dark-2/95 backdrop-blur-2xl border-b border-ds-gray-600/30',
-        light: 'bg-ds-gray-50/95 backdrop-blur-2xl border-b border-ds-gray-200/50 shadow-[0_1px_2px_rgba(0,0,0,0.05)]',
-        colorful: 'bg-ds-card-colorful-from/80 backdrop-blur-2xl border-b border-primary/20',
+        dark: 'bg-[#0F131A]/98 border-b border-white/[0.07]',
+        light: 'bg-[#FAF9F5]/98 border-b border-slate-900/[0.07]',
+        colorful: 'bg-[#0C0A20]/98 border-b border-primary/20',
     },
     nav: {
         dark: 'bg-ds-dark-2/90 backdrop-blur-xl border-ds-gray-600/30',
@@ -252,9 +252,9 @@ export const iosTheme: MobileTheme = {
         colorful: 'bg-background text-foreground',
     },
     card: {
-        dark: 'bg-ds-dark-2/65 backdrop-blur-[24px] backdrop-saturate-[200%] border border-white/[0.06] rounded-[22px] shadow-[0_4px_24px_rgba(0,0,0,0.25)]',
-        light: 'bg-white/55 backdrop-blur-[24px] backdrop-saturate-[200%] border border-white/70 rounded-[22px] shadow-[0_2px_16px_rgba(0,0,0,0.04)]',
-        colorful: 'bg-ds-card-colorful-from/35 backdrop-blur-[24px] backdrop-saturate-[200%] border border-primary/15 rounded-[22px] shadow-[0_4px_24px_rgba(0,0,0,0.25)]',
+        dark: 'bg-ds-dark-2/60 backdrop-blur-[28px] backdrop-saturate-[200%] border border-white/[0.10] rounded-[24px] shadow-[inset_0_1px_0_rgba(255,255,255,0.10),0_8px_28px_rgba(0,0,0,0.28)]',
+        light: 'bg-white/68 backdrop-blur-[28px] backdrop-saturate-[200%] border border-white/85 rounded-[24px] shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_4px_20px_rgba(15,23,42,0.05)]',
+        colorful: 'bg-ds-card-colorful-from/45 backdrop-blur-[28px] backdrop-saturate-[200%] border border-primary/22 rounded-[24px] shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_8px_28px_rgba(0,0,0,0.3)]',
     },
     header: {
         dark: 'bg-ds-dark-2/50 backdrop-blur-[30px] backdrop-saturate-[200%] border-b border-white/[0.06]',

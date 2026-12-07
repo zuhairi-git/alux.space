@@ -241,6 +241,13 @@ export const semantic = {
   textOnDark:       'var(--text-on-dark)',      // text ON dark/gradient surfaces
   textOnCosmic:     'var(--text-on-cosmic)',    // text ON the fixed cosmic gradient
   textSubtle:       'var(--text-subtle)',       // decorative low-emphasis text
+  surfaceCanvas:    'var(--surface-canvas)',
+  surface1:         'var(--surface-1)',
+  surface2:         'var(--surface-2)',
+  surfaceFloating:  'var(--surface-floating)',
+  surfaceGlass:     'var(--surface-glass)',
+  borderSubtle:     'var(--border-subtle)',
+  borderStrong:     'var(--border-strong)',
 } as const;
 
 // ─── Typography ─────────────────────────────────────────────
@@ -249,6 +256,10 @@ export const fontFamily = {
   poppins:  'var(--font-poppins)',
   roboto:   'var(--font-roboto)',
   tajawal:  'var(--font-tajawal)',
+  display:  'var(--font-display)',
+  sans:     'var(--font-sans)',
+  arabic:   'var(--font-arabic)',
+  mono:     'var(--font-mono)',
 } as const;
 
 export const fontSize = {

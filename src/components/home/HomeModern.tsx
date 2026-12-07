@@ -1,846 +1,701 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
+import { AnimatePresence, motion } from 'framer-motion';
 import Navigation from '@/components/Navigation';
-import Icon from '@/components/ui/Icon';
 import ExperienceStats from './ExperienceStats';
+import TestimonialCarousel from '@/components/TestimonialCarousel';
+import { Button, Icon } from '@/design-system';
 import { useLanguage } from '@/context/LanguageContext';
 import { useTranslations } from '@/hooks/useTranslations';
+import { useGlobalAudio } from '@/context/AudioPlayerContext';
+import { triggerCommandMenu } from '@/components/ui/CommandMenu';
 import { localizePath } from '@/i18n';
+import { HOME_COPY } from '@/data/homeCopy';
 import { useAnalyticsTracking } from '../../../seo/AnalyticsProvider';
 
 const LINKEDIN_URL = 'https://www.linkedin.com/in/ali-zuhairi/';
+const FEATURED_AUDIO_SRC = '/audio/blog/Sharpened-by-the-Machine_ AI-and-Human-Development.mp3';
 
-/**
- * Modern profile-first homepage.
- *
- * Design intent: typography-led and airy — bare accent icons, hairline
- * dividers and gradient numerals instead of nested chip/panel chrome.
- * Color is reserved for meaning: the gradient career timeline, the focus
- * numerals and the single cosmic podcast tile. The only animations are a
- * few status-dot pulses (disabled under prefers-reduced-motion);
- * everything else is plain CSS hover transitions, so the page stays calm
- * on mobile and desktop alike.
- *
- * Bento rhythm: 4+2 (about / now), full-width career timeline, 3+3
- * (skills / focus), 4+2 (podcast / languages), full-width toolbox. The
- * podcast tile is the grid's single cosmic-gradient accent — every other
- * tile sits on the flat card surface so the eye lands there last.
- *
- * Section ids mirror the classic design (work-experience, digital-dreams,
- * strengths-skills, podcast, testimonials) so the navigation hash links
- * keep working on both designs.
- */
-
-interface Copy {
-  availability: string;
-  heroLead: string;
-  heroStatementPre: string;
-  heroStatementHighlight: string;
-  thatsMe: string;
-  portraitYearsLabel: string;
-  role: string;
-  basedIn: string;
-  viewPortfolio: string;
-  glanceLabel: string;
-  glanceTitle: string;
-  aboutTitle: string;
-  nowLabel: string;
-  nowRole: string;
-  nowCompany: string;
-  nowSince: string;
-  nowPoints: string[];
-  careerTitle: string;
-  career: { role: string; company: string; period: string; duration: string }[];
-  skillsTitle: string;
-  skills: { label: string; icon: string }[];
-  focusTitle: string;
-  focus: string[];
-  toolboxTitle: string;
-  toolGroups: { label: string; icon: string; tools: string[] }[];
-  languagesTitle: string;
-  languages: { code: string; name: string }[];
-  podcastTitle: string;
-  podcastText: string;
-  podcastCta: string;
-  workLabel: string;
-  workTitle: string;
-  workSubtitle: string;
-  viewAll: string;
-  caseStudy: string;
-  prototype: string;
-  testimonialsLabel: string;
-  ctaTitle: string;
-  ctaText: string;
-}
-
-const COPY: Record<'en' | 'fi', Copy> = {
-  en: {
-    availability: 'Open to new ideas & collaborations',
-    heroLead: "Hi, I'm Ali —",
-    heroStatementPre: 'I turn complexity into',
-    heroStatementHighlight: 'clarity.',
-    thatsMe: "that's me!",
-    portraitYearsLabel: 'years in design',
-    role: 'Product Owner & Design Leader',
-    basedIn: 'Helsinki, Finland',
-    viewPortfolio: 'View Portfolio',
-    glanceLabel: 'AT A GLANCE',
-    glanceTitle: 'The essentials, in one view',
-    aboutTitle: 'A little about me',
-    nowLabel: 'Right now',
-    nowRole: 'Product Owner & Designer',
-    nowCompany: 'Webropol · Helsinki',
-    nowSince: 'Since 2023',
-    nowPoints: ['International multi-team coordination', 'End-to-end platform design'],
-    careerTitle: 'Career path',
-    career: [
-      { role: 'Product Owner & Designer', company: 'Webropol, Helsinki', period: '2023 – Present', duration: '3+ yrs' },
-      { role: 'Product Designer', company: 'Reslink Solutions, Espoo', period: '2016 – 2023', duration: '7 yrs' },
-      { role: 'UI/UX Designer', company: 'Reslink Solutions, Helsinki', period: '2014 – 2016', duration: '2 yrs' },
-    ],
-    skillsTitle: 'Strengths & skills',
-    skills: [
-      { label: 'Team Leadership', icon: 'groups' },
-      { label: 'Product Strategy', icon: 'lightbulb' },
-      { label: 'Design & Prototyping', icon: 'palette' },
-      { label: 'User Research', icon: 'science' },
-      { label: 'Development', icon: 'code' },
-      { label: 'Agile Management', icon: 'checklist' },
-    ],
-    focusTitle: 'Focus areas',
-    focus: [
-      'AI Integration',
-      'Design Systems',
-      'Product Strategy',
-      'UX Research & Testing',
-      'Team Building',
-      'Workshops & Facilitation',
-    ],
-    toolboxTitle: 'Toolbox',
-    toolGroups: [
-      { label: 'Design', icon: 'palette', tools: ['Figma', 'Figma Make', 'Adobe CC', 'Claude Design'] },
-      { label: 'AI & Development', icon: 'smart_toy', tools: ['GitHub Copilot', 'Claude Code', 'Antigravity', 'Context Engineering', 'React', 'GCP', 'Azure'] },
-      { label: 'Product & Agile', icon: 'checklist', tools: ['HubSpot', 'Scrum', 'Jira', 'Confluence'] },
-    ],
-    languagesTitle: 'Languages',
-    languages: [
-      { code: 'EN', name: 'English' },
-      { code: 'AR', name: 'Arabic' },
-      { code: 'FI', name: 'Finnish' },
-    ],
-    podcastTitle: 'The podcast',
-    podcastText: 'Thoughts on design, AI and product — in audio form.',
-    podcastCta: 'Listen now',
-    workLabel: 'SELECTED WORK',
-    workTitle: 'Case studies & prototypes',
-    workSubtitle: 'A snapshot of the problems I love solving.',
-    viewAll: 'View all projects',
-    caseStudy: 'Case Study',
-    prototype: 'Prototype',
-    testimonialsLabel: 'TESTIMONIALS',
-    ctaTitle: "Let's build something people love",
-    ctaText: 'Always happy to talk design, product and AI.',
-  },
-  fi: {
-    availability: 'Avoin uusille ideoille ja yhteistyölle',
-    heroLead: 'Hei, olen Ali —',
-    heroStatementPre: 'muunnan monimutkaisuuden',
-    heroStatementHighlight: 'selkeydeksi.',
-    thatsMe: 'tässä minä!',
-    portraitYearsLabel: 'vuotta designia',
-    role: 'Tuoteomistaja & designjohtaja',
-    basedIn: 'Helsinki, Suomi',
-    viewPortfolio: 'Katso portfolio',
-    glanceLabel: 'YHDELLÄ SILMÄYKSELLÄ',
-    glanceTitle: 'Olennaisin yhdessä näkymässä',
-    aboutTitle: 'Hieman minusta',
-    nowLabel: 'Juuri nyt',
-    nowRole: 'Tuoteomistaja & suunnittelija',
-    nowCompany: 'Webropol · Helsinki',
-    nowSince: 'Vuodesta 2023',
-    nowPoints: ['Kansainvälinen monitiimikoordinaatio', 'Alustan päästä päähän -suunnittelu'],
-    careerTitle: 'Urapolku',
-    career: [
-      { role: 'Tuoteomistaja & suunnittelija', company: 'Webropol, Helsinki', period: '2023 – nykyhetki', duration: '3+ v' },
-      { role: 'Tuotesuunnittelija', company: 'Reslink Solutions, Espoo', period: '2016 – 2023', duration: '7 v' },
-      { role: 'UI/UX-suunnittelija', company: 'Reslink Solutions, Helsinki', period: '2014 – 2016', duration: '2 v' },
-    ],
-    skillsTitle: 'Vahvuudet & taidot',
-    skills: [
-      { label: 'Tiimin johtaminen', icon: 'groups' },
-      { label: 'Tuotestrategia', icon: 'lightbulb' },
-      { label: 'Suunnittelu & prototyypit', icon: 'palette' },
-      { label: 'Käyttäjätutkimus', icon: 'science' },
-      { label: 'Kehitys', icon: 'code' },
-      { label: 'Ketterä hallinta', icon: 'checklist' },
-    ],
-    focusTitle: 'Painopistealueet',
-    focus: [
-      'Tekoälyn integrointi',
-      'Designjärjestelmät',
-      'Tuotestrategia',
-      'UX-tutkimus & testaus',
-      'Tiimin rakentaminen',
-      'Työpajat & fasilitointi',
-    ],
-    toolboxTitle: 'Työkalupakki',
-    toolGroups: [
-      { label: 'Suunnittelu', icon: 'palette', tools: ['Figma', 'Figma Make', 'Adobe CC', 'Claude Design'] },
-      { label: 'Tekoäly & kehitys', icon: 'smart_toy', tools: ['GitHub Copilot', 'Claude Code', 'Antigravity', 'Context Engineering', 'React', 'GCP', 'Azure'] },
-      { label: 'Tuote & ketteryys', icon: 'checklist', tools: ['HubSpot', 'Scrum', 'Jira', 'Confluence'] },
-    ],
-    languagesTitle: 'Kielet',
-    languages: [
-      { code: 'EN', name: 'englanti' },
-      { code: 'AR', name: 'arabia' },
-      { code: 'FI', name: 'suomi' },
-    ],
-    podcastTitle: 'Podcast',
-    podcastText: 'Ajatuksia designista, tekoälystä ja tuotteista — äänimuodossa.',
-    podcastCta: 'Kuuntele nyt',
-    workLabel: 'VALITUT TYÖT',
-    workTitle: 'Case-tutkimukset & prototyypit',
-    workSubtitle: 'Läpileikkaus ongelmista, joita rakastan ratkaista.',
-    viewAll: 'Katso kaikki projektit',
-    caseStudy: 'Case study',
-    prototype: 'Prototyyppi',
-    testimonialsLabel: 'SUOSITTELUT',
-    ctaTitle: 'Rakennetaan jotain, jota ihmiset rakastavat',
-    ctaText: 'Keskustelen aina mielelläni designista, tuotteista ja tekoälystä.',
-  },
-};
-
-const TESTIMONIALS = {
+const TESTIMONIALS_BY_LOCALE = {
   en: [
     {
-      text: 'Ali is a creative product designer. You will find a lot of artists with too busy layouts and art forms. But Ali takes a lead in impressive yet simple and relevant product designs. He has this cunning ability to solve complex problem with simple solutions using his design skills.',
-      highlights: ['creative product designer', 'impressive yet simple', 'solve complex problem with simple solutions'],
+      text: "Ali is a creative product designer. You will find a lot of artists with too busy layouts and art forms. But Ali takes a lead in impressive yet simple and relevant product designs. He has this cunning ability to solve complex problem with simple solutions using his design skills. His arts speaks visually, does the job perfectly and leaves a long lasting impression.",
       name: 'Fahad M',
       position: 'IT Contractor | Travelodge Hotels Limited',
       initials: 'FM',
+      highlights: ['creative product designer', 'impressive yet simple', 'solve complex problem with simple solutions'],
     },
     {
       text: 'Ali is an exceptional and experienced UI/UX designer with more than ten years of professional experience specialising in product design for technology companies. Ali believes that design is not about deliverables and beautiful pixels but about solving problems and achieving business and user goals. He always delivers on time and on budget.',
-      highlights: ['exceptional and experienced', 'solving problems', 'delivers on time and on budget'],
       name: 'Constantin Buda',
-      position: 'CMO at Vidalico Digital | Hubspot Agency Partner | SicTic Member',
+      position: 'CMO at Vidalico Digital | Hubspot Agency Partner',
       initials: 'CB',
+      highlights: ['exceptional and experienced', 'more than ten years', 'solving problems and achieving business and user goals'],
     },
   ],
   fi: [
     {
-      text: 'Ali on luova tuotesuunnittelija. Löydät paljon taiteilijoita, joilla on liian kiireisiä taiteen muotoja. Mutta Ali on edelläkävijä vaikuttavissa mutta yksinkertaisissa ja merkityksellisissä tuotesuunnitteluissa. Hänellä on tämä ovela kyky ratkaista monimutkaisia ongelmia yksinkertaisilla ratkaisuilla.',
-      highlights: ['luova tuotesuunnittelija', 'vaikuttavissa mutta yksinkertaisissa', 'ratkaista monimutkaisia ongelmia yksinkertaisilla ratkaisuilla'],
+      text: 'Ali on luova tuotesuunnittelija. Ali on edelläkävijä vaikuttavissa mutta yksinkertaisissa ja merkityksellisissä tuotesuunnitteluissa. Hänellä on kyky ratkaista monimutkaisia ongelmia yksinkertaisilla ratkaisuilla ja jättää pitkäaikaisen vaikutelman.',
       name: 'Fahad M',
       position: 'IT-urakoitsija | Travelodge Hotels Limited',
       initials: 'FM',
+      highlights: ['luova tuotesuunnittelija', 'vaikuttavissa mutta yksinkertaisissa', 'ratkaista monimutkaisia ongelmia yksinkertaisilla ratkaisuilla'],
     },
     {
-      text: 'Ali on poikkeuksellinen ja kokenut UI/UX-suunnittelija, jolla on yli kymmenen vuoden ammattikokemus erikoistuen tuotesuunnitteluun teknologiayrityksissä. Ali uskoo, että suunnittelu ei ole kyse toimitettavista ja kauniista pikseleistä, vaan ongelmien ratkaisemisesta. Hän toimittaa aina ajallaan ja budjetissa.',
-      highlights: ['poikkeuksellinen ja kokenut', 'ongelmien ratkaisemisesta', 'toimittaa aina ajallaan ja budjetissa'],
+      text: 'Ali on poikkeuksellinen ja kokenut UI/UX-suunnittelija, jolla on yli kymmenen vuoden ammattikokemus teknologiayrityksissä. Suunnittelu ei ole hänelle pelkkiä pikseleitä, vaan ongelmien ratkaisemista sekä liiketoiminnan ja käyttäjien tavoitteiden saavuttamista.',
       name: 'Constantin Buda',
-      position: 'CMO Vidalico Digitalissa | Hubspot Agency Partner | SicTic-jäsen',
+      position: 'CMO, Vidalico Digital | Hubspot Agency Partner',
       initials: 'CB',
+      highlights: ['poikkeuksellinen ja kokenut', 'yli kymmenen vuoden ammattikokemus', 'liiketoiminnan ja käyttäjien tavoitteiden saavuttamisesta'],
+    },
+  ],
+  ar: [
+    {
+      text: 'علي مصمم منتجات مبدع يتصدّر في تقديم تصاميم مؤثرة وبسيطة وذات صلة حقيقية بالمنتج. يمتلك قدرة استثنائية على حل المشكلات المعقدة بحلول واضحة تترك انطباعاً طويل الأمد.',
+      name: 'Fahad M',
+      position: 'مستشار تقنية معلومات | Travelodge Hotels Limited',
+      initials: 'FM',
+      highlights: ['مصمم منتجات مبدع', 'حل المشكلات المعقدة بحلول واضحة'],
+    },
+    {
+      text: 'علي مصمم واجهات وتجربة مستخدم متمرس بخبرة تتجاوز عشر سنوات في شركات التقنية. يؤمن بأن التصميم ليس مجرد عناصر جمالية بل حل للمشكلات وتحقيق لأهداف العمل والمستخدمين، مع التزام دائم بالوقت والميزانية.',
+      name: 'Constantin Buda',
+      position: 'المدير التنفيذي للتسويق | Vidalico Digital',
+      initials: 'CB',
+      highlights: ['خبرة تتجاوز عشر سنوات', 'حل للمشكلات وتحقيق لأهداف العمل والمستخدمين'],
     },
   ],
 };
-
-const escapeRegExp = (value: string) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-
-/** Renders text with the given phrases wrapped in a highlighter tint. */
-const HighlightedText = ({ text, phrases }: { text: string; phrases: string[] }) => {
-  const present = phrases.filter((phrase) => text.includes(phrase));
-  if (present.length === 0) return <>{text}</>;
-  const pattern = new RegExp(`(${present.map(escapeRegExp).join('|')})`, 'g');
-  return (
-    <>
-      {text.split(pattern).map((part, index) =>
-        present.includes(part) ? (
-          <span key={index} className="rounded px-1 py-0.5 bg-[var(--primary)]/15 text-[var(--accent-text)] font-medium">
-            {part}
-          </span>
-        ) : (
-          <React.Fragment key={index}>{part}</React.Fragment>
-        )
-      )}
-    </>
-  );
-};
-
-/** Section header: label chip, heading, gradient underline bar. */
-const SectionHeading = ({ icon, label, title }: { icon: string; label: string; title: string }) => (
-  <div className="text-center mb-10 md:mb-12">
-    <div className="inline-flex items-center gap-2 mb-3 px-4 py-1.5 rounded-full bg-[var(--primary)]/10 border border-[var(--card-border)]">
-      <Icon name={icon} size="xs" className="text-[var(--primary)]" />
-      <span className="text-xs font-semibold tracking-widest text-[var(--accent-text)]">{label}</span>
-    </div>
-    <h2 className="text-3xl md:text-4xl font-bold tracking-tight">{title}</h2>
-    <div
-      className="h-1 w-16 mx-auto mt-4 rounded-full bg-gradient-to-r from-[var(--gradient-start)] via-[var(--gradient-mid)] to-[var(--gradient-end)]"
-      aria-hidden="true"
-    />
-  </div>
-);
-
-/** Bento tile shell — flat card surface with a hover accent border. */
-const Tile = ({
-  id,
-  className = '',
-  children,
-}: {
-  id?: string;
-  className?: string;
-  children: React.ReactNode;
-}) => (
-  <div
-    id={id}
-    className={`relative overflow-hidden rounded-3xl border bg-[var(--card-from-bg)] border-[var(--card-border)] p-6 md:p-7 transition-all duration-300 hover:border-[var(--primary)]/40 hover:shadow-lg hover:shadow-[var(--card-hover-shadow-color)] ${className}`}
-  >
-    {children}
-  </div>
-);
-
-const TileTitle = ({ icon, text }: { icon: string; text: string }) => (
-  <h3 className="flex items-center gap-2.5 text-sm font-semibold uppercase tracking-wider text-[var(--muted-foreground)] mb-5">
-    <Icon name={icon} size="sm" className="text-[var(--accent-text)]" />
-    {text}
-  </h3>
-);
 
 export default function HomeModern() {
   const { locale } = useLanguage();
   const { t } = useTranslations(locale);
   const { trackEvent } = useAnalyticsTracking();
+  const { currentTrack, isPlaying, playTrack } = useGlobalAudio();
 
-  const c = COPY[locale as 'en' | 'fi'] ?? COPY.en;
-  const testimonials = TESTIMONIALS[locale as 'en' | 'fi'] ?? TESTIMONIALS.en;
-  const href = (path: string) => localizePath(path, locale);
+  const copy = HOME_COPY[locale as keyof typeof HOME_COPY] ?? HOME_COPY.en;
+  const [activeEcosystemId, setActiveEcosystemId] = useState<'workflow' | 'market' | 'jobseeking'>('workflow');
 
-  const projects = [
-    {
-      title: t('portfolio.cases.healthcare'),
-      href: '/portfolio/healthcare-prioritization',
-      image: '/images/portfolio/healthcare/healthcare.jpg',
-      tag: c.caseStudy,
-      tagClass: 'text-ds-violet-300',
-    },
-    {
-      title: t('portfolio.cases.accessibility'),
-      href: '/portfolio/accessibility',
-      image: '/images/portfolio/accessibility/accessiblity-showcase.jpg',
-      tag: c.caseStudy,
-      tagClass: 'text-ds-violet-300',
-    },
-    {
-      title: t('portfolio.cases.collaboration'),
-      href: '/portfolio/workflow',
-      image: '/images/portfolio/collaboration/cover.jpg',
-      tag: c.prototype,
-      tagClass: 'text-ds-cyan-400',
-    },
-  ];
+  const activeEcosystem =
+    copy.flagships.find((item) => item.id === activeEcosystemId) ?? copy.flagships[0];
+
+  const isFeaturedTrackPlaying =
+    currentTrack?.id === 'sharpened-by-machine' && isPlaying;
+
+  const handleFeaturedAudioToggle = () => {
+    playTrack({
+      id: 'sharpened-by-machine',
+      title: 'Sharpened by the Machine: AI & Human Development',
+      subtitle: 'Ali Al-Zuhairi · Audio Essay',
+      src: FEATURED_AUDIO_SRC,
+      slug: 'sharpened-by-machine',
+      durationLabel: copy.featuredAudioDuration,
+    });
+    trackEvent('home_audio_toggle', 'audio', 'sharpened-by-machine');
+  };
 
   return (
-    <main id="main-content" className="min-h-screen bg-theme">
+    <div className="min-h-screen bg-background text-foreground">
       <Navigation />
 
-      {/* ── Profile hero — everything important above the fold ── */}
-      <header className="relative overflow-hidden pt-28 md:pt-40 pb-12 md:pb-16" role="banner">
-        {/* Static aurora mesh — pure CSS, no motion */}
-        <div
-          className="absolute inset-0 pointer-events-none"
-          aria-hidden="true"
-          style={{
-            background:
-              'radial-gradient(600px 420px at 12% 18%, rgb(var(--glow-primary-rgb) / 0.16), transparent 65%),' +
-              'radial-gradient(520px 380px at 88% 26%, rgb(var(--glow-secondary-rgb) / 0.13), transparent 65%),' +
-              'radial-gradient(720px 520px at 45% 108%, rgb(var(--glow-tertiary-rgb) / 0.12), transparent 65%)',
-          }}
-        />
-        {/* Dotted grid texture — subtle designer's-desk feel */}
-        <div
-          className="absolute inset-0 pointer-events-none"
-          aria-hidden="true"
-          style={{
-            backgroundImage: 'radial-gradient(rgb(var(--glow-primary-rgb) / 0.12) 1px, transparent 1.5px)',
-            backgroundSize: '26px 26px',
-          }}
-        />
-
-        <div className="container mx-auto px-4 max-w-6xl relative z-10">
-          <div className="grid md:grid-cols-[1fr_minmax(0,18rem)] lg:grid-cols-[1fr_minmax(0,21rem)] gap-10 lg:gap-14 items-center">
-            {/* Intro */}
-            <div className="text-center md:text-start">
-              <div className="inline-flex items-center gap-2 mb-5 px-4 py-1.5 rounded-full border bg-[var(--card-from-bg)] border-[var(--card-border)]">
-                <span className="relative flex w-2 h-2" aria-hidden="true">
-                  <span className="animate-ping motion-reduce:animate-none absolute inline-flex h-full w-full rounded-full bg-[var(--color-success)] opacity-60" />
-                  <span className="relative inline-flex rounded-full w-2 h-2 bg-[var(--color-success)]" />
-                </span>
-                <span className="text-xs font-semibold text-[var(--foreground)]/80">{c.availability}</span>
+      <main id="main-content" className="pt-24 md:pt-32 pb-20">
+        {/* =========================================================
+            00 · EDITORIAL HERO
+           ========================================================= */}
+        <section className="container mx-auto px-4 max-w-6xl pb-16 md:pb-24">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            {/* Left Editorial Thesis */}
+            <div className="lg:col-span-7 space-y-6">
+              <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full surface-panel text-xs font-medium text-[var(--foreground)]/90">
+                <span className="h-2 w-2 rounded-full bg-[var(--color-success)] animate-pulse" />
+                <span>{copy.statusBadge}</span>
               </div>
 
-              {/* Statement headline with a marker-highlighted word */}
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.12] tracking-tight mb-5">
-                <span className="block">{c.heroLead}</span>
-                <span className="block mt-2">
-                  {c.heroStatementPre}{' '}
-                  <span className="inline-block px-3 py-0.5 rounded-2xl text-[var(--text-on-primary)] [background:var(--btn-primary-gradient)] shadow-lg shadow-[var(--card-shadow-color)]">
-                    {c.heroStatementHighlight}
-                  </span>
+              <p className="editorial-kicker">{copy.heroEyebrow}</p>
+
+              <h1 className="text-4xl sm:text-5xl lg:text-[3.55rem] font-extrabold tracking-tight leading-[1.08]">
+                {copy.heroTitlePre}
+                <span className="bg-gradient-to-r from-[var(--primary)] via-[var(--gradient-mid)] to-[var(--gradient-end)] bg-clip-text text-transparent">
+                  {copy.heroTitleHighlight}
                 </span>
+                {copy.heroTitlePost}
               </h1>
 
-              <p className="text-lg md:text-xl font-semibold mb-8">
-                <span className="bg-gradient-to-r from-[var(--gradient-start)] via-[var(--gradient-mid)] to-[var(--gradient-end)] bg-clip-text text-transparent">
-                  Ali Al-Zuhairi
-                </span>
-                <span className="text-[var(--muted-foreground)]"> · {c.role} @ Webropol</span>
+              <p className="text-base sm:text-lg text-[var(--muted-foreground)] leading-relaxed max-w-2xl">
+                {copy.heroDescription}
               </p>
 
-              {/* CTAs */}
-              <div className="flex flex-wrap justify-center md:justify-start items-center gap-3">
+              <div className="flex flex-wrap items-center gap-3 pt-2">
                 <Link
-                  href={href('/portfolio')}
-                  onClick={() => trackEvent('hero_cta_click', 'homepage_modern', 'portfolio')}
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl font-semibold text-[var(--text-on-primary)] [background:var(--btn-primary-gradient)] hover:[background:var(--btn-primary-gradient-hover)] shadow-lg shadow-[var(--card-shadow-color)] transition-all duration-300 hover:-translate-y-0.5"
+                  href={localizePath('/portfolio', locale)}
+                  onClick={() => trackEvent('hero_cta_portfolio', 'home', locale)}
+                  className="inline-flex items-center gap-2 h-12 px-6 rounded-xl [background:var(--btn-primary-gradient)] text-[var(--text-on-primary)] font-semibold text-sm shadow-lg hover:opacity-95 transition-all"
                 >
-                  {c.viewPortfolio}
-                  <Icon name="arrow_forward" size="sm" />
+                  <span>{copy.ctaPrimary}</span>
+                  <Icon name="arrow_forward" size="sm" className="rtl-mirror" />
                 </Link>
+
                 <a
-                  href={LINKEDIN_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => trackEvent('hero_cta_click', 'homepage_modern', 'linkedin')}
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl font-semibold border bg-[var(--card-from-bg)] border-[var(--card-border)] text-[var(--accent-text)] hover:border-[var(--primary)]/50 hover:bg-[var(--primary)]/10 transition-all duration-300 hover:-translate-y-0.5"
+                  href="#flagship-ecosystems"
+                  onClick={() => trackEvent('hero_cta_prototypes', 'home', locale)}
+                  className="inline-flex items-center gap-2 h-12 px-5 rounded-xl surface-panel hover:border-[var(--primary)]/50 text-sm font-semibold text-[var(--foreground)] transition-colors"
                 >
-                  <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
-                  </svg>
-                  LinkedIn
+                  <Icon name="ios" size="sm" tone="primary" />
+                  <span>{copy.ctaPrototypes}</span>
                 </a>
+
+                <Button
+                  variant="tertiary"
+                  size="lg"
+                  onClick={triggerCommandMenu}
+                  leftIcon={<Icon name="search" size="sm" />}
+                  className="rounded-xl border border-[var(--border-subtle)] hidden sm:inline-flex"
+                >
+                  <span className="font-mono-tabular text-xs text-[var(--muted-foreground)]">⌘K</span>
+                </Button>
               </div>
             </div>
 
-            {/* Breakout portrait — cutout rising over a gradient arch */}
-            <div className="relative mx-auto w-64 sm:w-72 md:w-full max-w-sm mt-6 md:mt-0">
-              {/* Hand-drawn "that's me!" arrow */}
-              <div className="hidden lg:block rtl:hidden absolute -start-36 top-4 w-32 text-center" aria-hidden="true">
-                <p className="text-sm italic font-semibold text-[var(--muted-foreground)] mb-1">{c.thatsMe}</p>
-                <svg viewBox="0 0 100 44" fill="none" className="w-24 h-11 mx-auto">
-                  <defs>
-                    <linearGradient id="hero-arrow" x1="0" y1="0" x2="100" y2="0" gradientUnits="userSpaceOnUse">
-                      <stop offset="0%" style={{ stopColor: 'var(--gradient-start)' }} />
-                      <stop offset="100%" style={{ stopColor: 'var(--gradient-mid)' }} />
-                    </linearGradient>
-                  </defs>
-                  <path d="M6 6 C 22 32, 58 40, 90 26" stroke="url(#hero-arrow)" strokeWidth="3" strokeLinecap="round" />
-                  <path d="M79 21 L 91 25.5 L 83 34" stroke="url(#hero-arrow)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" fill="none" />
-                </svg>
-              </div>
+            {/* Right Portrait & Craft Ledger Card */}
+            <div className="lg:col-span-5">
+              <div className="relative mx-auto max-w-sm lg:max-w-none surface-panel rounded-3xl p-4 sm:p-5">
+                <div className="relative aspect-[4/4.3] w-full overflow-hidden rounded-2xl bg-[var(--surface-2)]">
+                  <Image
+                    src="/images/me/ali.png"
+                    alt="Ali Al-Zuhairi"
+                    fill
+                    priority
+                    sizes="(max-width: 1024px) 384px, 440px"
+                    className="object-cover object-top"
+                  />
+                  <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/80 via-black/35 to-transparent" />
+                  <div className="absolute bottom-3.5 inset-x-3.5 flex items-end justify-between gap-3 text-white">
+                    <div>
+                      <div className="text-base font-bold leading-tight">Ali Al-Zuhairi</div>
+                      <div className="text-xs text-white/80">{copy.portraitRole}</div>
+                    </div>
+                    <span className="font-mono-tabular text-[11px] px-2.5 py-1 rounded-lg bg-black/55 backdrop-blur-md border border-white/15">
+                      {copy.portraitLocation}
+                    </span>
+                  </div>
+                </div>
 
-              <div className="relative aspect-[4/5] overflow-hidden rounded-b-[2.5rem]">
-                {/* Gradient arch behind the cutout */}
-                <div
-                  className="absolute bottom-0 inset-x-0 h-[68%] rounded-t-full rounded-b-[2.5rem] bg-gradient-to-b from-[var(--gradient-start)] via-[var(--gradient-mid)] to-[var(--gradient-end)] shadow-2xl shadow-[var(--card-shadow-color)]"
-                  aria-hidden="true"
-                />
-                <Image
-                  src="/images/hero/violet-full-t-half.png"
-                  alt="Ali Al-Zuhairi"
-                  width={1560}
-                  height={1443}
-                  priority
-                  className="absolute bottom-0 -start-[6%] -end-[6%] w-[112%] max-w-none object-contain object-bottom"
-                />
-              </div>
-
-              {/* Floating glass tiles */}
-              <div className="absolute bottom-24 -start-3 md:-start-6 z-20 flex items-center gap-2 px-3.5 py-2.5 rounded-2xl border shadow-lg backdrop-blur-xl bg-[var(--nav-bg)] border-[var(--nav-border)]">
-                <Icon name="location_on" size="sm" className="text-[var(--accent-text)]" />
-                <span className="text-xs font-bold">{c.basedIn}</span>
-              </div>
-              <div className="absolute top-[30%] -end-3 md:-end-6 z-20 px-3.5 py-2.5 rounded-2xl border shadow-lg backdrop-blur-xl bg-[var(--nav-bg)] border-[var(--nav-border)] text-center">
-                <p className="text-lg font-extrabold leading-none bg-gradient-to-r from-[var(--gradient-start)] to-[var(--gradient-mid)] bg-clip-text text-transparent">
-                  10+
-                </p>
-                <p className="text-[10px] font-semibold text-[var(--muted-foreground)] mt-0.5">{c.portraitYearsLabel}</p>
-              </div>
-              <div className="absolute bottom-3 start-4 end-4 z-20 flex items-center justify-center gap-2 px-3 py-2 rounded-2xl backdrop-blur-md bg-[var(--badge-overlay-bg)] border border-[var(--badge-overlay-border)] text-[var(--text-on-dark)]">
-                <Icon name="verified" size="sm" />
-                <span className="text-xs font-semibold">{t('footer.profession')}</span>
+                <div className="mt-3.5 px-1 flex items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
+                  <span className="inline-flex items-center gap-1.5">
+                    <Icon name="verified" size="xs" tone="primary" />
+                    <span>{copy.portraitCaption}</span>
+                  </span>
+                </div>
               </div>
             </div>
           </div>
 
-          {/* Years of experience at a glance */}
+          {/* Experience Discipline Telemetry */}
           <div className="mt-12 md:mt-16">
             <ExperienceStats />
           </div>
-        </div>
-      </header>
+        </section>
 
-      {/* ── At a glance — bento grid ── */}
-      <section id="digital-dreams" className="py-14 md:py-20 bg-ds-section-alt relative">
-        <div id="about" />
-        <div className="container mx-auto px-4 max-w-6xl">
-          <SectionHeading icon="auto_awesome" label={c.glanceLabel} title={c.glanceTitle} />
+        {/* =========================================================
+            01 · INTERACTIVE FLAGSHIP PRODUCT STAGE
+           ========================================================= */}
+        <section
+          id="flagship-ecosystems"
+          className="py-16 md:py-24 border-y border-[var(--border-subtle)] bg-[var(--surface-1)]/60"
+        >
+          <div className="container mx-auto px-4 max-w-6xl">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+              <div className="max-w-2xl space-y-2.5">
+                <p className="editorial-kicker">{copy.flagshipKicker}</p>
+                <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">
+                  {copy.flagshipTitle}
+                </h2>
+                <p className="text-sm sm:text-base text-[var(--muted-foreground)]">
+                  {copy.flagshipSubtitle}
+                </p>
+              </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-6 gap-4 md:gap-5">
-            {/* About */}
-            <Tile className="md:col-span-4">
-              <span className="absolute -end-5 -bottom-6 opacity-[0.06] text-[var(--primary)] pointer-events-none" aria-hidden="true">
-                <Icon name="waving_hand" style={{ fontSize: '9rem' }} />
-              </span>
-              <TileTitle icon="waving_hand" text={c.aboutTitle} />
-              <p className="leading-relaxed text-[var(--foreground)]/85 mb-4">{t('home.about.intro')}</p>
-              <blockquote className="border-s-2 border-[var(--gradient-mid)] ps-4 text-sm italic text-[var(--muted-foreground)]">
-                {t('home.about.quote')}
-              </blockquote>
-            </Tile>
-
-            {/* Current role */}
-            <Tile className="md:col-span-2">
-              <div
-                className="absolute inset-0 bg-gradient-to-br from-[var(--color-violet-500)]/8 to-transparent pointer-events-none"
-                aria-hidden="true"
-              />
-              <h3 className="relative flex items-center gap-2.5 text-sm font-semibold uppercase tracking-wider text-[var(--muted-foreground)] mb-4">
-                <span className="relative flex w-2 h-2 ms-1" aria-hidden="true">
-                  <span className="animate-ping motion-reduce:animate-none absolute inline-flex h-full w-full rounded-full bg-[var(--primary)] opacity-50" />
-                  <span className="relative inline-flex rounded-full w-2 h-2 bg-[var(--primary)]" />
-                </span>
-                {c.nowLabel}
-              </h3>
-              <p className="text-lg font-semibold leading-snug">{c.nowRole}</p>
-              <p className="text-sm text-[var(--muted-foreground)] mb-1">{c.nowCompany}</p>
-              <p className="text-xs font-bold text-[var(--accent-text)] mb-4">{c.nowSince}</p>
-              <ul className="space-y-2">
-                {c.nowPoints.map((point) => (
-                  <li key={point} className="flex items-start gap-2 text-sm text-[var(--foreground)]/80">
-                    <Icon name="check_circle" size="sm" className="text-[var(--primary)] mt-0.5 shrink-0" />
-                    {point}
-                  </li>
-                ))}
-              </ul>
-            </Tile>
-
-            {/* Career path — horizontal gradient timeline (vertical on mobile) */}
-            <Tile id="work-experience" className="md:col-span-6">
-              <span className="absolute -end-6 -bottom-8 opacity-[0.06] text-[var(--primary)] pointer-events-none" aria-hidden="true">
-                <Icon name="route" style={{ fontSize: '10rem' }} />
-              </span>
-              <TileTitle icon="work_history" text={c.careerTitle} />
-              <ol className="relative grid grid-cols-1 md:grid-cols-3 gap-y-8 md:gap-x-8 mt-5">
-                {/* Connecting line — vertical on mobile, horizontal on desktop */}
-                <div
-                  className="md:hidden absolute start-[7px] top-1 bottom-1 w-0.5 rounded-full bg-gradient-to-b from-[var(--gradient-start)] via-[var(--gradient-mid)] to-[var(--gradient-end)]"
-                  aria-hidden="true"
-                />
-                <div
-                  className="hidden md:block absolute top-[7px] start-1 end-1 h-0.5 rounded-full bg-gradient-to-r rtl:bg-gradient-to-l from-[var(--gradient-start)] via-[var(--gradient-mid)] to-[var(--gradient-end)]"
-                  aria-hidden="true"
-                />
-                {c.career.map((entry, index) => {
-                  const isCurrent = index === 0;
+              {/* Ecosystem Selector Tabs */}
+              <div className="flex flex-wrap gap-1.5 p-1.5 rounded-2xl surface-elevated shrink-0">
+                {copy.flagships.map((eco, idx) => {
+                  const selected = eco.id === activeEcosystem.id;
                   return (
-                    <li key={entry.period} className="relative ps-8 md:ps-0 md:pt-9">
-                      <span className="absolute start-0 top-0.5 md:top-0 flex w-4 h-4" aria-hidden="true">
-                        {isCurrent && (
-                          <span className="animate-ping motion-reduce:animate-none absolute inline-flex h-full w-full rounded-full bg-[var(--primary)] opacity-40" />
-                        )}
-                        <span
-                          className={`relative inline-flex w-4 h-4 rounded-full border-2 ${
-                            isCurrent
-                              ? 'bg-[var(--primary)] border-[var(--primary)]'
-                              : 'bg-[var(--card-from-bg)] border-[var(--primary)]/60'
-                          }`}
-                        />
-                      </span>
-                      {/* Current role gets a tinted highlight panel */}
-                      <div className={isCurrent ? 'rounded-2xl border bg-[var(--primary)]/10 border-[var(--primary)]/25 p-4' : ''}>
-                        <p className="text-xs font-bold text-[var(--accent-text)]">
-                          {entry.period}
-                          <span className="font-semibold text-[var(--muted-foreground)]"> · {entry.duration}</span>
-                        </p>
-                        <p className="font-semibold leading-snug mt-1.5">{entry.role}</p>
-                        <p className="text-sm text-[var(--muted-foreground)]">{entry.company}</p>
-                      </div>
-                    </li>
+                    <Button
+                      key={eco.id}
+                      variant={selected ? 'primary' : 'tertiary'}
+                      size="sm"
+                      onClick={() => setActiveEcosystemId(eco.id)}
+                      className="rounded-xl"
+                    >
+                      <span className="font-mono-tabular text-[11px] opacity-75">0{idx + 1}</span>
+                      <span>{eco.title.split(' ')[0]}</span>
+                    </Button>
                   );
                 })}
-              </ol>
-            </Tile>
-
-            {/* Skills — bare icon rows with hairline dividers */}
-            <Tile id="strengths-skills" className="md:col-span-3 flex flex-col">
-              <TileTitle icon="psychology" text={c.skillsTitle} />
-              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 my-auto">
-                {c.skills.map((skill) => (
-                  <li
-                    key={skill.label}
-                    className="flex items-center gap-3.5 py-2.5 border-b border-[var(--card-border)] last:border-b-0 sm:[&:nth-last-child(-n+2)]:border-b-0 text-sm font-medium"
-                  >
-                    <Icon name={skill.icon} size="sm" className="text-[var(--accent-text)] shrink-0" />
-                    {skill.label}
-                  </li>
-                ))}
-              </ul>
-            </Tile>
-
-            {/* Focus areas — numbered editorial list */}
-            <Tile className="md:col-span-3 flex flex-col">
-              <TileTitle icon="rocket_launch" text={c.focusTitle} />
-              <ol className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 my-auto">
-                {c.focus.map((label, index) => (
-                  <li
-                    key={label}
-                    className="flex items-center gap-3.5 py-2.5 border-b border-[var(--card-border)] last:border-b-0 sm:[&:nth-last-child(-n+2)]:border-b-0"
-                  >
-                    <span
-                      className="w-7 shrink-0 text-lg font-black leading-none bg-gradient-to-br from-[var(--gradient-start)] to-[var(--gradient-mid)] bg-clip-text text-transparent"
-                      aria-hidden="true"
-                    >
-                      {String(index + 1).padStart(2, '0')}
-                    </span>
-                    <span className="text-sm font-medium">{label}</span>
-                  </li>
-                ))}
-              </ol>
-            </Tile>
-
-            {/* Podcast — the grid's single cosmic-gradient accent tile */}
-            <div
-              id="podcast"
-              className="md:col-span-4 relative overflow-hidden rounded-3xl p-6 md:p-7 [background:var(--gradient-cosmic)] transition-shadow duration-300 hover:shadow-lg hover:shadow-[var(--card-shadow-color)]"
-            >
-              <span className="absolute -end-5 -bottom-7 opacity-10 text-[var(--text-on-cosmic)] pointer-events-none" aria-hidden="true">
-                <Icon name="podcasts" style={{ fontSize: '8rem' }} />
-              </span>
-              <div className="relative z-10">
-                <h3 className="flex items-center gap-2.5 text-sm font-semibold uppercase tracking-wider text-[var(--text-on-cosmic)]/85 mb-5">
-                  <Icon name="podcasts" size="sm" className="text-[var(--text-on-cosmic)]" />
-                  {c.podcastTitle}
-                </h3>
-                <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-5">
-                  <div className="flex-1 min-w-[15rem]">
-                    {/* Static equalizer bars — "on air" energy without animation */}
-                    <div className="flex items-end gap-1 h-6 mb-3" aria-hidden="true">
-                      {[10, 22, 14, 24, 8, 18, 12, 20, 9].map((barHeight, index) => (
-                        <span
-                          key={index}
-                          style={{ height: barHeight }}
-                          className="w-1.5 rounded-full bg-[var(--text-on-cosmic)]/80"
-                        />
-                      ))}
-                    </div>
-                    <p className="text-sm text-[var(--text-on-cosmic)]/85">{c.podcastText}</p>
-                  </div>
-                  <Link
-                    href={href('/audio')}
-                    onClick={() => trackEvent('podcast_teaser_click', 'homepage_modern', 'audio')}
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold bg-[var(--color-white)] text-[var(--color-gray-900)] hover:opacity-90 transition-opacity duration-300"
-                  >
-                    {c.podcastCta}
-                    <Icon name="arrow_forward" size="xs" />
-                  </Link>
-                </div>
               </div>
             </div>
 
-            {/* Languages — bare code + name rows */}
-            <Tile className="md:col-span-2 flex flex-col">
-              <TileTitle icon="language" text={c.languagesTitle} />
-              <ul className="my-auto">
-                {c.languages.map((lang) => (
-                  <li
-                    key={lang.code}
-                    className="flex items-baseline gap-3 py-2.5 border-b border-[var(--card-border)] last:border-b-0 text-[15px] font-medium"
-                  >
-                    <span className="w-8 shrink-0 text-[10px] font-bold tracking-widest text-[var(--accent-text)]">
-                      {lang.code}
-                    </span>
-                    {lang.name}
-                  </li>
-                ))}
-              </ul>
-            </Tile>
-
-            {/* Toolbox — editorial rows: label column + middot-separated tool names */}
-            <Tile className="md:col-span-6">
-              <TileTitle icon="build" text={c.toolboxTitle} />
-              <div className="divide-y divide-[var(--card-border)]">
-                {c.toolGroups.map((group) => (
-                  <div key={group.label} className="flex flex-col md:flex-row md:items-baseline gap-1.5 md:gap-8 py-4 first:pt-0 last:pb-0">
-                    <p className="flex items-center gap-2 md:w-48 shrink-0 text-[11px] font-bold uppercase tracking-wider text-[var(--muted-foreground)]">
-                      <Icon name={group.icon} size="xs" className="text-[var(--accent-text)]" />
-                      {group.label}
-                    </p>
-                    <p className="text-sm md:text-[15px] font-medium leading-relaxed">
-                      {group.tools.map((tool, toolIndex) => (
-                        <React.Fragment key={tool}>
-                          {toolIndex > 0 && (
-                            <span className="mx-2.5 text-[var(--accent-text)]" aria-hidden="true">
-                              ·
-                            </span>
-                          )}
-                          <span className="whitespace-nowrap">{tool}</span>
-                        </React.Fragment>
-                      ))}
+            {/* Active Flagship Stage */}
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeEcosystem.id}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                className="surface-panel rounded-3xl p-6 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center"
+              >
+                {/* Left Narrative + Metrics + Direct App Launchers */}
+                <div className="lg:col-span-7 space-y-6">
+                  <div className="space-y-2">
+                    <span className="editorial-kicker">{activeEcosystem.kicker}</span>
+                    <h3 className="text-2xl sm:text-3xl font-bold tracking-tight">
+                      {activeEcosystem.title}
+                    </h3>
+                    <p className="text-sm sm:text-base text-[var(--muted-foreground)] leading-relaxed">
+                      {activeEcosystem.thesis}
                     </p>
                   </div>
-                ))}
-              </div>
-            </Tile>
-          </div>
-        </div>
-      </section>
 
-      {/* ── Selected work ── */}
-      <section className="py-14 md:py-20 bg-background">
-        <div className="container mx-auto px-4 max-w-6xl">
-          <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-10">
-            <div>
-              <div className="inline-flex items-center gap-2 mb-3 px-4 py-1.5 rounded-full bg-[var(--primary)]/10 border border-[var(--card-border)]">
-                <Icon name="work" size="xs" className="text-[var(--primary)]" />
-                <span className="text-xs font-semibold tracking-widest text-[var(--accent-text)]">{c.workLabel}</span>
-              </div>
-              <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-2">{c.workTitle}</h2>
-              <p className="text-[var(--muted-foreground)]">{c.workSubtitle}</p>
+                  {/* Quantified Metrics */}
+                  <div className="grid grid-cols-3 gap-3">
+                    {activeEcosystem.metrics.map((metric) => (
+                      <div
+                        key={metric.label}
+                        className="rounded-2xl surface-elevated p-3.5 text-start"
+                      >
+                        <div className="font-mono-tabular text-xl sm:text-2xl font-extrabold text-[var(--primary)]">
+                          {metric.value}
+                        </div>
+                        <div className="text-xs text-[var(--muted-foreground)] mt-0.5">
+                          {metric.label}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* Architectural Highlights */}
+                  <ul className="space-y-2">
+                    {activeEcosystem.highlights.map((bullet) => (
+                      <li key={bullet} className="flex items-start gap-2.5 text-sm text-[var(--foreground)]/90">
+                        <Icon name="check_circle" size="sm" tone="primary" className="mt-0.5 shrink-0" />
+                        <span>{bullet}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  {/* Direct OS / Web Prototype Launch Pills */}
+                  <div className="pt-2 space-y-3">
+                    <div className="flex flex-wrap gap-2.5">
+                      {activeEcosystem.platforms.map((plat) => {
+                        const targetHref = plat.external
+                          ? plat.href
+                          : localizePath(plat.href, locale);
+                        return (
+                          <Link
+                            key={plat.id}
+                            href={targetHref}
+                            className="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl surface-elevated hover:border-[var(--primary)]/60 hover:text-[var(--primary)] transition-colors text-xs sm:text-sm font-semibold"
+                          >
+                            <Icon name={plat.icon} size="sm" tone="primary" />
+                            <span>{plat.label}</span>
+                            <span className="font-mono-tabular text-[10px] px-2 py-0.5 rounded-md bg-[var(--primary)]/12 text-[var(--primary)]">
+                              {plat.badge}
+                            </span>
+                          </Link>
+                        );
+                      })}
+                    </div>
+
+                    <div>
+                      <Link
+                        href={localizePath(activeEcosystem.caseStudyHref, locale)}
+                        className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--primary)] hover:underline"
+                      >
+                        <span>{copy.flagshipReadCase}</span>
+                        <Icon name="arrow_forward" size="xs" className="rtl-mirror" />
+                      </Link>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Right Visual Stage Card */}
+                <div className="lg:col-span-5">
+                  <div className="relative rounded-2xl overflow-hidden border border-[var(--border-strong)] bg-[var(--surface-2)] aspect-[4/3.4] shadow-xl group">
+                    <Image
+                      src={activeEcosystem.coverImage}
+                      alt={activeEcosystem.title}
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 460px"
+                      className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" />
+                    <div className="absolute bottom-4 inset-x-4 flex items-center justify-between gap-3">
+                      <div className="text-white">
+                        <div className="font-mono-tabular text-[10px] uppercase tracking-wider text-white/75">
+                          Alux Device &amp; Web Studio
+                        </div>
+                        <div className="text-sm font-bold">{activeEcosystem.title}</div>
+                      </div>
+                      <Link
+                        href={
+                          activeEcosystem.platforms[0].external
+                            ? activeEcosystem.platforms[0].href
+                            : localizePath(activeEcosystem.platforms[0].href, locale)
+                        }
+                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white text-black text-xs font-bold hover:opacity-90 transition-opacity shrink-0"
+                      >
+                        <span>{copy.flagshipTryApp}</span>
+                        <Icon name="open_in_new" size="xs" />
+                      </Link>
+                    </div>
+                  </div>
+                </div>
+              </motion.div>
+            </AnimatePresence>
+          </div>
+        </section>
+
+        {/* =========================================================
+            02 · STRATEGY, SYSTEMS & AI-NATIVE UX CASE STUDIES
+           ========================================================= */}
+        <section className="container mx-auto px-4 max-w-6xl py-16 md:py-24">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+            <div className="max-w-2xl space-y-2">
+              <p className="editorial-kicker">{copy.strategicKicker}</p>
+              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">
+                {copy.strategicTitle}
+              </h2>
+              <p className="text-sm sm:text-base text-[var(--muted-foreground)]">
+                {copy.strategicSubtitle}
+              </p>
             </div>
             <Link
-              href={href('/portfolio')}
-              className="inline-flex items-center gap-1.5 shrink-0 text-sm font-semibold text-[var(--accent-text)] hover:text-[var(--primary)] transition-colors"
+              href={localizePath('/portfolio', locale)}
+              className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--primary)] hover:underline shrink-0"
             >
-              {c.viewAll}
-              <Icon name="arrow_forward" size="xs" />
+              <span>{copy.strategicViewAll}</span>
+              <Icon name="arrow_forward" size="xs" className="rtl-mirror" />
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {projects.map((project, index) => (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            {copy.strategicItems.map((item) => (
               <Link
-                key={project.href}
-                href={href(project.href)}
-                onClick={() => trackEvent('project_card_click', 'homepage_modern', project.href)}
-                className="group rounded-3xl overflow-hidden border bg-[var(--card-from-bg)] border-[var(--card-border)] transition-all duration-300 hover:border-[var(--primary)]/50 hover:shadow-xl hover:shadow-[var(--card-hover-shadow-color)] hover:-translate-y-1"
+                key={item.slug}
+                href={localizePath(item.slug, locale)}
+                className="group surface-panel rounded-2xl p-6 flex flex-col justify-between hover:border-[var(--primary)]/50 hover:-translate-y-0.5 transition-all duration-300"
               >
-                <div className="relative aspect-[16/10] overflow-hidden">
-                  <Image
-                    src={project.image}
-                    alt={project.title}
-                    fill
-                    sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                    className="object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                  <span
-                    className={`absolute top-3 start-3 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider backdrop-blur-md bg-[var(--badge-overlay-bg)] border border-[var(--badge-overlay-border)] ${project.tagClass}`}
-                  >
-                    {project.tag}
-                  </span>
-                </div>
-                <div className="flex items-center gap-3 p-5">
-                  <span
-                    className="text-2xl font-black leading-none bg-gradient-to-br from-[var(--gradient-start)] to-[var(--gradient-mid)] bg-clip-text text-transparent opacity-60"
-                    aria-hidden="true"
-                  >
-                    {String(index + 1).padStart(2, '0')}
-                  </span>
-                  <h3 className="flex-1 font-semibold leading-snug group-hover:text-[var(--primary)] transition-colors">
-                    {project.title}
+                <div>
+                  <div className="flex items-center justify-between gap-2 mb-4">
+                    <span className="h-10 w-10 rounded-xl bg-[var(--primary)]/12 text-[var(--primary)] flex items-center justify-center">
+                      <Icon name={item.icon} size="sm" />
+                    </span>
+                    <span className="font-mono-tabular text-[11px] px-2.5 py-1 rounded-lg bg-[var(--surface-2)] border border-[var(--border-subtle)] text-[var(--muted-foreground)]">
+                      {item.badge}
+                    </span>
+                  </div>
+                  <div className="editorial-kicker text-[10px] mb-1.5">{item.kicker}</div>
+                  <h3 className="text-lg font-bold tracking-tight group-hover:text-[var(--primary)] transition-colors mb-2">
+                    {item.title}
                   </h3>
+                  <p className="text-sm text-[var(--muted-foreground)] leading-relaxed">
+                    {item.summary}
+                  </p>
+                </div>
+
+                <div className="mt-5 pt-4 border-t border-[var(--border-subtle)] flex items-center justify-between text-xs font-semibold text-[var(--primary)]">
+                  <span>{copy.flagshipReadCase}</span>
                   <Icon
                     name="arrow_forward"
-                    size="sm"
-                    className="text-[var(--muted-foreground)] group-hover:text-[var(--primary)] transition-all duration-300 group-hover:translate-x-1 rtl:group-hover:-translate-x-1 shrink-0"
+                    size="xs"
+                    className="rtl-mirror transition-transform group-hover:translate-x-1"
                   />
                 </div>
               </Link>
             ))}
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* ── Testimonials ── */}
-      <section id="testimonials" className="py-14 md:py-20 bg-ds-section-alt-2">
-        <div className="container mx-auto px-4 max-w-6xl">
-          <SectionHeading icon="format_quote" label={c.testimonialsLabel} title={t('home.testimonials.title')} />
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-            {testimonials.map((testimonial) => (
-              <figure
-                key={testimonial.name}
-                className="relative overflow-hidden rounded-3xl border bg-[var(--card-from-bg)] border-[var(--card-border)] p-7 flex flex-col transition-all duration-300 hover:border-[var(--primary)]/40 hover:shadow-lg hover:shadow-[var(--card-hover-shadow-color)]"
-              >
-                <span className="absolute -end-4 -top-4 opacity-[0.06] text-[var(--primary)] pointer-events-none" aria-hidden="true">
-                  <Icon name="format_quote" style={{ fontSize: '8rem' }} />
-                </span>
-                <Icon name="format_quote" size="lg" className="text-[var(--primary)] mb-4" />
-                <blockquote className="text-sm md:text-base leading-relaxed text-[var(--foreground)]/85 flex-1">
-                  <HighlightedText text={testimonial.text} phrases={testimonial.highlights} />
-                </blockquote>
-                <figcaption className="flex items-center gap-3 mt-6 pt-5 border-t border-[var(--card-border)]">
-                  <span className="inline-flex items-center justify-center w-10 h-10 rounded-full font-bold text-sm text-[var(--text-on-primary)] bg-gradient-to-br from-[var(--gradient-start)] to-[var(--gradient-end)] shrink-0">
-                    {testimonial.initials}
-                  </span>
-                  <span>
-                    <span className="block font-semibold text-sm">{testimonial.name}</span>
-                    <span className="block text-xs text-[var(--muted-foreground)]">{testimonial.position}</span>
-                  </span>
-                </figcaption>
-              </figure>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── Closing CTA ── */}
-      <section className="py-14 md:py-20 bg-background">
-        <div className="container mx-auto px-4 max-w-6xl">
-          <div className="relative overflow-hidden rounded-3xl p-8 md:p-14 text-center [background:var(--gradient-cosmic)]">
-            <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
-              <div className="absolute -top-16 -start-16 w-64 h-64 rounded-full blur-3xl bg-[var(--text-on-cosmic)]/10" />
-              <div className="absolute -bottom-16 -end-16 w-64 h-64 rounded-full blur-3xl bg-[var(--text-on-cosmic)]/10" />
-              <span className="absolute top-8 start-[12%] text-[var(--text-on-cosmic)]/25" aria-hidden="true">
-                <Icon name="auto_awesome" style={{ fontSize: '2rem' }} />
-              </span>
-              <span className="absolute bottom-10 end-[14%] text-[var(--text-on-cosmic)]/20" aria-hidden="true">
-                <Icon name="auto_awesome" style={{ fontSize: '2.75rem' }} />
-              </span>
-              <span className="absolute top-1/2 end-[6%] text-[var(--text-on-cosmic)]/15" aria-hidden="true">
-                <Icon name="auto_awesome" style={{ fontSize: '1.5rem' }} />
-              </span>
+        {/* =========================================================
+            03 · LEADERSHIP, CAREER TRAJECTORY & OPERATING MODEL
+           ========================================================= */}
+        <section
+          id="digital-dreams"
+          className="py-16 md:py-24 border-y border-[var(--border-subtle)] bg-[var(--surface-1)]/60"
+        >
+          <div className="container mx-auto px-4 max-w-6xl space-y-8">
+            <div className="max-w-2xl space-y-2">
+              <p className="editorial-kicker">{copy.ledgerKicker}</p>
+              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">
+                {copy.ledgerTitle}
+              </h2>
             </div>
-            <div className="relative z-10">
-              <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-[var(--text-on-cosmic)] mb-3">{c.ctaTitle}</h2>
-              <p className="text-[var(--text-on-cosmic)]/80 mb-8 max-w-xl mx-auto">{c.ctaText}</p>
-              <div className="flex flex-wrap justify-center gap-3">
-                <Link
-                  href={href('/portfolio')}
-                  onClick={() => trackEvent('footer_cta_click', 'homepage_modern', 'portfolio')}
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl font-semibold bg-[var(--color-white)] text-[var(--color-gray-900)] hover:opacity-90 transition-all duration-300 hover:-translate-y-0.5"
-                >
-                  {c.viewPortfolio}
-                  <Icon name="arrow_forward" size="sm" />
-                </Link>
-                <a
-                  href={LINKEDIN_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => trackEvent('footer_cta_click', 'homepage_modern', 'linkedin')}
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl font-semibold border border-[var(--text-on-cosmic)]/40 text-[var(--text-on-cosmic)] hover:bg-[var(--text-on-cosmic)]/10 transition-all duration-300 hover:-translate-y-0.5"
-                >
-                  <Icon name="open_in_new" size="sm" />
-                  LinkedIn
-                </a>
+
+            {/* Row 1: Philosophy (7 cols) + Current Leadership Role (5 cols) */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+              <div className="lg:col-span-7 surface-panel rounded-3xl p-6 sm:p-8 space-y-4">
+                <h3 className="text-xl sm:text-2xl font-bold tracking-tight">
+                  {copy.aboutHeading}
+                </h3>
+                {copy.aboutParagraphs.map((para) => (
+                  <p key={para} className="text-sm sm:text-base text-[var(--muted-foreground)] leading-relaxed">
+                    {para}
+                  </p>
+                ))}
+                <div className="pt-3 flex flex-wrap gap-2">
+                  {copy.spokenLanguages.map((lang) => (
+                    <span
+                      key={lang.code}
+                      className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl surface-elevated text-xs"
+                    >
+                      <strong className="font-mono-tabular text-[var(--primary)]">{lang.code}</strong>
+                      <span className="font-semibold">{lang.name}</span>
+                      <span className="text-[var(--muted-foreground)]">· {lang.level}</span>
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <div className="lg:col-span-5 surface-panel rounded-3xl p-6 sm:p-8 flex flex-col justify-between border-[var(--border-strong)]">
+                <div className="space-y-3">
+                  <div className="inline-flex items-center gap-2 editorial-kicker text-[10px]">
+                    <span className="h-2 w-2 rounded-full bg-[var(--color-success)]" />
+                    <span>{copy.nowBadge}</span>
+                  </div>
+                  <h3 className="text-xl sm:text-2xl font-bold">{copy.nowRole}</h3>
+                  <div className="flex items-center justify-between text-xs font-mono-tabular text-[var(--muted-foreground)] pb-2 border-b border-[var(--border-subtle)]">
+                    <span>{copy.nowCompany}</span>
+                    <span>{copy.nowPeriod}</span>
+                  </div>
+                  <ul className="space-y-2.5 pt-1">
+                    {copy.nowBullets.map((point) => (
+                      <li key={point} className="flex items-start gap-2.5 text-sm text-[var(--foreground)]/90">
+                        <Icon name="check" size="xs" tone="primary" className="mt-1 shrink-0" />
+                        <span>{point}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            {/* Row 2: Career Trajectory Ledger */}
+            <div id="work-experience" className="surface-panel rounded-3xl p-6 sm:p-8">
+              <h3 className="text-lg sm:text-xl font-bold mb-6">{copy.careerHeading}</h3>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+                {copy.careerEntries.map((entry, idx) => (
+                  <div
+                    key={entry.role + entry.period}
+                    className="rounded-2xl surface-elevated p-5 flex flex-col justify-between"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between gap-2 mb-3">
+                        <span className="font-mono-tabular text-xs font-bold text-[var(--primary)]">
+                          0{idx + 1}
+                        </span>
+                        <span className="font-mono-tabular text-[11px] text-[var(--muted-foreground)]">
+                          {entry.period}
+                        </span>
+                      </div>
+                      <h4 className="text-base font-bold text-[var(--foreground)]">{entry.role}</h4>
+                      <div className="text-xs font-semibold text-[var(--primary)] mt-0.5 mb-3">
+                        {entry.company}
+                      </div>
+                      <p className="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">
+                        {entry.impact}
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Row 3: Core Capabilities + Ecosystem Tooling */}
+            <div id="strengths-skills" className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+              <div className="lg:col-span-7 surface-panel rounded-3xl p-6 sm:p-8">
+                <h3 className="text-lg sm:text-xl font-bold mb-5">{copy.capabilitiesHeading}</h3>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  {copy.capabilities.map((cap) => (
+                    <div key={cap.title} className="rounded-2xl surface-elevated p-4 space-y-2">
+                      <div className="h-9 w-9 rounded-xl bg-[var(--primary)]/12 text-[var(--primary)] flex items-center justify-center">
+                        <Icon name={cap.icon} size="sm" />
+                      </div>
+                      <h4 className="text-sm font-bold">{cap.title}</h4>
+                      <p className="text-xs text-[var(--muted-foreground)] leading-relaxed">
+                        {cap.desc}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="lg:col-span-5 surface-panel rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+                <div>
+                  <h3 className="text-lg sm:text-xl font-bold mb-5">{copy.stackHeading}</h3>
+                  <div className="space-y-4">
+                    {copy.stackGroups.map((group) => (
+                      <div key={group.label}>
+                        <div className="editorial-kicker text-[10px] mb-2">{group.label}</div>
+                        <div className="flex flex-wrap gap-1.5">
+                          {group.items.map((tool) => (
+                            <span
+                              key={tool}
+                              className="font-mono-tabular text-xs px-2.5 py-1 rounded-lg surface-elevated text-[var(--foreground)]/85"
+                            >
+                              {tool}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
               </div>
             </div>
           </div>
-        </div>
-      </section>
-    </main>
+        </section>
+
+        {/* =========================================================
+            04 · WRITING & AUDIO STUDIO
+           ========================================================= */}
+        <section id="podcast" className="container mx-auto px-4 max-w-6xl py-16 md:py-24">
+          <div className="max-w-2xl space-y-2 mb-10">
+            <p className="editorial-kicker">{copy.editorialKicker}</p>
+            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">
+              {copy.editorialTitle}
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            {/* Featured Essay Card */}
+            <div className="lg:col-span-7 surface-panel rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+              <div className="space-y-3">
+                <span className="editorial-kicker text-[10px]">{copy.featuredEssayBadge}</span>
+                <h3 className="text-2xl font-bold tracking-tight leading-snug">
+                  {copy.featuredEssayTitle}
+                </h3>
+                <p className="text-sm sm:text-base text-[var(--muted-foreground)] leading-relaxed">
+                  {copy.featuredEssayDesc}
+                </p>
+                <div className="font-mono-tabular text-xs text-[var(--muted-foreground)] pt-1">
+                  {copy.featuredEssayMeta}
+                </div>
+              </div>
+
+              <div className="pt-6 mt-6 border-t border-[var(--border-subtle)] flex flex-wrap items-center justify-between gap-3">
+                <Link
+                  href={localizePath('/blog/sharpened-by-machine', locale)}
+                  className="inline-flex items-center gap-2 text-sm font-bold text-[var(--primary)] hover:underline"
+                >
+                  <span>{copy.featuredEssayCta}</span>
+                  <Icon name="arrow_forward" size="xs" className="rtl-mirror" />
+                </Link>
+                <Link
+                  href={localizePath('/blog', locale)}
+                  className="text-xs font-semibold text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
+                >
+                  {copy.allEssaysCta}
+                </Link>
+              </div>
+            </div>
+
+            {/* Single Focal Cosmic Audio Card */}
+            <div className="lg:col-span-5 rounded-3xl p-6 sm:p-8 [background:var(--gradient-cosmic)] text-[var(--text-on-cosmic)] shadow-xl flex flex-col justify-between">
+              <div className="space-y-3">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-mono-tabular text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full bg-white/15">
+                    {copy.featuredAudioBadge}
+                  </span>
+                  <span className="font-mono-tabular text-xs text-white/85">
+                    {copy.featuredAudioDuration}
+                  </span>
+                </div>
+                <h3 className="text-xl sm:text-2xl font-bold leading-snug text-white">
+                  {copy.featuredAudioTitle}
+                </h3>
+                <p className="text-sm text-white/85 leading-relaxed">
+                  {copy.featuredAudioDesc}
+                </p>
+              </div>
+
+              <div className="pt-6 mt-6 border-t border-white/15 flex flex-wrap items-center gap-3">
+                <Button
+                  variant="glass"
+                  size="md"
+                  onClick={handleFeaturedAudioToggle}
+                  leftIcon={<Icon name={isFeaturedTrackPlaying ? 'stop' : 'play_arrow'} size="sm" />}
+                  className="rounded-xl bg-white/20 hover:bg-white/30 border-white/30 text-white font-semibold"
+                >
+                  {isFeaturedTrackPlaying ? copy.pauseAudioCta : copy.playAudioCta}
+                </Button>
+
+                <Link
+                  href={localizePath('/audio', locale)}
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-white/90 hover:text-white underline-offset-4 hover:underline"
+                >
+                  <span>{copy.openAudioStudioCta}</span>
+                  <Icon name="arrow_forward" size="xs" className="rtl-mirror" />
+                </Link>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* =========================================================
+            05 · EXECUTIVE ENDORSEMENTS & COLLABORATION CTA
+           ========================================================= */}
+        <section id="testimonials" className="container mx-auto px-4 max-w-6xl pt-4 pb-8 space-y-16">
+          <div>
+            <div className="mb-8 space-y-2">
+              <p className="editorial-kicker">{copy.endorsementsKicker}</p>
+              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">
+                {t('home.testimonials.title')}
+              </h2>
+            </div>
+            <TestimonialCarousel
+              testimonials={
+                TESTIMONIALS_BY_LOCALE[locale as keyof typeof TESTIMONIALS_BY_LOCALE] ??
+                TESTIMONIALS_BY_LOCALE.en
+              }
+            />
+          </div>
+
+          {/* Closing Contact Ledger */}
+          <div className="surface-panel rounded-3xl p-8 sm:p-10 lg:p-12 flex flex-col lg:flex-row lg:items-center justify-between gap-8 border-[var(--border-strong)]">
+            <div className="max-w-2xl space-y-2.5">
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">
+                {copy.contactTitle}
+              </h2>
+              <p className="text-sm sm:text-base text-[var(--muted-foreground)] leading-relaxed">
+                {copy.contactBody}
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-3 shrink-0">
+              <a
+                href={LINKEDIN_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => trackEvent('cta_linkedin_click', 'home', locale)}
+                className="inline-flex items-center gap-2 h-11 px-5 rounded-xl [background:var(--btn-primary-gradient)] text-[var(--text-on-primary)] text-sm font-semibold shadow-md hover:opacity-95 transition-opacity"
+              >
+                <span>{copy.contactLinkedin}</span>
+                <Icon name="open_in_new" size="xs" />
+              </a>
+              <Link
+                href="/design"
+                className="inline-flex items-center gap-2 h-11 px-5 rounded-xl surface-elevated hover:border-[var(--primary)]/50 text-sm font-semibold transition-colors"
+              >
+                <Icon name="palette" size="sm" tone="primary" />
+                <span>{copy.contactDesignSystem}</span>
+              </Link>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
   );
 }

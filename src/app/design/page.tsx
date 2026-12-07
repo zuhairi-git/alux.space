@@ -54,6 +54,9 @@ const semanticColorGroups: { group: string; tokens: { name: string; label: strin
     tokens: [
       { name: '--background',        label: 'Background' },
       { name: '--foreground',        label: 'Foreground' },
+      { name: '--surface-1',         label: 'Surface 1 (Panel)', description: 'Tier-1 quiet card & panel container across Paper, Obsidian, and Cosmic.' },
+      { name: '--surface-2',         label: 'Surface 2 (Elevated)', description: 'Tier-2 nested chip, KPI, and control surface.' },
+      { name: '--surface-floating',  label: 'Surface Floating', description: 'Tier-3 translucent glass capsule & omnibar elevation.' },
       { name: '--muted-foreground',  label: 'Muted Text' },
       { name: '--accent-text',       label: 'Accent Text' },
       { name: '--accent-text-2',     label: 'Accent Text 2' },

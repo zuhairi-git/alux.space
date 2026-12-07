@@ -8,6 +8,7 @@ import Navigation from '@/components/Navigation';
 import CaseStudyHero from './CaseStudyHero';
 import CaseStudySection from './CaseStudySection';
 import CaseStudyProgress from './CaseStudyProgress';
+import HealthcareSimulator from './HealthcareSimulator';
 import MaterialSymbol from '@/components/ui/MaterialSymbol';
 
 export default function HealthcarePrioritizationClient() {
@@ -467,6 +468,11 @@ export default function HealthcarePrioritizationClient() {
                   <p className="text-lg leading-relaxed opacity-80">{content.summaryDesc}</p>
                 </motion.div>
               </CaseStudySection>
+
+          {/* Interactive Desktop Prioritization Simulator */}
+          <CaseStudySection title="Interactive Prioritization Workbench" number={4} id="simulator">
+            <HealthcareSimulator />
+          </CaseStudySection>
         </div>
       </main>
     </div>

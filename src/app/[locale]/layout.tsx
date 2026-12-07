@@ -23,6 +23,13 @@ const siteMetadata: Record<string, { title: string; description: string; keyword
     keywords:
       'Tuoteomistaja, Design-johtaja, UX-suunnittelu, UI-suunnittelu, Agile, Scrum, Helsinki, Suomi, Digitaalinen innovaatio, Käyttäjäkokemus, Muotoilumenetelmät',
   },
+  ar: {
+    title: 'علي الزهيري - مالك منتج وقائد تصميم',
+    description:
+      'مالك منتج وقائد تصميم متخصص في تجربة المستخدم المدعومة بالذكاء الاصطناعي وأنظمة التصميم والمنصات الرقمية. مقيم في هلسنكي، فنلندا.',
+    keywords:
+      'مالك منتج, قائد تصميم, تجربة المستخدم, واجهات الاستخدام, أنظمة التصميم, الذكاء الاصطناعي, هلسنكي, فنلندا',
+  },
 };
 
 /**

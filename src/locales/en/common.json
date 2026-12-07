@@ -2,57 +2,88 @@
   "nav": {
     "home": "Home",
     "portfolio": "Portfolio",
-    "blog": "Blog",
-    "audio": "Audio Library",
-    "prompts": "Prompts",
+    "blog": "Writing",
+    "audio": "Listening",
+    "prompts": "AI Lab",
     "workExperience": "Work Experience",
-    "digitalDreams": "Digital Dreams",
+    "digitalDreams": "Philosophy",
     "strengthsSkills": "Strengths & Skills",
     "podcast": "Podcast",
-    "testimonials": "Testimonials",
-    "designSystem": "Design System"
+    "testimonials": "Endorsements",
+    "designSystem": "Design System",
+    "search": "Search & Jump",
+    "liveApps": "Live Prototype Apps",
+    "strategyCases": "Strategy & Systems",
+    "aiSeries": "AI-Native UX Series"
   },
   "close": "Close",
+  "command": {
+    "placeholder": "Jump to a case study, live prototype, essay, theme, or language...",
+    "empty": "No matching destinations or actions found.",
+    "sections": {
+      "prototypes": "Interactive Prototype Applications",
+      "portfolio": "Portfolio Case Studies",
+      "navigation": "Pages & Studios",
+      "actions": "Theme & Language"
+    },
+    "hintNavigate": "Navigate",
+    "hintSelect": "Open",
+    "hintClose": "Esc"
+  },
+  "audioDock": {
+    "nowPlaying": "Now Playing",
+    "play": "Play audio",
+    "pause": "Pause audio",
+    "Rewind": "Back 15 seconds",
+    "forward": "Forward 15 seconds",
+    "openStudio": "Open Audio Studio",
+    "dismiss": "Close player"
+  },
   "portfolio": {
-    "overview": "All Projects",
+    "overview": "Selected Works",
     "cases": {
       "accessibility": "Inclusive Design System",
       "healthcare": "Healthcare Prioritization",
-      "collaboration": "Workflow",
-      "jobseeking": "Job Seeking",
-      "marketIntelligence": "Market Intelligence",
-      "gameStrategy": "Game Development Strategy"
+      "collaboration": "Workflow Platform",
+      "jobseeking": "Career Coach & Job Seeker",
+      "marketIntelligence": "AI Market Intelligence",
+      "gameStrategy": "Game Development Strategy",
+      "promptforge": "PromptForge Studio",
+      "axiom": "Axiom AI Design System",
+      "delegate": "Delegate Agentic Workflows",
+      "intelligenceByDesign": "Intelligence by Design",
+      "promptAsUx": "Prompt as UX"
     }
   },
   "home": {
     "hero": {
       "title": "Hi, I'm Ali Al-Zuhairi",
       "subtitle": "AI-focused product leader turning complexity into clarity.",
-      "cta": "View Portfolio"
+      "cta": "Explore Selected Work"
     },
     "about": {
-      "title": "Crafting Digital Dreams into Reality",
-      "intro": "Hey there! I'm Ali, a designer who uses AI as a powerful tool to unlock new levels of creativity. From Damascus to Helsinki, my journey has taught me that great design happens at the intersection of human intuition and intelligent technology. By integrating AI into my process, I explore fresh ideas, solve complex problems, and craft experiences that are both meaningful and accessible.",
-      "quote": "At the intersection of human creativity and AI innovation — where precision prompt engineering meets visionary design.",
-      "second": "In the past couple of years, as AI technologies rapidly emerged, I was among the early adopters—eager to experiment and integrate them into real-world design workflows. I've specialized in using prompt engineering to bring digital products to life, making AI feel more human, more accessible, and vastly more powerful through intentional design and strategic interaction.",
-      "third": "When I'm not designing with AI, you'll find me experimenting with new AI tools, crafting precise prompts that unlock creative possibilities, or mentoring others on how to leverage artificial intelligence for better design outcomes."
+      "title": "Crafting Digital Systems People Trust",
+      "intro": "I'm Ali, a Product Owner and Design Leader shaping human-centered AI and enterprise platforms in Helsinki. From Damascus to Helsinki, my career is anchored where product strategy, systems architecture, and tactile craft meet.",
+      "quote": "Designing where strategic product leadership meets calm, trustworthy AI interaction.",
+      "second": "Over the past decade across Webropol and Reslink Solutions, I have led cross-functional engineering and design teams—turning ambiguous enterprise challenges into coherent design systems, mobile apps, and AI-assisted workflows.",
+      "third": "Beyond shipping products, I write essays on AI-native UX, produce audio deep-dives, and build interactive multi-platform prototypes that bridge design intent and production code."
     },
     "workExperience": {
-      "title": "Work Experience",
-      "current": "Current Position",
-      "previous": "Previous Positions",
-      "earlier": "Earlier Positions"
+      "title": "Career Trajectory",
+      "current": "Current Leadership Role",
+      "previous": "Previous Roles",
+      "earlier": "Foundation"
     },
     "skills": {
-      "title": "Strengths & Skills"
+      "title": "Capabilities & Operating Model"
     },
     "testimonials": {
-      "title": "Testimonials"
+      "title": "Peer & Executive Endorsements"
     }
   },
   "collaboration": {
     "title": "Workflow Platform",
-    "intro": "At the heart of the Workflow Platform is a commitment to AI-driven collaboration, intelligent workspaces, and real-time teamwork. This platform streamlines team workflows through an AI copilot assistant, smart notifications, and seamless cross-platform experiences across iOS, Android, and a dedicated collaboration portal.",
+    "intro": "At the heart of the Workflow Platform is a commitment to AI-driven collaboration, intelligent workspaces, and real-time teamwork across iOS 26, Android 16, and a dedicated desktop collaboration portal.",
     "projectType": "Project Type",
     "timeline": "Timeline",
     "tools": "Tools",
@@ -71,12 +102,12 @@
     }
   },
   "jobseeking": {
-    "title": "Job Seeking Application",
-    "intro": "A mobile app designed to streamline job searches—especially for local, part-time, and weekend work. Created to make job hunting faster, easier, and more efficient for people seeking additional income opportunities."
+    "title": "Career Coach & Job Seeker",
+    "intro": "A dual-platform mobile application built to make local, part-time, and flexible job discovery transparent—combining explainable match scoring with a personal AI career coach."
   },
   "blogPage": {
-    "title": "Blog & Insights",
-    "description": "Thoughts, learnings, and perspectives on design leadership, product management, and the intersection of creativity and technology."
+    "title": "Writing & Essays",
+    "description": "Field notes and essays on product ownership, design systems, AI-native UX, and leading multi-disciplinary teams."
   },
   "blog": {
     "aria": {
@@ -98,18 +129,18 @@
     }
   },
   "promptsPage": {
-    "title": "Prompts Gallery",
-    "subtitle": "A collection of prompts I've crafted for various creative AI tools"
+    "title": "AI UX & Prompt Lab",
+    "subtitle": "Production-tested prompt architectures, agent guardrails, and structured UI workflows"
   },
   "footer": {
     "copyright": "All rights reserved.",
-    "quickLinks": "Quick Links",
-    "portfolio": "Portfolio",
-    "contact": "Contact",
+    "quickLinks": "Ecosystem",
+    "portfolio": "Flagship Work",
+    "contact": "Get in Touch",
     "location": "Helsinki, Finland",
-    "profession": "AI-powered Design Architect",
+    "profession": "Product Owner & Design Leader",
     "aria": {
-      "siteFooter": "Site footer with additional information and links",
+      "siteFooter": "Site footer with navigation, flagship case studies, and social links",
       "socialMedia": "Social media links",
       "socialPlatform": "Social media platform",
       "quickLinks": "Quick navigation links",
@@ -121,9 +152,9 @@
     "title": "Language"
   },
   "theme": {
-    "light": "Light Theme",
-    "dark": "Dark Theme",
-    "colorful": "Colorful Theme"
+    "light": "Daylight Paper",
+    "dark": "Obsidian Emerald",
+    "colorful": "Cosmic Aurora"
   },
   "translationBadge": {
     "machineTranslated": "Translated with AI"

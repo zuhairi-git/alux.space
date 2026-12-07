@@ -52,8 +52,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
       images: [imageUrl],
     },
     alternates: {
-      canonical: `${baseUrl}/${locale}/portfolio/collaboration`,
-      languages: alternateLanguages(baseUrl, '/portfolio/collaboration'),
+      canonical: `${baseUrl}/${locale}/portfolio/workflow`,
+      languages: alternateLanguages(baseUrl, '/portfolio/workflow'),
     }
   };
 }

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Icon } from './mobile-utils';
 import type { MobileTheme } from './themes';
@@ -85,6 +85,24 @@ export function MobileIntroScreen({ config, theme, onComplete }: MobileIntroScre
     const TOTAL_STEPS = 4;
     const isIOS = theme.platform === 'ios';
     const isLast = step === TOTAL_STEPS - 1;
+    const storageKey = `alux_intro_seen_${config.appName.replace(/\s+/g, '_').toLowerCase()}`;
+
+    useEffect(() => {
+        if (typeof window === 'undefined') return;
+        const params = new URLSearchParams(window.location.search);
+        if (params.get('embed') === '1' || sessionStorage.getItem(storageKey) === '1') {
+            onComplete('colorful');
+        }
+    }, [onComplete, storageKey]);
+
+    const completeAndRemember = (chosen: 'dark' | 'light' | 'colorful') => {
+        try {
+            sessionStorage.setItem(storageKey, '1');
+        } catch {
+            // ignore storage errors
+        }
+        onComplete(chosen);
+    };
 
     const accentColor = 'var(--primary)';
     const accentGradient = 'from-primary to-primary-dark';
@@ -106,7 +124,7 @@ export function MobileIntroScreen({ config, theme, onComplete }: MobileIntroScre
 
     const handleNext = () => {
         if (isLast) {
-            onComplete(selectedTheme);
+            completeAndRemember(selectedTheme);
         } else {
             setDirection(1);
             setStep((s) => s + 1);
@@ -175,35 +193,36 @@ export function MobileIntroScreen({ config, theme, onComplete }: MobileIntroScre
             )}
 
             {/* Status-bar spacer */}
-            <div className="h-14" />
+            <div className="h-12" />
 
-            {/* Step progress bar */}
-            <div className="flex justify-center gap-2 px-6 mb-4">
-                {Array.from({ length: TOTAL_STEPS }).map((_, i) => (
-                    <motion.div
-                        key={i}
-                        animate={{
-                            width: i === step ? '2rem' : '0.5rem',
-                            opacity: i <= step ? 1 : 0.3,
-                            scale: i === step ? 1.1 : 1,
-                        }}
-                        transition={{ type: 'spring', stiffness: 350, damping: 24 }}
-                        className={`h-1.5 rounded-full relative overflow-hidden ${i <= step
-                            ? `bg-[${accentColor}]`
-                            : selectedTheme === 'light' ? 'bg-ds-gray-900/10' : 'bg-white/15'
-                        }`}
-                        style={{ backgroundColor: i <= step ? accentColor : undefined }}
-                    >
-                        {i === step && (
-                            <motion.div
-                                className="absolute inset-0 rounded-full"
-                                style={{ background: `linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent)` }}
-                                animate={{ x: ['-100%', '200%'] }}
-                                transition={{ duration: 1.5, repeat: Infinity, ease: 'linear', repeatDelay: 1 }}
-                            />
-                        )}
-                    </motion.div>
-                ))}
+            {/* Top Skip-to-App Action + Step Progress Bar */}
+            <div className="flex items-center justify-between px-6 mb-3 relative z-20">
+                <span className="text-[10px] font-bold uppercase tracking-widest opacity-50">
+                    {isIOS ? 'iOS 26' : 'Android 16'}
+                </span>
+                <div className="flex items-center gap-1.5">
+                    {Array.from({ length: TOTAL_STEPS }).map((_, i) => (
+                        <motion.div
+                            key={i}
+                            animate={{
+                                width: i === step ? '1.75rem' : '0.45rem',
+                                opacity: i <= step ? 1 : 0.3,
+                            }}
+                            transition={{ type: 'spring', stiffness: 350, damping: 24 }}
+                            className={`h-1.5 rounded-full relative overflow-hidden ${
+                                selectedTheme === 'light' ? 'bg-ds-gray-900/10' : 'bg-white/15'
+                            }`}
+                            style={{ backgroundColor: i <= step ? accentColor : undefined }}
+                        />
+                    ))}
+                </div>
+                <button
+                    type="button"
+                    onClick={() => completeAndRemember(selectedTheme)}
+                    className="text-xs font-bold px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 transition-colors cursor-pointer"
+                >
+                    Skip →
+                </button>
             </div>
 
             {/* Page content */}

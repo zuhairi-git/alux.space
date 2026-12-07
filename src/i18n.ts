@@ -79,7 +79,7 @@ export const LOCALE_CONFIG: Record<Locale, LocaleConfig> = {
  * once src/locales/ar/common.json is populated and it ships everywhere.
  */
 export const i18n = {
-  locales: ['en', 'fi'] as string[],
+  locales: ['en', 'fi', 'ar'] as string[],
   defaultLocale: 'en' as string,
   localeDetection: true,
 };

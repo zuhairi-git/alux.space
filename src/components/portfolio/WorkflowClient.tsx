@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { durationSeconds, delaySeconds, stagger, transition as t, getButtonClassName } from '@/design-system';
+import { durationSeconds, delaySeconds, stagger, transition as t } from '@/design-system';
 import { usePathname } from 'next/navigation';
 import Navigation from '@/components/Navigation';
 import Image from 'next/image';
@@ -11,7 +11,7 @@ import { useLanguage } from '@/context/LanguageContext';
 import CaseStudyHero from './CaseStudyHero';
 import CaseStudySection, { CaseStudyItem } from './CaseStudySection';
 import CaseStudyProgress from './CaseStudyProgress';
-import Icon from '@/components/ui/Icon';
+import InteractivePrototypeStage from './InteractivePrototypeStage';
 import MaterialSymbol from '@/components/ui/MaterialSymbol';
 
 export default function WorkflowClient() {
@@ -618,74 +618,52 @@ export default function WorkflowClient() {
               </div>
             </CaseStudySection>
 
-            {/* Live Prototypes */}
+            {/* Live Prototypes — Inline Interactive Studio Stage */}
             <CaseStudySection title={content.livePrototypes} number={7} id="live-prototypes">
-              <p className="text-opacity-80 mb-8 max-w-2xl">{content.livePrototypesIntro}</p>
-              <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                {[
+              <InteractivePrototypeStage
+                subtitle={content.livePrototypesIntro}
+                variants={[
                   {
-                    title: content.iosPrototype,
-                    description: content.iosPrototypeDesc,
-                    href: "/mobile/workflow/ios",
-                    icon: (<Icon name="ios" size="lg" variant="outline" />),
-                    badge: 'iOS 26',
-                    gradient: "from-[var(--primary)]/8 to-[var(--primary)]/5",
-                    borderColor: "border-[var(--primary)]/25 hover:border-[var(--primary)]/50",
-                    iconBg: "bg-[var(--primary)]/10 text-[var(--primary)]",
-                    badgeClass: "bg-[var(--primary)]/10 text-[var(--primary)] border border-[var(--primary)]/30",
-                    buttonVariant: 'cosmic' as const,
+                    id: 'portal',
+                    label: content.adminPortal,
+                    badge: 'Desktop Workspace',
+                    href: `/${locale}/portfolio/workflow/admin`,
+                    embedUrl: `/${locale}/portfolio/workflow/admin?embed=1`,
+                    kind: 'desktop',
+                    highlights: [
+                      '3-zone Linear-inspired workspace with collapsible rail & docked Copilot',
+                      'Interactive KPI telemetry, sortable workspace/user tables & alert rule builder',
+                      'Cmd/Ctrl + K omnibar and URL-synced section state',
+                    ],
                   },
                   {
-                    title: content.androidPrototype,
-                    description: content.androidPrototypeDesc,
-                    href: "/mobile/workflow/android",
-                    icon: (<Icon name="android" size="lg" variant="outline" />),
-                    badge: 'Android 16',
-                    gradient: "from-[var(--primary)]/8 to-[var(--primary)]/5",
-                    borderColor: "border-[var(--primary)]/25 hover:border-[var(--primary)]/50",
-                    iconBg: "bg-[var(--primary)]/10 text-[var(--primary)]",
-                    badgeClass: "bg-[var(--primary)]/10 text-[var(--primary)] border border-[var(--primary)]/30",
-                    buttonVariant: 'cosmic' as const,
+                    id: 'ios',
+                    label: content.iosPrototype,
+                    badge: 'iOS 26 Liquid Glass',
+                    href: '/mobile/workflow/ios',
+                    embedUrl: '/mobile/workflow/ios?embed=1',
+                    kind: 'ios',
+                    highlights: [
+                      'Floating Liquid Glass capsule tab bar with specular lens highlight',
+                      'AI Morning Briefing with one-tap overdue review triage',
+                      'Multi-turn workspace Copilot with inline document citations',
+                    ],
                   },
                   {
-                    title: content.adminPortal,
-                    description: content.adminPortalDesc,
-                    href: "/portfolio/workflow/admin",
-                    icon: (<Icon name="laptop_windows" size="lg" variant="outline" />),
-                    badge: 'Web Portal',
-                    gradient: "from-[var(--primary)]/15 to-[var(--gradient-mid)]/15",
-                    borderColor: "border-[var(--primary)]/20 hover:border-[var(--primary)]/40",
-                    iconBg: "bg-[var(--primary)]/10 text-accent",
-                    badgeClass: "bg-[var(--primary)]/10 text-[var(--primary)] border border-[var(--primary)]/25",
-                    buttonVariant: 'cosmic' as const,
+                    id: 'android',
+                    label: content.androidPrototype,
+                    badge: 'Android 16 M3 Expressive',
+                    href: '/mobile/workflow/android',
+                    embedUrl: '/mobile/workflow/android?embed=1',
+                    kind: 'android',
+                    highlights: [
+                      'Material 3 Expressive tonal container hierarchy without muddy blur',
+                      'M3 Navigation Bar with 64×32 stadium active pill & tactile springs',
+                      'Consistent cross-platform workspace & notification triage state',
+                    ],
                   },
-                ].map((proto, index) => (
-                  <motion.a
-                    key={index}
-                    href={proto.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={`group theme-card-flex p-5 rounded-xl transition-all duration-300 border ${proto.borderColor} bg-gradient-to-br ${proto.gradient} flex flex-col`}
-                    initial={{ opacity: 0, y: 14 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: index * 0.12 }}
-                    whileHover={{ y: -3 }}
-                  >
-                    <div className="flex items-start justify-between mb-4">
-                      <div className={`h-11 w-11 flex items-center justify-center rounded-2xl ${proto.iconBg}`}>
-                        {proto.icon}
-                      </div>
-                      <span className={`text-[11px] font-bold px-2.5 py-1 rounded-lg ${proto.badgeClass}`}>{proto.badge}</span>
-                    </div>
-                    <h3 className="text-lg font-semibold text-primary mb-2">{proto.title}</h3>
-                    <p className="opacity-70 text-sm leading-relaxed mb-5 flex-grow">{proto.description}</p>
-                    <span className={getButtonClassName({ variant: proto.buttonVariant, size: 'sm', className: 'pointer-events-none self-start gap-2' })}>
-                      <span>{content.openPrototype}</span>
-                      <Icon name="open_in_new" size="sm" variant="outline" className="group-hover:translate-x-0.5 transition-transform" />
-                    </span>
-                  </motion.a>
-                ))}
-              </div>
+                ]}
+              />
             </CaseStudySection>
           </div>
         </article>

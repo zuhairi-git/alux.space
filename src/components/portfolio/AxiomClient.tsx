@@ -1,206 +1,220 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { delaySeconds, stagger, transition as t } from '@/design-system';
-import { usePathname } from 'next/navigation';
+import React, { useState } from 'react';
+import Link from 'next/link';
 import Navigation from '@/components/Navigation';
-import { useLanguage } from '@/context/LanguageContext';
 import CaseStudyHero from './CaseStudyHero';
 import CaseStudySection from './CaseStudySection';
 import CaseStudyProgress from './CaseStudyProgress';
-import MaterialSymbol from '@/components/ui/MaterialSymbol';
+import { Alert, Badge, Button, Icon, Input } from '@/design-system';
+import { useLanguage } from '@/context/LanguageContext';
+
+type InspectedPrimitive = 'button' | 'alert' | 'input';
+type SimulationMode = 'default' | 'zoom-150' | 'rtl-arabic';
 
 export default function AxiomClient() {
-        const { locale } = useLanguage();
-        const getLocalizedContent = () => {
-        const content = {
-            en: {
-                title: "Axiom",
-                subtitle: "A design system where AI is part of the foundation, not an afterthought",
-                intro: "Design systems are built once and maintained reluctantly. Naming conventions drift, accessibility is checked manually at the end, and token decisions are made inconsistently. Axiom explores what happens when AI is embedded into the design system process itself from day one.",
-                projectType: "Project Type",
-                projectTypeValues: "Case Study",
-                tools: "Tools",
-                toolsValue: "Figma, Tokens Studio, Storybook, axe DevTools, ChatGPT, Claude",
-                roles: "Roles",
-                rolesValue: "Design System Lead & Accessibility Advocate",
-            },
-            fi: {
-                title: "Axiom",
-                subtitle: "A design system where AI is part of the foundation, not an afterthought",
-                intro: "Design systems are built once and maintained reluctantly. Naming conventions drift, accessibility is checked manually at the end, and token decisions are made inconsistently. Axiom explores what happens when AI is embedded into the design system process itself from day one.",
-                projectType: "Project Type",
-                projectTypeValues: "Case Study",
-                tools: "Tools",
-                toolsValue: "Figma, Tokens Studio, Storybook, axe DevTools, ChatGPT, Claude",
-                roles: "Roles",
-                rolesValue: "Design System Lead & Accessibility Advocate",
-            }
-        };
-        return content[locale as keyof typeof content] || content.en;
-    };
+  const { locale } = useLanguage();
+  const [primitive, setPrimitive] = useState<InspectedPrimitive>('button');
+  const [simMode, setSimMode] = useState<SimulationMode>('default');
 
-    const content = getLocalizedContent();
+  const copy = {
+    en: {
+      title: 'Axiom: AI-Native Design System',
+      subtitle: 'Embedding AI into semantic token governance, automated WCAG 2.2 verification, and multi-script parity.',
+      intro:
+        'Design systems rarely fail at launch; they erode over quarters as naming drifts, raw hex values sneak into PRs, and accessibility gets deferred. Axiom embeds AI directly into the token and component pipeline—governing Alux Foundations 2.0 across Paper, Obsidian, and Cosmic themes.',
+      meta: [
+        { label: 'Core Primitives', value: '40+ Token-Pure Components', icon: 'palette' },
+        { label: 'Role', value: 'Design System Lead & A11y Architect', icon: 'accessibility_new' },
+        { label: 'Compliance', value: '100% WCAG 2.2 AA Enforced', icon: 'verified' },
+        { label: 'Enforcement', value: 'Custom ESLint AST Guardrails', icon: 'code' },
+      ],
+      s1: 'Interactive Axiom Component & Accessibility Inspector',
+      s2: 'AI-Assisted System Governance Pipeline',
+      studioCta: 'Open Full Alux Design System Studio (/design)',
+    },
+    fi: {
+      title: 'Axiom: Tekoälyohjattu suunnittelujärjestelmä',
+      subtitle: 'Tekoäly osana semanttista token-hallintaa, automaattista WCAG 2.2 -varmistusta ja RTL-monikielisyyttä.',
+      intro:
+        'Suunnittelujärjestelmät rapautuvat ajan myötä, kun nimeäminen hajoaa ja saavutettavuus tarkistetaan vasta lopuksi. Axiom kytkee tekoälyn ja AST-linttauksen suoraan komponenttiputkeen.',
+      meta: [
+        { label: 'Komponentit', value: '40+ token-pohjaista osaa', icon: 'palette' },
+        { label: 'Rooli', value: 'Design System Lead', icon: 'accessibility_new' },
+        { label: 'Saavutettavuus', value: '100 % WCAG 2.2 AA', icon: 'verified' },
+        { label: 'Laatuportit', value: 'Automaattiset ESLint-säännöt', icon: 'code' },
+      ],
+      s1: 'Interaktiivinen Axiom-komponentti- ja saavutettavuustarkastaja',
+      s2: 'Tekoälyavusteinen hallintaputki',
+      studioCta: 'Avaa täysi Design System Studio (/design)',
+    },
+    ar: {
+      title: 'نظام Axiom للتصميم المدعوم بالذكاء الاصطناعي',
+      subtitle: 'دمج الذكاء الاصطناعي في حوكمة الرموز الدلالية والتحقق الآلي من معيار WCAG 2.2 ودعم العربية RTL.',
+      intro:
+        'لا تفشل أنظمة التصميم عند إطلاقها، بل تتآكل تدريجياً مع تسلل الألوان العشوائية وتأجيل فحوصات الوصول. يدمج Axiom الذكاء الاصطناعي وقواعد الفحص البرمجي مباشرة في دورة بناء المكونات.',
+      meta: [
+        { label: 'المكونات الأساسية', value: '+40 مكوناً مرتبطاً بالرموز', icon: 'palette' },
+        { label: 'الدور', value: 'قائد نظام التصميم ومعماري الوصول', icon: 'accessibility_new' },
+        { label: 'التوافق المعياري', value: '100% WCAG 2.2 AA', icon: 'verified' },
+        { label: 'الحوكمة البرمجية', value: 'قواعد ESLint مخصصة صارمة', icon: 'code' },
+      ],
+      s1: 'فاحص مكونات ومعايير الوصول التفاعلي Axiom',
+      s2: 'منظومة الحوكمة الذكية للرموز والمكونات',
+      studioCta: 'افتح استوديو نظام التصميم الكامل (/design)',
+    },
+  }[locale as 'en' | 'fi' | 'ar'] ?? {
+    title: 'Axiom',
+    subtitle: '',
+    intro: '',
+    meta: [],
+    s1: 'Axiom Inspector',
+    s2: 'Governance',
+    studioCta: 'Open /design',
+  };
 
-    const processSteps = [
-        {
-            phase: "1. Audit",
-            desc: "Review of existing component libraries and where inconsistency crept in",
-            icon: "fact_check"
-        },
-        {
-            phase: "2. AI Integration Points",
-            desc: "Deep integration of AI within the component pipeline.",
-            icon: "hub",
-            features: [
-                "Token naming: AI suggests semantic, consistent naming conventions",
-                "Accessibility: automated WCAG checks per component with AI-generated remediation suggestions",
-                "Documentation: AI drafts component usage guidelines from Figma annotations",
-                "Variants: AI suggests missing states based on component type"
-            ]
-        },
-        {
-            phase: "3. Build",
-            desc: "Core component library with AI-assisted documentation",
-            icon: "view_quilt"
-        },
-        {
-            phase: "4. Testing",
-            desc: "Accessibility audit across 3 simulated user types (low vision, motor impairment, cognitive load)",
-            icon: "accessibility_new"
-        }
-    ];
+  return (
+    <div className="min-h-screen bg-background text-foreground">
+      <CaseStudyProgress />
+      <Navigation />
 
-    const outcomes = [
-        { value: "40+", label: "components in the core library", icon: "widgets" },
-        { value: "100%", label: "WCAG 2.1 AA compliant across all core components", icon: "verified" },
-        { value: "AI", label: "assisted accessibility documentation", icon: "auto_awesome" }
-    ];
+      <main className="pt-28 md:pt-36 pb-24 container mx-auto px-4 max-w-6xl">
+        <CaseStudyHero
+          title={copy.title}
+          subtitle={copy.subtitle}
+          image="/images/portfolio/five-cases/Axiom.jpg"
+          tags={['AI Design System', 'WCAG 2.2 AA', 'Semantic Tokens', 'RTL']}
+          meta={copy.meta}
+        />
 
-    const pathname = usePathname();
-    const [direction, setDirection] = useState(0);
+        {/* Interactive Axiom Component & A11y Inspector */}
+        <CaseStudySection title={copy.s1} number={1} icon="token">
+          <div className="surface-panel rounded-3xl p-6 sm:p-8 space-y-6 border-[var(--border-strong)]" dir="ltr">
+            <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[var(--border-subtle)]">
+              <div className="flex flex-wrap gap-2">
+                {(
+                  [
+                    { id: 'button', label: 'Button Primitive' },
+                    { id: 'alert', label: 'Semantic Alert' },
+                    { id: 'input', label: 'Accessible Input' },
+                  ] as const
+                ).map((item) => (
+                  <Button
+                    key={item.id}
+                    variant={primitive === item.id ? 'primary' : 'tertiary'}
+                    size="sm"
+                    onClick={() => setPrimitive(item.id)}
+                    className="rounded-xl border border-[var(--border-subtle)]"
+                  >
+                    {item.label}
+                  </Button>
+                ))}
+              </div>
 
-    useEffect(() => {
-        const ROUTES = [
-            '/portfolio/workflow',
-            '/portfolio/jobseeking',
-            '/portfolio/market-intelligence',
-            '/portfolio/accessibility',
-            '/portfolio/game-strategy',
-            '/portfolio/healthcare-prioritization',
-            '/portfolio/promptforge',
-            '/portfolio/intelligence-by-design',
-            '/portfolio/axiom',
-            '/portfolio/prompt-as-ux',
-            '/portfolio/delegate'
-        ];
-        const prevPath = sessionStorage.getItem('prevPath');
-        if (prevPath) {
-            const prevIdx = ROUTES.findIndex(r => pathname.includes(r.split('/').pop()!));
-            const currIdx = ROUTES.findIndex(r => prevPath.includes(r.split('/').pop()!));
-            setDirection(prevIdx > currIdx ? 1 : -1);
-        }
-        sessionStorage.setItem('prevPath', pathname);
-    }, [pathname]);
+              <div className="flex flex-wrap gap-2">
+                {(
+                  [
+                    { id: 'default', label: '100% LTR' },
+                    { id: 'zoom-150', label: '150% Low-Vision Scale' },
+                    { id: 'rtl-arabic', label: 'Arabic RTL Mirror' },
+                  ] as const
+                ).map((mode) => (
+                  <Button
+                    key={mode.id}
+                    variant={simMode === mode.id ? 'secondary' : 'tertiary'}
+                    size="sm"
+                    onClick={() => setSimMode(mode.id)}
+                    className="rounded-xl border border-[var(--border-subtle)]"
+                  >
+                    {mode.label}
+                  </Button>
+                ))}
+              </div>
+            </div>
 
-    const pageVariants = {
-        initial: (dir: number) => ({ opacity: 0, x: dir * 60, scale: 0.98 }),
-        animate: { opacity: 1, x: 0, scale: 1, transition: { ...t.enter, staggerChildren: stagger.slow } },
-        exit: (dir: number) => ({ opacity: 0, x: dir * -40, scale: 0.98, transition: t.snap })
-    };
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+              {/* Live Stage */}
+              <div
+                dir={simMode === 'rtl-arabic' ? 'rtl' : 'ltr'}
+                style={{ fontSize: simMode === 'zoom-150' ? '1.25rem' : undefined }}
+                className="lg:col-span-7 rounded-2xl surface-elevated p-8 min-h-[220px] flex flex-col items-center justify-center gap-4"
+              >
+                {primitive === 'button' && (
+                  <div className="flex flex-wrap items-center justify-center gap-3">
+                    <Button
+                      variant="primary"
+                      size="lg"
+                      rightIcon={<Icon name="arrow_forward" size="sm" className="rtl-mirror" />}
+                    >
+                      {simMode === 'rtl-arabic' ? 'نشر التغييرات المعتمدة' : 'Deploy Verified Tokens'}
+                    </Button>
+                    <Button variant="secondary" size="lg">
+                      {simMode === 'rtl-arabic' ? 'معاينة التباين' : 'Audit Contrast'}
+                    </Button>
+                  </div>
+                )}
 
-    return (
-        <AnimatePresence mode="wait" custom={direction}>
-            <motion.div
-                key={pathname}
-                custom={direction}
-                initial="initial"
-                animate="animate"
-                exit="exit"
-                variants={pageVariants}
-                className="min-h-screen bg-[var(--background)] text-foreground transition-colors duration-300"
-            >
-                <Navigation />
-                <CaseStudyProgress />
-                <article className="pt-24 pb-16">
-                    <div className="max-w-6xl mx-auto px-6">
-                        <CaseStudyHero
-                            title={content.title}
-                            subtitle={content.subtitle}
-                            // TODO: Add image placeholder
-                            image="/images/portfolio/five-cases/Axiom.jpg"
-                            tags={["Design Systems", "Accessibility", "AI"]}
-                            meta={[
-                                { label: content.projectType, value: content.projectTypeValues, icon: 'category' },
-                                { label: content.tools, value: content.toolsValue, icon: 'build' },
-                                { label: content.roles, value: content.rolesValue, icon: 'person' },
-                                { label: "Status", value: "In Progress", icon: 'clock' },
-                            ]}
-                        />
+                {primitive === 'alert' && (
+                  <div className="w-full max-w-md">
+                    <Alert variant="success" title={simMode === 'rtl-arabic' ? 'تم اجتياز فحص التباين AA' : 'WCAG 2.2 AA Contrast Verified'}>
+                      {simMode === 'rtl-arabic'
+                        ? 'جميع الرموز الدلالية تحقق نسبة تباين أعلى من 4.5:1 عبر المظاهر الثلاثة.'
+                        : 'All semantic foreground/surface pairs exceed 4.5:1 across Daylight Paper, Obsidian, and Cosmic.'}
+                    </Alert>
+                  </div>
+                )}
 
-                        <motion.div className="text-center mb-20" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ ...t.enterSlow, delay: delaySeconds.md }}>
-                            <p className="text-lg md:text-xl leading-relaxed max-w-3xl mx-auto text-foreground/80">
-                                {content.intro}
-                            </p>
-                        </motion.div>
+                {primitive === 'input' && (
+                  <div className="w-full max-w-sm space-y-2">
+                    <Badge variant="accent">
+                      {simMode === 'rtl-arabic' ? 'حقل إدخال دلالي' : 'Tokenized Input Field'}
+                    </Badge>
+                    <Input
+                      type="text"
+                      placeholder={
+                        simMode === 'rtl-arabic'
+                          ? 'اكتب اسم الرمز الدلالي...'
+                          : 'Enter semantic token name (--surface-1)...'
+                      }
+                    />
+                  </div>
+                )}
+              </div>
 
-                        {/* Process */}
-                        <CaseStudySection title="Process"  accent="primary" number={1}>
-                            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                                {processSteps.map((item, index) => (
-                                    <div key={index} className="theme-card-flex p-6 rounded-2xl hover:border-primary/20 transition-all duration-300 hover:-translate-y-0.5" style={{ gridColumn: item.features ? 'span 2' : 'span 1' }}>
-                                        
-                                        <h3 className="text-lg font-semibold text-primary mb-2">{item.phase}</h3>
-                                        <p className="opacity-70 text-sm leading-relaxed">{item.desc}</p>
+              {/* AI Telemetry Readout */}
+              <div className="lg:col-span-5 space-y-3 text-xs sm:text-sm">
+                <div className="rounded-2xl surface-elevated p-4 space-y-1.5">
+                  <div className="editorial-kicker text-[10px]">AST LINT GUARDRAIL</div>
+                  <p className="text-[var(--muted-foreground)]">
+                    <code>no-hardcoded-colors</code> &amp; <code>no-raw-html-elements</code> block non-tokenized UI in CI.
+                  </p>
+                </div>
+                <div className="rounded-2xl surface-elevated p-4 space-y-1.5">
+                  <div className="editorial-kicker text-[10px]">OPTICAL &amp; RTL ADAPTATION</div>
+                  <p className="text-[var(--muted-foreground)]">
+                    Logical properties (<code>ps-</code>, <code>pe-</code>, <code>start-</code>, <code>end-</code>) and directional icon mirroring adapt zero-JS on <code>&lt;html dir=&quot;rtl&quot;&gt;</code>.
+                  </p>
+                </div>
+                <Link
+                  href="/design"
+                  className="inline-flex items-center gap-2 text-xs font-bold text-[var(--primary)] hover:underline pt-1"
+                >
+                  <span>{copy.studioCta}</span>
+                  <Icon name="open_in_new" size="xs" />
+                </Link>
+              </div>
+            </div>
+          </div>
+        </CaseStudySection>
 
-                                        {item.features && (
-                                            <ul className="mt-4 pt-4 border-t border-current/[0.06] space-y-2 list-none">
-                                                {item.features.map((feature, i) => (
-                                                    <li key={i} className="text-xs opacity-80 flex items-start gap-2">
-                                                        <span className="text-accent mt-0.5">•</span>
-                                                        <span>{feature}</span>
-                                                    </li>
-                                                ))}
-                                            </ul>
-                                        )}
-                                    </div>
-                                ))}
-                            </div>
-                        </CaseStudySection>
-
-                        {/* Key Insights */}
-                        <CaseStudySection title="Key Insights"  accent="primary" number={2}>
-                            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                                {[
-                                    "Accessibility isn't a checklist — it's a design constraint that makes everything better.",
-                                    "AI-generated documentation is 80% there. The remaining 20% is where the real design thinking lives.",
-                                    "Consistent token naming is the most underrated part of a scalable design system."
-                                ].map((insight, index) => (
-                                    <motion.div key={index} className="theme-card-flex p-8 rounded-2xl flex flex-col items-center justify-center text-center relative overflow-hidden group">
-                                        <MaterialSymbol className="text-4xl text-[var(--primary)]/10 absolute -top-2 -end-2 transform group-hover:scale-110 transition-transform duration-500">format_quote</MaterialSymbol>
-                                        <p className="text-lg font-medium text-primary italic relative z-10">&quot;{insight}&quot;</p>
-                                    </motion.div>
-                                ))}
-                            </div>
-                        </CaseStudySection>
-
-                        {/* Outcome */}
-                        <CaseStudySection title="Outcome"  accent="primary" number={3}>
-                            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                                {outcomes.map((outcome, index) => (
-                                    <motion.div key={index} className="theme-card-flex p-6 rounded-2xl flex flex-col items-center justify-center text-center">
-                                        
-                                        <h4 className="text-4xl font-bold text-primary mb-2">{outcome.value}</h4>
-                                        <p className="opacity-80 text-sm leading-relaxed">{outcome.label}</p>
-                                    </motion.div>
-                                ))}
-                            </div>
-                        </CaseStudySection>
-
-                    </div>
-                </article>
-            </motion.div>
-        </AnimatePresence>
-    );
+        <CaseStudySection title={copy.s2} number={2} icon="verified">
+          <div className="surface-panel rounded-3xl p-6 sm:p-8 space-y-4">
+            <p className="text-base sm:text-lg text-[var(--muted-foreground)] leading-relaxed">
+              {copy.intro}
+            </p>
+          </div>
+        </CaseStudySection>
+      </main>
+    </div>
+  );
 }

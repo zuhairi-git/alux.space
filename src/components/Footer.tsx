@@ -3,188 +3,172 @@
 import React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { motion } from 'framer-motion';
 import { useLanguage } from '@/context/LanguageContext';
 import { useTranslations } from '@/hooks/useTranslations';
 import { i18n } from '@/i18n';
-import BrandLogo from '@/components/ui/BrandLogo';
+import { BrandLogo, Button, Icon } from '@/design-system';
+import { triggerCommandMenu } from '@/components/ui/CommandMenu';
 import { useAnalyticsTracking } from '../../seo/AnalyticsProvider';
-import MaterialSymbol from '@/components/ui/MaterialSymbol';
 
-const Footer = () => {
+export default function Footer() {
   const pathname = usePathname();
   const { locale } = useLanguage();
   const { t } = useTranslations(locale);
   const { trackEvent, trackNavigation, trackSocialShare } = useAnalyticsTracking();
 
-  // Debug translations if needed - enable this temporarily to troubleshoot
-  const debugTranslations = false; // Set to false once translations are working
-
-  // Use useEffect to avoid console spam during renders
-  React.useEffect(() => {
-    if (debugTranslations) {
-      console.group(`Footer Translations (${locale})`);
-      console.log(`Quick Links: "${t('footer.quickLinks')}"`);
-      console.log(`Portfolio: "${t('footer.portfolio')}"`);
-      console.log(`Contact: "${t('footer.contact')}"`);
-      console.log(`Copyright: "${t('footer.copyright')}"`);
-      console.log(`Additional Info Title: "${t('footer.additionalInfo.title')}"`);
-      console.log(`Additional Info Content: "${t('footer.additionalInfo.content')}"`);
-      console.groupEnd();
-    }
-  }, [locale, t, debugTranslations]);
-
-  // Hide footer on design system pages
-  if (pathname?.startsWith('/design')) return null;
+  // Hide global footer inside Design Studio, Mobile Device Studio, and Fullscreen Admin Portal
+  if (
+    pathname?.startsWith('/design') ||
+    pathname?.startsWith('/mobile') ||
+    pathname?.includes('/portfolio/workflow/admin')
+  ) {
+    return null;
+  }
 
   const currentYear = new Date().getFullYear();
 
-  // Analytics tracking functions
-  const handleFooterLinkClick = (linkText: string, destination: string) => {
-    trackNavigation(destination, 'internal');
-    trackEvent('footer_link_click', 'footer', linkText);
-  };
-
-  const handleSocialClick = (platform: string, url: string) => {
-    trackSocialShare(platform, 'profile_visit', url);
-    trackEvent('social_click', 'footer', platform);
-  };
-
-  // Helper function to add locale to paths
   const localizedHref = (path: string) => {
-    // Check if the path already contains the locale
-    if (path.startsWith('/') && i18n.locales.some(loc => path.startsWith(`/${loc}/`))) {
-      return path; // Path already has locale, don't add it again
+    if (path === '/design') return '/design';
+    if (path.startsWith('/') && i18n.locales.some((loc) => path === `/${loc}` || path.startsWith(`/${loc}/`))) {
+      return path;
     }
-    return `/${locale}${path}`;
+    return path === '/' ? `/${locale}` : `/${locale}${path}`;
   };
 
-  // Quick links for footer navigation
-  const quickLinks = [
+  const handleFooterLinkClick = (label: string, destination: string) => {
+    trackNavigation(destination, 'internal');
+    trackEvent('footer_link_click', 'footer', label);
+  };
+
+  const ecosystemLinks = [
     { href: '/', textKey: 'nav.home' },
     { href: '/portfolio', textKey: 'nav.portfolio' },
     { href: '/blog', textKey: 'nav.blog' },
+    { href: '/audio', textKey: 'nav.audio' },
     { href: '/prompt', textKey: 'nav.prompts' },
-    { href: '/design', textKey: 'nav.designSystem' }
+    { href: '/design', textKey: 'nav.designSystem' },
   ];
-  const portfolioLinks = [
-    { href: '/portfolio/healthcare-prioritization', textKey: 'portfolio.cases.healthcare' },
-    { href: '/portfolio/accessibility', textKey: 'portfolio.cases.accessibility' },
+
+  const flagshipLinks = [
     { href: '/portfolio/workflow', textKey: 'portfolio.cases.collaboration' },
-    { href: '/portfolio/jobseeking', textKey: 'portfolio.cases.jobseeking' },
     { href: '/portfolio/market-intelligence', textKey: 'portfolio.cases.marketIntelligence' },
-    { href: '/portfolio/game-strategy', textKey: 'portfolio.cases.gameStrategy' }
+    { href: '/portfolio/jobseeking', textKey: 'portfolio.cases.jobseeking' },
+    { href: '/portfolio/healthcare-prioritization', textKey: 'portfolio.cases.healthcare' },
+    { href: '/portfolio/promptforge', textKey: 'portfolio.cases.promptforge' },
+    { href: '/portfolio/axiom', textKey: 'portfolio.cases.axiom' },
   ];
 
   return (
     <footer
       id="footer"
-      className="bg-theme border-t border-ds-gray-200/10 pt-12 pb-32 md:pb-4"
       role="contentinfo"
       aria-label={t('footer.aria.siteFooter')}
+      className="bg-[var(--surface-1)] border-t border-[var(--border-subtle)] pt-16 pb-28 md:pb-12"
     >
-      <div className="container mx-auto px-4">        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12 mb-8">
-        {/* Brand & About Section */}          <div>
-          {/* Logo and Brand */}
-          <div className="flex flex-col items-start mb-6">
-            <motion.div
-              className="mb-4"
-              whileHover={{ scale: 1.05 }}
-              transition={{ duration: 0.2 }}
+      <div className="container mx-auto px-4 max-w-6xl">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-[var(--border-subtle)]">
+          {/* Identity & Colophon */}
+          <div className="md:col-span-5 space-y-4">
+            <Link
+              href={localizedHref('/')}
+              aria-label="Alux home"
+              className="inline-flex items-center gap-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary"
             >
-              <Link href={localizedHref('/')} aria-label="Alux home" className="inline-flex rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-ds-gray-900">
-                <BrandLogo size="lg" tone="primary" label="brand" />
-              </Link>
-            </motion.div>
-            <h3 className="font-bold text-xl text-primary">Ali Al-Zuhairi</h3>
-          </div>
-          <p className="text-sm opacity-80 mb-4">
-            {t('home.about.quote')}
-          </p>
-          {/* Social Links */}
-          <nav
-            role="navigation"
-            aria-label={t('footer.aria.socialMedia')}
-            className="mt-4"
-          >              <div className="flex space-x-4">                <motion.a
-            href="https://www.linkedin.com/in/ali-zuhairi/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-primary hover:text-primary-hover transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-ds-gray-900 rounded-sm p-1"
-            whileHover={{ scale: 1.1 }}
-            aria-label={`${t('footer.aria.socialPlatform')} LinkedIn`}
-            onClick={() => handleSocialClick('LinkedIn', 'https://www.linkedin.com/in/ali-zuhairi/')}
-          >
-            <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
-            </svg>
-          </motion.a>
-              <motion.a
-                href="https://github.com/"
+              <BrandLogo size="md" tone="primary" label="none" />
+              <div>
+                <div className="font-bold text-lg tracking-tight text-[var(--foreground)]">
+                  Ali Al-Zuhairi
+                </div>
+                <div className="text-xs text-[var(--muted-foreground)]">
+                  {t('footer.profession')} · {t('footer.location')}
+                </div>
+              </div>
+            </Link>
+
+            <p className="text-sm leading-relaxed text-[var(--muted-foreground)] max-w-md">
+              {t('home.about.quote')}
+            </p>
+
+            <div className="flex flex-wrap items-center gap-3 pt-1">
+              <a
+                href="https://www.linkedin.com/in/ali-zuhairi/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-primary hover:text-primary-hover transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-ds-gray-900 rounded-sm p-1"
-                whileHover={{ scale: 1.1 }}
-                aria-label={`${t('footer.aria.socialPlatform')} GitHub`}
-                onClick={() => handleSocialClick('GitHub', 'https://github.com/')}
+                aria-label={`${t('footer.aria.socialPlatform')} LinkedIn`}
+                onClick={() => {
+                  trackSocialShare('LinkedIn', 'profile_visit', 'https://www.linkedin.com/in/ali-zuhairi/');
+                  trackEvent('social_click', 'footer', 'LinkedIn');
+                }}
+                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl surface-elevated text-xs font-semibold text-[var(--foreground)] hover:border-[var(--primary)]/50 hover:text-[var(--primary)] transition-colors"
               >
-                <MaterialSymbol className="text-xl">code</MaterialSymbol>
-              </motion.a>
+                <Icon name="open_in_new" size="xs" />
+                <span>LinkedIn</span>
+              </a>
+              <Button
+                variant="tertiary"
+                size="sm"
+                onClick={triggerCommandMenu}
+                leftIcon={<Icon name="search" size="xs" />}
+                className="rounded-xl border border-[var(--border-subtle)]"
+              >
+                <span>{t('nav.search')}</span>
+                <kbd className="font-mono-tabular text-[10px] opacity-60">⌘K</kbd>
+              </Button>
             </div>
-          </nav>
+          </div>
+
+          {/* Ecosystem Links */}
+          <div className="md:col-span-3">
+            <h4 className="editorial-kicker mb-4">{t('footer.quickLinks')}</h4>
+            <nav aria-label={t('footer.aria.quickLinks')}>
+              <ul className="space-y-2.5">
+                {ecosystemLinks.map((link) => (
+                  <li key={link.href}>
+                    <Link
+                      href={localizedHref(link.href)}
+                      onClick={() => handleFooterLinkClick(t(link.textKey), link.href)}
+                      className="text-sm text-[var(--muted-foreground)] hover:text-[var(--primary)] transition-colors inline-flex items-center gap-1.5"
+                    >
+                      <span>{t(link.textKey)}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          </div>
+
+          {/* Flagship Portfolio Links */}
+          <div className="md:col-span-4">
+            <h4 className="editorial-kicker mb-4">{t('footer.portfolio')}</h4>
+            <nav aria-label={t('footer.aria.portfolioLinks')}>
+              <ul className="space-y-2.5">
+                {flagshipLinks.map((link) => (
+                  <li key={link.href}>
+                    <Link
+                      href={localizedHref(link.href)}
+                      onClick={() => handleFooterLinkClick(t(link.textKey), link.href)}
+                      className="text-sm text-[var(--muted-foreground)] hover:text-[var(--primary)] transition-colors inline-flex items-center gap-1.5"
+                    >
+                      <span>{t(link.textKey)}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          </div>
         </div>
-        {/* Navigation Links */}
-        <div>
-          <h4 className="font-semibold mb-4 text-primary">{t('footer.quickLinks')}</h4>
-          <nav role="navigation" aria-label={t('footer.aria.quickLinks')}>
-            <ul className="space-y-2" role="list">
-              {quickLinks.map((link) => (
-                <li key={link.href} role="listitem">
-                  <Link
-                    href={localizedHref(link.href)}
-                    className="text-sm opacity-80 hover:opacity-100 hover:text-primary transition-colors block focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-ds-gray-900 rounded-sm py-1"
-                    onClick={() => handleFooterLinkClick(t(link.textKey), link.href)}
-                  >
-                    {t(link.textKey)}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        </div>
-        {/* Portfolio section */}
-        <div>
-          <h4 className="font-semibold mb-4 text-primary">{t('footer.portfolio')}</h4>
-          <nav role="navigation" aria-label={t('footer.aria.portfolioLinks')}>
-            <ul className="space-y-2" role="list">
-              {portfolioLinks.map((link) => (
-                <li key={link.href} role="listitem">                    <Link
-                  href={localizedHref(link.href)}
-                  className="text-sm opacity-80 hover:opacity-100 hover:text-primary transition-colors block focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-ds-gray-900 rounded-sm py-1"
-                  onClick={() => handleFooterLinkClick(t(link.textKey), link.href)}
-                >
-                  {t(link.textKey)}
-                </Link>
-                </li>
-              ))}
-            </ul>            </nav>
-        </div>
-      </div>        {/* Bottom section with copyright */}
-        <div className="pt-6 border-t border-ds-gray-200/10">
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-            <div className="text-sm opacity-60">
-              &copy; {currentYear} Ali Al-Zuhairi. {t('footer.copyright')}
-            </div>
-            {/* City and profession */}
-            <div className="text-xs opacity-50 flex flex-wrap gap-4">
-              <span>{t('footer.location')}</span>
-              <span>{t('footer.profession')}</span>
-            </div>
+
+        {/* Bottom Legal & Status Bar */}
+        <div className="pt-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs text-[var(--muted-foreground)]">
+          <div>
+            &copy; {currentYear} Ali Al-Zuhairi. {t('footer.copyright')}
+          </div>
+          <div className="flex flex-wrap items-center gap-4 font-mono-tabular">
+            <span>EN · FI · AR (RTL)</span>
+            <span>Alux Foundations 2.0</span>
           </div>
         </div>
       </div>
     </footer>
   );
-};
-
-export default Footer;
+}

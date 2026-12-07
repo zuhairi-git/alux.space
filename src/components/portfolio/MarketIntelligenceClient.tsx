@@ -9,6 +9,7 @@ import Navigation from '@/components/Navigation';
 import CaseStudyHero from './CaseStudyHero';
 import CaseStudySection, { CaseStudyItem } from './CaseStudySection';
 import CaseStudyProgress from './CaseStudyProgress';
+import InteractivePrototypeStage from './InteractivePrototypeStage';
 import Icon from '@/components/ui/Icon';
 import MaterialSymbol from '@/components/ui/MaterialSymbol';
 
@@ -814,6 +815,40 @@ export default function MarketIntelligenceClient() {
                                     ))}
                                 </div>
                             </CaseStudyItem>
+                        </CaseStudySection>
+
+                        {/* ═══ SECTION 7: LIVE INTERACTIVE TERMINAL PROTOTYPES ═══ */}
+                        <CaseStudySection title="Live Dual-OS Mobile Prototypes" number={7} id="live-prototypes">
+                            <InteractivePrototypeStage
+                                variants={[
+                                    {
+                                        id: 'market-ios',
+                                        label: 'Market Intelligence — iOS 26',
+                                        badge: 'Liquid Glass',
+                                        href: '/mobile/market-intelligence/ios',
+                                        embedUrl: '/mobile/market-intelligence/ios?embed=1',
+                                        kind: 'ios',
+                                        highlights: [
+                                            'Scrubbable multi-timeframe area & sparkline charts with tabular monospace pricing',
+                                            'Source-grounded AI Copilot attaching SEC 10-K & earnings transcript citations',
+                                            'iOS 26 Liquid Glass floating capsule tab bar & stacked ticker sheets',
+                                        ],
+                                    },
+                                    {
+                                        id: 'market-android',
+                                        label: 'Market Intelligence — Android 16',
+                                        badge: 'M3 Expressive',
+                                        href: '/mobile/market-intelligence/android',
+                                        embedUrl: '/mobile/market-intelligence/android?embed=1',
+                                        kind: 'android',
+                                        highlights: [
+                                            'Material 3 Expressive high-contrast tonal containers for rapid financial scanning',
+                                            'Stadium pill bottom navigation & expressive spring sheet physics',
+                                            'Real-time threshold & natural-language volatility alert builder',
+                                        ],
+                                    },
+                                ]}
+                            />
                         </CaseStudySection>
                     </div>
                 </main>

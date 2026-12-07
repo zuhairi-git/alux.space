@@ -1,10 +1,10 @@
 ﻿'use client';
 
-import React, { useState, useRef, useCallback } from 'react';
+import React, { useState, useRef, useCallback, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Icon, getTabDirection, getTabTransitionVariants, headerSubVariants, headerTitleVariants, MobileIntroScreen, type MobileIntroConfig } from '../../shared';
+import { Icon, getTabDirection, getTabTransitionVariants, headerSubVariants, headerTitleVariants, MobileIntroScreen, PlatformBottomNav, type MobileIntroConfig } from '../../shared';
 import type { MobileTheme } from '../../shared';
-import { resolveFontAwesomeName } from '@/components/ui/Icon';
+import { REPLAY_MOBILE_INTRO_EVENT } from '../../AluxDeviceStudio';
 import { DashboardView } from './views/DashboardView';
 import { JobsView } from './views/JobsView';
 import { CopilotView } from './views/CopilotView';
@@ -61,6 +61,17 @@ export function JobSeekingApp({ theme }: JobSeekingAppProps) {
     const card = theme.card[themeMode];
     const headerStyle = theme.header[themeMode];
     const themeClass = `theme-${themeMode}`;
+
+    useEffect(() => {
+        const onReplay = () => {
+            try {
+                sessionStorage.removeItem('alux_intro_seen_job_seeker');
+            } catch {}
+            setShowIntro(true);
+        };
+        window.addEventListener(REPLAY_MOBILE_INTRO_EVENT, onReplay);
+        return () => window.removeEventListener(REPLAY_MOBILE_INTRO_EVENT, onReplay);
+    }, []);
 
     const handleTabChange = useCallback((newTab: JobTabType) => {
         directionRef.current = getTabDirection(JOB_TAB_ORDER, prevTabRef.current, newTab);
@@ -148,52 +159,15 @@ export function JobSeekingApp({ theme }: JobSeekingAppProps) {
                 </AnimatePresence>
             </main>
 
-            {/* Bottom Navigation */}
-            <nav className={`absolute bottom-0 w-full flex justify-around ${theme.platform === 'ios' ? 'items-start px-2 h-[82px] pt-2' : 'items-center px-1 h-20 pb-2'} z-40 border-t ${theme.nav[themeMode]}`}>
-                {jobTabs.map(([k, ic, lb]) => {
-                    const a = activeTab === k;
-                    return (
-                        <motion.button
-                            key={k}
-                            onClick={() => handleTabChange(k)}
-                            className={`flex flex-col items-center w-16 ${theme.platform === 'android' ? 'h-full pt-2' : ''}`}
-                            whileTap={{ scale: 0.88 }}
-                            transition={{ type: 'spring', stiffness: 500, damping: 30 }}
-                        >
-                            {theme.navTab.pill ? (
-                                <div className="relative w-14 h-8 rounded-full flex items-center justify-center">
-                                    {a && (
-                                        <motion.div
-                                            layoutId="job-nav-pill"
-                                            className={`absolute inset-0 rounded-full ${isColorful ? 'bg-primary/25' : theme.navTab.pill(isLight)}`}
-                                            transition={{ type: 'spring', stiffness: 400, damping: 28, mass: 0.8 }}
-                                        />
-                                    )}
-                                    <motion.span
-                                        animate={{ scale: a ? 1.1 : 1 }}
-                                        transition={{ type: 'spring', stiffness: 500, damping: 28 }}
-                                        className={`relative icon-glyph fa-duotone fa-thin fa-${resolveFontAwesomeName(ic)} ${theme.navTab.iconSize} transition-colors duration-200 ${a ? (isColorful ? 'text-accent' : theme.navTab.active(isLight)) : theme.navTab.inactive(isLight)}`}
-                                        aria-hidden="true"
-                                    />
-                                </div>
-                            ) : (
-                                <motion.span
-                                    animate={{ scale: a ? 1.15 : 1, y: a ? -1 : 0 }}
-                                    transition={{ type: 'spring', stiffness: 500, damping: 28 }}
-                                    className={`icon-glyph fa-duotone fa-thin fa-${resolveFontAwesomeName(ic)} ${theme.navTab.iconSize} transition-colors duration-200 ${a ? (isColorful ? 'text-primary' : theme.navTab.active(isLight)) : theme.navTab.inactive(isLight)}`}
-                                    aria-hidden="true"
-                                />
-                            )}
-                            <motion.span
-                                animate={{ opacity: a ? 1 : 0.6 }}
-                                className={`${theme.navTab.labelSize} mt-0.5 font-medium transition-colors duration-200 ${a ? (isColorful ? (theme.platform === 'ios' ? 'text-primary' : 'text-accent') : theme.navTab.active(isLight)) : theme.navTab.inactive(isLight)}`}
-                            >
-                                {lb}
-                            </motion.span>
-                        </motion.button>
-                    );
-                })}
-            </nav>
+            {/* Authentic Dual-OS Bottom Navigation */}
+            <PlatformBottomNav
+                platform={theme.platform}
+                themeMode={themeMode}
+                tabs={jobTabs.map(([key, icon, label]) => ({ key, icon, label }))}
+                activeTab={activeTab}
+                onSelect={handleTabChange}
+                layoutNamespace="jobseeking"
+            />
         </div>
     );
 }

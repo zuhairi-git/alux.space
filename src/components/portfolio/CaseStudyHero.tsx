@@ -4,10 +4,10 @@ import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { durationSeconds, delaySeconds, transition as t, Button, Icon } from '@/design-system';
+import { Button, Icon } from '@/design-system';
 import Badge from '@/components/ui/Badge';
 import { useLanguage } from '@/context/LanguageContext';
-import MaterialSymbol from '@/components/ui/MaterialSymbol';
+import { localizePath } from '@/i18n';
 
 interface HeroAction {
   label: string;
@@ -36,175 +36,135 @@ export default function CaseStudyHero({
 }: CaseStudyHeroProps) {
   const { locale } = useLanguage();
 
-  return (
-    <>
-      {/* Back navigation */}
-      <motion.nav
-        initial={{ opacity: 0, x: -20 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ duration: durationSeconds.ease }}
-        className="mb-8"
-      >
-        <Link
-          href={`/${locale}/portfolio`}
-          className="group inline-flex items-center gap-2 text-foreground/60 hover:text-primary transition-colors duration-200 rounded-sm px-1 py-1"
-        >
-          <svg
-            className="w-5 h-5 transition-transform duration-300 ease-out group-hover:-translate-x-1"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-            aria-hidden="true"
-          >
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
-          </svg>
-          <span>{locale === 'fi' ? 'Takaisin portfolioon' : 'Back to portfolio'}</span>
-        </Link>
-      </motion.nav>
+  const backLabel =
+    locale === 'fi'
+      ? 'Takaisin portfolioon'
+      : locale === 'ar'
+      ? 'العودة إلى معرض الأعمال'
+      : 'Back to Selected Works';
 
-      {/* Hero image */}
+  return (
+    <header className="mb-14 space-y-8">
+      {/* Breadcrumb Back Link */}
+      <nav aria-label="Portfolio breadcrumb">
+        <Link
+          href={localizePath('/portfolio', locale)}
+          className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-[var(--muted-foreground)] hover:text-[var(--primary)] transition-colors"
+        >
+          <Icon name="arrow_back" size="xs" className="rtl-mirror" />
+          <span>{backLabel}</span>
+        </Link>
+      </nav>
+
+      {/* Editorial Brief Hero Split / Frame */}
       <motion.div
-        initial={{ opacity: 0, y: 30 }}
+        initial={{ opacity: 0, y: 14 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.7, ease: [0.25, 0.1, 0.25, 1] }}
-        className="relative h-[50vh] max-h-[520px] overflow-hidden rounded-3xl mb-12"
+        transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+        className="relative min-h-[420px] sm:min-h-[460px] overflow-hidden rounded-3xl border border-[var(--border-strong)] shadow-xl flex items-end"
       >
         <Image
           src={image}
           alt={title}
           fill
-          className="object-cover"
           priority
+          sizes="(max-width: 1280px) 100vw, 1152px"
+          className="object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/55 to-black/15" />
 
-        {/* Content overlay */}
-        <div className="absolute bottom-0 start-0 end-0 p-8 md:p-10">
-          {/* Tags */}
+        <div className="relative z-10 w-full p-6 sm:p-10 lg:p-12 space-y-4">
           {tags && tags.length > 0 && (
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ ...t.enter, delay: delaySeconds.lg }}
-              className="flex flex-wrap gap-2 mb-4"
-            >
+            <div className="flex flex-wrap gap-2">
               {tags.map((tag, i) => (
-                <Badge key={i} variant="glass">{tag}</Badge>
+                <Badge key={i} variant="glass">
+                  {tag}
+                </Badge>
               ))}
-            </motion.div>
+            </div>
           )}
 
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ ...t.enterSlow, delay: delaySeconds.sm }}
-            className="text-4xl md:text-5xl font-bold text-on-dark mb-3"
-          >
+          <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.08] text-white max-w-4xl">
             {title}
-          </motion.h1>
+          </h1>
 
-          <motion.p
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ ...t.enter, delay: delaySeconds.lg }}
-            className="text-lg md:text-xl text-on-dark/80 max-w-2xl mb-6"
-          >
+          <p className="text-base sm:text-lg text-white/85 max-w-3xl leading-relaxed">
             {subtitle}
-          </motion.p>
+          </p>
 
-          {/* Actions */}
           {actions.length > 0 && (
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ ...t.enter, delay: delaySeconds.xl }}
-              className="flex flex-col sm:flex-row gap-3"
-            >
+            <div className="pt-2 flex flex-wrap gap-3">
               {actions.map((action, i) => {
-                // All hero buttons are on images — prototype/highlight CTAs share the tokenized cosmic DS treatment,
-                // glass (primary-tinted + white text) for primary actions, overlay (dark frosted) for secondary.
-                const variant = action.variant === 'cosmic' || action.variant === 'prototype' ? 'cosmic' as const
-                  : action.variant === 'secondary' ? 'overlay' as const
-                  : 'glass' as const;
-                const icon = <Icon name={action.icon} />;
+                const variant =
+                  action.variant === 'cosmic' || action.variant === 'prototype'
+                    ? ('cosmic' as const)
+                    : action.variant === 'secondary'
+                    ? ('overlay' as const)
+                    : ('glass' as const);
+                const icon = <Icon name={action.icon} size="sm" />;
 
                 if (action.href) {
                   if (action.href.startsWith('/')) {
                     return (
-                      <Link
-                        key={i}
-                        href={action.href}
-                        className="w-full sm:w-auto"
-                      >
-                        <Button variant={variant} leftIcon={icon} className="w-full">
+                      <Link key={i} href={action.href}>
+                        <Button variant={variant} leftIcon={icon} className="rounded-xl">
                           {action.label}
                         </Button>
                       </Link>
                     );
                   }
-
                   return (
                     <a
                       key={i}
                       href={action.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="w-full sm:w-auto"
                     >
-                      <Button variant={variant} leftIcon={icon} className="w-full">
+                      <Button variant={variant} leftIcon={icon} className="rounded-xl">
                         {action.label}
                       </Button>
                     </a>
                   );
                 }
+
                 return (
                   <Button
                     key={i}
                     variant={variant}
                     leftIcon={icon}
                     onClick={action.onClick}
-                    className="w-full sm:w-auto"
+                    className="rounded-xl"
                   >
                     {action.label}
                   </Button>
                 );
               })}
-            </motion.div>
+            </div>
           )}
         </div>
       </motion.div>
 
-      {/* Meta info strip */}
+      {/* Executive Metadata Strip */}
       {meta.length > 0 && (
-        <motion.div
-          className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8 mb-14 px-2"
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ ...t.enter, delay: delaySeconds.lg }}
-        >
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
           {meta.map((item, i) => (
-            <motion.div
+            <div
               key={i}
-              className="flex items-start gap-3"
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: durationSeconds.ease, delay: 0.35 + i * 0.07 }}
+              className="surface-panel rounded-2xl p-4 flex items-start gap-3"
             >
-              <MaterialSymbol className="text-lg mt-0.5 flex-shrink-0 text-primary/50">
-                {item.icon}
-              </MaterialSymbol>
-              <div>
-                <span className="text-[11px] font-medium uppercase tracking-wider text-foreground/40">
-                  {item.label}
-                </span>
-                <p className="text-sm font-medium mt-0.5 leading-snug text-foreground">
+              <span className="h-9 w-9 rounded-xl bg-[var(--primary)]/12 text-[var(--primary)] flex items-center justify-center shrink-0">
+                <Icon name={item.icon} size="sm" />
+              </span>
+              <div className="min-w-0">
+                <span className="editorial-kicker text-[10px] block">{item.label}</span>
+                <p className="text-xs sm:text-sm font-semibold text-[var(--foreground)] mt-0.5 leading-snug">
                   {item.value}
                 </p>
               </div>
-            </motion.div>
+            </div>
           ))}
-        </motion.div>
+        </div>
       )}
-    </>
+    </header>
   );
 }

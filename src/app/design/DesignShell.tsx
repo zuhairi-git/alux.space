@@ -101,6 +101,7 @@ function DesignLayoutInner({ children }: { children: React.ReactNode }) {
   const activeSection = searchParams.get('s') ?? '';
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
+  const [previewDir, setPreviewDir] = useState<'ltr' | 'rtl'>('ltr');
   const searchRef = useRef<HTMLInputElement>(null);
 
   // Filtered groups when searching
@@ -167,11 +168,27 @@ function DesignLayoutInner({ children }: { children: React.ReactNode }) {
           {/* Desktop header */}
           <div className="hidden lg:block shrink-0 px-5 pt-6 pb-3">
             <Link href="/design" className="block" onClick={handleNavClick}>
-              <h1 className="font-heading text-xl font-bold" style={{ textShadow: 'none' }}>
-                Design System
+              <span className="editorial-kicker text-[10px]">ALUX FOUNDATIONS 2.0</span>
+              <h1 className="font-heading text-xl font-bold mt-0.5" style={{ textShadow: 'none' }}>
+                Design System Studio
               </h1>
-              <p className="text-xs opacity-50 mt-1">alux.space tokens &amp; components</p>
+              <p className="text-xs opacity-60 mt-1">Paper · Obsidian · Cosmic · RTL</p>
             </Link>
+            <div className="mt-3 flex items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => setPreviewDir((d) => (d === 'ltr' ? 'rtl' : 'ltr'))}
+                className="font-mono-tabular text-[11px] px-2.5 py-1 rounded-lg bg-foreground/[0.06] border border-[var(--card-border)] hover:border-primary/50 transition-colors cursor-pointer"
+              >
+                Dir: {previewDir.toUpperCase()}
+              </button>
+              <Link
+                href="/en/portfolio/axiom"
+                className="text-[11px] px-2.5 py-1 rounded-lg bg-primary/10 text-primary font-semibold hover:bg-primary/20 transition-colors"
+              >
+                Axiom Study →
+              </Link>
+            </div>
           </div>
 
           {/* Search input */}
@@ -266,7 +283,7 @@ function DesignLayoutInner({ children }: { children: React.ReactNode }) {
         )}
 
         {/* Main content — scrollable independently */}
-        <main className="flex-1 min-h-0 overflow-y-auto">
+        <main dir={previewDir} className="flex-1 min-h-0 overflow-y-auto">
           <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-10 py-8">
             {children}
           </div>

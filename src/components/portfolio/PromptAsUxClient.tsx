@@ -1,212 +1,216 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { delaySeconds, stagger, transition as t } from '@/design-system';
-import { usePathname } from 'next/navigation';
+import React, { useState } from 'react';
+import Link from 'next/link';
 import Navigation from '@/components/Navigation';
-import { useLanguage } from '@/context/LanguageContext';
 import CaseStudyHero from './CaseStudyHero';
 import CaseStudySection from './CaseStudySection';
 import CaseStudyProgress from './CaseStudyProgress';
-import MaterialSymbol from '@/components/ui/MaterialSymbol';
+import { Button, Icon } from '@/design-system';
+import { useLanguage } from '@/context/LanguageContext';
+import { localizePath } from '@/i18n';
+
+const COMPARISONS = [
+  {
+    id: 'critique',
+    label: 'UI Design Critique',
+    naivePrompt: 'Critique this checkout screen and tell me how to improve the UX.',
+    naiveFailure:
+      'Produces generic surface advice ("make the CTA bigger, add trust badges") with zero awareness of conversion metrics, WCAG rules, or platform conventions.',
+    uxArchitectedPrompt: `Role: Principal Accessibility & Checkout Conversion Architect
+Context: B2B SaaS annual plan upgrade flow (Desktop + Mobile Safari)
+Constraints: Must preserve legal VAT disclosure & pass WCAG 2.2 AA (4.5:1 text, 3:1 UI)
+Output Schema:
+  1. Cognitive Load Bottlenecks (ranked by drop-off severity)
+  2. Keyboard & Focus-Order Risks
+  3. Concrete Copy & Layout Diffs (Before -> After)`,
+    uxOutcome:
+      'Yields deterministic, prioritized engineering tickets with exact contrast, focus-order, and microcopy diffs.',
+  },
+  {
+    id: 'research',
+    label: 'User Interview Synthesis',
+    naivePrompt: 'Summarize these 8 user interview transcripts into key takeaways.',
+    naiveFailure:
+      'Smooths over outlier edge cases, invents composite sentiment, and severs findings from verifiable participant quotes.',
+    uxArchitectedPrompt: `Role: Lead Qualitative UX Researcher
+Guardrail: NEVER generalize a claim without attaching [Participant ID + Timestamp]
+Task: Cluster 8 transcripts into Jobs-to-be-Done tensions
+Output Schema:
+  - Tension Statement
+  - Supporting Verbatim Quotes (min 2)
+  - Contradicting / Disconfirming Evidence
+  - Falsifiable Product Hypothesis`,
+    uxOutcome:
+      'Preserves disconfirming evidence and maintains 100% traceability back to raw participant testimony.',
+  },
+];
 
 export default function PromptAsUxClient() {
-        const { locale } = useLanguage();
-        const getLocalizedContent = () => {
-        const content = {
-            en: {
-                title: "Prompt as UX",
-                subtitle: "What if writing prompts is the most important UX skill of the next decade?",
-                intro: "Most designers treat prompt engineering as a productivity hack. This project makes the case that prompt design IS UX design — that structuring human intent for an AI system requires the same empathy, clarity, and iteration as designing any user interface.",
-                projectType: "Project Type",
-                projectTypeValues: "Case Study",
-                tools: "Tools",
-                toolsValue: "ChatGPT, Claude, Midjourney, Notion, Figma",
-                roles: "Roles",
-                rolesValue: "UX Researcher & Prompt Design Strategist",
-            },
-            fi: {
-                title: "Prompt as UX",
-                subtitle: "What if writing prompts is the most important UX skill of the next decade?",
-                intro: "Most designers treat prompt engineering as a productivity hack. This project makes the case that prompt design IS UX design — that structuring human intent for an AI system requires the same empathy, clarity, and iteration as designing any user interface.",
-                projectType: "Project Type",
-                projectTypeValues: "Case Study",
-                tools: "Tools",
-                toolsValue: "ChatGPT, Claude, Midjourney, Notion, Figma",
-                roles: "Roles",
-                rolesValue: "UX Researcher & Prompt Design Strategist",
-            }
-        };
-        return content[locale as keyof typeof content] || content.en;
-    };
+  const { locale } = useLanguage();
+  const [selectedCase, setSelectedCase] = useState(COMPARISONS[0].id);
+  const current = COMPARISONS.find((c) => c.id === selectedCase) ?? COMPARISONS[0];
 
-    const content = getLocalizedContent();
+  const copy = {
+    en: {
+      title: 'Prompt as UX',
+      subtitle: 'Why structuring human intent for probabilistic AI requires the exact rigor of interaction architecture.',
+      intro:
+        'Prompt engineering is often dismissed as temporary syntax trickery. This study reframes prompt architecture as pure UX design: information hierarchy, constraint framing, error recovery, and deterministic output schemas.',
+      meta: [
+        { label: 'Discipline', value: 'Conversational & Intent UX', icon: 'edit_document' },
+        { label: 'Role', value: 'UX Researcher & Strategist', icon: 'psychology' },
+        { label: 'Artifact', value: '5-Pillar Intent Framework', icon: 'architecture' },
+        { label: 'Live Companion', value: '30+ Annotated Blueprints', icon: 'auto_awesome' },
+      ],
+      s1: 'Mapping Classic UX to Intent Architecture',
+      s2: 'Interactive Naive vs. UX-Structured Comparator',
+      s3: 'Explore the Live AI Prompt Lab',
+      labCta: 'Open Interactive AI Prompt Lab',
+    },
+    fi: {
+      title: 'Prompt as UX: Kehote käyttökokemuksena',
+      subtitle: 'Miksi ihmisen tarkoituksen jäsentäminen tekoälylle vaatii täsmälleen samaa kurinalaisuutta kuin käyttöliittymäarkkitehtuuri.',
+      intro:
+        'Kehotesuunnittelu nähdään usein väliaikaisena kikkojen kokoelmana. Tämä tutkimus osoittaa, että hyvä kehote on puhdasta UX-arkkitehtuuria: informaatiohierarkiaa, reunaehtojen rajausta ja virhetilanteiden hallintaa.',
+      meta: [
+        { label: 'Osa-alue', value: 'Keskustelullinen & Intent-UX', icon: 'edit_document' },
+        { label: 'Rooli', value: 'UX-tutkija & Strategi', icon: 'psychology' },
+        { label: 'Malli', value: '5 pilarin kehotearkkitehtuuri', icon: 'architecture' },
+        { label: 'Kirjasto', value: '30+ dokumentoitua kehotetta', icon: 'auto_awesome' },
+      ],
+      s1: 'Klassisen UX:n ja kehotearkkitehtuurin yhteys',
+      s2: 'Interaktiivinen vertailu: Heikko vs. UX-jäsennetty kehote',
+      s3: 'Kokeile elävää kehotelaboratoriota',
+      labCta: 'Avaa AI UX & Kehotelaboratorio',
+    },
+    ar: {
+      title: 'هندسة الأوامر كتجربة مستخدم (Prompt as UX)',
+      subtitle: 'لماذا يتطلب تنظيم القصد البشري للأنظمة الاحتمالية نفس الصرامة المعمارية لتصميم الواجهات.',
+      intro:
+        'يُنظر أحياناً إلى كتابة الأوامر كحيلة نصية مؤقتة، لكن هذه الدراسة تعيد تقديمها كفرع أصيل من هندسة تجربة المستخدم: هيكلة السياق، ضبط القيود، وتحديد مخرجات قابلة للتحقق.',
+      meta: [
+        { label: 'التخصص', value: 'تجربة التفاعل اللغوي والقصدي', icon: 'edit_document' },
+        { label: 'الدور', value: 'باحث واستراتيجي تجربة المستخدم', icon: 'psychology' },
+        { label: 'الإطار', value: 'نموذج الركائز الخمس للأوامر', icon: 'architecture' },
+        { label: 'التطبيق الحي', value: 'أكثر من 30 قالباً مشروحاً', icon: 'auto_awesome' },
+      ],
+      s1: 'الموازاة بين هندسة الواجهات وهندسة الأوامر',
+      s2: 'مقارنة تفاعلية: الأمر العفوي مقابل الأمر المعماري',
+      s3: 'جرّب مختبر الأوامر التفاعلي',
+      labCta: 'افتح مختبر أوامر الذكاء الاصطناعي',
+    },
+  }[locale as 'en' | 'fi' | 'ar'] ?? {
+    title: 'Prompt as UX',
+    subtitle: '',
+    intro: '',
+    meta: [],
+    s1: 'Framework',
+    s2: 'Comparator',
+    s3: 'Prompt Lab',
+    labCta: 'Open Prompt Lab',
+  };
 
-    const processSteps = [
-        {
-            phase: "1. Reframe",
-            desc: "Map the parallels between UX design and prompt engineering.",
-            icon: "transform",
-            features: [
-                "User research → context setting in prompts",
-                "Information architecture → prompt structure",
-                "Microcopy → instruction clarity",
-                "Usability testing → prompt iteration and evaluation"
-            ]
-        },
-        {
-            phase: "2. Framework",
-            desc: "Build a prompt design framework with 5 core principles.",
-            icon: "architecture",
-            features: [
-                "Clarity of intent",
-                "Context completeness",
-                "Constraint definition",
-                "Output format specification",
-                "Iteration loop"
-            ]
-        },
-        {
-            phase: "3. Library",
-            desc: "Document 30+ real prompts used across design, research, and product work — each with annotation explaining the UX decisions behind it.",
-            icon: "collections_bookmark"
-        },
-        {
-            phase: "4. Showcase",
-            desc: "Before/after examples of weak vs strong prompts and their outputs.",
-            icon: "compare"
-        }
-    ];
+  return (
+    <div className="min-h-screen bg-background text-foreground">
+      <CaseStudyProgress />
+      <Navigation />
 
-    const outcomes = [
-        { value: "30+", label: "annotated prompts in public library", icon: "menu_book" },
-        { value: "Adopted", label: "internally for onboarding new team members to AI tools", icon: "how_to_reg" },
-        { value: "400+", label: "reads on personal blog feature", icon: "visibility" }
-    ];
+      <main className="pt-28 md:pt-36 pb-24 container mx-auto px-4 max-w-6xl">
+        <CaseStudyHero
+          title={copy.title}
+          subtitle={copy.subtitle}
+          image="/images/portfolio/five-cases/PromptasUX.jpg"
+          tags={['Intent UX', 'Prompt Architecture', 'Design Methodology']}
+          meta={copy.meta}
+        />
 
-    const pathname = usePathname();
-    const [direction, setDirection] = useState(0);
+        <CaseStudySection title={copy.s1} number={1} icon="architecture">
+          <div className="surface-panel rounded-3xl p-6 sm:p-8 space-y-6">
+            <p className="text-base sm:text-lg text-[var(--muted-foreground)] leading-relaxed">
+              {copy.intro}
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              {[
+                { ux: 'User Research', prompt: 'Domain & Persona Context', icon: 'search' },
+                { ux: 'Information Architecture', prompt: 'Schema & Hierarchy Blocks', icon: 'account_tree' },
+                { ux: 'UX Microcopy', prompt: 'Explicit Guardrails & Tone', icon: 'edit_document' },
+                { ux: 'Usability Testing', prompt: 'Adversarial Eval Loops', icon: 'verified' },
+              ].map((pair) => (
+                <div key={pair.ux} className="rounded-2xl surface-elevated p-4 space-y-2">
+                  <Icon name={pair.icon} size="sm" tone="primary" />
+                  <div className="text-xs text-[var(--muted-foreground)]">{pair.ux} →</div>
+                  <div className="font-bold text-sm">{pair.prompt}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </CaseStudySection>
 
-    useEffect(() => {
-        const ROUTES = [
-            '/portfolio/workflow',
-            '/portfolio/jobseeking',
-            '/portfolio/market-intelligence',
-            '/portfolio/accessibility',
-            '/portfolio/game-strategy',
-            '/portfolio/healthcare-prioritization',
-            '/portfolio/promptforge',
-            '/portfolio/intelligence-by-design',
-            '/portfolio/axiom',
-            '/portfolio/prompt-as-ux',
-            '/portfolio/delegate'
-        ];
-        const prevPath = sessionStorage.getItem('prevPath');
-        if (prevPath) {
-            const prevIdx = ROUTES.findIndex(r => pathname.includes(r.split('/').pop()!));
-            const currIdx = ROUTES.findIndex(r => prevPath.includes(r.split('/').pop()!));
-            setDirection(prevIdx > currIdx ? 1 : -1);
-        }
-        sessionStorage.setItem('prevPath', pathname);
-    }, [pathname]);
+        <CaseStudySection title={copy.s2} number={2} icon="contrast">
+          <div className="surface-panel rounded-3xl p-6 sm:p-8 space-y-6 border-[var(--border-strong)]" dir="ltr">
+            <div className="flex flex-wrap gap-2 pb-4 border-b border-[var(--border-subtle)]">
+              {COMPARISONS.map((c) => (
+                <Button
+                  key={c.id}
+                  variant={selectedCase === c.id ? 'primary' : 'tertiary'}
+                  size="sm"
+                  onClick={() => setSelectedCase(c.id)}
+                  className="rounded-xl border border-[var(--border-subtle)]"
+                >
+                  {c.label}
+                </Button>
+              ))}
+            </div>
 
-    const pageVariants = {
-        initial: (dir: number) => ({ opacity: 0, x: dir * 60, scale: 0.98 }),
-        animate: { opacity: 1, x: 0, scale: 1, transition: { ...t.enter, staggerChildren: stagger.slow } },
-        exit: (dir: number) => ({ opacity: 0, x: dir * -40, scale: 0.98, transition: t.snap })
-    };
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              {/* Naive */}
+              <div className="rounded-2xl surface-elevated p-5 space-y-3 border border-[var(--color-error-border)]">
+                <div className="editorial-kicker text-[10px] text-[var(--color-error)]">
+                  UNSTRUCTURED PROMPT
+                </div>
+                <pre className="font-mono-tabular text-xs p-3 rounded-xl bg-[var(--surface-1)] whitespace-pre-wrap">
+                  {current.naivePrompt}
+                </pre>
+                <p className="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">
+                  <strong>Failure Mode:</strong> {current.naiveFailure}
+                </p>
+              </div>
 
-    return (
-        <AnimatePresence mode="wait" custom={direction}>
-            <motion.div
-                key={pathname}
-                custom={direction}
-                initial="initial"
-                animate="animate"
-                exit="exit"
-                variants={pageVariants}
-                className="min-h-screen bg-[var(--background)] text-foreground transition-colors duration-300"
+              {/* UX-Architected */}
+              <div className="rounded-2xl surface-elevated p-5 space-y-3 border border-[var(--color-success-border)]">
+                <div className="editorial-kicker text-[10px] text-[var(--color-success)]">
+                  UX-ARCHITECTED SPECIFICATION
+                </div>
+                <pre className="font-mono-tabular text-xs p-3 rounded-xl bg-[var(--surface-1)] whitespace-pre-wrap leading-relaxed">
+                  {current.uxArchitectedPrompt}
+                </pre>
+                <p className="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">
+                  <strong>Outcome:</strong> {current.uxOutcome}
+                </p>
+              </div>
+            </div>
+          </div>
+        </CaseStudySection>
+
+        <CaseStudySection title={copy.s3} number={3} icon="auto_awesome">
+          <div className="surface-panel rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+            <div className="space-y-1.5 max-w-xl">
+              <h3 className="text-xl font-bold">{copy.s3}</h3>
+              <p className="text-sm text-[var(--muted-foreground)]">
+                Customize variables live and copy production-tested blueprints in the redesigned AI Lab.
+              </p>
+            </div>
+            <Link
+              href={localizePath('/prompt', locale)}
+              className="inline-flex items-center gap-2 h-11 px-5 rounded-xl [background:var(--btn-primary-gradient)] text-[var(--text-on-primary)] text-sm font-semibold shadow-md shrink-0"
             >
-                <Navigation />
-                <CaseStudyProgress />
-                <article className="pt-24 pb-16">
-                    <div className="max-w-6xl mx-auto px-6">
-                        <CaseStudyHero
-                            title={content.title}
-                            subtitle={content.subtitle}
-                            // TODO: Add image placeholder
-                            image="/images/portfolio/five-cases/PromptasUX.jpg"
-                            tags={["Prompt Engineering", "UX", "AI"]}
-                            meta={[
-                                { label: content.projectType, value: content.projectTypeValues, icon: 'category' },
-                                { label: content.tools, value: content.toolsValue, icon: 'build' },
-                                { label: content.roles, value: content.rolesValue, icon: 'person' },
-                            ]}
-                        />
-
-                        <motion.div className="text-center mb-20" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ ...t.enterSlow, delay: delaySeconds.md }}>
-                            <p className="text-lg md:text-xl leading-relaxed max-w-3xl mx-auto text-foreground/80">
-                                {content.intro}
-                            </p>
-                        </motion.div>
-
-                        {/* Process */}
-                        <CaseStudySection title="Process"  accent="primary" number={1}>
-                            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                                {processSteps.map((item, index) => (
-                                    <div key={index} className="theme-card-flex p-6 rounded-2xl hover:border-primary/20 transition-all duration-300 hover:-translate-y-0.5">
-                                        
-                                        <h3 className="text-lg font-semibold text-primary mb-2">{item.phase}</h3>
-                                        <p className="opacity-70 text-sm leading-relaxed">{item.desc}</p>
-
-                                        {item.features && (
-                                            <ul className="mt-4 pt-4 border-t border-current/[0.06] space-y-2 list-none">
-                                                {item.features.map((feature, i) => (
-                                                    <li key={i} className="text-xs opacity-80 flex items-start gap-2">
-                                                        <span className="text-accent mt-0.5">•</span>
-                                                        <span>{feature}</span>
-                                                    </li>
-                                                ))}
-                                            </ul>
-                                        )}
-                                    </div>
-                                ))}
-                            </div>
-                        </CaseStudySection>
-
-                        {/* Key Insights */}
-                        <CaseStudySection title="Key Insights"  accent="primary" number={2}>
-                            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                                {[
-                                    "A poorly designed prompt is a poorly designed user flow — both produce confusion.",
-                                    "Prompt engineering is the new microcopy.",
-                                    "The best prompts are invisible — the user just gets what they needed."
-                                ].map((insight, index) => (
-                                    <motion.div key={index} className="theme-card-flex p-8 rounded-2xl flex flex-col items-center justify-center text-center relative overflow-hidden group">
-                                        <MaterialSymbol className="text-4xl text-[var(--primary)]/10 absolute -top-2 -end-2 transform group-hover:scale-110 transition-transform duration-500">format_quote</MaterialSymbol>
-                                        <p className="text-lg font-medium text-primary italic relative z-10">&quot;{insight}&quot;</p>
-                                    </motion.div>
-                                ))}
-                            </div>
-                        </CaseStudySection>
-
-                        {/* Outcome */}
-                        <CaseStudySection title="Outcome"  accent="primary" number={3}>
-                            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                                {outcomes.map((outcome, index) => (
-                                    <motion.div key={index} className="theme-card-flex p-6 rounded-2xl flex flex-col items-center justify-center text-center">
-                                        
-                                        <h4 className="text-4xl font-bold text-primary mb-2">{outcome.value}</h4>
-                                        <p className="opacity-80 text-sm leading-relaxed">{outcome.label}</p>
-                                    </motion.div>
-                                ))}
-                            </div>
-                        </CaseStudySection>
-
-                    </div>
-                </article>
-            </motion.div>
-        </AnimatePresence>
-    );
+              <span>{copy.labCta}</span>
+              <Icon name="arrow_forward" size="xs" className="rtl-mirror" />
+            </Link>
+          </div>
+        </CaseStudySection>
+      </main>
+    </div>
+  );
 }

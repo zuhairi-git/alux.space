@@ -4,11 +4,13 @@ import { i18n, getLocaleConfig } from '../i18n';
 // Import translation data
 import enTranslations from '../locales/en/common.json';
 import fiTranslations from '../locales/fi/common.json';
+import arTranslations from '../locales/ar/common.json';
 
 // Static translations object
 const staticTranslations: Record<string, TranslationObject> = {
   en: enTranslations as TranslationObject,
   fi: fiTranslations as TranslationObject,
+  ar: arTranslations as TranslationObject,
 };
 
 /**

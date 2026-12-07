@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import { Poppins, Roboto, Tajawal } from "next/font/google";
+import { Plus_Jakarta_Sans, Inter, JetBrains_Mono, IBM_Plex_Sans_Arabic } from "next/font/google";
 import "./globals.css";
 import "./no-glow.css";
 import { ThemeProvider } from "@/context/ThemeContext";
 import { LanguageProvider } from "@/context/LanguageContext";
+import { AudioPlayerProvider } from "@/context/AudioPlayerContext";
 import BackToTop from "@/components/ui/BackToTop";
 import TranslationBadge from "@/components/ui/TranslationBadge";
+import CommandMenu from "@/components/ui/CommandMenu";
+import GlobalMiniPlayer from "@/components/ui/GlobalMiniPlayer";
 import Footer from "@/components/Footer";
 import SkipLinks from "@/components/ui/SkipLinks";
 import { i18n, getLocaleConfig } from '../i18n';
@@ -17,24 +20,28 @@ import { structuredDataGenerator } from "../../seo/structured-data";
 // Self-hosted Font Awesome kit (Duotone Thin) — see public/fa-kit-60396e54cd-web
 const fontAwesomeBase = '/fa-kit-60396e54cd-web/css';
 
-const poppins = Poppins({
+const poppins = Plus_Jakarta_Sans({
   variable: "--font-poppins",
-  weight: ['400', '500', '600', '700'],
   subsets: ["latin"],
   display: 'swap',
 });
 
-const roboto = Roboto({
+const roboto = Inter({
   variable: "--font-roboto",
-  weight: ['400', '500', '700'],
   subsets: ["latin"],
   display: 'swap',
 });
 
-const tajawal = Tajawal({
+const tajawal = IBM_Plex_Sans_Arabic({
   variable: "--font-tajawal",
-  weight: ['400', '500', '700'],
+  weight: ['400', '500', '600', '700'],
   subsets: ["arabic"],
+  display: 'swap',
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-mono",
+  subsets: ["latin"],
   display: 'swap',
 });
 
@@ -145,18 +152,22 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className={`${poppins.variable} ${roboto.variable} ${tajawal.variable}`}>
+      <body className={`${poppins.variable} ${roboto.variable} ${tajawal.variable} ${jetbrainsMono.variable}`}>
         <ThemeProvider>
           <LanguageProvider>
-            <AnalyticsProvider>
-              <SmoothMotionProvider>
-                <SkipLinks />
-                {children}
-                <BackToTop />
-                <TranslationBadge />
-                <Footer />
-              </SmoothMotionProvider>
-            </AnalyticsProvider>
+            <AudioPlayerProvider>
+              <AnalyticsProvider>
+                <SmoothMotionProvider>
+                  <SkipLinks />
+                  {children}
+                  <CommandMenu />
+                  <GlobalMiniPlayer />
+                  <BackToTop />
+                  <TranslationBadge />
+                  <Footer />
+                </SmoothMotionProvider>
+              </AnalyticsProvider>
+            </AudioPlayerProvider>
           </LanguageProvider>
         </ThemeProvider>
         {/* MaxiPulse analytics: page views on load and on every client-side navigation. */}

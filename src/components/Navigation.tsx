@@ -1,82 +1,68 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { motion, AnimatePresence, useScroll, useMotionValueEvent } from 'framer-motion';
+import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'framer-motion';
 import ThemeSwitch from './ThemeSwitch';
 import LanguageSwitcher from './LanguageSwitcher';
-import { useTheme } from '@/context/ThemeContext';
 import { useLanguage } from '@/context/LanguageContext';
 import { useTranslations } from '@/hooks/useTranslations';
 import { i18n } from '@/i18n';
 import { useAnalyticsTracking } from '../../seo/AnalyticsProvider';
-import MaterialSymbol from '@/components/ui/MaterialSymbol';
+import { BrandLogo, Button, Icon } from '@/design-system';
+import { triggerCommandMenu } from '@/components/ui/CommandMenu';
 
-// --- Types ---
-
-interface NavItem {
+interface WorkGroupItem {
   href: string;
   labelKey: string;
   icon: string;
-  type?: 'link' | 'dropdown';
-  children?: NavItem[];
-  category?: 'case-study' | 'prototype';
+  badge?: string;
 }
 
-// --- Configuration ---
+const FLAGSHIP_ECOSYSTEMS: WorkGroupItem[] = [
+  { href: '/portfolio/workflow', labelKey: 'portfolio.cases.collaboration', icon: 'groups', badge: 'iOS · Android · Web' },
+  { href: '/portfolio/market-intelligence', labelKey: 'portfolio.cases.marketIntelligence', icon: 'candlestick_chart', badge: 'iOS · Android' },
+  { href: '/portfolio/jobseeking', labelKey: 'portfolio.cases.jobseeking', icon: 'work_history', badge: 'iOS · Android' },
+];
 
-const navItems: NavItem[] = [
-  {
-    href: '/',
-    labelKey: 'nav.home',
-    icon: 'home',
-    type: 'dropdown',
-    children: [
-      { href: '/', labelKey: 'nav.home', icon: 'home' },
-      { href: '/#work-experience', labelKey: 'nav.workExperience', icon: 'work' },
-      { href: '/#digital-dreams', labelKey: 'nav.digitalDreams', icon: 'auto_awesome' },
-      { href: '/#strengths-skills', labelKey: 'nav.strengthsSkills', icon: 'psychology' },
-      { href: '/#podcast', labelKey: 'nav.podcast', icon: 'podcasts' },
-      { href: '/#testimonials', labelKey: 'nav.testimonials', icon: 'format_quote' },
-    ]
-  },
-  {
-    href: '/portfolio',
-    labelKey: 'nav.portfolio',
-    icon: 'work',
-    type: 'dropdown',
-    children: [
-      { href: '/portfolio', labelKey: 'portfolio.overview', icon: 'dashboard' },
-      { href: '/portfolio/healthcare-prioritization', labelKey: 'portfolio.cases.healthcare', icon: 'health_and_safety', category: 'case-study' },
-      { href: '/portfolio/accessibility', labelKey: 'portfolio.cases.accessibility', icon: 'accessibility_new', category: 'case-study' },
-      { href: '/portfolio/workflow', labelKey: 'portfolio.cases.collaboration', icon: 'groups', category: 'prototype' },
-      { href: '/portfolio/jobseeking', labelKey: 'portfolio.cases.jobseeking', icon: 'work_history', category: 'prototype' },
-      { href: '/portfolio/market-intelligence', labelKey: 'portfolio.cases.marketIntelligence', icon: 'smartphone', category: 'prototype' },
-      { href: '/portfolio/game-strategy', labelKey: 'portfolio.cases.gameStrategy', icon: 'sports_esports', category: 'case-study' },
-    ]
-  },
+const STRATEGY_SYSTEMS: WorkGroupItem[] = [
+  { href: '/portfolio/healthcare-prioritization', labelKey: 'portfolio.cases.healthcare', icon: 'verified', badge: 'Simulator' },
+  { href: '/portfolio/accessibility', labelKey: 'portfolio.cases.accessibility', icon: 'accessibility_new', badge: 'WCAG 2.2' },
+  { href: '/portfolio/game-strategy', labelKey: 'portfolio.cases.gameStrategy', icon: 'rocket_launch', badge: 'Strategy' },
+];
+
+const AI_UX_SERIES: WorkGroupItem[] = [
+  { href: '/portfolio/promptforge', labelKey: 'portfolio.cases.promptforge', icon: 'auto_awesome', badge: 'Studio' },
+  { href: '/portfolio/axiom', labelKey: 'portfolio.cases.axiom', icon: 'token', badge: 'Inspector' },
+  { href: '/portfolio/delegate', labelKey: 'portfolio.cases.delegate', icon: 'smart_toy' },
+  { href: '/portfolio/intelligence-by-design', labelKey: 'portfolio.cases.intelligenceByDesign', icon: 'insights' },
+  { href: '/portfolio/prompt-as-ux', labelKey: 'portfolio.cases.promptAsUx', icon: 'edit_document' },
+];
+
+const PRIMARY_LINKS = [
+  { href: '/', labelKey: 'nav.home', icon: 'home' },
+  { href: '/portfolio', labelKey: 'nav.portfolio', icon: 'work', hasMega: true },
   { href: '/blog', labelKey: 'nav.blog', icon: 'article' },
-  { href: '/audio', labelKey: 'nav.audio', icon: 'audio_file' },
+  { href: '/audio', labelKey: 'nav.audio', icon: 'podcasts' },
   { href: '/prompt', labelKey: 'nav.prompts', icon: 'smart_toy' },
 ];
 
-// --- Components ---
-
-const Navigation = () => {
+export default function Navigation() {
   const { scrollY } = useScroll();
   const [hidden, setHidden] = useState(false);
   const [lastScrollY, setLastScrollY] = useState(0);
-  const { theme } = useTheme();
+  const [workMenuOpen, setWorkMenuOpen] = useState(false);
+  const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
+  const workMenuRef = useRef<HTMLDivElement>(null);
+
   const { locale } = useLanguage();
   const { t } = useTranslations(locale);
   const { trackEvent } = useAnalyticsTracking();
-  const pathname = usePathname();
+  const pathname = usePathname() || '/';
 
-  // Handle scroll to hide/show nav
-  useMotionValueEvent(scrollY, "change", (latest) => {
-    const previous = lastScrollY;
-    if (latest > previous && latest > 150) {
+  useMotionValueEvent(scrollY, 'change', (latest) => {
+    if (latest > lastScrollY && latest > 160 && !workMenuOpen) {
       setHidden(true);
     } else {
       setHidden(false);
@@ -84,585 +70,388 @@ const Navigation = () => {
     setLastScrollY(latest);
   });
 
-  // Helper for localized paths
+  useEffect(() => {
+    setWorkMenuOpen(false);
+    setMobileDrawerOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!workMenuOpen) return;
+    const onOutside = (e: MouseEvent) => {
+      if (workMenuRef.current && !workMenuRef.current.contains(e.target as Node)) {
+        setWorkMenuOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', onOutside);
+    return () => document.removeEventListener('mousedown', onOutside);
+  }, [workMenuOpen]);
+
   const localizedHref = (path: string) => {
-    if (path.startsWith('/') && i18n.locales.some(loc => path.startsWith(`/${loc}/`))) {
+    if (path === '/design') return '/design';
+    if (path.startsWith('/') && i18n.locales.some((loc) => path === `/${loc}` || path.startsWith(`/${loc}/`))) {
       return path;
     }
     if (path.startsWith('#') || path.startsWith('/#')) {
       return path.startsWith('/#') ? `/${locale}${path}` : `/${locale}/${path}`;
     }
-    return `/${locale}${path}`;
+    return path === '/' ? `/${locale}` : `/${locale}${path}`;
   };
 
-  // Helper to check if a nav item is active
-  const isNavItemActive = (item: NavItem): boolean => {
-    const itemPath = localizedHref(item.href);
-
-    // Remove hash anchors for comparison (e.g., /#work-experience -> /)
-    const cleanPathname = pathname.split('#')[0];
-    const cleanItemPath = itemPath.split('#')[0];
-
-    // Exact match for home page
-    if (cleanItemPath === `/${locale}` || cleanItemPath === `/${locale}/`) {
-      return cleanPathname === `/${locale}` || cleanPathname === `/${locale}/`;
+  const isActivePath = (href: string) => {
+    const target = localizedHref(href).replace(/\/$/, '') || '/';
+    const cleanCurrent = pathname.split('#')[0].replace(/\/$/, '') || '/';
+    if (href === '/') {
+      return cleanCurrent === `/${locale}` || cleanCurrent === '/';
     }
-
-    // For other pages, check if current path starts with item path
-    // This handles both exact matches and child pages
-    return cleanPathname.startsWith(cleanItemPath);
+    return cleanCurrent === target || cleanCurrent.startsWith(`${target}/`);
   };
 
   return (
     <>
-      {/* Desktop Navigation (Top Pill) */}
-      <DesktopNav
-        hidden={hidden}
-        theme={theme}
-        t={t}
-        localizedHref={localizedHref}
-        trackEvent={trackEvent}
-        pathname={pathname}
-        isNavItemActive={isNavItemActive}
-      />
-
-      {/* Mobile Navigation (Bottom Dock) */}
-      <MobileNav
-        hidden={hidden}
-        theme={theme}
-        t={t}
-        localizedHref={localizedHref}
-        pathname={pathname}
-        isNavItemActive={isNavItemActive}
-      />
-    </>
-  );
-};
-
-// --- Desktop Navigation Component ---
-
-interface DesktopNavProps {
-  hidden: boolean;
-  theme: string;
-  t: (key: string) => string;
-  localizedHref: (path: string) => string;
-  trackEvent: (action: string, category: string, label: string) => void;
-  pathname: string;
-  isNavItemActive: (item: NavItem) => boolean;
-}
-
-const DesktopNav = ({ hidden, theme, t, localizedHref, trackEvent, pathname, isNavItemActive }: DesktopNavProps) => {
-  const [hoveredTab, setHoveredTab] = useState<string | null>(null);
-
-  return (
-    <motion.nav
-      variants={{
-        visible: { y: 0, opacity: 1 },
-        hidden: { y: -100, opacity: 0 }
-      }}
-      animate={hidden ? "hidden" : "visible"}
-      transition={{ duration: 0.3, ease: "easeInOut" }}
-      className="hidden md:flex fixed top-6 left-1/2 -translate-x-1/2 z-50 items-center gap-2 p-2 rounded-full border shadow-lg shadow-black/5"
-      style={{
-        backgroundColor: 'var(--nav-bg)',
-        borderColor: 'var(--nav-border)',
-      }}
-    >
-      {/* Logo/Avatar */}
-      <Link
-        href={localizedHref('/')}
-        className={`
-          flex items-center justify-center w-10 h-10 rounded-full font-bold text-lg ms-1 me-2 shadow-md transition-all duration-300
-          ${theme === 'colorful'
-            ? 'bg-gradient-to-br from-primary to-[var(--color-cobalt-700)] text-white shadow-primary/25'
-            : theme === 'light'
-              ? 'bg-gradient-to-br from-[var(--gradient-start)] to-[var(--gradient-end)] text-white shadow-[var(--primary)]/25'
-              : 'bg-gradient-to-br from-[var(--gradient-start)] to-[var(--gradient-end)] text-white shadow-[var(--primary)]/25'
-          }
-        `}
-        aria-label="Home"
+      {/* Desktop Adaptive Editorial Capsule Header */}
+      <motion.header
+        initial={false}
+        animate={{ y: hidden ? -96 : 0, opacity: hidden ? 0 : 1 }}
+        transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
+        className="hidden md:block fixed top-4 inset-x-0 z-40 px-4 pointer-events-none"
       >
-        A
-      </Link>
-
-      {/* Nav Items */}
-      <div className="flex items-center gap-1">
-        {navItems.map((item) => (
-          <DesktopNavItem
-            key={item.href}
-            item={item}
-            theme={theme}
-            t={t}
-            localizedHref={localizedHref}
-            trackEvent={trackEvent}
-            isActive={isNavItemActive(item)}
-            hoveredTab={hoveredTab}
-            setHoveredTab={setHoveredTab}
-            pathname={pathname}
-          />
-        ))}
-      </div>
-
-      {/* Divider */}
-      <div className="w-px h-6 mx-2 bg-[var(--card-border)]" />
-
-      {/* Settings */}
-      <div className="flex items-center gap-1 pe-2">
-        <LanguageSwitcher />
-        <ThemeSwitch />
-      </div>
-    </motion.nav>
-  );
-};
-
-interface DesktopNavItemProps {
-  item: NavItem;
-  theme: string;
-  t: (key: string) => string;
-  localizedHref: (path: string) => string;
-  trackEvent: (action: string, category: string, label: string) => void;
-  isActive: boolean;
-  hoveredTab: string | null;
-  setHoveredTab: (href: string | null) => void;
-  pathname: string;
-}
-
-const DesktopNavItem = ({ item, theme, t, localizedHref, trackEvent, isActive, hoveredTab, setHoveredTab, pathname }: DesktopNavItemProps) => {
-  const [isOpen, setIsOpen] = useState(false);
-  const isHovered = hoveredTab === item.href;
-
-  // Helper to check if a dropdown child item is active
-  const isChildActive = (childHref: string): boolean => {
-    // Hash-anchor links (e.g., /#section) can't be determined active from pathname alone
-    if (childHref.includes('#')) {
-      return false;
-    }
-
-    const cleanPathname = pathname.split('#')[0];
-    const cleanChildPath = localizedHref(childHref).split('#')[0];
-
-    // Exact match
-    return cleanPathname === cleanChildPath;
-  };
-
-  return (
-    <div
-      className="relative"
-      onMouseEnter={() => {
-        setHoveredTab(item.href);
-        setIsOpen(true);
-      }}
-      onMouseLeave={() => {
-        setHoveredTab(null);
-        setIsOpen(false);
-      }}
-    >
-      <Link
-        href={localizedHref(item.href)}
-        onClick={() => trackEvent('desktop_nav_click', 'navigation', item.labelKey)}
-        className={`
-          relative px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 flex items-center gap-2 whitespace-nowrap
-          ${isActive
-            ? 'text-[var(--primary)] bg-[var(--primary)]/15'
-            : 'text-[var(--foreground)]/70 hover:text-[var(--foreground)]'
-          }
-        `}
-      >
-        {isHovered && (
-          <motion.div
-            layoutId="nav-pill"
-            className="absolute inset-0 rounded-full bg-[var(--card-from-bg)]"
-            initial={false}
-            transition={{ type: "spring", stiffness: 300, damping: 30 }}
-          />
-        )}
-        <span className="relative z-10 flex items-center gap-2">
-          {/* <MaterialSymbol className="text-[18px]">{item.icon}</MaterialSymbol> */}
-          {t(item.labelKey)}
-          {item.children && <MaterialSymbol className="text-[14px]">expand_more</MaterialSymbol>}
-        </span>
-      </Link>
-
-      {/* Dropdown */}
-      <AnimatePresence>
-        {item.children && isOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: 10, scale: 0.95 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 10, scale: 0.95 }}
-            transition={{ duration: 0.2 }}
-            className="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-64 p-2 rounded-2xl border shadow-2xl shadow-black/40 bg-[var(--dropdown-bg)] border-[var(--dropdown-border)]"
-            style={{
-              backdropFilter: 'blur(80px) saturate(180%)',
-              WebkitBackdropFilter: 'blur(80px) saturate(180%)',
-            }}
+        <div
+          ref={workMenuRef}
+          className="mx-auto max-w-6xl pointer-events-auto relative"
+        >
+          <nav
+            aria-label="Main navigation"
+            className="surface-floating rounded-2xl px-3.5 py-2 flex items-center justify-between gap-3"
           >
-            {/* Overview items — no category */}
-            {item.children.filter((c) => !c.category).map((child, idx) => (
+            {/* Brand Identity */}
+            <Link
+              href={localizedHref('/')}
+              onClick={() => trackEvent('nav_brand_click', 'navigation', 'home')}
+              className="inline-flex items-center gap-2.5 ps-1 pe-2 py-1 rounded-xl hover:bg-[var(--foreground)]/5 transition-colors"
+            >
+              <BrandLogo size="sm" tone="primary" label="none" />
+              <span className="font-semibold text-sm tracking-tight text-[var(--foreground)]">
+                Ali Al-Zuhairi
+              </span>
+            </Link>
+
+            {/* Primary Navigation Links */}
+            <div className="flex items-center gap-1">
+              {PRIMARY_LINKS.map((item) => {
+                const active = isActivePath(item.href);
+
+                if (item.hasMega) {
+                  return (
+                    <div
+                      key={item.href}
+                      onMouseEnter={() => setWorkMenuOpen(true)}
+                      className="relative"
+                    >
+                      <Link
+                        href={localizedHref(item.href)}
+                        onClick={() => setWorkMenuOpen(false)}
+                        className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-medium transition-colors ${
+                          active
+                            ? 'bg-[var(--primary)]/14 text-[var(--primary)]'
+                            : 'text-[var(--foreground)]/75 hover:text-[var(--foreground)] hover:bg-[var(--foreground)]/5'
+                        }`}
+                      >
+                        <span>{t(item.labelKey)}</span>
+                        <Icon
+                          name="expand_more"
+                          size="xs"
+                          className={`transition-transform duration-200 ${workMenuOpen ? 'rotate-180' : ''}`}
+                        />
+                      </Link>
+                    </div>
+                  );
+                }
+
+                return (
+                  <Link
+                    key={item.href}
+                    href={localizedHref(item.href)}
+                    onClick={() => trackEvent('nav_click', 'navigation', item.href)}
+                    className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-medium transition-colors ${
+                      active
+                        ? 'bg-[var(--primary)]/14 text-[var(--primary)]'
+                        : 'text-[var(--foreground)]/75 hover:text-[var(--foreground)] hover:bg-[var(--foreground)]/5'
+                    }`}
+                  >
+                    <span>{t(item.labelKey)}</span>
+                  </Link>
+                );
+              })}
+            </div>
+
+            {/* Omnibar Trigger + Appearance + Locale */}
+            <div className="flex items-center gap-2">
+              <Button
+                variant="tertiary"
+                size="sm"
+                onClick={triggerCommandMenu}
+                aria-label={t('nav.search')}
+                leftIcon={<Icon name="search" size="xs" />}
+                className="border border-[var(--border-subtle)] bg-[var(--surface-2)]/70 rounded-xl px-3"
+              >
+                <span className="hidden lg:inline text-xs text-[var(--muted-foreground)]">
+                  {t('nav.search')}
+                </span>
+                <kbd className="font-mono-tabular text-[10px] px-1.5 py-0.5 rounded bg-[var(--surface-1)] border border-[var(--border-subtle)] text-[var(--muted-foreground)]">
+                  ⌘K
+                </kbd>
+              </Button>
+              <div className="h-5 w-px bg-[var(--border-subtle)]" />
+              <ThemeSwitch />
+              <LanguageSwitcher />
+            </div>
+          </nav>
+
+          {/* Structured Portfolio Mega-Popover */}
+          <AnimatePresence>
+            {workMenuOpen && (
+              <motion.div
+                initial={{ opacity: 0, y: 8, scale: 0.99 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: 6, scale: 0.99 }}
+                transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+                onMouseLeave={() => setWorkMenuOpen(false)}
+                className="mt-2 surface-floating rounded-2xl p-5 shadow-2xl border border-[var(--border-strong)]"
+              >
+                <div className="grid grid-cols-12 gap-5">
+                  {/* Column 1: Flagship Product Ecosystems */}
+                  <div className="col-span-5 pe-3 border-e border-[var(--border-subtle)]">
+                    <div className="flex items-center justify-between mb-3">
+                      <span className="editorial-kicker text-[10px]">{t('nav.liveApps')}</span>
+                      <Link
+                        href={localizedHref('/portfolio')}
+                        className="text-xs font-medium text-[var(--primary)] hover:underline inline-flex items-center gap-1"
+                      >
+                        <span>{t('portfolio.overview')}</span>
+                        <Icon name="arrow_forward" size="xs" className="rtl-mirror" />
+                      </Link>
+                    </div>
+                    <div className="space-y-1.5">
+                      {FLAGSHIP_ECOSYSTEMS.map((entry) => (
+                        <Link
+                          key={entry.href}
+                          href={localizedHref(entry.href)}
+                          className="flex items-center justify-between gap-3 p-2.5 rounded-xl hover:bg-[var(--primary)]/10 transition-colors group"
+                        >
+                          <div className="flex items-center gap-3 min-w-0">
+                            <span className="h-9 w-9 rounded-xl bg-[var(--primary)]/12 text-[var(--primary)] flex items-center justify-center shrink-0">
+                              <Icon name={entry.icon} size="sm" />
+                            </span>
+                            <span className="text-sm font-semibold text-[var(--foreground)] group-hover:text-[var(--primary)] truncate">
+                              {t(entry.labelKey)}
+                            </span>
+                          </div>
+                          {entry.badge && (
+                            <span className="font-mono-tabular text-[10px] px-2 py-0.5 rounded-md bg-[var(--surface-2)] border border-[var(--border-subtle)] text-[var(--muted-foreground)] shrink-0">
+                              {entry.badge}
+                            </span>
+                          )}
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Column 2: Strategy & Systems */}
+                  <div className="col-span-4 pe-3 border-e border-[var(--border-subtle)]">
+                    <div className="mb-3">
+                      <span className="editorial-kicker text-[10px]">{t('nav.strategyCases')}</span>
+                    </div>
+                    <div className="space-y-1.5">
+                      {STRATEGY_SYSTEMS.map((entry) => (
+                        <Link
+                          key={entry.href}
+                          href={localizedHref(entry.href)}
+                          className="flex items-center justify-between gap-2 p-2.5 rounded-xl hover:bg-[var(--foreground)]/5 transition-colors group"
+                        >
+                          <div className="flex items-center gap-2.5 min-w-0">
+                            <Icon name={entry.icon} size="sm" tone="primary" />
+                            <span className="text-sm font-medium text-[var(--foreground)]/90 group-hover:text-[var(--primary)] truncate">
+                              {t(entry.labelKey)}
+                            </span>
+                          </div>
+                          {entry.badge && (
+                            <span className="font-mono-tabular text-[10px] text-[var(--muted-foreground)] shrink-0">
+                              {entry.badge}
+                            </span>
+                          )}
+                        </Link>
+                      ))}
+                      <Link
+                        href="/design"
+                        className="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-[var(--surface-2)]/70 hover:bg-[var(--primary)]/12 border border-[var(--border-subtle)] transition-colors mt-2"
+                      >
+                        <div className="flex items-center gap-2.5">
+                          <Icon name="palette" size="sm" tone="primary" />
+                          <span className="text-xs font-semibold text-[var(--foreground)]">
+                            {t('nav.designSystem')}
+                          </span>
+                        </div>
+                        <Icon name="arrow_forward" size="xs" tone="primary" className="rtl-mirror" />
+                      </Link>
+                    </div>
+                  </div>
+
+                  {/* Column 3: AI-Native UX Series */}
+                  <div className="col-span-3">
+                    <div className="mb-3">
+                      <span className="editorial-kicker text-[10px]">{t('nav.aiSeries')}</span>
+                    </div>
+                    <div className="space-y-1">
+                      {AI_UX_SERIES.map((entry) => (
+                        <Link
+                          key={entry.href}
+                          href={localizedHref(entry.href)}
+                          className="flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg hover:bg-[var(--foreground)]/5 transition-colors group"
+                        >
+                          <span className="text-xs font-medium text-[var(--foreground)]/85 group-hover:text-[var(--primary)] truncate">
+                            {t(entry.labelKey)}
+                          </span>
+                          {entry.badge && (
+                            <span className="font-mono-tabular text-[9px] px-1.5 py-0.5 rounded bg-[var(--primary)]/12 text-[var(--primary)] shrink-0">
+                              {entry.badge}
+                            </span>
+                          )}
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
+      </motion.header>
+
+      {/* Mobile Bottom Dock + Sheet */}
+      <div className="md:hidden">
+        <AnimatePresence>
+          {mobileDrawerOpen && (
+            <motion.div
+              key="mobile-nav-sheet"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setMobileDrawerOpen(false)}
+              className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-end"
+            >
+              <motion.div
+                initial={{ y: '100%' }}
+                animate={{ y: 0 }}
+                exit={{ y: '100%' }}
+                transition={{ type: 'spring', stiffness: 360, damping: 34 }}
+                onClick={(e) => e.stopPropagation()}
+                className="w-full max-h-[82dvh] overflow-y-auto surface-floating rounded-t-3xl p-5 pb-8 border-t border-[var(--border-strong)]"
+              >
+                <div className="w-10 h-1 rounded-full bg-[var(--foreground)]/20 mx-auto mb-5" />
+                <div className="flex items-center justify-between gap-3 mb-5 pb-4 border-b border-[var(--border-subtle)]">
+                  <div className="flex items-center gap-2.5">
+                    <BrandLogo size="sm" tone="primary" label="none" />
+                    <span className="font-semibold text-sm">Ali Al-Zuhairi</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <ThemeSwitch />
+                    <LanguageSwitcher />
+                  </div>
+                </div>
+
+                <div className="mb-4">
+                  <Button
+                    variant="secondary"
+                    size="md"
+                    onClick={() => {
+                      setMobileDrawerOpen(false);
+                      triggerCommandMenu();
+                    }}
+                    leftIcon={<Icon name="search" size="sm" />}
+                    className="w-full justify-start rounded-xl"
+                  >
+                    {t('nav.search')}
+                  </Button>
+                </div>
+
+                <div className="space-y-4">
+                  <div>
+                    <div className="editorial-kicker text-[10px] mb-2">{t('nav.liveApps')}</div>
+                    <div className="grid grid-cols-1 gap-1.5">
+                      {FLAGSHIP_ECOSYSTEMS.map((entry) => (
+                        <Link
+                          key={entry.href}
+                          href={localizedHref(entry.href)}
+                          className="flex items-center justify-between p-3 rounded-xl surface-panel"
+                        >
+                          <span className="text-sm font-medium">{t(entry.labelKey)}</span>
+                          <span className="font-mono-tabular text-[10px] text-[var(--muted-foreground)]">
+                            {entry.badge}
+                          </span>
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div>
+                    <div className="editorial-kicker text-[10px] mb-2">{t('nav.aiSeries')}</div>
+                    <div className="grid grid-cols-2 gap-1.5">
+                      {[...STRATEGY_SYSTEMS, ...AI_UX_SERIES].map((entry) => (
+                        <Link
+                          key={entry.href}
+                          href={localizedHref(entry.href)}
+                          className="p-2.5 rounded-xl surface-panel text-xs font-medium truncate"
+                        >
+                          {t(entry.labelKey)}
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </motion.div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        {/* Thumb-friendly Bottom Capsule */}
+        <motion.nav
+          aria-label="Mobile navigation"
+          initial={false}
+          animate={{ y: hidden && !mobileDrawerOpen ? 96 : 0 }}
+          transition={{ duration: 0.24 }}
+          className="fixed bottom-3 inset-x-3 z-40 surface-floating rounded-2xl px-2 py-1.5 flex items-center justify-around shadow-2xl"
+        >
+          {[
+            { href: '/', labelKey: 'nav.home', icon: 'home' },
+            { href: '/portfolio', labelKey: 'nav.portfolio', icon: 'work' },
+            { href: '/blog', labelKey: 'nav.blog', icon: 'article' },
+            { href: '/audio', labelKey: 'nav.audio', icon: 'podcasts' },
+          ].map((item) => {
+            const active = isActivePath(item.href);
+            return (
               <Link
-                key={`ov-${idx}`}
-                href={localizedHref(child.href)}
-                onClick={() => setIsOpen(false)}
-                className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm transition-colors ${
-                  isChildActive(child.href)
-                    ? 'bg-[var(--primary)]/15 text-[var(--accent-text)] font-medium'
-                    : 'text-[var(--foreground)]/70 hover:bg-[var(--primary)]/10 hover:text-[var(--accent-text)]'
+                key={item.href}
+                href={localizedHref(item.href)}
+                className={`flex flex-col items-center justify-center gap-0.5 px-3 py-1.5 rounded-xl text-[11px] font-medium transition-colors ${
+                  active ? 'text-[var(--primary)] bg-[var(--primary)]/12' : 'text-[var(--muted-foreground)]'
                 }`}
               >
-                <div className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 bg-[var(--card-from-bg)]`}>
-                  <MaterialSymbol className="text-[15px]">{child.icon}</MaterialSymbol>
-                </div>
-                <span className="flex-1 font-medium">{t(child.labelKey)}</span>
+                <Icon name={item.icon} size="sm" />
+                <span>{t(item.labelKey)}</span>
               </Link>
-            ))}
-
-            {/* Case Studies section */}
-            {item.children.some((c) => c.category === 'case-study') && (
-              <div className="mt-1 pt-2 border-t border-[var(--card-border)]">
-                <div className="px-2 pb-1.5">
-                  <span className="text-[9px] font-bold uppercase tracking-widest text-ds-violet-400">Case Studies</span>
-                </div>
-                {item.children.filter((c) => c.category === 'case-study').map((child, idx) => (
-                  <Link
-                    key={`cs-${idx}`}
-                    href={localizedHref(child.href)}
-                    onClick={() => setIsOpen(false)}
-                    className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm transition-colors ${
-                      isChildActive(child.href)
-                        ? (theme === 'colorful' ? 'bg-ds-violet-500/15 text-ds-violet-300 font-medium' : theme === 'light' ? 'bg-ds-violet-50 text-ds-violet-700 font-medium' : 'bg-ds-violet-900/30 text-ds-violet-300 font-medium')
-                        : (theme === 'colorful' ? 'text-[var(--foreground)]/70 hover:bg-ds-violet-900/30 hover:text-ds-violet-300' : theme === 'light' ? 'text-ds-gray-700 hover:bg-ds-violet-50 hover:text-ds-violet-700' : 'text-ds-gray-300 hover:bg-ds-violet-900/20 hover:text-ds-violet-300')
-                    }`}
-                  >
-                    <div className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 bg-ds-violet-500/15">
-                      <MaterialSymbol className="text-[15px] text-ds-violet-400">{child.icon}</MaterialSymbol>
-                    </div>
-                    <span className="flex-1 font-medium">{t(child.labelKey)}</span>
-                  </Link>
-                ))}
-              </div>
-            )}
-
-            {/* Prototypes section */}
-            {item.children.some((c) => c.category === 'prototype') && (
-              <div className="mt-1 pt-2 border-t border-[var(--card-border)]">
-                <div className="px-2 pb-1.5">
-                  <span className="text-[9px] font-bold uppercase tracking-widest text-ds-cyan-400">Prototypes</span>
-                </div>
-                {item.children.filter((c) => c.category === 'prototype').map((child, idx) => (
-                  <Link
-                    key={`pt-${idx}`}
-                    href={localizedHref(child.href)}
-                    onClick={() => setIsOpen(false)}
-                    className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm transition-colors ${
-                      isChildActive(child.href)
-                        ? (theme === 'colorful' ? 'bg-ds-cyan-500/15 text-ds-cyan-400 font-medium' : theme === 'light' ? 'bg-ds-cyan-400/5 text-ds-cyan-500 font-medium' : 'bg-ds-cyan-500/30 text-ds-cyan-400 font-medium')
-                        : (theme === 'colorful' ? 'text-[var(--foreground)]/70 hover:bg-ds-cyan-500/30 hover:text-ds-cyan-400' : theme === 'light' ? 'text-ds-gray-700 hover:bg-ds-cyan-400/5 hover:text-ds-cyan-500' : 'text-ds-gray-300 hover:bg-ds-cyan-500/20 hover:text-ds-cyan-400')
-                    }`}
-                  >
-                    <div className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 bg-ds-cyan-500/15">
-                      <MaterialSymbol className="text-[15px] text-ds-cyan-400">{child.icon}</MaterialSymbol>
-                    </div>
-                    <span className="flex-1 font-medium">{t(child.labelKey)}</span>
-                  </Link>
-                ))}
-              </div>
-            )}
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </div>
-  );
-};
-
-// --- Mobile Navigation Component ---
-
-interface MobileNavProps {
-  hidden: boolean;
-  theme: string;
-  t: (key: string) => string;
-  localizedHref: (path: string) => string;
-  pathname: string;
-  isNavItemActive: (item: NavItem) => boolean;
-}
-
-const MobileNav = ({ hidden, theme, t, localizedHref, pathname, isNavItemActive }: MobileNavProps) => {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [expandedItem, setExpandedItem] = useState<string | null>(null);
-
-  return (
-    <>
-      {/* Bottom Dock */}
-      <motion.nav
-        variants={{
-          visible: { y: 0, opacity: 1 },
-          hidden: { y: 100, opacity: 0 }
-        }}
-        animate={hidden && !isMenuOpen ? "hidden" : "visible"}
-        transition={{ duration: 0.3, ease: "easeInOut" }}
-        className={`
-          md:hidden fixed bottom-6 start-4 end-4 z-50 h-16 rounded-2xl border backdrop-blur-xl shadow-lg shadow-black/10 flex items-center justify-between px-2
-          ${theme === 'colorful'
-            ? 'bg-[var(--background)]/80 border-[var(--card-border)]'
-            : theme === 'light'
-              ? 'bg-white/80 border-white/50'
-              : 'bg-ds-gray-900/80 border-ds-gray-800/50'
-          }
-        `}
-      >
-        {/* Main Links */}
-        <div className="flex items-center justify-around w-full">
-          <MobileDockItem
-            href="/"
-            icon="home"
-            label={t('nav.home')}
-            isActive={pathname === localizedHref('/') || pathname === localizedHref('/')}
-            theme={theme}
-            localizedHref={localizedHref}
-          />
-          <MobileDockItem
-            href="/portfolio"
-            icon="work"
-            label={t('nav.portfolio')}
-            isActive={isNavItemActive({ href: '/portfolio', labelKey: 'nav.portfolio', icon: 'work' })}
-            theme={theme}
-            localizedHref={localizedHref}
-          />
-
-          {/* Center Action Button (Menu) */}
-          {/* eslint-disable-next-line design-system/no-raw-html-elements -- custom FAB with round shape, rotation animation, and gradient that doesn't map to DS Button */}
-          <button
-            onClick={() => { if (isMenuOpen) setExpandedItem(null); setIsMenuOpen(!isMenuOpen); }}
-            className={`
-              relative -top-6 w-14 h-14 rounded-full flex items-center justify-center shadow-lg transition-transform active:scale-95
-              ${isMenuOpen
-                ? 'bg-ds-error text-white rotate-90'
-                : theme === 'colorful'
-                  ? 'bg-gradient-to-br from-primary to-[var(--color-cobalt-700)] text-white'
-                  : 'bg-gradient-to-br from-[var(--gradient-start)] to-[var(--gradient-end)] text-white'
-              }
-            `}
-            aria-label="Menu"
+            );
+          })}
+          <Button
+            variant="icon"
+            size="sm"
+            aria-label="More menu"
+            onClick={() => setMobileDrawerOpen((v) => !v)}
+            className="rounded-xl"
           >
-            <MaterialSymbol className="text-2xl">{isMenuOpen ? 'close' : 'grid_view'}</MaterialSymbol>
-          </button>
-
-          <MobileDockItem
-            href="/blog"
-            icon="article"
-            label={t('nav.blog')}
-            isActive={isNavItemActive({ href: '/blog', labelKey: 'nav.blog', icon: 'article' })}
-            theme={theme}
-            localizedHref={localizedHref}
-          />
-          <MobileDockItem
-            href="/audio"
-            icon="audio_file"
-            label={t('nav.audio')}
-            isActive={isNavItemActive({ href: '/audio', labelKey: 'nav.audio', icon: 'audio_file' })}
-            theme={theme}
-            localizedHref={localizedHref}
-          />
-        </div>
-      </motion.nav>
-
-      {/* Full Screen Menu Overlay */}
-      <AnimatePresence>
-        {isMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: '100%' }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: '100%' }}
-            transition={{ type: "spring", damping: 25, stiffness: 200 }}
-            className={`
-              fixed inset-0 z-40 flex flex-col pt-20 pb-28 px-6 overflow-y-auto
-              ${theme === 'colorful' ? 'bg-[var(--background)]/95' : theme === 'light' ? 'bg-white/95' : 'bg-ds-gray-900/95'}
-              backdrop-blur-xl
-            `}
-          >
-            <div className="flex flex-col h-full">
-              {/* Header */}
-              <div className={`flex items-center mb-5 pb-4 border-b ${theme === 'colorful' ? 'border-[var(--card-border)]' : theme === 'light' ? 'border-ds-gray-100' : 'border-ds-gray-800'}`}>
-                <span className={`text-xs font-bold uppercase tracking-widest ${theme === 'colorful' ? 'text-[var(--muted-foreground)]' : theme === 'light' ? 'text-ds-gray-400' : 'text-white/30'}`}>Navigation</span>
-              </div>
-
-              {/* Nav List */}
-              <div className="flex flex-col gap-0.5">
-                {navItems.map((item) => {
-                  const itemIsActive = isNavItemActive(item);
-                  const isExpanded = expandedItem === item.href;
-
-                  if (item.type === 'dropdown' && item.children) {
-                    return (
-                      <div key={item.href}>
-                        {/* eslint-disable-next-line design-system/no-raw-html-elements -- nav menu item with custom active/theme styles and icon layout */}
-                        <button
-                          onClick={() => setExpandedItem(isExpanded ? null : item.href)}
-                          className={`w-full flex items-center gap-4 px-3 py-3 rounded-2xl transition-all active:scale-[0.98] text-start ${
-                            itemIsActive
-                              ? (theme === 'colorful' ? 'bg-[var(--primary)]/10 text-[var(--primary)]' : theme === 'light' ? 'bg-primary/10 text-accent' : 'bg-primary/15 text-accent')
-                              : (theme === 'colorful' ? 'text-[var(--foreground)]/80 hover:bg-[var(--primary)]/10' : theme === 'light' ? 'text-ds-gray-800 hover:bg-ds-gray-50' : 'text-ds-gray-200 hover:bg-ds-gray-800/50')
-                          }`}
-                        >
-                          <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
-                            itemIsActive
-                              ? (theme === 'colorful' ? 'bg-[var(--primary)]/20' : theme === 'light' ? 'bg-primary/20' : 'bg-primary/30')
-                              : (theme === 'colorful' ? 'bg-[var(--card-from-bg)]' : theme === 'light' ? 'bg-ds-gray-100' : 'bg-ds-gray-800')
-                          }`}>
-                            <MaterialSymbol className={`text-xl ${
-                              itemIsActive
-                                ? (theme === 'colorful' ? 'text-[var(--primary)]' : theme === 'light' ? 'text-accent' : 'text-accent')
-                                : (theme === 'colorful' ? 'text-[var(--muted-foreground)]' : theme === 'light' ? 'text-ds-gray-600' : 'text-ds-gray-400')
-                            }`}>{item.icon}</MaterialSymbol>
-                          </div>
-                          <span className="flex-1 font-semibold text-[15px]">{t(item.labelKey)}</span>
-                          <motion.span
-                            animate={{ rotate: isExpanded ? 180 : 0 }}
-                            transition={{ duration: 0.2 }}
-                            aria-hidden="true"
-                            className={`icon-glyph fa-duotone fa-thin fa-chevron-down shrink-0 text-[18px] ${
-                              theme === 'colorful' ? 'text-[var(--muted-foreground)]' : theme === 'light' ? 'text-ds-gray-400' : 'text-white/30'
-                            }`}
-                          />
-                        </button>
-                        <AnimatePresence>
-                          {isExpanded && (
-                            <motion.div
-                              initial={{ opacity: 0, height: 0 }}
-                              animate={{ opacity: 1, height: 'auto' }}
-                              exit={{ opacity: 0, height: 0 }}
-                              transition={{ duration: 0.22, ease: 'easeInOut' }}
-                              className="overflow-hidden"
-                            >
-                              <div className="pt-1 pb-2 ps-4 pe-1 flex flex-col gap-0.5">
-                                {item.children.map((child, cidx) => {
-                                  const childIsActive = pathname.split('#')[0] === localizedHref(child.href).split('#')[0];
-                                  return (
-                                    <Link
-                                      key={cidx}
-                                      href={localizedHref(child.href)}
-                                      onClick={() => { setIsMenuOpen(false); setExpandedItem(null); }}
-                                      className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm transition-all active:scale-[0.98] ${
-                                        childIsActive
-                                          ? (theme === 'colorful'
-                                            ? (child.category === 'case-study'
-                                              ? 'bg-ds-violet-500/15 text-ds-violet-300 font-medium'
-                                              : child.category === 'prototype'
-                                                ? 'bg-ds-cyan-500/15 text-ds-cyan-400 font-medium'
-                                                : 'bg-[var(--primary)]/10 text-[var(--primary)] font-medium')
-                                            : child.category === 'case-study'
-                                              ? (theme === 'light' ? 'bg-ds-violet-50 text-ds-violet-700 font-medium' : 'bg-ds-violet-900/20 text-ds-violet-300 font-medium')
-                                              : child.category === 'prototype'
-                                                ? (theme === 'light' ? 'bg-ds-cyan-400/5 text-ds-cyan-500 font-medium' : 'bg-ds-cyan-500/20 text-ds-cyan-400 font-medium')
-                                                : (theme === 'light' ? 'bg-primary/10 text-accent font-medium' : 'bg-primary/15 text-accent font-medium'))
-                                          : (theme === 'colorful' ? 'text-[var(--foreground)]/70 hover:bg-[var(--primary)]/10' : theme === 'light' ? 'text-ds-gray-700 hover:bg-ds-gray-50' : 'text-ds-gray-300 hover:bg-ds-gray-800/40')
-                                      }`}
-                                    >
-                                      <div className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 ${
-                                        child.category === 'case-study' ? 'bg-ds-violet-500/15'
-                                        : child.category === 'prototype' ? 'bg-ds-cyan-500/15'
-                                        : (theme === 'colorful' ? 'bg-[var(--card-from-bg)]' : theme === 'light' ? 'bg-ds-gray-100' : 'bg-ds-gray-800')
-                                      }`}>
-                                        <MaterialSymbol className={`text-[13px] ${
-                                          child.category === 'case-study' ? 'text-ds-violet-400'
-                                          : child.category === 'prototype' ? 'text-ds-cyan-400'
-                                          : (theme === 'colorful' ? 'text-[var(--muted-foreground)]' : theme === 'light' ? 'text-ds-gray-500' : 'text-ds-gray-400')
-                                        }`}>{child.icon}</MaterialSymbol>
-                                      </div>
-                                      <span className="flex-1">{t(child.labelKey)}</span>
-                                      {child.category === 'case-study' && (
-                                        <span className="text-[9px] font-semibold text-ds-violet-400 bg-ds-violet-500/10 border border-ds-violet-500/20 px-1.5 py-0.5 rounded-full shrink-0">Study</span>
-                                      )}
-                                      {child.category === 'prototype' && (
-                                        <span className="text-[9px] font-semibold text-ds-cyan-400 bg-ds-cyan-400/50/10 border border-ds-cyan-500/20 px-1.5 py-0.5 rounded-full shrink-0">Proto</span>
-                                      )}
-                                    </Link>
-                                  );
-                                })}
-                              </div>
-                            </motion.div>
-                          )}
-                        </AnimatePresence>
-                      </div>
-                    );
-                  }
-
-                  return (
-                    <Link
-                      key={item.href}
-                      href={localizedHref(item.href)}
-                      onClick={() => setIsMenuOpen(false)}
-                      className={`flex items-center gap-4 px-3 py-3 rounded-2xl transition-all active:scale-[0.98] ${
-                        itemIsActive
-                          ? (theme === 'colorful' ? 'bg-[var(--primary)]/10 text-[var(--primary)]' : theme === 'light' ? 'bg-primary/10 text-accent' : 'bg-primary/15 text-accent')
-                          : (theme === 'colorful' ? 'text-[var(--foreground)]/80 hover:bg-[var(--primary)]/10' : theme === 'light' ? 'text-ds-gray-800 hover:bg-ds-gray-50' : 'text-ds-gray-200 hover:bg-ds-gray-800/50')
-                      }`}
-                    >
-                      <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
-                        itemIsActive
-                          ? (theme === 'colorful' ? 'bg-[var(--primary)]/20' : theme === 'light' ? 'bg-primary/20' : 'bg-primary/30')
-                          : (theme === 'colorful' ? 'bg-[var(--card-from-bg)]' : theme === 'light' ? 'bg-ds-gray-100' : 'bg-ds-gray-800')
-                      }`}>
-                        <MaterialSymbol className={`text-xl ${
-                          itemIsActive
-                            ? (theme === 'colorful' ? 'text-[var(--primary)]' : theme === 'light' ? 'text-accent' : 'text-accent')
-                            : (theme === 'colorful' ? 'text-[var(--muted-foreground)]' : theme === 'light' ? 'text-ds-gray-600' : 'text-ds-gray-400')
-                        }`}>{item.icon}</MaterialSymbol>
-                      </div>
-                      <span className="flex-1 font-semibold text-[15px]">{t(item.labelKey)}</span>
-                    </Link>
-                  );
-                })}
-              </div>
-
-              {/* Settings */}
-              <div className={`mt-auto pt-4 border-t flex items-center justify-between ${
-                theme === 'colorful' ? 'border-[var(--card-border)]' : theme === 'light' ? 'border-ds-gray-100' : 'border-ds-gray-800'
-              }`}>
-                <LanguageSwitcher />
-                <ThemeSwitch />
-              </div>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+            <Icon name={mobileDrawerOpen ? 'close' : 'menu'} size="sm" />
+          </Button>
+        </motion.nav>
+      </div>
     </>
   );
-};
-
-interface MobileDockItemProps {
-  href: string;
-  icon: string;
-  label: string;
-  isActive: boolean;
-  theme: string;
-  localizedHref: (path: string) => string;
 }
-
-const MobileDockItem = ({ href, icon, label, isActive, theme, localizedHref }: MobileDockItemProps) => {
-  return (
-    <Link
-      href={localizedHref(href)}
-      aria-label={label}
-      className={`
-        flex flex-col items-center justify-center w-14 h-full gap-1 transition-colors
-        ${isActive
-          ? (theme === 'colorful' ? 'text-[var(--primary)]' : theme === 'light' ? 'text-accent' : 'text-accent')
-          : (theme === 'colorful' ? 'text-[var(--muted-foreground)]' : theme === 'light' ? 'text-ds-gray-500' : 'text-ds-gray-400')
-        }
-      `}
-    >
-      <MaterialSymbol className={`text-2xl transition-transform ${isActive ? '-translate-y-1' : ''}`}>
-        {icon}
-      </MaterialSymbol>
-      {/* <span className="text-[10px] font-medium">{label}</span> */}
-      {isActive && (
-        <motion.div
-          layoutId="dock-dot"
-          className={`w-1 h-1 rounded-full ${theme === 'colorful' ? 'bg-[var(--primary)]' : theme === 'light' ? 'bg-accent' : 'bg-accent'}`}
-        />
-      )}
-    </Link>
-  );
-};
-
-export default Navigation;

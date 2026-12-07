@@ -2,57 +2,88 @@
   "nav": {
     "home": "Etusivu",
     "portfolio": "Portfolio",
-    "blog": "Blogi",
-    "audio": "Äänikirjasto",
-    "prompts": "Kehotteet",
+    "blog": "Kirjoitukset",
+    "audio": "Kuuntelu",
+    "prompts": "AI-laboratorio",
     "workExperience": "Työkokemus",
-    "digitalDreams": "Digitaaliset Unelmat",
+    "digitalDreams": "Filosofia",
     "strengthsSkills": "Vahvuudet & Taidot",
     "podcast": "Podcast",
     "testimonials": "Suositukset",
-    "designSystem": "Suunnittelujärjestelmä"
+    "designSystem": "Suunnittelujärjestelmä",
+    "search": "Hae & Siirry",
+    "liveApps": "Interaktiiviset Sovellukset",
+    "strategyCases": "Strategia & Järjestelmät",
+    "aiSeries": "AI-natiivi UX -sarja"
   },
   "close": "Sulje",
+  "command": {
+    "placeholder": "Siirry tapaustutkimukseen, prototyyppiin, artikkeliin, teemaan tai kieleen...",
+    "empty": "Yhtään kohdetta tai toimintoa ei löytynyt.",
+    "sections": {
+      "prototypes": "Interaktiiviset prototyyppisovellukset",
+      "portfolio": "Portfolion tapaustutkimukset",
+      "navigation": "Sivut & Studiot",
+      "actions": "Teema & Kieli"
+    },
+    "hintNavigate": "Selaa",
+    "hintSelect": "Avaa",
+    "hintClose": "Esc"
+  },
+  "audioDock": {
+    "nowPlaying": "Nyt soi",
+    "play": "Toista ääni",
+    "pause": "Keskeytä toisto",
+    "Rewind": "15 sekuntia taaksepäin",
+    "forward": "15 sekuntia eteenpäin",
+    "openStudio": "Avaa äänistudio",
+    "dismiss": "Sulje soitin"
+  },
   "portfolio": {
-    "overview": "Kaikki Projektit",
+    "overview": "Valitut Projektit",
     "cases": {
-      "accessibility": "Digitaalinen saavutettavuus (WCAG)",
+      "accessibility": "Inklusiivinen suunnittelujärjestelmä",
       "healthcare": "Terveydenhuollon priorisointi",
       "collaboration": "Työnkulkualusta",
-      "jobseeking": "Työnhakuavustaja",
-      "marketIntelligence": "Markkinatieto",
-      "gameStrategy": "Pelikehitysstrategia"
+      "jobseeking": "Uravalmentaja & Työnhaku",
+      "marketIntelligence": "Tekoälypohjainen markkinatieto",
+      "gameStrategy": "Pelinkehitysstrategia",
+      "promptforge": "PromptForge Studio",
+      "axiom": "Axiom AI -suunnittelujärjestelmä",
+      "delegate": "Delegate-agenttityönkulut",
+      "intelligenceByDesign": "Älykkyys suunnittelun ytimessä",
+      "promptAsUx": "Kehote käyttökokemuksena"
     }
   },
   "home": {
     "hero": {
       "title": "Hei, olen Ali Al-Zuhairi",
-      "subtitle": "Tekoälyyn keskittynyt tuotejohtaja, joka muuttaa monimutkaisuuden selkeydeksi.",
-      "cta": "Näytä Portfolio"
+      "subtitle": "Tekoälyyn erikoistunut tuotejohtaja, joka muuttaa monimutkaisuuden selkeydeksi.",
+      "cta": "Tutustu töihini"
     },
     "about": {
-      "title": "Digitaalisten unelmien muuttaminen todellisuudeksi",
-      "intro": "Hei siellä! Olen Ali, suunnittelija, joka käyttää tekoälyä voimakkaana työkaluna uusien luovuuden tasojen avaamiseen. Damaskoksesta Helsinkiin, matkani on opettanut minulle, että hyvä suunnittelu tapahtuu inhimillisen intuition ja älykkään teknologian risteyksessä. Integroimalla tekoälyä prosessiini, tutkin tuoreita ideoita, ratkaisin monimutkaisia ongelmia ja luon kokemuksia, jotka ovat sekä merkityksellisiä että saavutettavia.",
-      "quote": "Inhimillisen luovuuden ja tekoälyinnovaation risteyskohdassa — missä täsmällinen prompt-tekniikka kohtaa visionäärisen suunnittelun.",
-      "second": "Viimeisten parin vuoden aikana, kun tekoälyteknologiat nousivat nopeasti esiin, olin varhaisten omaksujien joukossa—innokas kokeilemaan ja integroimaan niitä todellisiin suunnittelutyönkulkuihin. Olen erikoistunut prompt-tekniikan käyttämiseen digitaalisten tuotteiden elävöittämiseen, tehden tekoälystä inhimillisemmän, saavutettavamman ja huomattavasti voimakkaampan tarkoituksellisen suunnittelun ja strategisen vuorovaikutuksen kautta.",
-      "third": "Kun en suunnittele tekoälyn kanssa, löydät minut kokeilemasta uusia tekoälytyökaluja, luomasta tarkkoja prompteja jotka avaavat luovia mahdollisuuksia, tai mentoroimassa muita tekoälyn hyödyntämisessä parempien suunnittelutulosten saamiseksi."
+      "title": "Luotettavien digitaalisten järjestelmien rakentaja",
+      "intro": "Olen Ali, Helsingissä toimiva tuoteomistaja ja muotoilujohtaja. Urani Damaskoksesta Helsinkiin rakentuu tuotestrategian, järjestelmäarkkitehtuurin ja viimeistellyn käyttökokemuksen risteyskohtaan.",
+      "quote": "Suunnittelua siellä, missä strateginen tuotejohtajuus kohtaa rauhallisen ja luotettavan tekoälyn.",
+      "second": "Viimeisen vuosikymmenen aikana Webropolilla ja Reslink Solutionsilla olen johtanut monialaisia tuotekehitys- ja suunnittelutiimejä muuttaen vaativat yrityshaasteet yhtenäisiksi suunnittelujärjestelmiksi ja älykkäiksi työnkuluiksi.",
+      "third": "Tuotekehityksen ohella kirjoitan esseitä tekoälynatiivista UX-suunnittelusta, tuotan äänisisältöjä ja rakennan vuorovaikutteisia monialustaprototyyppejä."
     },
     "workExperience": {
-      "title": "Työkokemus",
-      "current": "Nykyinen tehtävä",
-      "previous": "Aikaisemmat tehtävät",
-      "earlier": "Varhaisemmat tehtävät"
+      "title": "Urapolku",
+      "current": "Nykyinen johtotehtävä",
+      "previous": "Aikaisemmat roolit",
+      "earlier": "Perusta"
     },
     "skills": {
-      "title": "Vahvuudet & Taidot"
+      "title": "Osaaminen & Toimintamalli"
     },
     "testimonials": {
-      "title": "Suositukset"
+      "title": "Kollegoiden & Johdon Suositukset"
     }
   },
   "collaboration": {
     "title": "Työnkulkualusta",
-    "intro": "Työnkulkualustan ytimessä on sitoutuminen tekoälypohjaiseen yhteistyöhön, älykkäisiin työtiloihin ja reaaliaikaiseen tiimityöhön. Alusta tehostaa tiimien työnkulkuja tekoälyavustajan, älykkäiden ilmoitusten ja saumattomien monialustakokemusten avulla iOS:lle, Androidille ja hallintaportaalille.",
+    "intro": "Työnkulkualustan ytimessä on tekoälyohjattu yhteistyö, älykkäät työtilat ja reaaliaikainen tiimityö iOS 26-, Android 16- ja työpöytäportaalialustoilla.",
     "projectType": "Projektityyppi",
     "timeline": "Aikataulu",
     "tools": "Työkalut",
@@ -60,70 +91,70 @@
     "objectives": "Tavoitteet",
     "designProcess": {
       "title": "Suunnitteluprosessi",
-      "discover": "Löydä",
-      "discoverDesc": "Tutkimus käyttäjien tarpeista ja kipupisteistä",
+      "discover": "Tutki",
+      "discoverDesc": "Kartoita käyttäjien tarpeet ja kipupisteet",
       "define": "Määrittele",
-      "defineDesc": "Analysoi oivallukset haasteen määrittelemiseksi",
+      "defineDesc": "Jäsennä oivallukset selkeäksi ongelmanrajaukseksi",
       "develop": "Kehitä",
-      "developDesc": "Luo ratkaisukonsepteja",
+      "developDesc": "Rakenna ja vertaile ratkaisukonsepteja",
       "deliver": "Toimita",
-      "deliverDesc": "Testaa käyttäjillä ja iteroi"
+      "deliverDesc": "Validoi käyttäjillä ja hio yksityiskohdat"
     }
   },
   "jobseeking": {
-    "title": "Työnhakusovellus",
-    "intro": "Mobiilisovellus, joka on suunniteltu virtaviivaistamaan työnhakua – erityisesti paikallisiin, osa-aikaisiin ja viikonlopputöihin. Luotu tekemään työnhausta nopeampaa, helpompaa ja tehokkaampaa ihmisille, jotka etsivät lisätuloja."
+    "title": "Uravalmentaja & Työnhakusovellus",
+    "intro": "Kahdelle mobiilialustalle suunniteltu sovellus, joka tekee paikallisten ja joustavien töiden löytämisestä läpinäkyvää yhdistämällä selitettävän sopivuuslaskennan ja tekoälyvalmentajan."
   },
   "blogPage": {
-    "title": "Blogi & Näkemykset",
-    "description": "Ajatuksia, oppimista ja näkökulmia suunnittelujohtajuuteen, tuotehallintaan ja luovuuden ja teknologian risteyskohtaan."
+    "title": "Kirjoitukset & Esseet",
+    "description": "Näkemyksiä ja kenttämuistiinpanoja tuoteomistajuudesta, suunnittelujärjestelmistä, tekoälynatiivista UX:stä ja tiimien johtamisesta."
   },
   "blog": {
     "aria": {
       "listenToArticle": "Kuuntele artikkeli",
-      "breadcrumb": "Blogin navigointi",
-      "backToBlog": "Takaisin kaikkiin artikkeleihin",
-      "tags": "Artikkelin tunnisteet",
+      "breadcrumb": "Blogin murupolku",
+      "backToBlog": "Takaisin kaikkiin kirjoituksiin",
+      "tags": "Artikkelin aihetunnisteet",
       "articleMeta": "Artikkelin metatiedot",
-      "authorPhoto": "Kirjoittajan kuva",
+      "authorPhoto": "Kirjoittajan valokuva",
       "readTime": "Arvioitu lukuaika",
-      "audioNarration": "Äänittävä kerronta",
-      "featuredImage": "Esiintyvä kuva",
-      "featuredImageFor": "Esiintyvä kuva artikkelille",
+      "audioNarration": "Artikkelin ääniversio",
+      "featuredImage": "Artikkelin pääkuva",
+      "featuredImageFor": "Pääkuva artikkelille",
       "audioLanguage": "Äänen kieli: englanti",
-      "shareAudio": "Jaa äänitiedosto",
-      "copyAudioLink": "Kopioi äänitiedoston linkki",
-      "audioLinkCopied": "Äänitiedoston linkki kopioitu leikepöydälle!",
+      "shareAudio": "Jaa äänite",
+      "copyAudioLink": "Kopioi äänitteen linkki",
+      "audioLinkCopied": "Äänitteen linkki kopioitu leikepöydälle!",
       "downloadAudio": "Lataa äänitiedosto"
     }
   },
   "promptsPage": {
-    "title": "Kehotekokoelma",
-    "subtitle": "Kokoelma kehotteitani erilaisille luoville tekoälytyökaluille"
+    "title": "AI UX & Kehotelaboratorio",
+    "subtitle": "Tuotantokäytössä testattuja kehotearkkitehtuureja, agenttirajoitteita ja jäsennettyjä UI-työnkulkuja"
   },
   "footer": {
     "copyright": "Kaikki oikeudet pidätetään.",
-    "quickLinks": "Pikavalinnat",
-    "portfolio": "Portfolio",
-    "contact": "Ota yhteyttä",
+    "quickLinks": "Ekosysteemi",
+    "portfolio": "Avainprojektit",
+    "contact": "Yhteystiedot",
     "location": "Helsinki, Suomi",
-    "profession": "Tekoälyvetoinen suunnitteluarkkitehti",
+    "profession": "Tuoteomistaja & Muotoilujohtaja",
     "aria": {
-      "siteFooter": "Sivuston alatunniste lisätiedoilla ja linkeillä",
-      "socialMedia": "Sosiaalisen median linkit",
-      "socialPlatform": "Sosiaalisen median alusta",
+      "siteFooter": "Sivuston alatunniste navigoinnilla, projekteilla ja sosiaalisen median linkeillä",
+      "socialMedia": "Sosiaalisen median profiilit",
+      "socialPlatform": "Sosiaalisen median palvelu",
       "quickLinks": "Pikanavigointilinkit",
-      "portfolioLinks": "Portfolio- ja työlinkit",
-      "emailContact": "Sähköpostiyhteydenottotiedot"
+      "portfolioLinks": "Portfolion projektilinkit",
+      "emailContact": "Sähköpostiyhteys"
     }
   },
   "languageSwitcher": {
     "title": "Kieli"
   },
   "theme": {
-    "light": "Vaalea teema",
-    "dark": "Tumma teema",
-    "colorful": "Värikäs teema"
+    "light": "Vaalea paperi",
+    "dark": "Tumma smaragdi",
+    "colorful": "Kosminen revontuli"
   },
   "translationBadge": {
     "machineTranslated": "Käännetty tekoälyllä"

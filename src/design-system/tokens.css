@@ -474,8 +474,17 @@
 }
 
 .theme-light {
-  --background:          var(--color-slate-50);
-  --foreground:          var(--color-gray-800);
+  /* ── Daylight Paper (Alux Foundations 2.0) ─────────────────────────── */
+  --background:          #FAF9F6;
+  --foreground:          #0F172A;
+  --surface-canvas:      #FAF9F6;
+  --surface-1:           #FFFFFF;
+  --surface-2:           #F4F3EE;
+  --surface-floating:    rgba(255, 255, 255, 0.92);
+  --surface-glass:       rgba(255, 255, 255, 0.76);
+  --border-subtle:       rgba(15, 23, 42, 0.08);
+  --border-strong:       rgba(15, 23, 42, 0.16);
+  --specular-top:        rgba(255, 255, 255, 0.9);
   /* ── Palette primary overrides → indigo family ──────────────────────── */
   --palette-primary-10:  var(--color-indigo-950);      /* #1e1b4b */
   --palette-primary-20:  var(--color-indigo-900);      /* #312e81 */
@@ -578,8 +587,17 @@
 }
 
 .theme-dark {
-  --background:          var(--color-gray-950);
-  --foreground:          #ededed;
+  /* ── Obsidian Emerald (Alux Foundations 2.0) ───────────────────────── */
+  --background:          #090B0E;
+  --foreground:          #F1F5F9;
+  --surface-canvas:      #090B0E;
+  --surface-1:           #11151C;
+  --surface-2:           #171D26;
+  --surface-floating:    rgba(20, 25, 34, 0.94);
+  --surface-glass:       rgba(17, 21, 28, 0.78);
+  --border-subtle:       rgba(255, 255, 255, 0.07);
+  --border-strong:       rgba(52, 211, 153, 0.28);
+  --specular-top:        rgba(255, 255, 255, 0.08);
   /* ── Palette primary overrides → emerald family ─────────────────────── */
   --palette-primary-10:  var(--color-emerald-950);     /* #022c22 */
   --palette-primary-20:  var(--color-emerald-900);     /* #064e3b */
@@ -685,21 +703,21 @@
 }
 
 .theme-colorful {
-  /* ── Midnight Aurora ──────────────────────────────────────
-     Primary: vibrant purple (#a78bfa / purple-400)
-     Background: deep midnight blue-indigo (#09091C)
-     Gradient: deep purple → rich rose → sapphire blue
-     Vibe: rich aurora borealis — vibrant yet elegant,
-           extends the blue (light) / indigo (dark) palette
-           into a full-spectrum vivid experience.
-     Contrast notes:
-       foreground (#F0EEFF) on bg (#09091C) = 15.2:1 ✓ AAA
-       accent (#c4b5fd) on bg = 9.6:1 ✓ AAA
-       accent-2 (#f472b6) on bg = 6.6:1 ✓ AA
-       muted (#9B97C0) on bg = 6.3:1 ✓ AA
-     ──────────────────────────────────────────────────────── */
-  --background:          var(--color-colorful-bg);           /* #09091C — deep midnight blue-indigo */
-  --foreground:          #F0EEFF;                            /* lavender-white — 15.2:1 ✓ AAA */
+  /* ── Cosmic Aurora (Alux Foundations 2.0) ──────────────────────────
+     Primary: vibrant violet (#a78bfa)
+     Canvas: deep nocturnal indigo (#080716)
+     Surfaces: quiet slate-violet elevation so aurora gradients shine only on focal moments.
+     ──────────────────────────────────────────────────────────────────── */
+  --background:          #080716;
+  --foreground:          #F2F0FF;
+  --surface-canvas:      #080716;
+  --surface-1:           #100E24;
+  --surface-2:           #171432;
+  --surface-floating:    rgba(19, 16, 42, 0.94);
+  --surface-glass:       rgba(16, 14, 36, 0.78);
+  --border-subtle:       rgba(167, 139, 250, 0.14);
+  --border-strong:       rgba(196, 181, 253, 0.34);
+  --specular-top:        rgba(196, 181, 253, 0.14);
   /* ── Palette primary overrides → violet/aurora family ──────────────── */
   --palette-primary-10:  var(--color-violet-950);      /* #2e1065 */
   --palette-primary-20:  var(--color-violet-900);      /* #4c1d95 */
@@ -819,9 +837,13 @@
    3. TYPOGRAPHY
    ------------------------------------------------------- */
 :root {
-  --font-poppins:  'Poppins', sans-serif;
-  --font-roboto:   'Roboto', sans-serif;
-  --font-tajawal:  'Tajawal', sans-serif;
+  --font-poppins:  'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-roboto:   'Inter', system-ui, -apple-system, sans-serif;
+  --font-tajawal:  'IBM Plex Sans Arabic', 'Tajawal', sans-serif;
+  --font-display:  var(--font-poppins);
+  --font-sans:     var(--font-roboto);
+  --font-arabic:   var(--font-tajawal);
+  --font-mono:     'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 
   /* Type scale (major third — 1.25 ratio) */
   --font-size-xs:   0.75rem;   /* 12px */
@@ -954,11 +976,9 @@
   --shadow-card-light-hover: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.08);
   --shadow-card-colorful:    0 10px 25px -5px rgba(0, 0, 0, 0.2), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
 
-  /* Surface elevation (references semantic card tokens) */
+  /* Surface elevation (references semantic 4-tier tokens) */
   --surface-0:          var(--background);
-  --surface-1:          var(--card-from-bg);
-  --surface-2:          color-mix(in srgb, var(--card-from-bg) 80%, var(--background));
-  --surface-border:     var(--card-border);
+  --surface-border:     var(--border-subtle, var(--card-border));
   --surface-shadow-sm:  0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
   --surface-shadow-md:  0 4px 12px rgba(0,0,0,0.08), 0 2px 4px rgba(0,0,0,0.04);
   --surface-shadow-lg:  0 8px 24px rgba(0,0,0,0.12), 0 4px 8px rgba(0,0,0,0.06);

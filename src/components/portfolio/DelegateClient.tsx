@@ -1,228 +1,263 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { delaySeconds, stagger, transition as t } from '@/design-system';
-import { usePathname } from 'next/navigation';
+import React, { useState } from 'react';
 import Navigation from '@/components/Navigation';
-import { useLanguage } from '@/context/LanguageContext';
 import CaseStudyHero from './CaseStudyHero';
 import CaseStudySection from './CaseStudySection';
 import CaseStudyProgress from './CaseStudyProgress';
-import MaterialSymbol from '@/components/ui/MaterialSymbol';
+import { Button, Icon } from '@/design-system';
+import { useLanguage } from '@/context/LanguageContext';
+
+type AutonomyTier = 'suggest' | 'stage' | 'autopilot';
+
+const TIER_SPECS: Record<
+  AutonomyTier,
+  {
+    badge: string;
+    confidenceFloor: string;
+    agentBehavior: string;
+    humanControl: string;
+    auditSample: string;
+  }
+> = {
+  suggest: {
+    badge: 'Tier 1 · Read-Only Synthesis',
+    confidenceFloor: '≥ 60% Model Confidence',
+    agentBehavior:
+      'Scans sprint threads, pull requests, and Figma comments to surface blockers with inline source links. Mutates zero external state.',
+    humanControl: 'User chooses whether to promote any insight into a task or ignore it.',
+    auditSample: '[09:14:02] Synthesized 3 design review bottlenecks from #ds-v3 (4 citations attached).',
+  },
+  stage: {
+    badge: 'Tier 2 · Staged Human Gate (Recommended Default)',
+    confidenceFloor: '≥ 82% Model Confidence',
+    agentBehavior:
+      'Drafts follow-up nudges, Jira ticket updates, and meeting agendas inside a side-by-side preview drawer—awaiting 1-tap human approval.',
+    humanControl: 'Edit payload inline, approve single actions, or reject with reason to tune future runs.',
+    auditSample: '[09:14:19] Staged Slack reminder to @mia-chen with diff preview · Waiting for human sign-off.',
+  },
+  autopilot: {
+    badge: 'Tier 3 · Bounded Autopilot + 30s Undo',
+    confidenceFloor: '≥ 94% Confidence + Whitelisted Scope',
+    agentBehavior:
+      'Executes routine low-risk hygiene (tagging, status sync, digest posting) within strict policy guardrails and displays a 30-second Undo banner.',
+    humanControl: 'Instant 1-click Rollback, global Pause Agent kill-switch, and immutable trace log.',
+    auditSample: '[09:15:00] Auto-archived 6 resolved review threads · Reversible until 09:15:30.',
+  },
+};
 
 export default function DelegateClient() {
-        const { locale } = useLanguage();
-        const getLocalizedContent = () => {
-        const content = {
-            en: {
-                title: "Delegate",
-                subtitle: "Designing trust, transparency, and control for agentic AI workflows",
-                intro: "AI agents can now autonomously complete multi-step tasks — but the UX for delegating to and monitoring these agents barely exists. Users either over-trust (and get burned) or under-trust (and micromanage). Delegate is a conceptual UX framework for the space in between.",
-                projectType: "Project Type",
-                projectTypeValues: "Case Study",
-                tools: "Tools",
-                toolsValue: "Figma, FigJam, Claude, ChatGPT, Maze",
-                roles: "Roles",
-                rolesValue: "Lead UX Designer & Product Strategist",
-            },
-            fi: {
-                title: "Delegate",
-                subtitle: "Designing trust, transparency, and control for agentic AI workflows",
-                intro: "AI agents can now autonomously complete multi-step tasks — but the UX for delegating to and monitoring these agents barely exists. Users either over-trust (and get burned) or under-trust (and micromanage). Delegate is a conceptual UX framework for the space in between.",
-                projectType: "Project Type",
-                projectTypeValues: "Case Study",
-                tools: "Tools",
-                toolsValue: "Figma, FigJam, Claude, ChatGPT, Maze",
-                roles: "Roles",
-                rolesValue: "Lead UX Designer & Product Strategist",
-            }
-        };
-        return content[locale as keyof typeof content] || content.en;
-    };
+  const { locale } = useLanguage();
+  const [tier, setTier] = useState<AutonomyTier>('stage');
+  const [agentPaused, setAgentPaused] = useState(false);
 
-    const content = getLocalizedContent();
+  const copy = {
+    en: {
+      title: 'Delegate: Agentic AI Workflows',
+      subtitle: 'Designing calibrated trust, progressive autonomy, and human intervention for multi-step AI agents.',
+      intro:
+        'Autonomous AI agents can now execute multi-step workflows across tools—yet most agent interfaces force an all-or-nothing choice between blind trust and exhausting micromanagement. Delegate establishes an interaction architecture for calibrated human-in-the-loop control.',
+      meta: [
+        { label: 'Domain', value: 'Agentic AI UX & Governance', icon: 'smart_toy' },
+        { label: 'Role', value: 'Product Strategist & Lead UX', icon: 'groups' },
+        { label: 'Deliverable', value: 'Autonomy Framework & Simulator', icon: 'architecture' },
+        { label: 'Core Principle', value: 'Reversible Autonomy by Default', icon: 'verified' },
+      ],
+      s1: 'The Trust Calibration Problem',
+      s2: 'Interactive Autonomy Dial Simulator',
+      s3: 'Five Laws of Agentic UX',
+    },
+    fi: {
+      title: 'Delegate: Agentti-tekoälyn työnkulut',
+      subtitle: 'Kalibroidun luottamuksen, asteittaisen autonomian ja ihmisen ohjauksen muotoilu monivaiheisille tekoälyagenteille.',
+      intro:
+        'Tekoälyagentit pystyvät suorittamaan monivaiheisia tehtäviä itsenäisesti, mutta useimmat käyttöliittymät pakottavat valitsemaan sokean luottamuksen ja mikromanageerauksen välillä. Delegate määrittelee selkeän mallin ihmisen ja agentin yhteistyölle.',
+      meta: [
+        { label: 'Toimiala', value: 'Agentti-UX & Hallintamallit', icon: 'smart_toy' },
+        { label: 'Rooli', value: 'Tuotestrategi & Pääsuunnittelija', icon: 'groups' },
+        { label: 'Lopputulos', value: 'Autonomiamalli & Simulaattori', icon: 'architecture' },
+        { label: 'Periaate', value: 'Peruutettavuus oletuksena', icon: 'verified' },
+      ],
+      s1: 'Luottamuksen kalibrointiongelma',
+      s2: 'Interaktiivinen autonomiatason simulaattori',
+      s3: 'Agentti-UX:n viisi peruslakia',
+    },
+    ar: {
+      title: 'Delegate: تصميم الثقة في تدفقات الوكلاء الأذكياء',
+      subtitle: 'هندسة مستويات الاستقلالية التدريجية والشفافية وأدوات التدخل البشري الفوري للوكلاء متعددي الخطوات.',
+      intro:
+        'تستطيع وكلاء الذكاء الاصطناعي اليوم تنفيذ مهام متسلسلة عبر عدة أدوات، لكن معظم الواجهات تفرض خياراً ثنائياً بين الثقة العمياء أو الرقابة المرهقة. يقدم Delegate إطاراً تفاعلياً يوازن بين السرعة والتحكم البشري.',
+      meta: [
+        { label: 'المجال', value: 'تجربة وحوكمة الوكلاء الأذكياء', icon: 'smart_toy' },
+        { label: 'الدور', value: 'استراتيجي منتج وقائد تصميم', icon: 'groups' },
+        { label: 'المخرجات', value: 'إطار الاستقلالية ومحاكي حي', icon: 'architecture' },
+        { label: 'المبدأ الأساسي', value: 'قابلية التراجع افتراضياً', icon: 'verified' },
+      ],
+      s1: 'معضلة معايرة الثقة مع الوكلاء',
+      s2: 'محاكي مستويات الاستقلالية التفاعلي',
+      s3: 'القوانين الخمسة لتجربة الوكلاء الأذكياء',
+    },
+  }[locale as 'en' | 'fi' | 'ar'] ?? {
+    title: 'Delegate',
+    subtitle: '',
+    intro: '',
+    meta: [],
+    s1: 'Problem',
+    s2: 'Simulator',
+    s3: 'Principles',
+  };
 
-    const processSteps = [
-        {
-            phase: "1. Research",
-            desc: "Audit of existing agent interfaces: ChatGPT, Copilot, Devin, AutoGPT, Replit Agent. What builds trust? What breaks it?",
-            icon: "search"
-        },
-        {
-            phase: "2. Define",
-            desc: "Mapping the 4 core UX challenges.",
-            icon: "notes",
-            features: [
-                "Transparency: what is the agent doing right now?",
-                "Control: how does the user pause, redirect, or stop?",
-                "Error recovery: agent failed — what does the user see?",
-                "Trust calibration: how does confidence get communicated?"
-            ]
-        },
-        {
-            phase: "3. Design",
-            desc: "Key screens and interaction patterns.",
-            icon: "design_services",
-            features: [
-                "Task delegation flow",
-                "Live progress feed with plain-language step summaries",
-                "Intervention panel (pause / redirect / abort)",
-                "Error state with explanation and suggested next action",
-                "Audit trail — full log of what the agent did and why"
-            ]
-        },
-        {
-            phase: "4. Prototype",
-            desc: "Interactive Figma prototype.",
-            icon: "smart_display"
-        },
-        {
-            phase: "5. Principles",
-            desc: "5 design principles for agentic UX distilled from the process.",
-            icon: "checklist"
-        }
-    ];
+  const laws = [
+    {
+      title: '1. Intent Preview Before Mutation',
+      desc: 'Any external write action (sending messages, modifying records, merging changes) must expose a human-readable diff before execution unless explicitly promoted to bounded autopilot.',
+    },
+    {
+      title: '2. Plain-Language Live Telemetry',
+      desc: 'Replace cryptic spinner loops with structured step logs showing what the agent read, what it ruled out, and why.',
+    },
+    {
+      title: '3. Scoped Pause & Redirect (Never Just "Cancel")',
+      desc: 'Let users pause an agent mid-run, inject a clarifying constraint, and resume without losing completed research steps.',
+    },
+    {
+      title: '4. Honest Uncertainty Escalation',
+      desc: 'When confidence drops below threshold, the agent must proactively downgrade itself from Autopilot to Stage Mode and ask a targeted question.',
+    },
+    {
+      title: '5. Immutable Post-Run Audit & One-Click Undo',
+      desc: 'Every autonomous action carries a time-stamped receipt, source citations, and a deterministic rollback window.',
+    },
+  ];
 
-    const pathname = usePathname();
-    const [direction, setDirection] = useState(0);
+  const activeSpec = TIER_SPECS[tier];
 
-    useEffect(() => {
-        const ROUTES = [
-            '/portfolio/workflow',
-            '/portfolio/jobseeking',
-            '/portfolio/market-intelligence',
-            '/portfolio/accessibility',
-            '/portfolio/game-strategy',
-            '/portfolio/healthcare-prioritization',
-            '/portfolio/promptforge',
-            '/portfolio/intelligence-by-design',
-            '/portfolio/axiom',
-            '/portfolio/prompt-as-ux',
-            '/portfolio/delegate'
-        ];
-        const prevPath = sessionStorage.getItem('prevPath');
-        if (prevPath) {
-            const prevIdx = ROUTES.findIndex(r => pathname.includes(r.split('/').pop()!));
-            const currIdx = ROUTES.findIndex(r => prevPath.includes(r.split('/').pop()!));
-            setDirection(prevIdx > currIdx ? 1 : -1);
-        }
-        sessionStorage.setItem('prevPath', pathname);
-    }, [pathname]);
+  return (
+    <div className="min-h-screen bg-background text-foreground">
+      <CaseStudyProgress />
+      <Navigation />
 
-    const pageVariants = {
-        initial: (dir: number) => ({ opacity: 0, x: dir * 60, scale: 0.98 }),
-        animate: { opacity: 1, x: 0, scale: 1, transition: { ...t.enter, staggerChildren: stagger.slow } },
-        exit: (dir: number) => ({ opacity: 0, x: dir * -40, scale: 0.98, transition: t.snap })
-    };
+      <main className="pt-28 md:pt-36 pb-24 container mx-auto px-4 max-w-6xl">
+        <CaseStudyHero
+          title={copy.title}
+          subtitle={copy.subtitle}
+          image="/images/portfolio/five-cases/Delegate.jpg"
+          tags={['Agentic UX', 'Human-in-the-Loop', 'AI Governance']}
+          meta={copy.meta}
+        />
 
-    return (
-        <AnimatePresence mode="wait" custom={direction}>
-            <motion.div
-                key={pathname}
-                custom={direction}
-                initial="initial"
-                animate="animate"
-                exit="exit"
-                variants={pageVariants}
-                className="min-h-screen bg-[var(--background)] text-foreground transition-colors duration-300"
-            >
-                <Navigation />
-                <CaseStudyProgress />
-                <article className="pt-24 pb-16">
-                    <div className="max-w-6xl mx-auto px-6">
-                        <CaseStudyHero
-                            title={content.title}
-                            subtitle={content.subtitle}
-                            // TODO: Add image placeholder
-                            image="/images/portfolio/five-cases/Delegate.jpg"
-                            tags={["AI Agents", "UX", "Product Strategy"]}
-                            meta={[
-                                { label: content.projectType, value: content.projectTypeValues, icon: 'category' },
-                                { label: content.tools, value: content.toolsValue, icon: 'build' },
-                                { label: content.roles, value: content.rolesValue, icon: 'person' },
-                                { label: "Status", value: "In Progress", icon: 'clock' },
-                            ]}
-                            actions={[
-                                {
-                                    label: 'View Prototype',
-                                    icon: 'smart_display',
-                                    variant: 'prototype',
-                                    onClick: () => document.getElementById('prototype-embed')?.scrollIntoView({ behavior: 'smooth' }),
-                                }
-                            ]}
-                        />
+        <CaseStudySection title={copy.s1} number={1} icon="psychology">
+          <div className="surface-panel rounded-3xl p-6 sm:p-8 space-y-6">
+            <p className="text-base sm:text-lg text-[var(--muted-foreground)] leading-relaxed">
+              {copy.intro}
+            </p>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              {[
+                { metric: 'Over-Trust Trap', detail: 'Opaque "magic" buttons hide hallucinations until an external stakeholder receives wrong data.' },
+                { metric: 'Under-Trust Trap', detail: 'Constant confirmation popups create approval fatigue, negating automation speed.' },
+                { metric: 'Calibrated Middle', detail: 'Progressive autonomy tiers tied to action reversibility and model confidence.' },
+              ].map((card) => (
+                <div key={card.metric} className="rounded-2xl surface-elevated p-5 space-y-2">
+                  <div className="font-bold text-sm text-[var(--primary)]">{card.metric}</div>
+                  <p className="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">
+                    {card.detail}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </CaseStudySection>
 
-                        <motion.div className="text-center mb-20" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ ...t.enterSlow, delay: delaySeconds.md }}>
-                            <p className="text-lg md:text-xl leading-relaxed max-w-3xl mx-auto text-foreground/80">
-                                {content.intro}
-                            </p>
-                        </motion.div>
+        {/* Interactive Autonomy Simulator */}
+        <CaseStudySection title={copy.s2} number={2} icon="smart_toy">
+          <div className="surface-panel rounded-3xl p-6 sm:p-8 space-y-6 border-[var(--border-strong)]" dir="ltr">
+            <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[var(--border-subtle)]">
+              <div className="flex flex-wrap gap-2">
+                {(
+                  [
+                    { id: 'suggest', label: '1 · Suggest Mode' },
+                    { id: 'stage', label: '2 · Stage & Approve' },
+                    { id: 'autopilot', label: '3 · Bounded Autopilot' },
+                  ] as const
+                ).map((tItem) => (
+                  <Button
+                    key={tItem.id}
+                    variant={tier === tItem.id ? 'primary' : 'tertiary'}
+                    size="sm"
+                    onClick={() => setTier(tItem.id)}
+                    className="rounded-xl border border-[var(--border-subtle)]"
+                  >
+                    {tItem.label}
+                  </Button>
+                ))}
+              </div>
 
-                        {/* Process */}
-                        <CaseStudySection title="Process"  accent="primary" number={1}>
-                            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                                {processSteps.map((item, index) => (
-                                    <div key={index} className="theme-card-flex p-6 rounded-2xl hover:border-primary/20 transition-all duration-300 hover:-translate-y-0.5">
-                                        
-                                        <h3 className="text-lg font-semibold text-primary mb-2">{item.phase}</h3>
-                                        <p className="opacity-70 text-sm leading-relaxed">{item.desc}</p>
+              <Button
+                variant={agentPaused ? 'primary' : 'secondary'}
+                size="sm"
+                onClick={() => setAgentPaused((p) => !p)}
+                leftIcon={<Icon name={agentPaused ? 'play_arrow' : 'stop'} size="xs" />}
+                className="rounded-xl"
+              >
+                {agentPaused ? 'Resume Agent Run' : 'Intervene / Pause Agent'}
+              </Button>
+            </div>
 
-                                        {item.features && (
-                                            <ul className="mt-4 pt-4 border-t border-current/[0.06] space-y-2 list-none">
-                                                {item.features.map((feature, i) => (
-                                                    <li key={i} className="text-xs opacity-80 flex items-start gap-2">
-                                                        <span className="text-accent mt-0.5">•</span>
-                                                        <span>{feature}</span>
-                                                    </li>
-                                                ))}
-                                            </ul>
-                                        )}
-                                    </div>
-                                ))}
-                            </div>
-                        </CaseStudySection>
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+              <div className="md:col-span-7 space-y-4">
+                <div className="flex items-center justify-between">
+                  <span className="editorial-kicker text-[10px]">{activeSpec.badge}</span>
+                  <span className="font-mono-tabular text-xs px-2.5 py-1 rounded-md bg-[var(--primary)]/12 text-[var(--primary)]">
+                    {activeSpec.confidenceFloor}
+                  </span>
+                </div>
+                <div className="rounded-2xl surface-elevated p-4 space-y-2">
+                  <div className="text-xs font-bold uppercase tracking-wider text-[var(--muted-foreground)]">
+                    Agent Runtime Behavior
+                  </div>
+                  <p className="text-sm leading-relaxed">{activeSpec.agentBehavior}</p>
+                </div>
+                <div className="rounded-2xl surface-elevated p-4 space-y-2">
+                  <div className="text-xs font-bold uppercase tracking-wider text-[var(--muted-foreground)]">
+                    Human Control Contract
+                  </div>
+                  <p className="text-sm leading-relaxed">{activeSpec.humanControl}</p>
+                </div>
+              </div>
 
-                        {/* Key Insights */}
-                        <CaseStudySection title="Key Insights"  accent="primary" number={2}>
-                            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                                {[
-                                    "Users don't need to see every step — they need to know they can take control at any moment.",
-                                    "Trust in AI agents is built through transparency, not capability.",
-                                    "Error states are the most important screens to design — they define whether a user will ever delegate again."
-                                ].map((insight, index) => (
-                                    <motion.div key={index} className="theme-card-flex p-8 rounded-2xl flex flex-col items-center justify-center text-center relative overflow-hidden group">
-                                        <MaterialSymbol className="text-4xl text-[var(--primary)]/10 absolute -top-2 -end-2 transform group-hover:scale-110 transition-transform duration-500">format_quote</MaterialSymbol>
-                                        <p className="text-lg font-medium text-primary italic relative z-10">&quot;{insight}&quot;</p>
-                                    </motion.div>
-                                ))}
-                            </div>
-                        </CaseStudySection>
+              <div className="md:col-span-5 rounded-2xl bg-[var(--surface-2)] border border-[var(--border-subtle)] p-5 space-y-3">
+                <div className="flex items-center justify-between text-xs font-mono-tabular">
+                  <span className="inline-flex items-center gap-2 font-semibold">
+                    <span
+                      className={`h-2 w-2 rounded-full ${
+                        agentPaused ? 'bg-[var(--color-warning)]' : 'bg-[var(--color-success)] animate-pulse'
+                      }`}
+                    />
+                    {agentPaused ? 'PAUSED BY USER' : 'AGENT ACTIVE'}
+                  </span>
+                  <span className="text-[var(--muted-foreground)]">Audit Trail</span>
+                </div>
+                <pre className="font-mono-tabular text-xs text-[var(--foreground)]/90 whitespace-pre-wrap leading-relaxed p-3 rounded-xl bg-[var(--surface-1)] border border-[var(--border-subtle)]">
+                  {agentPaused
+                    ? '[INTERVENTION] Execution paused safely at step 2/3. State preserved — awaiting user constraint update.'
+                    : activeSpec.auditSample}
+                </pre>
+              </div>
+            </div>
+          </div>
+        </CaseStudySection>
 
-                        {/* Prototype Section Placeholder */}
-                        {/* TODO: Embed Figma prototype */}
-                        <CaseStudySection title="Interactive Prototype"  accent="primary" number={3} id="prototype-embed">
-                            <div className="w-full h-[600px] rounded-2xl border-2 border-dashed border-ds-gray-500/30 flex flex-col items-center justify-center bg-black/5">
-                                <MaterialSymbol className="text-6xl text-ds-gray-400 mb-4">design_services</MaterialSymbol>
-                                <p className="text-lg text-primary font-medium">Figma Prototype Placeholder</p>
-                                <p className="text-sm opacity-60 mt-2">Replace with actual Figma embed iframe</p>
-                            </div>
-                        </CaseStudySection>
-
-                        {/* Outcome */}
-                        <CaseStudySection title="Outcome"  accent="primary" number={4}>
-                            <div className="theme-card-flex p-8 rounded-2xl">
-                                <div className="flex items-center gap-4 mb-4">
-                                    
-                                    <h3 className="text-2xl font-bold text-primary">Result</h3>
-                                </div>
-                                <p className="text-lg opacity-80 leading-relaxed max-w-4xl">Conceptual UX framework and prototype for an agentic task interface. 5 reusable design principles for teams building with AI agents. Positioned as a thought leadership piece in the AI design space.</p>
-                            </div>
-                        </CaseStudySection>
-
-                    </div>
-                </article>
-            </motion.div>
-        </AnimatePresence>
-    );
+        <CaseStudySection title={copy.s3} number={3} icon="verified">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {laws.map((law) => (
+              <div key={law.title} className="surface-panel rounded-2xl p-6 space-y-2">
+                <h3 className="font-bold text-base text-[var(--foreground)]">{law.title}</h3>
+                <p className="text-sm text-[var(--muted-foreground)] leading-relaxed">{law.desc}</p>
+              </div>
+            ))}
+          </div>
+        </CaseStudySection>
+      </main>
+    </div>
+  );
 }

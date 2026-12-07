@@ -5,3 +5,5 @@ export { MobileIntroScreen } from './MobileIntroScreen';
 export type { MobileIntroConfig, IntroAITip, IntroFeature } from './MobileIntroScreen';
 export { iosTheme, androidTheme } from './themes';
 export type { MobileTheme } from './themes';
+export { PlatformBottomNav } from './PlatformBottomNav';
+export type { PlatformTabEntry } from './PlatformBottomNav';

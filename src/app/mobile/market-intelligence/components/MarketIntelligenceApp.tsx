@@ -3,9 +3,9 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { motion, AnimatePresence, useMotionValue, useTransform, animate } from 'framer-motion';
 import { delaySeconds, durationSeconds, easing, motionDistance, stagger as motionStagger, transition as motionTransition } from '@/design-system';
-import { MobileIntroScreen, type MobileIntroConfig, iosTheme, androidTheme, getTabDirection, getTabTransitionVariants, headerSubVariants, headerTitleVariants } from '../../shared';
+import { MobileIntroScreen, PlatformBottomNav, type MobileIntroConfig, iosTheme, androidTheme, getTabDirection, getTabTransitionVariants, headerSubVariants, headerTitleVariants } from '../../shared';
+import { REPLAY_MOBILE_INTRO_EVENT } from '../../AluxDeviceStudio';
 import MaterialSymbol from '@/components/ui/MaterialSymbol';
-import { resolveFontAwesomeName } from '@/components/ui/Icon';
 
 const MARKET_INTELLIGENCE_INTRO: MobileIntroConfig = {
     appName: 'Market Intelligence',
@@ -212,6 +212,17 @@ export function MarketIntelligenceApp({ os: initialOs }: { os: 'ios' | 'android'
         alerts: { sub: 'Real-Time', title: 'Alerts' },
         profile: { sub: 'Settings', title: 'My Space' },
     };
+
+    useEffect(() => {
+        const onReplay = () => {
+            try {
+                sessionStorage.removeItem('alux_intro_seen_market_intelligence');
+            } catch {}
+            setShowIntro(true);
+        };
+        window.addEventListener(REPLAY_MOBILE_INTRO_EVENT, onReplay);
+        return () => window.removeEventListener(REPLAY_MOBILE_INTRO_EVENT, onReplay);
+    }, []);
 
     return (
         <div className={`flex flex-col h-full w-full relative ${bgClass} transition-colors duration-500 font-sans theme-${theme}`}>
@@ -1068,9 +1079,6 @@ function ProfileView({ os, theme, setTheme }: { os: string, theme: string, setTh
 // NAVIGATION
 // ═══════════════════════════════════════════════════════════
 function BottomNav({ activeTab, setActiveTab, os, theme }: { activeTab: string, setActiveTab: (t: TabType) => void, os: string, theme: string }) {
-    const ui = getMIStyles(os, theme);
-    const navClass = ui.nav;
-
     const tabs: { key: TabType, icon: string, label: string }[] = [
         { key: 'dashboard', icon: 'space_dashboard', label: 'Home' },
         { key: 'markets', icon: 'candlestick_chart', label: 'Markets' },
@@ -1080,51 +1088,13 @@ function BottomNav({ activeTab, setActiveTab, os, theme }: { activeTab: string, 
     ];
 
     return (
-        <nav className={`absolute bottom-0 w-full flex justify-around items-center px-1 z-40 transition-all duration-300 ${navClass}`}>
-            {tabs.map(t => (
-                <NavBtn key={t.key} icon={t.icon} label={t.label} active={activeTab === t.key} onClick={() => setActiveTab(t.key)} os={os} theme={theme} />
-            ))}
-        </nav>
-    );
-}
-
-function NavBtn({ icon, label, active, onClick, os, theme }: { icon: string, label: string, active: boolean, onClick: () => void, os: string, theme: string }) {
-    const isIOS = os === 'ios';
-    const isLight = theme === 'light';
-    const isColorful = theme === 'colorful';
-    if (isIOS) {
-        const activeColor = isColorful ? 'text-primary' : 'text-primary-500';
-        return (
-            <motion.button onClick={onClick} className="flex flex-col items-center justify-center w-14 h-full pt-1" whileTap={{ scale: 0.78 }} transition={{ type: 'spring', stiffness: 500, damping: 25 }}>
-                <motion.span
-                    animate={{ scale: active ? 1.25 : 1, y: active ? -2 : 0 }}
-                    transition={{ type: 'spring', stiffness: 400, damping: 20 }}
-                    className={`icon-glyph fa-duotone fa-thin fa-${resolveFontAwesomeName(icon)} text-[26px] mb-0.5 transition-colors duration-200 ${active ? `${activeColor} fa-swap-opacity` : (isLight ? 'text-ds-gray-400' : 'text-ds-gray-400')}`}
-                    aria-hidden="true"
-                />
-                <motion.span animate={{ opacity: active ? 1 : 0.6 }} className={`text-[10px] font-medium transition-colors duration-200 ${active ? activeColor : (isLight ? 'text-ds-gray-400' : 'text-ds-gray-400')}`}>{label}</motion.span>
-            </motion.button>
-        );
-    }
-    const iconColor = active ? (isLight ? 'text-primary-900' : isColorful ? 'text-accent' : 'text-primary-200') : (isLight ? 'text-ds-gray-600' : 'text-ds-gray-300');
-    return (
-        <motion.button onClick={onClick} className="flex flex-col items-center justify-center w-16 h-full relative pt-2" whileTap={{ scale: 0.82 }} transition={{ type: 'spring', stiffness: 500, damping: 25 }}>
-            <div className="relative w-16 h-8 rounded-full flex items-center justify-center">
-                {active && (
-                    <motion.div
-                        layoutId="mi-nav-pill"
-                        className={`absolute inset-0 rounded-full ${getMIStyles(os, theme).navPill}`}
-                        transition={{ type: 'spring', stiffness: 350, damping: 24, mass: 0.8 }}
-                    />
-                )}
-                <motion.span
-                    animate={{ scale: active ? 1.2 : 1 }}
-                    transition={{ type: 'spring', stiffness: 400, damping: 20 }}
-                    className={`relative icon-glyph fa-duotone fa-thin fa-${resolveFontAwesomeName(icon)} text-[22px] transition-colors duration-200 ${iconColor} ${active ? 'fa-swap-opacity' : ''}`}
-                    aria-hidden="true"
-                />
-            </div>
-            <motion.span animate={{ opacity: active ? 1 : 0.6 }} className={`text-[11px] mt-0.5 font-medium transition-colors duration-200 ${iconColor}`}>{label}</motion.span>
-        </motion.button>
+        <PlatformBottomNav
+            platform={os === 'ios' ? 'ios' : 'android'}
+            themeMode={toMIThemeMode(theme)}
+            tabs={tabs}
+            activeTab={activeTab as TabType}
+            onSelect={setActiveTab}
+            layoutNamespace="market-intelligence"
+        />
     );
 }

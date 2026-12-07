@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { durationSeconds, delaySeconds, stagger, transition as t, getButtonClassName } from '@/design-system';
+import { durationSeconds, delaySeconds, stagger, transition as t } from '@/design-system';
 import { usePathname } from 'next/navigation';
 import Image from 'next/image';
 import { useTheme } from '@/context/ThemeContext';
@@ -11,6 +11,7 @@ import Navigation from '@/components/Navigation';
 import CaseStudyHero from './CaseStudyHero';
 import CaseStudySection, { CaseStudyItem } from './CaseStudySection';
 import CaseStudyProgress from './CaseStudyProgress';
+import InteractivePrototypeStage from './InteractivePrototypeStage';
 import Icon from '@/components/ui/Icon';
 
 export default function JobSeekingClient() {
@@ -637,62 +638,39 @@ export default function JobSeekingClient() {
               </div>
             </CaseStudySection>
 
-            {/* Live Prototypes */}
+            {/* Live Prototypes — Inline Interactive Studio Stage */}
             <CaseStudySection title={content.livePrototypes} icon="devices" accent="primary" number={8} id="live-prototypes">
-              <p className="text-opacity-80 mb-8 max-w-2xl">{content.livePrototypesIntro}</p>
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                {[
+              <InteractivePrototypeStage
+                subtitle={content.livePrototypesIntro}
+                variants={[
                   {
-                    title: content.iosPrototype,
-                    description: content.iosPrototypeDesc,
-                    href: "/mobile/jobseeking/ios",
-                    icon: (<Icon name="ios" size="lg" variant="outline" />),
-                    badge: 'iOS 26',
-                    gradient: "from-[var(--primary)]/8 to-[var(--primary)]/5",
-                    borderColor: "border-[var(--primary)]/25 hover:border-[var(--primary)]/50",
-                    iconBg: "bg-[var(--primary)]/10 text-[var(--primary)]",
-                    badgeClass: "bg-[var(--primary)]/10 text-[var(--primary)] border border-[var(--primary)]/30",
-                    buttonVariant: 'cosmic' as const,
+                    id: 'jobs-ios',
+                    label: content.iosPrototype,
+                    badge: 'iOS 26 Liquid Glass',
+                    href: '/mobile/jobseeking/ios',
+                    embedUrl: '/mobile/jobseeking/ios?embed=1',
+                    kind: 'ios',
+                    highlights: [
+                      'Explainable "Why 94% Match" breakdown across skills, commute & shift fit',
+                      '1-tap Smart Apply drawer with editable AI-tailored cover note',
+                      'Conversational AI Career Coach for CV critique & mock interviews',
+                    ],
                   },
                   {
-                    title: content.androidPrototype,
-                    description: content.androidPrototypeDesc,
-                    href: "/mobile/jobseeking/android",
-                    icon: (<Icon name="android" size="lg" variant="outline" />),
-                    badge: 'Android 16',
-                    gradient: "from-[var(--primary)]/8 to-[var(--primary)]/5",
-                    borderColor: "border-[var(--primary)]/25 hover:border-[var(--primary)]/50",
-                    iconBg: "bg-[var(--primary)]/10 text-[var(--primary)]",
-                    badgeClass: "bg-[var(--primary)]/10 text-[var(--primary)] border border-[var(--primary)]/30",
-                    buttonVariant: 'cosmic' as const,
+                    id: 'jobs-android',
+                    label: content.androidPrototype,
+                    badge: 'Android 16 M3 Expressive',
+                    href: '/mobile/jobseeking/android',
+                    embedUrl: '/mobile/jobseeking/android?embed=1',
+                    kind: 'android',
+                    highlights: [
+                      'Material 3 Expressive filter chips & tonal match cards',
+                      'Living digital CV readiness score & weekly availability matrix',
+                      'Compare side-by-side with iOS 26 using the studio toggle above',
+                    ],
                   },
-                ].map((proto, index) => (
-                  <motion.a
-                    key={index}
-                    href={proto.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={`group theme-card-flex p-6 hover:bg-theme/70 transition-all duration-300 border ${proto.borderColor} bg-gradient-to-br ${proto.gradient} flex flex-col`}
-                    initial={{ opacity: 0, y: 14 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: index * 0.15 }}
-                    whileHover={{ y: -2 }}
-                  >
-                    <div className="flex items-start justify-between mb-3">
-                      <div className={`h-10 w-10 flex items-center justify-center rounded-2xl ${proto.iconBg}`}>
-                        {proto.icon}
-                      </div>
-                      <span className={`text-[11px] font-bold px-2.5 py-1 rounded-lg ${proto.badgeClass}`}>{proto.badge}</span>
-                    </div>
-                    <h3 className="text-lg font-semibold text-primary mb-2">{proto.title}</h3>
-                    <p className="text-opacity-80 text-sm mb-6 flex-grow">{proto.description}</p>
-                    <span className={getButtonClassName({ variant: proto.buttonVariant, size: 'sm', className: 'pointer-events-none self-start gap-2' })}>
-                      <span>{content.openPrototype}</span>
-                      <Icon name="open_in_new" size="sm" variant="outline" className="group-hover:translate-x-0.5 transition-transform" />
-                    </span>
-                  </motion.a>
-                ))}
-              </div>
+                ]}
+              />
             </CaseStudySection>
           </div>
         </main>
