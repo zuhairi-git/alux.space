@@ -3,6 +3,7 @@
 @import "../design-system/tokens.css";
 @import "../design-system/typography.css";
 @import "../design-system/projects.css";
+@import "../design-system/worlds/index.css";
 
 @keyframes alux-brand-loader-breathe {
   0%, 100% { opacity: 1; transform: scale(1); }

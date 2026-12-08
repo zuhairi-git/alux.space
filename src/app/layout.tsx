@@ -1,6 +1,20 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import { Plus_Jakarta_Sans, Inter, JetBrains_Mono, IBM_Plex_Sans_Arabic } from "next/font/google";
+import {
+  Plus_Jakarta_Sans,
+  Inter,
+  JetBrains_Mono,
+  IBM_Plex_Sans_Arabic,
+  Bangers,
+  Rubik,
+  Space_Mono,
+  Lalezar,
+  Oxanium,
+  Titillium_Web,
+  Reem_Kufi,
+  Space_Grotesk,
+  IBM_Plex_Mono,
+} from "next/font/google";
 import "./globals.css";
 import "./no-glow.css";
 import { ThemeProvider } from "@/context/ThemeContext";
@@ -15,6 +29,9 @@ import SkipLinks from "@/components/ui/SkipLinks";
 import { i18n, getLocaleConfig } from '../i18n';
 import { AnalyticsProvider } from "../../seo/AnalyticsProvider";
 import SmoothMotionProvider from "@/components/SmoothMotionProvider";
+import WorldAtmosphere from "@/components/worlds/WorldAtmosphere";
+import WorldLayer from "@/components/worlds/WorldLayer";
+import { worldBootstrapScript } from "@/worlds/bootstrap";
 import { structuredDataGenerator } from "../../seo/structured-data";
 
 // Self-hosted Font Awesome kit (Duotone Thin) — see public/fa-kit-60396e54cd-web
@@ -59,6 +76,24 @@ const monoFace = JetBrains_Mono({
   display: 'swap',
   preload: false,
 });
+
+// World faces (ALUX Worlds). None is preloaded: a face is only downloaded
+// when a world that uses it is active, previewed in the World Explorer, or
+// being prepared for a transition (src/worlds/assets.ts). The families are
+// assigned to roles in src/design-system/worlds/<world>.css.
+// next/font needs literal options at each call (no shared spread object).
+const bangers = Bangers({ display: 'swap', preload: false, weight: '400', subsets: ['latin'], variable: '--face-bangers' });
+const rubik = Rubik({ display: 'swap', preload: false, subsets: ['latin', 'arabic'], variable: '--face-rubik' });
+const spaceMono = Space_Mono({ display: 'swap', preload: false, weight: ['400', '700'], subsets: ['latin'], variable: '--face-space-mono' });
+const lalezar = Lalezar({ display: 'swap', preload: false, weight: '400', subsets: ['arabic'], variable: '--face-lalezar' });
+const oxanium = Oxanium({ display: 'swap', preload: false, subsets: ['latin'], variable: '--face-oxanium' });
+const titillium = Titillium_Web({ display: 'swap', preload: false, weight: ['400', '600', '700'], subsets: ['latin'], variable: '--face-titillium' });
+const reemKufi = Reem_Kufi({ display: 'swap', preload: false, subsets: ['arabic'], variable: '--face-reem-kufi' });
+const spaceGrotesk = Space_Grotesk({ display: 'swap', preload: false, subsets: ['latin'], variable: '--face-space-grotesk' });
+const plexMono = IBM_Plex_Mono({ display: 'swap', preload: false, weight: ['400', '500'], subsets: ['latin'], variable: '--face-plex-mono' });
+const worldFaceVariables = [bangers, rubik, spaceMono, lalezar, oxanium, titillium, reemKufi, spaceGrotesk, plexMono]
+  .map((face) => face.variable)
+  .join(' ');
 
 const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://alux.space';
 
@@ -147,6 +182,11 @@ export default function RootLayout({
         {/* Blocking script: resolve locale from the URL and set lang/dir BEFORE
             first paint, so RTL locales never flash left-to-right. */}
         <script dangerouslySetInnerHTML={{ __html: localeBootstrapScript }} />
+        {/* Blocking script: resolve the world and appearance (with the one-time
+            migration from the old `theme` key) and write them onto <html>
+            BEFORE first paint — no flash of the wrong world. See
+            src/worlds/bootstrap.ts. */}
+        <script dangerouslySetInnerHTML={{ __html: worldBootstrapScript() }} />
         {/* Blocking script: detect mobile + reduced-motion BEFORE first paint.
             Sets window.__ALUX_DISABLE_ANIM which SmoothMotionProvider reads
             via useSyncExternalStore — zero-gap, no flicker.
@@ -167,19 +207,21 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className={`${displayFace.variable} ${textFace.variable} ${arabicFace.variable} ${monoFace.variable}`}>
+      <body className={`${displayFace.variable} ${textFace.variable} ${arabicFace.variable} ${monoFace.variable} ${worldFaceVariables}`}>
         <ThemeProvider>
           <LanguageProvider>
             <AudioPlayerProvider>
               <AnalyticsProvider>
                 <SmoothMotionProvider>
                   <SkipLinks />
+                  <WorldAtmosphere />
                   {children}
                   <CommandMenu />
                   <GlobalMiniPlayer />
                   <BackToTop />
                   <TranslationBadge />
                   <Footer />
+                  <WorldLayer />
                 </SmoothMotionProvider>
               </AnalyticsProvider>
             </AudioPlayerProvider>

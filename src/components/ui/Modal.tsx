@@ -110,7 +110,7 @@ export default function Modal({
     >
       {/* Backdrop */}
       <div
-        className="absolute inset-0 bg-black/50 backdrop-blur-sm transition-opacity"
+        className="ds-backdrop absolute inset-0 bg-black/50 backdrop-blur-sm transition-opacity"
         onClick={onClose}
         aria-hidden="true"
       />
@@ -122,7 +122,7 @@ export default function Modal({
         aria-modal="true"
         aria-labelledby={titleId}
         className={[
-          'relative w-full',
+          'ds-dialog relative w-full',
           sizeClasses[size],
           'rounded-[var(--radius-2xl)] shadow-xl',
           'bg-[var(--background)] border border-[var(--card-border)]',

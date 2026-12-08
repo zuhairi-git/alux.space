@@ -76,7 +76,7 @@ export default function PromptGallery() {
           <div className="lg:col-span-4 flex flex-wrap lg:justify-end gap-2.5">
             <Link
               href={localizePath('/portfolio/promptforge', locale)}
-              className="inline-flex items-center gap-2 min-h-11 px-4 rounded-xl [background:var(--btn-primary-gradient)] text-[var(--text-on-primary)] type-ui-label font-semibold shadow-md hover:opacity-95 transition-opacity"
+              className="ds-btn ds-btn--primary inline-flex items-center gap-2 min-h-11 px-4 rounded-xl [background:var(--btn-primary-gradient)] text-[var(--text-on-primary)] type-ui-label font-semibold shadow-md hover:opacity-95 transition-opacity"
             >
               <Icon name="auto_awesome" size="xs" />
               <span>{t('promptsPage.studioCta')}</span>

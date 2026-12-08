@@ -78,7 +78,7 @@ export default function Tabs({ tabs, defaultTab, onChange, className = '' }: Tab
               onClick={() => handleSelect(tab.key)}
               onKeyDown={(e) => handleKeyDown(e, index)}
               className={[
-                'relative inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium',
+                'ds-tab relative inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium',
                 'transition-colors duration-200 cursor-pointer',
                 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--btn-primary-bg)] focus-visible:ring-offset-2 rounded-t-lg',
                 isActive

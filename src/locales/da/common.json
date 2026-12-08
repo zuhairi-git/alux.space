@@ -25,11 +25,17 @@
       "portfolio": "Cases",
       "writing": "Artikler",
       "navigation": "Sider og studier",
-      "actions": "Tema og sprog"
+      "actions": "Verdener, udseende og sprog"
     },
     "hintNavigate": "Naviger",
     "hintSelect": "Åbn",
-    "hintClose": "Esc"
+    "hintClose": "Esc",
+    "world": {
+      "travel": "Rejs til {{world}}",
+      "openExplorer": "Åbn verdensudforskeren",
+      "openExplorerSubtitle": "Forhåndsvis hver verden, før du rejser",
+      "appearanceTo": "Udseende: {{mode}}"
+    }
   },
   "audioDock": {
     "nowPlaying": "Afspilles nu",
@@ -308,5 +314,80 @@
     "nav": "Gå til navigationen",
     "footer": "Gå til sidefoden"
   },
-  "scrolledToTop": "Du er nu øverst på siden"
+  "scrolledToTop": "Du er nu øverst på siden",
+  "worlds": {
+    "label": "Verden",
+    "original": {
+      "name": "Original",
+      "tagline": "ALUX-identiteten",
+      "description": "Ren, redaktionel og præcis: studiets eget designsprog, i lyst eller mørkt.",
+      "caption": "Signatur"
+    },
+    "nebula": {
+      "name": "Stjernetåge",
+      "tagline": "Himmelsk atmosfære",
+      "description": "Det kosmiske nordlys: dyb nattehimmel, violet lys og et blødt, æterisk skær.",
+      "caption": "Kosmisk"
+    },
+    "multiverse": {
+      "name": "Multivers",
+      "tagline": "Blæk, raster og bevægelse",
+      "description": "Tegneserieenergi: optegnede felter, rastertryk, forskudte farver og animation på toere."
+    },
+    "hextech": {
+      "name": "Hextech",
+      "tagline": "Håndværk møder arkan ingeniørkunst",
+      "description": "Messing, safir og smaragd: graverede overflader, art deco-geometri og magisk lys."
+    },
+    "trisolaris": {
+      "name": "Trisolaris",
+      "tagline": "Fysik ved grænsen til det kendte",
+      "description": "Monokrome instrumenter, banemekanik og en levende trelegemesimulering, som du kan forstyrre.",
+      "eraStable": "Stabil æra",
+      "eraChaotic": "Kaotisk æra"
+    }
+  },
+  "appearance": {
+    "label": "Udseende",
+    "system": "System",
+    "light": "Lyst",
+    "dark": "Mørkt",
+    "toggleToLight": "Skift til lyst udseende",
+    "toggleToDark": "Skift til mørkt udseende",
+    "darkOnly": "{{world}} er kun designet til mørkt.",
+    "lightOnly": "{{world}} er kun designet til lyst.",
+    "unsupportedNote": "Dit valg af udseende gemmes og vender tilbage i verdener, der understøtter det."
+  },
+  "worldExplorer": {
+    "open": "Udforsk verdener",
+    "title": "Verdensudforsker",
+    "kicker": "ALUX-verdener",
+    "subtitle": "Én platform, flere virkeligheder. Vælg den verden, du vil opleve ALUX i.",
+    "current": "Du er her",
+    "enter": "Gå ind i {{world}}",
+    "preparing": "Forbereder {{world}}…",
+    "entered": "Nu i {{world}}",
+    "close": "Luk verdensudforskeren",
+    "worldsLabel": "Verdener",
+    "previewLabel": "Live-forhåndsvisning af {{world}}",
+    "previewHeadline": "Fra komplekse systemer til produkter, som folk stoler på",
+    "previewCta": "Udforsk arbejder",
+    "previewCard": "Casestudie",
+    "previewMeta": "Produktstrategi · Designsystemer",
+    "degraded": "Nogle detaljer i {{world}} indlæses stadig og vises snart.",
+    "currentWorld": "Nuværende verden: {{world}}",
+    "hint": "Forhåndsvis med piletasterne, rejs med Enter.",
+    "ambient": "Baggrundsbevægelse",
+    "ambientDescription": "Sæt de bevægelige baggrundseffekter på pause",
+    "inspiredBy": "Inspireret af {{title}}"
+  },
+  "loading": {
+    "page": "Indlæser siden",
+    "content": "Indlæser indhold",
+    "language": "Skifter til {{language}}",
+    "languageSlow": "{{language}} tager længere tid end forventet.",
+    "retry": "Prøv igen",
+    "dismiss": "Bliv på siden",
+    "world": "Forbereder {{world}}"
+  }
 }

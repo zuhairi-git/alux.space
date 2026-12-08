@@ -2,11 +2,11 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { usePathname, useRouter } from 'next/navigation';
 import { useLanguage } from '@/context/LanguageContext';
-import { useTheme } from '@/context/ThemeContext';
 import { useTranslations } from '@/hooks/useTranslations';
 import { getTranslation } from '@/utils/translations';
-import { i18n, getLocaleConfig } from '@/i18n';
+import { i18n, getLocaleConfig, localizePath } from '@/i18n';
 import Tooltip from './ui/Tooltip';
 import { LiveRegion } from './ui/LiveRegion';
 
@@ -20,7 +20,8 @@ import { LiveRegion } from './ui/LiveRegion';
  */
 export default function LanguageSwitcher() {
   const { locale, setLocale } = useLanguage();
-  const { theme } = useTheme();
+  const router = useRouter();
+  const pathname = usePathname();
   const { t } = useTranslations(locale);
   const [open, setOpen] = useState(false);
   const [announcement, setAnnouncement] = useState('');
@@ -85,15 +86,17 @@ export default function LanguageSwitcher() {
     itemRefs.current[next]?.focus();
   };
 
+  // Colours come from the active world's control tokens (engine.css), so
+  // this component has no per-theme branches.
   const triggerStyles =
-    theme === 'colorful'
-      ? 'bg-primary/20 text-accent hover:bg-primary/40 hover:text-foreground'
-      : theme === 'light'
-        ? 'bg-ds-gray-100 text-ds-gray-700 hover:bg-ds-gray-200 hover:text-ds-gray-900'
-        : 'bg-ds-gray-800 text-ds-gray-300 hover:bg-ds-gray-700 hover:text-white';
+    'bg-[var(--control-bg)] text-[var(--control-fg)] hover:bg-[var(--control-bg-hover)] hover:text-[var(--control-fg-hover)]';
+  const menuStyles = 'bg-[var(--menu-bg)] border-[var(--menu-border)]';
 
-  const menuStyles =
-    theme === 'light' ? 'bg-white border-ds-gray-200' : 'bg-ds-gray-900 border-ds-gray-700';
+  // Warm the destination page while the user is deciding, so the language
+  // veil is on screen for as short a time as possible.
+  const prefetch = (code: string) => {
+    if (code !== locale) router.prefetch(localizePath(pathname || '/', code));
+  };
 
   return (
     <>
@@ -136,7 +139,7 @@ export default function LanguageSwitcher() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -6, scale: 0.96 }}
               transition={{ duration: 0.15 }}
-              className={`absolute end-0 top-full mt-2 min-w-[10rem] overflow-hidden rounded-xl border shadow-lg z-50 ${menuStyles}`}
+              className={`ds-menu absolute end-0 top-full mt-2 min-w-[10rem] overflow-hidden rounded-xl border shadow-lg z-50 ${menuStyles}`}
             >
               {i18n.locales.map((code, index) => {
                 const config = getLocaleConfig(code);
@@ -154,15 +157,15 @@ export default function LanguageSwitcher() {
                     aria-checked={isActive}
                     lang={config.htmlLang}
                     onClick={() => choose(code)}
+                    onPointerEnter={() => prefetch(code)}
+                    onFocus={() => prefetch(code)}
                     onKeyDown={(event) => handleMenuKeyDown(event, index)}
                     className={`
                       flex w-full items-center justify-between gap-3 px-4 py-2.5 text-sm text-start transition-colors
                       focus:outline-none focus:bg-primary/10
                       ${isActive
                         ? 'font-semibold text-[var(--primary)] bg-primary/5'
-                        : theme === 'light'
-                          ? 'text-ds-gray-700 hover:bg-ds-gray-100'
-                          : 'text-ds-gray-300 hover:bg-ds-gray-800'
+                        : 'text-[var(--menu-item-fg)] hover:bg-[var(--menu-item-hover)]'
                       }
                     `}
                   >

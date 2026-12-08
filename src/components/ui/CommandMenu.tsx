@@ -4,7 +4,9 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useLanguage } from '@/context/LanguageContext';
-import { useTheme, type Theme } from '@/context/ThemeContext';
+import { useWorld } from '@/context/WorldContext';
+import { WORLDS } from '@/worlds/registry';
+import type { AppearancePreference } from '@/worlds/types';
 import { useTranslations } from '@/hooks/useTranslations';
 import { i18n, LOCALE_CONFIG, localizePath, type Locale } from '@/i18n';
 import Icon from '@/components/ui/Icon';
@@ -35,7 +37,7 @@ interface CommandItem {
 export default function CommandMenu() {
   const router = useRouter();
   const { locale, setLocale } = useLanguage();
-  const { theme, setTheme } = useTheme();
+  const { world, appearance, travelTo, setAppearance, openExplorer } = useWorld();
   const { t } = useTranslations(locale);
 
   const [open, setOpen] = useState(false);
@@ -186,23 +188,52 @@ export default function CommandMenu() {
       },
     ];
 
-    // Theme switchers
-    const themeOptions: { key: Theme; icon: string }[] = [
-      { key: 'colorful', icon: 'auto_awesome' },
-      { key: 'dark', icon: 'dark_mode' },
-      { key: 'light', icon: 'light_mode' },
-    ];
-    for (const opt of themeOptions) {
+    // World Explorer, worlds and appearance
+    list.push({
+      id: 'world-explorer',
+      group: 'actions',
+      title: t('command.world.openExplorer'),
+      subtitle: t('command.world.openExplorerSubtitle'),
+      icon: 'travel_explore',
+      badge: t('worlds.label'),
+      keywords: 'world explorer worlds theme switch universe dimension',
+      onSelect: () => {
+        closeMenu();
+        openExplorer(null);
+      },
+    });
+    for (const definition of WORLDS) {
+      const name = t(definition.nameKey);
       list.push({
-        id: `theme-${opt.key}`,
+        id: `world-${definition.id}`,
         group: 'actions',
-        title: `${t(`theme.${opt.key}`)}${theme === opt.key ? ' ✓' : ''}`,
-        subtitle: `Switch site appearance to ${opt.key} mode`,
-        icon: opt.icon,
-        badge: 'Theme',
-        keywords: `theme mode ${opt.key} light dark colorful cosmic`,
+        title: `${t('command.world.travel', { world: name })}${world === definition.id ? ' ✓' : ''}`,
+        subtitle: t(definition.taglineKey),
+        icon: definition.icon,
+        badge: t('worlds.label'),
+        keywords: `world theme ${definition.id} ${name} ${definition.id === 'nebula' ? 'cosmic colorful aurora' : ''}`,
         onSelect: () => {
-          setTheme(opt.key);
+          closeMenu();
+          void travelTo(definition.id);
+        },
+      });
+    }
+    const appearanceOptions: { key: AppearancePreference; icon: string }[] = [
+      { key: 'system', icon: 'contrast' },
+      { key: 'light', icon: 'light_mode' },
+      { key: 'dark', icon: 'dark_mode' },
+    ];
+    for (const opt of appearanceOptions) {
+      list.push({
+        id: `appearance-${opt.key}`,
+        group: 'actions',
+        title: `${t('command.world.appearanceTo', { mode: t(`appearance.${opt.key}`) })}${appearance === opt.key ? ' ✓' : ''}`,
+        subtitle: t('appearance.label'),
+        icon: opt.icon,
+        badge: t('appearance.label'),
+        keywords: `theme mode appearance ${opt.key} light dark system`,
+        onSelect: () => {
+          setAppearance(opt.key);
           closeMenu();
         },
       });
@@ -227,7 +258,7 @@ export default function CommandMenu() {
     }
 
     return list;
-  }, [closeMenu, locale, navigate, setLocale, setTheme, t, theme]);
+  }, [appearance, closeMenu, locale, navigate, openExplorer, setAppearance, setLocale, t, travelTo, world]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();

@@ -1,109 +1,35 @@
 'use client';
 
-import React, { createContext, useContext, useEffect, useState, useInsertionEffect } from 'react';
+/**
+ * Compatibility layer over the World Engine.
+ *
+ * Before ALUX Worlds the site had three flat themes (light / dark / colorful).
+ * They are now two axes — a world and an appearance — managed by
+ * src/context/WorldContext.tsx. This module keeps the old API working so
+ * existing consumers need no changes:
+ *
+ *   theme      the legacy class on <html>: Original light → 'light',
+ *              Original dark → 'dark', Nebula → 'colorful', and the new
+ *              worlds report their resolved appearance ('light' | 'dark').
+ *   setTheme   'colorful' travels to Nebula; 'light' / 'dark' set the
+ *              appearance (and return to Original if the current world does
+ *              not support it).
+ *
+ * New code should use `useWorld()` instead.
+ */
 
-export type Theme = 'light' | 'dark' | 'colorful';
+import React from 'react';
+import { WorldProvider, useLegacyThemeSetter, useWorld } from './WorldContext';
+import type { LegacyThemeClass } from '@/worlds/types';
 
-interface ThemeContextType {
-  theme: Theme;
-  setTheme: (theme: Theme) => void;
-}
-
-const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
-
-// This component is rendered on the server but executed only on the client
-// to avoid hydration mismatches
-function ThemeScript({ defaultTheme = 'colorful' }: { defaultTheme?: Theme }) {
-  // Use a client-only insertion effect to inject the script
-  useInsertionEffect(() => {
-    // Get theme from localStorage or use default
-    let theme;
-    try {
-      theme = localStorage.getItem('theme') as Theme || defaultTheme;
-    } catch {
-      theme = defaultTheme;
-    }
-    
-    // Apply theme class to document
-    document.documentElement.classList.remove('theme-light', 'theme-dark', 'theme-colorful');
-    document.documentElement.classList.add(`theme-${theme}`);
-    
-    // Make theme available globally
-    (window as Window & { __theme?: Theme }).__theme = theme;
-  }, []);
-  
-  // Return nothing from the component to avoid hydration mismatches
-  return null;
-}
+export type Theme = LegacyThemeClass;
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setTheme] = useState<Theme>('colorful');
-  const [mounted, setMounted] = useState(false);
-  
-  // Effect for initial client-side hydration
-  useEffect(() => {
-    setMounted(true);
-    let initialTheme;
-    try {
-      initialTheme = localStorage.getItem('theme') as Theme;
-    } catch {
-      initialTheme = null;
-    }
-    
-    if (initialTheme) {
-      setTheme(initialTheme);
-    }
-  }, []);
-
-  useEffect(() => {
-    if (!mounted) return;
-    
-    // Apply theme to document
-    const root = document.documentElement;
-    root.classList.remove('theme-light', 'theme-dark', 'theme-colorful');
-    root.classList.add(`theme-${theme}`);
-    
-    // Store theme preference in local storage
-    try {
-      localStorage.setItem('theme', theme);
-    } catch (e) {
-      console.error('Failed to save theme to localStorage:', e);
-    }
-    
-    // Update window.__theme for any code that needs to know the current theme
-    (window as Window & { __theme?: Theme }).__theme = theme;
-    
-    // Remove any existing timestamp parameters from the URL
-    if (window.location.search.includes('_ts=')) {
-      const url = new URL(window.location.href);
-      url.searchParams.delete('_ts');
-      
-      window.history.replaceState(
-        window.history.state,
-        document.title,
-        url.pathname + (url.search === '?' ? '' : url.search)
-      );
-    }
-  }, [theme, mounted]);
-
-  // Apply the default theme class for SSR
-  // This ensures the initial HTML includes the theme class
-  return (
-    <ThemeContext.Provider value={{ theme, setTheme }}>
-      <ThemeScript defaultTheme="colorful" />
-      {children}
-    </ThemeContext.Provider>
-  );
+  return <WorldProvider>{children}</WorldProvider>;
 }
 
-export function useTheme() {
-  const context = useContext(ThemeContext);
-  if (context === undefined) {
-    // During SSG, provide fallback values instead of throwing
-    if (typeof window === 'undefined') {
-      return { theme: 'colorful' as Theme, setTheme: () => {} };
-    }
-    throw new Error('useTheme must be used within a ThemeProvider');
-  }
-  return context;
+export function useTheme(): { theme: Theme; setTheme: (theme: Theme) => void } {
+  const { themeClass } = useWorld();
+  const setTheme = useLegacyThemeSetter();
+  return { theme: themeClass, setTheme };
 }

@@ -25,11 +25,17 @@
       "portfolio": "Casos de estudio",
       "writing": "Artículos",
       "navigation": "Páginas y estudios",
-      "actions": "Tema e idioma"
+      "actions": "Mundos, apariencia e idioma"
     },
     "hintNavigate": "Navegar",
     "hintSelect": "Abrir",
-    "hintClose": "Esc"
+    "hintClose": "Esc",
+    "world": {
+      "travel": "Viajar a {{world}}",
+      "openExplorer": "Abrir el explorador de mundos",
+      "openExplorerSubtitle": "Previsualiza cada mundo antes de viajar",
+      "appearanceTo": "Apariencia: {{mode}}"
+    }
   },
   "audioDock": {
     "nowPlaying": "En reproducción",
@@ -308,5 +314,80 @@
     "nav": "Saltar a la navegación",
     "footer": "Saltar al pie de página"
   },
-  "scrolledToTop": "Has vuelto al inicio de la página"
+  "scrolledToTop": "Has vuelto al inicio de la página",
+  "worlds": {
+    "label": "Mundo",
+    "original": {
+      "name": "Original",
+      "tagline": "La identidad ALUX",
+      "description": "Limpio, editorial y preciso: el lenguaje de diseño propio del estudio, en claro u oscuro.",
+      "caption": "Firma"
+    },
+    "nebula": {
+      "name": "Nebulosa",
+      "tagline": "Atmósfera celeste",
+      "description": "La aurora cósmica: cielos nocturnos profundos, luz violeta y un brillo suave y etéreo.",
+      "caption": "Cósmico"
+    },
+    "multiverse": {
+      "name": "Multiverso",
+      "tagline": "Tinta, trama y movimiento",
+      "description": "Energía de cómic: viñetas entintadas, trama de semitono, color desregistrado y animación a dos fotogramas."
+    },
+    "hextech": {
+      "name": "Hextech",
+      "tagline": "Artesanía e ingeniería arcana",
+      "description": "Latón, zafiro y esmeralda: superficies grabadas, geometría art déco y luz mágica."
+    },
+    "trisolaris": {
+      "name": "Trisolaris",
+      "tagline": "Física al borde de lo conocido",
+      "description": "Instrumentos monocromos, mecánica orbital y una simulación viva de tres cuerpos que puedes perturbar.",
+      "eraStable": "Era estable",
+      "eraChaotic": "Era caótica"
+    }
+  },
+  "appearance": {
+    "label": "Apariencia",
+    "system": "Sistema",
+    "light": "Claro",
+    "dark": "Oscuro",
+    "toggleToLight": "Cambiar a apariencia clara",
+    "toggleToDark": "Cambiar a apariencia oscura",
+    "darkOnly": "{{world}} está diseñado solo para oscuro.",
+    "lightOnly": "{{world}} está diseñado solo para claro.",
+    "unsupportedNote": "Tu preferencia de apariencia se conserva y vuelve en los mundos que la admiten."
+  },
+  "worldExplorer": {
+    "open": "Explorar mundos",
+    "title": "Explorador de mundos",
+    "kicker": "Mundos ALUX",
+    "subtitle": "Una plataforma, múltiples realidades. Elige el mundo en el que quieres vivir ALUX.",
+    "current": "Estás aquí",
+    "enter": "Entrar en {{world}}",
+    "preparing": "Preparando {{world}}…",
+    "entered": "Ahora en {{world}}",
+    "close": "Cerrar el explorador de mundos",
+    "worldsLabel": "Mundos",
+    "previewLabel": "Vista previa en vivo de {{world}}",
+    "previewHeadline": "Convertir sistemas complejos en productos en los que la gente confía",
+    "previewCta": "Ver trabajos",
+    "previewCard": "Caso de estudio",
+    "previewMeta": "Estrategia de producto · Sistemas de diseño",
+    "degraded": "Algunos detalles de {{world}} aún se están cargando y aparecerán en breve.",
+    "currentWorld": "Mundo actual: {{world}}",
+    "hint": "Usa las flechas para previsualizar y Enter para viajar.",
+    "ambient": "Movimiento ambiental",
+    "ambientDescription": "Pausar los efectos de fondo en movimiento",
+    "inspiredBy": "Inspirado en {{title}}"
+  },
+  "loading": {
+    "page": "Cargando la página",
+    "content": "Cargando contenido",
+    "language": "Cambiando a {{language}}",
+    "languageSlow": "{{language}} está tardando más de lo esperado.",
+    "retry": "Reintentar",
+    "dismiss": "Quedarme en esta página",
+    "world": "Preparando {{world}}"
+  }
 }

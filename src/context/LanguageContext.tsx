@@ -11,6 +11,7 @@ import {
   type Direction,
   type LocaleConfig,
 } from '../i18n';
+import { beginLanguageTransition, completeLanguageTransition } from '../worlds/transitions';
 
 type LanguageContextType = {
   locale: string;
@@ -68,6 +69,9 @@ export const LanguageProvider = ({ children, initialLocale }: LanguageProviderPr
     } catch {
       // Private browsing / storage disabled — the preference just isn't persisted.
     }
+
+    // The new locale's route has rendered: let the language veil lift.
+    void completeLanguageTransition(locale);
   }, [locale, config]);
 
   const setLocale = useMemo(() => {
@@ -85,8 +89,16 @@ export const LanguageProvider = ({ children, initialLocale }: LanguageProviderPr
       }
 
       // The URL is the source of truth, so navigating is what changes the
-      // language — there is no separate local state to keep in sync.
-      router.push(localizePath(pathname || '/', newLocale));
+      // language — there is no separate local state to keep in sync. The
+      // transition engine covers the swap (direction, fonts, translated copy)
+      // with the active world's language veil and lifts it once the new
+      // route has painted. Scroll position is kept: same page, new language.
+      const target = localizePath(pathname || '/', newLocale);
+      beginLanguageTransition(
+        newLocale,
+        () => router.push(target, { scroll: false }),
+        () => router.prefetch(target),
+      );
     };
   }, [locale, pathname, router]);
 

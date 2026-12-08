@@ -183,7 +183,7 @@ export default function ClientBlogPage() {
                 <div className="pt-4 border-t border-[var(--border-subtle)] flex flex-wrap items-center gap-3">
                   <Link
                     href={localizePath(`/blog/${leadPost.slug}`, locale)}
-                    className="inline-flex items-center gap-2 h-11 px-5 rounded-xl [background:var(--btn-primary-gradient)] text-[var(--text-on-primary)] type-ui-label font-semibold shadow-sm hover:opacity-95 transition-opacity"
+                    className="ds-btn ds-btn--primary inline-flex items-center gap-2 h-11 px-5 rounded-xl [background:var(--btn-primary-gradient)] text-[var(--text-on-primary)] type-ui-label font-semibold shadow-sm hover:opacity-95 transition-opacity"
                   >
                     <span>{t('blogPage.readArticle')}</span>
                     <Icon name="arrow_forward" size="xs" className="rtl-mirror" />

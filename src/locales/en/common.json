@@ -25,11 +25,17 @@
       "portfolio": "Portfolio Case Studies",
       "writing": "Articles",
       "navigation": "Pages & Studios",
-      "actions": "Theme & Language"
+      "actions": "Worlds, Appearance & Language"
     },
     "hintNavigate": "Navigate",
     "hintSelect": "Open",
-    "hintClose": "Esc"
+    "hintClose": "Esc",
+    "world": {
+      "travel": "Travel to {{world}}",
+      "openExplorer": "Open World Explorer",
+      "openExplorerSubtitle": "Preview every world before you travel",
+      "appearanceTo": "{{mode}} appearance"
+    }
   },
   "audioDock": {
     "nowPlaying": "Now Playing",
@@ -308,5 +314,80 @@
     "nav": "Skip to navigation",
     "footer": "Skip to footer"
   },
-  "scrolledToTop": "Scrolled to top of page"
+  "scrolledToTop": "Scrolled to top of page",
+  "worlds": {
+    "label": "World",
+    "original": {
+      "name": "Original",
+      "tagline": "The ALUX identity",
+      "description": "Clean, editorial and precise: the studio's own design language, in light or dark.",
+      "caption": "Signature"
+    },
+    "nebula": {
+      "name": "Nebula",
+      "tagline": "Celestial atmosphere",
+      "description": "The cosmic aurora: deep night skies, violet light and a soft, ethereal glow.",
+      "caption": "Cosmic"
+    },
+    "multiverse": {
+      "name": "Multiverse",
+      "tagline": "Ink, halftone and motion",
+      "description": "Comic-book energy: inked panels, halftone print, off-register colour and animation on twos."
+    },
+    "hextech": {
+      "name": "Hextech",
+      "tagline": "Craft meets arcane engineering",
+      "description": "Brass, sapphire and emerald: engraved surfaces, Art Deco geometry and magical light."
+    },
+    "trisolaris": {
+      "name": "Trisolaris",
+      "tagline": "Physics at the edge of the known",
+      "description": "Monochrome instruments, orbital mechanics and a live three-body simulation you can disturb.",
+      "eraStable": "Stable era",
+      "eraChaotic": "Chaotic era"
+    }
+  },
+  "appearance": {
+    "label": "Appearance",
+    "system": "System",
+    "light": "Light",
+    "dark": "Dark",
+    "toggleToLight": "Switch to light appearance",
+    "toggleToDark": "Switch to dark appearance",
+    "darkOnly": "{{world}} is designed for dark only.",
+    "lightOnly": "{{world}} is designed for light only.",
+    "unsupportedNote": "Your appearance preference is kept and returns in worlds that support it."
+  },
+  "worldExplorer": {
+    "open": "Explore worlds",
+    "title": "World Explorer",
+    "kicker": "ALUX Worlds",
+    "subtitle": "One platform, multiple realities. Choose the world you want to experience ALUX in.",
+    "current": "You are here",
+    "enter": "Enter {{world}}",
+    "preparing": "Preparing {{world}}…",
+    "entered": "Now in {{world}}",
+    "close": "Close World Explorer",
+    "worldsLabel": "Worlds",
+    "previewLabel": "Live preview of {{world}}",
+    "previewHeadline": "Turning complex systems into products people trust",
+    "previewCta": "Explore work",
+    "previewCard": "Case study",
+    "previewMeta": "Product strategy · Design systems",
+    "degraded": "Some {{world}} details are still loading and will appear shortly.",
+    "currentWorld": "Current world: {{world}}",
+    "hint": "Use the arrow keys to preview, Enter to travel.",
+    "ambient": "Ambient motion",
+    "ambientDescription": "Pause the moving background effects",
+    "inspiredBy": "Inspired by {{title}}"
+  },
+  "loading": {
+    "page": "Loading page",
+    "content": "Loading content",
+    "language": "Switching to {{language}}",
+    "languageSlow": "{{language}} is taking longer than expected.",
+    "retry": "Try again",
+    "dismiss": "Stay on this page",
+    "world": "Preparing {{world}}"
+  }
 }

@@ -1,70 +1,79 @@
 'use client';
 
-import React, { useState } from 'react';
-import { motion } from 'framer-motion';
-import { useTheme } from '@/context/ThemeContext';
-import type { Theme } from '@/context/ThemeContext';
+import React from 'react';
+import { useLanguage } from '@/context/LanguageContext';
+import { useWorld } from '@/context/WorldContext';
+import { useTranslations } from '@/hooks/useTranslations';
 import Tooltip from './ui/Tooltip';
-import { LiveRegion } from './ui/LiveRegion';
 import Icon from '@/components/ui/Icon';
 
+const preloadExplorer = () => {
+  void import('./worlds/WorldExplorer');
+};
+
+/**
+ * World & appearance control in the navigation.
+ *
+ * Two parts: a quick light/dark toggle for the current world (disabled,
+ * with the reason in its tooltip, when the world exists in one appearance
+ * only — Nebula), and the world orb, which opens the World Explorer.
+ * Kept at this path so existing imports keep working.
+ */
 export default function ThemeSwitch() {
-  const { theme, setTheme } = useTheme();
-  const [announcement, setAnnouncement] = useState('');
+  const { definition, resolvedAppearance, setAppearance, openExplorer, explorerOpen } = useWorld();
+  const { locale } = useLanguage();
+  const { t } = useTranslations(locale);
 
-  const themes = [
-    { value: 'light', label: 'Light', icon: 'light_mode' },
-    { value: 'dark', label: 'Dark', icon: 'dark_mode' },
-    { value: 'colorful', label: 'Colorful', icon: 'palette' }
-  ] as const;
-
-  const handleThemeChange = (newTheme: Theme) => {
-    setTheme(newTheme);
-    setAnnouncement(`Theme changed to ${newTheme}`);
-  };
+  const worldName = t(definition.nameKey);
+  const canToggle = definition.appearances.length > 1;
+  const next = resolvedAppearance === 'dark' ? 'light' : 'dark';
+  const toggleLabel = canToggle
+    ? t(next === 'light' ? 'appearance.toggleToLight' : 'appearance.toggleToDark')
+    : t(`appearance.${definition.appearances[0]}Only`, { world: worldName });
+  // The film a world is inspired by (a title, untranslated), or a short
+  // caption for the worlds that are ALUX's own.
+  const caption = definition.inspiration ?? t(`worlds.${definition.id}.caption`);
+  const explorerLabel = `${t('worldExplorer.open')} · ${t('worldExplorer.currentWorld', { world: worldName })}${
+    definition.inspiration ? ` · ${t('worldExplorer.inspiredBy', { title: definition.inspiration })}` : ''
+  }`;
 
   return (
-    <div className="flex items-center p-1 rounded-full gap-1 border transition-colors duration-300 bg-[var(--card-from-bg)] border-[var(--card-border)]">
-      {themes.map((t) => {
-        const isActive = theme === t.value;
-        return (
-          <Tooltip key={t.value} text={t.label}>
-            {/* eslint-disable-next-line design-system/no-raw-html-elements -- theme picker with Framer Motion layoutId pill indicator */}
-            <button
-              onClick={() => handleThemeChange(t.value as Theme)}
-              className={`
-                relative flex items-center justify-center w-8 h-8 max-md:w-11 max-md:h-11 rounded-full transition-all duration-200
-                focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-1
-                ${!isActive && 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}
-              `}
-              aria-label={`Switch to ${t.label} theme`}
-              aria-pressed={isActive}
-            >
-              {isActive && (
-                <motion.div
-                  layoutId="activeTheme"
-                  className={`
-                    absolute inset-0 rounded-full shadow-sm
-                    ${theme === 'colorful' 
-                      ? 'bg-[var(--btn-primary-bg)]' 
-                      : theme === 'light'
-                        ? 'bg-white'
-                        : 'bg-ds-gray-700'
-                    }
-                  `}
-                  transition={{ type: "spring", stiffness: 500, damping: 30 }}
-                />
-              )}
-              <Icon name={t.icon} className={`text-[length:var(--icon-size-md)] relative z-10
-                ${isActive
-                  ? (t.value === 'colorful' ? 'text-white' : t.value === 'light' ? 'text-[var(--primary)]' : 'text-[var(--primary)]')
-                  : ''
-                }`} />
-            </button>
-          </Tooltip>
-        );
-      })}
-      <LiveRegion message={announcement} priority="polite" />
+    <div className="world-switch" role="group" aria-label={t('worlds.label')}>
+      <Tooltip text={toggleLabel} className="world-switch__slot">
+        {/* eslint-disable-next-line design-system/no-raw-html-elements -- compact round toggle inside the world capsule */}
+        <button
+          type="button"
+          className="world-switch__toggle"
+          onClick={() => canToggle && setAppearance(next)}
+          aria-label={toggleLabel}
+          aria-disabled={!canToggle || undefined}
+        >
+          <Icon name={resolvedAppearance === 'dark' ? 'dark_mode' : 'light_mode'} size="md" />
+        </button>
+      </Tooltip>
+      <span className="world-switch__divider" aria-hidden="true" />
+      <Tooltip text={t('worldExplorer.open')} className="world-switch__slot">
+        {/* eslint-disable-next-line design-system/no-raw-html-elements -- world orb trigger; opens the World Explorer dialog */}
+        <button
+          type="button"
+          className="world-switch__world"
+          onClick={(event) => openExplorer(event.currentTarget)}
+          onPointerEnter={preloadExplorer}
+          onFocus={preloadExplorer}
+          aria-haspopup="dialog"
+          aria-expanded={explorerOpen}
+          aria-label={explorerLabel}
+        >
+          <span className="world-orb" aria-hidden="true">
+            <span className="world-motif" />
+            <span className="world-orb__core" />
+          </span>
+          <span className="world-switch__text" aria-hidden="true">
+            <span className="world-switch__name">{worldName}</span>
+            <span className="world-switch__caption">{caption}</span>
+          </span>
+        </button>
+      </Tooltip>
     </div>
   );
 }

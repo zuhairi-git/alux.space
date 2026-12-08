@@ -45,6 +45,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
             aria-invalid={!!error}
             aria-describedby={describedBy}
             className={[
+              'ds-input',
               // 16px on small screens: iOS zooms the page when a focused field is smaller.
               // 44px on touch-sized screens, 40px with a pointer.
               'w-full h-11 md:h-10 px-3.5 type-body md:type-ui-body',

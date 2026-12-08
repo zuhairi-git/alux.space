@@ -1,0 +1,673 @@
+/* ============================================================
+   WORLD EXPLORER and world switch
+   ============================================================
+   The Explorer itself wears the active world (it is a surface-
+   menu in the current world). Its stage and tiles are
+   `.world-scope` elements that wear the previewed world: they
+   carry data-world / data-appearance / theme-* themselves, so
+   every token and component rule resolves to that world.
+   ============================================================ */
+
+.world-scope {
+  position: relative;
+  color: var(--foreground);
+  background: var(--background);
+  font-family: var(--font-body);
+  overflow: hidden;
+  isolation: isolate;
+}
+.world-motif {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* ── Overlay and panel ───────────────────────────────────── */
+.world-explorer {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  padding: var(--space-4);
+  overscroll-behavior: contain;
+}
+.world-explorer__backdrop {
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--background) 62%, transparent);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  animation: veil-in 220ms var(--ease-out) both;
+}
+.world-explorer__panel {
+  position: relative;
+  inline-size: min(100%, 68rem);
+  max-block-size: min(94dvh, 52rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--space-6);
+  border-radius: var(--radius-3xl);
+  display: grid;
+  gap: var(--space-5);
+  animation: explorer-in 420ms var(--world-ease) both;
+}
+@keyframes explorer-in {
+  from { opacity: 0; transform: translateY(12px) scale(0.985); }
+}
+.world-explorer__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+.world-explorer__title {
+  margin-block-start: var(--space-2);
+  font-family: var(--font-heading);
+  font-size: var(--type-h2-size);
+  line-height: var(--type-h2-line);
+  letter-spacing: var(--type-h2-track);
+  font-weight: var(--type-h2-weight);
+}
+.world-explorer__subtitle {
+  margin-block-start: var(--space-2);
+  max-inline-size: 46ch;
+  font-size: var(--type-ui-body-size);
+  line-height: var(--type-ui-body-line);
+  color: var(--muted-foreground);
+}
+
+.world-explorer__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: var(--space-6);
+  align-items: stretch;
+}
+.world-explorer__stage {
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: 0 0 0 1px var(--border-subtle), 0 24px 60px -36px rgba(0, 0, 0, 0.55);
+  animation: stage-in 520ms var(--world-ease) both;
+}
+@keyframes stage-in {
+  from { opacity: 0; transform: scale(0.98); filter: blur(4px); }
+}
+.world-explorer__details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  justify-content: center;
+}
+.world-explorer__name-scope {
+  background: transparent;
+  overflow: visible;
+}
+.world-explorer__name {
+  font-family: var(--font-heading);
+  font-size: var(--type-h1-size);
+  line-height: var(--type-h1-line);
+  letter-spacing: var(--type-h1-track);
+  font-weight: var(--type-h1-weight);
+  color: var(--primary);
+  animation: name-in 480ms var(--world-ease) both;
+}
+@keyframes name-in {
+  from { opacity: 0; transform: translateY(8px); }
+}
+.world-explorer__tagline {
+  font-family: var(--font-heading);
+  font-size: var(--type-h4-size);
+  line-height: var(--type-h4-line);
+  font-weight: var(--type-h4-weight);
+}
+.world-explorer__description {
+  font-size: var(--type-body-sm-size);
+  line-height: var(--type-body-sm-line);
+  color: var(--muted-foreground);
+}
+.world-explorer__supports {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--type-ui-meta-size);
+  color: var(--muted-foreground);
+}
+.world-explorer__supports-label {
+  margin-inline-end: var(--space-1);
+}
+.world-explorer__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 0.15rem 0.55rem;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-subtle);
+  color: var(--foreground);
+}
+.world-explorer__enter {
+  margin-block-start: var(--space-2);
+  align-self: flex-start;
+}
+
+/* ── Tiles ──────────────────────────────────────────────── */
+.world-explorer__tiles {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+.world-tile {
+  display: grid;
+  gap: var(--space-2);
+  padding: 0;
+  text-align: start;
+  background: none;
+  border: 0;
+  color: var(--foreground);
+  cursor: pointer;
+  border-radius: var(--radius-lg);
+  animation: tile-in 420ms var(--world-ease) both;
+  animation-delay: calc(var(--i) * 45ms + 120ms);
+}
+@keyframes tile-in {
+  from { opacity: 0; transform: translateY(10px); }
+}
+.world-tile__thumb {
+  aspect-ratio: 16 / 10;
+  display: grid;
+  place-items: end start;
+  padding: var(--space-3);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--foreground) 14%, transparent);
+  transition: transform 300ms var(--world-ease), box-shadow 300ms var(--world-ease);
+}
+.world-tile:hover .world-tile__thumb {
+  transform: translateY(-2px);
+}
+.world-tile[data-selected] .world-tile__thumb {
+  box-shadow: 0 0 0 2px var(--primary), 0 12px 28px -16px var(--primary);
+}
+.world-tile:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+.world-tile__name {
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  line-height: 1.1;
+  letter-spacing: var(--type-h3-track);
+  font-weight: var(--type-h2-weight);
+  color: var(--foreground);
+}
+.world-tile__loading {
+  position: absolute;
+  inset-block-start: var(--space-2);
+  inset-inline-end: var(--space-2);
+  opacity: 0.85;
+}
+.world-tile__loading[data-active] {
+  opacity: 1;
+  animation: tile-preparing 900ms ease-in-out infinite alternate;
+}
+@keyframes tile-preparing {
+  to { transform: scale(1.35); }
+}
+.world-tile__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding-inline: 0.15rem;
+}
+.world-tile__tagline {
+  font-size: var(--type-ui-meta-size);
+  line-height: var(--type-ui-meta-line);
+  color: var(--muted-foreground);
+}
+.world-tile__current {
+  font-family: var(--font-kicker);
+  font-size: var(--type-micro-size);
+  letter-spacing: var(--type-kicker-track);
+  text-transform: var(--type-kicker-case);
+  color: var(--primary);
+}
+
+/* ── Footer: appearance ─────────────────────────────────── */
+.world-explorer__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-6);
+  padding-block-start: var(--space-4);
+  border-block-start: 1px solid var(--border-subtle);
+}
+.world-explorer__appearance {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 0.25rem;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-2);
+}
+.world-explorer__appearance-label {
+  padding-inline: var(--space-3) var(--space-2);
+  font-size: var(--type-ui-meta-size);
+  color: var(--muted-foreground);
+}
+.world-explorer__segment {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-block-size: 2.25rem;
+  padding-inline: var(--space-3);
+  border: 0;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--muted-foreground);
+  font-size: var(--type-ui-label-size);
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 200ms var(--ease-standard), color 200ms var(--ease-standard);
+}
+.world-explorer__segment:hover {
+  color: var(--foreground);
+}
+.world-explorer__segment[data-selected] {
+  background: var(--surface-1);
+  color: var(--foreground);
+  box-shadow: 0 0 0 1px var(--border-strong);
+}
+.world-explorer__note {
+  flex: 1 1 18rem;
+  font-size: var(--type-ui-meta-size);
+  line-height: var(--type-ui-meta-line);
+  color: var(--muted-foreground);
+  text-align: end;
+}
+
+/* Ambient motion switch (WCAG 2.2.2: pause looping decoration). */
+.world-explorer__ambient {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-block-size: 2.5rem;
+  padding-inline: var(--space-2);
+  border: 0;
+  background: transparent;
+  color: var(--foreground);
+  font-size: var(--type-ui-label-size);
+  font-weight: 500;
+  cursor: pointer;
+  border-radius: var(--radius-full);
+}
+.world-explorer__ambient-track {
+  position: relative;
+  inline-size: 2.25rem;
+  block-size: 1.25rem;
+  border-radius: var(--radius-full);
+  background: color-mix(in srgb, var(--foreground) 18%, transparent);
+  transition: background 200ms var(--ease-standard);
+}
+.world-explorer__ambient-thumb {
+  position: absolute;
+  inset-block-start: 0.125rem;
+  inset-inline-start: 0.125rem;
+  inline-size: 1rem;
+  block-size: 1rem;
+  border-radius: 50%;
+  background: var(--surface-1);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  transition: transform 200ms var(--ease-standard);
+}
+.world-explorer__ambient[aria-checked='true'] .world-explorer__ambient-track {
+  background: var(--primary);
+}
+.world-explorer__ambient[aria-checked='true'] .world-explorer__ambient-thumb {
+  transform: translateX(1rem);
+}
+[dir='rtl'] .world-explorer__ambient[aria-checked='true'] .world-explorer__ambient-thumb {
+  transform: translateX(-1rem);
+}
+
+/* ── Live preview page ──────────────────────────────────── */
+.world-preview {
+  block-size: 100%;
+  min-block-size: 17rem;
+}
+.wp-page {
+  position: relative;
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-4);
+}
+.wp-nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0.45rem 0.65rem;
+  border-radius: var(--radius-xl);
+}
+.wp-nav__mark {
+  inline-size: 1.1rem;
+  block-size: 1.1rem;
+  color: var(--primary);
+}
+.wp-nav__item {
+  inline-size: 2.4rem;
+  block-size: 0.4rem;
+  border-radius: var(--radius-full);
+  background: color-mix(in srgb, var(--foreground) 22%, transparent);
+}
+.wp-nav__item--active {
+  background: var(--primary);
+}
+.wp-nav__spacer {
+  flex: 1;
+}
+.wp-nav__dot {
+  inline-size: 0.9rem;
+  block-size: 0.9rem;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--foreground) 22%, transparent);
+}
+.wp-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: center;
+}
+.wp-copy {
+  display: grid;
+  gap: var(--space-2);
+  justify-items: start;
+}
+.wp-kicker {
+  font-size: 0.6875rem;
+}
+.wp-headline {
+  font-family: var(--font-heading);
+  font-size: clamp(1.25rem, 0.9rem + 1.3vw, 1.85rem);
+  line-height: var(--type-display-line);
+  letter-spacing: var(--type-display-track);
+  font-weight: var(--type-display-weight);
+  color: var(--foreground);
+}
+.wp-meta {
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+}
+.wp-actions {
+  display: flex;
+  gap: var(--space-2);
+  margin-block-start: var(--space-1);
+}
+.wp-btn,
+.wp-btn-alt {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2rem;
+  padding-inline: 0.85rem;
+  border-radius: var(--btn-radius-md);
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.wp-btn {
+  background: var(--btn-primary-gradient);
+  color: var(--text-on-primary);
+}
+.wp-btn-alt {
+  border: 1px solid var(--card-border);
+  color: var(--primary);
+}
+.wp-card-wrap {
+  position: relative;
+}
+.wp-card {
+  position: relative;
+  display: grid;
+  gap: 0.45rem;
+  padding: 0.75rem;
+}
+.wp-card__media {
+  display: block;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-md);
+  background: var(--gradient-cosmic);
+}
+.wp-card__label {
+  font-family: var(--font-heading);
+  font-size: 0.8rem;
+  font-weight: var(--type-h3-weight);
+}
+.wp-line {
+  display: block;
+  block-size: 0.35rem;
+  border-radius: var(--radius-full);
+  background: color-mix(in srgb, var(--foreground) 16%, transparent);
+}
+.wp-line--short {
+  inline-size: 60%;
+}
+.wp-loader {
+  position: absolute;
+  inset-block-end: -1.25rem;
+  inset-inline-end: -0.75rem;
+}
+
+/* ── World switch (navigation) ──────────────────────────── */
+/* One capsule, two equal-height controls (appearance, world),
+   a hairline between them; icons and text optically centred. */
+.world-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  block-size: 2.5rem;
+  padding: 3px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--card-border);
+  background: var(--card-from-bg);
+}
+.world-switch__slot {
+  display: flex;
+  align-items: center;
+}
+.world-switch :is(.world-switch__toggle, .world-switch__world) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  block-size: 2rem;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--muted-foreground);
+  line-height: 1;
+  cursor: pointer;
+  transition: background 200ms var(--ease-standard), color 200ms var(--ease-standard);
+}
+.world-switch .world-switch__toggle {
+  inline-size: 2rem;
+}
+.world-switch .world-switch__toggle .icon-glyph,
+.world-switch .world-switch__toggle i {
+  display: inline-flex;
+  font-size: var(--icon-size-md);
+}
+.world-switch .world-switch__world {
+  gap: 0.5rem;
+  min-inline-size: 2rem;
+  padding-inline: 0.25rem;
+}
+.world-switch :is(.world-switch__toggle, .world-switch__world):hover {
+  background: color-mix(in srgb, var(--foreground) 7%, transparent);
+  color: var(--foreground);
+}
+.world-switch .world-switch__toggle[aria-disabled='true'] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.world-switch .world-switch__toggle[aria-disabled='true']:hover {
+  background: transparent;
+}
+.world-switch button:is(.world-switch__toggle, .world-switch__world):focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: -2px;
+  box-shadow: none;
+}
+.world-switch__divider {
+  inline-size: 1px;
+  block-size: 1.25rem;
+  background: var(--border-subtle);
+  flex-shrink: 0;
+}
+.world-switch__text {
+  display: none;
+  gap: 2px;
+  text-align: start;
+}
+.world-switch__name {
+  font-family: var(--font-body);
+  font-size: var(--type-ui-label-size);
+  line-height: 1.1;
+  font-weight: 600;
+  color: var(--foreground);
+  white-space: nowrap;
+}
+.world-switch__caption {
+  font-family: var(--font-mono);
+  font-size: var(--type-micro-size);
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+  color: var(--muted-foreground);
+  white-space: nowrap;
+}
+@media (min-width: 1280px) {
+  .world-switch .world-switch__world {
+    padding-inline: 0.25rem 0.85rem;
+  }
+  .world-switch__text {
+    display: grid;
+  }
+}
+@media (max-width: 767.98px) {
+  .world-switch {
+    block-size: 3.25rem;
+  }
+  .world-switch :is(.world-switch__toggle, .world-switch__world) {
+    block-size: 2.75rem;
+  }
+  .world-switch .world-switch__toggle,
+  .world-switch .world-switch__world {
+    min-inline-size: 2.75rem;
+  }
+}
+.world-orb {
+  position: relative;
+  display: inline-block;
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--foreground) 25%, transparent);
+}
+.world-orb .world-motif {
+  z-index: 0;
+}
+.world-orb__core {
+  position: absolute;
+  inset: 28%;
+  border-radius: 50%;
+  background: var(--primary);
+  box-shadow: 0 0 8px var(--primary);
+}
+
+/* Film caption on Explorer tiles and details. */
+.world-tile__film {
+  font-family: var(--font-mono);
+  font-size: var(--type-micro-size);
+  letter-spacing: 0.04em;
+  color: var(--muted-foreground);
+  margin-block-start: 0.15rem;
+}
+.world-explorer__inspiration {
+  font-family: var(--font-mono);
+  font-size: var(--type-ui-meta-size);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
+/* ── Responsive ─────────────────────────────────────────── */
+@media (max-width: 899.98px) {
+  .world-explorer__body {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+  .world-explorer__tiles {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(9.5rem, 42%);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-block-end: var(--space-2);
+  }
+  .world-tile {
+    scroll-snap-align: start;
+  }
+  .world-explorer__note {
+    text-align: start;
+  }
+}
+@media (max-width: 639.98px) {
+  .world-explorer {
+    place-items: end stretch;
+    padding: 0;
+  }
+  .world-explorer__panel {
+    inline-size: 100%;
+    max-block-size: 92dvh;
+    border-end-start-radius: 0;
+    border-end-end-radius: 0;
+    padding: var(--space-5) var(--space-4) calc(var(--space-5) + env(safe-area-inset-bottom, 0px));
+    animation-name: explorer-sheet-in;
+  }
+  @keyframes explorer-sheet-in {
+    from { transform: translateY(24px); opacity: 0; }
+  }
+  /* Phones: the worlds come straight after the preview, details after. */
+  .world-explorer__body {
+    display: contents;
+  }
+  .world-explorer__stage { order: 1; }
+  .world-explorer__tiles { order: 2; }
+  .world-explorer__details { order: 3; }
+  .world-explorer__footer { order: 4; }
+  .world-preview {
+    min-block-size: 11.5rem;
+  }
+  .wp-hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .wp-card-wrap {
+    display: none;
+  }
+  .world-explorer__enter {
+    align-self: stretch;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .world-explorer__panel,
+  .world-explorer__stage,
+  .world-explorer__name,
+  .world-tile,
+  .world-motif,
+  .world-motif::before {
+    animation: none !important;
+  }
+}

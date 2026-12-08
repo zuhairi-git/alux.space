@@ -175,6 +175,7 @@ export function getButtonClassName({
   const isIcon = variant === 'icon';
 
   return [
+    `ds-btn ds-btn--${variant}`,
     'inline-flex items-center justify-center shrink-0',
     'transition-all duration-150 ease-out',
     'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)]/50 focus-visible:ring-offset-2',

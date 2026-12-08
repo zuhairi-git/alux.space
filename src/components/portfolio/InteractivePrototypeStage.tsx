@@ -69,7 +69,7 @@ export default function InteractivePrototypeStage({
   const openLink = (href: string, label: string) => (
     <Link
       href={href}
-      className="inline-flex items-center gap-2 h-11 px-5 rounded-xl [background:var(--btn-primary-gradient)] text-[var(--text-on-primary)] type-ui-label font-semibold shadow-md hover:opacity-95 transition-opacity"
+      className="ds-btn ds-btn--primary inline-flex items-center gap-2 h-11 px-5 rounded-xl [background:var(--btn-primary-gradient)] text-[var(--text-on-primary)] type-ui-label font-semibold shadow-md hover:opacity-95 transition-opacity"
     >
       <span>{label}</span>
       <Icon name="arrow_forward" size="xs" className="rtl-mirror" />

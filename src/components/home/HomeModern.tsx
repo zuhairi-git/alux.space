@@ -145,7 +145,7 @@ export default function HomeModern() {
                 <Link
                   href={localizePath('/portfolio', locale)}
                   onClick={() => trackEvent('hero_cta_portfolio', 'home', locale)}
-                  className="inline-flex items-center gap-2 h-12 px-6 rounded-xl [background:var(--btn-primary-gradient)] text-[var(--text-on-primary)] type-body-sm font-semibold shadow-lg hover:opacity-95 transition-all"
+                  className="ds-btn ds-btn--primary inline-flex items-center gap-2 h-12 px-6 rounded-xl [background:var(--btn-primary-gradient)] text-[var(--text-on-primary)] type-body-sm font-semibold shadow-lg hover:opacity-95 transition-all"
                 >
                   <span>{copy.ctaPrimary}</span>
                   <Icon name="arrow_forward" size="sm" className="rtl-mirror" />
@@ -154,7 +154,7 @@ export default function HomeModern() {
                 <a
                   href="#flagship-ecosystems"
                   onClick={() => trackEvent('hero_cta_prototypes', 'home', locale)}
-                  className="inline-flex items-center gap-2 h-12 px-5 rounded-xl surface-panel hover:border-[var(--primary)]/50 type-body-sm font-semibold text-[var(--foreground)] transition-colors"
+                  className="ds-btn ds-btn--secondary inline-flex items-center gap-2 h-12 px-5 rounded-xl surface-panel hover:border-[var(--primary)]/50 type-body-sm font-semibold text-[var(--foreground)] transition-colors"
                 >
                   <Icon name="ios" size="sm" tone="primary" />
                   <span>{copy.ctaPrototypes}</span>
@@ -696,7 +696,7 @@ export default function HomeModern() {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackEvent('cta_linkedin_click', 'home', locale)}
-                className="inline-flex items-center gap-2 h-11 px-5 rounded-xl [background:var(--btn-primary-gradient)] text-[var(--text-on-primary)] type-body-sm font-semibold shadow-md hover:opacity-95 transition-opacity"
+                className="ds-btn ds-btn--primary inline-flex items-center gap-2 h-11 px-5 rounded-xl [background:var(--btn-primary-gradient)] text-[var(--text-on-primary)] type-body-sm font-semibold shadow-md hover:opacity-95 transition-opacity"
               >
                 <span>{copy.contactLinkedin}</span>
                 <Icon name="open_in_new" size="xs" />

@@ -25,11 +25,17 @@
       "portfolio": "Portfolion tapaustutkimukset",
       "writing": "Artikkelit",
       "navigation": "Sivut & Studiot",
-      "actions": "Teema & Kieli"
+      "actions": "Maailmat, ulkoasu ja kieli"
     },
     "hintNavigate": "Selaa",
     "hintSelect": "Avaa",
-    "hintClose": "Esc"
+    "hintClose": "Esc",
+    "world": {
+      "travel": "Siirry maailmaan {{world}}",
+      "openExplorer": "Avaa maailmanselain",
+      "openExplorerSubtitle": "Esikatsele jokaista maailmaa ennen siirtymistä",
+      "appearanceTo": "Ulkoasu: {{mode}}"
+    }
   },
   "audioDock": {
     "nowPlaying": "Nyt soi",
@@ -308,5 +314,80 @@
     "nav": "Siirry navigointiin",
     "footer": "Siirry alatunnisteeseen"
   },
-  "scrolledToTop": "Siirrytty sivun alkuun"
+  "scrolledToTop": "Siirrytty sivun alkuun",
+  "worlds": {
+    "label": "Maailma",
+    "original": {
+      "name": "Alkuperäinen",
+      "tagline": "ALUX-identiteetti",
+      "description": "Selkeä, toimituksellinen ja täsmällinen: studion oma muotokieli, vaaleana tai tummana.",
+      "caption": "Tunnusmaailma"
+    },
+    "nebula": {
+      "name": "Tähtisumu",
+      "tagline": "Taivaallinen tunnelma",
+      "description": "Kosminen revontuli: syvä yötaivas, violetti valo ja pehmeä, eteerinen hehku.",
+      "caption": "Kosminen"
+    },
+    "multiverse": {
+      "name": "Multiversumi",
+      "tagline": "Mustetta, rasteria ja liikettä",
+      "description": "Sarjakuvan energiaa: musteella piirretyt ruudut, rasteripainatus, kohdistuksesta siirtyneet värit ja joka toisella ruudulla animoitu liike."
+    },
+    "hextech": {
+      "name": "Hextech",
+      "tagline": "Käsityötä ja arkaanista insinööritaitoa",
+      "description": "Messinkiä, safiiria ja smaragdia: kaiverretut pinnat, art deco -geometria ja maaginen valo."
+    },
+    "trisolaris": {
+      "name": "Trisolaris",
+      "tagline": "Fysiikkaa tunnetun rajalla",
+      "description": "Yksiväriset instrumentit, ratamekaniikka ja elävä kolmen kappaleen simulaatio, jota voit häiritä.",
+      "eraStable": "Vakaa aikakausi",
+      "eraChaotic": "Kaoottinen aikakausi"
+    }
+  },
+  "appearance": {
+    "label": "Ulkoasu",
+    "system": "Järjestelmä",
+    "light": "Vaalea",
+    "dark": "Tumma",
+    "toggleToLight": "Vaihda vaaleaan ulkoasuun",
+    "toggleToDark": "Vaihda tummaan ulkoasuun",
+    "darkOnly": "{{world}} on suunniteltu vain tummaksi.",
+    "lightOnly": "{{world}} on suunniteltu vain vaaleaksi.",
+    "unsupportedNote": "Ulkoasuvalintasi säilyy ja palaa käyttöön maailmoissa, jotka tukevat sitä."
+  },
+  "worldExplorer": {
+    "open": "Tutki maailmoja",
+    "title": "Maailmanselain",
+    "kicker": "ALUX-maailmat",
+    "subtitle": "Yksi alusta, monta todellisuutta. Valitse maailma, jossa haluat kokea ALUXin.",
+    "current": "Olet täällä",
+    "enter": "Siirry: {{world}}",
+    "preparing": "Valmistellaan: {{world}}…",
+    "entered": "Nyt maailmassa {{world}}",
+    "close": "Sulje maailmanselain",
+    "worldsLabel": "Maailmat",
+    "previewLabel": "Esikatselu: {{world}}",
+    "previewHeadline": "Monimutkaisista järjestelmistä tuotteiksi, joihin ihmiset luottavat",
+    "previewCta": "Tutustu töihin",
+    "previewCard": "Tapaustutkimus",
+    "previewMeta": "Tuotestrategia · Design-järjestelmät",
+    "degraded": "Osa maailman {{world}} yksityiskohdista latautuu vielä ja näkyy pian.",
+    "currentWorld": "Nykyinen maailma: {{world}}",
+    "hint": "Esikatsele nuolinäppäimillä, siirry Enterillä.",
+    "ambient": "Taustaliike",
+    "ambientDescription": "Pysäytä liikkuvat taustatehosteet",
+    "inspiredBy": "Inspiraationa {{title}}"
+  },
+  "loading": {
+    "page": "Ladataan sivua",
+    "content": "Ladataan sisältöä",
+    "language": "Vaihdetaan kieleksi {{language}}",
+    "languageSlow": "Kielen {{language}} lataus kestää odotettua kauemmin.",
+    "retry": "Yritä uudelleen",
+    "dismiss": "Pysy tällä sivulla",
+    "world": "Valmistellaan: {{world}}"
+  }
 }

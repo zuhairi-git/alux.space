@@ -148,6 +148,7 @@ const Select = forwardRef<HTMLDivElement, SelectProps>(
             onClick={() => !disabled && setOpen(!open)}
             onKeyDown={handleKeyDown}
             className={[
+              'ds-input ds-select',
               'w-full h-10 flex items-center justify-between',
               'px-3.5 type-ui-body rounded-md',
               'border transition-all duration-150 ease-out',

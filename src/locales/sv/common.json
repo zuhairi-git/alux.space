@@ -25,11 +25,17 @@
       "portfolio": "Fallstudier",
       "writing": "Artiklar",
       "navigation": "Sidor och studior",
-      "actions": "Tema och språk"
+      "actions": "Världar, utseende och språk"
     },
     "hintNavigate": "Navigera",
     "hintSelect": "Öppna",
-    "hintClose": "Esc"
+    "hintClose": "Esc",
+    "world": {
+      "travel": "Res till {{world}}",
+      "openExplorer": "Öppna världsutforskaren",
+      "openExplorerSubtitle": "Förhandsgranska varje värld innan du reser",
+      "appearanceTo": "Utseende: {{mode}}"
+    }
   },
   "audioDock": {
     "nowPlaying": "Spelas nu",
@@ -308,5 +314,80 @@
     "nav": "Hoppa till navigeringen",
     "footer": "Hoppa till sidfoten"
   },
-  "scrolledToTop": "Du är högst upp på sidan"
+  "scrolledToTop": "Du är högst upp på sidan",
+  "worlds": {
+    "label": "Värld",
+    "original": {
+      "name": "Original",
+      "tagline": "ALUX-identiteten",
+      "description": "Ren, redaktionell och exakt: studions eget formspråk, i ljust eller mörkt.",
+      "caption": "Signatur"
+    },
+    "nebula": {
+      "name": "Nebulosa",
+      "tagline": "Himmelsk atmosfär",
+      "description": "Det kosmiska norrskenet: djup natthimmel, violett ljus och ett mjukt, eteriskt sken.",
+      "caption": "Kosmisk"
+    },
+    "multiverse": {
+      "name": "Multiversum",
+      "tagline": "Bläck, raster och rörelse",
+      "description": "Serietidningsenergi: tuschade rutor, rastertryck, förskjutna färger och animation på tvåor."
+    },
+    "hextech": {
+      "name": "Hextech",
+      "tagline": "Hantverk möter arkan ingenjörskonst",
+      "description": "Mässing, safir och smaragd: graverade ytor, art déco-geometri och magiskt ljus."
+    },
+    "trisolaris": {
+      "name": "Trisolaris",
+      "tagline": "Fysik vid gränsen till det kända",
+      "description": "Monokroma instrument, banmekanik och en levande trekropparssimulering som du kan störa.",
+      "eraStable": "Stabil era",
+      "eraChaotic": "Kaotisk era"
+    }
+  },
+  "appearance": {
+    "label": "Utseende",
+    "system": "System",
+    "light": "Ljust",
+    "dark": "Mörkt",
+    "toggleToLight": "Byt till ljust utseende",
+    "toggleToDark": "Byt till mörkt utseende",
+    "darkOnly": "{{world}} är bara utformad för mörkt.",
+    "lightOnly": "{{world}} är bara utformad för ljust.",
+    "unsupportedNote": "Ditt val av utseende sparas och återkommer i världar som stöder det."
+  },
+  "worldExplorer": {
+    "open": "Utforska världar",
+    "title": "Världsutforskaren",
+    "kicker": "ALUX-världar",
+    "subtitle": "En plattform, flera verkligheter. Välj världen där du vill uppleva ALUX.",
+    "current": "Du är här",
+    "enter": "Gå in i {{world}}",
+    "preparing": "Förbereder {{world}}…",
+    "entered": "Nu i {{world}}",
+    "close": "Stäng världsutforskaren",
+    "worldsLabel": "Världar",
+    "previewLabel": "Liveförhandsvisning av {{world}}",
+    "previewHeadline": "Från komplexa system till produkter som människor litar på",
+    "previewCta": "Utforska arbeten",
+    "previewCard": "Fallstudie",
+    "previewMeta": "Produktstrategi · Designsystem",
+    "degraded": "Vissa detaljer i {{world}} laddas fortfarande och visas snart.",
+    "currentWorld": "Nuvarande värld: {{world}}",
+    "hint": "Förhandsgranska med piltangenterna, res med Enter.",
+    "ambient": "Bakgrundsrörelse",
+    "ambientDescription": "Pausa de rörliga bakgrundseffekterna",
+    "inspiredBy": "Inspirerad av {{title}}"
+  },
+  "loading": {
+    "page": "Laddar sidan",
+    "content": "Laddar innehåll",
+    "language": "Byter till {{language}}",
+    "languageSlow": "{{language}} tar längre tid än väntat.",
+    "retry": "Försök igen",
+    "dismiss": "Stanna på sidan",
+    "world": "Förbereder {{world}}"
+  }
 }

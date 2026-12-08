@@ -1,0 +1,686 @@
+/* ============================================================
+   MULTIVERSE — ink, halftone and motion
+   ============================================================
+   A printed-comic language: inked panels with hard offset
+   shadows, halftone dots, off-register colour, caption boxes,
+   lettering-style display type, and motion "on twos" (stepped,
+   like hand-drawn frames). Energetic, but every block of text
+   stays on a flat, high-contrast panel.
+
+   Type   Bangers (display), Rubik (text), Space Mono (captions);
+          Arabic: Lalezar (display), Rubik (text).
+   Light  "Comic paper": warm newsprint, black ink, CMY accents.
+   Dark   "Night ink":   ink-black sky, paper-white lines, neon print.
+   Motion expressive, springy, stepped.
+   ============================================================ */
+
+/* ── 1. World tokens ──────────────────────────────────────── */
+[data-world='multiverse'] {
+  --font-heading: 'Bangers', 'Rubik', system-ui, sans-serif;
+  --font-subheading: 'Rubik', system-ui, sans-serif;
+  --font-body: 'Rubik', 'Inter', system-ui, sans-serif;
+  --font-reading: 'Rubik', 'Inter', system-ui, sans-serif;
+  --font-sans: 'Rubik', 'Inter', system-ui, sans-serif;
+  --font-kicker: 'Space Mono', 'JetBrains Mono', ui-monospace, monospace;
+  --font-mono: 'Space Mono', 'JetBrains Mono', ui-monospace, monospace;
+
+  --type-display-size: clamp(3rem, 2.1rem + 3.9vw, 5.75rem);
+  --type-display-line: 0.94;
+  --type-display-track: 0.012em;
+  --type-display-weight: 400;
+  --type-h1-size: clamp(2.4rem, 1.9rem + 2.2vw, 3.75rem);
+  --type-h1-line: 0.98;
+  --type-h1-track: 0.014em;
+  --type-h1-weight: 400;
+  --type-h2-size: clamp(1.9rem, 1.6rem + 1.2vw, 2.6rem);
+  --type-h2-line: 1.02;
+  --type-h2-track: 0.018em;
+  --type-h2-weight: 400;
+  --type-h3-weight: 700;
+  --type-h3-track: -0.01em;
+  --type-h4-weight: 700;
+  --type-kicker-weight: 700;
+  --type-kicker-track: 0.06em;
+  --type-lead-weight: 500;
+
+  --radius-sm: 3px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+  --radius-xl: 8px;
+  --radius-2xl: 8px;
+  --radius-3xl: 10px;
+  --card-radius: 6px;
+  --btn-radius-sm: 4px;
+  --btn-radius-md: 4px;
+  --btn-radius-lg: 6px;
+  --icon-surface-radius-sm: 4px;
+  --icon-surface-radius-md: 6px;
+  --icon-surface-radius-lg: 6px;
+  --icon-surface-radius-xl: 8px;
+
+  --mv-magenta: #ff3d8b;
+  --mv-cyan: #22e0f0;
+  --mv-yellow: #ffd93d;
+  --mv-violet: #8b5cf6;
+  --mv-ink-black: #121016;
+
+  --world-duration: 340ms;
+  --world-ease: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --mv-step: steps(3, jump-end);
+
+  --skeleton-radius: 3px;
+  --skeleton-block-radius: 6px;
+  --skeleton-speed: 0.7s;
+  --route-progress-size: 6px;
+  --route-progress-glow: none;
+}
+
+[data-world='multiverse'][data-appearance='dark'] {
+  --background: #0b0a12;
+  --foreground: #fff8e7;
+  --surface-canvas: #0b0a12;
+  --surface-1: #17131f;
+  --surface-2: #211b2e;
+  --surface-floating: #17131f;
+  --surface-glass: rgba(23, 19, 31, 0.9);
+  --border-subtle: rgba(255, 248, 231, 0.2);
+  --border-strong: rgba(255, 248, 231, 0.75);
+  --specular-top: transparent;
+
+  --primary-50: #fff0f6;  --primary-100: #ffd6e7; --primary-200: #ffadcf; --primary-300: #ff85b6;
+  --primary-400: #ff5c9c; --primary-500: #ff3d8b; --primary-600: #e01e6e; --primary-700: #b8125a;
+  --primary-800: #8c0d45; --primary-900: #5e0830; --primary-950: #3a041d;
+  --primary: #ff5c9c;
+  --primary-hover: #ff85b6;
+  --primary-dark: #e01e6e;
+  --primary-glow: rgba(255, 61, 139, 0.3);
+  --gradient-start: #ff5c9c;
+  --gradient-mid: #22e0f0;
+  --gradient-end: #ffd93d;
+  --accent-text: #22e0f0;
+  --accent-text-2: #ffd93d;
+  --muted-foreground: #c6bfd8;
+  --text-subtle: #8f88a3;
+
+  --card-from-bg: #17131f;
+  --card-to-bg: #17131f;
+  --card-border: #fff8e7;
+  --card-border-hover: #ffd93d;
+  --card-shadow-color: rgba(255, 61, 139, 0.4);
+  --section-alt: #120f1a;
+  --section-alt-2: #1a1525;
+  --dropdown-bg: #17131f;
+  --dropdown-border: #fff8e7;
+  --dropdown-text: #fff8e7;
+  --nav-bg: #17131f;
+  --nav-border: #fff8e7;
+  --scrollbar-thumb: #ff3d8b;
+  --scrollbar-thumb-hover: #ffd93d;
+  --btn-primary-bg: #ffd93d;
+  --btn-primary-hover: #ffe873;
+  --btn-primary-gradient: #ffd93d;
+  --btn-primary-gradient-hover: #ffe873;
+  --text-on-primary: #121016;
+  --text-on-primary-rgb: 18 16 22;
+  --gradient-cosmic: linear-gradient(135deg, #8c0d45, #5b21b6 55%, #0e5d70);
+  --glow-primary-rgb: 255 61 139;
+  --glow-secondary-rgb: 34 224 240;
+  --glow-tertiary-rgb: 255 217 61;
+  --mobile-accent-rgb: 255 61 139;
+
+  --mv-ink: #fff8e7;
+  --mv-shadow: #ff3d8b;
+  --mv-shadow-2: #22e0f0;
+  --mv-caption-bg: #ffd93d;
+  --mv-caption-ink: #121016;
+  --mv-dot: rgba(255, 61, 139, 0.28);
+  --mv-dot-2: rgba(34, 224, 240, 0.24);
+  --mv-lines: rgba(255, 248, 231, 0.09);
+  --mv-focus: #ffd93d;
+
+  --fx-1: #ff3d8b;
+  --fx-2: #22e0f0;
+  --fx-3: #ffd93d;
+  --fx-ink: #fff8e7;
+  --skeleton-base: #1e1929;
+  --veil-bg: rgba(11, 10, 18, 0.9);
+}
+
+[data-world='multiverse'][data-appearance='light'] {
+  --background: #fff4dc;
+  --foreground: #121016;
+  --surface-canvas: #fff4dc;
+  --surface-1: #ffffff;
+  --surface-2: #ffefc2;
+  --surface-floating: #ffffff;
+  --surface-glass: rgba(255, 255, 255, 0.92);
+  --border-subtle: rgba(18, 16, 22, 0.24);
+  --border-strong: #121016;
+  --specular-top: transparent;
+
+  --primary-50: #fff0f5;  --primary-100: #ffd6e4; --primary-200: #ffa8c6; --primary-300: #ff6f9f;
+  --primary-400: #f0367a; --primary-500: #d6115a; --primary-600: #b30d4b; --primary-700: #8f0a3c;
+  --primary-800: #6b072d; --primary-900: #47051e; --primary-950: #2a0311;
+  --primary: #c8104f;
+  --primary-hover: #9e0c3f;
+  --primary-dark: #8f0a3c;
+  --primary-glow: rgba(200, 16, 79, 0.22);
+  --gradient-start: #c8104f;
+  --gradient-mid: #005f92;
+  --gradient-end: #5b1ccc;
+  --accent-text: #005f92;
+  --accent-text-2: #5b1ccc;
+  --muted-foreground: #4a4452;
+  --text-subtle: #7a7382;
+
+  --card-from-bg: #ffffff;
+  --card-to-bg: #ffffff;
+  --card-border: #121016;
+  --card-border-hover: #121016;
+  --card-shadow-color: rgba(18, 16, 22, 0.3);
+  --section-alt: #ffeccc;
+  --section-alt-2: #ffe6b8;
+  --dropdown-bg: #ffffff;
+  --dropdown-border: #121016;
+  --dropdown-text: #121016;
+  --nav-bg: #ffffff;
+  --nav-border: #121016;
+  --scrollbar-thumb: #c8104f;
+  --scrollbar-thumb-hover: #121016;
+  --btn-primary-bg: #ffd23f;
+  --btn-primary-hover: #ffe066;
+  --btn-primary-gradient: #ffd23f;
+  --btn-primary-gradient-hover: #ffe066;
+  --text-on-primary: #121016;
+  --text-on-primary-rgb: 18 16 22;
+  --gradient-cosmic: linear-gradient(135deg, #8f0a3c, #4c1d95 55%, #005f92);
+  --glow-primary-rgb: 200 16 79;
+  --glow-secondary-rgb: 0 95 146;
+  --glow-tertiary-rgb: 91 28 204;
+  --mobile-accent-rgb: 200 16 79;
+
+  --mv-ink: #121016;
+  --mv-shadow: #121016;
+  --mv-shadow-2: #22c5d6;
+  --mv-caption-bg: #ffd23f;
+  --mv-caption-ink: #121016;
+  --mv-dot: rgba(200, 16, 79, 0.2);
+  --mv-dot-2: rgba(0, 140, 200, 0.2);
+  --mv-lines: rgba(18, 16, 22, 0.07);
+  --mv-focus: #121016;
+
+  --fx-1: #d6115a;
+  --fx-2: #0090c8;
+  --fx-3: #f2b705;
+  --fx-ink: #121016;
+  --skeleton-base: #ffeccc;
+  --veil-bg: rgba(255, 244, 220, 0.92);
+}
+
+[data-world='multiverse']:lang(ar) {
+  --font-heading: 'Lalezar', 'Rubik', var(--font-arabic);
+  --font-subheading: 'Rubik', var(--font-arabic);
+  --font-body: 'Rubik', var(--font-arabic);
+  --font-reading: 'Rubik', var(--font-arabic);
+  --font-sans: 'Rubik', var(--font-arabic);
+  --font-kicker: 'Rubik', var(--font-arabic);
+  --type-display-track: 0em;
+  --type-display-line: 1.3;
+  --type-h1-track: 0em;
+  --type-h1-line: 1.35;
+  --type-h2-track: 0em;
+  --type-h2-line: 1.4;
+  --type-h3-track: 0em;
+  --type-kicker-track: 0em;
+  --type-kicker-case: none;
+}
+
+/* ── 2. Global ink ─────────────────────────────────────────── */
+:root[data-world='multiverse'] ::selection {
+  background: var(--mv-caption-bg);
+  color: var(--mv-caption-ink);
+}
+:root[data-world='multiverse'] :focus-visible {
+  outline: 3px solid var(--mv-focus);
+  outline-offset: 3px;
+}
+:is(:root, .world-scope)[data-world='multiverse'] :is(h3, h4, h5, h6, .type-h3, .type-h4) {
+  font-family: var(--font-subheading);
+}
+/* Lettering: display type gets a hard print shadow (the no-glow
+   reset removes text-shadow with !important, so this must too). */
+:is(:root, .world-scope)[data-world='multiverse'] :is(h1, h2, .type-display, .type-h1, .wp-headline) {
+  text-shadow: 3px 3px 0 var(--mv-shadow) !important;
+}
+:is(:root, .world-scope)[data-world='multiverse'][data-appearance='light'] :is(h1, h2, .type-display, .type-h1, .wp-headline) {
+  text-shadow: 3px 3px 0 var(--mv-shadow-2) !important;
+}
+/* Gradient highlight words become flat spot colour with an ink
+   outline-shadow — gradients do not print. */
+:is(:root, .world-scope)[data-world='multiverse'] :is(h1, h2, .type-display) .bg-clip-text {
+  background-image: none !important;
+  color: var(--mv-caption-bg) !important;
+  -webkit-text-fill-color: var(--mv-caption-bg);
+  text-shadow: 3px 3px 0 var(--mv-shadow) !important;
+}
+:is(:root, .world-scope)[data-world='multiverse'][data-appearance='light'] :is(h1, h2, .type-display) .bg-clip-text {
+  color: var(--primary) !important;
+  -webkit-text-fill-color: var(--primary);
+  text-shadow: 3px 3px 0 var(--mv-ink) !important;
+}
+
+/* ── 3. Panels: cards and surfaces ─────────────────────────── */
+:is(:root, .world-scope)[data-world='multiverse'] :is(.theme-card-content, .theme-card-flex, .surface-panel, .surface-elevated) {
+  background: var(--surface-1);
+  border: 3px solid var(--mv-ink);
+  border-radius: var(--card-radius);
+  box-shadow: 6px 6px 0 0 var(--mv-shadow);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  transition: transform 180ms var(--mv-step), box-shadow 180ms var(--mv-step);
+}
+:is(:root, .world-scope)[data-world='multiverse'] :is(.theme-card-content, .theme-card-flex) {
+  isolation: isolate;
+}
+/* Halftone in the corner of every panel. */
+:is(:root, .world-scope)[data-world='multiverse'] :is(.theme-card-content, .theme-card-flex)::after {
+  content: '';
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: 0;
+  inline-size: 9rem;
+  block-size: 9rem;
+  z-index: -1;
+  pointer-events: none;
+  background-image: radial-gradient(circle, var(--mv-dot) 32%, transparent 36%);
+  background-size: 9px 9px;
+  -webkit-mask-image: radial-gradient(circle at 100% 0%, black 0%, transparent 70%);
+  mask-image: radial-gradient(circle at 100% 0%, black 0%, transparent 70%);
+}
+/* Mirror the corner for right-to-left pages. */
+:is(:root, .world-scope)[data-world='multiverse'] :is(.theme-card-content, .theme-card-flex):dir(rtl)::after {
+  -webkit-mask-image: radial-gradient(circle at 0% 0%, black 0%, transparent 70%);
+  mask-image: radial-gradient(circle at 0% 0%, black 0%, transparent 70%);
+}
+:is(:root, .world-scope)[data-world='multiverse'] :is(.theme-card-content, .theme-card-flex):hover {
+  transform: translate(-3px, -3px) rotate(-0.4deg);
+  box-shadow: 10px 10px 0 0 var(--mv-shadow);
+  border-color: var(--mv-ink);
+}
+:is(:root, .world-scope)[data-world='multiverse'] .theme-card-glow {
+  display: none;
+}
+:is(:root, .world-scope)[data-world='multiverse'] .surface-floating {
+  background: var(--surface-floating);
+  border: 3px solid var(--mv-ink);
+  border-radius: 6px;
+  box-shadow: 5px 5px 0 0 var(--mv-shadow);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+:is(:root, .world-scope)[data-world='multiverse'] .surface-menu {
+  background: var(--surface-1);
+  border: 3px solid var(--mv-ink);
+  border-radius: 6px;
+  box-shadow: 8px 8px 0 0 var(--mv-shadow-2);
+}
+
+/* Panels inside panels: a lighter line so nesting stays legible. */
+:is(:root, .world-scope)[data-world='multiverse'] :is(.theme-card-content, .theme-card-flex, .surface-panel, .surface-elevated, .surface-menu) :is(.surface-panel, .surface-elevated) {
+  border-width: 2px;
+  box-shadow: 3px 3px 0 0 var(--mv-shadow-2);
+}
+
+/* World switch in the navigation: an inked capsule. */
+:root[data-world='multiverse'] .world-switch {
+  border: 2px solid var(--mv-ink);
+  background: var(--surface-1);
+  box-shadow: 3px 3px 0 0 var(--mv-shadow);
+}
+:root[data-world='multiverse'] .world-switch :is(.world-switch__toggle, .world-switch__world):hover {
+  background: var(--mv-caption-bg);
+  color: var(--mv-caption-ink);
+}
+:root[data-world='multiverse'] .world-switch .world-switch__world:hover .world-switch__caption,
+:root[data-world='multiverse'] .world-switch .world-switch__world:hover .world-switch__name {
+  color: var(--mv-caption-ink);
+}
+
+/* ── 4. Caption boxes (kickers) ────────────────────────────── */
+:is(:root, .world-scope)[data-world='multiverse'] .editorial-kicker {
+  display: inline-block;
+  padding: 0.3em 0.65em 0.2em;
+  color: var(--mv-caption-ink);
+  background: var(--mv-caption-bg);
+  border: 2px solid var(--mv-caption-ink);
+  box-shadow: 3px 3px 0 0 var(--mv-ink);
+  transform: rotate(-1.2deg);
+  transform-origin: 0 50%;
+}
+
+/* ── 5. Buttons: inked, pressable ─────────────────────────── */
+:is(:root, .world-scope)[data-world='multiverse'] .ds-btn {
+  transition: transform 120ms var(--mv-step), box-shadow 120ms var(--mv-step), background-color 120ms var(--mv-step);
+}
+:is(:root, .world-scope)[data-world='multiverse'] :is(.ds-btn--primary, .ds-btn--cosmic, .wp-btn) {
+  background: var(--btn-primary-gradient);
+  color: var(--text-on-primary);
+  border: 3px solid var(--mv-caption-ink);
+  box-shadow: 4px 4px 0 0 var(--mv-shadow);
+  font-family: var(--font-heading);
+  font-size: 1.12em;
+  letter-spacing: 0.06em;
+  font-weight: 400;
+}
+:is(:root, .world-scope)[data-world='multiverse'] :is(.ds-btn--primary, .ds-btn--cosmic, .wp-btn):hover {
+  background: var(--btn-primary-gradient-hover);
+  transform: translate(-2px, -2px);
+  box-shadow: 7px 7px 0 0 var(--mv-shadow);
+}
+:is(:root, .world-scope)[data-world='multiverse'] :is(.ds-btn--primary, .ds-btn--cosmic, .ds-btn--secondary, .ds-btn--outline, .wp-btn):active {
+  transform: translate(3px, 3px);
+  box-shadow: 0 0 0 0 var(--mv-shadow);
+}
+:is(:root, .world-scope)[data-world='multiverse'] :is(.ds-btn--secondary, .ds-btn--outline, .wp-btn-alt) {
+  background: var(--surface-1);
+  color: var(--foreground);
+  border: 3px solid var(--mv-ink);
+  box-shadow: 4px 4px 0 0 var(--mv-shadow-2);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+:is(:root, .world-scope)[data-world='multiverse'] :is(.ds-btn--secondary, .ds-btn--outline):hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 7px 7px 0 0 var(--mv-shadow-2);
+  background: var(--surface-2);
+}
+:is(:root, .world-scope)[data-world='multiverse'] :is(.ds-btn--tertiary, .ds-btn--ghost, .ds-btn--icon):hover {
+  background: var(--mv-caption-bg);
+  color: var(--mv-caption-ink);
+}
+
+/* ── 6. Form controls, badges, tabs ───────────────────────── */
+:is(:root, .world-scope)[data-world='multiverse'] .ds-input {
+  background: var(--surface-1);
+  border: 3px solid var(--mv-ink);
+  border-radius: 4px;
+  box-shadow: inset 3px 3px 0 0 color-mix(in srgb, var(--mv-ink) 10%, transparent);
+}
+:is(:root, .world-scope)[data-world='multiverse'] .ds-badge {
+  border-radius: 3px;
+  border: 2px solid var(--mv-ink);
+  font-family: var(--font-kicker);
+  letter-spacing: 0.02em;
+}
+:is(:root, .world-scope)[data-world='multiverse'] .ds-tab[aria-selected='true'] {
+  background: var(--mv-caption-bg);
+  color: var(--mv-caption-ink);
+}
+:is(:root, .world-scope)[data-world='multiverse'] .ds-toggle {
+  border: 2px solid var(--mv-ink);
+}
+
+/* ── 7. Dialogs ───────────────────────────────────────────── */
+:root[data-world='multiverse'] .ds-dialog {
+  border: 4px solid var(--mv-ink);
+  border-radius: 8px;
+  box-shadow: 12px 12px 0 0 var(--mv-shadow);
+}
+:root[data-world='multiverse'] .ds-backdrop {
+  background-color: color-mix(in srgb, var(--background) 70%, transparent);
+  background-image: radial-gradient(circle, var(--mv-dot) 30%, transparent 34%);
+  background-size: 10px 10px;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* ── 8. Reading: speech balloons and marker links ─────────── */
+:root[data-world='multiverse'] .alux-prose a {
+  text-decoration-thickness: 3px;
+  text-decoration-color: var(--mv-caption-bg);
+  text-underline-offset: 3px;
+}
+:root[data-world='multiverse'] .alux-prose blockquote {
+  position: relative;
+  padding: 1rem 1.25rem;
+  background: var(--surface-1);
+  border: 3px solid var(--mv-ink);
+  border-radius: 18px;
+  box-shadow: 5px 5px 0 0 var(--mv-shadow-2);
+}
+:root[data-world='multiverse'] footer {
+  border-block-start: 4px solid var(--mv-ink);
+  background-image: radial-gradient(circle, var(--mv-dot) 30%, transparent 34%);
+  background-size: 12px 12px;
+}
+
+/* ── 9. Atmosphere: a printed page ────────────────────────── */
+:root[data-world='multiverse'] .world-atmosphere::before {
+  background-image: radial-gradient(circle, var(--mv-dot) 28%, transparent 32%);
+  background-size: 14px 14px;
+  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 45%, transparent 35%, black 100%);
+  mask-image: radial-gradient(ellipse 85% 75% at 50% 45%, transparent 35%, black 100%);
+  opacity: 0.7;
+}
+.mv-layer {
+  position: absolute;
+  will-change: transform;
+}
+.mv-layer--dots-a {
+  inset-block-start: 6vh;
+  right: -8vw;
+  width: 46vmin;
+  aspect-ratio: 1;
+  background: radial-gradient(circle, var(--mv-magenta) 30%, transparent 34%) 0 0 / 16px 16px;
+  -webkit-mask-image: radial-gradient(circle, black 25%, transparent 68%);
+  mask-image: radial-gradient(circle, black 25%, transparent 68%);
+  opacity: 0.38;
+}
+.mv-layer--dots-b {
+  bottom: -14vh;
+  left: -10vw;
+  width: 56vmin;
+  aspect-ratio: 1;
+  background: radial-gradient(circle, var(--mv-cyan) 30%, transparent 34%) 0 0 / 18px 18px;
+  -webkit-mask-image: radial-gradient(circle, black 22%, transparent 66%);
+  mask-image: radial-gradient(circle, black 22%, transparent 66%);
+  opacity: 0.32;
+}
+.mv-layer--panel {
+  top: 58vh;
+  right: 5vw;
+  width: 24vmin;
+  height: 32vmin;
+  border: 3px solid var(--mv-ink);
+  rotate: 7deg;
+  opacity: 0.14;
+}
+.mv-layer--burst {
+  top: 16vh;
+  left: 3vw;
+  width: 20vmin;
+  height: 20vmin;
+  rotate: -12deg;
+  opacity: 0.22;
+}
+.mv-layer--burst svg {
+  width: 100%;
+  height: 100%;
+}
+.mv-layer--burst polygon {
+  fill: var(--mv-yellow);
+  stroke: var(--mv-ink);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+.mv-layer--lines {
+  inset: -10vh -10vw;
+  background: repeating-conic-gradient(from 0deg at 88% 12%, var(--mv-lines) 0deg 0.7deg, transparent 0.7deg 4.5deg);
+  -webkit-mask-image: radial-gradient(circle at 88% 12%, transparent 30%, black 80%);
+  mask-image: radial-gradient(circle at 88% 12%, transparent 30%, black 80%);
+}
+[data-appearance='light'] .mv-layer--dots-a,
+[data-appearance='light'] .mv-layer--dots-b {
+  opacity: 0.22;
+}
+.world-atmosphere[data-frame='1'] .mv-layer {
+  translate: 1px -1px;
+}
+.world-atmosphere.is-glitching .mv-layer {
+  translate: 7px 0;
+  filter: drop-shadow(-7px 0 0 var(--mv-cyan)) drop-shadow(7px 0 0 var(--mv-magenta));
+}
+
+/* ── 10. Loading ──────────────────────────────────────────── */
+[data-world='multiverse'] {
+  --skeleton-border: 2px solid var(--mv-ink);
+  --skeleton-sheen: none;
+  --route-progress-fill: repeating-linear-gradient(-45deg, var(--mv-yellow) 0 8px, var(--mv-ink-black) 8px 16px);
+}
+:is(:root, .world-scope)[data-world='multiverse'] .ds-skeleton {
+  background-color: var(--skeleton-base);
+  background-image: radial-gradient(circle, var(--mv-dot) 28%, transparent 34%);
+  background-size: 8px 8px;
+  animation: mv-skeleton-print 0.7s steps(3, jump-none) infinite;
+}
+:is(:root, .world-scope)[data-world='multiverse'] .ds-skeleton::after {
+  display: none;
+}
+@keyframes mv-skeleton-print {
+  to { background-position: 8px 4px; }
+}
+:root[data-world='multiverse'] .route-progress {
+  border-block-end: 2px solid var(--mv-ink);
+  background: var(--background);
+}
+:root[data-world='multiverse'] .route-progress__bar {
+  animation-timing-function: steps(8, jump-end);
+}
+:root[data-world='multiverse'] .alux-brand-loader {
+  animation: mv-glyph-boil 0.5s steps(2, jump-none) infinite;
+  filter: drop-shadow(2px 0 0 var(--mv-cyan)) drop-shadow(-2px 0 0 var(--mv-magenta));
+}
+@keyframes mv-glyph-boil {
+  to { transform: translate(1px, -1px) rotate(-3deg); }
+}
+:root[data-world='multiverse'] .language-veil:not([data-phase='revealing']) {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background-image: radial-gradient(circle, var(--mv-dot) 30%, transparent 34%);
+  background-size: 12px 12px;
+  background-color: var(--veil-bg);
+  animation: mv-veil-in 240ms steps(4, jump-end) both;
+}
+@keyframes mv-veil-in {
+  from { clip-path: polygon(0 0, 0 0, 0 100%, 0 100%); }
+  to { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+}
+:root[data-world='multiverse'] .language-veil__language {
+  font-size: var(--type-h1-size);
+  text-shadow: 3px 3px 0 var(--mv-shadow) !important;
+  animation: mv-pop 360ms steps(4, jump-end) both;
+}
+@keyframes mv-pop {
+  0% { transform: scale(0.6) rotate(-6deg); opacity: 0; }
+  60% { transform: scale(1.12) rotate(2deg); opacity: 1; }
+}
+
+/* Loader: an inked panel bursting with the mark, colour plates
+   jittering off register. */
+[data-loader='multiverse'] .wl-mv-dots {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--mv-magenta) 30%, transparent 34%) 0 0 / 9px 9px;
+  -webkit-mask-image: radial-gradient(circle, black 30%, transparent 70%);
+  mask-image: radial-gradient(circle, black 30%, transparent 70%);
+  opacity: 0.6;
+  animation: mv-dots-pulse 0.8s steps(4, jump-none) infinite alternate;
+}
+[data-loader='multiverse'] .wl-mv-burst polygon {
+  fill: var(--mv-yellow);
+  stroke: var(--mv-ink-black);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+[data-loader='multiverse'] .wl-mv-burst {
+  transform-origin: 60px 60px;
+  animation: mv-burst-turn 1.2s steps(6, jump-none) infinite;
+}
+[data-loader='multiverse'] .wl-mv-panel {
+  left: 30px;
+  top: 30px;
+  width: 60px;
+  height: 60px;
+  background: #fffdf5;
+  border: 3px solid var(--mv-ink-black);
+  box-shadow: 4px 4px 0 0 var(--mv-ink-black);
+  rotate: -5deg;
+  animation: mv-panel-pop 1.2s steps(4, jump-none) infinite;
+}
+[data-loader='multiverse'] .wl-mv-ink { fill: var(--mv-ink-black); }
+[data-loader='multiverse'] .wl-mv-ghost--c { fill: var(--mv-cyan); animation: mv-ghost-c 0.34s steps(2, jump-none) infinite; }
+[data-loader='multiverse'] .wl-mv-ghost--m { fill: var(--mv-magenta); animation: mv-ghost-m 0.34s steps(2, jump-none) infinite; }
+[data-loader='multiverse'] .wl-mv-ghost,
+[data-loader='multiverse'] .wl-mv-ink { mix-blend-mode: multiply; }
+@keyframes mv-dots-pulse { to { transform: scale(1.12); } }
+@keyframes mv-burst-turn { to { transform: rotate(60deg); } }
+@keyframes mv-panel-pop {
+  0%, 100% { transform: scale(1); }
+  25% { transform: scale(1.08); }
+  50% { transform: scale(0.96); }
+}
+@keyframes mv-ghost-c { from { translate: -3px 1px; } to { translate: -1px -1px; } }
+@keyframes mv-ghost-m { from { translate: 3px -1px; } to { translate: 1px 2px; } }
+
+/* ── 11. Portal: the new world prints in, dot by dot ──────── */
+html[data-vt='world'][data-vt-to='multiverse']::view-transition-new(root) {
+  -webkit-mask-image: radial-gradient(circle, black var(--mv-print), transparent calc(var(--mv-print) + 1%));
+  mask-image: radial-gradient(circle, black var(--mv-print), transparent calc(var(--mv-print) + 1%));
+  -webkit-mask-size: 22px 22px;
+  mask-size: 22px 22px;
+  -webkit-mask-position: var(--vt-x) var(--vt-y);
+  mask-position: var(--vt-x) var(--vt-y);
+  animation: vt-mv-print 700ms steps(9, jump-end) both;
+}
+html[data-vt='world'][data-vt-from='multiverse']::view-transition-old(root) {
+  animation: vt-mv-shake 700ms steps(7, jump-end) both;
+}
+@keyframes vt-mv-print {
+  from { --mv-print: 0%; }
+  88% { --mv-print: 78%; }
+  to { --mv-print: 101%; }
+}
+@keyframes vt-mv-shake {
+  0% { transform: none; }
+  20% { transform: translate(-6px, 2px) rotate(-0.3deg); filter: saturate(1.6); }
+  40% { transform: translate(5px, -3px); }
+  60% { transform: translate(-3px, 4px) rotate(0.2deg); }
+  100% { transform: translate(0, 0) scale(0.98); opacity: 0.55; filter: saturate(1.6) contrast(1.1); }
+}
+
+/* ── 12. Explorer preview motif ───────────────────────────── */
+[data-world='multiverse'] .world-motif {
+  background-image:
+    radial-gradient(circle at 85% 20%, var(--mv-dot) 0 30%, transparent 34%),
+    radial-gradient(circle, var(--mv-dot) 28%, transparent 33%),
+    radial-gradient(circle, var(--mv-dot-2) 28%, transparent 33%),
+    repeating-conic-gradient(from 0deg at 90% 10%, var(--mv-lines) 0deg 0.8deg, transparent 0.8deg 5deg);
+  background-size: 100% 100%, 12px 12px, 16px 16px, 100% 100%;
+  background-position: 0 0, 0 0, 6px 6px, 0 0;
+  animation: motif-mv-boil 0.5s steps(2, jump-none) infinite;
+}
+@keyframes motif-mv-boil {
+  to { background-position: 1px -1px, 1px 0, 7px 5px, 0 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(:root, .world-scope)[data-world='multiverse'] :is(.theme-card-content, .theme-card-flex):hover,
+  :is(:root, .world-scope)[data-world='multiverse'] .ds-btn:hover {
+    transform: none;
+  }
+  [data-world='multiverse'] .world-motif,
+  :is(:root, .world-scope)[data-world='multiverse'] .ds-skeleton {
+    animation: none;
+  }
+}

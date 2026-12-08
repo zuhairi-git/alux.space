@@ -204,7 +204,7 @@ export default function PromptAsUxClient() {
             </div>
             <Link
               href={localizePath('/prompt', locale)}
-              className="inline-flex items-center gap-2 h-11 px-5 rounded-xl [background:var(--btn-primary-gradient)] text-[var(--text-on-primary)] text-sm font-semibold shadow-md shrink-0"
+              className="ds-btn ds-btn--primary inline-flex items-center gap-2 h-11 px-5 rounded-xl [background:var(--btn-primary-gradient)] text-[var(--text-on-primary)] text-sm font-semibold shadow-md shrink-0"
             >
               <span>{copy.labCta}</span>
               <Icon name="arrow_forward" size="xs" className="rtl-mirror" />
