@@ -1,3 +1,4 @@
+import project from '@/content/portfolio/intelligence-by-design';
 import { Metadata } from 'next';
 import { i18n, alternateLanguages } from '@/i18n';
 import IntelligenceByDesignClient from '@/components/portfolio/IntelligenceByDesignClient';
@@ -48,7 +49,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
         },
         alternates: {
             canonical: `${baseUrl}/${locale}/portfolio/intelligence-by-design`,
-            languages: alternateLanguages(baseUrl, '/portfolio/intelligence-by-design'),
+            languages: alternateLanguages(baseUrl, '/portfolio/intelligence-by-design', project.translated),
         }
     };
 }

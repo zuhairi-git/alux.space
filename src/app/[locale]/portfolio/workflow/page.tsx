@@ -1,6 +1,7 @@
+import project from '@/content/portfolio/workflow';
 import CaseStudyArticle from '@/components/portfolio/CaseStudyArticle';
 import { Metadata } from 'next';
-import { i18n, alternateLanguages } from '@/i18n';
+import { i18n, alternateLanguages, getLocaleConfig } from '@/i18n';
 import ProjectScope from '@/components/portfolio/ProjectScope';
 
 // Required for static site generation with internationalized routes
@@ -15,6 +16,10 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
         en: {
             title: 'Workflow Platform Case Study | Portfolio',
             description: 'A case study on building an AI-powered platform for seamless team collaboration, intelligent workspaces, and real-time activity tracking across iOS, Android, and collaboration portal.',
+        },
+        ar: {
+            title: 'دراسة حالة منصة سير العمل',
+            description: project.summary.ar ?? project.summary.en,
         },
         fi: {
             title: 'Työnkulkualustan tapaustutkimus | Portfolio',
@@ -32,7 +37,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
             description: metadata.description,
             url: `${baseUrl}/${locale}/portfolio/workflow`,
             siteName: 'Ali Al-Zuhairi',
-            locale: locale,
+            locale: getLocaleConfig(locale).ogLocale,
             type: 'website',
             images: [
                 {
@@ -54,7 +59,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
         },
         alternates: {
             canonical: `${baseUrl}/${locale}/portfolio/workflow`,
-            languages: alternateLanguages(baseUrl, '/portfolio/workflow'),
+            languages: alternateLanguages(baseUrl, '/portfolio/workflow', project.translated),
         }
     };
 }

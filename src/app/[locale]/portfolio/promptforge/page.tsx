@@ -1,3 +1,4 @@
+import project from '@/content/portfolio/promptforge';
 import { Metadata } from 'next';
 import { i18n, alternateLanguages } from '@/i18n';
 import PromptForgeClient from '@/components/portfolio/PromptForgeClient';
@@ -49,7 +50,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
         },
         alternates: {
             canonical: `${baseUrl}/${locale}/portfolio/promptforge`,
-            languages: alternateLanguages(baseUrl, '/portfolio/promptforge'),
+            languages: alternateLanguages(baseUrl, '/portfolio/promptforge', project.translated),
         }
     };
 }

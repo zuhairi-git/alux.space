@@ -82,6 +82,13 @@
     },
     "testimonials": {
       "title": "Kollegoiden & Johdon Suositukset"
+    },
+    "experience": {
+      "years": "vuotta",
+      "design": "Tuote- & UX-suunnittelu",
+      "leadership": "Tuotejohtajuus",
+      "research": "Järjestelmät & Tutkimus",
+      "prototyping": "AI- & Frontend-prototypointi"
     }
   },
   "collaboration": {
@@ -184,7 +191,14 @@
     "searchPlaceholder": "Hae kehotemalleja...",
     "artifact": "Tuotos",
     "allCategories": "Kaikki",
-    "categories": "Luokat"
+    "categories": "Luokat",
+    "categoryLabels": {
+      "Product Strategy": "Tuotestrategia",
+      "Design Systems": "Suunnittelujärjestelmät",
+      "Agentic UX": "Agenttipohjainen UX",
+      "UI Architecture": "Käyttöliittymäarkkitehtuuri",
+      "UX Research": "Käyttäjätutkimus"
+    }
   },
   "footer": {
     "copyright": "Kaikki oikeudet pidätetään.",
@@ -203,7 +217,8 @@
     }
   },
   "languageSwitcher": {
-    "title": "Kieli"
+    "title": "Kieli",
+    "changed": "Kieleksi vaihdettiin {{language}}"
   },
   "theme": {
     "light": "Vaalea paperi",
@@ -286,5 +301,12 @@
     "estimated": "Arvio",
     "illustrativeHint": "Esimerkkiluku, ei mitattu tulos.",
     "estimatedHint": "Arvio, ei mitattu tulos."
-  }
+  },
+  "skipLinks": {
+    "navigation": "Siirtymislinkit",
+    "main": "Siirry pääsisältöön",
+    "nav": "Siirry navigointiin",
+    "footer": "Siirry alatunnisteeseen"
+  },
+  "scrolledToTop": "Siirrytty sivun alkuun"
 }

@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useLanguage } from '@/context/LanguageContext';
 import { useTheme } from '@/context/ThemeContext';
 import { useTranslations } from '@/hooks/useTranslations';
+import { getTranslation } from '@/utils/translations';
 import { i18n, getLocaleConfig } from '@/i18n';
 import Tooltip from './ui/Tooltip';
 import { LiveRegion } from './ui/LiveRegion';
@@ -69,7 +70,9 @@ export default function LanguageSwitcher() {
     if (next === locale) return;
 
     setLocale(next);
-    setAnnouncement(`Language changed to ${getLocaleConfig(next).englishLabel}`);
+    setAnnouncement(getTranslation(next, 'languageSwitcher.changed', {
+      language: getLocaleConfig(next).label,
+    }));
   };
 
   const handleMenuKeyDown = (event: React.KeyboardEvent, index: number) => {
@@ -103,7 +106,7 @@ export default function LanguageSwitcher() {
             onClick={() => setOpen((value) => !value)}
             aria-haspopup="menu"
             aria-expanded={open}
-            aria-label={`${t('languageSwitcher.title')}: ${activeConfig.englishLabel}`}
+            aria-label={`${t('languageSwitcher.title')}: ${activeConfig.label}`}
             className={`
               relative flex items-center justify-center w-10 h-10 max-md:w-11 max-md:h-11 rounded-full transition-all duration-200 type-ui-body font-bold
               focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2

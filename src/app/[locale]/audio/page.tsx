@@ -1,5 +1,7 @@
 import React from 'react';
 import type { Metadata } from 'next';
+import { alternateLanguages, getLocaleConfig } from '@/i18n';
+import { getTranslation } from '@/utils/translations';
 import AudioLibraryClient from './AudioLibraryClient';
 import { audioLibraryConfig } from '@/content/audio';
 
@@ -11,40 +13,43 @@ interface AudioLibraryPageProps {
 
 export async function generateMetadata({ params }: AudioLibraryPageProps): Promise<Metadata> {
   const { locale } = await params;
+  const title = getTranslation(locale, 'audioPage.title');
+  const description = getTranslation(locale, 'audioPage.subtitle');
   const ogImage = `${baseUrl}/images/main.jpg`;
   
   return {
-    title: `${audioLibraryConfig.title} | Ali Al-Zuhairi`,
-    description: audioLibraryConfig.description,
+    title: `${title} | Ali Al-Zuhairi`,
+    description: description,
     keywords: ['audio', 'podcast', 'AI', 'technology', 'design', 'innovation', 'narration'],
     authors: [{ name: audioLibraryConfig.author, url: baseUrl }],
     openGraph: {
-      title: audioLibraryConfig.title,
-      description: audioLibraryConfig.description,
+      title: title,
+      description: description,
       type: 'website',
       url: `${baseUrl}/${locale}/audio`,
       siteName: 'Ali Al-Zuhairi',
-      locale: locale === 'fi' ? 'fi_FI' : 'en_US',
+      locale: getLocaleConfig(locale).ogLocale,
       images: [
         {
           url: ogImage,
           width: 1200,
           height: 630,
-          alt: audioLibraryConfig.title,
+          alt: title,
           type: 'image/jpeg'
         }
       ]
     },
     twitter: {
       card: 'summary_large_image',
-      title: audioLibraryConfig.title,
-      description: audioLibraryConfig.description,
+      title: title,
+      description: description,
       creator: '@alialzuhairi',
       site: '@alialzuhairi',
       images: [ogImage],
     },
     alternates: {
       canonical: `${baseUrl}/${locale}/audio`,
+      languages: alternateLanguages(baseUrl, '/audio'),
     },
     robots: {
       index: true,

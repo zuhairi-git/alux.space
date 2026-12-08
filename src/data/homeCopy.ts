@@ -1,3 +1,9 @@
+import type { Locale } from '../i18n';
+import sv from '../locales/sv/home';
+import de from '../locales/de/home';
+import es from '../locales/es/home';
+import da from '../locales/da/home';
+
 export interface FlagshipEcosystem {
   id: 'workflow' | 'market' | 'jobseeking';
   kicker: string;
@@ -93,7 +99,7 @@ export interface HomeLocaleCopy {
   contactDesignSystem: string;
 }
 
-export const HOME_COPY: Record<'en' | 'fi' | 'ar', HomeLocaleCopy> = {
+export const HOME_COPY: Record<Locale, HomeLocaleCopy> = {
   en: {
     statusBadge: 'Product Owner & Design Leader · Webropol, Helsinki',
     heroEyebrow: 'ALI AL-ZUHAIRI · PRODUCT STRATEGY × AI-NATIVE UX × DESIGN SYSTEMS',
@@ -725,19 +731,19 @@ export const HOME_COPY: Record<'en' | 'fi' | 'ar', HomeLocaleCopy> = {
     careerHeading: 'المسار المهني',
     careerEntries: [
       {
-        role: 'Product Owner & Designer',
+        role: 'مالك منتج ومصمم',
         company: 'Webropol · هلسنكي',
         period: '2023 – حتى الآن',
         impact: 'ملكية المنصة، التنسيق بين الفرق الدولية، وتكامل التحليلات الذكية.',
       },
       {
-        role: 'Senior Product Designer',
+        role: 'مصمم منتجات أول',
         company: 'Reslink Solutions · إسبو',
         period: '2016 – 2023 · 7 سنوات',
         impact: 'تصميم منظومات SaaS وتطبيقات العمليات الميدانية لعملاء المؤسسات عالمياً.',
       },
       {
-        role: 'UI/UX Designer',
+        role: 'مصمم واجهات وتجربة المستخدم',
         company: 'Reslink Solutions · هلسنكي',
         period: '2014 – 2016 · سنتان',
         impact: 'تأسيس أنماط تجربة الجوال وحلقات اختبار قابلية الاستخدام ومكتبات المكونات.',
@@ -786,4 +792,8 @@ export const HOME_COPY: Record<'en' | 'fi' | 'ar', HomeLocaleCopy> = {
     contactLinkedin: 'تواصل عبر LinkedIn',
     contactDesignSystem: 'استكشف نظام تصميم Alux',
   },
+  sv,
+  de,
+  es,
+  da,
 };

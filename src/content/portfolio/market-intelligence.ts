@@ -13,16 +13,28 @@ const project: Project = {
     en: 'AI Market Intelligence',
     fi: 'Tekoälypohjainen markkinatieto',
     ar: 'منصة ذكاء الأسواق المالية',
+    sv: "AI-baserad marknadsanalys",
+    de: "KI-gestützte Marktanalyse",
+    es: "Inteligencia de mercado con IA",
+    da: "AI-baseret markedsanalyse",
   },
   discipline: {
     en: 'Institutional Fintech Mobile',
     fi: 'Fintech-mobiilisovellus',
     ar: 'محطة أبحاث مالية ذكية للجوال',
+    sv: "Mobil fintech för institutioner",
+    de: "Mobile Fintech für Institutionen",
+    es: "Fintech móvil institucional",
+    da: "Mobil fintech til institutioner",
   },
   summary: {
     en: 'Source-grounded financial research terminal delivering cited SEC/earnings synthesis, scrubbable multi-timeframe charts, and AI volatility alerts.',
     fi: 'Lähdeviitteellinen sijoitustutkimussovellus reaaliaikaisilla tulosyhteenvedoilla, vuorovaikutteisilla kaavioilla ja älykkäillä hälytyksillä.',
     ar: 'تطبيق أبحاث مالية للمؤسسات يقدم ملخصات أرباح موثقة بالمصادر الرسمية ومخططات سعرية تفاعلية وتنبيهات فورية.',
+    sv: "Finansiell analysterminal med källbelagda rapportöversikter från SEC, interaktiva diagram och AI-baserade volatilitetsaviseringar.",
+    de: "Finanzanalyse mit quellenbasierten SEC- und Ergebnisübersichten, interaktiven Zeitreihen und KI-Volatilitätsmeldungen.",
+    es: "Terminal financiero con resúmenes de informes SEC y resultados con fuentes, gráficos interactivos y alertas de volatilidad con IA.",
+    da: "Finansiel analyseterminal med kildebelagte SEC- og regnskabsoversigter, interaktive diagrammer og AI-baserede volatilitetsbeskeder.",
   },
   metrics: [
     {

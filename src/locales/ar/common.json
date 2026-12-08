@@ -82,6 +82,13 @@
     },
     "testimonials": {
       "title": "توصيات القادة والزملاء"
+    },
+    "experience": {
+      "years": "سنوات",
+      "design": "تصميم المنتجات وتجربة المستخدم",
+      "leadership": "قيادة وإدارة المنتجات",
+      "research": "أنظمة التصميم وأبحاث المستخدمين",
+      "prototyping": "الذكاء الاصطناعي والنماذج البرمجية"
     }
   },
   "collaboration": {
@@ -184,7 +191,14 @@
     "searchPlaceholder": "ابحث في قوالب الأوامر...",
     "artifact": "المُخرَج",
     "allCategories": "الكل",
-    "categories": "التصنيفات"
+    "categories": "التصنيفات",
+    "categoryLabels": {
+      "Product Strategy": "استراتيجية المنتج",
+      "Design Systems": "أنظمة التصميم",
+      "Agentic UX": "تجربة المستخدم مع الوكلاء",
+      "UI Architecture": "بنية واجهة المستخدم",
+      "UX Research": "أبحاث تجربة المستخدم"
+    }
   },
   "footer": {
     "copyright": "جميع الحقوق محفوظة.",
@@ -203,7 +217,8 @@
     }
   },
   "languageSwitcher": {
-    "title": "اللغة"
+    "title": "اللغة",
+    "changed": "تم تغيير اللغة إلى {{language}}"
   },
   "theme": {
     "light": "ورق نهاري",
@@ -286,5 +301,12 @@
     "estimated": "تقديري",
     "illustrativeHint": "رقم توضيحي وليس نتيجة مُقاسة.",
     "estimatedHint": "تقدير وليس نتيجة مُقاسة."
-  }
+  },
+  "skipLinks": {
+    "navigation": "روابط الانتقال السريع",
+    "main": "انتقل إلى المحتوى الرئيسي",
+    "nav": "انتقل إلى التنقل",
+    "footer": "انتقل إلى التذييل"
+  },
+  "scrolledToTop": "تم الانتقال إلى أعلى الصفحة"
 }

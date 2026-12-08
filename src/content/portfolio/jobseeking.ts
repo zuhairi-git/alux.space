@@ -13,16 +13,28 @@ const project: Project = {
     en: 'Career Coach & Job Seeker',
     fi: 'Uravalmentaja & Työnhaku',
     ar: 'مدرب المسار المهني والبحث عن عمل',
+    sv: "Karriärcoach och jobbsökning",
+    de: "Karrierecoach und Jobsuche",
+    es: "Orientación profesional y búsqueda de empleo",
+    da: "Karrierecoach og jobsøgning",
   },
   discipline: {
     en: 'Consumer AI Mobile App',
     fi: 'AI-työnhakusovellus',
     ar: 'تطبيق ذكي للتوظيف والتدريب المهني',
+    sv: "AI-app för konsumenter",
+    de: "Mobile KI-App für Verbraucher",
+    es: "Aplicación móvil de IA para consumidores",
+    da: "Mobil AI-app til forbrugere",
   },
   summary: {
     en: 'Transparent local job discovery pairing explainable fit scoring ("Why 94% match") with 1-tap smart apply and mock-interview coaching.',
     fi: 'Läpinäkyvä työnhakusovellus, joka yhdistää selitettävän sopivuusprosentin, yhden painalluksen haun ja tekoälyvalmentajan.',
     ar: 'منصة شفافة لاكتشاف الوظائف تجمع تفسير نسبة التوافق مع التقديم الذكي السريع ومدرب المقابلات التفاعلي.',
+    sv: "Lokal jobbsökning med förklarbara matchningspoäng, snabbansökan och intervjuträning.",
+    de: "Lokale Jobsuche mit nachvollziehbarer Eignungsbewertung, Schnellbewerbung und Interviewtraining.",
+    es: "Búsqueda de empleo local con puntuación de compatibilidad explicable, solicitud rápida y práctica de entrevistas.",
+    da: "Lokal jobsøgning med forklarlig matchscore, hurtig ansøgning og interviewtræning.",
   },
   metrics: [
     {

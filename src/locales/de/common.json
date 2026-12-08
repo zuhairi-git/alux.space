@@ -1,0 +1,312 @@
+{
+  "nav": {
+    "home": "Startseite",
+    "portfolio": "Portfolio",
+    "blog": "Artikel",
+    "audio": "Podcast",
+    "prompts": "KI-Labor",
+    "workExperience": "Berufserfahrung",
+    "digitalDreams": "Philosophie",
+    "strengthsSkills": "Stärken und Kompetenzen",
+    "podcast": "Podcast",
+    "testimonials": "Empfehlungen",
+    "designSystem": "Designsystem",
+    "search": "Suchen und öffnen",
+    "liveApps": "Interaktive Prototypen",
+    "strategyCases": "Strategie und Systeme",
+    "aiSeries": "Reihe zu KI-nativer UX"
+  },
+  "close": "Schließen",
+  "command": {
+    "placeholder": "Fallstudie, Prototyp, Artikel, Design oder Sprache suchen …",
+    "empty": "Keine passenden Seiten oder Aktionen gefunden.",
+    "sections": {
+      "prototypes": "Interaktive App-Prototypen",
+      "portfolio": "Fallstudien",
+      "writing": "Artikel",
+      "navigation": "Seiten und Studios",
+      "actions": "Design und Sprache"
+    },
+    "hintNavigate": "Navigieren",
+    "hintSelect": "Öffnen",
+    "hintClose": "Esc"
+  },
+  "audioDock": {
+    "nowPlaying": "Aktuelle Wiedergabe",
+    "play": "Audio abspielen",
+    "pause": "Audio pausieren",
+    "Rewind": "15 Sekunden zurück",
+    "forward": "15 Sekunden vor",
+    "openStudio": "Audiostudio öffnen",
+    "dismiss": "Player schließen",
+    "position": "Wiedergabeposition",
+    "speed": "Wiedergabegeschwindigkeit {{rate}}×"
+  },
+  "portfolio": {
+    "overview": "Ausgewählte Arbeiten",
+    "cases": {
+      "accessibility": "Inklusives Designsystem",
+      "healthcare": "Priorisierung im Gesundheitswesen",
+      "collaboration": "Workflow-Plattform",
+      "jobseeking": "Karrierecoach und Jobsuche",
+      "marketIntelligence": "KI-gestützte Marktanalyse",
+      "gameStrategy": "Strategie für die Spieleentwicklung",
+      "promptforge": "PromptForge Studio",
+      "axiom": "Axiom-Designsystem für KI",
+      "delegate": "Agentenbasierte Workflows mit Delegate",
+      "intelligenceByDesign": "Intelligenz durch Design",
+      "promptAsUx": "Der Prompt als Benutzeroberfläche"
+    }
+  },
+  "home": {
+    "hero": {
+      "title": "Hallo, ich bin Ali Al-Zuhairi",
+      "subtitle": "Ich leite KI-orientierte Produktarbeit und mache komplexe Systeme verständlich.",
+      "cta": "Ausgewählte Arbeiten ansehen"
+    },
+    "about": {
+      "title": "Ich gestalte digitale Systeme, denen Menschen vertrauen",
+      "intro": "Ich bin Ali, Product Owner und Design Lead in Helsinki. Von Damaskus bis Helsinki habe ich menschenzentrierte KI und Unternehmensplattformen gestaltet und dabei Produktstrategie, Systemarchitektur und konkretes Designhandwerk verbunden.",
+      "quote": "Ich verbinde strategische Produktführung mit ruhigen, vertrauenswürdigen KI-Interaktionen.",
+      "second": "Bei Webropol und Reslink Solutions habe ich im letzten Jahrzehnt funktionsübergreifende Entwicklungs- und Designteams geleitet. Gemeinsam haben wir komplexe Anforderungen in konsistente Designsysteme, mobile Apps und KI-gestützte Workflows übersetzt.",
+      "third": "Ich schreibe auch über KI-native UX, produziere einen Podcast und baue interaktive Prototypen für mehrere Plattformen, die Designideen mit Produktionscode verbinden."
+    },
+    "workExperience": {
+      "title": "Beruflicher Werdegang",
+      "current": "Aktuelle Führungsrolle",
+      "previous": "Frühere Rollen",
+      "earlier": "Erste Erfahrungen"
+    },
+    "skills": {
+      "title": "Kompetenzen und Arbeitsweise"
+    },
+    "testimonials": {
+      "title": "Empfehlungen von Kollegen und Führungskräften"
+    },
+    "experience": {
+      "years": "Jahre",
+      "design": "Produkt- und UX-Design",
+      "leadership": "Produktleitung",
+      "research": "Systeme und Nutzerforschung",
+      "prototyping": "KI- und Frontend-Prototyping"
+    }
+  },
+  "collaboration": {
+    "title": "Workflow-Plattform",
+    "intro": "Die Plattform verbindet KI-gestützte Zusammenarbeit, intelligente Arbeitsbereiche und Teamarbeit in Echtzeit auf iOS 26, Android 16 und in einem eigenen Desktop-Portal.",
+    "projectType": "Projekttyp",
+    "timeline": "Zeitplan",
+    "tools": "Werkzeuge",
+    "roles": "Rollen",
+    "objectives": "Ziele",
+    "designProcess": {
+      "title": "Designprozess",
+      "discover": "Erkunden",
+      "discoverDesc": "Bedürfnisse und Probleme der Nutzer erforschen",
+      "define": "Definieren",
+      "defineDesc": "Erkenntnisse auswerten und die Aufgabe eingrenzen",
+      "develop": "Entwickeln",
+      "developDesc": "Lösungskonzepte entwickeln",
+      "deliver": "Umsetzen",
+      "deliverDesc": "Mit Nutzern testen und die Lösung weiterentwickeln"
+    }
+  },
+  "jobseeking": {
+    "title": "Karrierecoach und Jobsuche",
+    "intro": "Eine App für zwei mobile Plattformen, die die Suche nach lokalen Jobs, Teilzeitstellen und flexibler Arbeit transparenter macht. Sie kombiniert nachvollziehbare Eignungswerte mit einem persönlichen KI-Karrierecoach."
+  },
+  "blogPage": {
+    "title": "Artikel und Einblicke",
+    "description": "Artikel und Praxisberichte über Product Ownership, Designsysteme, KI-native UX und die Führung interdisziplinärer Teams.",
+    "metaTitle": "Artikel und Einblicke · Ali Al-Zuhairi",
+    "metaDescription": "Perspektiven auf Designführung, Produktmanagement und das Zusammenspiel von Kreativität und Technologie.",
+    "kicker": "ARTIKEL UND PRAXISBERICHTE",
+    "allTopics": "Alle Themen",
+    "searchPlaceholder": "Artikel nach Thema suchen …",
+    "leadBadge": "EMPFOHLENER ARTIKEL",
+    "readArticle": "Artikel lesen",
+    "listen": "Anhören",
+    "pause": "Pausieren",
+    "empty": "Keine Artikel entsprechen dem Filter.",
+    "topics": "Themen",
+    "languages": "Verfügbar auf {{languages}}"
+  },
+  "blog": {
+    "aria": {
+      "listenToArticle": "Artikel anhören",
+      "breadcrumb": "Artikelnavigation",
+      "backToBlog": "Zurück zu allen Artikeln",
+      "tags": "Schlagwörter des Artikels",
+      "articleMeta": "Artikelinformationen",
+      "authorPhoto": "Foto des Autors",
+      "readTime": "Geschätzte Lesezeit",
+      "audioNarration": "Gesprochene Fassung",
+      "featuredImage": "Artikelbild",
+      "featuredImageFor": "Artikelbild für",
+      "audioLanguage": "Audiosprache: Englisch",
+      "shareAudio": "Audio teilen",
+      "copyAudioLink": "Audiolink kopieren",
+      "audioLinkCopied": "Audiolink in die Zwischenablage kopiert!",
+      "downloadAudio": "Audiodatei herunterladen",
+      "socialShare": "Artikel teilen",
+      "shareButtons": "Schaltflächen zum Teilen",
+      "shareOn": "Teilen auf",
+      "mobileShareButtons": "Schaltflächen zum Teilen auf Mobilgeräten",
+      "cardLabel": "Artikel {{title}} lesen. Veröffentlicht am {{date}}. {{readingTime}}. Schlagwörter: {{tags}}.",
+      "category": "Kategorie: {{name}}",
+      "tag": "Schlagwort: {{name}}",
+      "publishedOn": "Veröffentlicht am {{date}}",
+      "progress": "Lesefortschritt",
+      "progressAnnounce": "Lesefortschritt: {{percent}} %",
+      "progressValue": "{{percent}} % gelesen",
+      "postNavigation": "Neuere und ältere Artikel"
+    },
+    "back": "Zurück zu allen Artikeln",
+    "listenNarration": "Gesprochene Fassung anhören",
+    "pauseNarration": "Gesprochene Fassung pausieren",
+    "audioVersion": "Audiofassung",
+    "readingTime": "{{minutes}} Min. Lesezeit",
+    "readingTimeLong": "{{minutes}} Min. Lesezeit",
+    "onThisPage": "Auf dieser Seite",
+    "readingProgress": "Lesefortschritt",
+    "fallbackNotice": "Dieser Artikel wird im englischen Original angezeigt.",
+    "authorBio": "Product Owner und Design Lead in Helsinki mit Schwerpunkt auf KI-nativer UX-Architektur, Designsystemen und plattformübergreifenden Produkten.",
+    "relatedCases": "Von der Idee zum Produkt: verwandte Fallstudien",
+    "minutesLeft": "Noch {{minutes}} Min.",
+    "newer": "Neuerer Artikel",
+    "older": "Älterer Artikel",
+    "relatedArticles": "Verwandte Artikel",
+    "share": "Teilen",
+    "backToTop": "Nach oben"
+  },
+  "promptsPage": {
+    "title": "Labor für KI-UX und Prompts",
+    "subtitle": "In der Praxis erprobte Prompt-Architekturen, Leitplanken für Agenten und strukturierte UI-Workflows",
+    "kicker": "LABOR FÜR KI-UX UND PROMPT-ARCHITEKTUR",
+    "copyBtn": "Prompt kopieren",
+    "copiedBtn": "Kopiert!",
+    "customizeVars": "Variablen direkt anpassen:",
+    "studioCta": "PromptForge Desktop Studio öffnen",
+    "essayCta": "Fallstudie zum Prompt als Benutzeroberfläche lesen",
+    "searchPlaceholder": "Prompt-Vorlagen suchen …",
+    "artifact": "Ergebnisformat",
+    "allCategories": "Alle",
+    "categories": "Kategorien",
+    "categoryLabels": {
+      "Product Strategy": "Produktstrategie",
+      "Design Systems": "Designsysteme",
+      "Agentic UX": "Agentenbasierte UX",
+      "UI Architecture": "UI-Architektur",
+      "UX Research": "Nutzerforschung"
+    }
+  },
+  "footer": {
+    "copyright": "Alle Rechte vorbehalten.",
+    "quickLinks": "Website erkunden",
+    "portfolio": "Ausgewählte Projekte",
+    "contact": "Kontakt",
+    "location": "Helsinki, Finnland",
+    "profession": "Product Owner und Design Lead",
+    "aria": {
+      "siteFooter": "Fußzeile mit Navigation, Fallstudien und Social-Media-Links",
+      "socialMedia": "Links zu sozialen Medien",
+      "socialPlatform": "Soziale Plattform",
+      "quickLinks": "Schnellnavigation",
+      "portfolioLinks": "Links zu Portfolio und Projekten",
+      "emailContact": "E-Mail-Kontakt"
+    }
+  },
+  "languageSwitcher": {
+    "title": "Sprache",
+    "changed": "Sprache geändert zu {{language}}"
+  },
+  "theme": {
+    "light": "Tageslicht",
+    "dark": "Dunkler Smaragd",
+    "colorful": "Kosmische Aurora"
+  },
+  "translationBadge": {
+    "machineTranslated": "Mit KI übersetzt"
+  },
+  "portfolioPage": {
+    "metaTitle": "Portfolio und interaktive Anwendungen · Ali Al-Zuhairi",
+    "metaDescription": "Entdecke {{count}} Fallstudien zu UX-Design, KI-Produktarchitektur und Produktführung mit Prototypen für iOS 26, Android 16 und Desktop.",
+    "kicker": "PORTFOLIO UND INTERAKTIVE PRODUKTE",
+    "title": "Ausgewählte Arbeiten, Systeme und interaktive Anwendungen",
+    "description": "{{count}} veröffentlichte Fallstudien zu Produkten für iOS 26, Android 16 und das Web, Strategiesimulatoren für regulierte Bereiche und Werkzeugen für KI-native UX.",
+    "searchPlaceholder": "Fallstudien oder Plattformen suchen …",
+    "explore": "Fallstudie ansehen",
+    "tiers": {
+      "all": {
+        "tab": "Alle Arbeiten"
+      },
+      "flagship": {
+        "tab": "Hauptprojekte",
+        "heading": "01 · Plattformübergreifende Hauptprojekte",
+        "badge": "Hauptprojekt"
+      },
+      "strategy": {
+        "tab": "Strategie und Systeme",
+        "heading": "02 · Produktstrategie, Governance und Designsysteme",
+        "badge": "Strategie"
+      },
+      "ai-ux": {
+        "tab": "KI-native UX und Labore",
+        "heading": "03 · KI-native UX und interaktive Labore",
+        "badge": "KI-UX"
+      }
+    },
+    "filters": "Nach Art der Arbeit filtern",
+    "empty": "Keine Fallstudien entsprechen der Suche."
+  },
+  "audioPage": {
+    "kicker": "AUDIOSTUDIO UND PODCAST",
+    "title": "Podcast und Audioartikel",
+    "subtitle": "Starte eine Folge oder einen gesprochenen Artikel. Die Wiedergabe läuft im Miniplayer weiter, während du Fallstudien ansiehst.",
+    "all": "Alle Folgen",
+    "search": "Folgen oder Themen suchen …",
+    "play": "Folge abspielen",
+    "pause": "Pausieren",
+    "details": "Notizen zur Folge",
+    "featured": "EMPFOHLENE FOLGE",
+    "back": "Zurück zum Audiostudio",
+    "related": "Mehr aus dem Audiostudio",
+    "track": "Audiospur",
+    "download": "{{format}} herunterladen",
+    "listen": "Anhören",
+    "notFound": "Audio nicht gefunden"
+  },
+  "stage": {
+    "kicker": "INTERAKTIVER PROTOTYP",
+    "heading": "Teste die Anwendung direkt in der Fallstudie",
+    "sub": "Wechsle zwischen iOS 26 Liquid Glass, Android 16 Material 3 Expressive und dem Desktop-Arbeitsbereich.",
+    "compareOn": "Vergleich schließen",
+    "compareOff": "iOS und Android nebeneinander vergleichen",
+    "openStudio": "Vollständiges Studio öffnen",
+    "uxNotes": "Anmerkungen zur plattformspezifischen UX",
+    "openPrototype": "Prototyp öffnen",
+    "posterHint": "Auf einem Smartphone öffnet sich der Prototyp im Vollbild.",
+    "choose": "Prototyp"
+  },
+  "caseStudy": {
+    "back": "Zurück zu den ausgewählten Arbeiten",
+    "chapters": "Kapitel",
+    "progress": "Lesefortschritt",
+    "chapterOf": "{{current}} von {{total}}",
+    "fallbackNotice": "Diese Fallstudie wird bis zur Übersetzung auf Englisch angezeigt.",
+    "figuresNote": "Die Zahlen in dieser Fallstudie dienen als Beispiele, sofern sie nicht als gemessen gekennzeichnet sind."
+  },
+  "metric": {
+    "illustrative": "Beispielwert",
+    "estimated": "Schätzwert",
+    "illustrativeHint": "Ein Beispielwert ohne zugrunde liegende Messung.",
+    "estimatedHint": "Ein Schätzwert ohne zugrunde liegende Messung."
+  },
+  "skipLinks": {
+    "navigation": "Sprunglinks",
+    "main": "Zum Hauptinhalt springen",
+    "nav": "Zur Navigation springen",
+    "footer": "Zur Fußzeile springen"
+  },
+  "scrolledToTop": "Seitenanfang erreicht"
+}

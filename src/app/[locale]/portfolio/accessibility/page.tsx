@@ -1,3 +1,4 @@
+import project from '@/content/portfolio/accessibility';
 import AccessibilityClient from '@/components/portfolio/AccessibilityClient';
 import { Metadata } from 'next';
 import { i18n, alternateLanguages } from '@/i18n';
@@ -55,7 +56,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     },
     alternates: {
       canonical: `${baseUrl}/${locale}/portfolio/accessibility`,
-      languages: alternateLanguages(baseUrl, '/portfolio/accessibility'),
+      languages: alternateLanguages(baseUrl, '/portfolio/accessibility', project.translated),
     },
   };
 }

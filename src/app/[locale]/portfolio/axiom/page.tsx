@@ -1,3 +1,4 @@
+import project from '@/content/portfolio/axiom';
 import { Metadata } from 'next';
 import { i18n, alternateLanguages } from '@/i18n';
 import AxiomClient from '@/components/portfolio/AxiomClient';
@@ -48,7 +49,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
         },
         alternates: {
             canonical: `${baseUrl}/${locale}/portfolio/axiom`,
-            languages: alternateLanguages(baseUrl, '/portfolio/axiom'),
+            languages: alternateLanguages(baseUrl, '/portfolio/axiom', project.translated),
         }
     };
 }

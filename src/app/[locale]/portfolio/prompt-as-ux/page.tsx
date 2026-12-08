@@ -1,3 +1,4 @@
+import project from '@/content/portfolio/prompt-as-ux';
 import { Metadata } from 'next';
 import { i18n, alternateLanguages } from '@/i18n';
 import PromptAsUxClient from '@/components/portfolio/PromptAsUxClient';
@@ -48,7 +49,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
         },
         alternates: {
             canonical: `${baseUrl}/${locale}/portfolio/prompt-as-ux`,
-            languages: alternateLanguages(baseUrl, '/portfolio/prompt-as-ux'),
+            languages: alternateLanguages(baseUrl, '/portfolio/prompt-as-ux', project.translated),
         }
     };
 }

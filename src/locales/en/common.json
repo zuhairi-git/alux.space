@@ -82,6 +82,13 @@
     },
     "testimonials": {
       "title": "Peer & Executive Endorsements"
+    },
+    "experience": {
+      "years": "years",
+      "design": "Product & UX Design",
+      "leadership": "Product Leadership",
+      "research": "Systems & Research",
+      "prototyping": "AI & Frontend Prototyping"
     }
   },
   "collaboration": {
@@ -184,7 +191,14 @@
     "searchPlaceholder": "Search prompt blueprints...",
     "artifact": "Output artifact",
     "allCategories": "All",
-    "categories": "Categories"
+    "categories": "Categories",
+    "categoryLabels": {
+      "Product Strategy": "Product Strategy",
+      "Design Systems": "Design Systems",
+      "Agentic UX": "Agentic UX",
+      "UI Architecture": "UI Architecture",
+      "UX Research": "UX Research"
+    }
   },
   "footer": {
     "copyright": "All rights reserved.",
@@ -203,7 +217,8 @@
     }
   },
   "languageSwitcher": {
-    "title": "Language"
+    "title": "Language",
+    "changed": "Language changed to {{language}}"
   },
   "theme": {
     "light": "Daylight Paper",
@@ -286,5 +301,12 @@
     "estimated": "Estimate",
     "illustrativeHint": "An example figure, not a measured result.",
     "estimatedHint": "An estimate, not a measured result."
-  }
+  },
+  "skipLinks": {
+    "navigation": "Skip navigation links",
+    "main": "Skip to main content",
+    "nav": "Skip to navigation",
+    "footer": "Skip to footer"
+  },
+  "scrolledToTop": "Scrolled to top of page"
 }

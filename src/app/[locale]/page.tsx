@@ -1,5 +1,6 @@
 import React from 'react';
 import { Metadata } from 'next';
+import { getTranslation } from '@/utils/translations';
 import HomePage from '@/components/home/HomePage';
 import { i18n, getLocaleConfig, alternateLanguages } from '@/i18n';
 
@@ -18,7 +19,7 @@ export async function generateMetadata({
   const { locale } = await params;
   const config = getLocaleConfig(locale);
 
-  const localizedMetadata: Record<string, { title: string; description: string }> = {
+  const localizedMetadata: Partial<Record<string, { title: string; description: string }>> = {
     en: {
       title: 'Ali Al-Zuhairi | Product Designer & UX Leader',
       description:
@@ -31,7 +32,10 @@ export async function generateMetadata({
     },
   };
 
-  const metadata = localizedMetadata[config.code] ?? localizedMetadata.en;
+  const metadata = localizedMetadata[config.code] ?? {
+    title: `Ali Al-Zuhairi | ${getTranslation(locale, 'footer.profession')}`,
+    description: getTranslation(locale, 'home.hero.subtitle'),
+  };
 
   return {
     title: metadata.title,

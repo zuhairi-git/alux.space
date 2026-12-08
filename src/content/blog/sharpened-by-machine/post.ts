@@ -33,6 +33,10 @@ const post: Post = {
       description:
         'Opi käyttämään tekoälyä älyllisenä vastustajana kriittisen ajattelun vahvistamiseksi. Tutustu strategioihin tekoälyn haastavuuteen, kognitiivisen riippuvuuden välttämiseen ja inhimillisten kykyjen kehittämiseen tekoälyn aikakaudella.',
     },
+    ar: {
+      title: 'كيف يصقل الذكاء الاصطناعي تفكيرنا حين نتحدّاه',
+      description: 'كيف تستخدم الذكاء الاصطناعي خصماً فكرياً لصقل التفكير النقدي وتجنّب الاعتماد الذهني عليه وتنمية القدرات البشرية في عصره.',
+    },
   },
 };
 

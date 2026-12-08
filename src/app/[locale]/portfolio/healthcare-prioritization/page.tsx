@@ -1,3 +1,4 @@
+import project from '@/content/portfolio/healthcare-prioritization';
 import HealthcarePrioritizationClient from '@/components/portfolio/HealthcarePrioritizationClient';
 import { Metadata } from 'next';
 import { i18n, alternateLanguages } from '@/i18n';
@@ -56,7 +57,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     },
     alternates: {
       canonical: `${baseUrl}/${locale}/portfolio/healthcare-prioritization`,
-      languages: alternateLanguages(baseUrl, '/portfolio/healthcare-prioritization'),
+      languages: alternateLanguages(baseUrl, '/portfolio/healthcare-prioritization', project.translated),
     },
   };
 }

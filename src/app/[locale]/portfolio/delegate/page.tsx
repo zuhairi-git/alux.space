@@ -1,3 +1,4 @@
+import project from '@/content/portfolio/delegate';
 import { Metadata } from 'next';
 import { i18n, alternateLanguages } from '@/i18n';
 import DelegateClient from '@/components/portfolio/DelegateClient';
@@ -48,7 +49,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
         },
         alternates: {
             canonical: `${baseUrl}/${locale}/portfolio/delegate`,
-            languages: alternateLanguages(baseUrl, '/portfolio/delegate'),
+            languages: alternateLanguages(baseUrl, '/portfolio/delegate', project.translated),
         }
     };
 }

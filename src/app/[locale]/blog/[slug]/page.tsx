@@ -20,6 +20,7 @@ import {
   getPost,
   isPostTranslated,
   postCopy,
+  postLocales,
   posts,
   relatedPosts,
 } from '@/content/blog';
@@ -55,7 +56,8 @@ export async function generateMetadata({
 
   const copy = postCopy(post, locale);
   const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://alux.space';
-  const postUrl = `${baseUrl}/${locale}/blog/${slug}`;
+  const articleLocale = isPostTranslated(post, locale) ? locale : i18n.defaultLocale;
+  const postUrl = `${baseUrl}/${articleLocale}/blog/${slug}`;
   const imageUrl = post.image.startsWith('http') ? post.image : `${baseUrl}${post.image}`;
 
   return {
@@ -68,7 +70,7 @@ export async function generateMetadata({
       type: 'article',
       url: postUrl,
       siteName: 'Ali Al-Zuhairi',
-      locale: getLocaleConfig(locale).ogLocale,
+      locale: getLocaleConfig(articleLocale).ogLocale,
       publishedTime: new Date(post.date).toISOString(),
       authors: [post.author],
       tags: post.tags,
@@ -84,7 +86,7 @@ export async function generateMetadata({
     },
     alternates: {
       canonical: postUrl,
-      languages: alternateLanguages(baseUrl, `/blog/${slug}`),
+      languages: alternateLanguages(baseUrl, `/blog/${slug}`, postLocales(post)),
     },
   };
 }

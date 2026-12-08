@@ -1,3 +1,4 @@
+import { getTranslation } from '@/utils/translations';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { i18n, isLocale, getLocaleConfig } from '@/i18n';
@@ -8,7 +9,7 @@ export function generateStaticParams() {
 
 const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://alux.space';
 
-const siteMetadata: Record<string, { title: string; description: string; keywords: string }> = {
+const siteMetadata: Partial<Record<string, { title: string; description: string; keywords?: string }>> = {
   en: {
     title: 'Ali Al-Zuhairi - Product Owner & Design Leader',
     description:
@@ -47,7 +48,10 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const config = getLocaleConfig(locale);
-  const content = siteMetadata[config.code] ?? siteMetadata.en;
+  const content = siteMetadata[config.code] ?? {
+    title: `Ali Al-Zuhairi - ${getTranslation(locale, 'footer.profession')}`,
+    description: getTranslation(locale, 'home.hero.subtitle'),
+  };
 
   return {
     title: {

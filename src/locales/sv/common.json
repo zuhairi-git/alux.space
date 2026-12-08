@@ -1,0 +1,312 @@
+{
+  "nav": {
+    "home": "Startsida",
+    "portfolio": "Portfolio",
+    "blog": "Artiklar",
+    "audio": "Podd",
+    "prompts": "AI-labb",
+    "workExperience": "Arbetslivserfarenhet",
+    "digitalDreams": "Filosofi",
+    "strengthsSkills": "Styrkor och kompetenser",
+    "podcast": "Podd",
+    "testimonials": "Rekommendationer",
+    "designSystem": "Designsystem",
+    "search": "Sök och gå till",
+    "liveApps": "Interaktiva prototyper",
+    "strategyCases": "Strategi och system",
+    "aiSeries": "Serie om AI-baserad UX"
+  },
+  "close": "Stäng",
+  "command": {
+    "placeholder": "Gå till en fallstudie, prototyp, artikel, ett tema eller ett språk…",
+    "empty": "Inga sidor eller åtgärder matchar sökningen.",
+    "sections": {
+      "prototypes": "Interaktiva appprototyper",
+      "portfolio": "Fallstudier",
+      "writing": "Artiklar",
+      "navigation": "Sidor och studior",
+      "actions": "Tema och språk"
+    },
+    "hintNavigate": "Navigera",
+    "hintSelect": "Öppna",
+    "hintClose": "Esc"
+  },
+  "audioDock": {
+    "nowPlaying": "Spelas nu",
+    "play": "Spela upp ljud",
+    "pause": "Pausa ljud",
+    "Rewind": "Spola tillbaka 15 sekunder",
+    "forward": "Spola fram 15 sekunder",
+    "openStudio": "Öppna ljudstudion",
+    "dismiss": "Stäng spelaren",
+    "position": "Uppspelningsposition",
+    "speed": "Uppspelningshastighet {{rate}}×"
+  },
+  "portfolio": {
+    "overview": "Utvalda arbeten",
+    "cases": {
+      "accessibility": "Inkluderande designsystem",
+      "healthcare": "Prioritering inom vården",
+      "collaboration": "Plattform för arbetsflöden",
+      "jobseeking": "Karriärcoach och jobbsökning",
+      "marketIntelligence": "AI-baserad omvärldsanalys",
+      "gameStrategy": "Strategi för spelutveckling",
+      "promptforge": "PromptForge Studio",
+      "axiom": "Designsystemet Axiom för AI",
+      "delegate": "Agentbaserade arbetsflöden med Delegate",
+      "intelligenceByDesign": "Intelligens genom design",
+      "promptAsUx": "Prompten som användargränssnitt"
+    }
+  },
+  "home": {
+    "hero": {
+      "title": "Hej, jag heter Ali Al-Zuhairi",
+      "subtitle": "Jag leder AI-inriktat produktarbete och gör komplexa system begripliga.",
+      "cta": "Utforska utvalda arbeten"
+    },
+    "about": {
+      "title": "Jag bygger digitala system som människor litar på",
+      "intro": "Jag heter Ali och är produktägare och designledare i Helsingfors. Från Damaskus till Helsingfors har jag arbetat med människocentrerad AI och företagsplattformar i skärningspunkten mellan produktstrategi, systemarkitektur och praktiskt hantverk.",
+      "quote": "Jag förenar strategisk produktledning med lugna AI-upplevelser som människor kan lita på.",
+      "second": "På Webropol och Reslink Solutions har jag under det senaste decenniet lett tvärfunktionella utvecklings- och designteam som omvandlat komplexa företagsbehov till sammanhängande designsystem, mobilappar och AI-stödda arbetsflöden.",
+      "third": "Jag skriver också om AI-baserad UX, driver en podd och bygger interaktiva prototyper för flera plattformar som för designidéer närmare produktionskod."
+    },
+    "workExperience": {
+      "title": "Karriär",
+      "current": "Nuvarande ledarroll",
+      "previous": "Tidigare roller",
+      "earlier": "Tidig erfarenhet"
+    },
+    "skills": {
+      "title": "Kompetenser och arbetssätt"
+    },
+    "testimonials": {
+      "title": "Rekommendationer från kollegor och chefer"
+    },
+    "experience": {
+      "years": "år",
+      "design": "Produkt- och UX-design",
+      "leadership": "Produktledning",
+      "research": "System och användarforskning",
+      "prototyping": "AI- och frontendprototyper"
+    }
+  },
+  "collaboration": {
+    "title": "Plattform för arbetsflöden",
+    "intro": "Plattformen förenar AI-stött samarbete, intelligenta arbetsytor och lagarbete i realtid på iOS 26, Android 16 och i en särskild portal för datorer.",
+    "projectType": "Projekttyp",
+    "timeline": "Tidslinje",
+    "tools": "Verktyg",
+    "roles": "Roller",
+    "objectives": "Mål",
+    "designProcess": {
+      "title": "Designprocess",
+      "discover": "Utforska",
+      "discoverDesc": "Undersök användarnas behov och problem",
+      "define": "Definiera",
+      "defineDesc": "Analysera insikterna och avgränsa problemet",
+      "develop": "Utveckla",
+      "developDesc": "Ta fram lösningsförslag",
+      "deliver": "Leverera",
+      "deliverDesc": "Testa med användare och förbättra lösningen"
+    }
+  },
+  "jobseeking": {
+    "title": "Karriärcoach och jobbsökning",
+    "intro": "En app för två mobilplattformar som gör det enklare att hitta lokala jobb, deltidsjobb och flexibla uppdrag. Den kombinerar begripliga matchningspoäng med en personlig AI-karriärcoach."
+  },
+  "blogPage": {
+    "title": "Artiklar och insikter",
+    "description": "Artiklar och erfarenheter om produktägarskap, designsystem, AI-baserad UX och ledning av tvärfunktionella team.",
+    "metaTitle": "Artiklar och insikter · Ali Al-Zuhairi",
+    "metaDescription": "Perspektiv på designledning, produktledning och mötet mellan kreativitet och teknik.",
+    "kicker": "ARTIKLAR OCH FÄLTANTECKNINGAR",
+    "allTopics": "Alla ämnen",
+    "searchPlaceholder": "Sök artiklar efter ämne…",
+    "leadBadge": "UTVALD ARTIKEL",
+    "readArticle": "Läs artikeln",
+    "listen": "Lyssna",
+    "pause": "Pausa",
+    "empty": "Inga artiklar matchar filtret.",
+    "topics": "Ämnen",
+    "languages": "Tillgänglig på {{languages}}"
+  },
+  "blog": {
+    "aria": {
+      "listenToArticle": "Lyssna på artikeln",
+      "breadcrumb": "Artikelnavigering",
+      "backToBlog": "Tillbaka till alla artiklar",
+      "tags": "Artikeltaggar",
+      "articleMeta": "Artikelinformation",
+      "authorPhoto": "Författarens foto",
+      "readTime": "Beräknad lästid",
+      "audioNarration": "Uppläsning",
+      "featuredImage": "Artikelbild",
+      "featuredImageFor": "Artikelbild för",
+      "audioLanguage": "Ljudspråk: engelska",
+      "shareAudio": "Dela ljud",
+      "copyAudioLink": "Kopiera ljudlänken",
+      "audioLinkCopied": "Ljudlänken har kopierats!",
+      "downloadAudio": "Ladda ner ljudfilen",
+      "socialShare": "Dela artikeln",
+      "shareButtons": "Delningsknappar",
+      "shareOn": "Dela på",
+      "mobileShareButtons": "Delningsknappar på mobil",
+      "cardLabel": "Läs artikeln {{title}}. Publicerad {{date}}. {{readingTime}}. Taggar: {{tags}}.",
+      "category": "Kategori: {{name}}",
+      "tag": "Tagg: {{name}}",
+      "publishedOn": "Publicerad {{date}}",
+      "progress": "Läsförlopp",
+      "progressAnnounce": "{{percent}} % läst",
+      "progressValue": "{{percent}} % läst",
+      "postNavigation": "Nyare och äldre artiklar"
+    },
+    "back": "Tillbaka till alla artiklar",
+    "listenNarration": "Lyssna på uppläsningen",
+    "pauseNarration": "Pausa uppläsningen",
+    "audioVersion": "Ljudversion",
+    "readingTime": "{{minutes}} min läsning",
+    "readingTimeLong": "{{minutes}} min läsning",
+    "onThisPage": "På den här sidan",
+    "readingProgress": "Läsförlopp",
+    "fallbackNotice": "Artikeln visas på originalspråket, engelska.",
+    "authorBio": "Produktägare och designledare i Helsingfors med fokus på AI-baserad UX, designsystem och produkter för flera plattformar.",
+    "relatedCases": "Från idé till produkt: relaterade fallstudier",
+    "minutesLeft": "{{minutes}} min kvar",
+    "newer": "Nyare artikel",
+    "older": "Äldre artikel",
+    "relatedArticles": "Relaterade artiklar",
+    "share": "Dela",
+    "backToTop": "Till toppen"
+  },
+  "promptsPage": {
+    "title": "Labb för AI-UX och promptar",
+    "subtitle": "Promptarkitekturer testade i produktion, regler för AI-agenter och strukturerade gränssnittsflöden",
+    "kicker": "LABB FÖR AI-UX OCH PROMPTARKITEKTUR",
+    "copyBtn": "Kopiera prompt",
+    "copiedBtn": "Kopierad!",
+    "customizeVars": "Anpassa variablerna direkt:",
+    "studioCta": "Öppna PromptForge Studio för dator",
+    "essayCta": "Läs fallstudien om prompten som gränssnitt",
+    "searchPlaceholder": "Sök bland promptmallar…",
+    "artifact": "Resultat",
+    "allCategories": "Alla",
+    "categories": "Kategorier",
+    "categoryLabels": {
+      "Product Strategy": "Produktstrategi",
+      "Design Systems": "Designsystem",
+      "Agentic UX": "Agentbaserad UX",
+      "UI Architecture": "Gränssnittsarkitektur",
+      "UX Research": "Användarstudier"
+    }
+  },
+  "footer": {
+    "copyright": "Alla rättigheter förbehållna.",
+    "quickLinks": "Utforska webbplatsen",
+    "portfolio": "Huvudprojekt",
+    "contact": "Kontakta mig",
+    "location": "Helsingfors, Finland",
+    "profession": "Produktägare och designledare",
+    "aria": {
+      "siteFooter": "Sidfot med navigering, fallstudier och sociala länkar",
+      "socialMedia": "Länkar till sociala medier",
+      "socialPlatform": "Social plattform",
+      "quickLinks": "Snabblänkar",
+      "portfolioLinks": "Länkar till portfolio och projekt",
+      "emailContact": "E-postkontakt"
+    }
+  },
+  "languageSwitcher": {
+    "title": "Språk",
+    "changed": "Språket har ändrats till {{language}}"
+  },
+  "theme": {
+    "light": "Dagsljus",
+    "dark": "Mörk smaragd",
+    "colorful": "Kosmiskt norrsken"
+  },
+  "translationBadge": {
+    "machineTranslated": "Översatt med AI"
+  },
+  "portfolioPage": {
+    "metaTitle": "Portfolio och interaktiva appar · Ali Al-Zuhairi",
+    "metaDescription": "Utforska {{count}} fallstudier om UX-design, AI-produktarkitektur och produktledning med prototyper för iOS 26, Android 16 och dator.",
+    "kicker": "PORTFOLIO OCH INTERAKTIVA PRODUKTER",
+    "title": "Utvalda arbeten, system och interaktiva appar",
+    "description": "{{count}} publicerade fallstudier om produkter för iOS 26, Android 16 och webben, strategisimulatorer för reglerade områden och verktyg för AI-baserad UX.",
+    "searchPlaceholder": "Sök fallstudier eller plattformar…",
+    "explore": "Läs fallstudien",
+    "tiers": {
+      "all": {
+        "tab": "Alla arbeten"
+      },
+      "flagship": {
+        "tab": "Huvudprojekt",
+        "heading": "01 · Huvudprojekt för flera plattformar",
+        "badge": "Huvudprojekt"
+      },
+      "strategy": {
+        "tab": "Strategi och system",
+        "heading": "02 · Produktstrategi, styrning och designsystem",
+        "badge": "Strategi"
+      },
+      "ai-ux": {
+        "tab": "AI-baserad UX och labb",
+        "heading": "03 · AI-baserad UX och interaktiva labb",
+        "badge": "AI-UX"
+      }
+    },
+    "filters": "Filtrera efter typ av arbete",
+    "empty": "Inga fallstudier matchar sökningen."
+  },
+  "audioPage": {
+    "kicker": "LJUDSTUDIO OCH PODD",
+    "title": "Podd och ljudartiklar",
+    "subtitle": "Spela upp ett avsnitt eller en uppläst artikel. Uppspelningen fortsätter i minispelaren medan du utforskar fallstudierna.",
+    "all": "Alla avsnitt",
+    "search": "Sök avsnitt eller ämnen…",
+    "play": "Spela avsnitt",
+    "pause": "Pausa",
+    "details": "Avsnittsanteckningar",
+    "featured": "UTVALT AVSNITT",
+    "back": "Tillbaka till ljudstudion",
+    "related": "Mer från ljudstudion",
+    "track": "Ljudspår",
+    "download": "Ladda ner {{format}}",
+    "listen": "Lyssna",
+    "notFound": "Ljudet hittades inte"
+  },
+  "stage": {
+    "kicker": "INTERAKTIV PROTOTYP",
+    "heading": "Prova appen direkt i fallstudien",
+    "sub": "Växla mellan iOS 26 Liquid Glass, Android 16 Material 3 Expressive och arbetsytan för dator.",
+    "compareOn": "Stäng jämförelse",
+    "compareOff": "Jämför iOS och Android sida vid sida",
+    "openStudio": "Öppna hela studion",
+    "uxNotes": "UX-anteckningar för plattformen",
+    "openPrototype": "Öppna prototypen",
+    "posterHint": "Prototypen öppnas i helskärm på en telefon.",
+    "choose": "Prototyp"
+  },
+  "caseStudy": {
+    "back": "Tillbaka till utvalda arbeten",
+    "chapters": "Kapitel",
+    "progress": "Läsförlopp",
+    "chapterOf": "{{current}} av {{total}}",
+    "fallbackNotice": "Fallstudien visas på engelska tills en översättning finns.",
+    "figuresNote": "Siffrorna i fallstudien är exempel om de inte är markerade som uppmätta."
+  },
+  "metric": {
+    "illustrative": "Exempel",
+    "estimated": "Uppskattning",
+    "illustrativeHint": "En exempelsiffra utan uppmätt resultat.",
+    "estimatedHint": "En uppskattning utan uppmätt resultat."
+  },
+  "skipLinks": {
+    "navigation": "Genvägar på sidan",
+    "main": "Hoppa till huvudinnehållet",
+    "nav": "Hoppa till navigeringen",
+    "footer": "Hoppa till sidfoten"
+  },
+  "scrolledToTop": "Du är högst upp på sidan"
+}

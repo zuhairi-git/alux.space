@@ -1,3 +1,4 @@
+import workflow from '@/content/portfolio/workflow';
 import type { Metadata } from 'next';
 import LocaleRedirect from '@/components/ui/LocaleRedirect';
 import { i18n, alternateLanguages } from '@/i18n';
@@ -21,7 +22,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     robots: { index: false, follow: true },
     alternates: {
       canonical: `${baseUrl}/${locale}/portfolio/workflow`,
-      languages: alternateLanguages(baseUrl, '/portfolio/workflow'),
+      languages: alternateLanguages(baseUrl, '/portfolio/workflow', workflow.translated),
     },
   };
 }

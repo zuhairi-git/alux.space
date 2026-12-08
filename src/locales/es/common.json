@@ -1,0 +1,312 @@
+{
+  "nav": {
+    "home": "Inicio",
+    "portfolio": "Portafolio",
+    "blog": "Artículos",
+    "audio": "Pódcast",
+    "prompts": "Laboratorio de IA",
+    "workExperience": "Experiencia profesional",
+    "digitalDreams": "Filosofía",
+    "strengthsSkills": "Fortalezas y habilidades",
+    "podcast": "Pódcast",
+    "testimonials": "Recomendaciones",
+    "designSystem": "Sistema de diseño",
+    "search": "Buscar e ir a",
+    "liveApps": "Prototipos interactivos",
+    "strategyCases": "Estrategia y sistemas",
+    "aiSeries": "Serie sobre UX nativa de IA"
+  },
+  "close": "Cerrar",
+  "command": {
+    "placeholder": "Busca un caso de estudio, un prototipo, un artículo, un tema o un idioma…",
+    "empty": "No se encontraron destinos ni acciones que coincidan.",
+    "sections": {
+      "prototypes": "Prototipos de aplicaciones interactivas",
+      "portfolio": "Casos de estudio",
+      "writing": "Artículos",
+      "navigation": "Páginas y estudios",
+      "actions": "Tema e idioma"
+    },
+    "hintNavigate": "Navegar",
+    "hintSelect": "Abrir",
+    "hintClose": "Esc"
+  },
+  "audioDock": {
+    "nowPlaying": "En reproducción",
+    "play": "Reproducir audio",
+    "pause": "Pausar audio",
+    "Rewind": "Retroceder 15 segundos",
+    "forward": "Avanzar 15 segundos",
+    "openStudio": "Abrir el estudio de audio",
+    "dismiss": "Cerrar el reproductor",
+    "position": "Posición de reproducción",
+    "speed": "Velocidad de reproducción {{rate}}×"
+  },
+  "portfolio": {
+    "overview": "Proyectos seleccionados",
+    "cases": {
+      "accessibility": "Sistema de diseño inclusivo",
+      "healthcare": "Priorización en el sector sanitario",
+      "collaboration": "Plataforma de flujos de trabajo",
+      "jobseeking": "Orientación profesional y búsqueda de empleo",
+      "marketIntelligence": "Inteligencia de mercado con IA",
+      "gameStrategy": "Estrategia de desarrollo de videojuegos",
+      "promptforge": "PromptForge Studio",
+      "axiom": "Axiom, sistema de diseño para IA",
+      "delegate": "Flujos de trabajo con agentes en Delegate",
+      "intelligenceByDesign": "Inteligencia a través del diseño",
+      "promptAsUx": "El prompt como interfaz"
+    }
+  },
+  "home": {
+    "hero": {
+      "title": "Hola, soy Ali Al-Zuhairi",
+      "subtitle": "Lidero productos centrados en IA y hago que los sistemas complejos sean más fáciles de entender.",
+      "cta": "Explorar proyectos seleccionados"
+    },
+    "about": {
+      "title": "Diseño sistemas digitales en los que las personas confían",
+      "intro": "Soy Ali, responsable de producto y líder de diseño en Helsinki. De Damasco a Helsinki he trabajado en IA centrada en las personas y plataformas empresariales, combinando estrategia de producto, arquitectura de sistemas y práctica de diseño.",
+      "quote": "Combino liderazgo estratégico de producto con interacciones con IA claras y fiables.",
+      "second": "Durante la última década, en Webropol y Reslink Solutions, he liderado equipos multidisciplinares de ingeniería y diseño que han convertido problemas empresariales complejos en sistemas de diseño coherentes, aplicaciones móviles y flujos de trabajo asistidos por IA.",
+      "third": "También escribo sobre UX nativa de IA, presento un pódcast y construyo prototipos interactivos multiplataforma que conectan el diseño con el código de producción."
+    },
+    "workExperience": {
+      "title": "Trayectoria profesional",
+      "current": "Puesto de liderazgo actual",
+      "previous": "Puestos anteriores",
+      "earlier": "Primeras experiencias"
+    },
+    "skills": {
+      "title": "Competencias y forma de trabajar"
+    },
+    "testimonials": {
+      "title": "Recomendaciones de colegas y directivos"
+    },
+    "experience": {
+      "years": "años",
+      "design": "Diseño de producto y UX",
+      "leadership": "Liderazgo de producto",
+      "research": "Sistemas e investigación",
+      "prototyping": "Prototipos de IA y frontend"
+    }
+  },
+  "collaboration": {
+    "title": "Plataforma de flujos de trabajo",
+    "intro": "La plataforma combina colaboración asistida por IA, espacios de trabajo inteligentes y trabajo en equipo en tiempo real en iOS 26, Android 16 y un portal de escritorio específico.",
+    "projectType": "Tipo de proyecto",
+    "timeline": "Calendario",
+    "tools": "Herramientas",
+    "roles": "Funciones",
+    "objectives": "Objetivos",
+    "designProcess": {
+      "title": "Proceso de diseño",
+      "discover": "Descubrir",
+      "discoverDesc": "Investigar las necesidades y dificultades de los usuarios",
+      "define": "Definir",
+      "defineDesc": "Analizar los hallazgos y delimitar el reto",
+      "develop": "Desarrollar",
+      "developDesc": "Crear propuestas de solución",
+      "deliver": "Entregar",
+      "deliverDesc": "Probar con usuarios e iterar la solución"
+    }
+  },
+  "jobseeking": {
+    "title": "Orientación profesional y búsqueda de empleo",
+    "intro": "Una aplicación para dos plataformas móviles que facilita la búsqueda de empleo local, a tiempo parcial y flexible. Combina puntuaciones de compatibilidad explicables con un orientador profesional personal basado en IA."
+  },
+  "blogPage": {
+    "title": "Artículos y perspectivas",
+    "description": "Artículos y notas de campo sobre gestión de producto, sistemas de diseño, UX nativa de IA y liderazgo de equipos multidisciplinares.",
+    "metaTitle": "Artículos y perspectivas · Ali Al-Zuhairi",
+    "metaDescription": "Perspectivas sobre liderazgo de diseño, gestión de producto y la relación entre creatividad y tecnología.",
+    "kicker": "ARTÍCULOS Y NOTAS DE CAMPO",
+    "allTopics": "Todos los temas",
+    "searchPlaceholder": "Busca artículos por tema…",
+    "leadBadge": "ARTÍCULO DESTACADO",
+    "readArticle": "Leer artículo",
+    "listen": "Escuchar",
+    "pause": "Pausar",
+    "empty": "Ningún artículo coincide con el filtro.",
+    "topics": "Temas",
+    "languages": "Disponible en {{languages}}"
+  },
+  "blog": {
+    "aria": {
+      "listenToArticle": "Escuchar el artículo",
+      "breadcrumb": "Navegación de artículos",
+      "backToBlog": "Volver a todos los artículos",
+      "tags": "Etiquetas del artículo",
+      "articleMeta": "Información del artículo",
+      "authorPhoto": "Foto del autor",
+      "readTime": "Tiempo estimado de lectura",
+      "audioNarration": "Narración en audio",
+      "featuredImage": "Imagen destacada",
+      "featuredImageFor": "Imagen destacada de",
+      "audioLanguage": "Idioma del audio: inglés",
+      "shareAudio": "Compartir audio",
+      "copyAudioLink": "Copiar enlace de audio",
+      "audioLinkCopied": "¡Enlace de audio copiado!",
+      "downloadAudio": "Descargar archivo de audio",
+      "socialShare": "Compartir este artículo",
+      "shareButtons": "Botones para compartir",
+      "shareOn": "Compartir en",
+      "mobileShareButtons": "Botones para compartir en móviles",
+      "cardLabel": "Leer {{title}}. Publicado el {{date}}. {{readingTime}}. Etiquetas: {{tags}}.",
+      "category": "Categoría: {{name}}",
+      "tag": "Etiqueta: {{name}}",
+      "publishedOn": "Publicado el {{date}}",
+      "progress": "Progreso de lectura",
+      "progressAnnounce": "Progreso de lectura: {{percent}} %",
+      "progressValue": "{{percent}} % leído",
+      "postNavigation": "Artículos más recientes y más antiguos"
+    },
+    "back": "Volver a todos los artículos",
+    "listenNarration": "Escuchar la narración",
+    "pauseNarration": "Pausar la narración",
+    "audioVersion": "Versión en audio",
+    "readingTime": "{{minutes}} min de lectura",
+    "readingTimeLong": "{{minutes}} min de lectura",
+    "onThisPage": "En esta página",
+    "readingProgress": "Progreso de lectura",
+    "fallbackNotice": "Este artículo se muestra en su versión original en inglés.",
+    "authorBio": "Responsable de producto y líder de diseño en Helsinki, especializado en arquitectura de UX nativa de IA, sistemas de diseño y productos multiplataforma.",
+    "relatedCases": "De la idea al producto: casos de estudio relacionados",
+    "minutesLeft": "Quedan {{minutes}} min",
+    "newer": "Artículo más reciente",
+    "older": "Artículo más antiguo",
+    "relatedArticles": "Artículos relacionados",
+    "share": "Compartir",
+    "backToTop": "Volver arriba"
+  },
+  "promptsPage": {
+    "title": "Laboratorio de UX con IA y prompts",
+    "subtitle": "Arquitecturas de prompts probadas en producción, límites para agentes y flujos de interfaz estructurados",
+    "kicker": "LABORATORIO DE UX CON IA Y ARQUITECTURA DE PROMPTS",
+    "copyBtn": "Copiar prompt",
+    "copiedBtn": "¡Copiado!",
+    "customizeVars": "Personaliza las variables en directo:",
+    "studioCta": "Abrir PromptForge Studio para escritorio",
+    "essayCta": "Leer el caso de estudio sobre el prompt como interfaz",
+    "searchPlaceholder": "Busca plantillas de prompts…",
+    "artifact": "Formato del resultado",
+    "allCategories": "Todas",
+    "categories": "Categorías",
+    "categoryLabels": {
+      "Product Strategy": "Estrategia de producto",
+      "Design Systems": "Sistemas de diseño",
+      "Agentic UX": "UX basada en agentes",
+      "UI Architecture": "Arquitectura de interfaz",
+      "UX Research": "Investigación de UX"
+    }
+  },
+  "footer": {
+    "copyright": "Todos los derechos reservados.",
+    "quickLinks": "Explorar el sitio",
+    "portfolio": "Proyectos principales",
+    "contact": "Contacto",
+    "location": "Helsinki, Finlandia",
+    "profession": "Responsable de producto y líder de diseño",
+    "aria": {
+      "siteFooter": "Pie de página con navegación, casos de estudio y redes sociales",
+      "socialMedia": "Enlaces a redes sociales",
+      "socialPlatform": "Red social",
+      "quickLinks": "Enlaces rápidos",
+      "portfolioLinks": "Enlaces al portafolio y a los proyectos",
+      "emailContact": "Contacto por correo electrónico"
+    }
+  },
+  "languageSwitcher": {
+    "title": "Idioma",
+    "changed": "Idioma cambiado a {{language}}"
+  },
+  "theme": {
+    "light": "Luz de día",
+    "dark": "Esmeralda oscura",
+    "colorful": "Aurora cósmica"
+  },
+  "translationBadge": {
+    "machineTranslated": "Traducido con IA"
+  },
+  "portfolioPage": {
+    "metaTitle": "Portafolio y aplicaciones interactivas · Ali Al-Zuhairi",
+    "metaDescription": "Explora {{count}} casos sobre diseño UX, arquitectura de productos con IA y liderazgo de producto, con prototipos para iOS 26, Android 16 y escritorio.",
+    "kicker": "PORTAFOLIO Y PRODUCTOS INTERACTIVOS",
+    "title": "Proyectos, sistemas y aplicaciones interactivas",
+    "description": "{{count}} casos publicados sobre productos para iOS 26, Android 16 y web, simuladores de estrategia para sectores regulados y herramientas de UX nativa de IA.",
+    "searchPlaceholder": "Busca casos de estudio o plataformas…",
+    "explore": "Ver caso de estudio",
+    "tiers": {
+      "all": {
+        "tab": "Todos los proyectos"
+      },
+      "flagship": {
+        "tab": "Proyectos principales",
+        "heading": "01 · Proyectos principales multiplataforma",
+        "badge": "Proyecto principal"
+      },
+      "strategy": {
+        "tab": "Estrategia y sistemas",
+        "heading": "02 · Estrategia de producto, gobernanza y sistemas de diseño",
+        "badge": "Estrategia"
+      },
+      "ai-ux": {
+        "tab": "UX nativa de IA y laboratorios",
+        "heading": "03 · UX nativa de IA y laboratorios interactivos",
+        "badge": "UX con IA"
+      }
+    },
+    "filters": "Filtrar por tipo de proyecto",
+    "empty": "Ningún caso de estudio coincide con la búsqueda."
+  },
+  "audioPage": {
+    "kicker": "ESTUDIO DE AUDIO Y PÓDCAST",
+    "title": "Pódcast y artículos en audio",
+    "subtitle": "Reproduce un episodio o un artículo narrado. La reproducción continúa en el minirreproductor mientras exploras los casos.",
+    "all": "Todos los episodios",
+    "search": "Busca episodios o temas…",
+    "play": "Reproducir episodio",
+    "pause": "Pausar",
+    "details": "Notas del episodio",
+    "featured": "EPISODIO DESTACADO",
+    "back": "Volver al estudio de audio",
+    "related": "Más del estudio de audio",
+    "track": "Pista de audio",
+    "download": "Descargar {{format}}",
+    "listen": "Escuchar",
+    "notFound": "No se encontró el audio"
+  },
+  "stage": {
+    "kicker": "PROTOTIPO INTERACTIVO",
+    "heading": "Prueba la aplicación dentro del caso de estudio",
+    "sub": "Cambia entre iOS 26 Liquid Glass, Android 16 Material 3 Expressive y el espacio de escritorio.",
+    "compareOn": "Cerrar comparación",
+    "compareOff": "Comparar iOS y Android en paralelo",
+    "openStudio": "Abrir el estudio completo",
+    "uxNotes": "Notas de UX de la plataforma",
+    "openPrototype": "Abrir prototipo",
+    "posterHint": "El prototipo se abre a pantalla completa en el móvil.",
+    "choose": "Prototipo"
+  },
+  "caseStudy": {
+    "back": "Volver a proyectos seleccionados",
+    "chapters": "Capítulos",
+    "progress": "Progreso de lectura",
+    "chapterOf": "{{current}} de {{total}}",
+    "fallbackNotice": "Este caso de estudio se muestra en inglés mientras se prepara su traducción.",
+    "figuresNote": "Las cifras de este caso son ilustrativas salvo cuando se indican como mediciones."
+  },
+  "metric": {
+    "illustrative": "Ilustrativo",
+    "estimated": "Estimación",
+    "illustrativeHint": "Una cifra de ejemplo sin medición.",
+    "estimatedHint": "Una estimación sin medición."
+  },
+  "skipLinks": {
+    "navigation": "Enlaces de salto",
+    "main": "Saltar al contenido principal",
+    "nav": "Saltar a la navegación",
+    "footer": "Saltar al pie de página"
+  },
+  "scrolledToTop": "Has vuelto al inicio de la página"
+}

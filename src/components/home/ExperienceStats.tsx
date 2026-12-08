@@ -2,6 +2,7 @@
 
 import React from 'react';
 import Icon from '@/components/ui/Icon';
+import { useTranslations } from '@/hooks/useTranslations';
 import { useLanguage } from '@/context/LanguageContext';
 
 const MAX_YEARS = 12;
@@ -44,7 +45,7 @@ interface Stat {
   since: number;
   icon: string;
   hue: keyof typeof HUES;
-  label: { en: string; fi: string; ar: string };
+  labelKey: string;
 }
 
 const STATS: Stat[] = [
@@ -52,43 +53,44 @@ const STATS: Stat[] = [
     since: 2014,
     icon: 'palette',
     hue: 'violet',
-    label: { en: 'Product & UX Design', fi: 'Tuote- & UX-suunnittelu', ar: 'تصميم المنتجات وتجربة المستخدم' },
+    labelKey: 'home.experience.design',
   },
   {
     since: 2018,
     icon: 'groups',
     hue: 'pink',
-    label: { en: 'Product Leadership', fi: 'Tuotejohtajuus', ar: 'قيادة وإدارة المنتجات' },
+    labelKey: 'home.experience.leadership',
   },
   {
     since: 2017,
     icon: 'psychology',
     hue: 'cyan',
-    label: { en: 'Systems & Research', fi: 'Järjestelmät & Tutkimus', ar: 'أنظمة التصميم وأبحاث المستخدمين' },
+    labelKey: 'home.experience.research',
   },
   {
     since: 2019,
     icon: 'code',
     hue: 'ember',
-    label: { en: 'AI & Frontend Prototyping', fi: 'AI- & Frontend-prototypointi', ar: 'الذكاء الاصطناعي والنماذج البرمجية' },
+    labelKey: 'home.experience.prototyping',
   },
 ];
 
 export default function ExperienceStats() {
   const { locale } = useLanguage();
-  const yearsWord = locale === 'fi' ? 'vuotta' : locale === 'ar' ? 'سنوات' : 'years';
+  const { t } = useTranslations(locale);
+  const yearsWord = t('home.experience.years');
   const currentYear = new Date().getFullYear();
 
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
       {STATS.map((stat) => {
         const hue = HUES[stat.hue];
-        const label = stat.label[locale as keyof typeof stat.label] ?? stat.label.en;
+        const label = t(stat.labelKey);
         const years = currentYear - stat.since;
         const value = `${years}+`;
         return (
           <div
-            key={stat.label.en}
+            key={stat.labelKey}
             className={`group relative overflow-hidden rounded-2xl surface-panel p-5 transition-all duration-300 hover:-translate-y-0.5 ${hue.border}`}
             aria-label={`${value} ${yearsWord} — ${label}`}
           >

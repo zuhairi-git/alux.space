@@ -6,11 +6,20 @@ import enTranslations from '../locales/en/common.json';
 import fiTranslations from '../locales/fi/common.json';
 import arTranslations from '../locales/ar/common.json';
 
+import svTranslations from '../locales/sv/common.json';
+import deTranslations from '../locales/de/common.json';
+import esTranslations from '../locales/es/common.json';
+import daTranslations from '../locales/da/common.json';
+
 // Static translations object
 const staticTranslations: Record<string, TranslationObject> = {
   en: enTranslations as TranslationObject,
   fi: fiTranslations as TranslationObject,
   ar: arTranslations as TranslationObject,
+  sv: svTranslations as TranslationObject,
+  de: deTranslations as TranslationObject,
+  es: esTranslations as TranslationObject,
+  da: daTranslations as TranslationObject,
 };
 
 /**

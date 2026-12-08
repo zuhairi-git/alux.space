@@ -1,5 +1,7 @@
 import React from 'react';
 import type { Metadata } from 'next';
+import { getLocaleConfig } from '@/i18n';
+import { getTranslation } from '@/utils/translations';
 import { notFound } from 'next/navigation';
 import {
   audioLibrary,
@@ -32,11 +34,11 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: AudioPageProps): Promise<Metadata> {
   const { locale, slug } = await params;
-  const audio = getAudioBySlugAndLanguage(slug, locale as 'en' | 'fi' | 'ar') || getAudioBySlug(slug);
+  const audio = getAudioBySlugAndLanguage(slug, getLocaleConfig(locale).code) || getAudioBySlug(slug);
 
   if (!audio) {
     return {
-      title: 'Audio Not Found',
+      title: getTranslation(locale, 'audioPage.notFound'),
     };
   }
 
@@ -62,7 +64,7 @@ export async function generateMetadata({ params }: AudioPageProps): Promise<Meta
       type: 'website',
       url: pageUrl,
       siteName: 'Ali Al-Zuhairi',
-      locale: locale === 'fi' ? 'fi_FI' : 'en_US',
+      locale: getLocaleConfig(audio.language).ogLocale,
       images: [
         {
           url: ogImage,

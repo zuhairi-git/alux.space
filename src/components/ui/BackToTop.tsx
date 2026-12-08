@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useTranslations } from '@/hooks/useTranslations';
 import { useLanguage } from '@/context/LanguageContext';
 import { LiveRegion } from './LiveRegion';
 import Icon from './Icon';
@@ -24,23 +25,8 @@ const BackToTop: React.FC = () => {
     return () => window.removeEventListener('scroll', toggleVisibility);
   }, []);
 
-  // Get localized text
-  const getLocalizedText = () => {
-    switch(locale) {
-      case 'fi':
-        return {
-          label: 'Takaisin ylös',
-          announcement: 'Siirretty sivun alkuun'
-        };
-      default:
-        return {
-          label: 'Back to top',
-          announcement: 'Scrolled to top of page'
-        };
-    }
-  };
-
-  const text = getLocalizedText();
+  const { t } = useTranslations(locale);
+  const label = t('blog.backToTop');
 
   const scrollToTop = () => {
     window.scrollTo({
@@ -49,7 +35,7 @@ const BackToTop: React.FC = () => {
     });
     
     // Announce to screen readers
-    setAnnouncement(text.announcement);
+    setAnnouncement(t('scrolledToTop'));
     
     // Clear announcement after a delay
     setTimeout(() => setAnnouncement(''), 1000);
@@ -77,8 +63,8 @@ const BackToTop: React.FC = () => {
             whileTap={{ scale: 0.9 }}
             whileFocus={{ scale: 1.1 }}
             className="fixed bottom-24 end-4 md:bottom-8 md:end-8 z-50 w-12 h-12 rounded-full flex items-center justify-center shadow-lg bg-gradient-to-br from-gradient-start to-gradient-mid text-white transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-primary/50 focus:ring-offset-2"
-            aria-label={text.label}
-            title={text.label}
+            aria-label={label}
+            title={label}
             type="button"
           >
             <div className="relative">

@@ -1,3 +1,4 @@
+import project from '@/content/portfolio/game-strategy';
 import GameStrategyClient from '@/components/portfolio/GameStrategyClient';
 import { Metadata } from 'next';
 import { i18n, alternateLanguages } from '@/i18n';
@@ -40,7 +41,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     },
     alternates: {
       canonical: `${baseUrl}/${locale}/portfolio/game-strategy`,
-      languages: alternateLanguages(baseUrl, '/portfolio/game-strategy'),
+      languages: alternateLanguages(baseUrl, '/portfolio/game-strategy', project.translated),
     }
   };
 }

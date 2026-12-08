@@ -1,3 +1,4 @@
+import project from '@/content/portfolio/market-intelligence';
 import MarketIntelligenceClient from '@/components/portfolio/MarketIntelligenceClient';
 import { Metadata } from 'next';
 import { i18n, alternateLanguages } from '@/i18n';
@@ -56,7 +57,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     },
     alternates: {
       canonical: `${baseUrl}/${locale}/portfolio/market-intelligence`,
-      languages: alternateLanguages(baseUrl, '/portfolio/market-intelligence'),
+      languages: alternateLanguages(baseUrl, '/portfolio/market-intelligence', project.translated),
     },
   };
 }

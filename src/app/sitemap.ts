@@ -2,7 +2,7 @@ import { MetadataRoute } from 'next'
 import { i18n } from '../i18n'
 import { posts, postLocales } from '../content/blog'
 import { projectPath, publishedProjects } from '../content/portfolio'
-import { audioLibrary, audioPageLocales } from '../content/audio'
+import { audioLibrary, getAudioLanguages } from '../content/audio'
 
 export const dynamic = 'force-static'
 
@@ -65,7 +65,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
     // Audio
     ...audioLibrary.flatMap((audio) =>
-      localized(`/audio/${audio.slug}`, audioPageLocales, {
+      localized(`/audio/${audio.slug}`, getAudioLanguages(audio), {
         lastModified: new Date(audio.publishedDate),
         changeFrequency: 'monthly',
         priority: 0.5,

@@ -1,3 +1,4 @@
+import project from '@/content/portfolio/jobseeking';
 import JobSeekingClient from '@/components/portfolio/JobSeekingClient';
 import { Metadata } from 'next';
 import { i18n, alternateLanguages } from '@/i18n';
@@ -54,7 +55,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     },
     alternates: {
       canonical: `${baseUrl}/${locale}/portfolio/jobseeking`,
-      languages: alternateLanguages(baseUrl, '/portfolio/jobseeking'),
+      languages: alternateLanguages(baseUrl, '/portfolio/jobseeking', project.translated),
     }
   };
 }

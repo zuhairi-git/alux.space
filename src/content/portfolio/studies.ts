@@ -8,12 +8,13 @@
 import type { CaseStudy, Locale } from '../schema';
 
 import workflowEn from './workflow/en';
+import workflowAr from './workflow/ar';
 import workflowFi from './workflow/fi';
 
 type StudyLanguages = { en: CaseStudy } & Partial<Record<Exclude<Locale, 'en'>, CaseStudy>>;
 
 export const caseStudies: Record<string, StudyLanguages> = {
-  workflow: { en: workflowEn, fi: workflowFi },
+  workflow: { en: workflowEn, fi: workflowFi, ar: workflowAr },
 };
 
 /** The study in `locale`, or in English when it has not been translated. */

@@ -39,10 +39,11 @@ export default function PromptGallery() {
       return (
         bp.title.toLowerCase().includes(q) ||
         bp.summary.toLowerCase().includes(q) ||
-        bp.category.toLowerCase().includes(q)
+        bp.category.toLowerCase().includes(q) ||
+        t(`promptsPage.categoryLabels.${bp.category}`).toLowerCase().includes(q)
       );
     });
-  }, [searchQuery, selectedCategory]);
+  }, [searchQuery, selectedCategory, t]);
 
   const handleCopy = async (bp: PromptBlueprint) => {
     const resolved = resolveTemplate(bp);
@@ -105,7 +106,7 @@ export default function PromptGallery() {
                 onClick={() => setSelectedCategory(cat)}
                 className="rounded-xl shrink-0"
               >
-                {cat === 'All' ? t('promptsPage.allCategories') : cat}
+                {cat === 'All' ? t('promptsPage.allCategories') : t(`promptsPage.categoryLabels.${cat}`)}
               </Button>
             ))}
           </div>
@@ -134,7 +135,7 @@ export default function PromptGallery() {
                 <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
                   <div className="space-y-1.5">
                     {/* One kicker; the model fit is plain supporting text, not mono. */}
-                    <p className="editorial-kicker">{bp.category}</p>
+                    <p className="editorial-kicker">{t(`promptsPage.categoryLabels.${bp.category}`)}</p>
                     <h2 className="type-h3">{bp.title}</h2>
                     <p className="type-body-sm measure-reading text-[var(--muted-foreground)]">
                       {bp.summary}

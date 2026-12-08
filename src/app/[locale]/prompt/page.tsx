@@ -1,6 +1,7 @@
 import React from 'react';
 import { Metadata } from 'next';
 import { i18n, alternateLanguages } from '@/i18n';
+import { getTranslation } from '@/utils/translations';
 import PromptPageContent from '@/components/prompt/PromptGallery';
 
 // Required for static site generation with internationalized routes
@@ -22,7 +23,10 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     }
   };
   
-  const metadata = localizedMetadata[locale as keyof typeof localizedMetadata] || localizedMetadata.en;
+  const metadata = localizedMetadata[locale as keyof typeof localizedMetadata] ?? {
+    title: `${getTranslation(locale, 'promptsPage.title')} | Ali Al-Zuhairi`,
+    description: getTranslation(locale, 'promptsPage.subtitle'),
+  };
   
   return {
     title: metadata.title,

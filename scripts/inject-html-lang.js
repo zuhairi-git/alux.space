@@ -31,6 +31,10 @@ const LOCALE_ATTRIBUTES = {
   en: { lang: 'en', dir: 'ltr' },
   fi: { lang: 'fi', dir: 'ltr' },
   ar: { lang: 'ar', dir: 'rtl' },
+  sv: { lang: 'sv', dir: 'ltr' },
+  de: { lang: 'de', dir: 'ltr' },
+  es: { lang: 'es', dir: 'ltr' },
+  da: { lang: 'da', dir: 'ltr' },
 };
 
 const DEFAULT_LOCALE = 'en';

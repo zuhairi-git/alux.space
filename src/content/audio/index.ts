@@ -4,6 +4,7 @@
  * To add an item: create `<slug>.ts` beside this file and add it to the list
  * below. The audio file and cover image must exist under /public.
  */
+import { i18n } from '../../i18n';
 import type { AudioItem, AudioLibraryInfo, Locale } from '../schema';
 
 import embracingAiEra from './embracing-ai-era';
@@ -30,8 +31,8 @@ export const audioLibrary: AudioItem[] = [
   podcastBlogInsights,
 ];
 
-/** Languages the audio pages are built in. There is no Arabic audio yet. */
-export const audioPageLocales: Locale[] = ['en', 'fi'];
+/** Audio detail UIs ship in every site locale. Recording availability is tracked per item. */
+export const audioPageLocales = i18n.locales;
 
 export function getAudioBySlug(slug: string): AudioItem | null {
   return audioLibrary.find((audio) => audio.slug === slug) ?? null;

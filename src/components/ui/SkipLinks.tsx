@@ -1,5 +1,8 @@
 'use client'
 
+import { useLanguage } from '@/context/LanguageContext'
+import { useTranslations } from '@/hooks/useTranslations'
+
 interface SkipLinksProps {
   links?: Array<{
     href: string
@@ -8,16 +11,19 @@ interface SkipLinksProps {
 }
 
 const defaultLinks = [
-  { href: '#main-content', label: 'Skip to main content' },
-  { href: '#navigation', label: 'Skip to navigation' },
-  { href: '#footer', label: 'Skip to footer' }
+  { href: '#main-content', key: 'skipLinks.main' },
+  { href: '#navigation', key: 'skipLinks.nav' },
+  { href: '#footer', key: 'skipLinks.footer' }
 ]
 
-export default function SkipLinks({ links = defaultLinks }: SkipLinksProps) {
+export default function SkipLinks({ links }: SkipLinksProps) {
+  const { locale } = useLanguage()
+  const { t } = useTranslations(locale)
+  const items = links ?? defaultLinks.map(({ href, key }) => ({ href, label: t(key) }))
   return (
-    <nav aria-label="Skip navigation links" className="sr-only focus-within:not-sr-only">
+    <nav aria-label={t('skipLinks.navigation')} className="sr-only focus-within:not-sr-only">
       <ul className="fixed top-0 start-0 z-50 flex flex-col gap-2 p-4 bg-background shadow-lg">
-        {links.map((link, index) => (
+        {items.map((link, index) => (
           <li key={index}>
             <a
               href={link.href}
