@@ -141,6 +141,8 @@
   --d-r-tile: 12px;
   --d-r-sheet: 34px;
   --d-r-field: 12px;
+  --d-glass-filter: blur(28px) saturate(170%);
+  --d-glass-rim: inset 0 1px 0 var(--d-glass-highlight), inset 0 0 0 1px var(--d-glass-edge);
 
   /* Navigation bar 44 + large title 52. */
   --d-header-h: calc(var(--safe-top) + 96px);
@@ -234,9 +236,11 @@
   --d-fg: #0a0a0c;
   --d-fg-2: #5a5a63;
   --d-fg-3: #8e8e93;
-  --d-bar: rgba(247, 247, 250, 0.72);
-  --d-glass: rgba(255, 255, 255, 0.66);
-  --d-glass-edge: rgba(255, 255, 255, 0.9);
+  --d-bar: rgba(247, 247, 250, 0.9);
+  --d-glass: rgba(255, 255, 255, 0.88);
+  --d-glass-sheet: rgba(242, 242, 247, 0.94);
+  --d-glass-highlight: rgba(255, 255, 255, 0.98);
+  --d-glass-edge: rgba(60, 60, 67, 0.12);
   --d-glass-shadow: 0 8px 28px rgba(15, 23, 42, 0.14);
   --d-thumb: #ffffff;
   --d-scrim: rgba(0, 0, 0, 0.3);
@@ -258,8 +262,10 @@
   --d-fg: #ffffff;
   --d-fg-2: #b0b0b8;
   --d-fg-3: #6e6e76;
-  --d-bar: rgba(22, 22, 24, 0.7);
-  --d-glass: rgba(44, 44, 48, 0.66);
+  --d-bar: rgba(22, 22, 24, 0.9);
+  --d-glass: rgba(37, 37, 41, 0.9);
+  --d-glass-sheet: rgba(28, 28, 30, 0.94);
+  --d-glass-highlight: rgba(255, 255, 255, 0.28);
   --d-glass-edge: rgba(255, 255, 255, 0.14);
   --d-glass-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
   --d-thumb: #636366;
@@ -463,6 +469,17 @@
   padding-block-end: var(--d-tabbar-h);
 }
 
+/* Shared iOS material for floating controls and overlays. */
+.device[data-os='ios'] :is(.dk-tabbar, .dk-header-btn, .dk-sheet-close, .dk-composer, .dk-toast, .dk-tour-prompt) {
+  background: var(--d-glass);
+  box-shadow: var(--d-glass-rim);
+  -webkit-backdrop-filter: var(--d-glass-filter);
+  backdrop-filter: var(--d-glass-filter);
+}
+.device[data-os='ios'] :is(.dk-tabbar, .dk-composer, .dk-toast, .dk-tour-prompt) {
+  box-shadow: var(--d-glass-rim), var(--d-glass-shadow);
+}
+
 /* ── 6. Header ───────────────────────────────────────────────────────────── */
 
 .dk-header {
@@ -526,11 +543,7 @@
 .device[data-os='ios'] .dk-header-btn {
   inline-size: 36px;
   block-size: 36px;
-  border-radius: 999px;
-  background: var(--d-glass);
-  border: 0.5px solid var(--d-glass-edge);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
-  backdrop-filter: blur(20px) saturate(180%);
+  border-radius: var(--radius-full);
   color: var(--d-accent);
 }
 /* 36 drawn, 44 to touch. */
@@ -561,8 +574,8 @@
 }
 .device[data-os='ios'] .dk-header[data-scrolled='true'] {
   background: var(--d-bar);
-  -webkit-backdrop-filter: blur(24px) saturate(180%);
-  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: var(--d-glass-filter);
+  backdrop-filter: var(--d-glass-filter);
   box-shadow: 0 0.5px 0 var(--d-sep);
   /* The bar keeps only its 44pt row; the large title has scrolled away. */
   block-size: calc(var(--safe-top) + 44px);
@@ -639,22 +652,13 @@
 }
 
 /* iOS: a floating glass capsule above the home indicator. The selected tab
-   sits in a lens that slides between tabs.
-
-   Wherever glass is blurred in this file, the prefixed line goes first: the
-   CSS build keeps only the last of the pair, and Chrome and Firefox read only
-   the unprefixed one. */
+   sits in a tinted lens that slides between tabs. */
 .device[data-os='ios'] .dk-tabbar {
   inset-inline: 16px;
   inset-block-end: calc(var(--safe-bottom) + 8px);
   block-size: 62px;
   padding: 4px;
-  border-radius: 31px;
-  background: var(--d-glass);
-  border: 0.5px solid var(--d-glass-edge);
-  box-shadow: var(--d-glass-shadow);
-  -webkit-backdrop-filter: blur(28px) saturate(190%);
-  backdrop-filter: blur(28px) saturate(190%);
+  border-radius: var(--radius-full);
 }
 .device[data-os='ios'] .dk-tab {
   gap: 3px;
@@ -664,11 +668,16 @@
   position: absolute;
   inset: 0;
   border-radius: 27px;
-  background: var(--d-fill-strong);
+  background: color-mix(in srgb, var(--d-accent) 9%, transparent);
+  box-shadow: var(--d-glass-rim);
 }
 .device[data-os='ios'] .dk-tab-icon,
 .device[data-os='ios'] .dk-tab-label {
   position: relative;
+}
+.device[data-os='ios'] .dk-tab[aria-selected='true'] .dk-tab-label {
+  color: var(--d-fg);
+  font-weight: var(--d-strong-w);
 }
 
 /* Android: a full-width navigation bar. The selected tab's icon sits in a
@@ -757,7 +766,13 @@
 }
 .dk-sheet-top:active { cursor: grabbing; }
 
-/* iOS: grabber, centred title, a close button at the trailing edge. */
+/* iOS: denser glass behind sheet content, with a floating close control. */
+.device[data-os='ios'] .dk-sheet {
+  background: var(--d-glass-sheet);
+  box-shadow: var(--d-glass-rim);
+  -webkit-backdrop-filter: var(--d-glass-filter);
+  backdrop-filter: var(--d-glass-filter);
+}
 .device[data-os='ios'] .dk-sheet-grabber {
   inline-size: 36px;
   block-size: 5px;
@@ -781,8 +796,7 @@
   inline-size: 30px;
   block-size: 30px;
   border: 0;
-  border-radius: 999px;
-  background: var(--d-fill-strong);
+  border-radius: var(--radius-full);
   color: var(--d-fg-2);
   display: inline-flex;
   align-items: center;
@@ -1342,11 +1356,16 @@
   color: var(--d-on-accent);
 }
 .dk-composer-send:disabled { opacity: 0.4; cursor: default; }
+.device[data-os='ios'] .dk-composer {
+  margin-inline: var(--d-gutter);
+  padding: var(--space-1);
+  border-radius: var(--radius-full);
+}
 .device[data-os='ios'] .dk-composer-field {
   min-block-size: 44px;
-  padding-inline: 16px;
-  border-radius: 999px;
-  background: var(--d-fill);
+  padding-inline: var(--space-3);
+  border-radius: var(--radius-full);
+  background: transparent;
 }
 .device[data-os='ios'] .dk-composer-send { inline-size: 44px; block-size: 44px; }
 .device[data-os='android'] .dk-composer-field {
@@ -1374,9 +1393,8 @@
 }
 /* Above the composer on a screen that has one. */
 .device:has(.dk-composer) .dk-tour-prompt { inset-block-end: calc(var(--d-tabbar-h) + 80px); }
-.device[data-os='ios'] .dk-tour-prompt { border-radius: 999px; }
+.device[data-os='ios'] .dk-tour-prompt { border-radius: var(--radius-full); }
 .device[data-os='android'] .dk-tour-prompt { border-radius: 16px; }
-.device[data-os='ios'][data-scheme='light'] .dk-tour-prompt { background: #ffffff; }
 
 /* ── 12. States: waiting, empty, failed, confirmed ───────────────────────── */
 
@@ -1454,12 +1472,7 @@
 .device[data-os='ios'] .dk-toast {
   min-block-size: 44px;
   padding: 8px 18px 8px 14px;
-  border-radius: 999px;
-  background: var(--d-glass);
-  border: 0.5px solid var(--d-glass-edge);
-  box-shadow: var(--d-glass-shadow);
-  -webkit-backdrop-filter: blur(28px) saturate(190%);
-  backdrop-filter: blur(28px) saturate(190%);
+  border-radius: var(--radius-full);
   color: var(--d-fg);
 }
 .device[data-os='ios'] .dk-toast[data-tone='success'] .dk-toast-icon { color: var(--d-good); }
@@ -1518,37 +1531,19 @@
 }
 .device .d-pop { animation: dk-pop 0.36s cubic-bezier(0.2, 0.9, 0.3, 1) both; }
 
-/*
- * The three blocks below change the glass tokens. Their selectors carry
- * [data-scheme] so they outrank the scheme blocks in section 4, which set the
- * same tokens; without it the tokens keep their translucent values.
- *
- * Reduced transparency (on Windows: Transparency effects switched off): the
- * bars keep their blur and the glass gets denser, so what is behind them reads
- * as colour and never as text.
- */
-@media (prefers-reduced-transparency: reduce) {
-  .device[data-os='ios'][data-scheme='light'] {
-    --d-glass: rgba(255, 255, 255, 0.86);
-    --d-bar: rgba(247, 247, 250, 0.9);
-  }
-  .device[data-os='ios'][data-scheme='dark'] {
-    --d-glass: rgba(44, 44, 48, 0.86);
-    --d-bar: rgba(22, 22, 24, 0.9);
-  }
-}
-/* Someone who asked their system for more contrast gets solid chrome and
-   stronger separators instead of glass. */
-@media (prefers-contrast: more) {
+/* Use opaque material across all iOS chrome when the visitor requests it. */
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
   .device[data-os='ios'][data-scheme] {
     --d-glass: var(--d-raised);
-    --d-bar: var(--d-surface);
-    --d-sep: var(--d-fg-3);
+    --d-glass-sheet: var(--d-sheet);
+    --d-bar: var(--d-bg);
+    --d-glass-filter: none;
   }
-  .device[data-os='ios'][data-scheme] :is(.dk-tabbar, .dk-header-btn, .dk-toast) {
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-    border: 1px solid var(--d-fg-2);
+}
+@media (prefers-contrast: more) {
+  .device[data-os='ios'][data-scheme] {
+    --d-glass-rim: inset 0 0 0 1px var(--d-fg-2);
+    --d-sep: var(--d-fg-3);
   }
 }
 /* A browser that cannot blur gets solid chrome too: glass without blur lets
@@ -1556,7 +1551,8 @@
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .device[data-os='ios'][data-scheme] {
     --d-glass: var(--d-raised);
-    --d-bar: var(--d-surface);
+    --d-glass-sheet: var(--d-sheet);
+    --d-bar: var(--d-bg);
   }
 }
 
