@@ -1,5 +1,6 @@
 'use client';
 
+import { BrandedLoadingRegion } from '@/components/ui/BrandLoader';
 import React, { useEffect, useRef, useState } from 'react';
 import {
   DeviceSkeleton,
@@ -52,10 +53,12 @@ function Detail({ quote, onAlert }: { quote: Quote; onAlert: () => void }) {
 
       <div aria-busy={loading}>
         {loading ? (
-          <div className="flex flex-col gap-1">
-            <DeviceSkeleton width="40%" height={18} />
-            <DeviceSkeleton height={112} radius={12} />
-          </div>
+          <BrandedLoadingRegion label="Loading market chart">
+            <div className="flex flex-col gap-1">
+              <DeviceSkeleton width="40%" height={18} />
+              <DeviceSkeleton height={112} radius={12} />
+            </div>
+          </BrandedLoadingRegion>
         ) : (
           <ScrubChart
             data={series}

@@ -1,5 +1,6 @@
 'use client';
 
+import { BrandedLoadingRegion } from '@/components/ui/BrandLoader';
 import React, { useRef, useState } from 'react';
 import {
   DeviceEmpty,
@@ -98,18 +99,20 @@ export function WorkspacesView({ go }: { go: (tab: TabKey) => void }) {
 
         <div aria-busy={loading}>
           {loading ? (
-            <div className="d-card flex flex-col gap-4 p-4" aria-hidden="true">
-              {[0, 1, 2].map((row) => (
-                <div key={row} className="flex items-center gap-3">
-                  <DeviceSkeleton width={40} height={40} radius={12} />
-                  <div className="flex flex-1 flex-col gap-2">
-                    <DeviceSkeleton width="55%" height={14} />
-                    <DeviceSkeleton width="35%" height={12} />
+            <BrandedLoadingRegion label="Loading workspaces">
+              <div className="d-card flex flex-col gap-4 p-4" aria-hidden="true">
+                {[0, 1, 2].map((row) => (
+                  <div key={row} className="flex items-center gap-3">
+                    <DeviceSkeleton width={40} height={40} radius={12} />
+                    <div className="flex flex-1 flex-col gap-2">
+                      <DeviceSkeleton width="55%" height={14} />
+                      <DeviceSkeleton width="35%" height={12} />
+                    </div>
+                    <DeviceSkeleton width={56} height={20} />
                   </div>
-                  <DeviceSkeleton width={56} height={20} />
-                </div>
-              ))}
-            </div>
+                ))}
+              </div>
+            </BrandedLoadingRegion>
           ) : matches.length > 0 ? (
             <PlatformList header={os === 'ios' ? 'All spaces' : 'All workspaces'}>
               {matches.map((workspace) => (

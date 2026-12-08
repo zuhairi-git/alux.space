@@ -139,6 +139,51 @@ export function useDeviceScheme(): [DeviceScheme, (scheme: DeviceScheme) => void
   return [scheme, set];
 }
 
+export const DEVICE_GLASS_EFFECTS = ['frosted', 'clear', 'solid'] as const;
+export type DeviceGlassEffect = (typeof DEVICE_GLASS_EFFECTS)[number];
+
+export const NAVBAR_TRANSPARENCIES = ['auto', '0', '10', '20', '30'] as const;
+export type NavbarTransparency = (typeof NAVBAR_TRANSPARENCIES)[number];
+
+function useRememberedAppearanceParam<T extends string>(
+  param: string,
+  storageKey: string,
+  options: readonly [T, ...T[]],
+) {
+  const [value, setParam] = useDeviceParam(param, options, () => {
+    try {
+      const stored = window.localStorage.getItem(storageKey);
+      return options.find((option) => option === stored) ?? options[0];
+    } catch {
+      return options[0];
+    }
+  });
+  const set = useCallback(
+    (next: T) => {
+      try {
+        window.localStorage.setItem(storageKey, next);
+      } catch {
+        // The address still carries the setting.
+      }
+      setParam(next);
+    },
+    [setParam, storageKey]
+  );
+  return [value, set] as const;
+}
+
+export function useDeviceGlassEffect() {
+  return useRememberedAppearanceParam('glass', 'alux:device-glass', DEVICE_GLASS_EFFECTS);
+}
+
+export function useNavbarTransparency() {
+  return useRememberedAppearanceParam('navTransparency', 'alux:device-navbar-transparency', NAVBAR_TRANSPARENCIES);
+}
+
+export function navbarOpacity(transparency: NavbarTransparency) {
+  return transparency === 'auto' ? undefined : `${100 - Number(transparency)}%`;
+}
+
 // ── Text size ────────────────────────────────────────────────────────────────
 
 /**

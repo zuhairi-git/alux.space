@@ -1,5 +1,6 @@
 'use client';
 
+import { BrandedLoadingRegion } from '@/components/ui/BrandLoader';
 import React, { useState } from 'react';
 import {
   DeviceEmpty,
@@ -75,10 +76,12 @@ function FeaturedChart() {
       </div>
       <div aria-busy={loading}>
         {loading ? (
-          <div className="flex flex-col gap-1">
-            <DeviceSkeleton width="40%" height={18} />
-            <DeviceSkeleton height={112} radius={12} />
-          </div>
+          <BrandedLoadingRegion label="Loading market chart">
+            <div className="flex flex-col gap-1">
+              <DeviceSkeleton width="40%" height={18} />
+              <DeviceSkeleton height={112} radius={12} />
+            </div>
+          </BrandedLoadingRegion>
         ) : (
           <ScrubChart data={series} labelFor={RANGES[range].label} format={usd} label={`${ticker} price ${RANGES[range].phrase}`} tone={toneOf(move)} />
         )}
@@ -193,18 +196,20 @@ export function MarketsView() {
 
           <div aria-busy={loading}>
             {loading ? (
-              <div className="d-card flex flex-col gap-4 p-4" aria-hidden="true">
-                {[0, 1, 2].map((row) => (
-                  <div key={row} className="flex items-center gap-3">
-                    <DeviceSkeleton width={40} height={40} radius={12} />
-                    <div className="flex flex-1 flex-col gap-2">
-                      <DeviceSkeleton width="45%" height={14} />
-                      <DeviceSkeleton width="70%" height={12} />
+              <BrandedLoadingRegion label="Loading markets">
+                <div className="d-card flex flex-col gap-4 p-4" aria-hidden="true">
+                  {[0, 1, 2].map((row) => (
+                    <div key={row} className="flex items-center gap-3">
+                      <DeviceSkeleton width={40} height={40} radius={12} />
+                      <div className="flex flex-1 flex-col gap-2">
+                        <DeviceSkeleton width="45%" height={14} />
+                        <DeviceSkeleton width="70%" height={12} />
+                      </div>
+                      <DeviceSkeleton width={64} height={28} />
                     </div>
-                    <DeviceSkeleton width={64} height={28} />
-                  </div>
-                ))}
-              </div>
+                  ))}
+                </div>
+              </BrandedLoadingRegion>
             ) : matches.length > 0 ? (
               <PlatformList header={`${listTitle} · ${matches.length}`}>
                 {matches.map((quote) => (

@@ -2,6 +2,7 @@
 
 import React, { forwardRef } from 'react';
 import Icon, { type IconProps, type IconSize, type IconTone } from './Icon';
+import BrandLoader from './BrandLoader';
 
 export type ButtonVariant =
   | 'primary'    // Filled — highest emphasis
@@ -188,25 +189,6 @@ export function getButtonClassName({
     .join(' ');
 }
 
-function Spinner({ className = '' }: { className?: string }) {
-  return (
-    <svg
-      className={`animate-spin h-4 w-4 ${className}`}
-      xmlns="http://www.w3.org/2000/svg"
-      fill="none"
-      viewBox="0 0 24 24"
-      aria-hidden="true"
-    >
-      <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
-      <path
-        className="opacity-75"
-        fill="currentColor"
-        d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-      />
-    </svg>
-  );
-}
-
 function ButtonIconSlot({ children }: { children: React.ReactNode }) {
   if (!children) return null;
 
@@ -242,10 +224,10 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         {...props}
       >
         {isIcon ? (
-          loading ? <ButtonIconSlot><Spinner /></ButtonIconSlot> : <ButtonIconSlot>{iconOnlyContent}</ButtonIconSlot>
+          loading ? <ButtonIconSlot><BrandLoader size="inline" /></ButtonIconSlot> : <ButtonIconSlot>{iconOnlyContent}</ButtonIconSlot>
         ) : (
           <>
-            {loading ? <ButtonIconSlot><Spinner /></ButtonIconSlot> : <ButtonIconSlot>{leftIcon}</ButtonIconSlot>}
+            {loading ? <ButtonIconSlot><BrandLoader size="inline" /></ButtonIconSlot> : <ButtonIconSlot>{leftIcon}</ButtonIconSlot>}
             {children}
             {!loading && <ButtonIconSlot>{rightIcon}</ButtonIconSlot>}
           </>

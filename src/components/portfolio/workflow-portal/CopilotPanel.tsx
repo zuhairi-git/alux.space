@@ -1,5 +1,6 @@
 'use client';
 
+import BrandLoader from '@/components/ui/BrandLoader';
 import React, { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Button, Heading, Icon, Input } from '@/design-system';
@@ -58,15 +59,7 @@ function Message({ message }: { message: CopilotMessage }) {
 function Thinking() {
   return (
     <li className="flex items-center gap-1.5 self-start rounded-2xl rounded-es-md border border-[var(--border-subtle)] bg-[var(--surface-2)] px-3.5 py-3">
-      <span className="sr-only">Copilot is writing an answer</span>
-      {[0, 1, 2].map((dot) => (
-        <span
-          key={dot}
-          aria-hidden="true"
-          className="size-1.5 animate-pulse rounded-full bg-[var(--muted-foreground)]"
-          style={{ animationDelay: `${dot * 160}ms` }}
-        />
-      ))}
+      <BrandLoader size="inline" label="Copilot is writing an answer" />
     </li>
   );
 }

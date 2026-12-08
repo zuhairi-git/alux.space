@@ -1,5 +1,6 @@
 'use client';
 
+import BrandLoader from '@/components/ui/BrandLoader';
 import React, { useEffect, useRef, useState } from 'react';
 import { DeviceScreen, Glyph } from '../../kit';
 import { mockResponses, suggestedPrompts } from '../data';
@@ -117,7 +118,7 @@ export function CopilotView() {
             {typing && (
               // The reply is announced once, when it is complete, not letter by letter.
               <div className="dk-chat-turn" data-role="assistant" aria-hidden="true">
-                <p className="dk-bubble dt-body">{stream || '…'}</p>
+                <p className="dk-bubble dt-body">{stream || <BrandLoader size="inline" />}</p>
               </div>
             )}
             {typing && <span className="d-sr">Copilot is replying</span>}

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useRef, useEffect, useCallback, forwardRef } from 'react';
+import React, { useState, useRef, useEffect, useCallback, useId, forwardRef } from 'react';
 import Icon from '@/components/ui/Icon';
 
 export interface SelectOption {
@@ -19,6 +19,8 @@ interface SelectProps {
   helperText?: string;
   disabled?: boolean;
   className?: string;
+  'aria-label'?: string;
+  'aria-describedby'?: string;
 }
 
 const Select = forwardRef<HTMLDivElement, SelectProps>(
@@ -33,6 +35,8 @@ const Select = forwardRef<HTMLDivElement, SelectProps>(
       helperText,
       disabled = false,
       className = '',
+      'aria-label': ariaLabel,
+      'aria-describedby': ariaDescribedBy,
     },
     ref,
   ) => {
@@ -43,6 +47,13 @@ const Select = forwardRef<HTMLDivElement, SelectProps>(
 
     const selectedOption = options.find((o) => o.value === value);
     const enabledOptions = options.filter((o) => !o.disabled);
+    const selectId = useId();
+    const listboxId = `${selectId}-listbox`;
+    const hasError = Boolean(error);
+    const description = [
+      error ? `${selectId}-error` : helperText ? `${selectId}-helper` : undefined,
+      ariaDescribedBy,
+    ].filter(Boolean).join(' ');
 
     const close = useCallback(() => {
       setOpen(false);
@@ -98,15 +109,17 @@ const Select = forwardRef<HTMLDivElement, SelectProps>(
           }
           break;
         case 'Escape':
-          e.preventDefault();
+          if (open) {
+            e.preventDefault();
+            e.stopPropagation();
+            close();
+          }
+          break;
+        case 'Tab':
           close();
           break;
       }
     };
-
-    const selectId = `select-${label?.replace(/\s/g, '-').toLowerCase() ?? 'field'}`;
-    const listboxId = `${selectId}-listbox`;
-    const hasError = Boolean(error);
 
     return (
       <div ref={ref} className={`relative ${className}`}>
@@ -124,11 +137,13 @@ const Select = forwardRef<HTMLDivElement, SelectProps>(
             id={selectId}
             type="button"
             role="combobox"
+            aria-label={ariaLabel}
             aria-expanded={open}
             aria-haspopup="listbox"
-            aria-controls={listboxId}
+            aria-controls={open ? listboxId : undefined}
+            aria-activedescendant={open && activeIndex >= 0 ? `${listboxId}-${activeIndex}` : undefined}
             aria-invalid={hasError}
-            aria-describedby={error ? `${selectId}-error` : helperText ? `${selectId}-helper` : undefined}
+            aria-describedby={description || undefined}
             disabled={disabled}
             onClick={() => !disabled && setOpen(!open)}
             onKeyDown={handleKeyDown}
@@ -161,7 +176,7 @@ const Select = forwardRef<HTMLDivElement, SelectProps>(
               ref={listRef}
               id={listboxId}
               role="listbox"
-              aria-label={label || 'Options'}
+              aria-label={ariaLabel || label || 'Options'}
               className={[
                 'absolute z-[var(--z-dropdown)] w-full mt-1',
                 'max-h-60 overflow-auto rounded-[var(--radius-lg)]',
@@ -173,6 +188,7 @@ const Select = forwardRef<HTMLDivElement, SelectProps>(
               {enabledOptions.map((option, index) => (
                 <li
                   key={option.value}
+                  id={`${listboxId}-${index}`}
                   role="option"
                   aria-selected={option.value === value}
                   className={[

@@ -1,5 +1,6 @@
 'use client';
 
+import { BrandedLoadingRegion } from '@/components/ui/BrandLoader';
 import React, { useEffect, useRef, useState } from 'react';
 import {
   DeviceSkeleton,
@@ -318,7 +319,9 @@ function Insights() {
             <span className="dt-footnote d-fg2">{data.caption}</span>
           </div>
           {loading ? (
-            <DeviceSkeleton height={120} radius={12} />
+            <BrandedLoadingRegion label="Loading insights">
+              <DeviceSkeleton height={120} radius={12} />
+            </BrandedLoadingRegion>
           ) : (
             <BarChart
               bars={data.bars}

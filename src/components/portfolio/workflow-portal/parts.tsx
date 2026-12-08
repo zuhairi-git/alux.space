@@ -1,5 +1,6 @@
 'use client';
 
+import { BrandedLoadingRegion } from '@/components/ui/BrandLoader';
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Button, Heading, Icon, Skeleton } from '@/design-system';
@@ -250,34 +251,35 @@ export function ResultCount({ shown, total, noun }: { shown: number; total: numb
 export function SkeletonRows({ rows = 4, label }: { rows?: number; label: string }) {
   return (
     <div className="flex flex-col gap-3 p-4 sm:p-5">
-      <p role="status" className="sr-only">
-        {label}
-      </p>
-      <div aria-hidden="true" className="flex flex-col gap-4">
-        {Array.from({ length: rows }).map((_, index) => (
-          <div key={index} className="flex items-center gap-3">
-            <Skeleton variant="circular" width={32} />
-            <div className="flex-1">
-              <Skeleton lines={2} height={10} />
+      <BrandedLoadingRegion label={label}>
+        <div aria-hidden="true" className="flex flex-col gap-4">
+          {Array.from({ length: rows }).map((_, index) => (
+            <div key={index} className="flex items-center gap-3">
+              <Skeleton variant="circular" width={32} />
+              <div className="flex-1">
+                <Skeleton lines={2} height={10} />
+              </div>
+              <Skeleton variant="rectangular" width={72} height={24} className="hidden sm:block" />
             </div>
-            <Skeleton variant="rectangular" width={72} height={24} className="hidden sm:block" />
-          </div>
-        ))}
-      </div>
+          ))}
+        </div>
+      </BrandedLoadingRegion>
     </div>
   );
 }
 
 export function SkeletonTiles({ count = 4 }: { count?: number }) {
   return (
-    <div aria-hidden="true" className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
-      {Array.from({ length: count }).map((_, index) => (
-        <div key={index} className="surface-panel flex flex-col gap-3 rounded-2xl p-4">
-          <Skeleton width="60%" height={12} />
-          <Skeleton width="45%" height={28} />
-          <Skeleton width="75%" height={10} />
-        </div>
-      ))}
-    </div>
+    <BrandedLoadingRegion label="Loading metrics">
+      <div aria-hidden="true" className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
+        {Array.from({ length: count }).map((_, index) => (
+          <div key={index} className="surface-panel flex flex-col gap-3 rounded-2xl p-4">
+            <Skeleton width="60%" height={12} />
+            <Skeleton width="45%" height={28} />
+            <Skeleton width="75%" height={10} />
+          </div>
+        ))}
+      </div>
+    </BrandedLoadingRegion>
   );
 }

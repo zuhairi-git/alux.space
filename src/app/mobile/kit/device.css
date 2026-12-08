@@ -6,12 +6,13 @@
  *
  * A prototype app is sovereign inside its frame: it does not use the site's
  * themes, type scale or accent. Everything here is scoped to `.device`, which
- * `DeviceApp` renders with four attributes:
+ * `DeviceApp` renders with platform and appearance attributes:
  *
  *   data-os            ios | android        platform type scale, shapes, chrome
  *   data-scheme        light | dark         apps have two schemes, as real apps do
  *   data-presentation  frame | phone | embed   where the safe areas come from
  *   data-app           <slug>               informational; the accent is set inline
+ *   data-glass         frosted | clear | solid   iOS material
  *
  * The app's accent arrives as three inline variables: --d-accent,
  * --d-accent-fill and --d-on-accent.
@@ -44,6 +45,10 @@
 .device *::before,
 .device *::after {
   box-sizing: border-box;
+}
+
+.device .alux-loading-region .alux-brand-loader {
+  --primary: var(--d-accent);
 }
 
 /* Kept at the weight of one class, so any rule below can override it. */
@@ -141,7 +146,6 @@
   --d-r-tile: 12px;
   --d-r-sheet: 34px;
   --d-r-field: 12px;
-  --d-glass-filter: blur(28px) saturate(170%);
   --d-glass-rim: inset 0 1px 0 var(--d-glass-highlight), inset 0 0 0 1px var(--d-glass-edge);
 
   /* Navigation bar 44 + large title 52. */
@@ -236,12 +240,11 @@
   --d-fg: #0a0a0c;
   --d-fg-2: #5a5a63;
   --d-fg-3: #8e8e93;
-  --d-bar: rgba(247, 247, 250, 0.9);
-  --d-glass: rgba(255, 255, 255, 0.88);
-  --d-glass-sheet: rgba(242, 242, 247, 0.94);
   --d-glass-highlight: rgba(255, 255, 255, 0.98);
   --d-glass-edge: rgba(60, 60, 67, 0.12);
   --d-glass-shadow: 0 8px 28px rgba(15, 23, 42, 0.14);
+  --preview-glass-glint: rgba(255, 255, 255, 0.65);
+  --preview-glass-reflection: color-mix(in srgb, var(--d-accent) 9%, transparent);
   --d-thumb: #ffffff;
   --d-scrim: rgba(0, 0, 0, 0.3);
   --d-good: #116030;
@@ -262,12 +265,11 @@
   --d-fg: #ffffff;
   --d-fg-2: #b0b0b8;
   --d-fg-3: #6e6e76;
-  --d-bar: rgba(22, 22, 24, 0.9);
-  --d-glass: rgba(37, 37, 41, 0.9);
-  --d-glass-sheet: rgba(28, 28, 30, 0.94);
   --d-glass-highlight: rgba(255, 255, 255, 0.28);
   --d-glass-edge: rgba(255, 255, 255, 0.14);
   --d-glass-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+  --preview-glass-glint: rgba(255, 255, 255, 0.14);
+  --preview-glass-reflection: color-mix(in srgb, var(--d-accent) 8%, transparent);
   --d-thumb: #636366;
   --d-scrim: rgba(0, 0, 0, 0.5);
   --d-good: #4cd07d;
@@ -469,15 +471,73 @@
   padding-block-end: var(--d-tabbar-h);
 }
 
-/* Shared iOS material for floating controls and overlays. */
-.device[data-os='ios'] :is(.dk-tabbar, .dk-header-btn, .dk-sheet-close, .dk-composer, .dk-toast, .dk-tour-prompt) {
-  background: var(--d-glass);
+/* The iOS preview and its Studio toolbar share the selected material. */
+:is(.device[data-os='ios'], .device-studio[data-glass]) {
+  --preview-glass-opacity: 90%;
+  --preview-navbar-opacity: var(--user-navbar-opacity, var(--preview-glass-opacity));
+  --preview-navbar-scroll-opacity: var(--user-navbar-opacity, calc((100% + var(--preview-glass-opacity)) / 2));
+  --preview-glass-filter: blur(28px) saturate(170%);
+  --preview-glass-scroll-filter: blur(36px) saturate(170%);
+  --preview-glass-sheen: linear-gradient(155deg, var(--preview-glass-glint), transparent 49%, var(--preview-glass-reflection));
+}
+:is(.device[data-os='ios'], .device-studio)[data-glass='clear'] {
+  --preview-glass-opacity: 79%;
+  --preview-glass-filter: blur(16px) saturate(145%);
+  --preview-glass-scroll-filter: blur(23px) saturate(145%);
+}
+:is(.device[data-os='ios'], .device-studio)[data-glass='solid'] {
+  --preview-glass-opacity: 100%;
+  --preview-navbar-opacity: 100%;
+  --preview-navbar-scroll-opacity: 100%;
+  --preview-glass-filter: none;
+  --preview-glass-scroll-filter: none;
+  --preview-glass-sheen: none;
+}
+
+.device-studio[data-glass] {
+  --preview-glass-glint: color-mix(in srgb, var(--color-white) 11%, transparent);
+  --preview-glass-reflection: color-mix(in srgb, var(--color-violet-400) 17%, transparent);
+}
+.device-studio[data-glass] .device-studio-bar {
+  background-color: var(--color-gray-900);
+  background-color: color-mix(in srgb, var(--color-gray-900) var(--studio-bar-opacity, var(--preview-navbar-opacity)), transparent);
+  background-image: var(--preview-glass-sheen);
+  -webkit-backdrop-filter: var(--studio-bar-filter, var(--preview-glass-filter));
+  backdrop-filter: var(--studio-bar-filter, var(--preview-glass-filter));
+  transition: background-color var(--duration-fast) var(--ease-standard), backdrop-filter var(--duration-fast) var(--ease-standard);
+}
+/* The sticky desktop bar follows page scroll; the phone bar follows its app. */
+.device-studio[data-glass] .device-studio-bar[data-scrolled='true'],
+.device-studio[data-glass]:has(.device[data-os='ios'] .dk-header[data-scrolled='true']) nav.device-studio-bar {
+  --studio-bar-opacity: var(--preview-navbar-scroll-opacity);
+  --studio-bar-filter: var(--preview-glass-scroll-filter);
+}
+
+/* Translucent controls float over the solid content surfaces. */
+.device[data-os='ios'] :is(.dk-tabbar, .dk-header-btn, .dk-sheet-close, .dk-composer, .dk-toast, .dk-tour-prompt, .dk-sheet, .dk-header:where([data-scrolled='true'])),
+.device[data-os='ios']:where([data-navbar-transparency]) .dk-header {
+  background-color: var(--d-glass-base, var(--d-raised));
+  background-color: color-mix(in srgb, var(--d-glass-base, var(--d-raised)) var(--d-glass-opacity, var(--preview-glass-opacity)), transparent);
+  background-image: var(--preview-glass-sheen);
   box-shadow: var(--d-glass-rim);
-  -webkit-backdrop-filter: var(--d-glass-filter);
-  backdrop-filter: var(--d-glass-filter);
+  -webkit-backdrop-filter: var(--d-glass-filter, var(--preview-glass-filter));
+  backdrop-filter: var(--d-glass-filter, var(--preview-glass-filter));
 }
 .device[data-os='ios'] :is(.dk-tabbar, .dk-composer, .dk-toast, .dk-tour-prompt) {
   box-shadow: var(--d-glass-rim), var(--d-glass-shadow);
+}
+.device[data-os='ios'] .dk-sheet {
+  --d-glass-opacity: calc((100% + var(--preview-glass-opacity)) / 2);
+}
+.device[data-os='ios'] .dk-tabbar,
+.device[data-os='ios']:where([data-navbar-transparency]) .dk-header {
+  --d-glass-opacity: var(--preview-navbar-opacity);
+}
+.device[data-os='ios'][data-navbar-transparency] .dk-tab:not([aria-selected='true']),
+.device[data-os='ios'][data-glass='clear'] .dk-tab:not([aria-selected='true']),
+.device[data-os='ios'][data-glass='clear'] .dk-sheet-close,
+.device[data-os='ios'][data-glass='clear'] .dk-composer-field::placeholder {
+  color: var(--d-fg);
 }
 
 /* ── 6. Header ───────────────────────────────────────────────────────────── */
@@ -573,9 +633,9 @@
   transition: opacity 0.18s ease;
 }
 .device[data-os='ios'] .dk-header[data-scrolled='true'] {
-  background: var(--d-bar);
-  -webkit-backdrop-filter: var(--d-glass-filter);
-  backdrop-filter: var(--d-glass-filter);
+  --d-glass-base: var(--d-bg);
+  --d-glass-opacity: var(--preview-navbar-scroll-opacity);
+  --d-glass-filter: var(--preview-glass-scroll-filter);
   box-shadow: 0 0.5px 0 var(--d-sep);
   /* The bar keeps only its 44pt row; the large title has scrolled away. */
   block-size: calc(var(--safe-top) + 44px);
@@ -766,12 +826,9 @@
 }
 .dk-sheet-top:active { cursor: grabbing; }
 
-/* iOS: denser glass behind sheet content, with a floating close control. */
+/* The sheet keeps a denser backdrop under the content. */
 .device[data-os='ios'] .dk-sheet {
-  background: var(--d-glass-sheet);
-  box-shadow: var(--d-glass-rim);
-  -webkit-backdrop-filter: var(--d-glass-filter);
-  backdrop-filter: var(--d-glass-filter);
+  --d-glass-base: var(--d-sheet);
 }
 .device[data-os='ios'] .dk-sheet-grabber {
   inline-size: 36px;
@@ -791,6 +848,8 @@
   text-align: center;
 }
 .device[data-os='ios'] .dk-sheet-close {
+  --d-glass-base: var(--d-raised);
+  --d-glass-opacity: var(--preview-glass-opacity);
   position: absolute;
   inset-inline-end: 14px;
   inline-size: 30px;
@@ -1531,13 +1590,16 @@
 }
 .device .d-pop { animation: dk-pop 0.36s cubic-bezier(0.2, 0.9, 0.3, 1) both; }
 
-/* Use opaque material across all iOS chrome when the visitor requests it. */
-@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
-  .device[data-os='ios'][data-scheme] {
-    --d-glass: var(--d-raised);
-    --d-glass-sheet: var(--d-sheet);
-    --d-bar: var(--d-bg);
-    --d-glass-filter: none;
+/* Accessibility preferences override the selected material. */
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {
+  .studio-glass-system-note { display: block; }
+  :is(.device[data-os='ios'], .device-studio)[data-glass] {
+    --preview-glass-opacity: 100%;
+    --preview-navbar-opacity: 100%;
+    --preview-navbar-scroll-opacity: 100%;
+    --preview-glass-filter: none;
+    --preview-glass-scroll-filter: none;
+    --preview-glass-sheen: none;
   }
 }
 @media (prefers-contrast: more) {
@@ -1549,14 +1611,17 @@
 /* A browser that cannot blur gets solid chrome too: glass without blur lets
    the screen's text read straight through the bars. */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .device[data-os='ios'][data-scheme] {
-    --d-glass: var(--d-raised);
-    --d-glass-sheet: var(--d-sheet);
-    --d-bar: var(--d-bg);
+  .studio-glass-system-note { display: block; }
+  :is(.device[data-os='ios'], .device-studio)[data-glass] {
+    --preview-glass-opacity: 100%;
+    --preview-navbar-opacity: 100%;
+    --preview-navbar-scroll-opacity: 100%;
+    --preview-glass-sheen: none;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .device-studio[data-glass] .device-studio-bar { transition: none; }
   .device *,
   .device *::before,
   .device *::after {

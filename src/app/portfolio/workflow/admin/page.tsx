@@ -2,6 +2,7 @@
 
 import { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
+import BrandLoader from '@/components/ui/BrandLoader';
 
 export default function RootPortfolioAdminRedirect() {
     const router = useRouter();
@@ -13,8 +14,8 @@ export default function RootPortfolioAdminRedirect() {
     return (
         <div className="min-h-screen bg-[var(--background)] flex items-center justify-center">
             <div className="text-center">
-                <div className="w-12 h-12 border-4 border-[var(--primary)] border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
-                <p className="text-ds-gray-400 font-medium">Redirecting to Portal...</p>
+                <BrandLoader size="lg" className="mb-4" />
+                <p role="status" className="text-ds-gray-400 font-medium">Redirecting to Portal...</p>
             </div>
         </div>
     );

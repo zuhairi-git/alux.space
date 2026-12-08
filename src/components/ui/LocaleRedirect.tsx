@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { i18n, isLocale, getLocaleConfig } from '@/i18n';
+import BrandLoader from './BrandLoader';
 
 /**
  * Bounces an un-prefixed legacy URL (e.g. /blog) to its localised equivalent
@@ -39,12 +40,8 @@ export default function LocaleRedirect({
   return (
     <div className="min-h-screen flex items-center justify-center bg-[var(--background)]">
       <div className="text-center px-6">
-        <div
-          className="w-12 h-12 border-4 border-[var(--primary)] border-t-transparent rounded-full animate-spin mx-auto mb-4"
-          role="status"
-          aria-label="Redirecting"
-        />
-        <p className="text-ds-gray-400 font-medium">
+        <BrandLoader size="lg" className="mb-4" />
+        <p role="status" className="text-ds-gray-400 font-medium">
           Redirecting…{' '}
           <Link href={target} className="underline">
             Continue

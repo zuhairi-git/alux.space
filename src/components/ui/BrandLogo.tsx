@@ -74,7 +74,7 @@ function joinClassNames(...values: Array<string | undefined>) {
   return values.filter(Boolean).join(' ');
 }
 
-function BrandLogoGlyph({ className, color }: { className?: string; color: string }) {
+export function BrandLogoGlyph({ className, color = 'currentColor' }: { className?: string; color?: string }) {
   return (
     <svg viewBox="80 92 352 340" fill="none" xmlns="http://www.w3.org/2000/svg" className={className} aria-hidden="true">
       <path d="M178.85 164.657L255.275 92.9206L243.434 431.98L162.322 373.344L178.85 164.657Z" fill={color} />

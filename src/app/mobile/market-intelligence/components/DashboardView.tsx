@@ -1,5 +1,6 @@
 'use client';
 
+import { BrandedLoadingRegion } from '@/components/ui/BrandLoader';
 import React, { useState } from 'react';
 import { DeviceScreen, DeviceSkeleton, Glyph, PlatformButton, PlatformSegmented, Spark, useStagedLoad } from '../../kit';
 import {
@@ -54,10 +55,12 @@ function PortfolioCard() {
       </div>
       <div aria-busy={loading}>
         {loading ? (
-          <div className="flex flex-col gap-1">
-            <DeviceSkeleton width="40%" height={18} />
-            <DeviceSkeleton height={88} radius={12} />
-          </div>
+          <BrandedLoadingRegion label="Loading portfolio chart">
+            <div className="flex flex-col gap-1">
+              <DeviceSkeleton width="40%" height={18} />
+              <DeviceSkeleton height={88} radius={12} />
+            </div>
+          </BrandedLoadingRegion>
         ) : (
           <ScrubChart data={series} labelFor={RANGES[range].label} format={usd} label={`Portfolio value ${RANGES[range].phrase}`} height={88} tone={toneOf(move)} />
         )}

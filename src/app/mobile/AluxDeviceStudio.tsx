@@ -1,13 +1,25 @@
 'use client';
 
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useId, useMemo, useRef, useState } from 'react';
+import { Popover, PopoverButton, PopoverPanel } from '@headlessui/react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import Icon from '@/components/ui/Icon';
+import { BrandLoader, Button, Select } from '@/design-system';
 import { isLocale } from '@/i18n';
 import { DevicePresentationContext, type DevicePresentation } from './kit/DeviceApp';
 import { replayTour } from './kit/DeviceTour';
-import { currentDeviceQuery, useDeviceScheme } from './kit/state';
+import {
+  currentDeviceQuery,
+  DEVICE_GLASS_EFFECTS,
+  navbarOpacity,
+  NAVBAR_TRANSPARENCIES,
+  useDeviceGlassEffect,
+  useDeviceScheme,
+  useNavbarTransparency,
+  type DeviceGlassEffect,
+  type NavbarTransparency,
+} from './kit/state';
 
 interface AppStudioMeta {
   slug: 'workflow' | 'market-intelligence' | 'jobseeking';
@@ -99,6 +111,66 @@ const GROUP = 'flex items-center p-1 rounded-xl bg-white/5 border border-white/1
 const SEGMENT =
   'inline-flex items-center gap-1.5 min-h-7 px-3 rounded-lg type-ui-meta font-semibold whitespace-nowrap transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-300';
 const SEGMENT_IDLE = 'text-slate-300 hover:text-white hover:bg-white/5';
+const GLASS_OPTIONS = DEVICE_GLASS_EFFECTS.map((value) => ({ value, label: value[0].toUpperCase() + value.slice(1) }));
+const NAVBAR_TRANSPARENCY_OPTIONS = NAVBAR_TRANSPARENCIES.map((value) => ({
+  value,
+  label: value === 'auto' ? 'Auto' : `${value}%`,
+}));
+
+function GlassAppearanceControls({ glassEffect, onGlassChange, transparency, onTransparencyChange }: {
+  glassEffect: DeviceGlassEffect;
+  onGlassChange: (value: DeviceGlassEffect) => void;
+  transparency: NavbarTransparency;
+  onTransparencyChange: (value: NavbarTransparency) => void;
+}) {
+  const descriptionId = useId();
+  const isSolid = glassEffect === 'solid';
+  return (
+    <Popover className="theme-dark relative">
+      <PopoverButton
+        as={Button}
+        variant="overlay"
+        size="sm"
+        rightIcon={<Icon name="expand_more" size="xs" />}
+      >
+        Glass
+      </PopoverButton>
+      <PopoverPanel
+        focus
+        role="group"
+        aria-label="Glass settings"
+        className="surface-menu absolute end-0 top-full z-[var(--z-dropdown)] mt-2 grid w-64 gap-4 rounded-[var(--radius-xl)] p-4"
+      >
+        <Select
+          label="Glass effect"
+          options={GLASS_OPTIONS}
+          value={glassEffect}
+          onChange={(next) => {
+            const effect = DEVICE_GLASS_EFFECTS.find((option) => option === next);
+            if (effect) onGlassChange(effect);
+          }}
+        />
+        <Select
+          label="Navbar transparency"
+          aria-describedby={descriptionId}
+          options={NAVBAR_TRANSPARENCY_OPTIONS}
+          value={isSolid ? '0' : transparency}
+          disabled={isSolid}
+          onChange={(next) => {
+            const option = NAVBAR_TRANSPARENCIES.find((value) => value === next);
+            if (option) onTransparencyChange(option);
+          }}
+        />
+        <span id={descriptionId} className="sr-only">
+          Auto adjusts navigation as content scrolls. Solid glass and system accessibility settings use opaque navigation.
+        </span>
+        <p className="studio-glass-system-note hidden type-ui-meta text-[var(--muted-foreground)]">
+          Your browser or system settings make the glass opaque.
+        </p>
+      </PopoverPanel>
+    </Popover>
+  );
+}
 
 function DeviceHardwareShell({
   platform,
@@ -176,6 +248,8 @@ export default function AluxDeviceStudio({ children }: { children: React.ReactNo
   const pathname = usePathname() || '';
   const router = useRouter();
   const [scheme, setScheme] = useDeviceScheme();
+  const [glassEffect, setGlassEffect] = useDeviceGlassEffect();
+  const [navTransparency, setNavTransparency] = useNavbarTransparency();
   // The site's language is not in a prototype's address, so the way back to
   // the case study uses the language the visitor last read the site in.
   const [locale, setLocale] = useState('en');
@@ -194,6 +268,7 @@ export default function AluxDeviceStudio({ children }: { children: React.ReactNo
   // down to fit instead, never up.
   const bar = useRef<HTMLElement>(null);
   const [fit, setFit] = useState(1);
+  const [studioScrolled, setStudioScrolled] = useState(false);
 
   useEffect(() => {
     if (mode !== 'studio') return;
@@ -231,6 +306,15 @@ export default function AluxDeviceStudio({ children }: { children: React.ReactNo
 
   const platform: 'ios' | 'android' = pathname.includes('/android') ? 'android' : 'ios';
   const siblingPlatform: 'ios' | 'android' = platform === 'ios' ? 'android' : 'ios';
+  const showsIos = platform === 'ios' || compareSideBySide;
+
+  useEffect(() => {
+    if (mode !== 'studio' || !showsIos) return;
+    const sync = () => setStudioScrolled(window.scrollY > 6);
+    sync();
+    window.addEventListener('scroll', sync, { passive: true });
+    return () => window.removeEventListener('scroll', sync);
+  }, [mode, showsIos]);
 
   const studioMeta = useMemo<AppStudioMeta>(() => {
     if (pathname.includes('market-intelligence')) return APP_STUDIO_CATALOG['market-intelligence'];
@@ -241,6 +325,15 @@ export default function AluxDeviceStudio({ children }: { children: React.ReactNo
   const siblingHref = `/mobile/${studioMeta.slug}/${siblingPlatform}`;
   const caseStudyHref = `/${locale}${studioMeta.caseStudyPath}`;
   const title = `${studioMeta.product} · ${studioMeta.name}`;
+  const appearanceControls = (
+    <GlassAppearanceControls
+      glassEffect={glassEffect}
+      onGlassChange={setGlassEffect}
+      transparency={navTransparency}
+      onTransparencyChange={setNavTransparency}
+    />
+  );
+  const navStyle = { '--user-navbar-opacity': navbarOpacity(navTransparency) } as React.CSSProperties;
 
   // Switching platform keeps the visitor's place: the tab, the scheme and
   // anything else the app keeps in the address travel with the link.
@@ -265,7 +358,14 @@ export default function AluxDeviceStudio({ children }: { children: React.ReactNo
   );
 
   if (mode === 'pending') {
-    return <div className="min-h-screen w-full bg-[#07080F]" aria-busy="true" />;
+    return (
+      <BrandLoader
+        size="xl"
+        tone="foreground"
+        label="Loading Alux Device Studio"
+        className="theme-dark min-h-dvh w-full bg-[var(--surface-0)]"
+      />
+    );
   }
 
   // The second device in compare mode: the studio around it draws the hardware,
@@ -311,7 +411,11 @@ export default function AluxDeviceStudio({ children }: { children: React.ReactNo
   }
 
   return (
-    <div className="min-h-screen w-full bg-[#07080F] text-slate-100 flex flex-col font-sans">
+    <div
+      className="device-studio min-h-screen w-full bg-[#07080F] text-slate-100 flex flex-col font-sans"
+      data-glass={showsIos ? glassEffect : undefined}
+      style={showsIos ? navStyle : undefined}
+    >
       <style>{`
         footer, #back-to-top, .translation-badge-container { display: none !important; }
         .mobile-frame * { scrollbar-width: none !important; -ms-overflow-style: none !important; }
@@ -323,7 +427,8 @@ export default function AluxDeviceStudio({ children }: { children: React.ReactNo
           narrows, and the bar wraps rather than overflow. */}
       <header
         ref={bar}
-        className="hidden md:flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 lg:px-6 py-2.5 border-b border-white/10 bg-[#0D101B]/90 backdrop-blur-xl sticky top-0 z-50"
+        data-scrolled={studioScrolled}
+        className="device-studio-bar hidden md:flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 lg:px-6 py-2.5 border-b border-white/10 bg-[#0D101B]/90 backdrop-blur-xl sticky top-0 z-50"
       >
         <div className="flex items-center gap-3 min-w-0">
           <Link href={caseStudyHref} className={`${CONTROL} ${CONTROL_IDLE}`}>
@@ -375,6 +480,8 @@ export default function AluxDeviceStudio({ children }: { children: React.ReactNo
             ))}
           </div>
 
+          {mode === 'studio' && showsIos && appearanceControls}
+
           <button
             type="button"
             onClick={toggleCompare}
@@ -422,7 +529,7 @@ export default function AluxDeviceStudio({ children }: { children: React.ReactNo
           {/* The way out, and the other platform: compare mode's equivalent on a phone (§7). */}
           <nav
             aria-label="Device Studio"
-            className="fixed left-1/2 -translate-x-1/2 z-[70] flex items-center gap-1 p-1 rounded-full bg-black/75 text-white border border-white/15 backdrop-blur-md shadow-lg"
+            className="device-studio-bar fixed left-1/2 -translate-x-1/2 z-[70] flex items-center gap-1 p-1 rounded-full bg-black/75 text-white border border-white/15 backdrop-blur-md shadow-lg"
             style={{ top: 'calc(env(safe-area-inset-top, 0px) + 4px)' }}
           >
             <Link
@@ -430,7 +537,7 @@ export default function AluxDeviceStudio({ children }: { children: React.ReactNo
               className="inline-flex items-center gap-1.5 min-h-9 px-3 rounded-full type-ui-meta font-semibold whitespace-nowrap hover:bg-white/10"
             >
               <Icon name="arrow_back" size="xs" />
-              <span>Case study</span>
+              <span className="max-[360px]:sr-only">Case study</span>
             </Link>
             <Link
               href={siblingHref}
@@ -440,13 +547,14 @@ export default function AluxDeviceStudio({ children }: { children: React.ReactNo
               <Icon name={siblingPlatform} size="xs" />
               <span>{siblingPlatform === 'ios' ? 'iOS' : 'Android'}</span>
             </Link>
+            {platform === 'ios' && appearanceControls}
           </nav>
         </div>
       )}
 
       {/* Desktop Studio Stage (>= 768px) */}
       {mode === 'studio' && (
-        <main className="flex flex-1 flex-wrap items-center justify-center gap-8 px-6 py-6 overflow-x-auto">
+        <main className="isolate flex flex-1 flex-wrap items-center justify-center gap-8 px-6 py-6 overflow-x-auto">
           {/* Primary Active Device */}
           <div className="flex flex-col items-center gap-3">
             {compareSideBySide && <span className={DEVICE_LABEL}>{DEVICE_NAMES[platform]}</span>}

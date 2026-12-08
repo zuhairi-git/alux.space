@@ -1,5 +1,6 @@
 'use client';
 
+import { BrandedLoadingRegion } from '@/components/ui/BrandLoader';
 import React, { useEffect, useState } from 'react';
 import {
   DeviceEmpty,
@@ -79,14 +80,13 @@ export function JobsView() {
         <section className="flex flex-col gap-3" aria-busy={loading}>
           <h2 className="d-sr">Results</h2>
           {loading ? (
-            <>
-              <p className="dt-footnote d-fg2" role="status">
-                Finding jobs…
-              </p>
-              <JobCardSkeleton />
-              <JobCardSkeleton />
-              <JobCardSkeleton />
-            </>
+            <BrandedLoadingRegion label="Finding jobs">
+              <div className="flex flex-col gap-3">
+                <JobCardSkeleton />
+                <JobCardSkeleton />
+                <JobCardSkeleton />
+              </div>
+            </BrandedLoadingRegion>
           ) : failed ? (
             <DeviceEmpty
               tone="error"

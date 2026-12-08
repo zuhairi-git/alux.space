@@ -5,8 +5,11 @@ import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
 import { resolveFontAwesomeName } from '@/components/ui/Icon';
 import {
   DEVICE_TEXT_SCALE,
+  navbarOpacity,
+  useDeviceGlassEffect,
   useDeviceScheme,
   useDeviceTextSize,
+  useNavbarTransparency,
   type DeviceScheme,
   type DeviceTextSize,
 } from './state';
@@ -89,6 +92,8 @@ interface DeviceAppProps {
 export function DeviceApp({ app, os, palette, children }: DeviceAppProps) {
   const presentation = useContext(DevicePresentationContext);
   const [scheme, setScheme] = useDeviceScheme();
+  const [glassEffect] = useDeviceGlassEffect();
+  const [navTransparency] = useNavbarTransparency();
   const [scrolled, setScrolled] = useState(false);
   const [sheetHost, setSheetHost] = useState<HTMLElement | null>(null);
   const [openSheets, setOpenSheets] = useState(0);
@@ -143,6 +148,7 @@ export function DeviceApp({ app, os, palette, children }: DeviceAppProps) {
     '--d-accent-fill': accent.fill,
     '--d-on-accent': accent.onFill,
     '--d-type-scale': DEVICE_TEXT_SCALE[textSize],
+    '--user-navbar-opacity': os === 'ios' ? navbarOpacity(navTransparency) : undefined,
   } as React.CSSProperties;
 
   return (
@@ -154,6 +160,8 @@ export function DeviceApp({ app, os, palette, children }: DeviceAppProps) {
           data-app={app}
           data-os={os}
           data-scheme={scheme}
+          data-glass={os === 'ios' ? glassEffect : undefined}
+          data-navbar-transparency={os === 'ios' && navTransparency !== 'auto' ? navTransparency : undefined}
           data-presentation={presentation}
           data-text={textSize}
           style={style}

@@ -1,5 +1,6 @@
 'use client';
 
+import BrandLoader from '@/components/ui/BrandLoader';
 import React, { useEffect, useRef, useState } from 'react';
 import { DeviceScreen, Glyph, PlatformChip, useDevice } from '../../kit';
 import { suggestedPrompts } from '../data';
@@ -92,7 +93,7 @@ export function CopilotView() {
               // The reply is announced once, when it is complete, not letter by letter.
               <div className="dk-chat-turn" data-role="assistant" aria-hidden="true">
                 <p className="dt-caption d-fg2 flex items-center gap-2 ps-1">
-                  <span className="d-accent d-live" />
+                  <BrandLoader size="inline" className="d-accent" />
                   Reading {pending.documents} documents…
                 </p>
                 <p className="dk-bubble dt-body">
