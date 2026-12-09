@@ -1,95 +1,73 @@
 /* ============================================================
-   Scroll fade — cards and buttons, one by one
+   Scroll reveal — cards, buttons and headings, one by one
    ============================================================
-   Content fades and glides in as it rises into view, and out as it
-   leaves at the top — tied to the scroll position itself (CSS
-   scroll-driven animations): no scroll listeners for the motion,
-   no layout work, and it reverses exactly when you scroll back.
-   Browsers without `animation-timeline` show everything, unchanged.
+   ScrollState.tsx marks each item `data-sf="below | in | above"` as
+   it moves through the visible area (the screen minus 20% at the
+   top, clear of the floating navigation, and 6% at the bottom):
+     in     once 10% of it is inside that area
+     above  once 10% of it has crossed the top line
+   This file times the motion, so every item is seen transitioning:
+     entering  fades in where it waits (48px low), then slides up
+     leaving   slides 40px up first, then fades away
+   Items that share a row reveal one by one, ~90ms apart, numbered
+   by their place across the row (--sf-stagger, set from the real
+   layout, mirrored in RTL). Scrolling back plays it in reverse.
 
-   Timing (relative to each item, capped so tall sections stay quick)
-     out  starts once 60% of the item has left the top of the
-          screen, and runs until it is gone (or for 24vh at most)
-     in   the mirror image: runs as the item rises in and is complete
-          once 40% of it is on screen (or after 24vh at most)
-   Motion
-     each innermost card and each button fades and glides on its
-     own: in from the lower right, out to the upper left (mirrored in
-     RTL). Siblings cascade 4vh apart — a row of cards arrives one by
-     one, left to right, and leaves in reverse. Sections and container
-     panels themselves do not move.
-   The fade-out is scaled by --sf-scrolled (ScrollState.tsx: 0 at
-   the very top of the page, 1 after 160px), so nothing near the top
-   of a page is dimmed at load and the effect eases in.
-
-   Two one-sided animations (in has only `from`, out only `to`) leave
-   the element's own opacity and position in force between them, so
-   dimmed or disabled controls and hover lifts keep working.
-
-   Never animated
-     - anything holding keyboard focus or an open menu/popover
-     - elements already running a CSS animation (animate-*)
-     - pages without the site footer (the full-screen studios)
-     - with reduced motion, or the site's reduce-motion setting
+   Only items the script marks are affected, and the script does not
+   run with reduced motion, the site's reduce-motion setting, or on
+   pages without the site footer (the full-screen studios). Without
+   it, everything simply shows.
    ============================================================ */
 
 :root {
-  --sf-scrolled: 0;
-  --sf-dir: 1;
-  --sf-span: 24vh;
-  --sf-step: 4vh;
-}
-[dir='rtl'] {
-  --sf-dir: -1;
+  --sf-rise: 48px;
+  --sf-lift: -40px;
+  --sf-gap: 90ms;
+  --sf-fade: 380ms;
+  --sf-slide: 520ms;
 }
 
-@keyframes scroll-glide-in {
-  from {
-    opacity: 0;
-    translate: calc(var(--sf-dir) * 14px) 22px;
-  }
-}
-@keyframes scroll-glide-out {
-  to {
-    opacity: calc(1 - var(--sf-scrolled));
-    translate: calc(var(--sf-dir) * -14px * var(--sf-scrolled)) calc(-18px * var(--sf-scrolled));
-  }
+/* `html:root … [data-sf][data-sf]` outranks the worlds' component
+   rules, which set their own transitions; the hover properties those
+   rules animate are kept in the list (no delay), so hovers still glide. */
+html:root [data-sf][data-sf] {
+  --sf-delay: calc(var(--sf-stagger, 0) * var(--sf-gap));
+  transition-property: opacity, translate, transform, box-shadow, background-color, color, border-color, filter;
+  transition-duration: var(--sf-fade), var(--sf-slide), 300ms, 300ms, 300ms, 300ms, 300ms, 300ms;
+  transition-timing-function: ease-out, cubic-bezier(0.2, 0.7, 0.3, 1), ease, ease, ease, ease, ease, ease;
 }
 
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    /* The glide can nudge an edge card sideways: clip it, without
-       creating a scroll container (sticky still works). */
-    :root:not([data-reduce-motion]):has(#footer) :is(main, #footer) {
-      overflow-x: clip;
-    }
+/* Waiting below: hidden, lowered. Going back below (scrolling up) is
+   the reverse of entering: slide down, then fade. */
+html:root [data-sf='below'][data-sf] {
+  opacity: 0;
+  translate: 0 var(--sf-rise);
+  transition-delay: calc(var(--sf-delay) + var(--sf-slide) * 0.6), var(--sf-delay), 0s, 0s, 0s, 0s, 0s, 0s;
+}
 
-    /* Item by item. Animated: every innermost card (a card that holds
-       no other card, so cards inside a panel move one by one) and every
-       button that is not inside one of those cards. Containers and
-       sections stay put, so items never move as one block.
-       (Longhands, so no minifier folds the timeline into a shorthand.) */
-    :root:not([data-reduce-motion]):has(#footer) :is(
-      main :is(.theme-card-content, .theme-card-flex, .surface-panel, .surface-elevated, article):not(:has(:is(.theme-card-content, .theme-card-flex, .surface-panel, .surface-elevated, article))),
-      :is(main, #footer) :is(.ds-btn, .search-trigger):not(:is(.theme-card-content, .theme-card-flex, .surface-panel, .surface-elevated, article):not(:has(:is(.theme-card-content, .theme-card-flex, .surface-panel, .surface-elevated, article))) *)
-    ):not([class*='animate-'], :focus-within, :has([aria-expanded='true'])) {
-      animation-name: scroll-glide-in, scroll-glide-out;
-      animation-duration: auto, auto;
-      animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1), cubic-bezier(0.6, 0, 0.8, 0.4);
-      animation-fill-mode: backwards, forwards;
-      animation-timeline: view(), view();
-      animation-range:
-        entry-crossing calc(var(--sf-stagger, 0) * var(--sf-step))
-          entry-crossing calc(min(40%, var(--sf-span)) + var(--sf-stagger, 0) * var(--sf-step)),
-        exit-crossing calc(60% - var(--sf-stagger, 0) * var(--sf-step))
-          exit-crossing min(100%, 60% + var(--sf-span));
-    }
-    /* Cascade: siblings in a row arrive one after another (left to
-       right) and leave in reverse. */
-    :root:has(#footer) :is(main, #footer) :is(.theme-card-content, .theme-card-flex, .surface-panel, .surface-elevated, article, .ds-btn, .search-trigger):nth-child(2) { --sf-stagger: 1; }
-    :root:has(#footer) :is(main, #footer) :is(.theme-card-content, .theme-card-flex, .surface-panel, .surface-elevated, article, .ds-btn, .search-trigger):nth-child(3) { --sf-stagger: 2; }
-    :root:has(#footer) :is(main, #footer) :is(.theme-card-content, .theme-card-flex, .surface-panel, .surface-elevated, article, .ds-btn, .search-trigger):nth-child(4) { --sf-stagger: 3; }
-    :root:has(#footer) :is(main, #footer) :is(.theme-card-content, .theme-card-flex, .surface-panel, .surface-elevated, article, .ds-btn, .search-trigger):nth-child(5) { --sf-stagger: 4; }
-    :root:has(#footer) :is(main, #footer) :is(.theme-card-content, .theme-card-flex, .surface-panel, .surface-elevated, article, .ds-btn, .search-trigger):nth-child(n + 6) { --sf-stagger: 5; }
+/* Entering: fade in first, then slide up into place. */
+html:root [data-sf='in'][data-sf] {
+  transition-delay: var(--sf-delay), calc(var(--sf-delay) + var(--sf-fade) * 0.7), 0s, 0s, 0s, 0s, 0s, 0s;
+}
+
+/* Leaving at the top: slide up first, then fade away. */
+html:root [data-sf='above'][data-sf] {
+  opacity: 0;
+  translate: 0 var(--sf-lift);
+  transition-delay: calc(var(--sf-delay) + var(--sf-slide) * 0.6), var(--sf-delay), 0s, 0s, 0s, 0s, 0s, 0s;
+}
+
+/* Anything you are working with stays put and fully visible. */
+html:root [data-sf][data-sf]:is(:focus-within, :has([aria-expanded='true'])) {
+  opacity: 1;
+  translate: none;
+  transition-delay: 0s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:root [data-sf][data-sf] {
+    opacity: 1 !important;
+    translate: none !important;
+    transition: none !important;
   }
 }

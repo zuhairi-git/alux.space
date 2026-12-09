@@ -3,10 +3,58 @@
 import { useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
 
-const RAMP_PX = 160;
+/** Cards, panels and articles. */
+const CARD = '.theme-card-content, .theme-card-flex, .surface-panel, .surface-elevated, article';
+const BUTTON = '.ds-btn, .search-trigger';
+const HEADING = 'section h2, section .editorial-kicker, section .type-lead';
+const MAX_STAGGER = 5;
 
 /** The path without its locale segment: /fi/blog/x → /blog/x. */
 const withoutLocale = (path: string) => path.replace(/^\/[a-z]{2}(?=\/|$)/, '') || '/';
+
+const motionAllowed = () =>
+  !window.matchMedia('(prefers-reduced-motion: reduce)').matches &&
+  !document.documentElement.hasAttribute('data-reduce-motion');
+
+/**
+ * The items that reveal on scroll, each one on its own: every innermost card
+ * (one that holds no other card, so cards inside a panel move one by one),
+ * every button not inside such a card, and each section's own heading,
+ * kicker and lead. Only on pages with the site footer (not the studios).
+ */
+function collectItems(): HTMLElement[] {
+  const main = document.querySelector('main');
+  const footer = document.getElementById('footer');
+  if (!main || !footer) return [];
+  const leafCards = [...main.querySelectorAll<HTMLElement>(CARD)].filter((el) => !el.querySelector(CARD));
+  const inLeafCard = (el: HTMLElement) => leafCards.some((card) => card !== el && card.contains(el));
+  const buttons = [...main.querySelectorAll<HTMLElement>(BUTTON), ...footer.querySelectorAll<HTMLElement>(BUTTON)].filter(
+    (el) => !inLeafCard(el),
+  );
+  const headings = [...main.querySelectorAll<HTMLElement>(HEADING)].filter((el) => !el.closest(CARD));
+  return [...leafCards, ...buttons, ...headings].filter((el) => !/\banimate-/.test(el.className));
+}
+
+/**
+ * Numbers items by their place across their row (same top within 12px):
+ * left to right, right to left in RTL. Neighbouring cards then reveal a
+ * beat apart, one by one.
+ */
+function assignStagger(items: HTMLElement[]) {
+  const rtl = document.documentElement.dir === 'rtl';
+  const rows = new Map<number, Array<{ el: HTMLElement; x: number }>>();
+  for (const el of items) {
+    const rect = el.getBoundingClientRect();
+    const key = Math.round((rect.top + window.scrollY) / 12);
+    const row = rows.get(key) ?? [];
+    row.push({ el, x: rect.left });
+    rows.set(key, row);
+  }
+  for (const row of rows.values()) {
+    row.sort((a, b) => (rtl ? b.x - a.x : a.x - b.x));
+    row.forEach(({ el }, index) => el.style.setProperty('--sf-stagger', String(Math.min(index, MAX_STAGGER))));
+  }
+}
 
 /**
  * Page-level scroll behaviour. Renders nothing.
@@ -18,11 +66,13 @@ const withoutLocale = (path: string) => path.replace(/^\/[a-z]{2}(?=\/|$)/, '') 
  *    (the browser restores the position), links to an #anchor, and
  *    language switches (same page, another language).
  *
- * 2. Publishes how far the page has started to scroll as `--sf-scrolled`
- *    on <html>: 0 at the very top, 1 after 160px. The scroll fade
- *    (src/design-system/scroll-fade.css) scales its fade-out by it so
- *    nothing near the top of a page is dimmed at load. It only writes while
- *    the value changes, so past the first 160px it costs nothing.
+ * 2. Scroll reveal. Each item gets `data-sf` = below | in | above from an
+ *    IntersectionObserver watching the visible area (the screen minus 20%
+ *    at the top, clear of the floating navigation, and 6% at the bottom).
+ *    It is "in" once 10% of it is inside that area and turns "above" once
+ *    10% of it has crossed the top line. The motion itself is timed CSS
+ *    (src/design-system/scroll-fade.css), with a short delay per place in
+ *    the row, so cards reveal one by one a beat apart.
  */
 export default function ScrollState() {
   const pathname = usePathname();
@@ -48,30 +98,70 @@ export default function ScrollState() {
   }, [pathname]);
 
   useEffect(() => {
-    const root = document.documentElement;
-    let frame = 0;
-    let last = -1;
+    if (!motionAllowed() || typeof IntersectionObserver === 'undefined') return;
 
-    const update = () => {
-      frame = 0;
-      const value = Math.round(Math.min(1, Math.max(0, window.scrollY / RAMP_PX)) * 100) / 100;
-      if (value !== last) {
-        last = value;
-        root.style.setProperty('--sf-scrolled', String(value));
+    let items: HTMLElement[] = [];
+    const thresholds = Array.from({ length: 21 }, (_, i) => i / 20);
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          const el = entry.target as HTMLElement;
+          const rootTop = entry.rootBounds?.top ?? 0;
+          const rect = entry.boundingClientRect;
+          // "above" once 10% of the item has crossed the top line. Items
+          // that already start inside the top band (the hero, near the
+          // navigation) use the real top of the screen instead, so nothing
+          // is hidden at load.
+          const line = rect.top + window.scrollY < rootTop ? 0 : rootTop;
+          const crossedTop = rect.top + rect.height * 0.1 < line;
+          const state = crossedTop ? 'above' : entry.intersectionRatio >= 0.1 ? 'in' : 'below';
+          if (el.dataset.sf !== state) el.dataset.sf = state;
+        }
+      },
+      { rootMargin: '-20% 0px -6% 0px', threshold: thresholds },
+    );
+
+    const setup = () => {
+      observer.disconnect();
+      for (const el of items) {
+        delete el.dataset.sf;
+        el.style.removeProperty('--sf-stagger');
+      }
+      items = collectItems();
+      assignStagger(items);
+      // Items already on screen at load simply stay; the rest are hidden
+      // off screen until they are revealed.
+      for (const el of items) {
+        const rect = el.getBoundingClientRect();
+        if (rect.top > window.innerHeight) el.dataset.sf = 'below';
+        else if (rect.bottom < 0) el.dataset.sf = 'above';
+        else el.dataset.sf = 'in';
+        observer.observe(el);
       }
     };
-    const schedule = () => {
-      if (!frame) frame = requestAnimationFrame(update);
-    };
 
-    update();
-    window.addEventListener('scroll', schedule, { passive: true });
+    let frame = requestAnimationFrame(() => {
+      frame = requestAnimationFrame(setup);
+    });
+    let timer = 0;
+    const resizeObserver = new ResizeObserver(() => {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => assignStagger(items), 200);
+    });
+    resizeObserver.observe(document.body);
+
     return () => {
-      if (frame) cancelAnimationFrame(frame);
-      window.removeEventListener('scroll', schedule);
-      root.style.removeProperty('--sf-scrolled');
+      cancelAnimationFrame(frame);
+      window.clearTimeout(timer);
+      resizeObserver.disconnect();
+      observer.disconnect();
+      for (const el of items) {
+        delete el.dataset.sf;
+        el.style.removeProperty('--sf-stagger');
+      }
     };
-  }, []);
+  }, [pathname]);
 
   return null;
 }
