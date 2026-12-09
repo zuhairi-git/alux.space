@@ -38,16 +38,13 @@ export default function LocaleRedirect({
   }, [router, path, pinned]);
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[var(--background)]">
-      <div className="text-center px-6">
-        <BrandLoader size="lg" className="mb-4" />
-        <p role="status" className="text-ds-gray-400 font-medium">
-          Redirecting…{' '}
-          <Link href={target} className="underline">
-            Continue
-          </Link>
-        </p>
-      </div>
+    <div className="alux-splash">
+      <BrandLoader size="xl" wordmark />
+      {/* Fades in only if the redirect takes a moment (see .alux-splash__note). */}
+      <p role="status" className="alux-splash__note">
+        Redirecting…{' '}
+        <Link href={target}>Continue</Link>
+      </p>
     </div>
   );
 }

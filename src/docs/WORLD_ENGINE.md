@@ -77,7 +77,14 @@ geometry, motion and decoration. No component branches on a world id.
 | Page | `src/app/loading.tsx` | world loader, fades in only after 200ms |
 | Route | `RouteProgress` in `WorldLayer` | thin world-styled line, only if navigation takes >160ms |
 | Skeleton | `Skeleton`, `SkeletonCard` | shapes, radius, fill and shimmer from the active world |
-| Inline | `Button loading`, `BrandLoader` | the ALUX glyph, animated in the world's manner |
+| Inline | `Button loading`, `BrandLoader` | the animated ALUX mark |
+
+One loader everywhere: `AluxMark` (src/components/ui/AluxMark.tsx, motion in
+src/design-system/loader.css) assembles its four shards, then loops a ripple
+and a sweep of light. `BrandLoader` renders it at any size (with the ALUX
+letters on splash and redirect screens), and every world loader puts it at
+the centre of its own frame. Worlds tune it with `--alux-loop`,
+`--alux-sheen` and `--alux-sheen-strength` in their token blocks.
 
 Loaders are indeterminate (no invented percentages) and only appear after a
 delay, so fast operations show nothing.

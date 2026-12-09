@@ -12,11 +12,9 @@ export default function RootPortfolioAdminRedirect() {
     }, [router]);
 
     return (
-        <div className="min-h-screen bg-[var(--background)] flex items-center justify-center">
-            <div className="text-center">
-                <BrandLoader size="lg" className="mb-4" />
-                <p role="status" className="text-ds-gray-400 font-medium">Redirecting to Portal...</p>
-            </div>
+        <div className="alux-splash">
+            <BrandLoader size="xl" wordmark />
+            <p role="status" className="alux-splash__note">Redirecting to Portal…</p>
         </div>
     );
 }

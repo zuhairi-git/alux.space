@@ -199,70 +199,10 @@ const trisolaris: WorldEffect = (host, initial) => {
     return minPair;
   }
 
-  // The calibrated instrument ring (after CenterUX's orbital study): 60
-  // ticks, cardinal marks, a dashed inner orbit and the degree scale. The
-  // ticks turn very slowly; the labels stay put.
-  function drawInstrument(alpha: number, now: number) {
-    const R = scale * 1.55;
-    const [cx, cy] = toScreen(0, 0);
-    const spin = ctx.reducedMotion ? 0 : (now / 1000) * ((Math.PI * 2) / 240);
-    g.save();
-    g.translate(cx, cy);
-    g.lineWidth = 1;
-    g.strokeStyle = rgba(palette.ink, 0.3 * alpha);
-    g.beginPath();
-    g.arc(0, 0, R, 0, Math.PI * 2);
-    g.stroke();
-    g.setLineDash([1, 9]);
-    g.strokeStyle = rgba(palette.ink, 0.35 * alpha);
-    g.beginPath();
-    g.arc(0, 0, R * 0.94, 0, Math.PI * 2);
-    g.stroke();
-    g.setLineDash([]);
-    g.rotate(spin);
-    for (let i = 0; i < 60; i++) {
-      const major = i % 5 === 0;
-      const a = (i / 60) * Math.PI * 2;
-      const r0 = R + 6;
-      const r1 = r0 + (major ? 11 : 5);
-      g.strokeStyle = rgba(palette.ink, (major ? 0.42 : 0.24) * alpha);
-      g.beginPath();
-      g.moveTo(Math.cos(a) * r0, Math.sin(a) * r0);
-      g.lineTo(Math.cos(a) * r1, Math.sin(a) * r1);
-      g.stroke();
-    }
-    g.rotate(-spin);
-    // Cardinal marks and the centre cross.
-    g.strokeStyle = rgba(palette.ink, 0.4 * alpha);
-    g.beginPath();
-    for (const [dx, dy] of [[0, -1], [0, 1], [-1, 0], [1, 0]]) {
-      g.moveTo(dx * (R + 22), dy * (R + 22));
-      g.lineTo(dx * (R + 34), dy * (R + 34));
-    }
-    g.moveTo(-12, 0);
-    g.lineTo(12, 0);
-    g.moveTo(0, -12);
-    g.lineTo(0, 12);
-    g.stroke();
-    if (surface!.width >= 768) {
-      g.font = `500 10px ${palette.mono}`;
-      g.fillStyle = rgba(palette.ink, 0.55 * alpha);
-      g.textAlign = 'center';
-      g.fillText('090°', 0, -R - 42);
-      g.fillText('270°', 0, R + 52);
-      g.textAlign = 'end';
-      g.fillText('180°', -R - 40, 4);
-      g.textAlign = 'start';
-      g.fillText('000°', R + 40, 4);
-    }
-    g.restore();
-  }
-
-  function draw(alpha: number, now = 0) {
+  function draw(alpha: number) {
     const { width, height } = surface!;
     g.clearRect(0, 0, width, height);
     const dark = ctx.appearance === 'dark';
-    drawInstrument(alpha, now);
 
     // Trails, fading towards their tails.
     g.globalCompositeOperation = dark ? 'lighter' : 'source-over';
@@ -367,7 +307,7 @@ const trisolaris: WorldEffect = (host, initial) => {
       }
     }
     const minPair = advance(delta / 1000, now);
-    draw(fade >= 0 ? fade : -fade, now);
+    draw(fade >= 0 ? fade : -fade);
     writeReadout(now, minPair);
   }, initial.lowPower ? 24 : 30);
 

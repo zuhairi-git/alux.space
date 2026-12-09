@@ -196,17 +196,15 @@
   outline: 2px solid var(--primary);
   outline-offset: 2px;
 }
+/* The world's palette as two overlapping discs — primary and accent —
+   on no background of its own (the tile is the background). */
 .world-tile__swatch {
   position: relative;
   flex-shrink: 0;
   inline-size: 2.5rem;
   block-size: 2.5rem;
-  border-radius: var(--radius-md);
-  background: var(--background);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--foreground) 18%, transparent);
-  overflow: hidden;
+  background: none;
 }
-/* Primary as a disc, the accent as a smaller one overlapping it. */
 .world-tile__swatch::before,
 .world-tile__swatch-ink {
   content: '';
@@ -214,19 +212,18 @@
   border-radius: 50%;
 }
 .world-tile__swatch::before {
-  inset-block-end: 22%;
-  inset-inline-start: 18%;
-  inline-size: 46%;
-  block-size: 46%;
+  inset-block-end: 8%;
+  inset-inline-start: 4%;
+  inline-size: 62%;
+  block-size: 62%;
   background: var(--primary);
 }
 .world-tile__swatch-ink {
-  inset-block-start: 20%;
-  inset-inline-end: 16%;
-  inline-size: 32%;
-  block-size: 32%;
+  inset-block-start: 8%;
+  inset-inline-end: 4%;
+  inline-size: 46%;
+  block-size: 46%;
   background: var(--gradient-mid);
-  box-shadow: 0 0 0 2px var(--background);
 }
 .world-tile__text {
   display: flex;
@@ -691,6 +688,21 @@
   .world-explorer__enter {
     align-self: stretch;
   }
+}
+
+/* The preview is a still snapshot of the world: no entrance motion,
+   no looping art, and the loader shows its finished, still mark. */
+.world-explorer__stage,
+.world-preview,
+.world-preview::before,
+.world-preview::after,
+.world-preview *,
+.world-preview *::before,
+.world-preview *::after {
+  animation: none !important;
+}
+.world-preview .alux-mark__sheen-layer {
+  display: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,61 +1,108 @@
 /* ============================================================
    Scroll fade — sections, cards and buttons
    ============================================================
-   Each block fades in as it rises past the bottom of the screen
-   and fades out as it leaves under the top, tied to the scroll
-   position itself (CSS scroll-driven animations): no scroll
-   listeners, no JavaScript, opacity only, so it runs on the
-   compositor. Browsers without `animation-timeline` simply show
-   everything, unchanged.
+   Content fades and glides in as it rises into view, and out as it
+   leaves at the top — tied to the scroll position itself (CSS
+   scroll-driven animations): no scroll listeners for the motion,
+   no layout work, and it reverses exactly when you scroll back.
+   Browsers without `animation-timeline` show everything, unchanged.
 
-   Ranges are fractions of each block's trip across the screen
-   (`cover`): in over the first 12%, out over the last 7%. For a
-   card or a button that is roughly the bottom 12% / top 7% of the
-   viewport; content sitting near the top of a page at load stays
-   fully opaque.
+   Timing (relative to each item, capped so tall sections stay quick)
+     out  starts the moment 5% of the item has left the top of the
+          screen, and runs until it is gone (or for 24vh at most)
+     in   the mirror image: runs as the item rises in and is complete
+          once 95% of it is on screen (or after 24vh at most)
+   Motion
+     sections   fade only (cards and buttons inside them move)
+     cards and  fade + a subtle diagonal glide: in from the lower
+     buttons    right, out to the upper left (mirrored in RTL), and
+                siblings cascade — a row arrives left to right and
+                leaves right to left.
+   The fade-out is scaled by --sf-scrolled (ScrollState.tsx: 0 at
+   the very top of the page, 1 after 160px), so nothing near the top
+   of a page is dimmed at load and the effect eases in.
 
-   Two one-sided animations (fade-in has only a `from`, fade-out
-   only a `to`) leave the element's own opacity in force between
-   them, so disabled or deliberately dimmed controls keep it.
+   Two one-sided animations (in has only `from`, out only `to`) leave
+   the element's own opacity and position in force between them, so
+   dimmed or disabled controls and hover lifts keep working.
 
-   What fades
-     - top-level sections of <main>
-     - cards and panels that are not inside another card
-     - buttons (any .ds-btn hook, the search trigger) that are not
-       inside a card — those already fade with their card
-     - the site footer
-   What never fades
+   Never animated
      - anything holding keyboard focus or an open menu/popover
-       (also lifts the stacking context while it is open)
-     - elements that already run a CSS animation (animate-*)
-     - pages without the site footer (the full-screen studios),
-       whose app layouts manage their own scrolling
+     - elements already running a CSS animation (animate-*)
+     - pages without the site footer (the full-screen studios)
      - with reduced motion, or the site's reduce-motion setting
    ============================================================ */
+
+:root {
+  --sf-scrolled: 0;
+  --sf-dir: 1;
+  --sf-span: 24vh;
+  --sf-step: 1.5vh;
+}
+[dir='rtl'] {
+  --sf-dir: -1;
+}
 
 @keyframes scroll-fade-in {
   from { opacity: 0; }
 }
 @keyframes scroll-fade-out {
-  to { opacity: 0; }
+  to { opacity: calc(1 - var(--sf-scrolled)); }
+}
+@keyframes scroll-glide-in {
+  from {
+    opacity: 0;
+    translate: calc(var(--sf-dir) * 14px) 22px;
+  }
+}
+@keyframes scroll-glide-out {
+  to {
+    opacity: calc(1 - var(--sf-scrolled));
+    translate: calc(var(--sf-dir) * -14px * var(--sf-scrolled)) calc(-18px * var(--sf-scrolled));
+  }
 }
 
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    :root:not([data-reduce-motion]):has(#footer) :is(
-      main section:not(section section),
-      main :is(.theme-card-content, .theme-card-flex, .surface-panel, .surface-elevated, article):not(:is(.theme-card-content, .theme-card-flex, .surface-panel, .surface-elevated, article) *),
-      main :is(.ds-btn, .search-trigger):not(:is(.theme-card-content, .theme-card-flex, .surface-panel, .surface-elevated, article) *),
-      #footer,
-      #footer :is(.ds-btn, .search-trigger)
-    ):not([class*='animate-'], :focus-within, :has([aria-expanded='true'])) {
-      /* Longhands, so no minifier folds the timeline into a shorthand. */
+    /* The glide can nudge an edge card sideways: clip it, without
+       creating a scroll container (sticky still works). */
+    :root:not([data-reduce-motion]):has(#footer) :is(main, #footer) {
+      overflow-x: clip;
+    }
+
+    /* Sections: a plain fade. */
+    :root:not([data-reduce-motion]):has(#footer) :is(main section:not(section section), #footer):not([class*='animate-'], :focus-within, :has([aria-expanded='true'])) {
       animation-name: scroll-fade-in, scroll-fade-out;
       animation-duration: auto, auto;
-      animation-timing-function: linear, linear;
+      animation-timing-function: ease-out, ease-in;
       animation-fill-mode: backwards, forwards;
       animation-timeline: view(), view();
-      animation-range: cover 0% cover 12%, cover 93% cover 100%;
+      animation-range:
+        entry-crossing 0% entry-crossing min(95%, var(--sf-span)),
+        exit-crossing 5% exit-crossing min(100%, 5% + var(--sf-span));
     }
+
+    /* Cards and buttons: fade + glide, cascading across siblings.
+       (Longhands, so no minifier folds the timeline into a shorthand.) */
+    :root:not([data-reduce-motion]):has(#footer) :is(
+      main :is(.theme-card-content, .theme-card-flex, .surface-panel, .surface-elevated, article):not(:is(.theme-card-content, .theme-card-flex, .surface-panel, .surface-elevated, article) *),
+      :is(main, #footer) :is(.ds-btn, .search-trigger):not(:is(.theme-card-content, .theme-card-flex, .surface-panel, .surface-elevated, article) *)
+    ):not([class*='animate-'], :focus-within, :has([aria-expanded='true'])) {
+      animation-name: scroll-glide-in, scroll-glide-out;
+      animation-duration: auto, auto;
+      animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1), cubic-bezier(0.6, 0, 0.8, 0.4);
+      animation-fill-mode: backwards, forwards;
+      animation-timeline: view(), view();
+      animation-range:
+        entry-crossing calc(var(--sf-stagger, 0) * var(--sf-step))
+          entry-crossing calc(min(95%, var(--sf-span)) + var(--sf-stagger, 0) * var(--sf-step)),
+        exit-crossing 5%
+          exit-crossing min(100%, 5% + var(--sf-span));
+    }
+    /* Cascade: later siblings arrive a little later and leave a little
+       earlier. */
+    :root:has(#footer) :is(main, #footer) :is(.theme-card-content, .theme-card-flex, .surface-panel, .surface-elevated, article, .ds-btn, .search-trigger):nth-child(2) { --sf-stagger: 1; }
+    :root:has(#footer) :is(main, #footer) :is(.theme-card-content, .theme-card-flex, .surface-panel, .surface-elevated, article, .ds-btn, .search-trigger):nth-child(3) { --sf-stagger: 2; }
+    :root:has(#footer) :is(main, #footer) :is(.theme-card-content, .theme-card-flex, .surface-panel, .surface-elevated, article, .ds-btn, .search-trigger):nth-child(n + 4) { --sf-stagger: 3; }
   }
 }

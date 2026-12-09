@@ -4,20 +4,11 @@
 @import "../design-system/typography.css";
 @import "../design-system/projects.css";
 @import "../design-system/controls.css";
+@import "../design-system/loader.css";
+@import "../design-system/portrait-card.css";
 @import "../design-system/worlds/index.css";
 @import "../design-system/scroll-fade.css";
 
-@keyframes alux-brand-loader-breathe {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.7; transform: scale(0.9); }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .alux-brand-loader {
-    animation: alux-brand-loader-breathe 1.5s var(--ease-standard) infinite;
-    transform-origin: center;
-  }
-}
 
 /* -------------------------------------------------------
    All design tokens (colors, typography, spacing, motion,

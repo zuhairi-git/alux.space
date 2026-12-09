@@ -82,8 +82,6 @@ html[data-reduce-motion][data-world='nebula'] .world-atmosphere::after {
 [data-loader='nebula'] .wl-glyph {
   fill: var(--primary);
   filter: drop-shadow(0 0 6px color-mix(in srgb, var(--primary) 80%, transparent));
-  transform-origin: 60px 60px;
-  animation: wl-nebula-pulse 2.8s ease-in-out infinite;
 }
 [data-loader='nebula'] .wl-orbiter {
   width: 7px;
@@ -117,10 +115,6 @@ html[data-reduce-motion][data-world='nebula'] .world-atmosphere::after {
 @keyframes wl-nebula-twinkle {
   0%, 100% { opacity: 0.15; }
   50% { opacity: 0.9; }
-}
-@keyframes wl-nebula-pulse {
-  0%, 100% { transform: scale(1); opacity: 1; }
-  50% { transform: scale(0.92); opacity: 0.75; }
 }
 
 /* ── Portal: a celestial gateway opening from the point of travel ─ */

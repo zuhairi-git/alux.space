@@ -6,6 +6,7 @@ import Image from 'next/image';
 import { AnimatePresence, motion } from 'framer-motion';
 import Navigation from '@/components/Navigation';
 import ExperienceStats from './ExperienceStats';
+import PortraitCard from './PortraitCard';
 import TestimonialCarousel from '@/components/TestimonialCarousel';
 import { Button, Icon } from '@/design-system';
 import { useLanguage } from '@/context/LanguageContext';
@@ -14,6 +15,7 @@ import { useGlobalAudio } from '@/context/AudioPlayerContext';
 import SearchTrigger from '@/components/ui/SearchTrigger';
 import { localizePath } from '@/i18n';
 import { HOME_COPY } from '@/data/homeCopy';
+import { PORTRAIT_COPY } from '@/data/portraitCopy';
 import { leadPost, postCopy, posts } from '@/content/blog';
 import { topicLabel } from '@/content/blog/topics';
 import { audioLibrary, getAudioBySlug } from '@/content/audio';
@@ -80,6 +82,7 @@ export default function HomeModern() {
   const { currentTrack, isPlaying, playTrack } = useGlobalAudio();
 
   const copy = HOME_COPY[locale as keyof typeof HOME_COPY] ?? HOME_COPY.en;
+  const portraitCopy = PORTRAIT_COPY[locale as keyof typeof PORTRAIT_COPY] ?? PORTRAIT_COPY.en;
   const [activeEcosystemId, setActiveEcosystemId] = useState<'workflow' | 'market' | 'jobseeking'>('workflow');
 
   const activeEcosystem =
@@ -171,37 +174,9 @@ export default function HomeModern() {
               </div>
             </div>
 
-            {/* Right Portrait & Craft Ledger Card */}
+            {/* Right: the explorable portrait (tilt, quick facts, details) */}
             <div className="lg:col-span-5">
-              <div className="relative mx-auto max-w-sm lg:max-w-none surface-panel rounded-3xl p-4 sm:p-5">
-                <div className="relative aspect-[4/4.3] w-full overflow-hidden rounded-2xl bg-[var(--surface-2)]">
-                  <Image
-                    src="/images/me/ali.webp"
-                    alt="Ali Al-Zuhairi"
-                    fill
-                    priority
-                    sizes="(max-width: 1024px) 384px, 440px"
-                    className="object-cover object-top"
-                  />
-                  <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/80 via-black/35 to-transparent" />
-                  <div className="absolute bottom-3.5 inset-x-3.5 flex items-end justify-between gap-3 text-white">
-                    <div>
-                      <div className="type-body font-bold leading-tight">Ali Al-Zuhairi</div>
-                      <div className="type-micro text-white/80">{copy.portraitRole}</div>
-                    </div>
-                    <span className="type-micro px-2.5 py-1 rounded-lg bg-black/55 backdrop-blur-md border border-white/15">
-                      {copy.portraitLocation}
-                    </span>
-                  </div>
-                </div>
-
-                <div className="mt-3.5 px-1 flex items-center justify-between gap-2 type-micro text-[var(--muted-foreground)]">
-                  <span className="inline-flex items-center gap-1.5">
-                    <Icon name="verified" size="xs" tone="primary" />
-                    <span>{copy.portraitCaption}</span>
-                  </span>
-                </div>
-              </div>
+              <PortraitCard copy={copy} portrait={portraitCopy} locale={locale} linkedinUrl={LINKEDIN_URL} />
             </div>
           </div>
 

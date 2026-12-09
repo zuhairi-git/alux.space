@@ -64,6 +64,9 @@
 
   --world-duration: 600ms;
   --world-ease: cubic-bezier(0.7, 0, 0.2, 1);
+  /* ALUX loader: a slower, cinematic ripple and a warm brass sheen. */
+  --alux-loop: 2.8s;
+  --alux-sheen: #fff3cf;
   --hx-corner: 16px;
   --hx-corners:
     linear-gradient(var(--hx-ornament), var(--hx-ornament)) top left / var(--hx-corner) 1px no-repeat,
@@ -94,14 +97,14 @@
   --border-strong: rgba(232, 190, 104, 0.6);
   --specular-top: rgba(242, 201, 122, 0.12);
 
-  --primary-50: #fdf7ea;  --primary-100: #f9ead0; --primary-200: #f2d6a1; --primary-300: #f0c97a;
-  --primary-400: #e2b055; --primary-500: #d29a36; --primary-600: #b8822a; --primary-700: #966821;
+  --primary-50: #fdf7ea;  --primary-100: #f9ead0; --primary-200: #f2d6a1; --primary-300: #ffcc5c;
+  --primary-400: #ffb829; --primary-500: #f0a92a; --primary-600: #d18f0c; --primary-700: #966821;
   --primary-800: #74501a; --primary-900: #523812; --primary-950: #33220a;
-  --primary: #e2b055;
-  --primary-hover: #f0c97a;
-  --primary-dark: #b8822a;
-  --primary-glow: rgba(226, 176, 85, 0.28);
-  --gradient-start: #f0c97a;
+  --primary: #ffb829;
+  --primary-hover: #ffcc5c;
+  --primary-dark: #d18f0c;
+  --primary-glow: rgba(255, 184, 41, 0.3);
+  --gradient-start: #ffcc5c;
   --gradient-mid: #5cc8ff;
   --gradient-end: #3dd9a0;
   --accent-text: #7fd6ff;
@@ -122,31 +125,31 @@
   --nav-bg: rgba(10, 16, 30, 0.9);
   --nav-border: rgba(226, 176, 85, 0.3);
   --scrollbar-thumb: #966821;
-  --scrollbar-thumb-hover: #e2b055;
-  --btn-primary-bg: #d29a36;
-  --btn-primary-hover: #f0c97a;
-  --btn-primary-gradient: linear-gradient(180deg, #f6d898 0%, #e2b055 42%, #a8792a 100%);
-  --btn-primary-gradient-hover: linear-gradient(180deg, #fbe6b8 0%, #f0c97a 42%, #b8822a 100%);
+  --scrollbar-thumb-hover: #ffb829;
+  --btn-primary-bg: #f0a92a;
+  --btn-primary-hover: #ffcc5c;
+  --btn-primary-gradient: linear-gradient(180deg, #ffe08f 0%, #ffb829 42%, #b97a0e 100%);
+  --btn-primary-gradient-hover: linear-gradient(180deg, #fff0c4 0%, #ffcc5c 42%, #d18f0c 100%);
   --text-on-primary: #0b0f1a;
   --text-on-primary-rgb: 11 15 26;
   --gradient-cosmic: linear-gradient(135deg, #0e2a4d, #3b2a6b 52%, #0b4d3c);
-  --glow-primary-rgb: 226 176 85;
+  --glow-primary-rgb: 255 184 41;
   --glow-secondary-rgb: 92 200 255;
   --glow-tertiary-rgb: 61 217 160;
-  --mobile-accent-rgb: 226 176 85;
+  --mobile-accent-rgb: 255 184 41;
 
-  --hx-gold: #e2b055;
+  --hx-gold: #ffb829;
   --hx-arcane: #5cc8ff;
   --hx-emerald: #3dd9a0;
   --hx-violet: #8b6cf6;
-  --hx-ornament: rgba(226, 176, 85, 0.7);
+  --hx-ornament: rgba(255, 184, 41, 0.7);
   --hx-line: rgba(226, 176, 85, 0.34);
   --hx-grid: rgba(226, 176, 85, 0.07);
   --hx-glow: rgba(92, 200, 255, 0.32);
-  --hx-focus: #f0c97a;
-  --hx-rim-light: #fbe6b0;
-  --hx-rim: #d9a441;
-  --hx-rim-dark: #8a5f1e;
+  --hx-focus: #ffcc5c;
+  --hx-rim-light: #ffe3a3;
+  --hx-rim: #f0a92a;
+  --hx-rim-dark: #9a6410;
   --hx-plate-top: #1e3358;
   --hx-plate-top-hot: #284676;
   --hx-plate-bottom: #0c1730;
@@ -154,11 +157,11 @@
   --hx-plate-quiet-bottom: rgba(10, 17, 32, 0.95);
   --hx-core: rgba(92, 200, 255, 0.62);
   --hx-core-hot: rgba(120, 214, 255, 0.75);
-  --hx-label: #f6d898;
+  --hx-label: #ffd98a;
   --hx-label-hover: #fff6df;
-  --hx-secondary-label: #e2b055;
+  --hx-secondary-label: #ffb829;
 
-  --fx-1: #e2b055;
+  --fx-1: #ffb829;
   --fx-2: #5cc8ff;
   --fx-3: #3dd9a0;
   --skeleton-base: #101a2e;
@@ -182,13 +185,13 @@
   --specular-top: rgba(255, 255, 255, 0.7);
 
   --primary-50: #eef4fb;  --primary-100: #d8e5f5; --primary-200: #b0cbeb; --primary-300: #7fa8db;
-  --primary-400: #4d82c4; --primary-500: #2a63a6; --primary-600: #1d4e89; --primary-700: #163d6c;
+  --primary-400: #3b7ee8; --primary-500: #1a62dc; --primary-600: #0b4fc4; --primary-700: #083d9c;
   --primary-800: #102d50; --primary-900: #0a1e36; --primary-950: #061322;
-  --primary: #1d4e89;
-  --primary-hover: #163d6c;
-  --primary-dark: #102d50;
-  --primary-glow: rgba(29, 78, 137, 0.2);
-  --gradient-start: #1d4e89;
+  --primary: #0b4fc4;
+  --primary-hover: #083d9c;
+  --primary-dark: #062f78;
+  --primary-glow: rgba(11, 79, 196, 0.22);
+  --gradient-start: #0b4fc4;
   --gradient-mid: #8a5d0e;
   --gradient-end: #0c6b50;
   --accent-text: #8a5d0e;
@@ -200,7 +203,7 @@
   --card-to-bg: rgba(246, 239, 224, 0.95);
   --card-border: rgba(138, 93, 14, 0.38);
   --card-border-hover: rgba(138, 93, 14, 0.8);
-  --card-shadow-color: rgba(29, 78, 137, 0.16);
+  --card-shadow-color: rgba(11, 79, 196, 0.16);
   --section-alt: #ede3cf;
   --section-alt-2: #e6d9bf;
   --dropdown-bg: rgba(251, 247, 238, 0.97);
@@ -209,34 +212,34 @@
   --nav-bg: rgba(251, 247, 238, 0.92);
   --nav-border: rgba(138, 93, 14, 0.3);
   --scrollbar-thumb: #8a5d0e;
-  --scrollbar-thumb-hover: #1d4e89;
-  --btn-primary-bg: #1d4e89;
-  --btn-primary-hover: #163d6c;
-  --btn-primary-gradient: linear-gradient(180deg, #2f66a8 0%, #1d4e89 50%, #143a68 100%);
-  --btn-primary-gradient-hover: linear-gradient(180deg, #3a74b8 0%, #22589a 50%, #163d6c 100%);
+  --scrollbar-thumb-hover: #0b4fc4;
+  --btn-primary-bg: #0b4fc4;
+  --btn-primary-hover: #083d9c;
+  --btn-primary-gradient: linear-gradient(180deg, #2563d6 0%, #0b4fc4 50%, #083d9c 100%);
+  --btn-primary-gradient-hover: linear-gradient(180deg, #3274e6 0%, #1258d0 50%, #0a44a8 100%);
   --text-on-primary: #fbf3df;
   --text-on-primary-rgb: 251 243 223;
   --gradient-cosmic: linear-gradient(135deg, #143a68, #3b2a6b 52%, #0c5a44);
-  --glow-primary-rgb: 29 78 137;
+  --glow-primary-rgb: 11 79 196;
   --glow-secondary-rgb: 138 93 14;
   --glow-tertiary-rgb: 12 107 80;
-  --mobile-accent-rgb: 29 78 137;
+  --mobile-accent-rgb: 11 79 196;
 
   --hx-gold: #a8792a;
-  --hx-arcane: #2c77c9;
+  --hx-arcane: #1f72e0;
   --hx-emerald: #138a66;
   --hx-violet: #5b3fc4;
   --hx-ornament: rgba(138, 93, 14, 0.75);
   --hx-line: rgba(138, 93, 14, 0.36);
   --hx-grid: rgba(138, 93, 14, 0.08);
   --hx-glow: rgba(44, 119, 201, 0.2);
-  --hx-focus: #1d4e89;
+  --hx-focus: #0b4fc4;
   --hx-rim-light: #e7c27a;
   --hx-rim: #a8792a;
   --hx-rim-dark: #6b4a14;
-  --hx-plate-top: #2a5d9c;
-  --hx-plate-top-hot: #3570b8;
-  --hx-plate-bottom: #143a68;
+  --hx-plate-top: #2563d6;
+  --hx-plate-top-hot: #3274e6;
+  --hx-plate-bottom: #0a3a94;
   --hx-plate-quiet-top: rgba(253, 249, 240, 0.96);
   --hx-plate-quiet-bottom: rgba(241, 232, 212, 0.96);
   --hx-core: rgba(110, 200, 255, 0.6);
@@ -251,7 +254,7 @@
   --skeleton-base: #ece2cc;
   --skeleton-border: 1px solid rgba(138, 93, 14, 0.2);
   --skeleton-sheen: linear-gradient(105deg, transparent 20%, rgba(255, 255, 255, 0.7) 50%, transparent 80%);
-  --route-progress-fill: linear-gradient(90deg, transparent, #8a5d0e 60%, #1d4e89);
+  --route-progress-fill: linear-gradient(90deg, transparent, #8a5d0e 60%, #0b4fc4);
   --route-progress-glow: none;
   --veil-bg: rgba(243, 236, 221, 0.92);
 }
@@ -650,11 +653,6 @@
 /* ── 9. Loading ───────────────────────────────────────────── */
 :root[data-world='hextech'] .alux-brand-loader {
   filter: drop-shadow(0 0 6px var(--hx-glow));
-  animation: hx-glyph 2.2s var(--world-ease) infinite;
-}
-@keyframes hx-glyph {
-  0%, 100% { transform: scale(1); opacity: 1; }
-  50% { transform: scale(0.9); opacity: 0.7; }
 }
 :root[data-world='hextech'] .language-veil {
   background:

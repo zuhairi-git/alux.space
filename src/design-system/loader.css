@@ -1,0 +1,155 @@
+/* ============================================================
+   ALUX loader — the animated mark (AluxMark.tsx)
+   ============================================================
+   One loading identity everywhere: BrandLoader (buttons, regions,
+   redirects, splash) and the centre of every world loader.
+
+   1. Assemble  the outer wings swing in from the sides, the two
+                blades rise into place, staggered (~0.8s, once).
+   2. Ripple    a lift runs across the shards, left to right…
+   3. Sheen     …then a sweep of light crosses the finished mark.
+   2 and 3 loop until loading ends.
+
+   Worlds tune it through custom properties (timing, sheen colour)
+   in their own stylesheets. Reduced motion: a still, complete mark.
+   ============================================================ */
+
+:root {
+  /* Sheen colour and strength; worlds override in their token blocks. */
+  --alux-sheen: var(--color-white);
+  --alux-sheen-strength: 0.6;
+}
+.alux-mark {
+  display: block;
+  overflow: visible;
+}
+.alux-mark__shard {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+.alux-mark__shard--wing-start { --from-x: -46%; --from-y: 6%; --from-r: -18deg; }
+.alux-mark__shard--wing-end   { --from-x: 46%;  --from-y: 6%; --from-r: 18deg; }
+.alux-mark__shard--blade-start,
+.alux-mark__shard--blade-end  { --from-x: 0%;   --from-y: 26%; --from-r: 0deg; }
+
+.alux-mark--animated .alux-mark__shard {
+  animation:
+    alux-shard-in var(--alux-in, 640ms) var(--alux-ease-in, cubic-bezier(0.2, 1.25, 0.35, 1)) calc(var(--i) * 70ms) both,
+    alux-shard-ripple var(--alux-loop, 2.6s) var(--alux-ease-loop, cubic-bezier(0.45, 0, 0.2, 1)) calc(var(--alux-in, 640ms) + 80ms + var(--i) * 110ms) infinite;
+}
+@keyframes alux-shard-in {
+  from {
+    opacity: 0;
+    transform: translate(var(--from-x), var(--from-y)) rotate(var(--from-r)) scale(0.9);
+  }
+  55% { opacity: 1; }
+  to { opacity: 1; transform: none; }
+}
+@keyframes alux-shard-ripple {
+  0%, 32%, 100% { transform: none; }
+  13% { transform: translateY(-7%) scaleY(1.035); }
+}
+
+/* The sheen: a soft band of light clipped to the mark, crossing it
+   after each ripple, while the shards are at rest. */
+.alux-mark__sheen {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: translateX(-300px) skewX(-18deg);
+}
+.alux-mark--animated .alux-mark__sheen {
+  animation: alux-sheen var(--alux-loop, 2.6s) ease-in-out calc(var(--alux-in, 640ms) + 80ms) infinite;
+}
+.alux-mark:not(.alux-mark--animated) .alux-mark__sheen-layer {
+  display: none;
+}
+@keyframes alux-sheen {
+  0%, 36% { transform: translateX(-300px) skewX(-18deg); }
+  76%, 100% { transform: translateX(420px) skewX(-18deg); }
+}
+
+/* The letters wipe in once the shards have landed. */
+.alux-wordmark {
+  display: block;
+  overflow: visible;
+  fill: currentColor;
+}
+.alux-wordmark--animated {
+  animation: alux-word-in 640ms cubic-bezier(0.22, 1, 0.36, 1) 320ms both;
+}
+@keyframes alux-word-in {
+  from { opacity: 0; clip-path: inset(0 100% 0 0); transform: translateY(8%); }
+  to { opacity: 1; clip-path: inset(0 0 0 0); transform: none; }
+}
+
+/* ── BrandLoader wrapper ───────────────────────────────────── */
+.alux-loader {
+  --alux-loader-size: 2.5rem;
+  display: inline-grid;
+  justify-items: center;
+  align-content: center;
+  gap: calc(var(--alux-loader-size) * 0.26);
+  color: var(--primary);
+  vertical-align: middle;
+}
+.alux-loader--inline { --alux-loader-size: var(--button-icon-size, 1em); }
+.alux-loader--sm { --alux-loader-size: 1.5rem; }
+.alux-loader--md { --alux-loader-size: 2.5rem; }
+.alux-loader--lg { --alux-loader-size: 4rem; }
+.alux-loader--xl { --alux-loader-size: 5.5rem; }
+.alux-loader--accent { color: var(--accent-text); }
+.alux-loader--foreground { color: var(--foreground); }
+.alux-loader__mark {
+  inline-size: var(--alux-loader-size);
+  block-size: calc(var(--alux-loader-size) * 0.966);
+  fill: currentColor;
+}
+.alux-loader__word {
+  inline-size: calc(var(--alux-loader-size) * 1.2);
+  block-size: calc(var(--alux-loader-size) * 1.2 * 90 / 332);
+}
+
+/* ── Splash (redirects, full-screen waits) ────────────────── */
+.alux-splash {
+  min-block-size: 100dvh;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: var(--space-6, 1.5rem);
+  padding: var(--space-6, 1.5rem);
+  background: var(--background);
+  text-align: center;
+}
+/* The note waits: a quick redirect shows only the mark. */
+.alux-splash__note {
+  font-size: var(--type-ui-body-size);
+  color: var(--muted-foreground);
+  animation: alux-note-in 360ms var(--ease-out, ease-out) 450ms both;
+}
+.alux-splash__note a {
+  color: var(--primary);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@keyframes alux-note-in {
+  from { opacity: 0; transform: translateY(6px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .alux-mark--animated .alux-mark__shard,
+  .alux-mark--animated .alux-mark__sheen,
+  .alux-wordmark--animated,
+  .alux-splash__note {
+    animation: none;
+  }
+  .alux-mark__sheen-layer {
+    display: none;
+  }
+}
+html[data-reduce-motion] :is(.alux-mark--animated .alux-mark__shard, .alux-mark--animated .alux-mark__sheen, .alux-wordmark--animated) {
+  animation: none;
+}
+html[data-reduce-motion] .alux-mark__sheen-layer {
+  display: none;
+}

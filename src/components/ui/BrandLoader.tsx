@@ -1,26 +1,38 @@
 import type { ReactNode } from 'react';
-import BrandLogo, { BrandLogoGlyph, type BrandLogoSize, type BrandLogoTone } from './BrandLogo';
+import AluxMark, { AluxWordmark } from './AluxMark';
+import type { BrandLogoTone } from './BrandLogo';
+
+export type BrandLoaderSize = 'inline' | 'sm' | 'md' | 'lg' | 'xl';
 
 interface BrandLoaderProps {
   label?: string;
-  size?: BrandLogoSize | 'inline';
+  size?: BrandLoaderSize;
   tone?: BrandLogoTone;
+  /** Add the ALUX letters under the mark (splash and redirect screens). */
+  wordmark?: boolean;
   className?: string;
 }
 
+/**
+ * The ALUX loader: the animated mark (it assembles, then ripples and
+ * catches the light) at any size, from a button's icon slot to a splash
+ * screen. Styles: src/design-system/loader.css; worlds tune the motion.
+ */
 export default function BrandLoader({
   label,
   size = 'md',
   tone = 'primary',
+  wordmark = false,
   className = '',
 }: BrandLoaderProps) {
   return (
-    <span className={`inline-grid place-items-center ${className}`} role={label ? 'status' : undefined} aria-hidden={label ? undefined : true}>
-      {size === 'inline' ? (
-        <BrandLogoGlyph className="alux-brand-loader size-[var(--button-icon-size,1em)]" />
-      ) : (
-        <BrandLogo className="alux-brand-loader" size={size} tone={tone} />
-      )}
+    <span
+      className={`alux-loader alux-loader--${size} alux-loader--${tone} ${className}`.trim()}
+      role={label ? 'status' : undefined}
+      aria-hidden={label ? undefined : true}
+    >
+      <AluxMark className="alux-brand-loader alux-loader__mark" sheen={size !== 'inline'} />
+      {wordmark && <AluxWordmark className="alux-loader__word" />}
       {label && <span className="sr-only">{label}</span>}
     </span>
   );

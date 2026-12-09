@@ -66,6 +66,7 @@
 
   --world-duration: 340ms;
   --world-ease: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --alux-loop: 1.8s;
   --mv-step: steps(3, jump-end);
 
   --skeleton-radius: 3px;
@@ -669,12 +670,12 @@
 :root[data-world='multiverse'] .route-progress__bar {
   animation-timing-function: steps(8, jump-end);
 }
+/* Brand loader: printed off-register, moving on twos. */
 :root[data-world='multiverse'] .alux-brand-loader {
-  animation: mv-glyph-boil 0.5s steps(2, jump-none) infinite;
   filter: drop-shadow(2px 0 0 var(--mv-cyan)) drop-shadow(-2px 0 0 var(--mv-magenta));
 }
-@keyframes mv-glyph-boil {
-  to { transform: translate(1px, -1px) rotate(-3deg); }
+:is(:root, .world-scope)[data-world='multiverse'] :is(.alux-mark--animated .alux-mark__shard, .alux-mark--animated .alux-mark__sheen) {
+  animation-timing-function: steps(4, jump-end);
 }
 :root[data-world='multiverse'] .language-veil:not([data-phase='revealing']) {
   -webkit-backdrop-filter: none;

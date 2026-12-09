@@ -21,6 +21,7 @@ import { ThemeProvider } from "@/context/ThemeContext";
 import { LanguageProvider } from "@/context/LanguageContext";
 import { AudioPlayerProvider } from "@/context/AudioPlayerContext";
 import BackToTop from "@/components/ui/BackToTop";
+import ScrollState from "@/components/ui/ScrollState";
 import TranslationBadge from "@/components/ui/TranslationBadge";
 import CommandMenu from "@/components/ui/CommandMenu";
 import GlobalMiniPlayer from "@/components/ui/GlobalMiniPlayer";
@@ -219,6 +220,7 @@ export default function RootLayout({
                   <CommandMenu />
                   <GlobalMiniPlayer />
                   <BackToTop />
+                  <ScrollState />
                   <TranslationBadge />
                   <Footer />
                   <WorldLayer />
