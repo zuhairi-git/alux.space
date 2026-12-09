@@ -19,7 +19,8 @@ import WorldLoader from './WorldLoader';
  * The stage is a live preview, not a screenshot: it is scoped to the
  * previewed world (data-world / data-appearance / theme class on the stage
  * element), so it renders with that world's real tokens and component
- * styles. Tiles preview on focus, hover or tap; "Enter" travels. Arrow keys
+ * styles. The world tiles sit at the top as a plain, static row: selecting
+ * one (click, tap or arrow keys) previews it; "Enter" travels. Arrow keys
  * move between worlds, Enter travels from a tile, Escape cancels a travel
  * that is still preparing, then closes.
  */
@@ -57,6 +58,20 @@ function WorldScope({
     >
       {children}
     </div>
+  );
+}
+
+/** "Inspired by <title>" with the title in bold, in any word order: the
+ *  translated sentence is split around the {{title}} placeholder. */
+function InspiredBy({ title, t }: { title: string; t: (key: string, p?: Record<string, string>) => string }) {
+  const marker = '\u0000';
+  const [before, after = ''] = t('worldExplorer.inspiredBy', { title: marker }).split(marker);
+  return (
+    <span className="world-tile__tagline">
+      {before}
+      <strong className="world-tile__film">{title}</strong>
+      {after}
+    </span>
   );
 }
 
@@ -237,6 +252,60 @@ export default function WorldExplorer() {
           </Button>
         </header>
 
+        {/* The worlds come first: a simple, static row to pick from. Each
+            tile shows its world's palette as a swatch (scoped to that
+            world, so it uses its real tokens); the live preview below
+            follows the selection. */}
+        <div className="world-explorer__tiles" role="radiogroup" aria-label={t('worldExplorer.worldsLabel')}>
+          {WORLDS.map((definition, index) => {
+            const id = definition.id;
+            const selected = id === focused;
+            const tileAppearance = resolveAppearance(id, appearance, prefersDark);
+            return (
+              // eslint-disable-next-line design-system/no-raw-html-elements -- radio tile with a world-scoped swatch; the DS Button cannot host a scoped preview
+              <button
+                key={id}
+                ref={(node) => {
+                  tileRefs.current[id] = node;
+                }}
+                type="button"
+                role="radio"
+                aria-checked={selected}
+                aria-describedby={id === world ? `world-tile-current-${id}` : undefined}
+                aria-busy={preparing === id || undefined}
+                tabIndex={selected ? 0 : -1}
+                className="world-tile"
+                data-selected={selected || undefined}
+                data-current={id === world || undefined}
+                data-preparing={preparing === id || undefined}
+                onClick={() => setFocused(id)}
+                onDoubleClick={(event) => enter(id, event.currentTarget)}
+                onKeyDown={(event) => onTileKeyDown(event, index)}
+                onPointerEnter={() => prefetchWorld(id)}
+                onFocus={() => prefetchWorld(id)}
+              >
+                <WorldScope world={id} appearance={tileAppearance} className="world-tile__swatch">
+                  <span className="world-tile__swatch-ink" aria-hidden="true" />
+                </WorldScope>
+                <span className="world-tile__text">
+                  <span className="world-tile__name">{t(definition.nameKey)}</span>
+                  {definition.inspiration ? (
+                    <InspiredBy title={definition.inspiration} t={t} />
+                  ) : (
+                    <span className="world-tile__tagline">{t(definition.taglineKey)}</span>
+                  )}
+                </span>
+                {id === world && (
+                  <span id={`world-tile-current-${id}`} className="world-tile__current">
+                    <Icon name="check" size="xs" />
+                    <span className="sr-only">{t('worldExplorer.current')}</span>
+                  </span>
+                )}
+              </button>
+            );
+          })}
+        </div>
+
         <div className="world-explorer__body">
           <div className="world-explorer__stage" key={`${focused}-${previewAppearance}`} aria-label={t('worldExplorer.previewLabel', { world: focusedName })} role="img">
             <StagePreview world={focused} appearance={previewAppearance} t={t} />
@@ -284,60 +353,6 @@ export default function WorldExplorer() {
               </Button>
             )}
           </div>
-        </div>
-
-        <div className="world-explorer__tiles" role="radiogroup" aria-label={t('worldExplorer.worldsLabel')}>
-          {WORLDS.map((definition, index) => {
-            const id = definition.id;
-            const selected = id === focused;
-            const tileAppearance = resolveAppearance(id, appearance, prefersDark);
-            return (
-              // eslint-disable-next-line design-system/no-raw-html-elements -- radio tile with a live world-scoped thumbnail; the DS Button cannot host a scoped preview
-              <button
-                key={id}
-                ref={(node) => {
-                  tileRefs.current[id] = node;
-                }}
-                type="button"
-                role="radio"
-                aria-checked={selected}
-                aria-describedby={id === world ? `world-tile-current-${id}` : undefined}
-                tabIndex={selected ? 0 : -1}
-                className="world-tile"
-                data-selected={selected || undefined}
-                data-current={id === world || undefined}
-                onClick={() => setFocused(id)}
-                onDoubleClick={(event) => enter(id, event.currentTarget)}
-                onKeyDown={(event) => onTileKeyDown(event, index)}
-                onPointerEnter={() => prefetchWorld(id)}
-                onFocus={() => prefetchWorld(id)}
-                style={{ '--i': index } as React.CSSProperties}
-              >
-                <WorldScope world={id} appearance={tileAppearance} className="world-tile__thumb">
-                  <span className="world-motif" aria-hidden="true" />
-                  <span className="world-tile__name">{t(definition.nameKey)}</span>
-                  {/* Each tile carries its world's loading identity as an
-                      animated emblem; it pulses while that world prepares. */}
-                  <span className="world-tile__loading" data-active={preparing === id || undefined}>
-                    <WorldLoader world={id} size="sm" />
-                  </span>
-                </WorldScope>
-                <span className="world-tile__meta">
-                  <span className="world-tile__tagline">{t(definition.taglineKey)}</span>
-                  {definition.inspiration && (
-                    <span className="world-tile__film">
-                      {t('worldExplorer.inspiredBy', { title: definition.inspiration })}
-                    </span>
-                  )}
-                  {id === world && (
-                    <span id={`world-tile-current-${id}`} className="world-tile__current">
-                      {t('worldExplorer.current')}
-                    </span>
-                  )}
-                </span>
-              </button>
-            );
-          })}
         </div>
 
         <footer className="world-explorer__footer">

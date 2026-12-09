@@ -1,0 +1,61 @@
+/* ============================================================
+   Scroll fade — sections, cards and buttons
+   ============================================================
+   Each block fades in as it rises past the bottom of the screen
+   and fades out as it leaves under the top, tied to the scroll
+   position itself (CSS scroll-driven animations): no scroll
+   listeners, no JavaScript, opacity only, so it runs on the
+   compositor. Browsers without `animation-timeline` simply show
+   everything, unchanged.
+
+   Ranges are fractions of each block's trip across the screen
+   (`cover`): in over the first 12%, out over the last 7%. For a
+   card or a button that is roughly the bottom 12% / top 7% of the
+   viewport; content sitting near the top of a page at load stays
+   fully opaque.
+
+   Two one-sided animations (fade-in has only a `from`, fade-out
+   only a `to`) leave the element's own opacity in force between
+   them, so disabled or deliberately dimmed controls keep it.
+
+   What fades
+     - top-level sections of <main>
+     - cards and panels that are not inside another card
+     - buttons (any .ds-btn hook, the search trigger) that are not
+       inside a card — those already fade with their card
+     - the site footer
+   What never fades
+     - anything holding keyboard focus or an open menu/popover
+       (also lifts the stacking context while it is open)
+     - elements that already run a CSS animation (animate-*)
+     - pages without the site footer (the full-screen studios),
+       whose app layouts manage their own scrolling
+     - with reduced motion, or the site's reduce-motion setting
+   ============================================================ */
+
+@keyframes scroll-fade-in {
+  from { opacity: 0; }
+}
+@keyframes scroll-fade-out {
+  to { opacity: 0; }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    :root:not([data-reduce-motion]):has(#footer) :is(
+      main section:not(section section),
+      main :is(.theme-card-content, .theme-card-flex, .surface-panel, .surface-elevated, article):not(:is(.theme-card-content, .theme-card-flex, .surface-panel, .surface-elevated, article) *),
+      main :is(.ds-btn, .search-trigger):not(:is(.theme-card-content, .theme-card-flex, .surface-panel, .surface-elevated, article) *),
+      #footer,
+      #footer :is(.ds-btn, .search-trigger)
+    ):not([class*='animate-'], :focus-within, :has([aria-expanded='true'])) {
+      /* Longhands, so no minifier folds the timeline into a shorthand. */
+      animation-name: scroll-fade-in, scroll-fade-out;
+      animation-duration: auto, auto;
+      animation-timing-function: linear, linear;
+      animation-fill-mode: backwards, forwards;
+      animation-timeline: view(), view();
+      animation-range: cover 0% cover 12%, cover 93% cover 100%;
+    }
+  }
+}

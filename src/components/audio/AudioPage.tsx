@@ -92,7 +92,7 @@ export default function AudioPage({ audio: originalAudio }: AudioPageProps) {
               <a
                 href={audio.filePath}
                 download
-                className="inline-flex items-center gap-2 min-h-11 px-4 rounded-xl surface-elevated type-ui-label text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors"
+                className="ds-btn ds-btn--secondary inline-flex items-center gap-2 min-h-11 px-4 rounded-xl surface-elevated type-ui-label text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors"
               >
                 <Icon name="download" size="xs" />
                 <span>{t('audioPage.download', { format: audio.format ?? 'M4A' })}</span>

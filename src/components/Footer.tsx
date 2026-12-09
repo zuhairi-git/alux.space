@@ -6,8 +6,8 @@ import { usePathname } from 'next/navigation';
 import { useLanguage } from '@/context/LanguageContext';
 import { useTranslations } from '@/hooks/useTranslations';
 import { i18n } from '@/i18n';
-import { BrandLogo, Button, Icon } from '@/design-system';
-import { triggerCommandMenu } from '@/components/ui/CommandMenu';
+import { BrandLogo, Icon } from '@/design-system';
+import SearchTrigger from '@/components/ui/SearchTrigger';
 import { useAnalyticsTracking } from '../../seo/AnalyticsProvider';
 
 export default function Footer() {
@@ -98,21 +98,12 @@ export default function Footer() {
                   trackSocialShare('LinkedIn', 'profile_visit', 'https://www.linkedin.com/in/ali-zuhairi/');
                   trackEvent('social_click', 'footer', 'LinkedIn');
                 }}
-                className="inline-flex items-center gap-2 px-3.5 py-2 max-md:min-h-11 rounded-xl surface-elevated type-micro font-semibold text-[var(--foreground)] hover:border-[var(--primary)]/50 hover:text-[var(--primary)] transition-colors"
+                className="ds-btn ds-btn--secondary inline-flex items-center gap-2 px-3.5 py-2 max-md:min-h-11 rounded-xl surface-elevated type-micro font-semibold text-[var(--foreground)] hover:border-[var(--primary)]/50 hover:text-[var(--primary)] transition-colors"
               >
                 <Icon name="open_in_new" size="xs" />
                 <span>LinkedIn</span>
               </a>
-              <Button
-                variant="tertiary"
-                size="sm"
-                onClick={triggerCommandMenu}
-                leftIcon={<Icon name="search" size="xs" />}
-                className="rounded-xl border border-[var(--border-subtle)]"
-              >
-                <span>{t('nav.search')}</span>
-                <kbd className="font-mono-tabular type-micro">⌘K</kbd>
-              </Button>
+              <SearchTrigger label={t('nav.search')} className="max-md:min-h-11" />
             </div>
           </div>
 

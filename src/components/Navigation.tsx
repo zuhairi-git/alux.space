@@ -12,6 +12,7 @@ import { i18n } from '@/i18n';
 import { useAnalyticsTracking } from '../../seo/AnalyticsProvider';
 import { BrandLogo, Button, Icon } from '@/design-system';
 import { triggerCommandMenu } from '@/components/ui/CommandMenu';
+import SearchTrigger from '@/components/ui/SearchTrigger';
 
 interface WorkGroupItem {
   href: string;
@@ -186,21 +187,7 @@ export default function Navigation() {
 
             {/* Omnibar Trigger + Appearance + Locale */}
             <div className="flex items-center gap-2">
-              <Button
-                variant="tertiary"
-                size="sm"
-                onClick={triggerCommandMenu}
-                aria-label={t('nav.search')}
-                leftIcon={<Icon name="search" size="xs" />}
-                className="border border-[var(--border-subtle)] bg-[var(--surface-2)]/70 rounded-xl px-3"
-              >
-                <span className="hidden lg:inline type-ui-meta text-[var(--muted-foreground)]">
-                  {t('nav.search')}
-                </span>
-                <kbd aria-hidden="true" className="font-mono-tabular type-ui-meta px-1.5 py-0.5 rounded bg-[var(--surface-1)] border border-[var(--border-subtle)] text-[var(--muted-foreground)]">
-                  ⌘K
-                </kbd>
-              </Button>
+              <SearchTrigger label={t('nav.search')} labelClassName="hidden lg:inline" />
               <div className="h-5 w-px bg-[var(--border-subtle)]" />
               <ThemeSwitch />
               <LanguageSwitcher />

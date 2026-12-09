@@ -358,6 +358,55 @@
 :is(:root, .world-scope)[data-world='trisolaris'] .ds-input:focus {
   border-block-end-color: var(--primary);
 }
+
+/* Search: a capsule of glass with an instrument readout. */
+:is(:root, .world-scope)[data-world='trisolaris'] .search-trigger {
+  border-radius: 999px;
+  border-color: var(--border-subtle);
+  background: var(--ts-veil);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  transition: color var(--world-duration) var(--world-ease), border-color var(--world-duration) var(--world-ease), background var(--world-duration) var(--world-ease);
+}
+:is(:root, .world-scope)[data-world='trisolaris'] .search-trigger:hover {
+  background: var(--ts-veil-strong);
+  border-color: var(--border-strong);
+}
+:is(:root, .world-scope)[data-world='trisolaris'] .search-trigger--field {
+  padding-inline: 1.35rem 0.6rem;
+}
+:is(:root, .world-scope)[data-world='trisolaris'] .search-trigger__kbd {
+  border-radius: 999px;
+  background: transparent;
+  letter-spacing: 0.08em;
+}
+
+/* Back to top: a body in orbit — the reading progress is a thin
+   lit arc on a hairline orbit around a glass core. */
+:root[data-world='trisolaris'] .back-to-top__ring path {
+  stroke-width: 1.5;
+}
+:root[data-world='trisolaris'] .back-to-top__track {
+  stroke: var(--border-subtle);
+}
+:root[data-world='trisolaris'] .back-to-top__progress {
+  stroke: var(--primary);
+  stroke-width: 2;
+  filter: drop-shadow(0 0 4px var(--primary));
+}
+:root[data-world='trisolaris'] .back-to-top__core {
+  background: var(--ts-veil-strong);
+  color: var(--foreground);
+  border: 1px solid var(--border-strong);
+  box-shadow: none;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+:root[data-world='trisolaris'] .back-to-top:hover .back-to-top__core {
+  transform: none;
+  border-color: var(--primary);
+  color: var(--primary);
+}
 :is(:root, .world-scope)[data-world='trisolaris'] .ds-badge {
   border-radius: 999px;
   font-family: var(--font-mono);
@@ -497,13 +546,13 @@ html[data-vt='world'][data-vt-from='trisolaris']::view-transition-old(root) {
 }
 
 /* ── 10. Explorer preview motif: the instrument ring ──────── */
-[data-world='trisolaris'] .world-motif {
+:is(:root[data-world='trisolaris'] .world-motif:not(.world-scope *), .world-scope[data-world='trisolaris'] > .world-motif) {
   background:
     radial-gradient(circle at 74% 46%, transparent 0 33%, color-mix(in srgb, var(--fx-ink) 32%, transparent) 33.3% 33.7%, transparent 34%),
     radial-gradient(circle at 74% 46%, transparent 0 40%, color-mix(in srgb, var(--fx-ink) 20%, transparent) 40.2% 40.6%, transparent 41%),
     radial-gradient(circle at 74% 46%, color-mix(in srgb, var(--primary) 16%, transparent), transparent 45%);
 }
-[data-world='trisolaris'] .world-motif::before {
+:is(:root[data-world='trisolaris'] .world-motif:not(.world-scope *), .world-scope[data-world='trisolaris'] > .world-motif)::before {
   content: '';
   position: absolute;
   inset: 0;

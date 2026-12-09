@@ -40,7 +40,9 @@ const original: WorldDefinition = {
 };
 
 // Nebula is the pre-Worlds "Cosmic Aurora" (`.theme-colorful`) carried over
-// unchanged. It is a night-sky world, so it only exists in dark.
+// unchanged. It is a night-sky world, so it only exists in dark. Its
+// atmosphere (a faint starfield and slow nebula clouds) is pure CSS in
+// nebula.css: no effect module, no canvas, no script.
 const nebula: WorldDefinition = {
   id: 'nebula',
   nameKey: 'worlds.nebula.name',
@@ -52,7 +54,7 @@ const nebula: WorldDefinition = {
   themeClass: { dark: 'colorful' },
   chrome: { dark: '#080716' },
   fonts: [],
-  atmosphere: false,
+  atmosphere: true,
   motion: { duration: 0.4, ease: [0.22, 1, 0.36, 1], intensity: 'standard' },
 };
 

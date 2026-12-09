@@ -16,6 +16,10 @@
   overflow: hidden;
   isolation: isolate;
 }
+/* A world's preview art. World stylesheets target it as
+   `:is(:root[data-world=x] .world-motif:not(.world-scope *),
+   .world-scope[data-world=x] > .world-motif)`, so a motif inside a
+   scoped preview shows its own world, never the page's. */
 .world-motif {
   position: absolute;
   inset: 0;
@@ -152,84 +156,118 @@
 }
 
 /* ── Tiles ──────────────────────────────────────────────── */
+/* A plain, static row at the top of the Explorer: a palette
+   swatch (scoped to its world, so it shows that world's real
+   background, primary and accent), the name and a one-line
+   tagline. No entrance motion, no hover lift, no looping art. */
 .world-explorer__tiles {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: var(--space-3);
+  gap: var(--space-2);
 }
 .world-tile {
-  display: grid;
-  gap: var(--space-2);
-  padding: 0;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-block-size: 3.75rem;
+  padding: var(--space-2) var(--space-3) var(--space-2) var(--space-2);
   text-align: start;
-  background: none;
-  border: 0;
+  background: color-mix(in srgb, var(--foreground) 3%, transparent);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
   color: var(--foreground);
   cursor: pointer;
-  border-radius: var(--radius-lg);
-  animation: tile-in 420ms var(--world-ease) both;
-  animation-delay: calc(var(--i) * 45ms + 120ms);
+  transition: border-color 150ms ease, background-color 150ms ease;
 }
-@keyframes tile-in {
-  from { opacity: 0; transform: translateY(10px); }
+.world-tile:hover {
+  border-color: color-mix(in srgb, var(--primary) 45%, transparent);
+  background: color-mix(in srgb, var(--primary) 6%, transparent);
 }
-.world-tile__thumb {
-  aspect-ratio: 16 / 10;
-  display: grid;
-  place-items: end start;
-  padding: var(--space-3);
-  border-radius: var(--radius-lg);
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--foreground) 14%, transparent);
-  transition: transform 300ms var(--world-ease), box-shadow 300ms var(--world-ease);
+.world-tile[data-selected] {
+  border-color: var(--primary);
+  background: color-mix(in srgb, var(--primary) 10%, transparent);
+  box-shadow: inset 0 0 0 1px var(--primary);
 }
-.world-tile:hover .world-tile__thumb {
-  transform: translateY(-2px);
-}
-.world-tile[data-selected] .world-tile__thumb {
-  box-shadow: 0 0 0 2px var(--primary), 0 12px 28px -16px var(--primary);
+.world-tile[data-preparing] {
+  border-style: dashed;
 }
 .world-tile:focus-visible {
   outline: 2px solid var(--primary);
-  outline-offset: 3px;
+  outline-offset: 2px;
 }
-.world-tile__name {
-  font-family: var(--font-heading);
-  font-size: 1.05rem;
-  line-height: 1.1;
-  letter-spacing: var(--type-h3-track);
-  font-weight: var(--type-h2-weight);
-  color: var(--foreground);
+.world-tile__swatch {
+  position: relative;
+  flex-shrink: 0;
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  border-radius: var(--radius-md);
+  background: var(--background);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--foreground) 18%, transparent);
+  overflow: hidden;
 }
-.world-tile__loading {
+/* Primary as a disc, the accent as a smaller one overlapping it. */
+.world-tile__swatch::before,
+.world-tile__swatch-ink {
+  content: '';
   position: absolute;
-  inset-block-start: var(--space-2);
-  inset-inline-end: var(--space-2);
-  opacity: 0.85;
+  border-radius: 50%;
 }
-.world-tile__loading[data-active] {
-  opacity: 1;
-  animation: tile-preparing 900ms ease-in-out infinite alternate;
+.world-tile__swatch::before {
+  inset-block-end: 22%;
+  inset-inline-start: 18%;
+  inline-size: 46%;
+  block-size: 46%;
+  background: var(--primary);
 }
-@keyframes tile-preparing {
-  to { transform: scale(1.35); }
+.world-tile__swatch-ink {
+  inset-block-start: 20%;
+  inset-inline-end: 16%;
+  inline-size: 32%;
+  block-size: 32%;
+  background: var(--gradient-mid);
+  box-shadow: 0 0 0 2px var(--background);
 }
-.world-tile__meta {
+.world-tile__text {
   display: flex;
   flex-direction: column;
-  gap: 0.15rem;
-  padding-inline: 0.15rem;
+  gap: 0.1rem;
+  min-inline-size: 0;
+}
+.world-tile__name {
+  font-size: var(--type-ui-body-size);
+  line-height: 1.2;
+  font-weight: 600;
+  color: var(--foreground);
 }
 .world-tile__tagline {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
   font-size: var(--type-ui-meta-size);
   line-height: var(--type-ui-meta-line);
   color: var(--muted-foreground);
 }
+.world-tile__film {
+  font-weight: 700;
+  color: var(--foreground);
+}
+/* The world you are in: a small check badge on the tile. */
+.world-tile[data-current] {
+  padding-inline-end: 1.85rem;
+}
 .world-tile__current {
-  font-family: var(--font-kicker);
-  font-size: var(--type-micro-size);
-  letter-spacing: var(--type-kicker-track);
-  text-transform: var(--type-kicker-case);
-  color: var(--primary);
+  position: absolute;
+  inset-block-start: 0.35rem;
+  inset-inline-end: 0.35rem;
+  display: grid;
+  place-items: center;
+  inline-size: 1.15rem;
+  block-size: 1.15rem;
+  border-radius: 50%;
+  background: var(--primary);
+  color: var(--text-on-primary);
 }
 
 /* ── Footer: appearance ─────────────────────────────────── */
@@ -586,14 +624,7 @@
   box-shadow: 0 0 8px var(--primary);
 }
 
-/* Film caption on Explorer tiles and details. */
-.world-tile__film {
-  font-family: var(--font-mono);
-  font-size: var(--type-micro-size);
-  letter-spacing: 0.04em;
-  color: var(--muted-foreground);
-  margin-block-start: 0.15rem;
-}
+/* Film caption in the details. */
 .world-explorer__inspiration {
   font-family: var(--font-mono);
   font-size: var(--type-ui-meta-size);
@@ -611,10 +642,11 @@
   .world-explorer__tiles {
     grid-template-columns: none;
     grid-auto-flow: column;
-    grid-auto-columns: minmax(9.5rem, 42%);
+    grid-auto-columns: minmax(11rem, 40%);
     overflow-x: auto;
     scroll-snap-type: x mandatory;
-    padding-block-end: var(--space-2);
+    padding-block: 2px var(--space-2);
+    padding-inline: 2px;
   }
   .world-tile {
     scroll-snap-align: start;
@@ -639,12 +671,12 @@
   @keyframes explorer-sheet-in {
     from { transform: translateY(24px); opacity: 0; }
   }
-  /* Phones: the worlds come straight after the preview, details after. */
+  /* Phones: the worlds first, then the preview, details after. */
   .world-explorer__body {
     display: contents;
   }
-  .world-explorer__stage { order: 1; }
-  .world-explorer__tiles { order: 2; }
+  .world-explorer__tiles { order: 1; }
+  .world-explorer__stage { order: 2; }
   .world-explorer__details { order: 3; }
   .world-explorer__footer { order: 4; }
   .world-preview {

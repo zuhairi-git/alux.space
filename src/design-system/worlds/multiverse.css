@@ -171,7 +171,7 @@
   --accent-text: #005f92;
   --accent-text-2: #5b1ccc;
   --muted-foreground: #4a4452;
-  --text-subtle: #7a7382;
+  --text-subtle: #6a6372;
 
   --card-from-bg: #ffffff;
   --card-to-bg: #ffffff;
@@ -248,11 +248,14 @@
   font-family: var(--font-subheading);
 }
 /* Lettering: display type gets a hard print shadow (the no-glow
-   reset removes text-shadow with !important, so this must too). */
-:is(:root, .world-scope)[data-world='multiverse'] :is(h1, h2, .type-display, .type-h1, .wp-headline) {
+   reset removes text-shadow with !important, so this must too).
+   Only lettering-sized headings: an h2 set as a caption, a card
+   title or body text (kickers, .type-h3 and smaller) stays clean,
+   because a 3px offset ghost behind small type hurts legibility. */
+:is(:root, .world-scope)[data-world='multiverse'] :is(h1, h2, .type-display, .type-h1, .type-h2, .wp-headline):not(.editorial-kicker, .type-h3, .type-h4, .type-body, .type-body-sm, .type-micro, .type-lead) {
   text-shadow: 3px 3px 0 var(--mv-shadow) !important;
 }
-:is(:root, .world-scope)[data-world='multiverse'][data-appearance='light'] :is(h1, h2, .type-display, .type-h1, .wp-headline) {
+:is(:root, .world-scope)[data-world='multiverse'][data-appearance='light'] :is(h1, h2, .type-display, .type-h1, .type-h2, .wp-headline):not(.editorial-kicker, .type-h3, .type-h4, .type-body, .type-body-sm, .type-micro, .type-lead) {
   text-shadow: 3px 3px 0 var(--mv-shadow-2) !important;
 }
 /* Gradient highlight words become flat spot colour with an ink
@@ -354,6 +357,7 @@
   background: var(--mv-caption-bg);
   border: 2px solid var(--mv-caption-ink);
   box-shadow: 3px 3px 0 0 var(--mv-ink);
+  text-shadow: none !important;
   transform: rotate(-1.2deg);
   transform-origin: 0 50%;
 }
@@ -397,6 +401,81 @@
 :is(:root, .world-scope)[data-world='multiverse'] :is(.ds-btn--tertiary, .ds-btn--ghost, .ds-btn--icon):hover {
   background: var(--mv-caption-bg);
   color: var(--mv-caption-ink);
+}
+
+/* Search: an inked caption field with the shortcut on a yellow tag. */
+:is(:root, .world-scope)[data-world='multiverse'] .search-trigger {
+  background: var(--surface-1);
+  color: var(--foreground);
+  border: 2px solid var(--mv-ink);
+  border-radius: 4px;
+  box-shadow: 3px 3px 0 0 var(--mv-shadow-2);
+  transition: transform 120ms var(--mv-step), box-shadow 120ms var(--mv-step);
+}
+:is(:root, .world-scope)[data-world='multiverse'] .search-trigger:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 0 var(--mv-shadow-2);
+  border-color: var(--mv-ink);
+}
+:is(:root, .world-scope)[data-world='multiverse'] .search-trigger:active {
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 0 var(--mv-shadow-2);
+}
+:is(:root, .world-scope)[data-world='multiverse'] .search-trigger--field {
+  border-width: 3px;
+  border-radius: 6px;
+  box-shadow: 5px 5px 0 0 var(--mv-shadow);
+}
+:is(:root, .world-scope)[data-world='multiverse'] .search-trigger--field:hover {
+  box-shadow: 8px 8px 0 0 var(--mv-shadow);
+}
+:is(:root, .world-scope)[data-world='multiverse'] .search-trigger--field .search-trigger__icon {
+  color: var(--primary);
+}
+:is(:root, .world-scope)[data-world='multiverse'] .search-trigger__kbd {
+  background: var(--mv-caption-bg);
+  color: var(--mv-caption-ink);
+  border: 2px solid var(--mv-caption-ink);
+  border-radius: 3px;
+  font-family: var(--font-kicker);
+  font-weight: 700;
+}
+
+/* Back to top: a yellow caption button in an inked ring; the
+   reading progress is printed round it in spot colour, on twos. */
+:root[data-world='multiverse'] .back-to-top__ring {
+  filter: drop-shadow(2px 2px 0 var(--mv-shadow));
+}
+:root[data-world='multiverse'] .back-to-top__ring path {
+  stroke-width: 5;
+}
+:root[data-world='multiverse'] .back-to-top__track {
+  stroke: var(--surface-1);
+}
+:root[data-world='multiverse'] .back-to-top__progress {
+  stroke: var(--primary);
+  stroke-linecap: butt;
+  transition: stroke-dashoffset 160ms steps(2, jump-end);
+}
+:root[data-world='multiverse'] .back-to-top__core {
+  inline-size: 40px;
+  block-size: 40px;
+  background: var(--mv-caption-bg);
+  color: var(--mv-caption-ink);
+  border: 3px solid var(--mv-caption-ink);
+  box-shadow: 3px 3px 0 0 var(--mv-shadow);
+  transition: transform 120ms var(--mv-step), box-shadow 120ms var(--mv-step);
+}
+:root[data-world='multiverse'] .back-to-top:hover .back-to-top__core {
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0 0 var(--mv-shadow);
+}
+:root[data-world='multiverse'] .back-to-top:active .back-to-top__core {
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 0 var(--mv-shadow);
+}
+:root[data-world='multiverse'] .back-to-top:focus-visible {
+  outline: 3px solid var(--mv-focus);
 }
 
 /* ── 6. Form controls, badges, tabs ───────────────────────── */
@@ -448,10 +527,17 @@
   border-radius: 18px;
   box-shadow: 5px 5px 0 0 var(--mv-shadow-2);
 }
-:root[data-world='multiverse'] footer {
+/* Site footer: a flat panel so every line of text sits on a solid
+   colour. The halftone is printed as a band along the top edge,
+   above the first line of text, never behind it. */
+:root[data-world='multiverse'] #footer {
   border-block-start: 4px solid var(--mv-ink);
-  background-image: radial-gradient(circle, var(--mv-dot) 30%, transparent 34%);
-  background-size: 12px 12px;
+  background-image:
+    radial-gradient(circle, var(--mv-dot) 30%, transparent 34%),
+    radial-gradient(circle, var(--mv-dot-2) 30%, transparent 34%);
+  background-size: 12px 12px, 12px 12px;
+  background-position: 0 4px, 6px 16px;
+  background-repeat: repeat-x;
 }
 
 /* ── 9. Atmosphere: a printed page ────────────────────────── */
@@ -461,6 +547,33 @@
   -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 45%, transparent 35%, black 100%);
   mask-image: radial-gradient(ellipse 85% 75% at 50% 45%, transparent 35%, black 100%);
   opacity: 0.7;
+}
+/* Keep the print where the text is not. Halftone, burst, panel and
+   speed lines stay at full strength in the gutters beside the
+   content column and fade to a faint texture (20%) behind it, so
+   copy that sits straight on the page is never read through dots.
+   Below ~76rem there are no gutters and the whole layer is faint. */
+:root[data-world='multiverse'] .world-atmosphere {
+  --mv-column: 76rem;
+  --mv-behind-text: rgba(0, 0, 0, 0.2);
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    #000 0,
+    #000 calc(50% - var(--mv-column) / 2 - 2rem),
+    var(--mv-behind-text) calc(50% - var(--mv-column) / 2 + 3rem),
+    var(--mv-behind-text) calc(50% + var(--mv-column) / 2 - 3rem),
+    #000 calc(50% + var(--mv-column) / 2 + 2rem),
+    #000 100%
+  );
+  mask-image: linear-gradient(
+    90deg,
+    #000 0,
+    #000 calc(50% - var(--mv-column) / 2 - 2rem),
+    var(--mv-behind-text) calc(50% - var(--mv-column) / 2 + 3rem),
+    var(--mv-behind-text) calc(50% + var(--mv-column) / 2 - 3rem),
+    #000 calc(50% + var(--mv-column) / 2 + 2rem),
+    #000 100%
+  );
 }
 .mv-layer {
   position: absolute;
@@ -660,7 +773,7 @@ html[data-vt='world'][data-vt-from='multiverse']::view-transition-old(root) {
 }
 
 /* ── 12. Explorer preview motif ───────────────────────────── */
-[data-world='multiverse'] .world-motif {
+:is(:root[data-world='multiverse'] .world-motif:not(.world-scope *), .world-scope[data-world='multiverse'] > .world-motif) {
   background-image:
     radial-gradient(circle at 85% 20%, var(--mv-dot) 0 30%, transparent 34%),
     radial-gradient(circle, var(--mv-dot) 28%, transparent 33%),
@@ -674,12 +787,27 @@ html[data-vt='world'][data-vt-from='multiverse']::view-transition-old(root) {
   to { background-position: 1px -1px, 1px 0, 7px 5px, 0 0; }
 }
 
+/* Readers who ask for more contrast get clean lettering and a
+   blank page: no ghost shadows behind headings, no halftone. */
+@media (prefers-contrast: more) {
+  :is(:root, .world-scope)[data-world='multiverse'] :is(h1, h2, .type-display, .type-h1, .type-h2, .wp-headline),
+  :is(:root, .world-scope)[data-world='multiverse'] :is(h1, h2, .type-display) .bg-clip-text {
+    text-shadow: none !important;
+  }
+  :root[data-world='multiverse'] #footer {
+    background-image: none;
+  }
+  :is(:root, .world-scope)[data-world='multiverse'] :is(.theme-card-content, .theme-card-flex)::after {
+    display: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   :is(:root, .world-scope)[data-world='multiverse'] :is(.theme-card-content, .theme-card-flex):hover,
   :is(:root, .world-scope)[data-world='multiverse'] .ds-btn:hover {
     transform: none;
   }
-  [data-world='multiverse'] .world-motif,
+  :is(:root[data-world='multiverse'] .world-motif:not(.world-scope *), .world-scope[data-world='multiverse'] > .world-motif),
   :is(:root, .world-scope)[data-world='multiverse'] .ds-skeleton {
     animation: none;
   }

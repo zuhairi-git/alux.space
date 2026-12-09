@@ -361,6 +361,14 @@ html[data-ambient='paused'] :is(.world-atmosphere, .world-motif)::before,
 html[data-ambient='paused'] :is(.world-atmosphere, .world-motif)::after {
   animation: none !important;
 }
+/* Readers who ask for more contrast, or use forced colours, get a
+   plain page: the atmosphere is decoration and only adds noise
+   behind text. */
+@media (prefers-contrast: more), (forced-colors: active) {
+  .world-atmosphere {
+    display: none;
+  }
+}
 
 /* ── 12. Shared control tokens ───────────────────────────── */
 /* Small chrome controls (the language trigger and menu) used to

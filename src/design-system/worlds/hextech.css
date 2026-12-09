@@ -4,7 +4,7 @@
    Inspired by Arcane. Industrial craftsmanship lit by magical
    technology — the science of a city of progress: brass and gold
    hairlines engraved into deep sapphire surfaces, Art Deco corner
-   ornaments, gold-rimmed hexagonal controls with a charged core,
+   ornaments, gold-rimmed capsule controls with a charged core,
    engineered type, arc-blue energy and slow cinematic light.
 
    Type   Oxanium (display, captions, controls — engineered,
@@ -54,9 +54,9 @@
   --radius-2xl: 4px;
   --radius-3xl: 4px;
   --card-radius: 3px;
-  --btn-radius-sm: 0px;
-  --btn-radius-md: 0px;
-  --btn-radius-lg: 0px;
+  --btn-radius-sm: 999px;
+  --btn-radius-md: 999px;
+  --btn-radius-lg: 999px;
   --icon-surface-radius-sm: 2px;
   --icon-surface-radius-md: 3px;
   --icon-surface-radius-lg: 3px;
@@ -365,34 +365,36 @@
 }
 
 /* ── 5. Hextech controls ──────────────────────────────────── */
-/* A control is a small device: an elongated hexagon with a
+/* A control is a small device: a fully rounded capsule with a
    brass rim (the element's own background, 1.5px of it visible)
-   holding a sapphire plate (::before, the same shape inset), with
-   a charged arc-blue core along its lower edge that brightens and
-   flows on hover, and a light sweep across the brass (::after). */
-:is(:root, .world-scope)[data-world='hextech'] :is(.ds-btn--primary, .ds-btn--secondary, .ds-btn--outline, .ds-btn--cosmic, .wp-btn, .wp-btn-alt) {
-  --hx-cut: 13px;
-  --hx-shape: polygon(var(--hx-cut) 0, calc(100% - var(--hx-cut)) 0, 100% 50%, calc(100% - var(--hx-cut)) 100%, var(--hx-cut) 100%, 0 50%);
+   holding a sapphire plate (::before, the same capsule inset),
+   with a charged arc-blue core along its lower edge that
+   brightens and flows on hover, and a light sweep across the
+   brass (::after). No clip paths: the outline follows the
+   radius, so the keyboard focus ring hugs the capsule too. */
+:is(:root, .world-scope)[data-world='hextech'] :is(.ds-btn--primary, .ds-btn--secondary, .ds-btn--outline, .ds-btn--cosmic, .ds-btn--glass, .ds-btn--overlay, .wp-btn, .wp-btn-alt) {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  clip-path: var(--hx-shape);
   padding-inline: calc(var(--btn-padding-inline-md) + 4px);
   border: none;
+  border-radius: 999px;
   box-shadow: none;
   font-family: var(--font-kicker);
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   font-size: 0.8em;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
   transition: filter 450ms var(--world-ease), color 450ms var(--world-ease), transform 200ms var(--world-ease);
 }
-:is(:root, .world-scope)[data-world='hextech'] :is(.ds-btn--primary, .ds-btn--secondary, .ds-btn--outline, .ds-btn--cosmic, .wp-btn, .wp-btn-alt)::before {
+:is(:root, .world-scope)[data-world='hextech'] :is(.ds-btn--primary, .ds-btn--secondary, .ds-btn--outline, .ds-btn--cosmic, .ds-btn--glass, .ds-btn--overlay, .wp-btn, .wp-btn-alt)::before {
   content: '';
   position: absolute;
   inset: 1.5px;
   z-index: -1;
-  clip-path: polygon(calc(var(--hx-cut) - 0.6px) 0, calc(100% - var(--hx-cut) + 0.6px) 0, 100% 50%, calc(100% - var(--hx-cut) + 0.6px) 100%, calc(var(--hx-cut) - 0.6px) 100%, 0 50%);
+  border-radius: inherit;
   background:
     radial-gradient(ellipse 70% 90% at 50% 125%, var(--hx-core), transparent 70%),
     linear-gradient(180deg, var(--hx-plate-top), var(--hx-plate-bottom));
@@ -428,7 +430,7 @@
   transform: translateX(130%);
   transition: transform 1000ms var(--world-ease);
 }
-:is(:root, .world-scope)[data-world='hextech'] :is(.ds-btn--primary, .ds-btn--secondary, .ds-btn--outline, .ds-btn--cosmic):active {
+:is(:root, .world-scope)[data-world='hextech'] :is(.ds-btn--primary, .ds-btn--secondary, .ds-btn--outline, .ds-btn--cosmic, .ds-btn--glass, .ds-btn--overlay):active {
   transform: scale(0.97);
 }
 /* Secondary: a hairline brass rim on a dimmer plate. */
@@ -436,8 +438,6 @@
   --hx-core: transparent;
   background: linear-gradient(180deg, color-mix(in srgb, var(--hx-rim) 42%, transparent), color-mix(in srgb, var(--hx-rim-dark) 30%, transparent));
   color: var(--hx-secondary-label);
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
 }
 :is(:root, .world-scope)[data-world='hextech'] :is(.ds-btn--secondary, .ds-btn--outline, .wp-btn-alt)::before {
   background: linear-gradient(180deg, var(--hx-plate-quiet-top), var(--hx-plate-quiet-bottom));
@@ -452,18 +452,130 @@
     radial-gradient(ellipse 80% 100% at 50% 120%, var(--hx-core), transparent 70%),
     linear-gradient(180deg, var(--hx-plate-quiet-top), var(--hx-plate-quiet-bottom));
 }
-/* Quiet controls get a brass underline of light instead. */
+/* Glass and overlay controls sit on photographs and the cosmic
+   card, so they keep a dark smoked plate in both appearances:
+   a brass hairline around a translucent sapphire core. */
+:is(:root, .world-scope)[data-world='hextech'] :is(.ds-btn--glass, .ds-btn--overlay) {
+  --hx-core: rgba(92, 200, 255, 0.4);
+  background: linear-gradient(180deg, rgba(251, 230, 176, 0.9), rgba(217, 164, 65, 0.85) 45%, rgba(138, 95, 30, 0.9));
+  color: #fbe6b8;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+}
+:is(:root, .world-scope)[data-world='hextech'] :is(.ds-btn--glass, .ds-btn--overlay)::before {
+  background:
+    radial-gradient(ellipse 70% 90% at 50% 125%, var(--hx-core), transparent 70%),
+    linear-gradient(180deg, rgba(22, 38, 66, 0.86), rgba(7, 11, 20, 0.92));
+}
+:is(:root, .world-scope)[data-world='hextech'] :is(.ds-btn--glass, .ds-btn--overlay):hover {
+  color: #fff6df;
+  filter: drop-shadow(0 0 10px rgba(92, 200, 255, 0.45));
+  transform: none;
+}
+:is(:root, .world-scope)[data-world='hextech'] :is(.ds-btn--glass, .ds-btn--overlay):hover::before {
+  background:
+    radial-gradient(ellipse 85% 110% at 50% 115%, rgba(120, 214, 255, 0.7), transparent 72%),
+    linear-gradient(180deg, rgba(30, 52, 88, 0.9), rgba(10, 16, 30, 0.94));
+}
+/* Quiet controls: rounded plates that light up on hover with a
+   brass hairline, a faint brass wash and a glint of arc-blue
+   along the lower edge. */
+:is(:root, .world-scope)[data-world='hextech'] :is(.ds-btn--tertiary, .ds-btn--ghost, .ds-btn--icon) {
+  border-radius: 999px;
+  transition: color 300ms var(--world-ease), background-color 300ms var(--world-ease), box-shadow 300ms var(--world-ease);
+}
 :is(:root, .world-scope)[data-world='hextech'] :is(.ds-btn--tertiary, .ds-btn--ghost, .ds-btn--icon):hover {
   color: var(--hx-gold);
   background: color-mix(in srgb, var(--hx-gold) 10%, transparent);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--hx-gold) 45%, transparent),
+    inset 0 -2px 0 -1px color-mix(in srgb, var(--hx-arcane) 55%, transparent);
 }
-/* Clip paths would hide the focus ring: the control squares up
-   while it has keyboard focus. */
-:root[data-world='hextech'] .ds-btn:focus-visible {
-  clip-path: none;
+
+/* Search: an engraved brass capsule, the same rim-and-plate build. */
+:is(:root, .world-scope)[data-world='hextech'] .search-trigger {
+  isolation: isolate;
+  padding-inline: 1rem 0.5rem;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--hx-rim) 60%, transparent), color-mix(in srgb, var(--hx-rim-dark) 50%, transparent));
+  color: var(--muted-foreground);
+  box-shadow: none;
+  transition: color 450ms var(--world-ease), filter 450ms var(--world-ease);
 }
-:root[data-world='hextech'] .ds-btn:focus-visible::before {
-  clip-path: none;
+:is(:root, .world-scope)[data-world='hextech'] .search-trigger::before {
+  content: '';
+  position: absolute;
+  inset: 1px;
+  z-index: -1;
+  border-radius: inherit;
+  background: linear-gradient(180deg, var(--hx-plate-quiet-top), var(--hx-plate-quiet-bottom));
+  transition: background 450ms var(--world-ease);
+}
+:is(:root, .world-scope)[data-world='hextech'] .search-trigger:hover {
+  color: var(--foreground);
+  background: linear-gradient(180deg, var(--hx-rim-light), var(--hx-rim) 50%, var(--hx-rim-dark));
+  filter: drop-shadow(0 0 8px var(--hx-glow));
+}
+:is(:root, .world-scope)[data-world='hextech'] .search-trigger:hover::before {
+  background:
+    radial-gradient(ellipse 60% 140% at 50% 140%, var(--hx-core), transparent 70%),
+    linear-gradient(180deg, var(--hx-plate-quiet-top), var(--hx-plate-quiet-bottom));
+}
+:is(:root, .world-scope)[data-world='hextech'] .search-trigger--field {
+  padding-inline: 1.4rem 0.6rem;
+}
+:is(:root, .world-scope)[data-world='hextech'] .search-trigger--field .search-trigger__icon {
+  color: var(--hx-gold);
+}
+:is(:root, .world-scope)[data-world='hextech'] .search-trigger__kbd {
+  border: 1px solid var(--hx-line);
+  border-radius: 999px;
+  padding-inline: 0.55rem;
+  background: color-mix(in srgb, var(--hx-gold) 10%, transparent);
+  color: var(--hx-secondary-label);
+  font-family: var(--font-kicker);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+/* Back to top: a round brass-rimmed core; the reading progress
+   charges around it in gold. */
+:root[data-world='hextech'] .back-to-top__ring path {
+  stroke-width: 2;
+}
+:root[data-world='hextech'] .back-to-top__track {
+  stroke: var(--hx-line);
+}
+:root[data-world='hextech'] .back-to-top__progress {
+  stroke: var(--hx-gold);
+  stroke-width: 2.5;
+  filter: drop-shadow(0 0 3px var(--hx-glow));
+}
+:root[data-world='hextech'] .back-to-top__core {
+  background: linear-gradient(180deg, var(--hx-rim-light), var(--hx-rim) 45%, var(--hx-rim-dark));
+  color: var(--hx-label);
+  box-shadow: 0 8px 20px -12px rgba(0, 0, 0, 0.6);
+}
+:root[data-world='hextech'] .back-to-top__core::before {
+  content: '';
+  position: absolute;
+  inset: 1.5px;
+  z-index: -1;
+  border-radius: inherit;
+  background:
+    radial-gradient(ellipse 80% 55% at 50% 105%, var(--hx-core), transparent 72%),
+    linear-gradient(180deg, var(--hx-plate-top), var(--hx-plate-bottom));
+  transition: background 450ms var(--world-ease);
+}
+:root[data-world='hextech'] .back-to-top:hover .back-to-top__core {
+  transform: none;
+  color: var(--hx-label-hover);
+  filter: drop-shadow(0 0 10px var(--hx-glow));
+}
+:root[data-world='hextech'] .back-to-top:hover .back-to-top__core::before {
+  background:
+    radial-gradient(ellipse 90% 70% at 50% 100%, var(--hx-core-hot), transparent 72%),
+    linear-gradient(180deg, var(--hx-plate-top-hot), var(--hx-plate-bottom));
 }
 
 /* World switch in the navigation: an engraved brass capsule. */
@@ -632,12 +744,12 @@ html[data-vt='world'][data-vt-from='hextech']::view-transition-old(root) {
 }
 
 /* ── 11. Explorer preview motif ───────────────────────────── */
-[data-world='hextech'] .world-motif {
+:is(:root[data-world='hextech'] .world-motif:not(.world-scope *), .world-scope[data-world='hextech'] > .world-motif) {
   background:
     radial-gradient(ellipse 60% 50% at 80% 15%, var(--hx-glow), transparent 70%),
     radial-gradient(ellipse 50% 45% at 10% 95%, color-mix(in srgb, var(--hx-gold) 18%, transparent), transparent 70%);
 }
-[data-world='hextech'] .world-motif::before {
+:is(:root[data-world='hextech'] .world-motif:not(.world-scope *), .world-scope[data-world='hextech'] > .world-motif)::before {
   content: '';
   position: absolute;
   inset: 0;
@@ -650,7 +762,7 @@ html[data-vt='world'][data-vt-from='hextech']::view-transition-old(root) {
 
 @media (prefers-reduced-motion: reduce) {
   :root[data-world='hextech'] .world-atmosphere::after,
-  [data-world='hextech'] .world-motif::before {
+  :is(:root[data-world='hextech'] .world-motif:not(.world-scope *), .world-scope[data-world='hextech'] > .world-motif)::before {
     animation: none;
   }
 }

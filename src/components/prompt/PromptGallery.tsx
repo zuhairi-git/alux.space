@@ -83,7 +83,7 @@ export default function PromptGallery() {
             </Link>
             <Link
               href={localizePath('/portfolio/prompt-as-ux', locale)}
-              className="inline-flex items-center gap-2 min-h-11 px-4 rounded-xl surface-panel hover:border-[var(--primary)]/50 type-ui-label font-semibold transition-colors"
+              className="ds-btn ds-btn--secondary inline-flex items-center gap-2 min-h-11 px-4 rounded-xl surface-panel hover:border-[var(--primary)]/50 type-ui-label font-semibold transition-colors"
             >
               <span>{t('promptsPage.essayCta')}</span>
             </Link>

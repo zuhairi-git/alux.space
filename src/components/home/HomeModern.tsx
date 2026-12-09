@@ -11,7 +11,7 @@ import { Button, Icon } from '@/design-system';
 import { useLanguage } from '@/context/LanguageContext';
 import { useTranslations } from '@/hooks/useTranslations';
 import { useGlobalAudio } from '@/context/AudioPlayerContext';
-import { triggerCommandMenu } from '@/components/ui/CommandMenu';
+import SearchTrigger from '@/components/ui/SearchTrigger';
 import { localizePath } from '@/i18n';
 import { HOME_COPY } from '@/data/homeCopy';
 import { leadPost, postCopy, posts } from '@/content/blog';
@@ -141,34 +141,33 @@ export default function HomeModern() {
                 {copy.heroDescription}
               </p>
 
-              <div className="flex flex-wrap items-center gap-3 pt-2">
-                <Link
-                  href={localizePath('/portfolio', locale)}
-                  onClick={() => trackEvent('hero_cta_portfolio', 'home', locale)}
-                  className="ds-btn ds-btn--primary inline-flex items-center gap-2 h-12 px-6 rounded-xl [background:var(--btn-primary-gradient)] text-[var(--text-on-primary)] type-body-sm font-semibold shadow-lg hover:opacity-95 transition-all"
-                >
-                  <span>{copy.ctaPrimary}</span>
-                  <Icon name="arrow_forward" size="sm" className="rtl-mirror" />
-                </Link>
+              <div className="space-y-5 pt-2">
+                <div className="flex flex-wrap items-center gap-3">
+                  <Link
+                    href={localizePath('/portfolio', locale)}
+                    onClick={() => trackEvent('hero_cta_portfolio', 'home', locale)}
+                    className="ds-btn ds-btn--primary inline-flex items-center gap-2 h-12 px-6 rounded-xl [background:var(--btn-primary-gradient)] text-[var(--text-on-primary)] type-body-sm font-semibold shadow-lg hover:opacity-95 transition-all"
+                  >
+                    <span>{copy.ctaPrimary}</span>
+                    <Icon name="arrow_forward" size="sm" className="rtl-mirror" />
+                  </Link>
 
-                <a
-                  href="#flagship-ecosystems"
-                  onClick={() => trackEvent('hero_cta_prototypes', 'home', locale)}
-                  className="ds-btn ds-btn--secondary inline-flex items-center gap-2 h-12 px-5 rounded-xl surface-panel hover:border-[var(--primary)]/50 type-body-sm font-semibold text-[var(--foreground)] transition-colors"
-                >
-                  <Icon name="ios" size="sm" tone="primary" />
-                  <span>{copy.ctaPrototypes}</span>
-                </a>
+                  <a
+                    href="#flagship-ecosystems"
+                    onClick={() => trackEvent('hero_cta_prototypes', 'home', locale)}
+                    className="ds-btn ds-btn--secondary inline-flex items-center gap-2 h-12 px-5 rounded-xl surface-panel hover:border-[var(--primary)]/50 type-body-sm font-semibold text-[var(--foreground)] transition-colors"
+                  >
+                    <Icon name="ios" size="sm" tone="primary" />
+                    <span>{copy.ctaPrototypes}</span>
+                  </a>
+                </div>
 
-                <Button
-                  variant="tertiary"
-                  size="lg"
-                  onClick={triggerCommandMenu}
-                  leftIcon={<Icon name="search" size="sm" />}
-                  className="rounded-xl border border-[var(--border-subtle)] max-sm:hidden"
-                >
-                  <span className="font-mono-tabular type-micro text-[var(--muted-foreground)]">⌘K</span>
-                </Button>
+                {/* Omnibar: search everything without leaving the hero */}
+                <SearchTrigger
+                  variant="field"
+                  label={t('nav.search')}
+                  placeholder={t('command.placeholder')}
+                />
               </div>
             </div>
 
@@ -311,7 +310,7 @@ export default function HomeModern() {
                           <Link
                             key={plat.id}
                             href={targetHref}
-                            className="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl surface-elevated hover:border-[var(--primary)]/60 hover:text-[var(--primary)] transition-colors type-body-sm font-semibold"
+                            className="ds-btn ds-btn--secondary inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl surface-elevated hover:border-[var(--primary)]/60 hover:text-[var(--primary)] transition-colors type-body-sm font-semibold"
                           >
                             <Icon name={plat.icon} size="sm" tone="primary" />
                             <span>{plat.label}</span>
@@ -359,7 +358,7 @@ export default function HomeModern() {
                             ? activeEcosystem.platforms[0].href
                             : localizePath(activeEcosystem.platforms[0].href, locale)
                         }
-                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white text-black type-micro font-semibold hover:opacity-90 transition-opacity shrink-0"
+                        className="ds-btn ds-btn--overlay inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white text-black type-micro font-semibold hover:opacity-90 transition-opacity shrink-0"
                       >
                         <span>{copy.flagshipTryApp}</span>
                         <Icon name="open_in_new" size="xs" />
@@ -703,7 +702,7 @@ export default function HomeModern() {
               </a>
               <Link
                 href="/design"
-                className="inline-flex items-center gap-2 h-11 px-5 rounded-xl surface-elevated hover:border-[var(--primary)]/50 type-body-sm font-semibold transition-colors"
+                className="ds-btn ds-btn--secondary inline-flex items-center gap-2 h-11 px-5 rounded-xl surface-elevated hover:border-[var(--primary)]/50 type-body-sm font-semibold transition-colors"
               >
                 <Icon name="palette" size="sm" tone="primary" />
                 <span>{copy.contactDesignSystem}</span>

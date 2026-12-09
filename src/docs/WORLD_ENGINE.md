@@ -55,7 +55,12 @@ components through stable hook classes:
 
 `.ds-btn(--variant)` `.ds-input` `.ds-badge` `.ds-dialog` `.ds-backdrop`
 `.ds-tab` `.ds-toggle` `.ds-skeleton` `.surface-*` `.theme-card*`
-`.editorial-kicker` `.alux-prose`
+`.editorial-kicker` `.alux-prose` `.search-trigger` `.back-to-top*`
+
+Anything that looks like a button carries a `.ds-btn--*` hook, even a plain
+`<a>` or `<Link>` (the hook has no base styles, so Original is unchanged), so
+every world can restyle it. `.search-trigger` and `.back-to-top` have
+defaults in `src/design-system/controls.css` (components layer).
 
 Component rules use `:is(:root, .world-scope)[data-world='x'] .hook`, which
 beats the `.theme-*` rules in `globals.css` and Tailwind utilities, and also
@@ -80,6 +85,11 @@ delay, so fast operations show nothing.
 ## Accessibility
 
 - All world token pairs meet WCAG AA (text ≥ 4.5:1).
+- Decoration stays out from behind text: Multiverse masks its atmosphere to
+  the gutters beside the content column, and prints the footer halftone as a
+  band above the text. Small headings and kickers carry no print shadow.
+- `prefers-contrast: more` and forced colours remove the atmosphere in every
+  world (and Multiverse's lettering shadows).
 - Reduced motion: portals become a 160ms cross-fade; atmospheres draw one
   still frame; loaders and skeletons stop.
 - WCAG 2.2.2: the World Explorer's "Ambient motion" switch pauses all looping

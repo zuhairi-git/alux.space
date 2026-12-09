@@ -38,7 +38,7 @@
 }
 
 /* ── Explorer preview motif: a quiet editorial grid ────────── */
-[data-world='original'] .world-motif {
+:is(:root[data-world='original'] .world-motif:not(.world-scope *), .world-scope[data-world='original'] > .world-motif) {
   background-image:
     radial-gradient(circle at 78% 18%, color-mix(in srgb, var(--primary) 16%, transparent), transparent 55%),
     linear-gradient(color-mix(in srgb, var(--foreground) 5%, transparent) 1px, transparent 1px),
