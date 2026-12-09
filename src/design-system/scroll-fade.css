@@ -1,5 +1,5 @@
 /* ============================================================
-   Scroll fade — sections, cards and buttons
+   Scroll fade — cards and buttons, one by one
    ============================================================
    Content fades and glides in as it rises into view, and out as it
    leaves at the top — tied to the scroll position itself (CSS
@@ -8,16 +8,16 @@
    Browsers without `animation-timeline` show everything, unchanged.
 
    Timing (relative to each item, capped so tall sections stay quick)
-     out  starts the moment 5% of the item has left the top of the
+     out  starts once 60% of the item has left the top of the
           screen, and runs until it is gone (or for 24vh at most)
      in   the mirror image: runs as the item rises in and is complete
-          once 95% of it is on screen (or after 24vh at most)
+          once 40% of it is on screen (or after 24vh at most)
    Motion
-     sections   fade only (cards and buttons inside them move)
-     cards and  fade + a subtle diagonal glide: in from the lower
-     buttons    right, out to the upper left (mirrored in RTL), and
-                siblings cascade — a row arrives left to right and
-                leaves right to left.
+     each innermost card and each button fades and glides on its
+     own: in from the lower right, out to the upper left (mirrored in
+     RTL). Siblings cascade 4vh apart — a row of cards arrives one by
+     one, left to right, and leaves in reverse. Sections and container
+     panels themselves do not move.
    The fade-out is scaled by --sf-scrolled (ScrollState.tsx: 0 at
    the very top of the page, 1 after 160px), so nothing near the top
    of a page is dimmed at load and the effect eases in.
@@ -37,18 +37,12 @@
   --sf-scrolled: 0;
   --sf-dir: 1;
   --sf-span: 24vh;
-  --sf-step: 1.5vh;
+  --sf-step: 4vh;
 }
 [dir='rtl'] {
   --sf-dir: -1;
 }
 
-@keyframes scroll-fade-in {
-  from { opacity: 0; }
-}
-@keyframes scroll-fade-out {
-  to { opacity: calc(1 - var(--sf-scrolled)); }
-}
 @keyframes scroll-glide-in {
   from {
     opacity: 0;
@@ -70,23 +64,14 @@
       overflow-x: clip;
     }
 
-    /* Sections: a plain fade. */
-    :root:not([data-reduce-motion]):has(#footer) :is(main section:not(section section), #footer):not([class*='animate-'], :focus-within, :has([aria-expanded='true'])) {
-      animation-name: scroll-fade-in, scroll-fade-out;
-      animation-duration: auto, auto;
-      animation-timing-function: ease-out, ease-in;
-      animation-fill-mode: backwards, forwards;
-      animation-timeline: view(), view();
-      animation-range:
-        entry-crossing 0% entry-crossing min(95%, var(--sf-span)),
-        exit-crossing 5% exit-crossing min(100%, 5% + var(--sf-span));
-    }
-
-    /* Cards and buttons: fade + glide, cascading across siblings.
+    /* Item by item. Animated: every innermost card (a card that holds
+       no other card, so cards inside a panel move one by one) and every
+       button that is not inside one of those cards. Containers and
+       sections stay put, so items never move as one block.
        (Longhands, so no minifier folds the timeline into a shorthand.) */
     :root:not([data-reduce-motion]):has(#footer) :is(
-      main :is(.theme-card-content, .theme-card-flex, .surface-panel, .surface-elevated, article):not(:is(.theme-card-content, .theme-card-flex, .surface-panel, .surface-elevated, article) *),
-      :is(main, #footer) :is(.ds-btn, .search-trigger):not(:is(.theme-card-content, .theme-card-flex, .surface-panel, .surface-elevated, article) *)
+      main :is(.theme-card-content, .theme-card-flex, .surface-panel, .surface-elevated, article):not(:has(:is(.theme-card-content, .theme-card-flex, .surface-panel, .surface-elevated, article))),
+      :is(main, #footer) :is(.ds-btn, .search-trigger):not(:is(.theme-card-content, .theme-card-flex, .surface-panel, .surface-elevated, article):not(:has(:is(.theme-card-content, .theme-card-flex, .surface-panel, .surface-elevated, article))) *)
     ):not([class*='animate-'], :focus-within, :has([aria-expanded='true'])) {
       animation-name: scroll-glide-in, scroll-glide-out;
       animation-duration: auto, auto;
@@ -95,14 +80,16 @@
       animation-timeline: view(), view();
       animation-range:
         entry-crossing calc(var(--sf-stagger, 0) * var(--sf-step))
-          entry-crossing calc(min(95%, var(--sf-span)) + var(--sf-stagger, 0) * var(--sf-step)),
-        exit-crossing 5%
-          exit-crossing min(100%, 5% + var(--sf-span));
+          entry-crossing calc(min(40%, var(--sf-span)) + var(--sf-stagger, 0) * var(--sf-step)),
+        exit-crossing calc(60% - var(--sf-stagger, 0) * var(--sf-step))
+          exit-crossing min(100%, 60% + var(--sf-span));
     }
-    /* Cascade: later siblings arrive a little later and leave a little
-       earlier. */
+    /* Cascade: siblings in a row arrive one after another (left to
+       right) and leave in reverse. */
     :root:has(#footer) :is(main, #footer) :is(.theme-card-content, .theme-card-flex, .surface-panel, .surface-elevated, article, .ds-btn, .search-trigger):nth-child(2) { --sf-stagger: 1; }
     :root:has(#footer) :is(main, #footer) :is(.theme-card-content, .theme-card-flex, .surface-panel, .surface-elevated, article, .ds-btn, .search-trigger):nth-child(3) { --sf-stagger: 2; }
-    :root:has(#footer) :is(main, #footer) :is(.theme-card-content, .theme-card-flex, .surface-panel, .surface-elevated, article, .ds-btn, .search-trigger):nth-child(n + 4) { --sf-stagger: 3; }
+    :root:has(#footer) :is(main, #footer) :is(.theme-card-content, .theme-card-flex, .surface-panel, .surface-elevated, article, .ds-btn, .search-trigger):nth-child(4) { --sf-stagger: 3; }
+    :root:has(#footer) :is(main, #footer) :is(.theme-card-content, .theme-card-flex, .surface-panel, .surface-elevated, article, .ds-btn, .search-trigger):nth-child(5) { --sf-stagger: 4; }
+    :root:has(#footer) :is(main, #footer) :is(.theme-card-content, .theme-card-flex, .surface-panel, .surface-elevated, article, .ds-btn, .search-trigger):nth-child(n + 6) { --sf-stagger: 5; }
   }
 }
