@@ -25,16 +25,16 @@
   --font-mono: 'Space Mono', 'JetBrains Mono', ui-monospace, monospace;
 
   --type-display-size: clamp(3rem, 2.1rem + 3.9vw, 5.75rem);
-  --type-display-line: 0.94;
-  --type-display-track: 0.012em;
+  --type-display-line: 1;
+  --type-display-track: 0.03em;
   --type-display-weight: 400;
   --type-h1-size: clamp(2.4rem, 1.9rem + 2.2vw, 3.75rem);
-  --type-h1-line: 0.98;
-  --type-h1-track: 0.014em;
+  --type-h1-line: 1.06;
+  --type-h1-track: 0.035em;
   --type-h1-weight: 400;
   --type-h2-size: clamp(1.9rem, 1.6rem + 1.2vw, 2.6rem);
-  --type-h2-line: 1.02;
-  --type-h2-track: 0.018em;
+  --type-h2-line: 1.1;
+  --type-h2-track: 0.045em;
   --type-h2-weight: 400;
   --type-h3-weight: 700;
   --type-h3-track: -0.01em;
@@ -131,6 +131,9 @@
 
   --mv-ink: #fff8e7;
   --mv-shadow: #ff3d8b;
+  /* Dark band between a letter and its print shadow, so the
+     shadow never fuses with the glyph or the next letter. */
+  --mv-shadow-gap: #0b0a12;
   --mv-shadow-2: #22e0f0;
   --mv-caption-bg: #ffd93d;
   --mv-caption-ink: #121016;
@@ -203,6 +206,7 @@
   --mv-ink: #121016;
   --mv-shadow: #121016;
   --mv-shadow-2: #22c5d6;
+  --mv-shadow-gap: #fff4dc;
   --mv-caption-bg: #ffd23f;
   --mv-caption-ink: #121016;
   --mv-dot: rgba(200, 16, 79, 0.2);
@@ -252,12 +256,37 @@
    reset removes text-shadow with !important, so this must too).
    Only lettering-sized headings: an h2 set as a caption, a card
    title or body text (kickers, .type-h3 and smaller) stays clean,
-   because a 3px offset ghost behind small type hurts legibility. */
+   because a 3px offset ghost behind small type hurts legibility.
+   A thin page-coloured layer sits between glyph and shadow so
+   condensed Bangers letters stay separate and readable. */
 :is(:root, .world-scope)[data-world='multiverse'] :is(h1, h2, .type-display, .type-h1, .type-h2, .wp-headline):not(.editorial-kicker, .type-h3, .type-h4, .type-body, .type-body-sm, .type-micro, .type-lead) {
   text-shadow: 3px 3px 0 var(--mv-shadow) !important;
 }
+:is(:root, .world-scope)[data-world='multiverse'][data-appearance='dark'] :is(h1, h2, .type-display, .type-h1, .type-h2, .wp-headline):not(.editorial-kicker, .type-h3, .type-h4, .type-body, .type-body-sm, .type-micro, .type-lead),
+:is(:root, .world-scope)[data-world='multiverse'][data-appearance='dark'] :is(h1, h2, .type-display) .bg-clip-text {
+  text-shadow: 1.5px 1.5px 0 var(--mv-shadow-gap), 3px 3px 0 var(--mv-shadow) !important;
+}
 :is(:root, .world-scope)[data-world='multiverse'][data-appearance='light'] :is(h1, h2, .type-display, .type-h1, .type-h2, .wp-headline):not(.editorial-kicker, .type-h3, .type-h4, .type-body, .type-body-sm, .type-micro, .type-lead) {
-  text-shadow: 3px 3px 0 var(--mv-shadow-2) !important;
+  text-shadow: 1.5px 1.5px 0 var(--mv-shadow-gap), 3px 3px 0 var(--mv-shadow-2) !important;
+}
+/* Light pages use a cyan shadow, which melts into white lettering
+   set on a dark surface (the cosmic gradient hero cards). There the
+   lettering takes an ink shadow instead. Wrapped in a media query so
+   the prefers-contrast reset below still removes it. */
+@media (prefers-contrast: no-preference) {
+  :is(:root, .world-scope)[data-world='multiverse'][data-appearance='light'] :is(h1, h2):is(.text-white, [class*='text-on-cosmic'], [class*='gradient-cosmic'] *):not(.editorial-kicker, .type-h3, .type-h4, .type-body, .type-body-sm, .type-micro, .type-lead) {
+    text-shadow: 3px 3px 0 var(--mv-ink-black) !important;
+  }
+}
+/* Bangers is a condensed all-caps face: the negative tracking
+   utilities written for the other worlds (tracking-tight on page
+   titles) jam its letters together. Lettering-sized headings keep
+   the world's own positive tracking; Arabic tokens reset it to 0. */
+:is(:root, .world-scope)[data-world='multiverse'] h1:not(.editorial-kicker, [class*='type-']) {
+  letter-spacing: var(--type-h1-track);
+}
+:is(:root, .world-scope)[data-world='multiverse'] h2:not(.editorial-kicker, [class*='type-']) {
+  letter-spacing: var(--type-h2-track);
 }
 /* Gradient highlight words become flat spot colour with an ink
    outline-shadow — gradients do not print. */
@@ -270,7 +299,7 @@
 :is(:root, .world-scope)[data-world='multiverse'][data-appearance='light'] :is(h1, h2, .type-display) .bg-clip-text {
   color: var(--primary) !important;
   -webkit-text-fill-color: var(--primary);
-  text-shadow: 3px 3px 0 var(--mv-ink) !important;
+  text-shadow: 1.5px 1.5px 0 var(--mv-shadow-gap), 3px 3px 0 var(--mv-ink) !important;
 }
 
 /* ── 3. Panels: cards and surfaces ─────────────────────────── */
@@ -791,8 +820,8 @@ html[data-vt='world'][data-vt-from='multiverse']::view-transition-old(root) {
 /* Readers who ask for more contrast get clean lettering and a
    blank page: no ghost shadows behind headings, no halftone. */
 @media (prefers-contrast: more) {
-  :is(:root, .world-scope)[data-world='multiverse'] :is(h1, h2, .type-display, .type-h1, .type-h2, .wp-headline),
-  :is(:root, .world-scope)[data-world='multiverse'] :is(h1, h2, .type-display) .bg-clip-text {
+  :is(:root, .world-scope)[data-world='multiverse'][data-appearance] :is(h1, h2, .type-display, .type-h1, .type-h2, .wp-headline):not(.editorial-kicker, .type-h3, .type-h4, .type-body, .type-body-sm, .type-micro, .type-lead),
+  :is(:root, .world-scope)[data-world='multiverse'][data-appearance] :is(h1, h2, .type-display) .bg-clip-text {
     text-shadow: none !important;
   }
   :root[data-world='multiverse'] #footer {
