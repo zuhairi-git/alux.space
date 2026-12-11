@@ -83,7 +83,7 @@ const study: CaseStudy = {
             { src: '/images/portfolio/flappy-paper/03-multiverse.jpg', alt: 'Multiverse world: the plane crosses a neon purple city skyline with spinning badges around the sun', caption: 'Multiverse' },
             { src: '/images/portfolio/flappy-paper/04-pixel.jpg', alt: 'Pixel world: a pixel-art bird flies past a UFO and diamond pickups above a blocky skyline', caption: 'Pixel' },
             { src: '/images/portfolio/flappy-paper/05-mountains.jpg', alt: 'Mountains world: the paper plane passes a chain of balloons above snowy peaks and pine trees', caption: 'Mountains' },
-            { src: '/images/portfolio/flappy-paper/06-sea.jpg', alt: 'Game Over card over the Sea world, taken down by a yacht, with Continue and Try Again buttons', caption: 'Game over, Sea' },
+            { src: '/images/portfolio/flappy-paper/06-sea.jpg', alt: 'Sea world: the paper plane glides between two yachts as a shark breaches from a deck, under a striped airship and a beach ball', caption: 'Sea' },
             { src: '/images/portfolio/flappy-paper/07-swamp.jpg', alt: 'Swamp world: a frog waits on a green peak under a lantern moon as the plane drifts past a dragonfly', caption: 'Swamp' },
             { src: '/images/portfolio/flappy-paper/08-crossing.jpg', alt: 'Crossing world: a top-down frog hops between neon traffic lanes, below a river of lily pads and logs, with a level progress bar', caption: 'Crossing' },
           ],
