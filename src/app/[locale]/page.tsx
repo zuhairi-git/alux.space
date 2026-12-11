@@ -1,8 +1,9 @@
 import React from 'react';
 import { Metadata } from 'next';
-import { getTranslation } from '@/utils/translations';
 import HomePage from '@/components/home/HomePage';
 import { i18n, getLocaleConfig, alternateLanguages } from '@/i18n';
+import { getSiteMetadata, SOCIAL_IMAGE } from '@/data/siteMetadata';
+import { structuredDataGenerator, toJsonLd } from '../../../seo/structured-data';
 
 // Required for static site generation with internationalized routes
 export function generateStaticParams() {
@@ -18,33 +19,36 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const config = getLocaleConfig(locale);
-
-  const localizedMetadata: Partial<Record<string, { title: string; description: string }>> = {
-    en: {
-      title: 'Ali Al-Zuhairi | Product Designer & UX Leader',
-      description:
-        'Personal portfolio showcasing product design, UX leadership, and creative project work.',
-    },
-    fi: {
-      title: 'Ali Al-Zuhairi | Tuotesuunnittelija & UX-johtaja',
-      description:
-        'Henkilökohtainen portfolio, joka esittelee tuotesuunnittelua, UX-johtajuutta ja luovia projektitöitä.',
-    },
-  };
-
-  const metadata = localizedMetadata[config.code] ?? {
-    title: `Ali Al-Zuhairi | ${getTranslation(locale, 'footer.profession')}`,
-    description: getTranslation(locale, 'home.hero.subtitle'),
-  };
+  const content = getSiteMetadata(locale);
 
   return {
-    title: metadata.title,
-    description: metadata.description,
+    // Absolute: the title already carries the name, so the layout's template
+    // must not append it again.
+    title: { absolute: content.title },
+    description: content.description,
+    // A page's `openGraph` replaces the layout's rather than merging with it,
+    // so the image, type and site name have to be repeated here.
     openGraph: {
-      title: metadata.title,
-      description: metadata.description,
+      title: content.title,
+      description: content.description,
+      type: 'profile',
+      firstName: 'Ali',
+      lastName: 'Al-Zuhairi',
       url: `${baseUrl}/${config.code}`,
+      siteName: 'Ali Al-Zuhairi',
       locale: config.ogLocale,
+      alternateLocale: i18n.locales
+        .filter((other) => other !== config.code)
+        .map((other) => getLocaleConfig(other).ogLocale),
+      images: [
+        {
+          url: `${baseUrl}${SOCIAL_IMAGE.path}`,
+          width: SOCIAL_IMAGE.width,
+          height: SOCIAL_IMAGE.height,
+          alt: content.title,
+          type: SOCIAL_IMAGE.type,
+        },
+      ],
     },
     alternates: {
       canonical: `${baseUrl}/${config.code}`,
@@ -53,6 +57,23 @@ export async function generateMetadata({
   };
 }
 
-export default function LocalizedHomePage() {
-  return <HomePage />;
+export default async function LocalizedHomePage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  const content = getSiteMetadata(locale);
+  const profile = structuredDataGenerator.generateProfilePageSchema({
+    locale: getLocaleConfig(locale).code,
+    title: content.title,
+    description: content.description,
+  });
+
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toJsonLd(profile) }} />
+      <HomePage />
+    </>
+  );
 }

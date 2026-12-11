@@ -1,7 +1,6 @@
 import type { HomeLocaleCopy } from '../../data/homeCopy';
 
 export default {
-  "statusBadge": "Produktejer og designleder · Webropol, Helsinki",
   "heroEyebrow": "ALI AL-ZUHAIRI · PRODUKTSTRATEGI × AI-BASERET UX × DESIGNSYSTEMER",
   "heroTitlePre": "Jeg omsætter komplekse virksomheds- og AI-systemer til ",
   "heroTitleHighlight": "produkter, som folk har tillid til",
@@ -319,7 +318,7 @@ export default {
     {
       "code": "FI",
       "name": "Suomi",
-      "level": "Professionelt niveau"
+      "level": "Grundlæggende niveau"
     },
     {
       "code": "AR",

@@ -47,7 +47,7 @@ export async function generateMetadata({ params }: AudioPageProps): Promise<Meta
   const ogImage = imageUrl.startsWith('http') ? imageUrl : `${baseUrl}${imageUrl}`;
 
   return {
-    title: audio.seoTitle || `${audio.title} | Ali Al-Zuhairi Audio Library`,
+    title: { absolute: audio.seoTitle || `${audio.title} | Ali Al-Zuhairi Audio Library` },
     description: audio.seoDescription || audio.description,
     keywords: [
       'audio',

@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const description = getTranslation(locale, 'blogPage.metaDescription');
 
   return {
-    title,
+    title: { absolute: title },
     description,
     metadataBase: new URL(baseUrl),
     openGraph: {

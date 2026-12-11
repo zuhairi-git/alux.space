@@ -15,10 +15,13 @@ type Options = Pick<Entry, 'lastModified' | 'changeFrequency' | 'priority'>
  * One entry per language a page is written in, each pointing at the others.
  * A page that only falls back to English in some language is not listed for
  * that language.
+ *
+ * URLs end in a slash because the export is built with `trailingSlash`: the
+ * slash-less form answers with a redirect, and a sitemap should list final URLs.
  */
 function localized(path: string, locales: string[], options: Options): MetadataRoute.Sitemap {
   const languages = locales.reduce((acc, locale) => {
-    acc[locale] = `${baseUrl}/${locale}${path}`
+    acc[locale] = `${baseUrl}/${locale}${path}/`
     return acc
   }, {} as Record<string, string>)
 

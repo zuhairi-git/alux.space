@@ -10,7 +10,7 @@ import DesignShell from './DesignShell';
  * Caveat: DesignShell calls useSearchParams(), which opts this whole route out
  * of static rendering, and a client-rendered route emits no <head> metadata at
  * all under `output: 'export'` — so the robots directive below never reaches
- * the exported HTML. public/robots.txt disallows /design/ as the actual
+ * the exported HTML. src/app/robots.ts disallows /design/ as the actual
  * safeguard. Swapping useSearchParams() for a location.search read would
  * restore metadata here.
  */

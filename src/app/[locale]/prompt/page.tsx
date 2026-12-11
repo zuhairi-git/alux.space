@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   };
   
   return {
-    title: metadata.title,
+    title: { absolute: metadata.title },
     description: metadata.description,
     alternates: {
       canonical: `${baseUrl}/${locale}/prompt`,

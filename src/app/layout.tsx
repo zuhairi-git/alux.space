@@ -33,7 +33,8 @@ import SmoothMotionProvider from "@/components/SmoothMotionProvider";
 import WorldAtmosphere from "@/components/worlds/WorldAtmosphere";
 import WorldLayer from "@/components/worlds/WorldLayer";
 import { worldBootstrapScript } from "@/worlds/bootstrap";
-import { structuredDataGenerator } from "../../seo/structured-data";
+import { structuredDataGenerator, toJsonLd } from "../../seo/structured-data";
+import { seoConfig } from "../../seo/config";
 
 // Self-hosted Font Awesome kit (Duotone Thin) — see public/fa-kit-60396e54cd-web
 const fontAwesomeBase = '/fa-kit-60396e54cd-web/css';
@@ -111,11 +112,10 @@ const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://alux.space';
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
   title: {
-    default: 'Ali Al-Zuhairi - Product Owner & Design Leader',
+    default: seoConfig.siteTitle,
     template: '%s | Ali Al-Zuhairi',
   },
-  description:
-    'Product Owner and Design Leader with expertise in UX design, agile methodologies, and creative innovation. Based in Helsinki, Finland.',
+  description: seoConfig.siteDescription,
   authors: [{ name: 'Ali Al-Zuhairi', url: baseUrl }],
   creator: 'Ali Al-Zuhairi',
   robots: {
@@ -169,10 +169,9 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const structuredData = structuredDataGenerator.generatePageStructuredData({
-    url: 'https://alux.space',
-    pageType: 'homepage'
-  });
+  // Who the site is about and the site itself, on every page. Pages add their
+  // own block (profile, article) that refers back to these by @id.
+  const siteGraph = toJsonLd(structuredDataGenerator.generateSiteGraph());
 
   return (
     // lang/dir are intentionally not set here — see localeBootstrapScript above.
@@ -203,9 +202,7 @@ export default function RootLayout({
         {/* Structured Data */}
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(structuredData)
-          }}
+          dangerouslySetInnerHTML={{ __html: siteGraph }}
         />
       </head>
       <body className={`${displayFace.variable} ${textFace.variable} ${arabicFace.variable} ${monoFace.variable} ${worldFaceVariables}`}>

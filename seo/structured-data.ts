@@ -1,10 +1,20 @@
 /**
- * Structured Data Schemas
- * JSON-LD structured data for enhanced SEO and rich snippets
+ * Structured data (JSON-LD).
+ *
+ * Every statement here must be true and must also be stated somewhere a
+ * visitor can read it. Search engines and AI assistants use this to decide
+ * who the site is about; a claim they cannot confirm on the page, or a
+ * placeholder value, makes the whole block less trustworthy.
+ *
+ * Generators return plain objects. Serialise them with `toJsonLd` exactly
+ * once, at the <script> tag.
  */
 
 import { seoConfig } from './config';
 import { getPost, postCopy } from '../src/content/blog';
+import { i18n, getLocaleConfig } from '../src/i18n';
+
+export type JsonLd = Record<string, unknown>;
 
 export interface StructuredDataOptions {
   url: string;
@@ -16,227 +26,106 @@ export interface StructuredDataOptions {
   modifiedDate?: string;
 }
 
+/** The string for a JSON-LD <script> tag. `<` is escaped so no value can close the tag. */
+export function toJsonLd(data: JsonLd): string {
+  return JSON.stringify(data).replace(/</g, '\\u003c');
+}
+
 export class StructuredDataGenerator {
   private baseUrl: string;
 
   constructor() {
-    this.baseUrl = seoConfig.siteUrl;
+    this.baseUrl = seoConfig.siteUrl.replace(/\/$/, '');
   }
 
-  /**
-   * Generate Organization/Person schema
-   */
-  public generatePersonSchema(): Record<string, any> {
+  /** One id for the person on every page, so separate blocks describe the same entity. */
+  private get personId(): string {
+    return `${this.baseUrl}/#person`;
+  }
+
+  private get websiteId(): string {
+    return `${this.baseUrl}/#website`;
+  }
+
+  /** The homepage in a language. Matches the canonical URL, trailing slash included. */
+  private homeUrl(locale: string = i18n.defaultLocale): string {
+    return `${this.baseUrl}/${locale}/`;
+  }
+
+  public generatePersonSchema(): JsonLd {
     return {
-      '@context': 'https://schema.org',
       '@type': 'Person',
-      '@id': `${this.baseUrl}#person`,
+      '@id': this.personId,
       name: seoConfig.author.name,
       givenName: 'Ali',
       familyName: 'Al-Zuhairi',
+      alternateName: seoConfig.author.alternateNames,
       jobTitle: seoConfig.author.title,
       description: seoConfig.siteDescription,
-      url: this.baseUrl,
-      image: {
-        '@type': 'ImageObject',
-        url: `${this.baseUrl}${seoConfig.images.authorPhoto}`,
-        width: 400,
-        height: 400,
-        caption: `${seoConfig.author.name} - ${seoConfig.author.title}`
-      },
-      sameAs: [
-        seoConfig.social.linkedin,
-        seoConfig.social.github,
-        `https://twitter.com/${seoConfig.social.twitter.handle.replace('@', '')}`
-      ],
+      url: this.homeUrl(),
+      image: `${this.baseUrl}${seoConfig.images.authorPhoto}`,
+      sameAs: [seoConfig.social.linkedin],
       address: {
         '@type': 'PostalAddress',
         addressLocality: seoConfig.business.serviceArea.city,
-        addressRegion: 'Uusimaa',
-        addressCountry: {
-          '@type': 'Country',
-          name: seoConfig.business.serviceArea.country,
-          sameAs: 'https://en.wikipedia.org/wiki/Finland'
-        },
-        geo: {
-          '@type': 'GeoCoordinates',
-          latitude: seoConfig.business.serviceArea.coordinates.latitude,
-          longitude: seoConfig.business.serviceArea.coordinates.longitude
-        }
-      },
-      knowsAbout: [
-        ...seoConfig.keywords.primary,
-        ...seoConfig.keywords.secondary,
-        ...seoConfig.keywords.technical
-      ],
-      hasOccupation: {
-        '@type': 'Occupation',
-        name: 'UX Designer',
-        occupationLocation: {
-          '@type': 'Place',
-          name: `${seoConfig.business.serviceArea.city}, ${seoConfig.business.serviceArea.country}`
-        },
-        skills: seoConfig.business.services,
-        experienceRequirements: 'Senior Level'
-      },
-      alumniOf: {
-        '@type': 'EducationalOrganization',
-        name: 'Design & Technology Education',
-        description: 'Specialized education in UX design, product management, and creative technologies'
-      },
-      memberOf: {
-        '@type': 'ProfessionalOrganization',
-        name: 'Design Community',
-        description: 'Active member of international design and UX communities'
-      },
-      award: [
-        'UX Excellence Recognition',
-        'Accessibility Champion',
-        'Innovation Leader'
-      ],
-      workLocation: {
-        '@type': 'Place',
-        name: seoConfig.business.serviceArea.city,
-        address: {
-          '@type': 'PostalAddress',
-          addressLocality: seoConfig.business.serviceArea.city,
-          addressCountry: seoConfig.business.serviceArea.country
-        }
+        addressCountry: 'FI',
       },
       worksFor: {
         '@type': 'Organization',
-        name: 'Independent Design Consultant',
-        description: 'Providing UX design and product strategy services'
-      }
+        name: seoConfig.author.employer,
+      },
+      knowsAbout: seoConfig.keywords.primary,
+      knowsLanguage: seoConfig.author.spokenLanguages,
     };
   }
 
-  /**
-   * Generate WebSite schema with search functionality
-   */
-  public generateWebSiteSchema(): Record<string, any> {
+  public generateWebSiteSchema(): JsonLd {
     return {
-      '@context': 'https://schema.org',
       '@type': 'WebSite',
-      '@id': `${this.baseUrl}#website`,
-      url: this.baseUrl,
+      '@id': this.websiteId,
+      url: this.homeUrl(),
       name: seoConfig.siteName,
-      alternateName: 'ALUX.space',
+      alternateName: 'alux.space',
       description: seoConfig.siteDescription,
-      publisher: {
-        '@id': `${this.baseUrl}#person`
-      },
-      potentialAction: {
-        '@type': 'SearchAction',
-        target: {
-          '@type': 'EntryPoint',
-          urlTemplate: `${this.baseUrl}/search?q={search_term_string}`
-        },
-        'query-input': 'required name=search_term_string'
-      },
-      inLanguage: seoConfig.languages.map(lang => ({
-        '@type': 'Language',
-        name: lang === 'en' ? 'English' : 'Finnish',
-        alternateName: lang
-      })),
-      isAccessibleForFree: true,
-      usageInfo: `${this.baseUrl}/privacy`,
-      copyrightYear: new Date().getFullYear(),
-      copyrightHolder: {
-        '@id': `${this.baseUrl}#person`
-      },
-      license: 'https://creativecommons.org/licenses/by-nc-sa/4.0/',
-      mainEntity: {
-        '@id': `${this.baseUrl}#person`
-      }
+      inLanguage: i18n.locales.map((locale) => getLocaleConfig(locale).htmlLang),
+      publisher: { '@id': this.personId },
+      author: { '@id': this.personId },
     };
   }
 
-  /**
-   * Generate ProfessionalService schema
-   */
-  public generateProfessionalServiceSchema(): Record<string, any> {
+  /** Site-wide graph: who the site is about, and the site itself. */
+  public generateSiteGraph(): JsonLd {
     return {
       '@context': 'https://schema.org',
-      '@type': 'ProfessionalService',
-      '@id': `${this.baseUrl}#service`,
-      name: seoConfig.business.category,
-      description: seoConfig.siteDescription,
-      provider: {
-        '@id': `${this.baseUrl}#person`
-      },
-      serviceType: seoConfig.business.services,
-      areaServed: [
-        {
-          '@type': 'City',
-          name: seoConfig.business.serviceArea.city,
-          containedInPlace: {
-            '@type': 'Country',
-            name: seoConfig.business.serviceArea.country
-          }
-        },
-        {
-          '@type': 'Place',
-          name: seoConfig.business.serviceArea.region
-        },
-        {
-          '@type': 'Place',
-          name: 'Europe'
-        },
-        {
-          '@type': 'Place',
-          name: 'Remote Worldwide'
-        }
-      ],
-      hasOfferCatalog: {
-        '@type': 'OfferCatalog',
-        name: 'UX Design Services',
-        itemListElement: seoConfig.business.services.map((service, index) => ({
-          '@type': 'Offer',
-          position: index + 1,
-          itemOffered: {
-            '@type': 'Service',
-            name: service,
-            description: `Professional ${service.toLowerCase()} services`
-          },
-          seller: {
-            '@id': `${this.baseUrl}#person`
-          },
-          areaServed: {
-            '@type': 'Place',
-            name: seoConfig.business.serviceArea.region
-          }
-        }))
-      },
-      url: this.baseUrl,
-      telephone: '+358-XX-XXX-XXXX', // Update with real number
-      email: seoConfig.author.email,
-      priceRange: '€€€',
-      currenciesAccepted: 'EUR',
-      paymentAccepted: 'Invoice, Bank Transfer',
-      openingHours: 'Mo-Fr 09:00-17:00',
-      serviceArea: {
-        '@type': 'GeoCircle',
-        geoMidpoint: {
-          '@type': 'GeoCoordinates',
-          latitude: seoConfig.business.serviceArea.coordinates.latitude,
-          longitude: seoConfig.business.serviceArea.coordinates.longitude
-        },
-        geoRadius: '50000' // 50km radius from Helsinki
-      }
+      '@graph': [this.generatePersonSchema(), this.generateWebSiteSchema()],
     };
   }
 
-  /**
-   * Generate Article schema for blog posts
-   */
+  /** The homepage as a profile of the person. */
+  public generateProfilePageSchema(options: { locale: string; title: string; description: string }): JsonLd {
+    const url = this.homeUrl(options.locale);
+    return {
+      '@context': 'https://schema.org',
+      '@type': 'ProfilePage',
+      '@id': `${url}#profile`,
+      url,
+      name: options.title,
+      description: options.description,
+      inLanguage: getLocaleConfig(options.locale).htmlLang,
+      isPartOf: { '@id': this.websiteId },
+      about: { '@id': this.personId },
+      mainEntity: { '@id': this.personId },
+    };
+  }
+
+  /** A blog post. */
   public generateArticleSchema(options: StructuredDataOptions & {
     slug: string;
     author?: string;
     tags?: string[];
     /** Words in the article body, when the caller has parsed it. */
     wordCount?: number;
-  }): Record<string, any> {
+  }): JsonLd {
     const post = getPost(options.slug);
     if (!post) return {};
 
@@ -245,103 +134,60 @@ export class StructuredDataGenerator {
 
     return {
       '@context': 'https://schema.org',
-      '@type': 'Article',
+      '@type': 'BlogPosting',
       '@id': `${options.url}#article`,
       headline: content.title,
       description: content.description,
-      image: {
-        '@type': 'ImageObject',
-        url: post.image.startsWith('http') ? post.image : `${this.baseUrl}${post.image}`,
-        caption: content.title
-      },
+      image: post.image.startsWith('http') ? post.image : `${this.baseUrl}${post.image}`,
       author: {
         '@type': 'Person',
-        '@id': `${this.baseUrl}#person`,
-        name: post.author || seoConfig.author.name,
-        url: this.baseUrl
+        '@id': this.personId,
+        name: seoConfig.author.name,
+        url: this.homeUrl(),
       },
-      publisher: {
-        '@type': 'Organization',
-        '@id': `${this.baseUrl}#organization`,
-        name: seoConfig.siteName,
-        logo: {
-          '@type': 'ImageObject',
-          url: `${this.baseUrl}${seoConfig.images.logo}`,
-          width: 200,
-          height: 60
-        }
-      },
+      publisher: { '@id': this.personId },
+      isPartOf: { '@id': this.websiteId },
       datePublished: publishedDate,
       dateModified: options.modifiedDate || publishedDate,
       mainEntityOfPage: {
         '@type': 'WebPage',
-        '@id': options.url
+        '@id': options.url,
       },
-      articleSection: post.tags?.[0] || 'Technology',
-      keywords: post.tags?.join(', ') || seoConfig.keywords.primary.join(', '),
+      ...(post.tags?.length ? { articleSection: post.tags[0], keywords: post.tags.join(', ') } : {}),
       // ISO 8601 duration, from the post's reading time.
       timeRequired: `PT${post.readingMinutes}M`,
       ...(options.wordCount ? { wordCount: options.wordCount } : {}),
       inLanguage: options.language || 'en',
       isAccessibleForFree: true,
       url: options.url,
-      potentialAction: {
-        '@type': 'ReadAction',
-        target: [options.url]
-      }
     };
   }
 
-  /**
-   * Generate Portfolio/CreativeWork schema
-   */
+  /** A case study. */
   public generatePortfolioSchema(options: StructuredDataOptions & {
     projectName: string;
     category: string;
     technologies?: string[];
-  }): Record<string, any> {
+  }): JsonLd {
     return {
       '@context': 'https://schema.org',
       '@type': 'CreativeWork',
       '@id': `${options.url}#creative-work`,
       name: options.projectName,
-      description: options.description || `${options.projectName} - UX Design Case Study`,
-      creator: {
-        '@id': `${this.baseUrl}#person`
-      },
-      image: options.image ? {
-        '@type': 'ImageObject',
-        url: options.image.startsWith('http') ? options.image : `${this.baseUrl}${options.image}`,
-        caption: options.projectName
-      } : undefined,
-      dateCreated: options.publishedDate,
-      dateModified: options.modifiedDate || options.publishedDate,
+      url: options.url,
+      ...(options.description ? { description: options.description } : {}),
+      creator: { '@id': this.personId },
+      ...(options.image
+        ? { image: options.image.startsWith('http') ? options.image : `${this.baseUrl}${options.image}` }
+        : {}),
+      ...(options.publishedDate ? { dateCreated: options.publishedDate } : {}),
       genre: options.category,
-      keywords: options.technologies?.join(', ') || seoConfig.keywords.technical.join(', '),
-      about: {
-        '@type': 'Thing',
-        name: 'UX Design',
-        description: 'User Experience Design and Product Strategy'
-      },
-      workExample: {
-        '@type': 'CreativeWork',
-        name: options.projectName,
-        description: options.description,
-        url: options.url
-      },
-      isAccessibleForFree: true,
-      license: 'https://creativecommons.org/licenses/by-nc-sa/4.0/',
-      copyrightHolder: {
-        '@id': `${this.baseUrl}#person`
-      },
-      inLanguage: options.language || 'en'
+      ...(options.technologies?.length ? { keywords: options.technologies.join(', ') } : {}),
+      inLanguage: options.language || 'en',
     };
   }
 
-  /**
-   * Generate BreadcrumbList schema
-   */
-  public generateBreadcrumbSchema(breadcrumbs: Array<{ name: string; url: string }>): Record<string, any> {
+  public generateBreadcrumbSchema(breadcrumbs: Array<{ name: string; url: string }>): JsonLd {
     return {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
@@ -349,168 +195,9 @@ export class StructuredDataGenerator {
         '@type': 'ListItem',
         position: index + 1,
         name: crumb.name,
-        item: crumb.url
-      }))
+        item: crumb.url,
+      })),
     };
-  }
-
-  /**
-   * Generate FAQ schema for common questions
-   */
-  public generateFAQSchema(): Record<string, any> {
-    const faqs = [
-      {
-        question: 'What UX design services do you offer in Helsinki?',
-        answer: 'I offer comprehensive UX design services including user research, wireframing, prototyping, design systems, accessibility consulting, and AI integration. Based in Helsinki, I work with companies across Finland and internationally.'
-      },
-      {
-        question: 'Do you work with international clients remotely?',
-        answer: 'Yes, I work with clients worldwide remotely. My experience includes collaborating with teams across different time zones while maintaining high-quality design standards and clear communication.'
-      },
-      {
-        question: 'What is your approach to accessibility in design?',
-        answer: 'I prioritize accessibility from the start of every project, following WCAG guidelines and conducting accessibility audits. This ensures designs are inclusive and usable by everyone, including users with disabilities.'
-      },
-      {
-        question: 'How do you integrate AI into UX design projects?',
-        answer: 'I leverage AI tools for user research analysis, design automation, and creating personalized user experiences. This includes using AI for rapid prototyping, content generation, and data-driven design decisions.'
-      },
-      {
-        question: 'What industries do you have experience in?',
-        answer: 'I have experience across various industries including technology, e-commerce, healthcare, education, and financial services. My approach adapts to each industry\'s unique requirements and user needs.'
-      }
-    ];
-
-    return {
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      mainEntity: faqs.map(faq => ({
-        '@type': 'Question',
-        name: faq.question,
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: faq.answer
-        }
-      }))
-    };
-  }
-
-  /**
-   * Generate LocalBusiness schema for Helsinki presence
-   */
-  public generateLocalBusinessSchema(): Record<string, any> {
-    return {
-      '@context': 'https://schema.org',
-      '@type': 'LocalBusiness',
-      '@id': `${this.baseUrl}#local-business`,
-      name: seoConfig.author.name,
-      description: seoConfig.siteDescription,
-      url: this.baseUrl,
-      telephone: '+358-XX-XXX-XXXX', // Update with real number
-      email: seoConfig.author.email,
-      address: {
-        '@type': 'PostalAddress',
-        addressLocality: seoConfig.business.serviceArea.city,
-        addressRegion: 'Uusimaa',
-        addressCountry: seoConfig.business.serviceArea.country,
-        postalCode: '00100' // Helsinki center postal code
-      },
-      geo: {
-        '@type': 'GeoCoordinates',
-        latitude: seoConfig.business.serviceArea.coordinates.latitude,
-        longitude: seoConfig.business.serviceArea.coordinates.longitude
-      },
-      openingHoursSpecification: {
-        '@type': 'OpeningHoursSpecification',
-        dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
-        opens: '09:00',
-        closes: '17:00'
-      },
-      sameAs: [
-        seoConfig.social.linkedin,
-        seoConfig.social.github
-      ],
-      hasOfferCatalog: {
-        '@type': 'OfferCatalog',
-        name: 'UX Design Services',
-        itemListElement: seoConfig.business.services.map(service => ({
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: service
-          }
-        }))
-      },
-      areaServed: [
-        {
-          '@type': 'City',
-          name: 'Helsinki'
-        },
-        {
-          '@type': 'State',
-          name: 'Uusimaa'
-        },
-        {
-          '@type': 'Country',
-          name: 'Finland'
-        }
-      ],
-      priceRange: '€€€',
-      paymentAccepted: ['Invoice', 'Bank Transfer', 'Credit Card'],
-      currenciesAccepted: 'EUR'
-    };
-  }
-
-  /**
-   * Generate complete structured data for a page
-   */
-  public generatePageStructuredData(options: StructuredDataOptions & {
-    pageType: 'homepage' | 'portfolio' | 'blog' | 'blog-post' | 'contact';
-    breadcrumbs?: Array<{ name: string; url: string }>;
-    slug?: string;
-    projectName?: string;
-    category?: string;
-    technologies?: string[];
-  }): string {
-    const schemas = [];
-
-    // Always include person and website schemas
-    schemas.push(this.generatePersonSchema());
-    schemas.push(this.generateWebSiteSchema());
-
-    // Add page-specific schemas
-    switch (options.pageType) {
-      case 'homepage':
-        schemas.push(this.generateProfessionalServiceSchema());
-        schemas.push(this.generateLocalBusinessSchema());
-        schemas.push(this.generateFAQSchema());
-        break;
-      
-      case 'blog-post':
-        if (options.slug) {
-          schemas.push(this.generateArticleSchema(options as any));
-        }
-        break;
-      
-      case 'portfolio':
-        if (options.projectName) {
-          schemas.push(this.generatePortfolioSchema(options as any));
-        }
-        break;
-    }
-
-    // Add breadcrumbs if provided
-    if (options.breadcrumbs && options.breadcrumbs.length > 1) {
-      schemas.push(this.generateBreadcrumbSchema(options.breadcrumbs));
-    }
-
-    // Create graph structure
-    const structuredData = {
-      '@context': 'https://schema.org',
-      '@graph': schemas
-    };
-
-    return JSON.stringify(structuredData, null, 2);
   }
 }
 

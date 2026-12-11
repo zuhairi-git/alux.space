@@ -6,14 +6,19 @@
 export const seoConfig = {
   // === BASIC SITE INFORMATION ===
   siteName: 'Ali Al-Zuhairi',
-  siteTitle: 'Ali Al-Zuhairi - Product Designer & UX Leader',
-  siteDescription: 'Product Designer and UX Leader based in Helsinki, Finland. Specializing in accessible design systems, AI integration, and creative innovation.',
+  siteTitle: 'Ali Al-Zuhairi | Product Owner & Design Leader, Helsinki',
+  siteDescription: 'Product Owner and Design Leader in Helsinki, turning complex enterprise and AI systems into products people trust. Case studies, live prototypes and articles.',
   siteUrl: process.env.NEXT_PUBLIC_BASE_URL || 'https://alux.space',
   
   // === OWNER INFORMATION ===
   author: {
     name: 'Ali Al-Zuhairi',
-    title: 'Product Designer & UX Leader',
+    // The name as written on the Arabic pages of the site.
+    alternateNames: ['علي الزهيري'],
+    title: 'Product Owner & Design Leader',
+    employer: 'Webropol',
+    // BCP 47 codes. Level is stated on the homepage, not here.
+    spokenLanguages: ['en', 'ar', 'fi'],
     location: 'Helsinki, Finland',
     email: 'hello@alux.space',
     linkedin: 'https://www.linkedin.com/in/ali-zuhairi/',
@@ -46,14 +51,17 @@ export const seoConfig = {
 
   // === KEYWORDS & TOPICS ===
   keywords: {
+    // Topics the site has published work on. Used as `knowsAbout`.
     primary: [
-      'AI Driven Product Designer',
-      'UX Designer Helsinki',
-      'Product Designer Finland',
-      'Design Leader',
-      'Accessibility Expert',
-      'AI UX Design',
-      'Creative Innovation'
+      'Product ownership',
+      'Product design',
+      'AI-native UX',
+      'Design systems',
+      'Enterprise SaaS',
+      'Accessibility (WCAG)',
+      'iOS and Android app design',
+      'UX research',
+      'Agile delivery'
     ],
     secondary: [
       'AI Product Design',
@@ -134,7 +142,7 @@ export const seoConfig = {
     organization: {
       '@type': 'Person',
       name: 'Ali Al-Zuhairi',
-      jobTitle: 'AI Driven Product Designer & Product Owner',
+      jobTitle: 'Product Owner & Design Leader',
       address: {
         '@type': 'PostalAddress',
         addressLocality: 'Helsinki',

@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: AudioLibraryPageProps): Promi
   const ogImage = `${baseUrl}/images/main.jpg`;
   
   return {
-    title: `${title} | Ali Al-Zuhairi`,
+    title: { absolute: `${title} | Ali Al-Zuhairi` },
     description: description,
     keywords: ['audio', 'podcast', 'AI', 'technology', 'design', 'innovation', 'narration'],
     authors: [{ name: audioLibraryConfig.author, url: baseUrl }],

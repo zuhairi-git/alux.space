@@ -17,7 +17,7 @@ export async function generateMetadata({
   const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://alux.space';
 
   return {
-    title: getTranslation(locale, 'portfolioPage.metaTitle'),
+    title: { absolute: getTranslation(locale, 'portfolioPage.metaTitle') },
     description: getTranslation(locale, 'portfolioPage.metaDescription', {
       count: publishedProjects.length,
     }),

@@ -61,7 +61,7 @@ export async function generateMetadata({
   const imageUrl = post.image.startsWith('http') ? post.image : `${baseUrl}${post.image}`;
 
   return {
-    title: `${copy.title} | Ali Al-Zuhairi`,
+    title: { absolute: `${copy.title} | Ali Al-Zuhairi` },
     description: copy.description,
     authors: [{ name: post.author, url: baseUrl }],
     openGraph: {

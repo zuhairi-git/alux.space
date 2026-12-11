@@ -125,11 +125,6 @@ export default function HomeModern() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             {/* Left Editorial Thesis */}
             <div className="lg:col-span-7 space-y-6">
-              <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full surface-panel type-micro text-[var(--foreground)]/90">
-                <span className="h-2 w-2 rounded-full bg-[var(--color-success)] animate-pulse" />
-                <span>{copy.statusBadge}</span>
-              </div>
-
               <p className="editorial-kicker">{copy.heroEyebrow}</p>
 
               <h1 className="type-display">

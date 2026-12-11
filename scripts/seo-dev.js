@@ -259,7 +259,8 @@ class SEODevTools {
   async checkFileStructure(results) {
     const requiredFiles = [
       { path: 'public/favicon.ico', name: 'Favicon' },
-      { path: 'public/robots.txt', name: 'Robots.txt in Public' },
+      { path: 'src/app/robots.ts', name: 'Robots route' },
+      { path: 'src/app/sitemap.ts', name: 'Sitemap route' },
       { path: 'seo/config.ts', name: 'SEO Config' },
       { path: 'seo/analytics.ts', name: 'Analytics Setup' },
       { path: 'seo/structured-data.ts', name: 'Structured Data' }

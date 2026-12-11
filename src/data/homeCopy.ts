@@ -33,7 +33,6 @@ export interface StrategicWorkItem {
 }
 
 export interface HomeLocaleCopy {
-  statusBadge: string;
   heroEyebrow: string;
   heroTitlePre: string;
   heroTitleHighlight: string;
@@ -101,7 +100,6 @@ export interface HomeLocaleCopy {
 
 export const HOME_COPY: Record<Locale, HomeLocaleCopy> = {
   en: {
-    statusBadge: 'Product Owner & Design Leader · Webropol, Helsinki',
     heroEyebrow: 'ALI AL-ZUHAIRI · PRODUCT STRATEGY × AI-NATIVE UX × DESIGN SYSTEMS',
     heroTitlePre: 'Turning complex enterprise & AI systems into ',
     heroTitleHighlight: 'products people trust',
@@ -306,7 +304,7 @@ export const HOME_COPY: Record<Locale, HomeLocaleCopy> = {
     spokenHeading: 'Working Languages',
     spokenLanguages: [
       { code: 'EN', name: 'English', level: 'Executive & Daily' },
-      { code: 'FI', name: 'Suomi', level: 'Working Proficiency' },
+      { code: 'FI', name: 'Suomi', level: 'Basic' },
       { code: 'AR', name: 'العربية', level: 'Native Fluency' },
     ],
 
@@ -332,7 +330,6 @@ export const HOME_COPY: Record<Locale, HomeLocaleCopy> = {
   },
 
   fi: {
-    statusBadge: 'Tuoteomistaja & Muotoilujohtaja · Webropol, Helsinki',
     heroEyebrow: 'ALI AL-ZUHAIRI · TUOTESTRATEGIA × AI-NATIIVI UX × SUUNNITTELUJÄRJESTELMÄT',
     heroTitlePre: 'Muutan monimutkaiset yritys- ja tekoälyjärjestelmät ',
     heroTitleHighlight: 'tuotteiksi, joihin luotetaan',
@@ -537,7 +534,7 @@ export const HOME_COPY: Record<Locale, HomeLocaleCopy> = {
     spokenHeading: 'Työkielet',
     spokenLanguages: [
       { code: 'EN', name: 'English', level: 'Johtamis- ja työkieli' },
-      { code: 'FI', name: 'Suomi', level: 'Sujuva ammattitaito' },
+      { code: 'FI', name: 'Suomi', level: 'Perustaso' },
       { code: 'AR', name: 'العربية', level: 'Äidinkieli' },
     ],
 
@@ -563,7 +560,6 @@ export const HOME_COPY: Record<Locale, HomeLocaleCopy> = {
   },
 
   ar: {
-    statusBadge: 'مالك منتج وقائد تصميم · Webropol، هلسنكي',
     heroEyebrow: 'علي الزهيري · استراتيجية المنتج × تجربة الذكاء الاصطناعي × أنظمة التصميم',
     heroTitlePre: 'أحوّل أنظمة المؤسسات والذكاء الاصطناعي المعقدة إلى ',
     heroTitleHighlight: 'منتجات يثق بها الناس',
@@ -769,7 +765,7 @@ export const HOME_COPY: Record<Locale, HomeLocaleCopy> = {
     spokenLanguages: [
       { code: 'AR', name: 'العربية', level: 'اللغة الأم' },
       { code: 'EN', name: 'English', level: 'إتقان تنفيذي يومي' },
-      { code: 'FI', name: 'Suomi', level: 'كفاءة مهنية' },
+      { code: 'FI', name: 'Suomi', level: 'مستوى أساسي' },
     ],
 
     editorialKicker: '04 · المقالات والبودكاست',
