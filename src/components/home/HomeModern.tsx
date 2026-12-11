@@ -83,6 +83,10 @@ export default function HomeModern() {
 
   const copy = HOME_COPY[locale as keyof typeof HOME_COPY] ?? HOME_COPY.en;
   const portraitCopy = PORTRAIT_COPY[locale as keyof typeof PORTRAIT_COPY] ?? PORTRAIT_COPY.en;
+  // The eyebrow reads "NAME · ROLE × ROLE × ROLE" in every locale: the name
+  // leads a ruled nameplate and the roles become a numbered index.
+  const [heroName, heroRolesText = ''] = copy.heroEyebrow.split(' · ');
+  const heroRoles = heroRolesText.split(' × ').map((role) => role.trim()).filter(Boolean);
   const [activeEcosystemId, setActiveEcosystemId] = useState<'workflow' | 'market' | 'jobseeking'>('workflow');
 
   const activeEcosystem =
@@ -124,18 +128,31 @@ export default function HomeModern() {
         <section className="container mx-auto px-4 max-w-6xl pb-16 md:pb-24">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             {/* Left Editorial Thesis */}
-            <div className="lg:col-span-7 space-y-6">
-              <p className="editorial-kicker">{copy.heroEyebrow}</p>
+            <div className="hero-statement lg:col-span-7 space-y-6">
+              <div className="hero-statement__meta">
+                <div className="hero-statement__nameline">
+                  <p className="editorial-kicker hero-statement__name">{heroName}</p>
+                  <span className="hero-statement__rule" aria-hidden="true" />
+                </div>
+                {heroRoles.length > 0 && (
+                  <ol className="hero-statement__roles">
+                    {heroRoles.map((role, idx) => (
+                      <li key={role} className="hero-statement__role">
+                        <span className="hero-statement__index" aria-hidden="true">0{idx + 1}</span>
+                        {role}
+                      </li>
+                    ))}
+                  </ol>
+                )}
+              </div>
 
-              <h1 className="type-display">
+              <h1 className="type-display hero-statement__title">
                 {copy.heroTitlePre}
-                <span className="bg-gradient-to-r from-[var(--primary)] via-[var(--gradient-mid)] to-[var(--gradient-end)] bg-clip-text text-transparent">
-                  {copy.heroTitleHighlight}
-                </span>
-                {copy.heroTitlePost}
+                <span className="hero-statement__mark">{copy.heroTitleHighlight}</span>
+                <span className="hero-statement__end">{copy.heroTitlePost}</span>
               </h1>
 
-              <p className="type-lead text-[var(--muted-foreground)] measure-lead">
+              <p className="type-lead text-[var(--muted-foreground)] measure-lead hero-statement__lead">
                 {copy.heroDescription}
               </p>
 

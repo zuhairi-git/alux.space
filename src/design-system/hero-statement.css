@@ -1,0 +1,266 @@
+/* ============================================================
+   Hero statement — the home page headline block (HomeModern.tsx)
+   ============================================================
+   Anatomy
+     .hero-statement__meta    name + hairline rule, then the roles
+                              as a numbered index (no boxes)
+     .hero-statement__title   display headline
+     .hero-statement__mark    the highlighted phrase: a band drawn
+                              behind the words (wraps line by line)
+     .hero-statement__end     the closing punctuation
+     .hero-statement__lead    supporting paragraph with a rule
+
+   The base styles are the Original world. Every other world
+   restyles only colour, geometry and decoration of the same hooks,
+   so the layout never changes between worlds.
+
+   The band is a background on the inline mark, sized by
+   --hs-draw (0% → 100%) so it draws in once on load.
+   ============================================================ */
+
+@property --hs-draw {
+  syntax: '<percentage>';
+  inherits: true;
+  initial-value: 100%;
+}
+
+@keyframes hs-draw {
+  from { --hs-draw: 0%; }
+  to   { --hs-draw: 100%; }
+}
+
+@layer components {
+  .hero-statement {
+    --hs-band: color-mix(in srgb, var(--primary) 32%, transparent);
+    --hs-band-2: color-mix(in srgb, var(--gradient-mid) 30%, transparent);
+    --hs-band-h: 0.44em;
+    --hs-band-y: 90%;
+  }
+
+  /* ── Nameplate: name, hairline rule, numbered roles ───── */
+  .hero-statement__meta {
+    display: grid;
+    gap: 0.75rem;
+  }
+  .hero-statement__nameline {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .hero-statement__name {
+    margin: 0;
+    flex: none;
+  }
+  .hero-statement__rule {
+    flex: 1;
+    block-size: 1px;
+    max-inline-size: 16rem;
+    background: linear-gradient(90deg, color-mix(in srgb, var(--primary) 55%, transparent), transparent);
+  }
+  .hero-statement__rule:dir(rtl) {
+    background: linear-gradient(270deg, color-mix(in srgb, var(--primary) 55%, transparent), transparent);
+  }
+  .hero-statement__roles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem 1.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .hero-statement__role {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    font-family: var(--font-kicker);
+    font-size: var(--type-kicker-size);
+    line-height: var(--type-kicker-line);
+    font-weight: var(--type-kicker-weight);
+    letter-spacing: var(--type-kicker-track);
+    text-transform: var(--type-kicker-case);
+    color: var(--muted-foreground);
+  }
+  .hero-statement__index {
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0;
+    color: var(--primary);
+    opacity: 0.8;
+  }
+
+  /* ── Headline ─────────────────────────────────────────── */
+  .hero-statement__title {
+    color: var(--foreground);
+    text-wrap: balance;
+  }
+  .hero-statement__mark {
+    color: var(--foreground);
+    padding-inline: 0.06em;
+    margin-inline: -0.06em;
+    background-image: linear-gradient(90deg, var(--hs-band), var(--hs-band-2));
+    background-repeat: no-repeat;
+    background-position: 0 var(--hs-band-y);
+    background-size: var(--hs-draw) var(--hs-band-h);
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    animation: hs-draw 900ms 250ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .hero-statement__mark:dir(rtl) {
+    background-position-x: 100%;
+    background-image: linear-gradient(270deg, var(--hs-band), var(--hs-band-2));
+  }
+  .hero-statement__end {
+    color: var(--primary);
+  }
+
+  /* ── Lead ─────────────────────────────────────────────── */
+  .hero-statement__lead {
+    padding-inline-start: 1.125rem;
+    border-inline-start: 2px solid color-mix(in srgb, var(--primary) 45%, transparent);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-statement__mark {
+      animation: none;
+    }
+  }
+}
+
+html[data-reduce-motion] .hero-statement__mark {
+  animation: none;
+}
+
+/* ── Original dark: a little more band so it reads on black ── */
+:is(:root, .world-scope)[data-world='original'][data-appearance='dark'] .hero-statement {
+  --hs-band: color-mix(in srgb, var(--primary) 42%, transparent);
+  --hs-band-2: color-mix(in srgb, var(--gradient-mid) 36%, transparent);
+}
+
+/* ── Nebula: a luminous aurora band with a soft glow ───────── */
+:is(:root, .world-scope)[data-world='nebula'] .hero-statement {
+  --hs-band-h: 0.42em;
+  --hs-band-y: 90%;
+}
+:is(:root, .world-scope)[data-world='nebula'] .hero-statement__mark {
+  background-image: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--primary) 45%, transparent),
+    color-mix(in srgb, var(--gradient-mid) 45%, transparent),
+    color-mix(in srgb, var(--gradient-end) 45%, transparent)
+  );
+  text-shadow: 0 0 32px color-mix(in srgb, var(--primary) 55%, transparent);
+}
+:is(:root, .world-scope)[data-world='nebula'] .hero-statement__end {
+  color: var(--gradient-mid);
+}
+:is(:root, .world-scope)[data-world='nebula'] .hero-statement__lead {
+  border-image: linear-gradient(180deg, var(--primary), var(--gradient-end)) 1;
+}
+
+/* ── Multiverse: the phrase sits in a comic caption box ────── */
+:is(:root, .world-scope)[data-world='multiverse'] .hero-statement {
+  --hs-band-h: 100%;
+  --hs-band-y: 0;
+}
+:is(:root, .world-scope)[data-world='multiverse'] .hero-statement__mark {
+  color: var(--mv-ink-black);
+  text-shadow: none !important;
+  padding-inline: 0.14em;
+  margin-inline: 0;
+  background-image: linear-gradient(var(--mv-caption-bg), var(--mv-caption-bg));
+  box-shadow:
+    0 0 0 3px var(--mv-ink-black),
+    5px 5px 0 3px var(--mv-shadow);
+  animation-timing-function: var(--mv-step);
+  animation-duration: 420ms;
+}
+:is(:root, .world-scope)[data-world='multiverse'] .hero-statement__end {
+  color: var(--mv-shadow);
+}
+:is(:root, .world-scope)[data-world='multiverse'] .hero-statement__lead {
+  border-inline-start: 4px solid var(--mv-ink);
+}
+
+/* ── Hextech: brass-engraved double rule under arcane-lit words ── */
+:is(:root, .world-scope)[data-world='hextech'] .hero-statement__mark {
+  color: var(--primary);
+  background-image:
+    linear-gradient(90deg, transparent, var(--hx-ornament) 12%, var(--hx-ornament) 88%, transparent),
+    linear-gradient(90deg, transparent, var(--hx-line) 20%, var(--hx-line) 80%, transparent);
+  background-position: 0 100%, 0 calc(100% - 5px);
+  background-size: var(--hs-draw) 2px, var(--hs-draw) 1px;
+  text-shadow: 0 0 28px var(--hx-glow);
+  animation-duration: 1400ms;
+}
+:is(:root, .world-scope)[data-world='hextech'] .hero-statement__mark:dir(rtl) {
+  background-position: 100% 100%, 100% calc(100% - 5px);
+}
+:is(:root, .world-scope)[data-world='hextech'] .hero-statement__end {
+  color: var(--hx-gold);
+}
+:is(:root, .world-scope)[data-world='hextech'] .hero-statement__lead {
+  border-inline-start: 1px solid var(--hx-ornament);
+}
+
+/* ── Trisolaris: a calibrated scale under the signal phrase ── */
+:is(:root, .world-scope)[data-world='trisolaris'] .hero-statement__mark {
+  color: var(--primary);
+  background-image:
+    linear-gradient(var(--ts-focus), var(--ts-focus)),
+    repeating-linear-gradient(90deg, color-mix(in srgb, var(--ts-focus) 70%, transparent) 0 1px, transparent 1px 0.4em);
+  background-position: 0 100%, 0 calc(100% - 1px);
+  background-size: var(--hs-draw) 1px, var(--hs-draw) 0.16em;
+  animation-duration: 1600ms;
+  animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+:is(:root, .world-scope)[data-world='trisolaris'] .hero-statement__mark:dir(rtl) {
+  background-position: 100% 100%, 100% calc(100% - 1px);
+}
+:is(:root, .world-scope)[data-world='trisolaris'][data-appearance='dark'] .hero-statement__mark {
+  text-shadow: 0 0 24px color-mix(in srgb, var(--ts-focus) 40%, transparent);
+}
+:is(:root, .world-scope)[data-world='trisolaris'] .hero-statement__end {
+  color: var(--ts-focus);
+}
+:is(:root, .world-scope)[data-world='trisolaris'] .hero-statement__lead {
+  border-inline-start: 1px solid color-mix(in srgb, var(--ts-focus) 55%, transparent);
+}
+
+/* ── Nameplate, per world ──────────────────────────────────── */
+:is(:root, .world-scope)[data-world='nebula'] .hero-statement__rule {
+  background: linear-gradient(90deg, var(--primary), var(--gradient-mid), transparent);
+}
+:is(:root, .world-scope)[data-world='nebula'] .hero-statement__rule:dir(rtl) {
+  background: linear-gradient(270deg, var(--primary), var(--gradient-mid), transparent);
+}
+:is(:root, .world-scope)[data-world='multiverse'] .hero-statement__rule {
+  block-size: 4px;
+  background: var(--mv-ink);
+  box-shadow: 2px 2px 0 var(--mv-shadow);
+}
+:is(:root, .world-scope)[data-world='multiverse'] .hero-statement__role {
+  color: var(--foreground);
+}
+:is(:root, .world-scope)[data-world='multiverse'] .hero-statement__index {
+  color: var(--mv-shadow);
+  opacity: 1;
+}
+:is(:root, .world-scope)[data-world='hextech'] .hero-statement__rule {
+  background: linear-gradient(90deg, var(--hx-ornament), var(--hx-line) 70%, transparent);
+}
+:is(:root, .world-scope)[data-world='hextech'] .hero-statement__rule:dir(rtl) {
+  background: linear-gradient(270deg, var(--hx-ornament), var(--hx-line) 70%, transparent);
+}
+:is(:root, .world-scope)[data-world='hextech'] .hero-statement__index {
+  color: var(--hx-gold);
+  opacity: 1;
+}
+:is(:root, .world-scope)[data-world='trisolaris'] .hero-statement__rule {
+  block-size: 0.375rem;
+  background:
+    linear-gradient(color-mix(in srgb, var(--ts-focus) 60%, transparent), color-mix(in srgb, var(--ts-focus) 60%, transparent)) 0 100% / 100% 1px no-repeat,
+    repeating-linear-gradient(90deg, color-mix(in srgb, var(--ts-focus) 55%, transparent) 0 1px, transparent 1px 0.5rem);
+}
+:is(:root, .world-scope)[data-world='trisolaris'] .hero-statement__index {
+  color: var(--ts-focus);
+  opacity: 1;
+}
