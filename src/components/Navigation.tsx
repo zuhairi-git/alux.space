@@ -114,6 +114,10 @@ export default function Navigation() {
     return cleanCurrent === target || cleanCurrent.startsWith(`${target}/`);
   };
 
+  // The menu entry for the page you are on: tinted and outlined, label in the primary colour.
+  const CURRENT_ITEM = 'bg-[var(--primary)]/12 ring-1 ring-inset ring-[var(--primary)]/30';
+  const CURRENT_LABEL = 'text-[var(--primary)]';
+
   return (
     <>
       {/* Desktop Adaptive Editorial Capsule Header */}
@@ -226,17 +230,20 @@ export default function Navigation() {
                       </Link>
                     </div>
                     <div className="space-y-1.5">
-                      {FLAGSHIP_ECOSYSTEMS.map((entry) => (
+                      {FLAGSHIP_ECOSYSTEMS.map((entry) => {
+                        const current = isActivePath(entry.href);
+                        return (
                         <Link
                           key={entry.href}
                           href={localizedHref(entry.href)}
-                          className="flex items-center justify-between gap-3 p-2.5 rounded-xl hover:bg-[var(--primary)]/10 transition-colors group"
+                          aria-current={current ? 'page' : undefined}
+                          className={`flex items-center justify-between gap-3 p-2.5 rounded-xl hover:bg-[var(--primary)]/10 transition-colors group ${current ? CURRENT_ITEM : ''}`}
                         >
                           <div className="flex items-center gap-3 min-w-0">
                             <span className="h-9 w-9 rounded-xl bg-[var(--primary)]/12 text-[var(--primary)] flex items-center justify-center shrink-0">
                               <Icon name={entry.icon} size="sm" />
                             </span>
-                            <span className="type-ui-body font-semibold text-[var(--foreground)] group-hover:text-[var(--primary)] truncate">
+                            <span className={`type-ui-body font-semibold group-hover:text-[var(--primary)] truncate ${current ? CURRENT_LABEL : 'text-[var(--foreground)]'}`}>
                               {t(entry.labelKey)}
                             </span>
                           </div>
@@ -246,7 +253,8 @@ export default function Navigation() {
                             </span>
                           )}
                         </Link>
-                      ))}
+                        );
+                      })}
                     </div>
                   </div>
 
@@ -256,15 +264,18 @@ export default function Navigation() {
                       <span className="editorial-kicker">{t('nav.strategyCases')}</span>
                     </div>
                     <div className="space-y-1.5">
-                      {STRATEGY_SYSTEMS.map((entry) => (
+                      {STRATEGY_SYSTEMS.map((entry) => {
+                        const current = isActivePath(entry.href);
+                        return (
                         <Link
                           key={entry.href}
                           href={localizedHref(entry.href)}
-                          className="flex items-center justify-between gap-2 p-2.5 rounded-xl hover:bg-[var(--foreground)]/5 transition-colors group"
+                          aria-current={current ? 'page' : undefined}
+                          className={`flex items-center justify-between gap-2 p-2.5 rounded-xl hover:bg-[var(--foreground)]/5 transition-colors group ${current ? CURRENT_ITEM : ''}`}
                         >
                           <div className="flex items-center gap-2.5 min-w-0">
                             <Icon name={entry.icon} size="sm" tone="primary" />
-                            <span className="type-ui-body font-medium text-[var(--foreground)]/90 group-hover:text-[var(--primary)] truncate">
+                            <span className={`type-ui-body font-medium group-hover:text-[var(--primary)] truncate ${current ? CURRENT_LABEL : 'text-[var(--foreground)]/90'}`}>
                               {t(entry.labelKey)}
                             </span>
                           </div>
@@ -274,10 +285,12 @@ export default function Navigation() {
                             </span>
                           )}
                         </Link>
-                      ))}
+                        );
+                      })}
                       <Link
                         href="/design"
-                        className="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-[var(--surface-2)]/70 hover:bg-[var(--primary)]/12 border border-[var(--border-subtle)] transition-colors mt-2"
+                        aria-current={isActivePath('/design') ? 'page' : undefined}
+                        className={`flex items-center justify-between gap-2 p-2.5 rounded-xl bg-[var(--surface-2)]/70 hover:bg-[var(--primary)]/12 border border-[var(--border-subtle)] transition-colors mt-2 ${isActivePath('/design') ? CURRENT_ITEM : ''}`}
                       >
                         <div className="flex items-center gap-2.5">
                           <Icon name="palette" size="sm" tone="primary" />
@@ -296,13 +309,16 @@ export default function Navigation() {
                       <span className="editorial-kicker">{t('nav.aiSeries')}</span>
                     </div>
                     <div className="space-y-1">
-                      {AI_UX_SERIES.map((entry) => (
+                      {AI_UX_SERIES.map((entry) => {
+                        const current = isActivePath(entry.href);
+                        return (
                         <Link
                           key={entry.href}
                           href={localizedHref(entry.href)}
-                          className="flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg hover:bg-[var(--foreground)]/5 transition-colors group"
+                          aria-current={current ? 'page' : undefined}
+                          className={`flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg hover:bg-[var(--foreground)]/5 transition-colors group ${current ? CURRENT_ITEM : ''}`}
                         >
-                          <span className="type-ui-meta font-medium text-[var(--foreground)]/85 group-hover:text-[var(--primary)] truncate">
+                          <span className={`type-ui-meta font-medium group-hover:text-[var(--primary)] truncate ${current ? CURRENT_LABEL : 'text-[var(--foreground)]/85'}`}>
                             {t(entry.labelKey)}
                           </span>
                           {entry.badge && (
@@ -311,20 +327,24 @@ export default function Navigation() {
                             </span>
                           )}
                         </Link>
-                      ))}
+                        );
+                      })}
                     </div>
 
                     <div className="mt-4 mb-3 pt-3 border-t border-[var(--border-subtle)]">
                       <span className="editorial-kicker">{t('nav.games')}</span>
                     </div>
                     <div className="space-y-1">
-                      {GAMES.map((entry) => (
+                      {GAMES.map((entry) => {
+                        const current = isActivePath(entry.href);
+                        return (
                         <Link
                           key={entry.href}
                           href={localizedHref(entry.href)}
-                          className="flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg hover:bg-[var(--foreground)]/5 transition-colors group"
+                          aria-current={current ? 'page' : undefined}
+                          className={`flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg hover:bg-[var(--foreground)]/5 transition-colors group ${current ? CURRENT_ITEM : ''}`}
                         >
-                          <span className="type-ui-meta font-medium text-[var(--foreground)]/85 group-hover:text-[var(--primary)] truncate">
+                          <span className={`type-ui-meta font-medium group-hover:text-[var(--primary)] truncate ${current ? CURRENT_LABEL : 'text-[var(--foreground)]/85'}`}>
                             {t(entry.labelKey)}
                           </span>
                           {entry.badge && (
@@ -333,7 +353,8 @@ export default function Navigation() {
                             </span>
                           )}
                         </Link>
-                      ))}
+                        );
+                      })}
                     </div>
                   </div>
                 </div>
@@ -398,9 +419,10 @@ export default function Navigation() {
                         <Link
                           key={entry.href}
                           href={localizedHref(entry.href)}
-                          className="flex items-center justify-between p-3 rounded-xl surface-panel"
+                          aria-current={isActivePath(entry.href) ? 'page' : undefined}
+                          className={`flex items-center justify-between p-3 rounded-xl surface-panel ${isActivePath(entry.href) ? CURRENT_ITEM : ''}`}
                         >
-                          <span className="type-ui-body font-medium">{t(entry.labelKey)}</span>
+                          <span className={`type-ui-body font-medium ${isActivePath(entry.href) ? CURRENT_LABEL : ''}`}>{t(entry.labelKey)}</span>
                           <span className="type-ui-meta text-[var(--muted-foreground)]">
                             {entry.badge}
                           </span>
@@ -416,7 +438,8 @@ export default function Navigation() {
                         <Link
                           key={entry.href}
                           href={localizedHref(entry.href)}
-                          className="px-2.5 py-3.5 rounded-xl surface-panel type-ui-meta font-medium truncate"
+                          aria-current={isActivePath(entry.href) ? 'page' : undefined}
+                          className={`px-2.5 py-3.5 rounded-xl surface-panel type-ui-meta font-medium truncate ${isActivePath(entry.href) ? `${CURRENT_ITEM} ${CURRENT_LABEL}` : ''}`}
                         >
                           {t(entry.labelKey)}
                         </Link>
@@ -431,7 +454,8 @@ export default function Navigation() {
                         <Link
                           key={entry.href}
                           href={localizedHref(entry.href)}
-                          className="px-2.5 py-3.5 rounded-xl surface-panel type-ui-meta font-medium truncate"
+                          aria-current={isActivePath(entry.href) ? 'page' : undefined}
+                          className={`px-2.5 py-3.5 rounded-xl surface-panel type-ui-meta font-medium truncate ${isActivePath(entry.href) ? `${CURRENT_ITEM} ${CURRENT_LABEL}` : ''}`}
                         >
                           {t(entry.labelKey)}
                         </Link>
