@@ -97,7 +97,7 @@ export default function PortfolioClient() {
     <div className="min-h-screen bg-background text-foreground">
       <Navigation />
 
-      <main className="pt-10 md:pt-36 pb-24 container mx-auto px-4 max-w-6xl space-y-12">
+      <main id="main-content" className="pt-10 md:pt-36 pb-24 container mx-auto px-4 max-w-6xl space-y-12">
         {/* Masthead */}
         <header className="max-w-3xl space-y-3">
           <p className="editorial-kicker">{t('portfolioPage.kicker')}</p>

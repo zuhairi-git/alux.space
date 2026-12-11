@@ -13,7 +13,7 @@ const AudioPageClient: React.FC<AudioPageClientProps> = ({ audio }) => {
   return (
     <div className="min-h-screen">
       <Navigation />
-      <main>
+      <main id="main-content">
         <AudioPage audio={audio} />
       </main>
     </div>

@@ -15,7 +15,21 @@
  * Options:
  *   --base <url>        site to capture            (default http://localhost:3000)
  *   --threshold <pct>   allowed change per page    (default 0.5)
- *   --only <text>       capture only routes whose name contains <text>
+ *   --only <text>       capture only pages whose id contains <text>
+ *                       (an id is route-locale.world, e.g. home-ar.hextech-dark)
+ *   --worlds <list>     worlds to capture, as comma-separated world-appearance
+ *                       pairs (hextech-dark,multiverse-light) or `all`
+ *                       (default original-light)
+ *   --locales <list>    languages for every route, comma-separated or `all`
+ *                       (default: each route's own list below)
+ *
+ * A world is chosen the way a returning visitor's is: the site's own
+ * localStorage keys are written before the page loads, so the pre-paint
+ * bootstrap (src/worlds/bootstrap.ts) applies it. Ambient motion is paused in
+ * every world so atmospheres hold still.
+ *
+ * The full matrix is large: --worlds all --locales all is 9 world-appearance
+ * pairs × 7 languages × 9 routes × 2 widths. Capture the slice a change touches.
  *
  * The comparison runs inside the headless browser, so there is nothing to
  * install beyond puppeteer, which is already a dev dependency. .snapshots/ is
@@ -25,19 +39,54 @@
 const fs = require('fs');
 const path = require('path');
 
+// `{locale}` is replaced by each language in `locales`, or in --locales.
 const ROUTES = [
-  { name: 'home-en', path: '/en/' },
-  { name: 'home-fi', path: '/fi/' },
-  { name: 'home-ar', path: '/ar/' },
-  { name: 'hub-en', path: '/en/portfolio/' },
-  { name: 'case-axiom-en', path: '/en/portfolio/axiom/' },
-  { name: 'case-workflow-ar', path: '/ar/portfolio/workflow/' },
-  { name: 'blog-en', path: '/en/blog/' },
-  { name: 'post-en', path: '/en/blog/sharpened-by-machine/' },
-  { name: 'post-ar', path: '/ar/blog/sharpened-by-machine/' },
-  { name: 'audio-en', path: '/en/audio/' },
-  { name: 'specimen', path: '/design/typography/' },
+  { name: 'home', path: '/{locale}/', locales: ['en', 'fi', 'ar'] },
+  { name: 'hub', path: '/{locale}/portfolio/', locales: ['en'] },
+  { name: 'case-axiom', path: '/{locale}/portfolio/axiom/', locales: ['en'] },
+  { name: 'case-workflow', path: '/{locale}/portfolio/workflow/', locales: ['ar'] },
+  { name: 'blog', path: '/{locale}/blog/', locales: ['en'] },
+  { name: 'post', path: '/{locale}/blog/sharpened-by-machine/', locales: ['en', 'ar'] },
+  { name: 'audio', path: '/{locale}/audio/', locales: ['en'] },
+  // The typography specimen keeps its state in the URL
+  // (src/app/design/typography/Specimen.tsx): one world in detail, which
+  // follows the world set below, and every world side by side.
+  { name: 'specimen', path: '/design/typography/?lang={locale}', locales: ['en'] },
+  { name: 'specimen-compare', path: '/design/typography/?view=compare&lang={locale}', locales: ['en', 'fi', 'ar'] },
 ];
+
+// The languages the site ships (src/i18n.ts).
+const LOCALES = ['en', 'fi', 'ar', 'sv', 'de', 'es', 'da'];
+
+// Every world in every appearance it is designed for (src/worlds/registry.ts).
+const WORLDS = [
+  'original-light',
+  'original-dark',
+  'nebula-dark',
+  'multiverse-light',
+  'multiverse-dark',
+  'hextech-light',
+  'hextech-dark',
+  'trisolaris-light',
+  'trisolaris-dark',
+];
+
+// The keys the site reads before first paint (STORAGE_KEYS in src/worlds/registry.ts).
+const STORAGE = { world: 'alux.world', appearance: 'alux.appearance', ambient: 'alux.ambient' };
+
+/** Parses a comma-separated option against the values it may take; `all` means every one. */
+function listOption(flag, allowed) {
+  const raw = arg(flag, '');
+  if (!raw) return null;
+  if (raw === 'all') return allowed;
+  const values = raw.split(',').map((v) => v.trim()).filter(Boolean);
+  const unknown = values.filter((v) => !allowed.includes(v));
+  if (unknown.length) {
+    console.error(`Unknown value for ${flag}: ${unknown.join(', ')}. Expected one of: ${allowed.join(', ')} (or all).`);
+    process.exit(2);
+  }
+  return values;
+}
 
 const VIEWPORTS = [
   { name: 'compact', width: 375, height: 812, isMobile: true, hasTouch: true, deviceScaleFactor: 1 },
@@ -63,20 +112,49 @@ const FREEZE_CSS = `
   nextjs-portal { display: none !important; }
 `;
 
-async function capture(browser, base, label, only) {
+/** Every page to capture: route × language × world. */
+function plan({ only, worlds, locales }) {
+  const pages = [];
+  for (const route of ROUTES) {
+    for (const locale of locales ?? route.locales) {
+      for (const worldKey of worlds) {
+        const id = `${route.name}-${locale}.${worldKey}`;
+        if (only && !id.includes(only)) continue;
+        pages.push({ id, path: route.path.replace('{locale}', locale), worldKey });
+      }
+    }
+  }
+  return pages;
+}
+
+async function capture(browser, base, label, options) {
   const dir = path.join(ROOT, label);
   fs.mkdirSync(dir, { recursive: true });
   const files = [];
 
-  for (const route of ROUTES) {
-    if (only && !route.name.includes(only)) continue;
+  for (const target of plan(options)) {
+    const [world, appearance] = target.worldKey.split('-');
     for (const vp of VIEWPORTS) {
       const page = await browser.newPage();
       await page.setViewport(vp);
       await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
-      const file = `${route.name}.${vp.name}.png`;
+      await page.evaluateOnNewDocument(
+        (keys, w, a) => {
+          try {
+            localStorage.setItem(keys.world, w);
+            localStorage.setItem(keys.appearance, a);
+            localStorage.setItem(keys.ambient, 'paused');
+          } catch {
+            // Storage blocked: the page falls back to its default world.
+          }
+        },
+        STORAGE,
+        world,
+        appearance
+      );
+      const file = `${target.id}.${vp.name}.png`;
       try {
-        await page.goto(base + route.path, { waitUntil: 'networkidle2', timeout: 90000 });
+        await page.goto(base + target.path, { waitUntil: 'networkidle2', timeout: 90000 });
         await page.addStyleTag({ content: FREEZE_CSS });
         await page.evaluate(() => document.fonts.ready);
         // Walk the page once so lazy images and in-view reveals have run.
@@ -179,12 +257,20 @@ async function diff(browser, fileA, fileB, fileOut) {
 async function main() {
   const mode = process.argv[2];
   if (mode !== 'baseline' && mode !== 'compare') {
-    console.log('Usage: node scripts/visual-snapshots.js <baseline|compare> [--base url] [--threshold pct] [--only text]');
+    console.log(
+      'Usage: node scripts/visual-snapshots.js <baseline|compare> [--base url] [--threshold pct] [--only text]' +
+        ' [--worlds list|all] [--locales list|all]'
+    );
     process.exit(2);
   }
   const base = arg('--base', 'http://localhost:3000').replace(/\/$/, '');
   const threshold = parseFloat(arg('--threshold', '0.5'));
-  const only = arg('--only', '');
+  const options = {
+    only: arg('--only', ''),
+    worlds: listOption('--worlds', WORLDS) ?? ['original-light'],
+    locales: listOption('--locales', LOCALES),
+  };
+  console.log(`${plan(options).length} pages × ${VIEWPORTS.length} widths (worlds: ${options.worlds.join(', ')})`);
 
   let puppeteer;
   try {
@@ -199,7 +285,7 @@ async function main() {
   try {
     if (mode === 'baseline') {
       console.log(`Capturing baseline from ${base}`);
-      const files = await capture(browser, base, 'baseline', only);
+      const files = await capture(browser, base, 'baseline', options);
       console.log(`\n${files.length} snapshots saved to .snapshots/baseline/`);
     } else {
       if (!fs.existsSync(path.join(ROOT, 'baseline'))) {
@@ -207,7 +293,7 @@ async function main() {
         process.exit(2);
       }
       console.log(`Capturing current state from ${base}`);
-      const files = await capture(browser, base, 'current', only);
+      const files = await capture(browser, base, 'current', options);
       fs.rmSync(path.join(ROOT, 'diff'), { recursive: true, force: true });
 
       console.log('\nChange per page (share of pixels):');

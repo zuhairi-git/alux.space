@@ -430,7 +430,7 @@ export default function AccessibilityClient() {
     <div className="min-h-screen transition-colors duration-300 bg-[var(--background)] text-[var(--foreground)]">
       <Navigation />
       <ChapterRail />
-      <main className="pt-10 md:pt-24 pb-16">
+      <main id="main-content" className="pt-10 md:pt-24 pb-16">
         <div className="max-w-6xl mx-auto px-6">
           <CaseStudyHero
             title={content.title}

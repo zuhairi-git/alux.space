@@ -78,7 +78,7 @@ export default function AxiomClient() {
       <ChapterRail />
       <Navigation />
 
-      <main className="pt-10 md:pt-36 pb-24 container mx-auto px-4 max-w-6xl">
+      <main id="main-content" className="pt-10 md:pt-36 pb-24 container mx-auto px-4 max-w-6xl">
         <CaseStudyHero
           title={copy.title}
           subtitle={copy.subtitle}

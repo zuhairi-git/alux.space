@@ -296,7 +296,7 @@ export default function MarketIntelligenceClient() {
                 <Navigation />
                 <ChapterRail />
 
-                <main className="pt-10 md:pt-24 pb-16 relative z-10">
+                <main id="main-content" className="pt-10 md:pt-24 pb-16 relative z-10">
                     <div className="max-w-6xl mx-auto px-6">
                         <CaseStudyHero
                             title={content.title}

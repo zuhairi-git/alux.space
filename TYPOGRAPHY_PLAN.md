@@ -1,6 +1,6 @@
 # ALUX Typography Plan — all worlds
 
-> **Status (11 Dec 2026):** plan only. Nothing in the code has changed. All eleven open decisions in §9 were accepted as recommended on 11 Dec 2026. Each numbered section ends with an approval line so it can be accepted, changed or rejected on its own.
+> **Status (11 Dec 2026):** Phase 0 is built and waiting for review, not committed: the specimen at `/design/typography` now covers every world and language and measures what it shows, and the snapshot script takes worlds and languages. It settled the ten open checks (Appendix A) and found nine problems the plan did not know about (§11), which bring two new decisions (D12, D13). No CSS, token or font has changed yet. The eleven decisions in §9 were accepted as recommended on 11 Dec 2026. Each numbered section ends with an approval line so it can be accepted, changed or rejected on its own.
 >
 > **Companion to** [REDESIGN_STRATEGY.md](REDESIGN_STRATEGY.md) §3 (the base type system) and [src/docs/WORLD_ENGINE.md](src/docs/WORLD_ENGINE.md) (how worlds work). Neither of those documents covers typography per world; this one does.
 
@@ -27,7 +27,7 @@ What accessibility means in numbers here (WCAG 2.2 AA unless stated):
 | Zoom | readable and usable at 200%, no horizontal scroll at 320 px wide |
 | User settings | browser font size and text-spacing overrides must keep working |
 
-**How the numbers in this plan were produced.** Contrast ratios are computed from the hex values in the world stylesheets with the WCAG formula. Font metrics (x-height, average letter width, fallback size-adjust) come from the metrics table that ships with the installed Next.js 15.3 (`node_modules/next/dist/server/capsize-font-metrics.json`) and from `next/font`'s own `calculateSizeAdjustValues`. Weights and subsets come from `next/font`'s `font-data.json`. Anything that could not be measured without rendering is marked **to verify** and is collected in Phase 0.
+**How the numbers in this plan were produced.** Contrast ratios are computed from the hex values in the world stylesheets with the WCAG formula. Font metrics (x-height, average letter width, fallback size-adjust) come from the metrics table that ships with the installed Next.js 15.3 (`node_modules/next/dist/server/capsize-font-metrics.json`) and from `next/font`'s own `calculateSizeAdjustValues`. Weights and subsets come from `next/font`'s `font-data.json`. Anything that could not be measured without rendering was marked **to verify** and collected for Phase 0; all of it is now settled, with the results in Appendix A and §11.
 
 ☐ Section 0 approved
 
@@ -112,7 +112,7 @@ Three facts from this table drive several decisions later:
 
 ### 1.5 Loading
 
-- **Preloaded on every page:** Plus Jakarta Sans and Inter (Latin). `scripts/inject-font-preloads.js` adds the preload links when a Windows build leaves them out. **To verify:** the local export in `out/` dated 7 Dec has no `<link rel="preload" as="font">` in `out/index.html` or `out/en/index.html`; that export also predates the world faces.
+- **Preloaded on every page:** Plus Jakarta Sans and Inter (Latin). `scripts/inject-font-preloads.js` adds the preload links when a Windows build leaves them out. Checked in a fresh export (Phase 0, V8): every page carries three font preloads, the two above and Roboto Flex, the 85 KB Android prototype face, which should not be on any page but the Android ones (§11, F6).
 - **On demand:** JetBrains Mono, IBM Plex Sans Arabic and all nine world faces (`preload: false`, `display: 'swap'`).
 - **World switch:** `prepareWorld` in `src/worlds/assets.ts` calls `document.fonts.load` for the destination's `fonts` list and its effect module, and the portal waits for them (4 s timeout; the world still opens if a font is late). Hover or focus on a world in the Explorer prefetches it (`prefetchWorld`, skipped on Save-Data).
 - **Returning visitor in a non-default world:** `src/worlds/bootstrap.ts` writes `data-world` before first paint, but nothing preloads that world's faces. They arrive through normal CSS font matching and swap in after first paint.
@@ -126,6 +126,8 @@ Three facts from this table drive several decisions later:
 - It covers 3 of the 7 locales (`src/i18n.ts` ships en, fi, ar, sv, de, es, da).
 - It does not print characters per line, which strategy §3.9 asked for, and its copy has a typo ("(52 ch)aracters (60 in Arabic)"; the token is 50ch).
 - `scripts/visual-snapshots.js` has no world, theme or locale dimension.
+
+Phase 0 closed all five gaps (§10, Phase 0).
 
 ☐ Section 1 approved as an accurate description of today
 
@@ -163,8 +165,8 @@ Text colours on Original's surfaces (`tokens.css` `.theme-light`, `.theme-dark`)
 | # | Tension | Decision | Mitigation |
 | :--- | :--- | :--- | :--- |
 | O1 | The primary button label is white at 14 px on `--btn-primary-bg`: indigo-500 in light (**4.47:1**) and emerald-600 in dark (**3.77:1**). Both are under 4.5. | Keep the white label and the brand hues. | Move the fill one step darker: indigo-600 (6.29:1) in light, emerald-700 (5.48:1) in dark. This is a colour change made for text (decision D8, accepted). |
-| O2 | `--text-subtle` in light is 2.41:1. The tokens file already calls it "decorative only". | Keep the token; it gives a real third tier of emphasis. | Rule: never for text that carries information. It has 5 uses outside the token and world files; audit those five. |
-| O3 | Display is set at line height 1.04 with −0.035em tracking. Finnish, Swedish, German and Danish capitals carry marks above the cap height (Ä Ö Å Ü), which can touch the line above when a heading wraps. | Keep the tight setting; it is the voice. | **To verify** on the specimen with a two-line Finnish display heading. If marks collide, raise the line height for those languages only (about 1.1), not for English. |
+| O2 | `--text-subtle` in light is 2.41:1. The tokens file already calls it "decorative only". | Keep the token; it gives a real third tier of emphasis. | Rule: never for text that carries information. Phase 0 (V10): no page uses it today; it appears only on the `/design` reference and in `tokens.ts`, so the rule guards future use. |
+| O3 | Display is set at line height 1.04 with −0.035em tracking. Finnish, Swedish, German and Danish capitals carry marks above the cap height (Ä Ö Å Ü), which can touch the line above when a heading wraps. | Keep the tight setting; it is the voice. | Measured (V1): the tallest accented capitals rise 76px at display (72px, line 74.9px), 1.1px into the line above; h1 and h2 clear by 1.8px and 3.8px. So raise display only, to about 1.1, in the languages with accented capitals (fi, sv, de, da, es), not in English. |
 | O4 | Links in running text differ from body text by colour only at 2.84:1 (light) and 1.75:1 (dark), under the 3:1 needed for colour alone. | Keep the link colours. | The underline is the cue, and `.alux-prose a` already has one (`typography.css`). Make "underlined in running text" a rule in every world (§7.3). |
 | O5 | There is no global `:focus-visible` style for Original or Nebula; `globals.css` has none, and the other three worlds define their own. Focus depends on the browser default and per-component classes. | Original should have a designed ring like the others. | Add a base ring in the primary colour (2 px, 2 px offset): 5.97:1 light, 10.25:1 dark (decision D10). |
 
@@ -255,7 +257,7 @@ A printed comic: loud hand-lettered caps for titles, a round friendly sans for r
 | h4 | 600 | 700, in Rubik | |
 | lead | 400 | 500 | a little more ink on the halftone page |
 | kicker | mono 500, +0.12em | Space Mono 700, +0.06em | set in a yellow caption box, rotated −1.2° |
-| primary buttons | text face, 14 px | Bangers at 1.12em (**15.7 px**), +0.06em | from the button rule in §5 of the stylesheet |
+| primary buttons | text face, 14 px | Bangers at 1.12em of the surrounding text, +0.06em | measured: 17.9px in body text, 15.7px in 14px interface text, the same at every button size (§11, F5) |
 
 Sizes are larger than base because Bangers is condensed (average letter 0.367em against 0.468em for Plus Jakarta Sans), so it needs more size to carry the same weight on the page. Tracking is positive for the same reason; the stylesheet also re-asserts it on bare `h1`/`h2` so `tracking-tight` utilities do not jam the letters. Everything from body down is the base scale in Rubik.
 
@@ -275,10 +277,10 @@ Every text pair passes, including the faintest tier. Multiverse's issues are abo
 | # | Tension | Decision | Mitigation |
 | :--- | :--- | :--- | :--- |
 | M1 | Bangers is all capitals with one weight. Long passages in capitals are slower to read, and it has no lowercase to fall back on. | **Keep Bangers.** It is the world. | Hold it to lettering: display, h1, h2 only, never under 30 px as a heading. This is already how the stylesheet works (h3–h6 go to Rubik 700). Make it a written rule, and keep headings in this world short (a display line of about 40 characters). Because the capitals are in the font and not from `text-transform`, screen readers and copy-paste get normal sentence case; keep it that way. |
-| M2 | Primary buttons use Bangers at 15.7 px. Strategy §3.2 says a display face is not used under 18 px. | Keep Bangers on primary buttons; the inked "POW" button is a signature. | Bangers capitals at 15.7 px are 11.3 px tall, taller than Inter capitals at 14 px (10.2 px), so size is adequate. Raise the label to a 16 px minimum, keep +0.06em, and keep every other control (secondary buttons, inputs, tabs, menus) in Rubik. Decided in D4: Bangers stays. |
+| M2 | Primary buttons use Bangers at 1.12em of the text around them: 15.7px in 14px interface text, 17.9px in body text (Phase 0). Strategy §3.2 says a display face is not used under 18 px. | Keep Bangers on primary buttons; the inked "POW" button is a signature. | Bangers capitals at 15.7 px are 11.3 px tall, taller than Inter capitals at 14 px (10.2 px), so size is adequate. Raise the label to a 16 px minimum, keep +0.06em, and keep every other control (secondary buttons, inputs, tabs, menus) in Rubik. Decided in D4: Bangers stays. |
 | M3 | Bangers has only 400. A heading that also carries a weight utility gets a smeared fake bold from the browser. 32 `h1`/`h2`/`<Heading>` elements in `.tsx` files carry a weight class today (14 of them in `src/components/portfolio`). | Keep one weight. | Add `font-synthesis: none` to lettering-sized headings in this world, so a stray `font-bold` does nothing instead of smearing. Arabic already has this globally. |
 | M4 | Lettering has a hard 3 px print shadow. Offset shadows reduce legibility at small sizes. | Keep the print shadow. | Already mitigated in the stylesheet: only h1/h2/display, a 1.5 px page-coloured gap between letter and shadow, none on kickers or small headings, all removed under `prefers-contrast: more`. One addition: express the offset in em (about 0.06em) so it stays in proportion at the 30 px end of h2. |
-| M5 | Display line height is 1.0. Capitals with marks (Ä Ö Å Ü Ñ) rise above the cap height. | Keep 1.0 for English. | **To verify** with wrapped Finnish, Swedish and German headings. If marks touch the line above, use about 1.1 for those languages. |
+| M5 | Display line height is 1.0. Capitals with marks (Ä Ö Å Ü Ñ) rise above the cap height. | Keep 1.0 for English. | Measured (V1): Bangers's accented capitals rise 1.125em, so they reach 11.2px into the line above at display (90px), 4.4px at h1 and 2.2px at h2. Use about 1.15 for display, h1 and h2 in the languages with accented capitals. |
 | M6 | Space Mono exists in 400 and 700 only. `type-ui-data` asks for 500 and gets 400; 600 gets 700. | Keep Space Mono for captions and data. | Set the mono weights explicitly for this world (ui-data 400, kicker and keyboard hints 700) so the result is designed rather than a fallback. Add Space Mono 400 to the registry's `fonts` so code and data do not swap in late. |
 | M7 | In light, prose links are underlined in caption yellow (`text-decoration-color: var(--mv-caption-bg)`): **1.32:1** against the cream page, 1.44:1 on a white panel. The underline is effectively invisible, and it is the non-colour cue. (In dark the same yellow is 14.30:1.) | Keep the marker-pen idea. | In light, make it a real highlighter: a yellow band behind the lower part of the word plus an ink underline (17.30:1). Dark stays as it is. |
 | M8 | Halftone dots, bursts and speed lines behind the page. | Keep. | Already handled: the atmosphere is masked to 20% behind the content column, panels are flat, the footer halftone sits above the text (`multiverse.css` §8–9). No change. |
@@ -286,8 +288,8 @@ Every text pair passes, including the faintest tier. Multiverse's issues are abo
 ### 4.4 Multilingual
 
 - **Coverage:** Bangers, Rubik and Space Mono have Latin and Latin-extended. Rubik also has Arabic. Bangers and Space Mono do not, so in Arabic the stylesheet swaps display to Lalezar and the kicker to Rubik.
-- **To verify:** that Bangers draws ß, Å, Ø, Æ, Ñ, ¿ and ¡. If one is missing the browser silently takes that letter from Rubik, which looks like a wrong letter in the middle of a title.
-- **Arabic pairing:** Lalezar (display, h1, h2) is a heavy poster face and a good match for Bangers in spirit. It has one weight, so the same single-weight rule as M3 applies; Arabic already has `font-synthesis: none`. Line heights are opened to 1.3 / 1.35 / 1.4 and tracking is zeroed in the `:lang(ar)` block. Lalezar's own vertical metrics are large (ascent plus descent about 1.57em), so **to verify**: a two-line Arabic display heading at line height 1.3. Rubik carries Arabic body and kickers at the Arabic base sizes (body 17 px, line 1.75).
+- **Checked (V2):** Bangers draws every letter the seven languages need, including ß, Å, Ø, Æ, Ñ, ¿, ¡, š and ž. The only character no face on the site draws is the arrow → (§11, F9).
+- **Arabic pairing:** Lalezar (display, h1, h2) is a heavy poster face and a good match for Bangers in spirit. It has one weight, so the same single-weight rule as M3 applies; Arabic already has `font-synthesis: none`. Line heights are opened to 1.3 / 1.35 / 1.4 and tracking is zeroed in the `:lang(ar)` block. Lalezar's own vertical metrics are large (ascent plus descent about 1.57em). Measured (V3) at line height 1.3: the tallest marks clear the line above by 0.49em; a deep descender directly above a tall mark overlaps by 5px at 90px, 8px with the print shadow, which is rare enough to leave. Rubik carries Arabic body and kickers at the Arabic base sizes (body 17 px, line 1.75).
 - **Latin inside Arabic headings** is drawn by Lalezar's own Latin letters (decision D6).
 - **Long compounds:** Bangers is narrow, which helps, but display is also larger. Estimated capacity of one line at 375 px: about 18 characters at display, 22 at h1, 27 at h2 (see §7.5).
 
@@ -326,7 +328,7 @@ Engraved brass and arcane engineering: chamfered, technical capitals for titles 
 | reading | 17 → 19, 1.7 | **18 → 20**, 1.75 | |
 | body | 16, 1.6 | **17**, 1.65 | |
 | kicker | +0.12em, 500 | **+0.22em**, 600, Oxanium | between engraved rules |
-| buttons | text face, 14 px | Oxanium 600, uppercase, +0.1em, **0.8em = 11.2 px** | 12.8 px on large buttons |
+| buttons | text face, 14 px | Oxanium 600, uppercase, +0.1em, 0.8em of the surrounding text | measured: 13.6px in 17px body text, 11.2px in 14px interface text, the same at every button size (§11, F5) |
 | tabs / badges | text face | Oxanium, +0.1em / +0.08em | not uppercase |
 
 The larger body, lead and reading sizes are an accessibility mitigation that is already in place: Titillium Web is narrow (average letter 0.421em against Inter's 0.478em) with a lower x-height (0.500 against 0.546), so it reads about 8% smaller than Inter at the same pixel size. The world compensates at 16 px and up, but **not** below: body-sm (14), caption (13), micro (12) and the whole interface scale are unchanged.
@@ -350,12 +352,12 @@ Hextech has the most real conflicts of the five worlds.
 | :--- | :--- | :--- | :--- |
 | H1 | In light, the kicker is brass `#a8792a` at 12 px: **3.29:1** on the page and under 3 on deeper surfaces. It fails. | Keep the brass kicker between its engraved rule. | Set the kicker **text** in the dark brass the world already owns, `--hx-secondary-label` `#6b4a14` (6.83:1 on the page, 7.51 on surface-1, 6.08 on surface-2, 5.75 on section-alt-2), and keep the decorative rule beside it in bright gold. The rule currently takes `currentColor`, so give it `--hx-gold` explicitly. Dark is fine as it is (11.38:1). |
 | H2 | The kicker is uppercase with +0.22em tracking. Very wide tracking turns a long string into separate letters. | Keep 0.22em; it is what makes it read as engraving. | Hold kickers to one line and about 24 characters (the one-line rule is already in strategy §3.5). Finnish and German kicker copy gets checked for length. Under `prefers-contrast: more`, cap tracking at the base 0.12em. |
-| H3 | Buttons are Oxanium uppercase at `0.8em`, which is **11.2 px** on small and medium buttons. That is under the site's own 12 px floor (`tokens.css` §3). | Keep the uppercase engraved capsule. | Raise the label to 12.25 px (0.875em) on small/medium and 14 px on large, and trim tracking from 0.1em to 0.08em so buttons stay nearly the same width. Never compute a size from `em` without a floor: `max(0.75rem, 0.875em)`. Decision D2. |
+| H3 | Buttons are Oxanium uppercase at `0.8em` of the text around them (Phase 0 corrected the plan here): 13.6px in 17px body text, but 11.2px in 14px interface text and 12px in Arabic interface text, under both floors. Every button size renders the same. | Keep the uppercase engraved capsule. | Size the label from the button's own size token instead of the text around it (§11, F5): 12.25px on small and medium, 14px on large, tracking trimmed from 0.1em to 0.08em, and never under the floor. Decision D2. |
 | H4 | Titillium Web has no 500. `type-micro` and `type-ui-label` ask for 500 and silently get 400, so labels lose their emphasis in this world. 800 falls to 700. | Keep Titillium Web. | Give this world a weight map: micro and ui-label at 600. Titillium's 600 is a moderate semibold and reads well at 12–13 px. |
 | H5 | Small text in Titillium reads about 8% smaller than in Inter (x-height 6.0 px at 12 px, against 6.55 px). To match Inter's 12 px it would need 13.1 px. | Keep Titillium for all text. | Step the small roles up one pixel in this world, the same move the Arabic tokens already make: body-sm 15, caption 14, micro 13, ui-body 15, ui-label 14, ui-meta 13. Costs a little density in dense UI. Decision D3. |
 | H6 | In light, `--accent-text` `#8a5d0e` is 4.35:1 on surface-2 and 4.12:1 on section-alt-2. | Keep brass as the accent. | Darken the accent until it passes on the deepest surface it is used on, or restrict accent text to the page and surface-1 (4.89 and 5.38). |
 | H7 | `--text-subtle` fails in light (2.86–3.73) and dips to 4.33 on dark surface-2. | Keep as a decorative tier. | Same rule as O2. |
-| H8 | The primary button has an arc-blue core glowing along its lower edge, under the label. At full strength the glow would bring the label to about 3:1. The glow is centred below the button, so the label mostly sits above it. | Keep the charged core. | **To verify** by sampling the pixels behind the label at rest and on hover. If the baseline dips under 4.5:1, lower the ellipse or cap its strength behind the text. |
+| H8 | The primary button has an arc-blue core glowing along its lower edge, under the label. At full strength the glow would bring the label to about 3:1. The glow is centred below the button, so the label mostly sits above it. | Keep the charged core. | Checked (V4) from the gradients in `hextech.css`: at rest the glow does not reach the label; on hover the lowest contrast under the label is about 4.6:1 in light (at the label's bottom edge) and 7.3:1 in dark. Passes; no change. |
 | H9 | Dark h1 has a soft gold glow (`text-shadow: 0 0 36px`). | Keep. | It is a wide, faint halo and does not blur the letter edges. Remove it under `prefers-contrast: more`, which is not done today. |
 
 ### 5.4 Multilingual
@@ -419,8 +421,8 @@ Body, small text and the interface scale are the base scale in Inter, so everyth
 
 | # | Tension | Decision | Mitigation |
 | :--- | :--- | :--- | :--- |
-| T1 | Display at −0.055em and h1 at −0.045em. Tight tracking is the "calculated" voice, but pairs such as rn, ri and fi can close up and read as other letters. | Keep it on display and h1, where letters are 32 px and larger. | The tokens already relax it step by step (h2 −0.035, h3 −0.02, h4 −0.01). **To verify** h2 at its 24 px end; if pairs touch, relax h2 to about −0.025em. Never apply these values under 20 px. |
-| T2 | Display line height 1.02 with multi-line headings and Nordic capitals. | Keep for English. | Same check and same per-language fix as O3 and M5. |
+| T1 | Display at −0.055em and h1 at −0.045em. Tight tracking is the "calculated" voice, but pairs such as rn, ri and fi can close up and read as other letters. | Keep it on display and h1, where letters are 32 px and larger. | The tokens already relax it step by step (h2 −0.035, h3 −0.02, h4 −0.01). Measured (V5) at the phone sizes: rn, rm and ri keep 1.25px of white space at h2 and 1.75px at display; cl 1.5px. Only vv touches (0px at h2, −0.25px at display), as it does in Original. No change; vv is rare in the site's languages. Never apply these values under 20 px. |
+| T2 | Display line height 1.02 with multi-line headings and Nordic capitals. | Keep for English. | Measured (V1): Space Grotesk's accents clear the line above by 5.4px at display, 4.9px at h1 and 6.8px at h2. No change needed in any language. |
 | T3 | Kicker in mono capitals at +0.18em. | Keep. | One line, about 28 characters. Contrast is fine in both appearances (13.21 and 5.77; 5.17 on the deepest light surface). The pulsing dot already stops under reduced motion (`trisolaris.css`). |
 | T4 | Secondary buttons use `--muted-foreground` for the label. | Keep the quiet secondary. | Passes: 9.59 dark, 5.74 light. No change. |
 | T5 | Text sits on blurred glass with a live three-body simulation moving behind it. | Keep the glass. | Contrast on the composited card is fine (8.87 for muted text). The atmosphere is already removed under `prefers-contrast: more`. Add: under the same query, make cards a solid `--surface-1`. |
@@ -450,7 +452,7 @@ These are the shared floor. A world may go further; it may not go under.
 
 ### 7.1 Sizes
 
-- **12 px is the floor for Latin, 13 px for Arabic**, including text sized in `em` inside a component. Any world rule that scales type must carry a floor (`max(0.75rem, …)`). Known breaches today: Hextech buttons at 11.2 px (`hextech.css`), and the Explorer preview's `.wp-kicker` at 0.6875rem = 11 px (`src/design-system/worlds/explorer.css`).
+- **12 px is the floor for Latin, 13 px for Arabic**, including text sized in `em` inside a component. Any world rule that scales type must carry a floor (`max(0.75rem, …)`). Known breaches today: Hextech buttons in 14px interface text (11.2px) and in Arabic interface text (12px, under the 13px Arabic floor) (`hextech.css`, §11 F5), and the Explorer preview's `.wp-kicker` at 0.6875rem = 11 px (`src/design-system/worlds/explorer.css`).
 - **Running text is always in a text face:** Inter, Rubik, Titillium Web or IBM Plex Sans Arabic. A display face never sets more than two lines.
 - **Display faces have their own floors:** Bangers 30 px as a heading and 16 px on a button; Oxanium 12 px (capitals only below 16 px); Space Grotesk 18 px; Lalezar 24 px; Reem Kufi 14 px.
 - **Body is at least 16 px** in every world (17 px in Hextech and in Arabic).
@@ -487,6 +489,19 @@ Estimated characters that fit on one line at a 375 px window (343 px text column
 | Trisolaris | about 19 | about 24 | about 31 |
 
 Words the site will meet: *Saavutettavuusarviointi* (23), *käyttöliittymäsuunnittelu* (25), *Barrierefreiheitsprüfung* (24), *Benutzeroberflächengestaltung* (29), *tillgänglighetsgranskning* (25). So a single compound can be wider than the screen at display size in every world, and at h1 in most.
+
+Measured in Phase 0 with the site's own longest words, at a 375px window:
+
+| Language | Longest word | Fits at | Runs out of the column |
+| :--- | :--- | :--- | :--- |
+| fi | *Mobiilikäyttöliittymämallien* (28) | h2 (all but Multiverse) | display and h1 in every world; h2 in Multiverse |
+| da | *Brugergrænsefladearkitektur* (27) | h2 (all but Multiverse) | display and h1 in every world; h2 in Multiverse (+30px) |
+| sv | *gränssnittsspecifikationer* (26) | h2 | display and h1 in every world |
+| de | *Markteinführungsstrategie* (25) | h2 (all but Multiverse) | display and h1 in every world; h2 in Multiverse (+1px) |
+| es | *multidisciplinares* (18) | display | Multiverse display (+1px) |
+| en, ar | *indistinguishable* (17); Arabic words are short | display | nowhere |
+
+These words sit in body copy today, so the table is about capacity. One real heading already overflows: the Finnish Home hero title (§11, F1).
 
 Today (`typography.css`): Finnish paragraphs and list items hyphenate automatically; Finnish h1–h3 are `hyphens: manual`; German, Swedish, Danish and Spanish have no rule at all; and there is no `overflow-wrap` safety net on headings.
 
@@ -533,11 +548,11 @@ Tabular, lining numerals on anything that updates or lines up, in every world (t
 | Preloaded faces | Plus Jakarta Sans and Inter, Latin (`layout.tsx`) | No change. No world face is ever preloaded for a visitor who is not in that world. |
 | World switch | Waits for the registry's `fonts`, 4 s timeout (`assets.ts`) | Keep. Complete the lists so nothing a world needs at first view arrives late: Space Mono 400 (Multiverse), Titillium Web 700 if it stays in use (Hextech), IBM Plex Mono 400 (Trisolaris). |
 | Fonts a locale does not use | Latin-only faces load in Arabic too (Bangers, Space Mono, Oxanium, Titillium Web) | Let a registry entry exclude a language, so Arabic downloads only what its stacks reference. |
-| Fallback metrics | Base stacks name their metric-matched fallbacks. World stacks do not (only Trisolaris names `'Inter Fallback'`), so text re-wraps when a world face arrives: worst for Bangers (its fallback is about 30% wider) and Titillium Web (Inter, its fallback, is 13.5% wider). | Put each face's generated fallback directly after it in the world stacks: Bangers 82.32%, Rubik 104.98%, Space Mono 137.28%, Lalezar 93.32%, Oxanium 103.86%, Titillium Web 94.44%, Reem Kufi 96.90%, Space Grotesk 109.69%, IBM Plex Mono 134.59%. **To verify** in a fresh build that these fallback faces are emitted under those names. Note they are tuned on Latin widths, so Arabic fallback stays approximate. |
+| Fallback metrics | Base stacks name their metric-matched fallbacks. World stacks do not (only Trisolaris names `'Inter Fallback'`), so text re-wraps when a world face arrives: worst for Bangers (its fallback is about 30% wider) and Titillium Web (Inter, its fallback, is 13.5% wider). | Put each face's generated fallback directly after it in the world stacks: Bangers 82.32%, Rubik 104.98%, Space Mono 137.28%, Lalezar 93.32%, Oxanium 103.86%, Titillium Web 94.44%, Reem Kufi 96.90%, Space Grotesk 109.69%, IBM Plex Mono 134.59%. Checked (V7): a fresh build emits all nine under those names. Note they are tuned on Latin widths, so Arabic fallback stays approximate. |
 | Returning visitor in a stored world | `bootstrap.ts` sets the world before paint; its fonts are not preloaded, so the first paint uses fallbacks and then swaps | With metric fallbacks in place the swap stops moving layout. Going further (injecting preload links for the stored world from a build-time list) is decision D11. |
-| Sizes | The export in `out/` predates the world faces, so their file sizes are not measured | Measure in Phase 0 and record per world. |
+| Sizes | Measured in a fresh export (V9). What `prepareWorld` downloads before a world opens: Multiverse 60.6 KB in 3 files (121.7 KB, 5 files, in Arabic); Hextech 36.0 KB in 3 (48.0 KB, 4, in Arabic); Trisolaris 31.6 KB in 2 either way. In Arabic, Multiverse still fetches Bangers and Space Mono 700 (26 KB) and Hextech Oxanium and Titillium Web (36 KB), none of which its Arabic stacks use. | Keep the budget below; let a registry entry exclude a language (Phase 4). |
 
-Budget proposal: entering a world costs at most three font files in a Latin locale, and in Arabic only the files its Arabic stacks use. Today, counting the registry lists: Multiverse 3 (5 in Arabic), Hextech 3 (4 in Arabic), Trisolaris 2. File sizes are not yet measured (V9).
+Budget proposal: entering a world costs at most three font files in a Latin locale, and in Arabic only the files its Arabic stacks use. Today (V9): Multiverse 3 files, 60.6 KB (5 files, 121.7 KB, in Arabic); Hextech 3, 36.0 KB (4, 48.0 KB); Trisolaris 2, 31.6 KB. Every page also preloads Roboto Flex today, 85 KB that only the Android prototypes use (§11, F6).
 
 ☐ Section 8 approved
 
@@ -545,7 +560,7 @@ Budget proposal: entering a world costs at most three font files in a Latin loca
 
 ## 9. Open decisions
 
-Decided on 11 Dec 2026: all eleven recommendations were accepted as written. The table is now the record of what was agreed.
+Decided on 11 Dec 2026: all eleven recommendations were accepted as written. The table is now the record of what was agreed. Phase 0 raised two more, D12 and D13, in §11.2.
 
 | # | Decision | Decided (as recommended) |
 | :--- | :--- | :--- |
@@ -581,26 +596,31 @@ Make the conflicts in this plan visible before changing anything.
 
 Files: `src/app/design/typography/page.tsx`, `scripts/visual-snapshots.js`, this document.
 
+**Built 11 Dec 2026, waiting for review.** The specimen became fifteen files in `src/app/design/typography/`, none over 400 lines: `page.tsx` picks the stress strings from the site's copy at build time (`copy.ts`); `Specimen.tsx` holds the view, world, appearance and language, all kept in the URL; `Detail.tsx` shows one world in depth; `Compare.tsx` and `compare-measure.ts` show all nine world and appearance pairs with a table of checks; `Stress.tsx` and `StressControls.tsx` hold the stress tests; `measure-colour.ts`, `measure-faces.ts` and `measure-text.ts` (behind `measure.ts`) do the measuring: contrast against the surfaces under the text, faces and weights from `document.fonts`, letter coverage, ink extents and gaps on a canvas, characters per line; `samples.ts`, `prose-samples.ts` and `shared.tsx` hold copy and shared parts. `scripts/visual-snapshots.js` takes `--worlds` and `--locales` and sets the world the way a returning visitor's is set. Checked in a production export: lint and types pass, every world and language renders and measures. Not done: no snapshot baseline was saved for the full matrix; it is large (567 pages at two widths) and belongs to the change being checked. Only Chrome was used; Firefox and Safari draw canvas text slightly differently, so their figures can differ by a pixel or so.
+
 ### Phase 1 — Shared safety net (§7)
 
 - Heading `overflow-wrap`; hyphenation for German, Swedish and Danish; `font-synthesis` rules; underline rule for links in running text; `prefers-contrast` additions.
 - Base focus ring for Original and Nebula (D10).
 - The 11 px preview kicker.
+- Added by Phase 0: scope type tokens and component rules to their own world, so previews stop inheriting the page's world (F2, which also settles F4); the Arabic zero-tracking rule by direction rather than by ancestor (F3); a soft hyphen in the Finnish hero title, a live overflow (F1, by D5).
 
-Files: `src/design-system/typography.css`, `src/app/globals.css` (focus ring only), `src/design-system/worlds/engine.css`, `src/design-system/worlds/explorer.css`.
+Files: `src/design-system/typography.css`, `src/app/globals.css` (focus ring only), `src/design-system/worlds/engine.css`, `src/design-system/worlds/explorer.css`; for F2, `src/design-system/tokens.css` and the selectors in the three world stylesheets; for F1, `src/locales/fi/home.ts` or `src/data/homeCopy.ts`, wherever the Finnish hero title lives.
 
 ### Phase 2 — Contrast and size fixes, per world (§2.3 – §6.3)
 
 - **Hextech:** kicker colour in light (H1), button size (H3, D2), weight map (H4), small-size step (H5, D3), accent on deep surfaces (H6), glow under high contrast (H9).
 - **Multiverse:** light link underline (M7), button minimum (M2, D4), mono weights (M6), shadow offset in em (M4).
 - **Original and Nebula:** button fills (O1, D8; N1).
-- **Trisolaris:** solid cards under high contrast (T5), mono synthesis (T7), h2 tracking only if Phase 0 shows a problem (T1).
+- **Trisolaris:** solid cards under high contrast (T5), mono synthesis (T7). Phase 0 showed no h2 tracking problem (T1), so that item is dropped.
+- **Multiverse and Hextech buttons:** size labels from the button's own size token (F5). **Multiverse ui-title:** per D12 (F7).
 
 Files: `src/design-system/worlds/hextech.css`, `multiverse.css`, `trisolaris.css`; `src/design-system/tokens.css` (`.theme-light`, `.theme-dark`, `.theme-colorful` button tokens only).
 
 ### Phase 3 — Multilingual and Arabic (§2.4 – §6.4, §7.5)
 
-- Per-language line height for wrapped display headings, if Phase 0 shows collisions.
+- Per-language line height for wrapped headings, which Phase 0 showed is needed: Original display about 1.1, Multiverse display, h1 and h2 about 1.15, in fi, sv, de, da and es (V1). Hextech, Trisolaris and Arabic need none.
+- The Home eyebrow kicker on phones, per D13 (F8).
 - Hextech Arabic kicker size (D9); Arabic floors in world button rules.
 - Soft hyphens in the long display and h1 strings (D5).
 - Real italics (D7).
@@ -612,6 +632,8 @@ Files: the three world stylesheets' `:lang(ar)` blocks, `src/design-system/typog
 - Metric-matched fallbacks in every world stack.
 - Complete the registry font lists; let an entry exclude a language.
 - Record per-world font cost against the budget.
+- Preload only the faces a page uses, so Roboto Flex stops loading on every page (F6).
+- Arrows that carry meaning in case-study text: set them with the icon set; elsewhere the system arrow stays (F9, low priority).
 
 Files: the three world stylesheets (font stacks), `src/worlds/registry.ts`, `src/worlds/types.ts`, `src/worlds/assets.ts`. Only if D11 is reopened after measuring: `src/worlds/bootstrap.ts` and `scripts/inject-font-preloads.js`.
 
@@ -628,20 +650,53 @@ Files: `src/docs/WORLD_ENGINE.md`, `src/design-system/CONVENTIONS.md`, `eslint-r
 
 ---
 
-## Appendix A — Items to verify in Phase 0
+## 11. Phase 0 results
 
-| # | What | Where it matters |
+Phase 0 measured the plan against the running site. Beyond the ten checks in Appendix A it found nine problems; each is listed with how it was found, and the phase that fixes it. Two of them need your call (D12, D13).
+
+### 11.1 Findings
+
+| # | What Phase 0 found | Evidence | Fix, and where |
+| :--- | :--- | :--- | :--- |
+| **F1** | The Finnish Home hero title runs out of the phone column in every world: *tekoälyjärjestelmät* is wider than 343px at display size. | Specimen, all nine previews: +3px (Trisolaris) to +42px (Multiverse). Confirmed on `/fi/` at 375px in Original: 350px in a 343px column. | A soft hyphen in the string (D5). Moved into Phase 1 because it is live. |
+| **F2** | A scoped preview (the World Explorer, the specimen) inherits the page's world. With the site in Multiverse, every other world's preview gets Multiverse's yellow kicker box and print shadow, and Original and Nebula previews even get Bangers headings, because those two worlds never redeclare the type tokens and a page world's component rules match from the root. | Specimen in Multiverse: computed styles of all nine previews. | Phase 1: reset the base type tokens on every world scope (`[data-world]` beside `:root` in `tokens.css`), and keep a world's component rules out of other worlds' scopes (a lower boundary on the world selectors, for example CSS `@scope`; check Firefox support before relying on it). |
+| **F3** | Arabic text inside a left-to-right page keeps Latin tracking: the rule that sets Arabic letter-spacing to 0 excludes anything inside `[dir='ltr']`, and the page root of an English page is that. Arabic pages are not affected. | Specimen in Arabic: Hextech buttons keep 0.1em. | Phase 1: select by direction (`:dir(rtl)`) instead of by ancestor, in `typography.css`. |
+| **F4** | In a scoped preview, a few Arabic line heights take the world's Latin values: Hextech body 1.65 (1.75 on the page), lead 1.55 (1.7), reading 1.75 (1.85); Trisolaris reading 1.8 (1.85). On the page root the Arabic values win; on a scope the two rules tie and the world wins by order. | Specimen in Arabic, Hextech and Trisolaris. | Settled by F2's fix if the Arabic base block is also declared for `[data-world]:lang(ar)`; otherwise state the values in each world's `:lang(ar)` block. |
+| **F5** | Multiverse and Hextech size button labels in `em` of the text around the button, not of the button: Hextech 13.6px in body text but 11.2px in 14px interface text; Multiverse 17.9px or 15.7px. Small, medium and large buttons render the same size. | Specimen, buttons in two contexts. Corrects H3 and M2, which assumed 14px. | Phase 2: size labels from the button's own size token (`--btn-font-size-*`), keeping D2 (Hextech never under 12px, 13px in Arabic) and D4 (Multiverse at least 16px). |
+| **F6** | Roboto Flex, the Android prototypes' face (85 KB, the largest font file), is preloaded on every page. `scripts/inject-font-preloads.js` adds every preloadable font to every page of a Windows build. | Fresh export: three preload links on `/`, `/en/`, `/fi/`, `/ar/`. | Phase 4: preload only the faces a page's own CSS uses. Until then the first visit to any page downloads 85 KB it does not need, if the site is deployed from a Windows build. |
+| **F7** | Multiverse sets `type-ui-title` (20px panel titles) in Bangers at weight 600, which Bangers does not have, so the browser draws a fake bold; on an `h2` it also gets the lettering shadow. In Arabic it renders Lalezar at 400. | Specimen, weight check. | Phase 2, per D12. |
+| **F8** | The Home eyebrow kicker wraps on phones in every language and world: two lines, three in Finnish. The plan holds kickers to one line. | Specimen, real copy at 375px; visible on `/fi/`. | Phase 3, per D13. |
+| **F9** | No web face on the site draws the arrow →: Google's latin subset stops short of it. It always comes from a system font. It appears in case-study text and labels (Game Strategy, Healthcare Prioritization, Intelligence by Design, Prompt as UX). | Specimen, letter coverage of all thirteen faces. | Phase 4, low priority: where an arrow carries meaning in a case study, set it with the icon set; elsewhere the system arrow stays. |
+
+Also measured, and in order: no world face lacks a letter its languages need; the measure holds at 65–66 characters per line in every text face (English sample); and the contrast table in the specimen reproduces the plan's numbers (the Hextech light kicker at 3.28:1 and accent at 4.34:1, Original's primary buttons at 4.46:1 and 3.76:1, Nebula's gradient at 3.52:1).
+
+### 11.2 New decisions
+
+| # | Decision | Recommendation |
 | :--- | :--- | :--- |
-| V1 | Wrapped display headings with Ä Ö Å Ü Ñ at line heights 1.0, 1.02 and 1.04 | O3, M5, T2 |
-| V2 | Bangers draws ß, Å, Ø, Æ, Ñ, ¿, ¡ | §4.4 |
-| V3 | Two-line Arabic display in Lalezar (1.3), Reem Kufi (1.35) and Plex Arabic (1.2 and 1.3) | §4.4, §5.4, §6.4 |
-| V4 | Pixels behind the Hextech primary button label, at rest and on hover | H8 |
-| V5 | Space Grotesk pairs rn, ri, fi at h2, 24 px, −0.035em | T1 |
-| V6 | Characters per line of `measure-reading` in Rubik and Titillium Web (the 52ch value was tuned for Inter) | §1.3 |
-| V7 | The generated `'<Family> Fallback'` faces exist in a fresh build for all nine world faces | §8 |
-| V8 | Font preload links are present in a fresh export | §1.5 |
-| V9 | File size of each world face | §8 |
-| V10 | The five uses of `--text-subtle` carry no information | O2 |
+| **D12** | Multiverse `type-ui-title` (F7): Bangers, or the text face? | Rubik 700, as Multiverse already does for h3 and h4. Bangers is lettering; at 20px in product panels it would need a fake bold or lose its shadow anyway. |
+| **D13** | The Home eyebrow kicker on phones (F8): it breaks the one-line rule in every language. | Let this one kicker wrap to two balanced lines on phones: it is the page's identity line, not a section label. Shorten the Finnish string so it fits in two. The alternative is a shorter eyebrow on phones (the three disciplines without the name). |
+
+☐ Section 11 approved, D12 and D13 decided
+
+---
+
+## Appendix A — Items verified in Phase 0
+
+All ten settled on 11 Dec 2026, in the specimen against a production export unless the row says otherwise.
+
+| # | What | Where it matters | Result |
+| :--- | :--- | :--- | :--- |
+| V1 | Wrapped display headings with Ä Ö Å Ü Ñ at line heights 1.0, 1.02 and 1.04 | O3, M5, T2 | Accents reach into the line above in Original display (1.1px) and in every Multiverse heading role (display 11.2px, h1 4.4px, h2 2.2px). Hextech and Trisolaris clear by 4.9px or more. A descender directly above an accent overlaps in every world at display size; that is true of any tight display setting and is left alone. |
+| V2 | Bangers draws ß, Å, Ø, Æ, Ñ, ¿, ¡ | §4.4 | Yes, and every other letter the seven languages need. No web face on the site draws the arrow → (F9). |
+| V3 | Two-line Arabic display in Lalezar (1.3), Reem Kufi (1.35) and Plex Arabic (1.2 and 1.3) | §4.4, §5.4, §6.4 | Marks clear the line above by 0.26em or more in all four. A deep descender directly above a tall mark overlaps by 11px in Plex Arabic at 1.2 (Original display, 72px), 5px in Lalezar (8px with its print shadow), 4px in Reem Kufi, 2.7px in Plex Arabic at 1.3. Watch Original's Arabic display; no change proposed yet. |
+| V4 | Pixels behind the Hextech primary button label, at rest and on hover | H8 | Computed from the gradients: no glow under the label at rest; on hover about 4.6:1 at worst in light, 7.3:1 in dark. Passes. |
+| V5 | Space Grotesk pairs rn, ri, fi at h2, 24 px, −0.035em | T1 | Measured on the ink, after kerning and tracking: rn, rm and ri 1.25px apart, cl 1.5px; only vv touches. Same picture in Original. Bangers's rm touches at display and h1, which reads as comic lettering. No change. |
+| V6 | Characters per line of `measure-reading` in Rubik and Titillium Web (the 52ch value was tuned for Inter) | §1.3 | 66 in Rubik, 65 in Titillium Web, 66 in Inter: all inside 60–72. |
+| V7 | The generated `'<Family> Fallback'` faces exist in a fresh build for all nine world faces | §8 | Yes, all nine, with the size-adjust values in §8. |
+| V8 | Font preload links are present in a fresh export | §1.5 | Yes, on every page, but three of them: Roboto Flex for the Android prototypes is preloaded everywhere (F6). |
+| V9 | File size of each world face | §8 | Per world, see §8. Largest single files: Inter latin 71 KB, Roboto Flex 85 KB; world faces 9–35 KB each. |
+| V10 | The five uses of `--text-subtle` carry no information | O2 | It has no use on any page; the five hits were the `/design` reference, `tokens.ts` and Tailwind config. |
 
 ## Appendix B — Source files read for this plan
 

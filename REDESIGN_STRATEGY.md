@@ -516,7 +516,7 @@ Left for later, on purpose:
 - **Tailwind size restriction.** Removing `text-xs` … `text-9xl` would break the surfaces that have not migrated yet. It follows Phases 3 and 4.
 - **Tracking and line-height enforcement**, for the same reason.
 - **KPI tile container queries** (§4.1). The tiles are rebuilt in Phase 4.
-- **Snapshots across three themes** (§9.4). The tool captures one theme today, and no baseline has been saved yet.
+- **Snapshots across three themes** (§9.4). Since 11 Dec 2026 the tool captures any world and language (`--worlds`, `--locales`; see below); no baseline has been saved yet.
 - **The device scale** (§3.3 C) and the 478 hand-picked sizes inside `/mobile`: Phase 5.
 
 Found along the way:
@@ -843,6 +843,18 @@ The portal is Lanes for the web: the same name, mark, user and workspaces as the
 Tested in headless Chrome: six tabs at 320, 375, 768, 1280 and 1440 in three themes, `/fi` and `/ar`; flows 62 of 62, keyboard 25 of 25, text contrast 5.0:1 or better.
 
 Not done: sort, filter and Copilot's open state are not in the address; a screen reader; Firefox and Safari. Several shared design-system components need attention that the portal works around locally (Button's focus ring, Toggle's 24px target and RTL travel, Badge contrast on its tint in the light theme, Select's 40px height and label-derived id).
+
+#### Typography across worlds · Phase 0 (11 Dec 2026)
+
+[TYPOGRAPHY_PLAN.md](TYPOGRAPHY_PLAN.md) plans type for all five worlds, design first and accessibility a close second. Its Phase 0 measures before anything changes. Built, not committed; no CSS, token or font has changed.
+
+- [x] **Specimen** at `/design/typography`, now fifteen files in `src/app/design/typography`, none over 400 lines: every role in all five worlds and seven languages, one world in detail or all nine world and appearance pairs side by side, with the state in the address. It measures what it shows: contrast against the surfaces under the text, the face and weights in use, letter coverage per language, line clearance for accented capitals, letter-pair gaps measured on the ink, characters per line, and the site's own headings, kickers and longest words at phone width.
+- [x] **Snapshots** take `--worlds` and `--locales` (the nine world and appearance pairs, the seven languages). The world is set the way a returning visitor's is.
+- [x] **Fresh-build checks**: metric-matched fallback faces exist for all nine world faces; font preloads are present; what each world downloads before it opens is measured (Multiverse 60.6 KB, Hextech 36.0 KB, Trisolaris 31.6 KB in a Latin language).
+
+All ten open checks in the plan are settled (its Appendix A). Found along the way, in the plan's §11: the Finnish Home hero title runs out of the phone column in every world; scoped previews, the World Explorer's included, inherit the page's world (with the site in Multiverse, Original previews get Bangers headings); Roboto Flex, 85 KB, is preloaded on every page of a Windows build; Multiverse and Hextech size button labels from the text around them, so Hextech's fall to 11.2px in interface text. Two new decisions, D12 and D13, are open in the plan.
+
+Not done: no snapshot baseline saved; Firefox and Safari not checked.
 
 ### 9.1 Dependencies
 

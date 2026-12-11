@@ -3,8 +3,22 @@
 import { useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
 
-/** Cards, panels and articles. */
+/** Cards, panels and articles, by the surface classes they wear. */
 const CARD = '.theme-card-content, .theme-card-flex, .surface-panel, .surface-elevated, article';
+/**
+ * Elements that can also be a card by their look alone: a rounded box with
+ * its own fill, border or shadow, such as the cosmic audio card or a photo
+ * frame. Code, quotes, tables and media are content, and links are
+ * controls (a link card wears a surface class): never cards by look.
+ */
+const BOX = 'div, section, aside, figure, li';
+/** Long-form text, which does not move, nor any box inside it. */
+const PROSE = '.alux-prose, .alux-prose-ui';
+/**
+ * Below this width or height (px) a surface is a chip, a pill or an icon
+ * tile, not a card: it moves with the card that holds it.
+ */
+const CHIP = 56;
 /** A section's own text: headings, kickers, leads and paragraphs. */
 const TEXT = 'section :is(h2, h3, p, .editorial-kicker, .type-lead)';
 /** Buttons are never animated, and neither is text inside a control. */
@@ -54,25 +68,115 @@ const clamp01 = (value: number) => Math.min(1, Math.max(0, value));
 /** How far below its place an item at timeline position `t` is drawn. */
 const shiftAt = (t: number) => (t <= REST ? RISE * (1 - t / REST) : (RISE * (t - REST)) / (1 - REST));
 
+/** A computed colour with no alpha: `transparent`, rgba(…, 0) or …/ 0). */
+const isClear = (colour: string) => colour === 'transparent' || /(?:,|\/)\s*0\)$/.test(colour);
+
+/** Tailwind's empty shadow layers, which draw nothing. */
+const NO_SHADOW = /^(?:rgba\(0, 0, 0, 0\) 0px 0px 0px 0px(?:, )?)+$/;
+
+/** Whether an element draws its own card: rounded, with a fill, a border or a shadow. */
+function paintsCard(style: CSSStyleDeclaration): boolean {
+  const corners = ['top-left', 'top-right', 'bottom-right', 'bottom-left'];
+  if (!corners.some((corner) => parseFloat(style.getPropertyValue(`border-${corner}-radius`)) > 0)) return false;
+  const fill = style.backgroundImage !== 'none' || !isClear(style.backgroundColor);
+  const border = ['top', 'right', 'bottom', 'left'].some(
+    (side) =>
+      parseFloat(style.getPropertyValue(`border-${side}-width`)) > 0 &&
+      style.getPropertyValue(`border-${side}-style`) !== 'none' &&
+      !isClear(style.getPropertyValue(`border-${side}-color`)),
+  );
+  const shadow = style.boxShadow !== 'none' && !NO_SHADOW.test(style.boxShadow);
+  return fill || border || shadow;
+}
+
 /**
- * The items that reveal on scroll: every innermost card (one that holds no
- * other card, so cards inside a panel move one by one) and each section's
- * text that is not inside a card or a control. Text nested in another text
- * item (a <p> inside a lead) is left to its parent. Only on pages with the
- * site footer (not the full-screen studios).
+ * The items that reveal on scroll, each one on its own. Only on pages with
+ * the site footer (not the full-screen studios).
+ *
+ * Cards: every element that wears a card surface class, and every other box
+ * that draws its own card (see paintsCard), outside long-form prose and the
+ * fixed or sticky chrome. A card that holds other cards is a frame: it stays
+ * in place and its cards move one by one. Chips, pills, icon tiles and
+ * buttons are not cards, so a card full of tags or with a button still moves
+ * as one, and a chip moves on its own only where no moving card holds it.
+ * A card laid over the whole of its parent, like a carousel slide, moves as
+ * that parent, which stays when the slides change. A card found by its look
+ * whose opacity another animation already sets inline (framer-motion's
+ * entrances) is left to that animation, like an `animate-` class below.
+ *
+ * Text: each section's headings, kickers, leads and paragraphs that are not
+ * inside a moving card or a control (a frame's own heading moves like a
+ * section's). Text nested in another text item (a <p> inside a lead) is left
+ * to its parent.
  */
 function collectItems(): HTMLElement[] {
   const main = document.querySelector('main');
   const footer = document.getElementById('footer');
   if (!main || !footer) return [];
+
+  const isSmall = (el: Element) => {
+    const rect = el.getBoundingClientRect();
+    return rect.width < CHIP || rect.height < CHIP;
+  };
+  const isInside = (el: Element, set: Set<Element>) => {
+    for (let node = el.parentElement; node && node !== main; node = node.parentElement) {
+      if (set.has(node)) return true;
+    }
+    return false;
+  };
+  const pinned = new Map<Element, boolean>();
+  const isPinned = (el: Element | null): boolean => {
+    if (!el || el === main) return false;
+    let result = pinned.get(el);
+    if (result === undefined) {
+      const { position } = getComputedStyle(el);
+      result = position === 'fixed' || position === 'sticky' || isPinned(el.parentElement);
+      pinned.set(el, result);
+    }
+    return result;
+  };
+
   // Buttons can wear a card surface (.surface-elevated); they are not cards.
-  const leafCards = [...main.querySelectorAll<HTMLElement>(CARD)].filter(
-    (el) => !el.querySelector(CARD) && !el.matches(BUTTON),
-  );
+  const named = [...main.querySelectorAll<HTMLElement>(CARD)].filter((el) => !el.matches(BUTTON));
+  const namedSet = new Set<Element>(named);
+  const cards = new Set<Element>(named.filter((el) => !isSmall(el)));
+  const holdsCard = (el: Element) => [...el.querySelectorAll(CARD)].some((inner) => cards.has(inner));
+  const moving = new Set<HTMLElement>(named.filter((el) => cards.has(el) && !holdsCard(el)));
+
+  const drawn: HTMLElement[] = [];
+  for (const el of main.querySelectorAll<HTMLElement>(BOX)) {
+    if (namedSet.has(el) || el.matches(BUTTON) || isInside(el, moving)) continue;
+    // Empty boxes are washes and glows; hidden ones are decoration.
+    if (!el.childElementCount && !el.textContent?.trim()) continue;
+    if (el.closest(`[aria-hidden="true"], ${PROSE}`) || isSmall(el)) continue;
+    const style = getComputedStyle(el);
+    if (style.visibility === 'hidden' || !paintsCard(style) || isPinned(el) || holdsCard(el)) continue;
+    drawn.push(el);
+  }
+  const drawnSet = new Set<Element>(drawn);
+  for (const el of drawn) {
+    if (isInside(el, drawnSet)) continue;
+    const parent = el.parentElement;
+    const slide =
+      parent &&
+      parent !== main &&
+      !namedSet.has(parent) &&
+      getComputedStyle(el).position === 'absolute' &&
+      Math.abs(el.offsetWidth - parent.offsetWidth) < 1 &&
+      Math.abs(el.offsetHeight - parent.offsetHeight) < 1;
+    if (slide && parent) moving.add(parent);
+    else if (el.style.opacity === '') moving.add(el);
+  }
+
+  for (const el of named) {
+    if (!cards.has(el) && !el.querySelector(CARD) && !isInside(el, moving)) moving.add(el);
+  }
+
   const text = [...main.querySelectorAll<HTMLElement>(TEXT)].filter(
-    (el) => !el.closest(CARD) && !el.closest(CONTROL) && !el.parentElement?.closest(TEXT),
+    (el) =>
+      !moving.has(el) && !isInside(el, moving) && !el.closest(CONTROL) && !el.parentElement?.closest(TEXT),
   );
-  return [...leafCards, ...text].filter((el) => !/\banimate-/.test(el.className));
+  return [...moving, ...text].filter((el) => !/\banimate-/.test(el.className));
 }
 
 /**
@@ -200,13 +304,11 @@ function startReveal(): () => void {
     window.clearTimeout(collectTimer);
     collectTimer = window.setTimeout(setup, 150);
   });
+  // Sizes decide what counts as a card (see CHIP), so a resize collects again.
   let resizeTimer = 0;
   const resizeObserver = new ResizeObserver(() => {
     window.clearTimeout(resizeTimer);
-    resizeTimer = window.setTimeout(() => {
-      assignRanges(items);
-      update();
-    }, 150);
+    resizeTimer = window.setTimeout(setup, 150);
   });
 
   let startFrame = requestAnimationFrame(() => {
