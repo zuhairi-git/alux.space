@@ -14,7 +14,8 @@
     "search": "Suchen und öffnen",
     "liveApps": "Interaktive Prototypen",
     "strategyCases": "Strategie und Systeme",
-    "aiSeries": "Reihe zu KI-nativer UX"
+    "aiSeries": "Reihe zu KI-nativer UX",
+    "games": "Spiele und verspielte Apps"
   },
   "close": "Schließen",
   "command": {
@@ -61,7 +62,11 @@
       "axiom": "Axiom-Designsystem für KI",
       "delegate": "Agentenbasierte Workflows mit Delegate",
       "intelligenceByDesign": "Intelligenz durch Design",
-      "promptAsUx": "Der Prompt als Benutzeroberfläche"
+      "promptAsUx": "Der Prompt als Benutzeroberfläche",
+      "droneDrift": "Drone Drift: Overcharge",
+      "flappyPaper": "Flappy Paper",
+      "mugSquads": "Mug Squads",
+      "quanto": "Quanto"
     }
   },
   "home": {
@@ -260,6 +265,11 @@
         "tab": "KI-native UX und Labore",
         "heading": "03 · KI-native UX und interaktive Labore",
         "badge": "KI-UX"
+      },
+      "games": {
+        "tab": "Spiele und verspielte Apps",
+        "heading": "04 · Veröffentlichte Spiele und verspielte Apps",
+        "badge": "Spiel"
       }
     },
     "filters": "Nach Art der Arbeit filtern",

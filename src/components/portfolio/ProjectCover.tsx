@@ -189,6 +189,74 @@ const MOTIFS: Record<ProjectSlug, React.ReactNode> = {
       <rect x="170" y="170" width="96" height="8" rx="4" fill="var(--background)" opacity="0.7" />
     </g>
   ),
+
+  // Drain: a battery emptying as the corridor climbs.
+  'drone-drift': (
+    <g fill="currentColor">
+      <path d="M150 230 C 130 170, 270 140, 240 80 S 230 30, 250 20" fill="none" stroke="currentColor" strokeWidth="26" strokeLinecap="round" opacity={O.faint} />
+      <rect x="58" y="70" width="56" height="110" rx="10" fill="none" stroke="currentColor" strokeWidth="5" opacity={O.mid} />
+      <rect x="74" y="60" width="24" height="10" rx="3" opacity={O.mid} />
+      <rect x="66" y="140" width="40" height="32" rx="5" opacity={O.strong} />
+      <rect x="66" y="118" width="40" height="16" rx="5" opacity={O.soft} />
+      <g opacity={O.strong}>
+        <rect x="222" y="112" width="40" height="14" rx="7" />
+        <rect x="196" y="104" width="34" height="5" rx="2.5" />
+        <rect x="254" y="104" width="34" height="5" rx="2.5" />
+        <circle cx="242" cy="134" r="7" />
+      </g>
+      {[300, 320, 340].map((x, i) => (
+        <rect key={x} x={x} y={150 + i * 14} width="6" height="18" rx="3" opacity={O.soft} />
+      ))}
+    </g>
+  ),
+
+  // Folds: a paper plane over layered cut-paper hills.
+  'flappy-paper': (
+    <g fill="currentColor">
+      <path d="M0 250 L0 200 Q 80 150 160 200 T 320 190 T 400 180 L400 250 Z" opacity={O.faint} />
+      <path d="M0 250 L0 220 Q 100 180 200 225 T 400 210 L400 250 Z" opacity={O.soft} />
+      <path d="M150 112 L270 72 L206 140 Z" opacity={O.strong} />
+      <path d="M150 112 L206 140 L196 118 Z" opacity={O.mid} />
+      {[90, 112, 134].map((x, i) => (
+        <circle key={x} cx={x - 20} cy={130 + i * 6} r={3} opacity={O.soft} />
+      ))}
+      <circle cx="318" cy="62" r="16" opacity={O.mid} />
+    </g>
+  ),
+
+  // Pour: balls falling through multiplier gates into a cup.
+  'mug-squads': (
+    <g fill="currentColor">
+      {[
+        [70, 60, 80],
+        [170, 60, 80],
+        [270, 60, 80],
+        [110, 110, 90],
+        [220, 110, 90],
+      ].map(([x, y, w], i) => (
+        <rect key={i} x={x} y={y} width={w} height="14" rx="7" opacity={i === 2 ? O.strong : O.soft} />
+      ))}
+      {[[120, 90], [200, 92], [250, 140], [180, 146], [214, 168]].map(([cx, cy]) => (
+        <circle key={`${cx}-${cy}`} cx={cx} cy={cy} r="6" opacity={O.mid} />
+      ))}
+      <path d="M150 180 L250 180 L240 230 L160 230 Z" opacity={O.strong} />
+      <path d="M250 192 Q 280 192 278 208 Q 276 222 246 220" fill="none" stroke="currentColor" strokeWidth="8" opacity={O.strong} />
+    </g>
+  ),
+
+  // Scale: a ruler measuring the curve of a small world.
+  quanto: (
+    <g fill="currentColor">
+      <circle cx="200" cy="125" r="62" opacity={O.mid} />
+      <ellipse cx="200" cy="125" rx="130" ry="34" fill="none" stroke="currentColor" strokeWidth="8" opacity={O.soft} transform="rotate(-14 200 125)" />
+      {Array.from({ length: 11 }, (_, i) => 60 + i * 28).map((x, i) => (
+        <rect key={x} x={x} y="214" width="2.5" height={i % 5 === 0 ? 22 : 12} opacity={O.strong} />
+      ))}
+      <rect x="56" y="212" width="290" height="2.5" opacity={O.strong} />
+      <circle cx="330" cy="56" r="5" opacity={O.soft} />
+      <circle cx="80" cy="70" r="4" opacity={O.soft} />
+    </g>
+  ),
 };
 
 export default function ProjectCover({

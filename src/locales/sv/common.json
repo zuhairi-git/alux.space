@@ -14,7 +14,8 @@
     "search": "Sök och gå till",
     "liveApps": "Interaktiva prototyper",
     "strategyCases": "Strategi och system",
-    "aiSeries": "Serie om AI-baserad UX"
+    "aiSeries": "Serie om AI-baserad UX",
+    "games": "Spel och lekfulla appar"
   },
   "close": "Stäng",
   "command": {
@@ -61,7 +62,11 @@
       "axiom": "Designsystemet Axiom för AI",
       "delegate": "Agentbaserade arbetsflöden med Delegate",
       "intelligenceByDesign": "Intelligens genom design",
-      "promptAsUx": "Prompten som användargränssnitt"
+      "promptAsUx": "Prompten som användargränssnitt",
+      "droneDrift": "Drone Drift: Overcharge",
+      "flappyPaper": "Flappy Paper",
+      "mugSquads": "Mug Squads",
+      "quanto": "Quanto"
     }
   },
   "home": {
@@ -260,6 +265,11 @@
         "tab": "AI-baserad UX och labb",
         "heading": "03 · AI-baserad UX och interaktiva labb",
         "badge": "AI-UX"
+      },
+      "games": {
+        "tab": "Spel och lekfulla appar",
+        "heading": "04 · Utgivna spel och lekfulla appar",
+        "badge": "Spel"
       }
     },
     "filters": "Filtrera efter typ av arbete",

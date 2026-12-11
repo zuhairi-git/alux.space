@@ -41,6 +41,13 @@ const AI_UX_SERIES: WorkGroupItem[] = [
   { href: '/portfolio/prompt-as-ux', labelKey: 'portfolio.cases.promptAsUx', icon: 'edit_document' },
 ];
 
+const GAMES: WorkGroupItem[] = [
+  { href: '/portfolio/drone-drift', labelKey: 'portfolio.cases.droneDrift', icon: 'rocket_launch', badge: 'Arcade' },
+  { href: '/portfolio/flappy-paper', labelKey: 'portfolio.cases.flappyPaper', icon: 'send', badge: 'Arcade' },
+  { href: '/portfolio/mug-squads', labelKey: 'portfolio.cases.mugSquads', icon: 'local_cafe', badge: 'RPG' },
+  { href: '/portfolio/quanto', labelKey: 'portfolio.cases.quanto', icon: 'rule', badge: 'Learning' },
+];
+
 const PRIMARY_LINKS = [
   { href: '/', labelKey: 'nav.home', icon: 'home' },
   { href: '/portfolio', labelKey: 'nav.portfolio', icon: 'work', hasMega: true },
@@ -306,6 +313,28 @@ export default function Navigation() {
                         </Link>
                       ))}
                     </div>
+
+                    <div className="mt-4 mb-3 pt-3 border-t border-[var(--border-subtle)]">
+                      <span className="editorial-kicker">{t('nav.games')}</span>
+                    </div>
+                    <div className="space-y-1">
+                      {GAMES.map((entry) => (
+                        <Link
+                          key={entry.href}
+                          href={localizedHref(entry.href)}
+                          className="flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg hover:bg-[var(--foreground)]/5 transition-colors group"
+                        >
+                          <span className="type-ui-meta font-medium text-[var(--foreground)]/85 group-hover:text-[var(--primary)] truncate">
+                            {t(entry.labelKey)}
+                          </span>
+                          {entry.badge && (
+                            <span className="type-ui-meta text-[var(--muted-foreground)] shrink-0">
+                              {entry.badge}
+                            </span>
+                          )}
+                        </Link>
+                      ))}
+                    </div>
                   </div>
                 </div>
               </motion.div>
@@ -384,6 +413,21 @@ export default function Navigation() {
                     <div className="editorial-kicker mb-2">{t('nav.aiSeries')}</div>
                     <div className="grid grid-cols-2 gap-1.5">
                       {[...STRATEGY_SYSTEMS, ...AI_UX_SERIES].map((entry) => (
+                        <Link
+                          key={entry.href}
+                          href={localizedHref(entry.href)}
+                          className="px-2.5 py-3.5 rounded-xl surface-panel type-ui-meta font-medium truncate"
+                        >
+                          {t(entry.labelKey)}
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div>
+                    <div className="editorial-kicker mb-2">{t('nav.games')}</div>
+                    <div className="grid grid-cols-2 gap-1.5">
+                      {GAMES.map((entry) => (
                         <Link
                           key={entry.href}
                           href={localizedHref(entry.href)}

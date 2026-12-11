@@ -165,6 +165,42 @@ function Block({ block, project, locale }: { block: StudyBlock; project: Project
         </div>
       );
 
+    case 'gallery': {
+      const portrait = block.orientation === 'portrait';
+      // Phones sit four across, or three when that fills the rows evenly.
+      const columns = !portrait
+        ? 'grid-cols-1 md:grid-cols-2'
+        : block.items.length % 3 === 0 && block.items.length % 4 !== 0
+          ? 'grid-cols-2 md:grid-cols-3'
+          : 'grid-cols-2 md:grid-cols-4';
+      return (
+        <ul className={`grid gap-4 ${columns}`}>
+          {block.items.map((item) => (
+            <li key={item.src}>
+              <figure className="space-y-2">
+                <div
+                  className={`relative overflow-hidden rounded-2xl surface-panel ${
+                    portrait ? 'aspect-[9/16]' : 'aspect-[16/9]'
+                  }`}
+                >
+                  <Image
+                    src={item.src}
+                    alt={item.alt}
+                    fill
+                    sizes={portrait ? '(max-width: 768px) 50vw, 270px' : '(max-width: 768px) 100vw, 560px'}
+                    className="object-cover"
+                  />
+                </div>
+                {item.caption && (
+                  <figcaption className="type-caption text-[var(--muted-foreground)]">{item.caption}</figcaption>
+                )}
+              </figure>
+            </li>
+          ))}
+        </ul>
+      );
+    }
+
     case 'stage': {
       const variants: PrototypeVariantSpec[] = (project.prototypes ?? []).map((prototype) => {
         const href = prototypeHref(prototype, locale);
@@ -236,6 +272,7 @@ export default function CaseStudyArticle({ slug }: { slug: ProjectSlug }) {
           <CaseStudyHero
             title={study.title}
             subtitle={study.subtitle}
+            appIcon={study.appIcon}
             image={project.cover}
             tags={study.roles}
             actions={actions}

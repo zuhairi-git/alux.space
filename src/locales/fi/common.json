@@ -14,7 +14,8 @@
     "search": "Hae & Siirry",
     "liveApps": "Interaktiiviset Sovellukset",
     "strategyCases": "Strategia & Järjestelmät",
-    "aiSeries": "AI-natiivi UX -sarja"
+    "aiSeries": "AI-natiivi UX -sarja",
+    "games": "Pelit ja leikkisät sovellukset"
   },
   "close": "Sulje",
   "command": {
@@ -61,7 +62,11 @@
       "axiom": "Axiom AI -suunnittelujärjestelmä",
       "delegate": "Delegate-agenttityönkulut",
       "intelligenceByDesign": "Älykkyys suunnittelun ytimessä",
-      "promptAsUx": "Kehote käyttökokemuksena"
+      "promptAsUx": "Kehote käyttökokemuksena",
+      "droneDrift": "Drone Drift: Overcharge",
+      "flappyPaper": "Flappy Paper",
+      "mugSquads": "Mug Squads",
+      "quanto": "Quanto"
     }
   },
   "home": {
@@ -260,6 +265,11 @@
         "tab": "AI-natiivi UX & Studiot",
         "heading": "03 · AI-natiivi UX -sarja & Työpöytätyökalut",
         "badge": "AI-UX"
+      },
+      "games": {
+        "tab": "Pelit ja leikkisät sovellukset",
+        "heading": "04 · Julkaistut pelit ja leikkisät sovellukset",
+        "badge": "Peli"
       }
     },
     "filters": "Suodata työn tyypin mukaan",

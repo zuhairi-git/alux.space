@@ -14,7 +14,8 @@
     "search": "Søg og gå til",
     "liveApps": "Interaktive prototyper",
     "strategyCases": "Strategi og systemer",
-    "aiSeries": "Serie om AI-baseret UX"
+    "aiSeries": "Serie om AI-baseret UX",
+    "games": "Spil og legende apps"
   },
   "close": "Luk",
   "command": {
@@ -61,7 +62,11 @@
       "axiom": "Axiom-designsystemet til AI",
       "delegate": "Agentbaserede arbejdsgange med Delegate",
       "intelligenceByDesign": "Intelligens gennem design",
-      "promptAsUx": "Prompten som brugergrænseflade"
+      "promptAsUx": "Prompten som brugergrænseflade",
+      "droneDrift": "Drone Drift: Overcharge",
+      "flappyPaper": "Flappy Paper",
+      "mugSquads": "Mug Squads",
+      "quanto": "Quanto"
     }
   },
   "home": {
@@ -260,6 +265,11 @@
         "tab": "AI-baseret UX og laboratorier",
         "heading": "03 · AI-baseret UX og interaktive laboratorier",
         "badge": "AI-UX"
+      },
+      "games": {
+        "tab": "Spil og legende apps",
+        "heading": "04 · Udgivne spil og legende apps",
+        "badge": "Spil"
       }
     },
     "filters": "Filtrér efter projekttype",

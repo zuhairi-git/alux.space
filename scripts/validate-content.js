@@ -368,6 +368,7 @@ function checkStudies() {
     for (const [locale, study] of Object.entries(languages)) {
       const at = `${where}/${locale}`;
       requireText(study, ['title', 'subtitle'], at);
+      if (study.appIcon !== undefined) requirePublicFile(study.appIcon, `${at}: appIcon`);
       const keys = study.chapters.map((chapter) => chapter.key);
       requireUnique(keys, `${at}: chapter key`);
       if (keys.join() !== englishKeys) {
@@ -387,6 +388,12 @@ function checkStudies() {
           if (block.type === 'personas') {
             for (const persona of block.items) {
               requirePublicFile(persona.photo, `${at}: persona ${persona.name}`);
+            }
+          }
+          if (block.type === 'gallery') {
+            for (const item of block.items) {
+              requirePublicFile(item.src, `${at}: gallery image`);
+              if (!isText(item.alt)) errors.push(`${at}: gallery image "${item.src}" needs alt text`);
             }
           }
           if (block.type === 'stage') {

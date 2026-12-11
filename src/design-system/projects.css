@@ -166,6 +166,26 @@
 .theme-dark [data-project='prompt-as-ux']     { --project-accent: #7dd3fc; }
 .theme-colorful [data-project='prompt-as-ux'] { --project-accent: #7dd3fc; }
 
+/* Drone Drift: electric teal */
+[data-project='drone-drift']                 { --project-accent: #0d7c86; }
+.theme-dark [data-project='drone-drift']     { --project-accent: #5eead4; }
+.theme-colorful [data-project='drone-drift'] { --project-accent: #99f6e4; }
+
+/* Flappy Paper: leaf green */
+[data-project='flappy-paper']                 { --project-accent: #3f7d20; }
+.theme-dark [data-project='flappy-paper']     { --project-accent: #a3e635; }
+.theme-colorful [data-project='flappy-paper'] { --project-accent: #bef264; }
+
+/* Mug Squads: tomato */
+[data-project='mug-squads']                 { --project-accent: #b42318; }
+.theme-dark [data-project='mug-squads']     { --project-accent: #fb7185; }
+.theme-colorful [data-project='mug-squads'] { --project-accent: #fda4af; }
+
+/* Quanto: indigo */
+[data-project='quanto']                 { --project-accent: #4f46e5; }
+.theme-dark [data-project='quanto']     { --project-accent: #a5b4fc; }
+.theme-colorful [data-project='quanto'] { --project-accent: #c7d2fe; }
+
 /* ── Where the tokens land ───────────────────────────────────
    Inside a project, the kicker takes the project's colour and voice. */
 [data-project] .editorial-kicker {

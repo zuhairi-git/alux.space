@@ -14,7 +14,8 @@
     "search": "Search & Jump",
     "liveApps": "Live Prototype Apps",
     "strategyCases": "Strategy & Systems",
-    "aiSeries": "AI-Native UX Series"
+    "aiSeries": "AI-Native UX Series",
+    "games": "Games & Playful Apps"
   },
   "close": "Close",
   "command": {
@@ -61,7 +62,11 @@
       "axiom": "Axiom AI Design System",
       "delegate": "Delegate Agentic Workflows",
       "intelligenceByDesign": "Intelligence by Design",
-      "promptAsUx": "Prompt as UX"
+      "promptAsUx": "Prompt as UX",
+      "droneDrift": "Drone Drift: Overcharge",
+      "flappyPaper": "Flappy Paper",
+      "mugSquads": "Mug Squads",
+      "quanto": "Quanto"
     }
   },
   "home": {
@@ -260,6 +265,11 @@
         "tab": "AI-Native UX & Labs",
         "heading": "03 · AI-Native UX Series & Interactive Desktop Labs",
         "badge": "AI UX"
+      },
+      "games": {
+        "tab": "Games & Playful Apps",
+        "heading": "04 · Shipped Games & Playful Apps",
+        "badge": "Game"
       }
     },
     "filters": "Filter by kind of work",

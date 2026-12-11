@@ -21,6 +21,8 @@ interface HeroAction {
 interface CaseStudyHeroProps {
   title: string;
   subtitle: string;
+  /** Store icon of the product, shown in place of the generated cover. */
+  appIcon?: string;
   /** Photograph used only when the hero is rendered outside a ProjectScope. */
   image: string;
   tags?: string[];
@@ -38,6 +40,7 @@ interface CaseStudyHeroProps {
 export default function CaseStudyHero({
   title,
   subtitle,
+  appIcon,
   image,
   tags,
   actions = [],
@@ -124,7 +127,21 @@ export default function CaseStudyHero({
         </div>
 
         <div className="order-1 lg:order-2 lg:col-span-5 relative aspect-[16/9] lg:aspect-auto lg:min-h-80">
-          {project ? (
+          {appIcon ? (
+            // A shipped product shows its own store icon on the project's wash.
+            <div data-project={project ?? undefined} className="absolute inset-0 bg-[var(--surface-2)]">
+              <div className="absolute inset-0 bg-[var(--project-tint)] flex items-center justify-center p-8">
+                <Image
+                  src={appIcon}
+                  alt=""
+                  width={224}
+                  height={224}
+                  priority
+                  className="h-32 w-32 sm:h-44 sm:w-44 lg:h-56 lg:w-56 rounded-[22%] shadow-2xl ring-1 ring-black/5"
+                />
+              </div>
+            </div>
+          ) : project ? (
             <ProjectCover slug={project} className="absolute inset-0" />
           ) : (
             <Image

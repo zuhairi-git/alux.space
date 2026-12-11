@@ -14,7 +14,8 @@
     "search": "Buscar e ir a",
     "liveApps": "Prototipos interactivos",
     "strategyCases": "Estrategia y sistemas",
-    "aiSeries": "Serie sobre UX nativa de IA"
+    "aiSeries": "Serie sobre UX nativa de IA",
+    "games": "Juegos y apps lúdicas"
   },
   "close": "Cerrar",
   "command": {
@@ -61,7 +62,11 @@
       "axiom": "Axiom, sistema de diseño para IA",
       "delegate": "Flujos de trabajo con agentes en Delegate",
       "intelligenceByDesign": "Inteligencia a través del diseño",
-      "promptAsUx": "El prompt como interfaz"
+      "promptAsUx": "El prompt como interfaz",
+      "droneDrift": "Drone Drift: Overcharge",
+      "flappyPaper": "Flappy Paper",
+      "mugSquads": "Mug Squads",
+      "quanto": "Quanto"
     }
   },
   "home": {
@@ -260,6 +265,11 @@
         "tab": "UX nativa de IA y laboratorios",
         "heading": "03 · UX nativa de IA y laboratorios interactivos",
         "badge": "UX con IA"
+      },
+      "games": {
+        "tab": "Juegos y apps lúdicas",
+        "heading": "04 · Juegos publicados y apps lúdicas",
+        "badge": "Juego"
       }
     },
     "filters": "Filtrar por tipo de proyecto",

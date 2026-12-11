@@ -17,6 +17,10 @@ import axiom from './axiom';
 import delegate from './delegate';
 import intelligenceByDesign from './intelligence-by-design';
 import promptAsUx from './prompt-as-ux';
+import droneDrift from './drone-drift';
+import flappyPaper from './flappy-paper';
+import mugSquads from './mug-squads';
+import quanto from './quanto';
 
 export const projects: Project[] = [
   workflow,
@@ -30,10 +34,14 @@ export const projects: Project[] = [
   delegate,
   intelligenceByDesign,
   promptAsUx,
+  droneDrift,
+  flappyPaper,
+  mugSquads,
+  quanto,
 ];
 
 /** Tiers in the order the hub shows them. */
-export const PROJECT_TIERS: ProjectTier[] = ['flagship', 'strategy', 'ai-ux'];
+export const PROJECT_TIERS: ProjectTier[] = ['flagship', 'strategy', 'ai-ux', 'games'];
 
 export const publishedProjects: Project[] = projects.filter(
   (project) => project.state === 'published'

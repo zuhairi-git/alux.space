@@ -68,7 +68,7 @@ export interface Post {
 
 /* ── Portfolio ────────────────────────────────────────────────────────────── */
 
-export type ProjectTier = 'flagship' | 'strategy' | 'ai-ux';
+export type ProjectTier = 'flagship' | 'strategy' | 'ai-ux' | 'games';
 export type ProjectKind = 'case-study' | 'prototype';
 export type ProjectState = 'published' | 'archived' | 'coming-soon';
 
@@ -171,6 +171,8 @@ export interface CaseStudy {
   title: string;
   /** One line under the title. */
   subtitle: string;
+  /** The product's store icon, as a path under /public, shown in the hero in place of the generated cover. */
+  appIcon?: string;
   /** Disciplines or roles, shown as small tags in the hero. */
   roles: string[];
   /** The fact strip under the hero: type of project, timeline, tools. */
@@ -222,6 +224,16 @@ export type StudyBlock =
     }
   /** Figures. Each one states where it comes from. */
   | { type: 'metrics'; items: { value: string; label: string; source: MetricSource }[] }
+  /**
+   * Screenshots of the shipped product. `src` is a path under /public; `alt`
+   * says what the picture shows. Portrait shots (phones) sit four across,
+   * landscape shots (desktop, store graphics) two across.
+   */
+  | {
+      type: 'gallery';
+      orientation: 'portrait' | 'landscape';
+      items: { src: string; alt: string; caption?: string }[];
+    }
   /**
    * The running prototypes of the project. Labels and notes are keyed by the
    * prototype ids in the project file.
