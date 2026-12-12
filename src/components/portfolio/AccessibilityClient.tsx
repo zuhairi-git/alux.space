@@ -572,7 +572,7 @@ export default function AccessibilityClient() {
 
                         {/* Methodology indicator */}
                         <div className="text-center mt-8">
-                          <div className={`inline-flex items-center gap-4 px-6 py-3 rounded-full bg-[var(--card-from-bg)] border border-[var(--card-border)]`}>
+                          <div className={`inline-flex items-center gap-3 px-4 py-3 rounded-full sm:gap-4 sm:px-6 bg-[var(--card-from-bg)] border border-[var(--card-border)]`}>
                             <div className="flex items-center gap-2">
                               <div className={`w-2 h-2 rounded-full bg-[var(--primary)]`}></div>
                               <span className={`text-xs font-medium text-[var(--primary)]`}>Divergent</span>
@@ -879,12 +879,12 @@ export default function AccessibilityClient() {
 
           <CaseStudySection title={content.implementationTab} icon="code" number={7} accent="teal">
             <CaseStudyItem>
-                  <div className="grid md:grid-cols-2 gap-6 mb-10">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
                     <div className={`p-6 rounded-2xl bg-[var(--card-from-bg)]`}>
                       <h3 className={`text-lg font-bold mb-3 text-[var(--foreground)]`}>{content.headlessTitle}</h3>
                       <p className={`mb-4 opacity-80 text-[var(--foreground)]`}>{content.headlessDesc}</p>
 
-                      <div className={`p-4 rounded-lg font-mono text-sm bg-[var(--background)]`}>                        <div className={`text-[var(--foreground)]`}>
+                      <div className={`p-4 rounded-lg font-mono text-sm wrap-anywhere bg-[var(--background)]`}>                        <div className={`text-[var(--foreground)]`}>
                           <span className="text-primary-500">import</span> {`{ Menu }`} <span className="text-primary-500">from</span> <span className="text-ds-success">&apos;@headlessui/react&apos;</span><br />
                           <span className="text-primary-500">import</span> {`{ ChevronDownIcon }`} <span className="text-primary-500">from</span> <span className="text-ds-success">&apos;@heroicons/react/20/solid&apos;</span>
                         </div>

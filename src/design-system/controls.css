@@ -10,6 +10,19 @@
    ============================================================ */
 
 @layer components {
+  /* ── Buttons on phones ─────────────────────────────────── */
+  /* A long label wraps inside the button instead of pushing the page
+     sideways; the button keeps its size until it needs a second line.
+     Matters most in worlds with wide display faces and in the longer
+     languages. */
+  @media (max-width: 639.98px) {
+    .ds-btn:not(.ds-btn--icon) {
+      max-inline-size: 100%;
+      min-block-size: min-content;
+      padding-block: 0.25rem;
+    }
+  }
+
   /* ── Back to top ───────────────────────────────────────── */
   .back-to-top {
     --btt-progress: 0;

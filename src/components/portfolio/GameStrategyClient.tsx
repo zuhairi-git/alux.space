@@ -836,9 +836,9 @@ export default function GameStrategyClient() {
                           <div className="space-y-3">
                             {col.connections.map((conn, j) => (
                               <div key={j} className="flex items-center gap-2 text-xs">
-                                <span className={`flex-shrink-0 px-2 py-1 rounded ${c.iconBg} ${c.iconText} font-medium`}>{conn.from}</span>
+                                <span className={`min-w-0 sm:flex-shrink-0 px-2 py-1 rounded ${c.iconBg} ${c.iconText} font-medium`}>{conn.from}</span>
                                 <Icon name="arrow_forward" className="text-sm text-[var(--muted-foreground)]" />
-                                <span className="text-[var(--muted-foreground)]">{conn.to}</span>
+                                <span className="min-w-0 text-[var(--muted-foreground)]">{conn.to}</span>
                               </div>
                             ))}
                           </div>

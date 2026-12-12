@@ -260,16 +260,16 @@ export default function HomeModern() {
                   </div>
 
                   {/* Quantified Metrics */}
-                  <div className="grid grid-cols-3 gap-3">
+                  <div className="grid grid-cols-3 gap-2 sm:gap-3">
                     {activeEcosystem.metrics.map((metric) => (
                       <div
                         key={metric.label}
-                        className="rounded-2xl surface-elevated p-3.5 text-start"
+                        className="min-w-0 rounded-2xl surface-elevated p-2.5 sm:p-3.5 text-start"
                       >
                         <div className="type-h3 nums-tabular text-[var(--primary)]">
                           {metric.value}
                         </div>
-                        <div className="type-micro text-[var(--muted-foreground)] mt-0.5">
+                        <div className="type-micro text-[var(--muted-foreground)] mt-0.5 max-sm:wrap-anywhere max-sm:hyphens-auto">
                           {metric.label}
                         </div>
                       </div>
@@ -332,8 +332,8 @@ export default function HomeModern() {
                       className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" />
-                    <div className="absolute bottom-4 inset-x-4 flex items-center justify-between gap-3">
-                      <div className="text-white">
+                    <div className="absolute bottom-4 inset-x-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+                      <div className="min-w-0 text-white">
                         <div className="type-micro text-white/75">
                           Alux Device &amp; Web Studio
                         </div>

@@ -331,7 +331,8 @@ export const HOME_COPY: Record<Locale, HomeLocaleCopy> = {
 
   fi: {
     heroEyebrow: 'ALI AL-ZUHAIRI · TUOTESTRATEGIA × AI-NATIIVI UX × SUUNNITTELUJÄRJESTELMÄT',
-    heroTitlePre: 'Muutan monimutkaiset yritys- ja tekoälyjärjestelmät ',
+    // \u00AD: the compound may break here on phones
+    heroTitlePre: 'Muutan monimutkaiset yritys- ja tekoäly\u00ADjärjestelmät ',
     heroTitleHighlight: 'tuotteiksi, joihin luotetaan',
     heroTitlePost: '.',
     heroDescription:

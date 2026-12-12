@@ -178,7 +178,7 @@ export default function PromptForgeClient() {
                   PromptForge Studio v2.4 — Token-Bound Spec Compiler
                 </span>
               </div>
-              <div className="flex items-center gap-1.5">
+              <div className="flex flex-wrap items-center gap-1.5">
                 {(['preview', 'tokens', 'a11y'] as const).map((tab) => (
                   <Button
                     key={tab}
@@ -310,7 +310,7 @@ export default function PromptForgeClient() {
                       <span>{spec.citation}</span>
                     </div>
 
-                    <div className="pt-2 flex items-center justify-end gap-2">
+                    <div className="pt-2 flex flex-wrap items-center justify-end gap-2">
                       <Button variant="tertiary" size="sm" className="rounded-xl">
                         Inspect Diff
                       </Button>

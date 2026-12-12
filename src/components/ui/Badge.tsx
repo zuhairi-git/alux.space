@@ -86,7 +86,7 @@ export default function Badge({
       role="status"
       className={[
         `ds-badge ds-badge--${variant}`,
-        'inline-flex items-center gap-1.5 font-medium rounded-full whitespace-nowrap',
+        'inline-flex items-center gap-1.5 font-medium rounded-full whitespace-nowrap max-sm:max-w-full max-sm:shrink-0 max-sm:whitespace-normal',
         sizeClasses[size],
         variantClasses[variant],
         className,

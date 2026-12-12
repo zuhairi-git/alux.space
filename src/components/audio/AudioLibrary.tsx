@@ -216,7 +216,7 @@ export default function AudioLibrary() {
                   </div>
                 </div>
 
-                <div className="pt-3 border-t border-[var(--border-subtle)] flex items-center justify-between gap-3">
+                <div className="pt-3 border-t border-[var(--border-subtle)] flex flex-wrap items-center justify-between gap-3">
                   <Button
                     variant={playingThis ? 'primary' : 'secondary'}
                     size="sm"

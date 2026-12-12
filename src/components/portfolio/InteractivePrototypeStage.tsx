@@ -168,8 +168,8 @@ export default function InteractivePrototypeStage({
         <div className="grid grid-cols-1 @4xl/stage:grid-cols-2 gap-6 items-start" dir="ltr">
           {[iosVariant, androidVariant].map((v) => (
             <div key={v.id} className="space-y-3">
-              <div className="flex items-center justify-between px-2">
-                <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center justify-between gap-2 px-2">
+                <div className="flex flex-wrap items-center gap-2">
                   <Icon name={KIND_ICON[v.kind]} size="sm" tone="primary" />
                   <span className="type-ui-label font-semibold">{v.label}</span>
                   <span className="type-ui-data px-2 py-0.5 rounded bg-[var(--project-tint)] text-[var(--project-accent)]">
@@ -192,8 +192,8 @@ export default function InteractivePrototypeStage({
         </div>
       ) : current.kind === 'desktop' ? (
         <div className="space-y-4">
-          <div className="flex items-center justify-between gap-2">
-            <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <Icon name="laptop_windows" size="sm" tone="primary" />
               <span className="type-ui-label font-semibold">{current.label}</span>
               <span className="type-ui-meta text-[var(--muted-foreground)]">· {current.badge}</span>
