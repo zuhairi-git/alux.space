@@ -487,12 +487,12 @@ export default function Navigation() {
               <Link
                 key={item.href}
                 href={localizedHref(item.href)}
-                className={`flex flex-col items-center justify-center gap-0.5 px-3 py-1.5 rounded-xl type-ui-meta font-medium transition-colors ${
+                className={`flex min-w-0 flex-1 flex-col items-center justify-center gap-0.5 px-0.5 py-1.5 rounded-xl type-ui-meta font-medium transition-colors ${
                   active ? 'text-[var(--primary)] bg-[var(--primary)]/12' : 'text-[var(--muted-foreground)]'
                 }`}
               >
                 <Icon name={item.icon} size="sm" />
-                <span>{t(item.labelKey)}</span>
+                <span className="max-w-full truncate">{t(item.labelKey)}</span>
               </Link>
             );
           })}
@@ -501,7 +501,7 @@ export default function Navigation() {
             size="sm"
             aria-label="More menu"
             onClick={() => setMobileDrawerOpen((v) => !v)}
-            className="rounded-xl"
+            className="shrink-0 rounded-xl"
           >
             <Icon name={mobileDrawerOpen ? 'close' : 'menu'} size="sm" />
           </Button>

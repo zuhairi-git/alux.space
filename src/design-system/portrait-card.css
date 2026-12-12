@@ -394,6 +394,24 @@
     opacity: 0;
     visibility: hidden;
   }
+  /* Phones: proof tips span the proof line instead of hanging off their
+     word. Even a hidden bubble past the screen edge widens the page,
+     and the fixed bottom nav with it. */
+  @media (max-width: 639.98px) {
+    .portrait-card__proof {
+      position: relative;
+    }
+    .portrait-card__proof .portrait-tip {
+      position: static;
+    }
+    .portrait-card__proof .portrait-tip__bubble {
+      left: auto;
+      inset-inline: 0;
+      translate: none;
+      inline-size: auto;
+      max-inline-size: none;
+    }
+  }
 
   @media (prefers-reduced-motion: reduce) {
     .portrait-card__media,

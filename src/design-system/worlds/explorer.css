@@ -54,6 +54,9 @@
   padding: var(--space-6);
   border-radius: var(--radius-3xl);
   display: grid;
+  /* A shrinkable column: an auto one grows to its widest child and
+     makes the panel scroll sideways on narrow screens. */
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-5);
   animation: explorer-in 420ms var(--world-ease) both;
 }
@@ -73,6 +76,10 @@
   line-height: var(--type-h2-line);
   letter-spacing: var(--type-h2-track);
   font-weight: var(--type-h2-weight);
+  overflow-wrap: anywhere;
+}
+.world-explorer__header > :first-child {
+  min-inline-size: 0;
 }
 .world-explorer__subtitle {
   margin-block-start: var(--space-2);
@@ -636,17 +643,16 @@
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-4);
   }
+  /* Every world stays in view, never a sideways scroller:
+     three tiles, then two wider ones. */
   .world-explorer__tiles {
-    grid-template-columns: none;
-    grid-auto-flow: column;
-    grid-auto-columns: minmax(11rem, 40%);
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    padding-block: 2px var(--space-2);
-    padding-inline: 2px;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
   }
   .world-tile {
-    scroll-snap-align: start;
+    grid-column: span 2;
+  }
+  .world-tile:nth-child(n + 4) {
+    grid-column: span 3;
   }
   .world-explorer__note {
     text-align: start;
@@ -672,7 +678,33 @@
   .world-explorer__body {
     display: contents;
   }
-  .world-explorer__tiles { order: 1; }
+  .world-explorer__tiles {
+    order: 1;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .world-tile,
+  .world-tile:nth-child(n + 4) {
+    grid-column: auto;
+  }
+  .world-tile:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+  .world-tile {
+    gap: var(--space-2);
+    padding-inline-end: var(--space-2);
+  }
+  .world-tile__swatch {
+    inline-size: 2rem;
+    block-size: 2rem;
+  }
+  /* The badge sits on the tile's corner, so it takes no text width. */
+  .world-tile[data-current] {
+    padding-inline-end: var(--space-2);
+  }
+  .world-tile__current {
+    inset-block-start: -0.4rem;
+    inset-inline-end: -0.4rem;
+  }
   .world-explorer__stage { order: 2; }
   .world-explorer__details { order: 3; }
   .world-explorer__footer { order: 4; }
@@ -687,6 +719,30 @@
   }
   .world-explorer__enter {
     align-self: stretch;
+  }
+  /* Three equal segments across the sheet. The visible label is
+     decorative (the group carries the name) and would not fit. */
+  .world-explorer__appearance {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    inline-size: 100%;
+  }
+  .world-explorer__appearance-label {
+    display: none;
+  }
+  .world-explorer__segment {
+    justify-content: center;
+    min-block-size: 2.75rem;
+    padding-inline: var(--space-1);
+  }
+}
+/* The narrowest phones: one world per row, so names never break. */
+@media (max-width: 359.98px) {
+  .world-explorer__tiles {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .world-tile {
+    min-block-size: 3rem;
   }
 }
 
