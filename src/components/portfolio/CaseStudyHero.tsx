@@ -166,7 +166,7 @@ export default function CaseStudyHero({
               </span>
               <div className="min-w-0">
                 <dt className="type-micro text-[var(--muted-foreground)]">{item.label}</dt>
-                <dd className="type-body-sm font-semibold text-[var(--foreground)] mt-0.5">
+                <dd className="type-body-sm font-semibold text-[var(--foreground)] mt-0.5 wrap-anywhere">
                   {item.value}
                 </dd>
               </div>
