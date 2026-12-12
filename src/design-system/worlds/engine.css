@@ -245,7 +245,7 @@ html[data-vt='reduced']::view-transition-new(root) {
   justify-content: center;
   pointer-events: none;
 }
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
   .world-travel-status { inset-block-end: 2rem; }
 }
 .world-travel-status__pill {

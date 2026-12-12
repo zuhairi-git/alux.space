@@ -62,7 +62,7 @@ export default function PromptGallery() {
     <div className="min-h-screen bg-background text-foreground">
       <Navigation />
 
-      <main id="main-content" className="pt-10 md:pt-36 pb-24 container mx-auto px-4 max-w-6xl space-y-10">
+      <main id="main-content" className="pt-10 lg:pt-36 pb-24 container mx-auto px-4 max-w-6xl space-y-10">
         {/* Header + PromptForge Studio Bridge */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
           <div className="lg:col-span-8 space-y-3">

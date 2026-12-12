@@ -240,7 +240,7 @@ export default function JobSeekingClient() {
         <Navigation />
         <ChapterRail />
 
-        <main id="main-content" className="pt-10 md:pt-24 pb-16">
+        <main id="main-content" className="pt-10 lg:pt-24 pb-16">
           <div className="max-w-6xl mx-auto px-6">
             {/* Hero Section */}
             <CaseStudyHero
@@ -256,7 +256,7 @@ export default function JobSeekingClient() {
                   onClick: () => document.getElementById('live-prototypes')?.scrollIntoView({ behavior: 'smooth' }),
                 },
                 {
-                  label: locale === 'fi' ? 'Tarkastele suunnittelujärjestelmää' : 'Design System',
+                  label: locale === 'fi' ? 'Tarkastele suunnittelu\u00ADjärjestelmää' : 'Design System',
                   icon: 'design_services',
                   href: '/design/',
                   variant: 'secondary',

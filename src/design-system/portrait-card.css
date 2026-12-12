@@ -394,10 +394,10 @@
     opacity: 0;
     visibility: hidden;
   }
-  /* Phones: proof tips span the proof line instead of hanging off their
-     word. Even a hidden bubble past the screen edge widens the page,
-     and the fixed bottom nav with it. */
-  @media (max-width: 639.98px) {
+  /* Until there is room beside the card, proof tips span the proof line
+     instead of hanging off their word. Even a hidden bubble past the
+     screen edge widens the page, and the fixed bottom nav with it. */
+  @media (max-width: 1279.98px) {
     .portrait-card__proof {
       position: relative;
     }

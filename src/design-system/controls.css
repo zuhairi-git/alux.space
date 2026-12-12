@@ -20,6 +20,7 @@
       max-inline-size: 100%;
       min-block-size: min-content;
       padding-block: 0.25rem;
+      overflow-wrap: anywhere;
     }
   }
 
@@ -46,7 +47,7 @@
       transform 260ms var(--world-ease),
       visibility 0s linear 0s;
   }
-  @media (min-width: 768px) {
+  @media (min-width: 1024px) {
     .back-to-top {
       inset-block-end: 2rem;
       inset-inline-end: 2rem;

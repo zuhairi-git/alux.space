@@ -121,7 +121,7 @@ export default function HomeModern() {
     <div className="min-h-screen bg-background text-foreground">
       <Navigation />
 
-      <main id="main-content" className="pt-10 md:pt-32 pb-20">
+      <main id="main-content" className="pt-10 lg:pt-32 pb-20">
         {/* =========================================================
             00 · EDITORIAL HERO
            ========================================================= */}
@@ -218,7 +218,7 @@ export default function HomeModern() {
               </div>
 
               {/* Ecosystem Selector Tabs */}
-              <div className="flex flex-wrap gap-1.5 p-1.5 rounded-2xl surface-elevated shrink-0">
+              <div className="flex flex-wrap gap-1.5 p-1.5 rounded-2xl surface-elevated lg:shrink-0">
                 {copy.flagships.map((eco, idx) => {
                   const selected = eco.id === activeEcosystem.id;
                   return (

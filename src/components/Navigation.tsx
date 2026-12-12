@@ -120,12 +120,13 @@ export default function Navigation() {
 
   return (
     <>
-      {/* Desktop Adaptive Editorial Capsule Header */}
+      {/* Desktop Adaptive Editorial Capsule Header. From lg: the links,
+          world switch and language switch do not fit a tablet width. */}
       <motion.header
         initial={false}
         animate={{ y: hidden ? -96 : 0, opacity: hidden ? 0 : 1 }}
         transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
-        className="hidden md:block fixed top-4 inset-x-0 z-40 px-4 pointer-events-none"
+        className="hidden lg:block fixed top-4 inset-x-0 z-40 px-4 pointer-events-none"
       >
         <div
           ref={workMenuRef}
@@ -365,7 +366,7 @@ export default function Navigation() {
       </motion.header>
 
       {/* Mobile Bottom Dock + Sheet */}
-      <div className="md:hidden">
+      <div className="lg:hidden">
         <AnimatePresence>
           {mobileDrawerOpen && (
             <motion.div
@@ -382,7 +383,7 @@ export default function Navigation() {
                 exit={{ y: '100%' }}
                 transition={{ type: 'spring', stiffness: 360, damping: 34 }}
                 onClick={(e) => e.stopPropagation()}
-                className="w-full max-h-[82dvh] overflow-y-auto surface-menu rounded-t-3xl p-5 pb-8"
+                className="w-full max-w-2xl mx-auto max-h-[82dvh] overflow-y-auto surface-menu rounded-t-3xl p-5 pb-8"
               >
                 <div className="w-10 h-1 rounded-full bg-[var(--foreground)]/20 mx-auto mb-5" />
                 <div className="flex items-center justify-between gap-3 mb-5 pb-4 border-b border-[var(--border-subtle)]">
@@ -474,7 +475,7 @@ export default function Navigation() {
           initial={false}
           animate={{ y: hidden && !mobileDrawerOpen ? 96 : 0 }}
           transition={{ duration: 0.24 }}
-          className="fixed bottom-3 inset-x-3 z-40 surface-floating rounded-2xl px-2 py-1.5 flex items-center justify-around shadow-2xl"
+          className="fixed bottom-3 inset-x-3 mx-auto max-w-xl z-40 surface-floating rounded-2xl px-2 py-1.5 flex items-center justify-around shadow-2xl"
         >
           {[
             { href: '/', labelKey: 'nav.home', icon: 'home' },

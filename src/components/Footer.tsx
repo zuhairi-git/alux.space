@@ -63,7 +63,7 @@ export default function Footer() {
       id="footer"
       role="contentinfo"
       aria-label={t('footer.aria.siteFooter')}
-      className="bg-[var(--surface-1)] border-t border-[var(--border-subtle)] pt-16 pb-28 md:pb-12"
+      className="bg-[var(--surface-1)] border-t border-[var(--border-subtle)] pt-16 pb-28 lg:pb-12"
     >
       <div className="container mx-auto px-4 max-w-6xl">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-[var(--border-subtle)]">

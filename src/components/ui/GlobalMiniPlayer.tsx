@@ -49,7 +49,7 @@ export default function GlobalMiniPlayer() {
           exit={{ opacity: 0, y: 24, scale: 0.98 }}
           transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
           aria-label={t('audioDock.nowPlaying')}
-          className="fixed bottom-20 md:bottom-5 inset-x-0 z-40 px-3 sm:px-6 pointer-events-none"
+          className="fixed bottom-20 lg:bottom-5 inset-x-0 z-40 px-3 sm:px-6 pointer-events-none"
         >
           <div className="mx-auto max-w-3xl pointer-events-auto surface-floating rounded-2xl overflow-hidden shadow-2xl">
             {/* Interactive Progress Scrubber */}

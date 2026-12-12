@@ -12,7 +12,7 @@ const study: CaseStudy = {
   ],
   actions: {
     prototype: 'Katso interaktiiviset prototyypit',
-    designSystem: 'Tarkastele suunnittelujärjestelmää',
+    designSystem: 'Tarkastele suunnittelu\u00ADjärjestelmää',
   },
   chapters: [
     {

@@ -46,7 +46,7 @@ export default function MetricBlock({ value, label, source, className = '' }: Me
       <span className="type-metric nums-tabular text-[var(--project-accent)]" dir="ltr">
         {value}
       </span>
-      <span className="type-body-sm text-[var(--foreground)]">{label}</span>
+      <span className="type-body-sm wrap-anywhere text-[var(--foreground)]">{label}</span>
       <SourceTag source={source} className="self-start text-[var(--muted-foreground)]" />
     </div>
   );

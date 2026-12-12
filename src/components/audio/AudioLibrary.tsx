@@ -52,7 +52,7 @@ export default function AudioLibrary() {
   };
 
   return (
-    <div className="min-h-screen bg-background text-foreground pt-10 md:pt-36 pb-24">
+    <div className="min-h-screen bg-background text-foreground pt-10 lg:pt-36 pb-24">
       <div className="container mx-auto px-4 max-w-6xl space-y-10">
         {/* Studio Header */}
         <header className="max-w-3xl space-y-3">

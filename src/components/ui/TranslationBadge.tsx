@@ -68,7 +68,7 @@ export default function TranslationBadge() {
   const badgeStyles = 'bg-[var(--badge-overlay-bg)] backdrop-blur-sm text-white border border-[var(--badge-overlay-border)]';
   return (
     <div 
-      className="fixed bottom-6 max-md:bottom-24 left-1/2 transform -translate-x-1/2 z-50 pointer-events-auto"
+      className="fixed bottom-6 max-lg:bottom-24 left-1/2 transform -translate-x-1/2 z-50 pointer-events-auto"
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
       onTouchStart={handleTouchStart}

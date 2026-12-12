@@ -244,7 +244,7 @@ export default function AccessibilityClient() {
         accessibilityValue: "Saavutettavuuden arvo",
         usabilityScore: "Käytettävyyspisteet",
         inclusionApproval: "Inkluusion hyväksyntä",
-        complianceRating: "Vaatimustenmukaisuusarvio",
+        complianceRating: "Vaatimusten\u00ADmukaisuus\u00ADarvio",
         keyRecommendations: "Keskeiset suositukset",
         enhancedAccessibility: "Parannettu saavutettavuus",
         enhancedAccessibilityDesc: "Kattava ARIA-merkintä ja semanttinen rakenne",
@@ -349,7 +349,7 @@ export default function AccessibilityClient() {
         technicalTitle: "Tekninen erinomaisuus",
         semanticHtml: "Semanttinen HTML-rakenne",
         ariaLabels: "Kattava ARIA-merkintä",
-        keyboardSupport: "Täydellinen näppäimistövuorovaikutus",
+        keyboardSupport: "Täydellinen näppäimistö\u00ADvuorovaikutus",
         // Design process
         designProcess: "Suunnitteluprosessini",
         designModel: "Suunnittelumalli:",
@@ -430,7 +430,7 @@ export default function AccessibilityClient() {
     <div className="min-h-screen transition-colors duration-300 bg-[var(--background)] text-[var(--foreground)]">
       <Navigation />
       <ChapterRail />
-      <main id="main-content" className="pt-10 md:pt-24 pb-16">
+      <main id="main-content" className="pt-10 lg:pt-24 pb-16">
         <div className="max-w-6xl mx-auto px-6">
           <CaseStudyHero
             title={content.title}
@@ -439,7 +439,7 @@ export default function AccessibilityClient() {
             tags={[content.projectTypeValues, content.standardsValue]}
             actions={[
               {
-                label: locale === 'fi' ? 'Tarkastele suunnittelujärjestelmää' : 'Design System',
+                label: locale === 'fi' ? 'Tarkastele suunnittelu\u00ADjärjestelmää' : 'Design System',
                 icon: 'design_services',
                 variant: 'primary',
                 href: '/design/',
@@ -486,8 +486,8 @@ export default function AccessibilityClient() {
             <CaseStudyItem>
                   <h2 className={`text-2xl font-bold mt-16 mb-6 text-[var(--foreground)]`}>{content.designProcess}</h2>
 
-                  <div className={`p-6 rounded-2xl mb-6 bg-[var(--card-from-bg)]`}>                    <div className="flex items-center mb-6">
-                      <span className={`text-sm font-medium me-3 opacity-80 text-[var(--foreground)]`}>{content.designModel}</span>
+                  <div className={`p-6 rounded-2xl mb-6 bg-[var(--card-from-bg)]`}>                    <div className="flex flex-wrap items-center gap-y-1 mb-6">
+                      <span className={`text-sm font-medium me-3 shrink-0 opacity-80 text-[var(--foreground)]`}>{content.designModel}</span>
                       <span className={`text-lg font-bold bg-gradient-to-r from-[var(--gradient-start)] to-[var(--gradient-end)] bg-clip-text text-transparent`}>
                         {content.doubleD}
                       </span>

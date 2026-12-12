@@ -25,7 +25,7 @@ export default function AudioPage({ audio: originalAudio }: AudioPageProps) {
   const relatedAudio = getRelatedAudio(audio, 3);
 
   return (
-    <div className="min-h-screen bg-background text-foreground pt-10 md:pt-36 pb-24">
+    <div className="min-h-screen bg-background text-foreground pt-10 lg:pt-36 pb-24">
       <div className="container mx-auto px-4 max-w-5xl space-y-10">
         {/* Breadcrumb */}
         <nav aria-label={t('audioPage.back')}>

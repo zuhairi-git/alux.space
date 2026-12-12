@@ -260,7 +260,7 @@ export default function CaseStudyArticle({ slug }: { slug: ProjectSlug }) {
       <Navigation />
       <ChapterRail />
 
-      <main id="main-content" className="pt-10 md:pt-32 pb-16" lang={translated ? undefined : 'en'}>
+      <main id="main-content" className="pt-10 lg:pt-32 pb-16" lang={translated ? undefined : 'en'}>
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
           {!translated && (
             <p className="mb-6 p-4 rounded-2xl surface-panel flex items-center gap-3 type-body-sm text-[var(--muted-foreground)]">

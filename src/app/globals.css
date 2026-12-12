@@ -208,9 +208,9 @@ body {
   h3 { font-size: var(--type-h3-size); line-height: var(--type-h3-line); letter-spacing: var(--type-h3-track); font-weight: var(--type-h3-weight); }
   h4, h5, h6 { font-size: var(--type-h4-size); line-height: var(--type-h4-line); letter-spacing: var(--type-h4-track); font-weight: var(--type-h4-weight); }
 
-  /* Phones: a long compound word (Finnish, German, Swedish) breaks
-     rather than widening the page. Short words are never hyphenated. */
-  @media (max-width: 639.98px) {
+  /* Below desktop: a long compound word (Finnish, German, Swedish)
+     breaks rather than widening the page. Short words are never hyphenated. */
+  @media (max-width: 1279.98px) {
     h1, h2, h3, h4, h5, h6 {
       overflow-wrap: break-word;
       hyphens: auto;

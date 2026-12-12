@@ -67,7 +67,7 @@ export default function ClientBlogPage() {
   const searchPlaceholder = t('blogPage.searchPlaceholder');
 
   return (
-    <main id="main-content" className="min-h-screen pt-10 md:pt-36 pb-20 bg-background text-foreground" role="main">
+    <main id="main-content" className="min-h-screen pt-10 lg:pt-36 pb-20 bg-background text-foreground" role="main">
       <div className="container mx-auto px-4 max-w-6xl space-y-12">
         {/* Editorial Masthead */}
         <header className="max-w-3xl space-y-3">

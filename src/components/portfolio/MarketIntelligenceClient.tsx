@@ -296,7 +296,7 @@ export default function MarketIntelligenceClient() {
                 <Navigation />
                 <ChapterRail />
 
-                <main id="main-content" className="pt-10 md:pt-24 pb-16 relative z-10">
+                <main id="main-content" className="pt-10 lg:pt-24 pb-16 relative z-10">
                     <div className="max-w-6xl mx-auto px-6">
                         <CaseStudyHero
                             title={content.title}
@@ -315,7 +315,7 @@ export default function MarketIntelligenceClient() {
                                     },
                                 },
                                 {
-                                    label: locale === 'fi' ? 'Tarkastele suunnittelujärjestelmää' : 'Design System',
+                                    label: locale === 'fi' ? 'Tarkastele suunnittelu\u00ADjärjestelmää' : 'Design System',
                                     icon: 'design_services',
                                     variant: 'secondary',
                                     href: '/design/',

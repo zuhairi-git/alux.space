@@ -61,7 +61,7 @@ const CaseStudySection: React.FC<CaseStudySectionProps> = ({
               className="absolute -bottom-px start-0 h-0.5 w-12 rounded-full bg-[var(--project-accent)]"
             />
           )}
-          <div className="space-y-1.5">
+          <div className="min-w-0 space-y-1.5">
             <div className="flex items-center gap-2">
               {number !== undefined ? (
                 <span className="editorial-kicker nums-tabular" data-accent={neutral ? 'neutral' : undefined}>

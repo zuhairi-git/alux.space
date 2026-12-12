@@ -186,7 +186,7 @@ export default function GameStrategyClient() {
     <div className="min-h-screen bg-background transition-colors duration-300">
       <Navigation />
       <ChapterRail />
-      <main id="main-content" className="pt-10 md:pt-24 pb-16">
+      <main id="main-content" className="pt-10 lg:pt-24 pb-16">
         <div className="max-w-6xl mx-auto px-6">
 
           {/* ── Hero ──────────────────────────────────────────────────────── */}
