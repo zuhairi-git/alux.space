@@ -580,6 +580,7 @@
   white-space: nowrap;
 }
 .world-switch__caption {
+  display: none;
   font-family: var(--font-mono);
   font-size: var(--type-micro-size);
   line-height: 1.1;
@@ -587,12 +588,20 @@
   color: var(--muted-foreground);
   white-space: nowrap;
 }
-@media (min-width: 1280px) {
+/* The name sits beside the orb wherever the header has room for it: the
+   orb alone does not say what it does. Narrower screens use the labelled
+   World row in the menu instead. */
+@media (min-width: 1100px) {
   .world-switch .world-switch__world {
     padding-inline: 0.25rem 0.85rem;
   }
   .world-switch__text {
     display: grid;
+  }
+}
+@media (min-width: 1280px) {
+  .world-switch__caption {
+    display: block;
   }
 }
 @media (max-width: 767.98px) {
@@ -630,6 +639,7 @@
 
 /* Film caption in the details. */
 .world-explorer__inspiration {
+  display: block;
   font-family: var(--font-mono);
   font-size: var(--type-ui-meta-size);
   letter-spacing: 0.08em;
@@ -637,33 +647,154 @@
   color: var(--muted-foreground);
 }
 
-/* ── Responsive ─────────────────────────────────────────── */
-@media (max-width: 899.98px) {
-  .world-explorer__body {
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-4);
-  }
-  /* Every world stays in view, never a sideways scroller:
-     three tiles, then two wider ones. */
-  .world-explorer__tiles {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-  }
-  .world-tile {
-    grid-column: span 2;
-  }
-  .world-tile:nth-child(n + 4) {
-    grid-column: span 3;
-  }
-  .world-explorer__note {
-    text-align: start;
+/* ── World row (mobile menu) ─────────────────────────────── */
+.world-menu-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  inline-size: 100%;
+  min-block-size: 3.75rem;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-lg);
+  color: var(--foreground);
+  text-align: start;
+  cursor: pointer;
+}
+.world-menu-row .world-orb {
+  inline-size: 2.25rem;
+  block-size: 2.25rem;
+}
+.world-menu-row__text {
+  display: grid;
+  flex: 1;
+  min-inline-size: 0;
+}
+.world-menu-row__label {
+  font-size: var(--type-ui-meta-size);
+  line-height: var(--type-ui-meta-line);
+  color: var(--muted-foreground);
+}
+.world-menu-row__name {
+  font-size: var(--type-ui-body-size);
+  line-height: 1.3;
+  font-weight: 600;
+}
+.world-menu-row__action {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--type-ui-label-size);
+  font-weight: 600;
+  color: var(--primary);
+}
+
+/* ── Compact Explorer: a one-tap list ────────────────────── */
+/* Switched on by WorldExplorer (COMPACT_QUERY), not by a media
+   query here, so markup and layout can never disagree. */
+.world-explorer__panel[data-compact] {
+  inline-size: min(100%, 36rem);
+  gap: var(--space-4);
+}
+.world-explorer__panel[data-compact] .world-explorer__title {
+  margin-block-start: 0;
+  font-size: var(--type-h3-size);
+  line-height: var(--type-h3-line);
+}
+.world-explorer__panel[data-compact] .world-explorer__subtitle {
+  margin-block-start: var(--space-1);
+}
+.world-explorer__panel[data-compact] .world-explorer__note {
+  text-align: start;
+}
+.world-list {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.world-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  inline-size: 100%;
+  min-block-size: 4rem;
+  padding: var(--space-2) var(--space-3) var(--space-2) var(--space-2);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  background: color-mix(in srgb, var(--foreground) 3%, transparent);
+  color: var(--foreground);
+  text-align: start;
+  cursor: pointer;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+[dir='rtl'] .world-row {
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-3);
+}
+@media (hover: hover) {
+  .world-row:hover {
+    border-color: color-mix(in srgb, var(--primary) 45%, transparent);
   }
 }
+.world-row:active,
+.world-row[data-preparing] {
+  border-color: var(--primary);
+  background: color-mix(in srgb, var(--primary) 12%, transparent);
+}
+.world-row[aria-current] {
+  border-color: var(--primary);
+}
+.world-row:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+.world-row .world-tile__text {
+  flex: 1;
+}
+/* A small window onto the world: its background, primary and accent. */
+.world-row__swatch {
+  flex-shrink: 0;
+  inline-size: 4.5rem;
+  block-size: 3rem;
+  border-radius: var(--radius-md);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--foreground) 18%, transparent);
+}
+.world-row__swatch::before {
+  content: '';
+  position: absolute;
+  inset-block-end: 18%;
+  inset-inline-start: 20%;
+  inline-size: 1.6rem;
+  block-size: 1.6rem;
+  border-radius: 50%;
+  background: var(--primary);
+}
+.world-row__swatch .world-tile__swatch-ink {
+  inset-block-start: 18%;
+  inset-inline-end: 22%;
+  inline-size: 1.15rem;
+  block-size: 1.15rem;
+}
+.world-row__current {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  flex-shrink: 0;
+  max-inline-size: 40%;
+  font-size: var(--type-ui-meta-size);
+  font-weight: 600;
+  color: var(--primary);
+}
+
+/* ── Responsive ─────────────────────────────────────────── */
+/* Phones: the Explorer is a bottom sheet. */
 @media (max-width: 639.98px) {
   .world-explorer {
     place-items: end stretch;
     padding: 0;
   }
-  .world-explorer__panel {
+  .world-explorer__panel,
+  .world-explorer__panel[data-compact] {
     inline-size: 100%;
     max-block-size: 92dvh;
     border-end-start-radius: 0;
@@ -673,52 +804,6 @@
   }
   @keyframes explorer-sheet-in {
     from { transform: translateY(24px); opacity: 0; }
-  }
-  /* Phones: the worlds first, then the preview, details after. */
-  .world-explorer__body {
-    display: contents;
-  }
-  .world-explorer__tiles {
-    order: 1;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .world-tile,
-  .world-tile:nth-child(n + 4) {
-    grid-column: auto;
-  }
-  .world-tile:last-child:nth-child(odd) {
-    grid-column: 1 / -1;
-  }
-  .world-tile {
-    gap: var(--space-2);
-    padding-inline-end: var(--space-2);
-  }
-  .world-tile__swatch {
-    inline-size: 2rem;
-    block-size: 2rem;
-  }
-  /* The badge sits on the tile's corner, so it takes no text width. */
-  .world-tile[data-current] {
-    padding-inline-end: var(--space-2);
-  }
-  .world-tile__current {
-    inset-block-start: -0.4rem;
-    inset-inline-end: -0.4rem;
-  }
-  .world-explorer__stage { order: 2; }
-  .world-explorer__details { order: 3; }
-  .world-explorer__footer { order: 4; }
-  .world-preview {
-    min-block-size: 11.5rem;
-  }
-  .wp-hero {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .wp-card-wrap {
-    display: none;
-  }
-  .world-explorer__enter {
-    align-self: stretch;
   }
   /* Three equal segments across the sheet. The visible label is
      decorative (the group carries the name) and would not fit. */
@@ -734,15 +819,6 @@
     justify-content: center;
     min-block-size: 2.75rem;
     padding-inline: var(--space-1);
-  }
-}
-/* The narrowest phones: one world per row, so names never break. */
-@media (max-width: 359.98px) {
-  .world-explorer__tiles {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .world-tile {
-    min-block-size: 3rem;
   }
 }
 

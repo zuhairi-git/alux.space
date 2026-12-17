@@ -389,7 +389,12 @@
     "hint": "Mit den Pfeiltasten Vorschau, mit Enter reisen.",
     "ambient": "Umgebungsbewegung",
     "ambientDescription": "Bewegte Hintergrundeffekte anhalten",
-    "inspiredBy": "Inspiriert von {{title}}"
+    "inspiredBy": "Inspiriert von {{title}}",
+    "chooseTitle": "Wähle eine Welt",
+    "chooseSubtitle": "Tippe auf eine Welt, um das Aussehen der ganzen Website zu ändern.",
+    "change": "Ändern",
+    "undo": "Rückgängig",
+    "undoLabel": "Rückgängig: zurück zu {{world}}"
   },
   "loading": {
     "page": "Seite wird geladen",

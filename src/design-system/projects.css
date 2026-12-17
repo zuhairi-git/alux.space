@@ -99,8 +99,8 @@
 }
 
 /* Arabic never tracks and has no case, whatever the project asks for. */
-:lang(ar) [data-project],
-[data-project]:lang(ar) {
+:is(:lang(ar), :lang(fa)) [data-project],
+[data-project]:is(:lang(ar), :lang(fa)) {
   --project-display-track: 0em;
   --project-kicker-track:  0em;
   --project-kicker-case:   none;

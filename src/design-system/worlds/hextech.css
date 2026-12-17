@@ -259,7 +259,7 @@
   --veil-bg: rgba(243, 236, 221, 0.92);
 }
 
-[data-world='hextech']:lang(ar) {
+[data-world='hextech']:is(:lang(ar), :lang(fa)) {
   --font-heading: 'Reem Kufi', var(--font-arabic);
   --font-kicker: 'Reem Kufi', var(--font-arabic);
   --font-body: var(--font-arabic);

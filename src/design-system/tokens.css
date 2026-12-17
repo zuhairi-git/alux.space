@@ -1023,8 +1023,9 @@
    - IBM Plex Sans Arabic stops at 700.
    The second selector gives an Arabic passage inside an English or Finnish
    page (a quotation, the specimen page) the same values. */
-:root:lang(ar),
-[lang='ar'] {
+:root:is(:lang(ar), :lang(fa)),
+[lang='ar'],
+[lang='fa'] {
   --font-heading:  var(--font-arabic);
   --font-body:     var(--font-arabic);
   --font-reading:  var(--font-arabic);

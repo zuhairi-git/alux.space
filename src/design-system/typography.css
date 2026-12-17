@@ -255,24 +255,25 @@
   /* Arabic: never tracked, never italic, never synthesised bolder than
      the family provides. Utilities such as tracking-wide and uppercase are
      written for Latin and must not leak into Arabic text. */
-  :lang(ar) *:not([dir='ltr'], [dir='ltr'] *, code, pre, kbd, samp) {
+  :is(:lang(ar), :lang(fa)) *:not([dir='ltr'], [dir='ltr'] *, code, pre, kbd, samp) {
     letter-spacing: 0 !important;
   }
 
-  :lang(ar) * {
+  :is(:lang(ar), :lang(fa)) * {
     font-synthesis: none;
   }
 
   /* An Arabic passage inside a page in another language picks up the Arabic
      tokens (tokens.css), so re-apply the two properties body set from them. */
-  [lang='ar'] {
+  [lang='ar'],
+  [lang='fa'] {
     font-family: var(--font-body);
     line-height: var(--type-body-line);
   }
 
-  :lang(ar) em,
-  :lang(ar) i,
-  :lang(ar) cite {
+  :is(:lang(ar), :lang(fa)) em,
+  :is(:lang(ar), :lang(fa)) i,
+  :is(:lang(ar), :lang(fa)) cite {
     font-style: normal;
     font-weight: 600;
   }

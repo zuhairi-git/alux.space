@@ -145,6 +145,52 @@ function TravelStatus({ t }: { t: (key: string, p?: Record<string, string>) => s
   );
 }
 
+/* ── Undo (after a one-tap switch) ────────────────────────── */
+
+const UNDO_MS = 8000;
+
+/** "Now in Hextech · Undo". Stays while it is hovered or focused. */
+function UndoTravel({ t }: { t: (key: string, p?: Record<string, string>) => string }) {
+  const { undo, dismissUndo, travelTo, explorerOpen } = useWorld();
+  const [held, setHeld] = useState(false);
+
+  useEffect(() => {
+    if (!undo) {
+      setHeld(false);
+      return;
+    }
+    if (held) return;
+    const timer = window.setTimeout(dismissUndo, UNDO_MS);
+    return () => window.clearTimeout(timer);
+  }, [undo, held, dismissUndo]);
+
+  if (!undo || explorerOpen) return null;
+  const name = (id: typeof undo.from) => t(getWorld(id).nameKey);
+  return (
+    <div className="world-travel-status">
+      {/* Not a live region: WorldLayer already announces the new world. */}
+      <div
+        className="world-travel-status__pill world-travel-status__pill--undo surface-floating"
+        // Touch has no hover: a tap would otherwise hold the message open.
+        onPointerEnter={(event) => event.pointerType === 'mouse' && setHeld(true)}
+        onPointerLeave={() => setHeld(false)}
+        onFocus={() => setHeld(true)}
+        onBlur={() => setHeld(false)}
+      >
+        <span className="type-ui-label">{t('worldExplorer.entered', { world: name(undo.to) })}</span>
+        <Button
+          variant="secondary"
+          size="sm"
+          aria-label={t('worldExplorer.undoLabel', { world: name(undo.from) })}
+          onClick={(event) => void travelTo(undo.from, { origin: event.currentTarget })}
+        >
+          {t('worldExplorer.undo')}
+        </Button>
+      </div>
+    </div>
+  );
+}
+
 /* ── Layer ────────────────────────────────────────────────── */
 
 /**
@@ -180,6 +226,7 @@ export default function WorldLayer() {
       <RouteProgress label={t('loading.page')} />
       <LanguageVeil />
       <TravelStatus t={t} />
+      <UndoTravel t={t} />
       {explorerOpen && <WorldExplorer />}
       <LiveRegion message={announcement} priority="polite" />
     </>

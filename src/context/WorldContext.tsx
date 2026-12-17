@@ -44,6 +44,8 @@ import type {
 interface TravelRequest {
   /** Element (or point) the portal opens from. */
   origin?: HTMLElement | { x: number; y: number } | null;
+  /** Offer a way back after landing (for one-tap switches with no confirm step). */
+  undoable?: boolean;
 }
 
 export interface WorldContextValue {
@@ -58,6 +60,9 @@ export interface WorldContextValue {
   transitions: TransitionState;
   travelTo: (world: WorldId, request?: TravelRequest) => Promise<boolean>;
   cancelTravel: () => void;
+  /** The last undoable travel, while its Undo message should show. */
+  undo: { from: WorldId; to: WorldId } | null;
+  dismissUndo: () => void;
   setAppearance: (appearance: AppearancePreference) => void;
   /** Ambient (decorative, looping) motion: on, or paused by the user. */
   ambient: AmbientMode;
@@ -87,6 +92,7 @@ export function WorldProvider({ children }: { children: React.ReactNode }) {
   const transitions = useSyncExternalStore(subscribeTransitions, getTransitionState, getServerTransitionState);
   const ambient = useSyncExternalStore(subscribeAmbient, getAmbient, getServerAmbient);
   const [explorerOpen, setExplorerOpen] = useState(false);
+  const [undo, setUndo] = useState<WorldContextValue['undo']>(null);
   const explorerTrigger = useRef<HTMLElement | null>(null);
 
   // The bootstrap script set <html> before paint. If React re-rendered the
@@ -108,8 +114,10 @@ export function WorldProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const travelTo = useCallback(
-    (world: WorldId, request: TravelRequest = {}) =>
-      travelToWorld(world, {
+    (world: WorldId, request: TravelRequest = {}) => {
+      const from = getWorldSnapshot().world;
+      setUndo(null);
+      return travelToWorld(world, {
         origin: originPoint(request.origin),
         // The Explorer closes in the same frame the new world is applied, so
         // the portal reveals the destination, not the dialog.
@@ -119,10 +127,14 @@ export function WorldProvider({ children }: { children: React.ReactNode }) {
         if (landed && trigger && document.activeElement === document.body) {
           trigger.focus({ preventScroll: true });
         }
+        if (landed && request.undoable && from !== world) setUndo({ from, to: world });
         return landed;
-      }),
+      });
+    },
     [],
   );
+
+  const dismissUndo = useCallback(() => setUndo(null), []);
 
   const setAppearance = useCallback((appearance: AppearancePreference) => {
     const doc = document as DocumentWithViewTransition;
@@ -151,6 +163,8 @@ export function WorldProvider({ children }: { children: React.ReactNode }) {
       transitions,
       travelTo,
       cancelTravel: cancelWorldTravel,
+      undo,
+      dismissUndo,
       setAppearance,
       ambient,
       setAmbient,
@@ -158,7 +172,7 @@ export function WorldProvider({ children }: { children: React.ReactNode }) {
       openExplorer,
       closeExplorer,
     }),
-    [snapshot, transitions, ambient, travelTo, setAppearance, explorerOpen, openExplorer, closeExplorer],
+    [snapshot, transitions, ambient, travelTo, undo, dismissUndo, setAppearance, explorerOpen, openExplorer, closeExplorer],
   );
 
   return <WorldContext.Provider value={value}>{children}</WorldContext.Provider>;
@@ -173,6 +187,8 @@ const FALLBACK: WorldContextValue = {
   transitions: getServerTransitionState(),
   travelTo: async () => false,
   cancelTravel: () => {},
+  undo: null,
+  dismissUndo: () => {},
   setAppearance: () => {},
   ambient: 'on',
   setAmbient: () => {},

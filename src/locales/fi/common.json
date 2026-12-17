@@ -389,7 +389,12 @@
     "hint": "Esikatsele nuolinäppäimillä, siirry Enterillä.",
     "ambient": "Taustaliike",
     "ambientDescription": "Pysäytä liikkuvat taustatehosteet",
-    "inspiredBy": "Inspiraationa {{title}}"
+    "inspiredBy": "Inspiraationa {{title}}",
+    "chooseTitle": "Valitse maailma",
+    "chooseSubtitle": "Napauta maailmaa, niin koko sivuston ulkoasu vaihtuu.",
+    "change": "Vaihda",
+    "undo": "Kumoa",
+    "undoLabel": "Kumoa: takaisin maailmaan {{world}}"
   },
   "loading": {
     "page": "Ladataan sivua",

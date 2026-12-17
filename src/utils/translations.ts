@@ -5,6 +5,7 @@ import { i18n, getLocaleConfig } from '../i18n';
 import enTranslations from '../locales/en/common.json';
 import fiTranslations from '../locales/fi/common.json';
 import arTranslations from '../locales/ar/common.json';
+import faTranslations from '../locales/fa/common.json';
 
 import svTranslations from '../locales/sv/common.json';
 import deTranslations from '../locales/de/common.json';
@@ -16,6 +17,7 @@ const staticTranslations: Record<string, TranslationObject> = {
   en: enTranslations as TranslationObject,
   fi: fiTranslations as TranslationObject,
   ar: arTranslations as TranslationObject,
+  fa: faTranslations as TranslationObject,
   sv: svTranslations as TranslationObject,
   de: deTranslations as TranslationObject,
   es: esTranslations as TranslationObject,

@@ -67,6 +67,20 @@ export const PROSE: Record<Locale, ProseSample> = {
     beforeCode: 'نُقل واحد وثلاثون رسماً بيانياً إلى عرض واحد باسم ',
     afterCode: '. لم يطلب أحد إعادتها.',
   },
+  fa: {
+    opening:
+      'نسخهٔ اول داشبورد به هر پرسشی که تا آن روز از آن پرسیده شده بود پاسخ می‌داد. مشکل همین بود: تحلیلگر تازه‌وارد با چهل نمودار روبه‌رو می‌شد و هیچ نشانه‌ای نداشت که این هفته کدام سه‌تا مهم‌اند.',
+    heading: 'از تصمیم شروع کنید',
+    beforeLink:
+      'با چهارده نفر که از گزارش‌ها برای تصمیم‌گیری استفاده می‌کردند مصاحبه کردیم و پرسیدیم یک ساعت پس از خواندن گزارش چه می‌کنند. ',
+    link: 'تقریباً همهٔ آن‌ها',
+    afterLink: ' دو یا سه عدد را در پیامی برای شخص دیگری کپی می‌کردند.',
+    items: ['از گزارش قبلی چه چیزی تغییر کرده است', 'آیا تغییر آن‌قدر بزرگ هست که اقدام کنیم', 'چه کسی باید بداند'],
+    quote: 'من تصویر کامل را لازم ندارم. باید بدانم دوشنبه چه بگویم.',
+    subheading: 'چه چیزهایی را حذف کردیم',
+    beforeCode: 'سی‌ویک نمودار به پشت یک نمای واحد با نام ',
+    afterCode: ' منتقل شد. هیچ‌کس خواستار بازگشت آن‌ها نشد.',
+  },
   sv: {
     opening:
       'Den första versionen av instrumentpanelen besvarade varje fråga som någon någonsin hade ställt till den. Det var problemet: en ny analytiker möttes av fyrtio diagram och ingen antydan om vilka tre som var viktiga den här veckan.',

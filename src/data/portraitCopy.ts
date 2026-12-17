@@ -55,6 +55,18 @@ export const PORTRAIT_COPY: Record<Locale, PortraitCopy> = {
       'مبني ومختبر وفق WCAG 2.2 AA: التباين، والتنقل بلوحة المفاتيح، وقارئات الشاشة، وتقليل الحركة.',
     ],
   },
+  fa: {
+    factsTitle: 'حقایق کوتاه',
+    close: 'بستن حقایق کوتاه',
+    localTime: 'ساعت در هلسینکی {{time}} است',
+    languages: 'زبان‌ها',
+    experience: 'مسیر حرفه‌ای',
+    proofDetails: [
+      'Workflow، Market Intelligence و Career Coach، هر کدام به‌صورت اپ iOS و Android با حس بومی ساخته شده‌اند و می‌توانید همین‌جا در مرورگر امتحانشان کنید.',
+      'میزکارهای فشردهٔ مدیریت و تحلیل با اولویت صفحه‌کلید برای تیم‌های سازمانی.',
+      'ساخته و آزمون‌شده بر پایهٔ WCAG 2.2 AA: کنتراست، مسیرهای صفحه‌کلید، صفحه‌خوان‌ها و کاهش حرکت.',
+    ],
+  },
   sv: {
     factsTitle: 'Snabbfakta',
     close: 'Stäng snabbfakta',

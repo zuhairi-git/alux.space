@@ -389,7 +389,12 @@
     "hint": "Usa las flechas para previsualizar y Enter para viajar.",
     "ambient": "Movimiento ambiental",
     "ambientDescription": "Pausar los efectos de fondo en movimiento",
-    "inspiredBy": "Inspirado en {{title}}"
+    "inspiredBy": "Inspirado en {{title}}",
+    "chooseTitle": "Elige un mundo",
+    "chooseSubtitle": "Toca un mundo para cambiar el aspecto de todo el sitio.",
+    "change": "Cambiar",
+    "undo": "Deshacer",
+    "undoLabel": "Deshacer: volver a {{world}}"
   },
   "loading": {
     "page": "Cargando la página",

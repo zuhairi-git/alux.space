@@ -789,6 +789,235 @@ export const HOME_COPY: Record<Locale, HomeLocaleCopy> = {
     contactLinkedin: 'تواصل عبر LinkedIn',
     contactDesignSystem: 'استكشف نظام تصميم Alux',
   },
+  fa: {
+    heroEyebrow: 'علی الزهیری · راهبرد محصول × تجربه کاربری بومی هوش مصنوعی × سیستم‌های طراحی',
+    heroTitlePre: 'تبدیل سیستم‌های پیچیدهٔ سازمانی و هوش مصنوعی به ',
+    heroTitleHighlight: 'محصولاتی که مردم به آن‌ها اعتماد می‌کنند',
+    heroTitlePost: '.',
+    heroDescription:
+      'من مالکیت محصول، معماری سیستم‌های طراحی و مهندسی چندپلتفرمی را به هم پیوند می‌دهم و تجربه‌های دیجیتال آرام و قابل‌اندازه‌گیری را بر روی iOS، Android و وب تحویل می‌دهم.',
+    ctaPrimary: 'مشاهدهٔ منتخب کارها',
+    ctaPrototypes: 'آزمودن نمونه‌های زنده',
+    portraitRole: 'مالک محصول و رهبر طراحی',
+    portraitLocation: 'هلسینکی، فنلاند',
+    portraitCaption: '3 اکوسیستم موبایل دوسیستم‌عاملی · میزکارهای دسکتاپ · WCAG 2.2 AA',
+
+    flagshipKicker: '01 · اکوسیستم‌های محصول تعاملی',
+    flagshipTitle: 'فقط مطالعهٔ موردی نخوانید؛ اپلیکیشن‌های زنده را امتحان کنید.',
+    flagshipSubtitle:
+      'میان سه اکوسیستم شاخص جابه‌جا شوید که با iOS 26 Liquid Glass، Android 16 Material 3 Expressive و فضاهای کاری سازمانی دسکتاپ ساخته شده‌اند.',
+    flagshipReadCase: 'خواندن مطالعهٔ موردی',
+    flagshipTryApp: 'باز کردن در استودیو',
+    flagships: [
+      {
+        id: 'workflow',
+        kicker: 'همکاری سازمانی · 3 پلتفرم',
+        title: 'پلتفرم گردش کار و پورتال همکاری',
+        thesis:
+          'یک مرکز کاری یکپارچه شامل خلاصهٔ صبحگاهی هوش مصنوعی، رصد سرعت اسپرینت، حاکمیت فضای کاری و یک پورتال کامل مدیریت دسکتاپ با گزارش‌های ممیزی Copilot.',
+        caseStudyHref: '/portfolio/workflow',
+        coverImage: '/images/portfolio/workflow/cover.jpg',
+        metrics: [
+          { value: '92%', label: 'پذیرش دستیار هوشمند' },
+          { value: '3 OS', label: 'iOS · Android · Web' },
+          { value: '-38%', label: 'زمان بازبینی طراحی' },
+        ],
+        highlights: [
+          'دستیار هوشمند منبع‌دار با اولویت‌بندی فوری کارهای عقب‌افتاده تنها با یک ضربه',
+          'پورتال کامل دسکتاپ با نوار فرمان Cmd+K، مدیریت دسترسی‌ها و قواعد هشدار',
+          'هماهنگی بصری و حرکتی بومی میان iOS 26 Liquid Glass و Android 16 M3 Expressive',
+        ],
+        platforms: [
+          { id: 'web', label: 'پورتال دسکتاپ', badge: 'اپ وب', href: '/portfolio/workflow/admin', icon: 'laptop_windows' },
+          { id: 'ios', label: 'اپ iOS 26', badge: 'Liquid Glass', href: '/mobile/workflow/ios', icon: 'ios', external: true },
+          { id: 'android', label: 'اپ Android 16', badge: 'M3 Expressive', href: '/mobile/workflow/android', icon: 'android', external: true },
+        ],
+      },
+      {
+        id: 'market',
+        kicker: 'فین‌تک · هوش مصنوعی منبع‌دار',
+        title: 'پلتفرم هوش بازارهای مالی',
+        thesis:
+          'یک ایستگاه پژوهش مالی موبایل با خلاصهٔ سود مستند به منابع رسمی، نمودارهای تعاملی و هشدارهای فوری به زبان طبیعی.',
+        caseStudyHref: '/portfolio/market-intelligence',
+        coverImage: '/images/portfolio/market/market-intellegence.jpg',
+        metrics: [
+          { value: '100%', label: 'پاسخ‌های مستند به منبع' },
+          { value: '<1.8s', label: 'تولید خلاصهٔ مالی' },
+          { value: '4.9★', label: 'امتیاز تحلیلگران' },
+        ],
+        highlights: [
+          'هر نتیجه‌گیری هوشمند مستقیماً به گزارش‌های افشا و متن تماس‌های سود پیوند دارد',
+          'نمودارهای قیمتی تعاملی چندبازه‌ای با اعداد هم‌عرض و دقیق',
+          'سازندهٔ هشدار هوشمند که حرکت قیمت را با تحلیل لحن افشاهای مالی ترکیب می‌کند',
+        ],
+        platforms: [
+          { id: 'ios', label: 'ایستگاه iOS 26', badge: 'Liquid Glass', href: '/mobile/market-intelligence/ios', icon: 'ios', external: true },
+          { id: 'android', label: 'ایستگاه Android 16', badge: 'M3 Expressive', href: '/mobile/market-intelligence/android', icon: 'android', external: true },
+        ],
+      },
+      {
+        id: 'jobseeking',
+        kicker: 'هوش مصرفی · تطبیق توضیح‌پذیر',
+        title: 'مربی مسیر شغلی و جویای کار',
+        thesis:
+          'یک اپلیکیشن شفاف برای کشف شغل که دلیل درصد تطابق را توضیح می‌دهد («چرا 94%؟») و مربی هوشمند رزومه و مصاحبهٔ آزمایشی را همراه دارد.',
+        caseStudyHref: '/portfolio/jobseeking',
+        coverImage: '/images/portfolio/jobseeking/cover.jpg',
+        metrics: [
+          { value: '94%', label: 'شفافیت تطابق' },
+          { value: '3.2×', label: 'سرعت ارسال درخواست' },
+          { value: '2 OS', label: 'تجربهٔ بومی' },
+        ],
+        highlights: [
+          'تفکیک روشن تطابق مهارت، فاصله، ساعت کاری و حقوق مورد انتظار',
+          'ارسال سریع درخواست با یک ضربه و نامهٔ پوششی شخصی‌سازی‌شدهٔ قابل ویرایش',
+          'حالت مصاحبهٔ آزمایشی تعاملی و بازبینی فوری رزومه',
+        ],
+        platforms: [
+          { id: 'ios', label: 'اپ iOS 26', badge: 'Liquid Glass', href: '/mobile/jobseeking/ios', icon: 'ios', external: true },
+          { id: 'android', label: 'اپ Android 16', badge: 'M3 Expressive', href: '/mobile/jobseeking/android', icon: 'android', external: true },
+        ],
+      },
+    ],
+
+    strategicKicker: '02 · راهبرد، حاکمیت و تجربه کاربری هوش مصنوعی',
+    strategicTitle: 'مطالعه‌های عمیق در مبادلات محصول، سیستم‌های طراحی و عامل‌های هوشمند.',
+    strategicSubtitle:
+      'هر مطالعه چارچوب تصمیم‌گیری اجرایی را با شبیه‌ساز تعاملی یا آزمایشگاه بازرسی زنده ترکیب می‌کند.',
+    strategicViewAll: 'مشاهدهٔ همهٔ مطالعه‌های موردی (11)',
+    strategicItems: [
+      {
+        slug: '/portfolio/healthcare-prioritization',
+        kicker: 'مالکیت محصول · حوزهٔ سلامت',
+        title: 'اولویت‌بندی محصول در حوزهٔ سلامت',
+        summary: 'توازن میان انطباق پزشکی، بدهی فنی و رشد درآمد، همراه با شبیه‌ساز تعاملی مبادلات و ارائهٔ اجرایی.',
+        badge: 'شبیه‌ساز تعاملی',
+        icon: 'verified',
+      },
+      {
+        slug: '/portfolio/accessibility',
+        kicker: 'سیستم‌های طراحی · فراگیری',
+        title: 'سیستم طراحی فراگیر (WCAG 2.2)',
+        summary: 'پایه‌گذاری توکن‌های طراحی، مدیریت فوکوس و پشتیبانی چندزبانه با معیارهای دسترس‌پذیری از همان روز نخست.',
+        badge: 'مطالعهٔ سیستمی',
+        icon: 'accessibility_new',
+      },
+      {
+        slug: '/portfolio/promptforge',
+        kicker: 'ابزارهای طراحی هوشمند · استودیوی دسکتاپ',
+        title: 'استودیوی دسکتاپ PromptForge',
+        summary: 'فضای کاری که پرامپت‌های ساخت‌یافته را به رابط‌های کاربری متصل به توکن‌های سیستم طراحی تبدیل می‌کند.',
+        badge: 'آزمایشگاه زندهٔ دسکتاپ',
+        icon: 'auto_awesome',
+      },
+      {
+        slug: '/portfolio/axiom',
+        kicker: 'توکن‌های طراحی هوشمند · حاکمیت خودکار',
+        title: 'سیستم طراحی Axiom مبتنی بر هوش مصنوعی',
+        summary: 'به‌کارگیری هوش مصنوعی در نام‌گذاری توکن‌ها، بررسی کنتراست و پیشنهاد خودکار اصلاحات دسترس‌پذیری.',
+        badge: 'بازرس تعاملی',
+        icon: 'token',
+      },
+      {
+        slug: '/portfolio/delegate',
+        kicker: 'عامل‌های هوشمند · اعتماد و کنترل',
+        title: 'Delegate: طراحی اعتماد در جریان‌های عاملی',
+        summary: 'طراحی سطوح استقلال، اقدام‌های قابل بازگشت و شفافیت برای عامل‌های چندمرحله‌ای.',
+        badge: 'مطالعهٔ تجربه کاربری هوش مصنوعی',
+        icon: 'smart_toy',
+      },
+      {
+        slug: '/portfolio/game-strategy',
+        kicker: 'راهبرد کمی · نگهداشت کاربر',
+        title: 'راهبرد توسعه و عرضهٔ بازی',
+        summary: 'مدل‌سازی اقتصاد بازی، پرسونای بازیکنان و برنامهٔ عرضهٔ مبتنی بر داده.',
+        badge: 'مطالعهٔ راهبردی',
+        icon: 'rocket_launch',
+      },
+    ],
+
+    ledgerKicker: '03 · رهبری و شیوهٔ کار',
+    ledgerTitle: 'بیش از یک دهه محصول‌سازی در جایی که راهبرد، طراحی و کد به هم می‌رسند.',
+    aboutHeading: 'از دمشق تا هلسینکی؛ ساختن وضوح در سیستم‌های پیچیده',
+    aboutParagraphs: [
+      'نرم‌افزار سازمانی به‌ندرت از کمبود قابلیت شکست می‌خورد؛ شکست آن وقتی است که پیچیدگی از توان درک انسان فراتر برود. کار من تبدیل جریان‌های سنگین و قابلیت‌های هوش مصنوعی به محصولاتی آرام و روشن است.',
+      'از آنجا که مدیریت محصول، سیستم‌های طراحی و مهندسی رابط کاربری را یکجا انجام می‌دهم، نقشه‌های راه اجرایی را مستقیماً به نمونه‌ها و محصولات بسیار قابل‌اتکا تبدیل می‌کنم.',
+    ],
+    nowBadge: 'نقش رهبری کنونی',
+    nowRole: 'مالک محصول و طراح ارشد',
+    nowCompany: 'Webropol · هلسینکی',
+    nowPeriod: '2023 – اکنون',
+    nowBullets: [
+      'رهبری همسوسازی نقشهٔ راه میان تیم‌های بین‌المللی و تجربهٔ سراسری پلتفرم',
+      'توسعهٔ جریان‌های تحلیل و نظرسنجی مبتنی بر هوش مصنوعی و حاکمیت سیستم طراحی',
+      'پیوند مستقیم پژوهش کاربران و ذی‌نفعان با اجرای مهندسی چابک',
+    ],
+
+    careerHeading: 'مسیر حرفه‌ای',
+    careerEntries: [
+      {
+        role: 'مالک محصول و طراح',
+        company: 'Webropol · هلسینکی',
+        period: '2023 – اکنون',
+        impact: 'مالکیت پلتفرم، هماهنگی میان تیم‌های بین‌المللی و یکپارچه‌سازی تحلیل هوشمند.',
+      },
+      {
+        role: 'طراح ارشد محصول',
+        company: 'Reslink Solutions · اسپو',
+        period: '2016 – 2023 · 7 سال',
+        impact: 'طراحی اکوسیستم‌های SaaS و اپلیکیشن‌های عملیات میدانی برای مشتریان سازمانی در سراسر جهان.',
+      },
+      {
+        role: 'طراح رابط و تجربه کاربری',
+        company: 'Reslink Solutions · هلسینکی',
+        period: '2014 – 2016 · 2 سال',
+        impact: 'پایه‌گذاری الگوهای تجربهٔ موبایل، چرخه‌های آزمون قابلیت استفاده و کتابخانه‌های مؤلفه.',
+      },
+    ],
+
+    capabilitiesHeading: 'ستون‌های اصلی',
+    capabilities: [
+      { title: 'راهبرد و مالکیت محصول', desc: 'نقشه‌های راه نتیجه‌محور، مبادلات انطباق و همسوسازی تیم‌ها.', icon: 'lightbulb' },
+      { title: 'معماری تجربه کاربری هوش مصنوعی', desc: 'منبع‌دهی، سطوح استقلال عامل‌ها و طراحی اعتماد.', icon: 'auto_awesome' },
+      { title: 'سیستم‌های طراحی چندظاهری', desc: 'توکن‌های معنایی، انطباق با WCAG 2.2 AA و پشتیبانی بومی از RTL.', icon: 'palette' },
+      { title: 'نمونه‌سازی پیشرفتهٔ برنامه‌نویسی', desc: 'ساخت اپلیکیشن‌های تعاملی با Next.js، React و TypeScript در سطح تولید.', icon: 'code' },
+    ],
+
+    stackHeading: 'ابزارها و فناوری‌ها',
+    stackGroups: [
+      { label: 'محصول و کشف', items: ['Jira', 'Confluence', 'Linear', 'Maze', 'Dovetail', 'Amplitude'] },
+      { label: 'طراحی و سیستم‌ها', items: ['Figma', 'Tokens Studio', 'FigJam', 'Storybook', 'WCAG 2.2 / axe'] },
+      { label: 'مهندسی و هوش مصنوعی', items: ['Next.js 15', 'React 19', 'TypeScript', 'Tailwind v4', 'Claude / OpenAI / Gemini'] },
+    ],
+
+    spokenHeading: 'زبان‌های کاری',
+    spokenLanguages: [
+      { code: 'AR', name: 'العربية', level: 'زبان مادری' },
+      { code: 'EN', name: 'English', level: 'تسلط حرفه‌ای روزمره' },
+      { code: 'FI', name: 'Suomi', level: 'سطح مقدماتی' },
+    ],
+
+    editorialKicker: '04 · مقالات و پادکست',
+    editorialTitle: 'مقاله‌ها و قسمت‌های پادکست دربارهٔ قضاوت انسانی در عصر هوش مصنوعی.',
+    featuredArticleBadge: 'مقالهٔ ویژه',
+    featuredArticleCta: 'خواندن کامل مقاله',
+    allArticlesCta: 'مرور همهٔ مقالات',
+
+    featuredAudioBadge: 'روایت صوتی · پخش‌کنندهٔ کوچک پایدار',
+    featuredAudioDesc:
+      'گوش دادن را از اینجا شروع کنید و با پخش‌کنندهٔ شناور پایین صفحه، آزادانه پروژه‌ها را مرور کنید.',
+    playAudioCta: 'پخش همین حالا',
+    pauseAudioCta: 'توقف',
+    openAudioStudioCta: 'باز کردن استودیوی صوتی',
+
+    endorsementsKicker: '05 · توصیه‌های حرفه‌ای',
+    contactTitle: 'در حال ساخت یک محصول جاه‌طلبانهٔ هوش مصنوعی یا توسعهٔ یک سیستم طراحی سازمانی هستید؟',
+    contactBody:
+      'چه برای گفت‌وگو دربارهٔ رهبری محصول، معماری تجربه‌های چندپلتفرمی یا فرصت‌های همکاری راهبردی، خوشحال می‌شوم با شما در تماس باشم.',
+    contactLinkedin: 'ارتباط از طریق LinkedIn',
+    contactDesignSystem: 'کاوش سیستم طراحی Alux',
+  },
   sv,
   de,
   es,

@@ -208,7 +208,7 @@
   --veil-bg: rgba(245, 248, 252, 0.92);
 }
 
-[data-world='trisolaris']:lang(ar) {
+[data-world='trisolaris']:is(:lang(ar), :lang(fa)) {
   --font-heading: var(--font-arabic);
   --font-body: var(--font-arabic);
   --font-reading: var(--font-arabic);

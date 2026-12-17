@@ -389,7 +389,12 @@
     "hint": "Förhandsgranska med piltangenterna, res med Enter.",
     "ambient": "Bakgrundsrörelse",
     "ambientDescription": "Pausa de rörliga bakgrundseffekterna",
-    "inspiredBy": "Inspirerad av {{title}}"
+    "inspiredBy": "Inspirerad av {{title}}",
+    "chooseTitle": "Välj en värld",
+    "chooseSubtitle": "Tryck på en värld för att ändra hela webbplatsens utseende.",
+    "change": "Byt",
+    "undo": "Ångra",
+    "undoLabel": "Ångra: tillbaka till {{world}}"
   },
   "loading": {
     "page": "Laddar sidan",

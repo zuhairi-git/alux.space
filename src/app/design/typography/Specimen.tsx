@@ -33,6 +33,7 @@ const SCRIPT_NOTES: Record<Locale, string> = {
   en: 'Latin',
   fi: 'Latin, long compounds',
   ar: 'Arabic, right to left',
+  fa: 'Persian, right to left',
   sv: 'Latin, Å Ä Ö',
   de: 'Latin, long compounds, ß',
   es: 'Latin, Ñ ¿ ¡',

@@ -56,7 +56,7 @@ const ROUTES = [
 ];
 
 // The languages the site ships (src/i18n.ts).
-const LOCALES = ['en', 'fi', 'ar', 'sv', 'de', 'es', 'da'];
+const LOCALES = ['en', 'fi', 'ar', 'fa', 'sv', 'de', 'es', 'da'];
 
 // Every world in every appearance it is designed for (src/worlds/registry.ts).
 const WORLDS = [

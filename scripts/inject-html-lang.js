@@ -31,6 +31,7 @@ const LOCALE_ATTRIBUTES = {
   en: { lang: 'en', dir: 'ltr' },
   fi: { lang: 'fi', dir: 'ltr' },
   ar: { lang: 'ar', dir: 'rtl' },
+  fa: { lang: 'fa', dir: 'rtl' },
   sv: { lang: 'sv', dir: 'ltr' },
   de: { lang: 'de', dir: 'ltr' },
   es: { lang: 'es', dir: 'ltr' },

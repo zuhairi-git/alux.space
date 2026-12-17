@@ -389,7 +389,12 @@
     "hint": "Forhåndsvis med piletasterne, rejs med Enter.",
     "ambient": "Baggrundsbevægelse",
     "ambientDescription": "Sæt de bevægelige baggrundseffekter på pause",
-    "inspiredBy": "Inspireret af {{title}}"
+    "inspiredBy": "Inspireret af {{title}}",
+    "chooseTitle": "Vælg en verden",
+    "chooseSubtitle": "Tryk på en verden for at ændre hele sidens udseende.",
+    "change": "Skift",
+    "undo": "Fortryd",
+    "undoLabel": "Fortryd: tilbage til {{world}}"
   },
   "loading": {
     "page": "Indlæser siden",

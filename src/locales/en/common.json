@@ -389,7 +389,12 @@
     "hint": "Use the arrow keys to preview, Enter to travel.",
     "ambient": "Ambient motion",
     "ambientDescription": "Pause the moving background effects",
-    "inspiredBy": "Inspired by {{title}}"
+    "inspiredBy": "Inspired by {{title}}",
+    "chooseTitle": "Choose a world",
+    "chooseSubtitle": "Tap a world to change how the whole site looks.",
+    "change": "Change",
+    "undo": "Undo",
+    "undoLabel": "Undo: go back to {{world}}"
   },
   "loading": {
     "page": "Loading page",

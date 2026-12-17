@@ -17,9 +17,11 @@ const preloadExplorer = () => {
  * Two parts: a quick light/dark toggle for the current world (disabled,
  * with the reason in its tooltip, when the world exists in one appearance
  * only — Nebula), and the world orb, which opens the World Explorer.
+ * `showWorld={false}` leaves only the toggle, for menus that show the world
+ * as its own labelled row (WorldMenuRow).
  * Kept at this path so existing imports keep working.
  */
-export default function ThemeSwitch() {
+export default function ThemeSwitch({ showWorld = true }: { showWorld?: boolean }) {
   const { definition, resolvedAppearance, setAppearance, openExplorer, explorerOpen } = useWorld();
   const { locale } = useLanguage();
   const { t } = useTranslations(locale);
@@ -38,7 +40,7 @@ export default function ThemeSwitch() {
   }`;
 
   return (
-    <div className="world-switch" role="group" aria-label={t('worlds.label')}>
+    <div className="world-switch" role="group" aria-label={t(showWorld ? 'worlds.label' : 'appearance.label')}>
       <Tooltip text={toggleLabel} className="world-switch__slot">
         {/* eslint-disable-next-line design-system/no-raw-html-elements -- compact round toggle inside the world capsule */}
         <button
@@ -51,29 +53,33 @@ export default function ThemeSwitch() {
           <Icon name={resolvedAppearance === 'dark' ? 'dark_mode' : 'light_mode'} size="md" />
         </button>
       </Tooltip>
-      <span className="world-switch__divider" aria-hidden="true" />
-      <Tooltip text={t('worldExplorer.open')} className="world-switch__slot">
-        {/* eslint-disable-next-line design-system/no-raw-html-elements -- world orb trigger; opens the World Explorer dialog */}
-        <button
-          type="button"
-          className="world-switch__world"
-          onClick={(event) => openExplorer(event.currentTarget)}
-          onPointerEnter={preloadExplorer}
-          onFocus={preloadExplorer}
-          aria-haspopup="dialog"
-          aria-expanded={explorerOpen}
-          aria-label={explorerLabel}
-        >
-          <span className="world-orb" aria-hidden="true">
-            <span className="world-motif" />
-            <span className="world-orb__core" />
-          </span>
-          <span className="world-switch__text" aria-hidden="true">
-            <span className="world-switch__name">{worldName}</span>
-            <span className="world-switch__caption">{caption}</span>
-          </span>
-        </button>
-      </Tooltip>
+      {showWorld && (
+        <>
+          <span className="world-switch__divider" aria-hidden="true" />
+          <Tooltip text={t('worldExplorer.open')} className="world-switch__slot">
+            {/* eslint-disable-next-line design-system/no-raw-html-elements -- world orb trigger; opens the World Explorer dialog */}
+            <button
+              type="button"
+              className="world-switch__world"
+              onClick={(event) => openExplorer(event.currentTarget)}
+              onPointerEnter={preloadExplorer}
+              onFocus={preloadExplorer}
+              aria-haspopup="dialog"
+              aria-expanded={explorerOpen}
+              aria-label={explorerLabel}
+            >
+              <span className="world-orb" aria-hidden="true">
+                <span className="world-motif" />
+                <span className="world-orb__core" />
+              </span>
+              <span className="world-switch__text" aria-hidden="true">
+                <span className="world-switch__name">{worldName}</span>
+                <span className="world-switch__caption">{caption}</span>
+              </span>
+            </button>
+          </Tooltip>
+        </>
+      )}
     </div>
   );
 }

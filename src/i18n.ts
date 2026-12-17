@@ -10,7 +10,7 @@
  * scripts/inject-html-lang.js for the static export.
  */
 
-export type Locale = 'en' | 'fi' | 'ar' | 'sv' | 'de' | 'es' | 'da';
+export type Locale = 'en' | 'fi' | 'ar' | 'fa' | 'sv' | 'de' | 'es' | 'da';
 export type Direction = 'ltr' | 'rtl';
 
 export interface LocaleConfig {
@@ -70,6 +70,17 @@ export const LOCALE_CONFIG: Record<Locale, LocaleConfig> = {
     dateLocale: 'ar-u-nu-latn',
     machineTranslated: true,
   },
+  fa: {
+    code: 'fa',
+    label: 'فارسی',
+    englishLabel: 'Persian (Farsi)',
+    dir: 'rtl',
+    htmlLang: 'fa',
+    ogLocale: 'fa_IR',
+    // Western digits, as for Arabic: the rest of the site uses Latin numerals.
+    dateLocale: 'fa-u-nu-latn',
+    machineTranslated: true,
+  },
   sv: {
     code: 'sv',
     label: 'Svenska',
@@ -113,7 +124,7 @@ export const LOCALE_CONFIG: Record<Locale, LocaleConfig> = {
 };
 
 export const i18n = {
-  locales: ['en', 'fi', 'ar', 'sv', 'de', 'es', 'da'] as string[],
+  locales: ['en', 'fi', 'ar', 'fa', 'sv', 'de', 'es', 'da'] as string[],
   defaultLocale: 'en' as string,
   localeDetection: true,
 };

@@ -5,8 +5,10 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'framer-motion';
 import ThemeSwitch from './ThemeSwitch';
+import WorldMenuRow from './worlds/WorldMenuRow';
 import LanguageSwitcher from './LanguageSwitcher';
 import { useLanguage } from '@/context/LanguageContext';
+import { useWorld } from '@/context/WorldContext';
 import { useTranslations } from '@/hooks/useTranslations';
 import { i18n } from '@/i18n';
 import { useAnalyticsTracking } from '../../seo/AnalyticsProvider';
@@ -63,6 +65,8 @@ export default function Navigation() {
   const [workMenuOpen, setWorkMenuOpen] = useState(false);
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
   const workMenuRef = useRef<HTMLDivElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const { openExplorer } = useWorld();
 
   const { locale } = useLanguage();
   const { t } = useTranslations(locale);
@@ -392,9 +396,20 @@ export default function Navigation() {
                     <span className="font-semibold type-ui-body">Ali Al-Zuhairi</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <ThemeSwitch />
+                    <ThemeSwitch showWorld={false} />
                     <LanguageSwitcher />
                   </div>
+                </div>
+
+                {/* The menu closes first, so the new world is what you see
+                    after choosing; focus then returns to the menu button. */}
+                <div className="mb-3">
+                  <WorldMenuRow
+                    onOpen={() => {
+                      setMobileDrawerOpen(false);
+                      openExplorer(menuButtonRef.current);
+                    }}
+                  />
                 </div>
 
                 <div className="mb-4">
@@ -498,6 +513,7 @@ export default function Navigation() {
             );
           })}
           <Button
+            ref={menuButtonRef}
             variant="icon"
             size="sm"
             aria-label="More menu"

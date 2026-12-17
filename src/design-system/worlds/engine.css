@@ -257,6 +257,12 @@ html[data-vt='reduced']::view-transition-new(root) {
   border-radius: var(--radius-full);
   animation: veil-in 200ms var(--ease-out) both;
 }
+.world-travel-status__pill--undo {
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
+}
+[dir='rtl'] .world-travel-status__pill--undo {
+  padding: var(--space-2) var(--space-4) var(--space-2) var(--space-2);
+}
 
 /* ── 9. Skeleton base ────────────────────────────────────── */
 .ds-skeleton {

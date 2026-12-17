@@ -222,7 +222,7 @@
   --veil-bg: rgba(255, 244, 220, 0.92);
 }
 
-[data-world='multiverse']:lang(ar) {
+[data-world='multiverse']:is(:lang(ar), :lang(fa)) {
   --font-heading: 'Lalezar', 'Rubik', var(--font-arabic);
   --font-subheading: 'Rubik', var(--font-arabic);
   --font-body: 'Rubik', var(--font-arabic);
