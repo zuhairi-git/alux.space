@@ -7,7 +7,7 @@ const study: CaseStudy = {
   roles: ['Game Design', 'Product Design', 'Kotlin Multiplatform', 'Audio & VFX', 'Store Release'],
   facts: [
     { icon: 'category', label: 'Project Type', value: 'Arcade shooter for phone, tablet and desktop' },
-    { icon: 'schedule', label: 'Timeline', value: 'July – December 2026 · 190 commits' },
+    { icon: 'schedule', label: 'Timeline', value: 'July – December 2026 · 199 commits' },
     { icon: 'build', label: 'Stack', value: 'Kotlin 2.2, Compose Multiplatform 1.7, Canvas, AdMob' },
     { icon: 'devices', label: 'Platforms', value: 'Android (Google Play), Windows (Microsoft Store MSIX)' },
   ],
@@ -29,7 +29,7 @@ const study: CaseStudy = {
           type: 'metrics',
           items: [
             { value: '36', label: 'Levels in 2 worlds', source: 'measured' },
-            { value: '8', label: 'Drones', source: 'measured' },
+            { value: '7', label: 'Drones', source: 'measured' },
             { value: '12', label: 'Upgrades in 4 trees', source: 'measured' },
             { value: '7', label: 'Languages', source: 'measured' },
           ],
@@ -59,9 +59,15 @@ const study: CaseStudy = {
         {
           type: 'chips',
           items: [
-            { icon: 'filter_center_focus', label: '9 enemy types, from scouts to the Heavy Core boss' },
-            { icon: 'warning', label: '7 obstacles: walls, lasers, gates, blades, crushers, bombs, boost pads' },
+            { icon: 'filter_center_focus', label: '8 enemy types, from scouts to the Heavy Core boss' },
+            { icon: 'warning', label: '5 obstacles: walls, lasers, gates, crushers, bombs' },
             { icon: 'redeem', label: '6 pickups: energy, shield, damage, magnet, super missile' },
+          ],
+        },
+        {
+          type: 'prose',
+          paragraphs: [
+            'Some things in the sky are not targets. Every 20 to 40 seconds a flock of birds crosses the corridor in a loose V. A shot or a collision kills a bird and costs 5% of the hull; enemy fire never touches them. The flock asks the player to hold fire for a moment in the middle of a fight.',
           ],
         },
         {
@@ -86,9 +92,17 @@ const study: CaseStudy = {
           type: 'features',
           items: [
             { icon: 'account_tree', title: 'Four upgrade trees', text: 'Battery, Combat, Mobility and Defense. Each level costs base × (level + 1).' },
-            { icon: 'store', title: 'A shop with no real money', text: '8 drones, 3 art styles and 2 worlds, all bought with shards earned in play.' },
+            { icon: 'store', title: 'A shop with no real money', text: '7 drones, 2 art styles and 2 worlds, all bought with shards earned in play.' },
             { icon: 'source', title: 'Two separate economies', text: 'Missions and Endless keep their own wallets, upgrades and scores, so neither mode can be farmed to break the other.' },
             { icon: 'tune', title: 'Three difficulties', text: 'Moderate, Challenging and Impossible, with campaign progress tracked per difficulty.' },
+          ],
+        },
+        { type: 'heading', text: 'Pilot Skills' },
+        {
+          type: 'prose',
+          paragraphs: [
+            'Every run feeds a pilot profile that rates six skills from 0 to 100: accuracy, evasion, collection, boss kills, endurance and care for the birds. The ratings use the last 10 runs, so they show current form rather than a lifetime average, and appear only after 3 runs.',
+            'The profile names the strongest skills and the ones to work on, shows a trend for each, and sets a practice goal: a reachable target measured over the next 3 runs. The pilot picks one of 12 avatars, drawn and animated in code.',
           ],
         },
       ],
@@ -101,20 +115,20 @@ const study: CaseStudy = {
           type: 'gallery',
           orientation: 'portrait',
           items: [
-            { src: '/images/portfolio/drone-drift/phone-2.jpg', alt: 'Home screen in the Paper style, with the Goliath drone on its pad, campaign progress and the Start Missions, Endless Deploy and Hangar buttons', caption: 'Home, Paper style' },
-            { src: '/images/portfolio/drone-drift/phone-1.jpg', alt: 'An Endless run in the Core Grid zone in the Pixel style: the drone fires up a winding corridor past energy and health balloons and a tank', caption: 'Endless run, Pixel style' },
-            { src: '/images/portfolio/drone-drift/phone-3.jpg', alt: 'Campaign map of the Candy Trail in the Pixel style, with the Ember Foundry boss level selected', caption: 'Campaign, Pixel style' },
-            { src: '/images/portfolio/drone-drift/phone-4.jpg', alt: 'Hangar in the Paper style, with the Goliath drone, its stats, drone selection and the battery upgrade track', caption: 'Hangar, Paper style' },
-            { src: '/images/portfolio/drone-drift/phone-5.jpg', alt: 'Shop in the Pixel style, listing the Vanguard, Wasp, Goliath and Tempest drones, with art styles and worlds tabs', caption: 'Shop, Pixel style' },
-            { src: '/images/portfolio/drone-drift/phone-6.jpg', alt: 'A Multiverse Rift level in the Paper style: web hazards, glitch panels, a portal and a mission timer', caption: 'Multiverse Rift, Paper style' },
+            { src: '/images/portfolio/drone-drift/phone-2.jpg', alt: 'Home screen in the Doodle style: best score, the hand-drawn Goliath drone, a large Play button and the Hangar, Campaign, Shop and Settings tabs', caption: 'Home, Doodle style' },
+            { src: '/images/portfolio/drone-drift/phone-1.jpg', alt: 'An Endless run in the Core Grid zone in the Pixel style: the drone fires up a river valley past a wall and parachuting health crates, with the day-to-night track on the right', caption: 'Endless run, Pixel style' },
+            { src: '/images/portfolio/drone-drift/phone-3.jpg', alt: 'Campaign map of the Candy Trail, with the Ember Foundry boss level selected and its mission card: destroy 2 Heavy Core bosses', caption: 'Campaign' },
+            { src: '/images/portfolio/drone-drift/phone-4.jpg', alt: 'Hangar with the Doodle-style Goliath drone, its power, energy and agility stats, the drone selection and the battery upgrade track', caption: 'Hangar, Doodle style' },
+            { src: '/images/portfolio/drone-drift/phone-5.jpg', alt: 'Shop in the Pixel style, listing the Wasp, Goliath, Tempest and Aurora drones, with art styles and worlds tabs', caption: 'Shop, Pixel style' },
+            { src: '/images/portfolio/drone-drift/phone-6.jpg', alt: 'A Multiverse Rift level in the Doodle style: the drone fights a helicopter on a ruled notebook page under a mission timer', caption: 'Multiverse Rift, Doodle style' },
           ],
         },
         {
           type: 'gallery',
           orientation: 'landscape',
           items: [
-            { src: '/images/portfolio/drone-drift/tablet-1.jpg', alt: 'An Endless run on a tablet in the Paper style: the drone climbs a winding river past paper clouds, balloons and tanks', caption: 'Endless run, Paper style, tablet' },
-            { src: '/images/portfolio/drone-drift/tablet-2.jpg', alt: 'Hangar on a tablet in the Pixel style, with the pixel-art Goliath drone on its pad beside the battery and combat upgrade tracks', caption: 'Hangar, Pixel style, tablet' },
+            { src: '/images/portfolio/drone-drift/tablet-1.jpg', alt: 'Hangar on a tablet in the Pixel style, with the pixel-art Goliath drone beside the battery and combat upgrade tracks', caption: 'Hangar, Pixel style, tablet' },
+            { src: '/images/portfolio/drone-drift/tablet-2.jpg', alt: 'Campaign on a tablet: the Candy Trail map climbing from Rustwing Yards to Ironclad Docks, with the Ember Foundry boss mission card beside it', caption: 'Campaign, tablet' },
           ],
         },
       ],
@@ -126,17 +140,19 @@ const study: CaseStudy = {
         {
           type: 'prose',
           paragraphs: [
-            'Every vehicle is drawn once, as a blueprint in code, and rendered in three styles: Classic, Paper and Pixel. That replaced a folder of sprite files and means a new drone gets all three looks for free. Drawings are rendered to bitmaps once and reused each frame.',
+            'Every vehicle is drawn once, as a blueprint in code, and rendered in two styles: Pixel, with hand-authored sprites on one pixel grid, and Doodle, ballpoint and felt-tip on a ruled notebook page whose lines boil like a flick-book. Earlier Classic and Paper styles were cut so the two that remain could go deeper. Drawings are rendered to bitmaps once and reused each frame.',
+            'The land under the action was repainted as well: rivers, roads, woods and villages baked into one seamless tile per map, at a fixed hour from dawn to night. The rule for the ground is that it never competes with the fight: it stays in a narrow band of brightness, and full red, yellow and cyan are kept for shots, pickups and warnings. Players can swap the scenery for a plain grid, choose a Storybook or Lifelike look, and view the game through one of three universes, a colour grade and print screen over the whole picture.',
             'There are no audio files either. Sound effects and ambience are synthesized at runtime, with four sound themes and seven ambient beds from rain to thunderstorm. Explosions were rebuilt as layers of flash, fireball, shockwave, debris and smoke, and a boss kill gets a chained demolition with a golden glow.',
           ],
         },
         {
           type: 'chips',
           items: [
-            { icon: 'palette', label: '3 art styles from one blueprint' },
+            { icon: 'palette', label: '2 art styles from one blueprint' },
+            { icon: 'mountain-sun', label: '2 scene looks, 3 universes, day and night' },
             { icon: 'headphones', label: '4 sound themes, 7 ambient beds' },
             { icon: 'smartphone', label: 'Screen shake and haptics' },
-            { icon: 'translate', label: '7 languages, 282 strings each, Arabic right-to-left' },
+            { icon: 'translate', label: '7 languages, 347 strings each, Arabic right-to-left' },
           ],
         },
       ],
@@ -162,10 +178,10 @@ const study: CaseStudy = {
         {
           type: 'metrics',
           items: [
-            { value: '21.4k', label: 'Lines of Kotlin', source: 'measured' },
-            { value: '68', label: 'Source files', source: 'measured' },
-            { value: '190', label: 'Commits', source: 'measured' },
-            { value: '1.4.15', label: 'Current version', source: 'measured' },
+            { value: '28.4k', label: 'Lines of Kotlin', source: 'measured' },
+            { value: '105', label: 'Source files', source: 'measured' },
+            { value: '199', label: 'Commits', source: 'measured' },
+            { value: '1.4.17', label: 'Current version', source: 'measured' },
           ],
         },
       ],
@@ -178,7 +194,8 @@ const study: CaseStudy = {
           type: 'list',
           items: [
             'One resource doing two jobs, timer and currency, creates more decisions than two separate resources would.',
-            'Drawing art as code is slower at first and much faster later: three styles, store art and icons all come from one source.',
+            'Drawing art as code is slower at first and much faster later: both styles, store art and icons all come from one source.',
+            'Fewer, deeper art styles beat more, thinner ones. Cutting two of four styles made room for the scenery and the universes.',
             'Separate economies per mode are cheaper than balancing one economy against two very different ways to play.',
             'Store packaging is part of the product. The MSIX wrapper and name rules took as much care as any feature.',
           ],
