@@ -227,11 +227,14 @@ export type StudyBlock =
   /**
    * Screenshots of the shipped product. `src` is a path under /public; `alt`
    * says what the picture shows. Portrait shots (phones) sit four across,
-   * landscape shots (desktop, store graphics) two across.
+   * landscape shots (desktop, store graphics) two across. `ratio` is the
+   * shape of the files when it is not the usual 9/16 or 16/9, so a game
+   * screen is shown whole instead of losing its edges to a crop.
    */
   | {
       type: 'gallery';
       orientation: 'portrait' | 'landscape';
+      ratio?: '1/2' | '16/10';
       items: { src: string; alt: string; caption?: string }[];
     }
   /**

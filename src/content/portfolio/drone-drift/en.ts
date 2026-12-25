@@ -2,13 +2,13 @@ import type { CaseStudy } from '../../schema';
 
 const study: CaseStudy = {
   title: 'Drone Drift: Overcharge',
-  subtitle: 'A vertical arcade shooter where your battery is the clock',
+  subtitle: 'Two games in one app: a shooter where the battery is the clock, and a war over toy islands',
   appIcon: '/images/portfolio/drone-drift/icon.png',
-  roles: ['Game Design', 'Product Design', 'Kotlin Multiplatform', 'Audio & VFX', 'Store Release'],
+  roles: ['Game Design', 'Product Design', 'Kotlin Multiplatform', 'Art Direction', 'Audio & VFX', 'Store Release'],
   facts: [
-    { icon: 'category', label: 'Project Type', value: 'Arcade shooter for phone, tablet and desktop' },
-    { icon: 'schedule', label: 'Timeline', value: 'July – December 2026 · 199 commits' },
-    { icon: 'build', label: 'Stack', value: 'Kotlin 2.2, Compose Multiplatform 1.7, Canvas, AdMob' },
+    { icon: 'category', label: 'Project Type', value: 'Arcade shooter and real-time strategy for phone, tablet and desktop' },
+    { icon: 'schedule', label: 'Timeline', value: 'July – December 2026 · 233 commits' },
+    { icon: 'build', label: 'Stack', value: 'Kotlin 2.2, Compose Multiplatform 1.7, Canvas, Blender' },
     { icon: 'devices', label: 'Platforms', value: 'Android (Google Play), Windows (Microsoft Store MSIX)' },
   ],
   actions: {},
@@ -21,16 +21,16 @@ const study: CaseStudy = {
           type: 'prose',
           lead: true,
           paragraphs: [
-            'You pilot a drone up an energy corridor. The battery drains every second, so every pickup, every kill and every dodge is a decision about time. When the battery is empty, health starts draining instead, and the run is on borrowed time.',
-            'The game has no engine underneath it. The simulation, the renderer, the sound and the store artwork are all written in Kotlin and drawn with Compose, from one codebase that ships to Android and the Microsoft Store.',
+            'The app opens on a choice of two games. In Drone Drift you fly a drone up the screen while its battery drains, so every pickup, kill and dodge is a decision about time. In Drone Dominion you take small toy islands base by base, sending tanks, hovercraft and drones against one to three rivals.',
+            'There is no game engine underneath. The simulations, the renderer and the sound are written in Kotlin and drawn with Compose, from one codebase that ships to Android and the Microsoft Store.',
           ],
         },
         {
           type: 'metrics',
           items: [
-            { value: '36', label: 'Levels in 2 worlds', source: 'measured' },
-            { value: '7', label: 'Drones', source: 'measured' },
-            { value: '12', label: 'Upgrades in 4 trees', source: 'measured' },
+            { value: '2', label: 'Games in one app', source: 'measured' },
+            { value: '36', label: 'Drift campaign levels', source: 'measured' },
+            { value: '100', label: 'Dominion battlefields', source: 'measured' },
             { value: '7', label: 'Languages', source: 'measured' },
           ],
         },
@@ -38,7 +38,7 @@ const study: CaseStudy = {
     },
     {
       key: 'loop',
-      title: 'The Core Loop',
+      title: 'Drone Drift: the Core Loop',
       blocks: [
         {
           type: 'prose',
@@ -55,11 +55,17 @@ const study: CaseStudy = {
             { icon: 'health_and_safety', title: 'Earned second chances', text: 'Each boss kill banks an extra life, up to three, which revives the drone at 60% health.' },
           ],
         },
-        { type: 'heading', text: 'Threats' },
+        { type: 'heading', text: 'Land, sea and coast' },
+        {
+          type: 'prose',
+          paragraphs: [
+            'An endless run is now flown in a theatre the player picks: over land, over open sea, along a coast that alternates the two, or through the Multiverse Rift. What is below decides what can attack. Gunboats and warships need water, submarines slip under it and back up, and jets come from anywhere.',
+          ],
+        },
         {
           type: 'chips',
           items: [
-            { icon: 'filter_center_focus', label: '8 enemy types, from scouts to the Heavy Core boss' },
+            { icon: 'filter_center_focus', label: '13 enemy types across air, land and sea' },
             { icon: 'warning', label: '5 obstacles: walls, lasers, gates, crushers, bombs' },
             { icon: 'redeem', label: '6 pickups: energy, shield, damage, magnet, super missile' },
           ],
@@ -78,23 +84,50 @@ const study: CaseStudy = {
       ],
     },
     {
-      key: 'progression',
-      title: 'Progression & Difficulty',
+      key: 'dominion',
+      title: 'Drone Dominion: the Second Game',
       blocks: [
         {
           type: 'prose',
           paragraphs: [
-            'The campaign has 30 free levels plus 6 in the Multiverse Rift world, and every third level is a boss level. Each level is a mission with one of six goals: survive, collect cells, kill, overcharge, defeat bosses or cover distance. Endless mode runs through four distance zones.',
+            'Dominion is a different pace on the same shelf. Each battlefield is a small island of hexes with bases on it. You drag from a base you hold to one you want, and a column sets off. Nobody surrenders: a rival is out only when it has no base and no column left.',
+            'The map decides which unit can make the trip. Tanks need land or a bridge, hovercraft cross both water and land, and drones fly in a straight line but only so far. Most of the thinking is about which route is open and who is watching it.',
+          ],
+        },
+        {
+          type: 'features',
+          items: [
+            { icon: 'map', title: '100 battlefields', text: 'Five chapters of 20, each island with its own shape, and a challenge that opens once it is won.' },
+            { icon: 'smart_toy', title: 'Rivals with a character', text: 'The Warden, the Corsair and the Striker each favour a different way to fight, on three difficulties.' },
+            { icon: 'home', title: 'Five kinds of base', text: 'Headquarters, Tank Works, Port, Drone Pad and Gun Tower. What a base builds is why it is worth taking.' },
+            { icon: 'military_tech', title: '16 unit cards', text: 'Tanks, hovercraft, fleet drones and three rare units, each raised from level 1 to 5.' },
+          ],
+        },
+        {
+          type: 'note',
+          label: 'The heavy option',
+          text: 'Missile and drone strikes recharge during a battle. The atomic and hydrogen bombs do not: they flatten everything in their zone, your own bases included, so the game first counts the bases you would lose and asks again.',
+        },
+      ],
+    },
+    {
+      key: 'progression',
+      title: 'Progression & Economy',
+      blocks: [
+        {
+          type: 'prose',
+          paragraphs: [
+            'The Drift campaign has 30 levels plus 6 in the Multiverse Rift, and every third level is a boss level. Each level is a mission with one of six goals: survive, collect cells, kill, overcharge, defeat bosses or cover distance. Endless mode runs through four distance zones.',
             'Levels 1 to 9 are an on-ramp: enemy strength, spawn rate and drain rise in a straight line, and enemies fire at about half speed on level 1. After that, speed, spawn rate and drain step up every 30 seconds, with drain capped at 2.5× so a long run stays winnable.',
           ],
         },
         {
           type: 'features',
           items: [
-            { icon: 'account_tree', title: 'Four upgrade trees', text: 'Battery, Combat, Mobility and Defense. Each level costs base × (level + 1).' },
-            { icon: 'store', title: 'A shop with no real money', text: '7 drones, 2 art styles and 2 worlds, all bought with shards earned in play.' },
-            { icon: 'source', title: 'Two separate economies', text: 'Missions and Endless keep their own wallets, upgrades and scores, so neither mode can be farmed to break the other.' },
+            { icon: 'account_tree', title: 'Four upgrade trees', text: 'Battery, Combat, Mobility and Defense, with 12 upgrades for 7 drones.' },
+            { icon: 'source', title: 'Separate economies', text: 'Missions and Endless keep their own wallets, upgrades and scores, so neither mode can be farmed to break the other.' },
             { icon: 'tune', title: 'Three difficulties', text: 'Moderate, Challenging and Impossible, with campaign progress tracked per difficulty.' },
+            { icon: 'store', title: 'What costs real money', text: 'On Android, packs of Parts and shards are optional, since both are also earned in play. The two bombs are only sold.' },
           ],
         },
         { type: 'heading', text: 'Pilot Skills' },
@@ -102,7 +135,7 @@ const study: CaseStudy = {
           type: 'prose',
           paragraphs: [
             'Every run feeds a pilot profile that rates six skills from 0 to 100: accuracy, evasion, collection, boss kills, endurance and care for the birds. The ratings use the last 10 runs, so they show current form rather than a lifetime average, and appear only after 3 runs.',
-            'The profile names the strongest skills and the ones to work on, shows a trend for each, and sets a practice goal: a reachable target measured over the next 3 runs. The pilot picks one of 12 avatars, drawn and animated in code.',
+            'The profile names the strongest skills and the ones to work on, shows a trend for each, and sets a practice goal: a reachable target measured over the next 3 runs. Signing in with Google Play Games is optional and adds a cloud save.',
           ],
         },
       ],
@@ -115,20 +148,21 @@ const study: CaseStudy = {
           type: 'gallery',
           orientation: 'portrait',
           items: [
-            { src: '/images/portfolio/drone-drift/phone-2.jpg', alt: 'Home screen in the Doodle style: best score, the hand-drawn Goliath drone, a large Play button and the Hangar, Campaign, Shop and Settings tabs', caption: 'Home, Doodle style' },
-            { src: '/images/portfolio/drone-drift/phone-1.jpg', alt: 'An Endless run in the Core Grid zone in the Pixel style: the drone fires up a river valley past a wall and parachuting health crates, with the day-to-night track on the right', caption: 'Endless run, Pixel style' },
-            { src: '/images/portfolio/drone-drift/phone-3.jpg', alt: 'Campaign map of the Candy Trail, with the Ember Foundry boss level selected and its mission card: destroy 2 Heavy Core bosses', caption: 'Campaign' },
-            { src: '/images/portfolio/drone-drift/phone-4.jpg', alt: 'Hangar with the Doodle-style Goliath drone, its power, energy and agility stats, the drone selection and the battery upgrade track', caption: 'Hangar, Doodle style' },
-            { src: '/images/portfolio/drone-drift/phone-5.jpg', alt: 'Shop in the Pixel style, listing the Wasp, Goliath, Tempest and Aurora drones, with art styles and worlds tabs', caption: 'Shop, Pixel style' },
-            { src: '/images/portfolio/drone-drift/phone-6.jpg', alt: 'A Multiverse Rift level in the Doodle style: the drone fights a helicopter on a ruled notebook page under a mission timer', caption: 'Multiverse Rift, Doodle style' },
+            { src: '/images/portfolio/drone-drift/03-home.jpg', alt: 'Drone Drift home screen: the toy Goliath drone on a wooden deck with Campaign, Shop, Styles, Worlds and Hangar signs and a large Play button', caption: 'Home' },
+            { src: '/images/portfolio/drone-drift/01-coast-run.jpg', alt: 'An endless run along a coast in the Toys style: the green drone fires up the screen between beach and sea', caption: 'Coast run' },
+            { src: '/images/portfolio/drone-drift/02-dominion-battle.jpg', alt: 'A Drone Dominion battle: columns of toy tanks and drones move between bases on hex islands joined by bridges', caption: 'Dominion battle' },
+            { src: '/images/portfolio/drone-drift/07-battlefields.jpg', alt: 'The Dominion battlefield map with the island Toll Gate, battle 27, selected in the Narrow Seas chapter', caption: 'Battlefields' },
+            { src: '/images/portfolio/drone-drift/04-bomb-warning.jpg', alt: 'A warning before a hydrogen bomb is used: it would destroy five rival bases, one free base and three of the player’s own', caption: 'Bomb warning' },
+            { src: '/images/portfolio/drone-drift/06-styles.jpg', alt: 'Art style picker showing the same drone in the Toys, Pixel Art and Doodle styles', caption: 'Art styles' },
           ],
         },
         {
           type: 'gallery',
           orientation: 'landscape',
+          ratio: '16/10',
           items: [
-            { src: '/images/portfolio/drone-drift/tablet-1.jpg', alt: 'Hangar on a tablet in the Pixel style, with the pixel-art Goliath drone beside the battery and combat upgrade tracks', caption: 'Hangar, Pixel style, tablet' },
-            { src: '/images/portfolio/drone-drift/tablet-2.jpg', alt: 'Campaign on a tablet: the Candy Trail map climbing from Rustwing Yards to Ironclad Docks, with the Ember Foundry boss mission card beside it', caption: 'Campaign, tablet' },
+            { src: '/images/portfolio/drone-drift/tablet-coast-run.jpg', alt: 'A coast run on a tablet in the Toys style, with the drone over the shoreline', caption: 'Coast run, tablet' },
+            { src: '/images/portfolio/drone-drift/tablet-dominion.jpg', alt: 'A Dominion battle on a tablet, with the whole island group in view', caption: 'Dominion, tablet' },
           ],
         },
       ],
@@ -140,19 +174,19 @@ const study: CaseStudy = {
         {
           type: 'prose',
           paragraphs: [
-            'Every vehicle is drawn once, as a blueprint in code, and rendered in two styles: Pixel, with hand-authored sprites on one pixel grid, and Doodle, ballpoint and felt-tip on a ruled notebook page whose lines boil like a flick-book. Earlier Classic and Paper styles were cut so the two that remain could go deeper. Drawings are rendered to bitmaps once and reused each frame.',
-            'The land under the action was repainted as well: rivers, roads, woods and villages baked into one seamless tile per map, at a fixed hour from dawn to night. The rule for the ground is that it never competes with the fight: it stays in a narrow band of brightness, and full red, yellow and cyan are kept for shots, pickups and warnings. Players can swap the scenery for a plain grid, choose a Storybook or Lifelike look, and view the game through one of three universes, a colour grade and print screen over the whole picture.',
-            'There are no audio files either. Sound effects and ambience are synthesized at runtime, with four sound themes and seven ambient beds from rain to thunderstorm. Explosions were rebuilt as layers of flash, fireball, shockwave, debris and smoke, and a boss kill gets a chained demolition with a golden glow.',
+            'For most of the project every vehicle was drawn once, as a blueprint in code, and rendered in two styles: Pixel, on one pixel grid, and Doodle, ballpoint on a ruled notebook page. Both are still there. The new default, Toys, is made differently: chunky vehicles modelled in Blender by scripts and shipped as pictures, with the light and weight of a moulded toy.',
+            'The menus followed the same idea, with painted metal and wooden signs. The rule for the ground did not change: it never competes with the fight. It stays in a narrow band of brightness, and full red, yellow and cyan are kept for shots, pickups and warnings.',
+            'There are no audio files. Sound effects and ambience are synthesized at runtime, with four sound themes and seven ambient beds from rain to thunderstorm.',
           ],
         },
         {
           type: 'chips',
           items: [
-            { icon: 'palette', label: '2 art styles from one blueprint' },
+            { icon: 'palette', label: '3 art styles: Toys, Pixel Art, Doodle' },
             { icon: 'mountain-sun', label: '2 scene looks, 3 universes, day and night' },
             { icon: 'headphones', label: '4 sound themes, 7 ambient beds' },
-            { icon: 'smartphone', label: 'Screen shake and haptics' },
-            { icon: 'translate', label: '7 languages, 347 strings each, Arabic right-to-left' },
+            { icon: 'photo_size_select_large', label: 'Interface and game elements in 4 sizes' },
+            { icon: 'translate', label: '7 languages, 687 strings each, Arabic right-to-left' },
           ],
         },
       ],
@@ -165,9 +199,9 @@ const study: CaseStudy = {
           type: 'features',
           items: [
             { icon: 'timer', title: 'Fixed-step simulation', text: 'A 10 ms simulation step driven by the display frame, so physics behave the same at any refresh rate.' },
-            { icon: 'autorenew', title: 'Pooled entities', text: 'Enemies, shots, pickups, obstacles and particles are reused from pools rather than allocated mid-run.' },
+            { icon: 'science', title: 'Battles that play themselves', text: 'Dominion’s engine is deterministic. A headless run fights every map with 20 seeds and fails if too many battles stall or the autopilot wins too few.' },
+            { icon: 'route', title: 'Maps checked by machine', text: 'Every route on every island is verified, and colour-vision sheets fail if two sides look too alike.' },
             { icon: 'speed', title: 'Self-tuning quality', text: 'Auto quality drops detail after 2.5 s of low frame rate and restores it after 30 s of fast frames.' },
-            { icon: 'image', title: 'Store art from game code', text: 'Gradle tasks render the store screenshots and launcher icon from the game’s own drawing code, so listings always match what ships.' },
           ],
         },
         {
@@ -178,10 +212,10 @@ const study: CaseStudy = {
         {
           type: 'metrics',
           items: [
-            { value: '28.4k', label: 'Lines of Kotlin', source: 'measured' },
-            { value: '105', label: 'Source files', source: 'measured' },
-            { value: '199', label: 'Commits', source: 'measured' },
-            { value: '1.4.17', label: 'Current version', source: 'measured' },
+            { value: '65.1k', label: 'Lines of Kotlin', source: 'measured' },
+            { value: '191', label: 'Source files', source: 'measured' },
+            { value: '233', label: 'Commits', source: 'measured' },
+            { value: '1.4.42', label: 'Current version', source: 'measured' },
           ],
         },
       ],
@@ -194,9 +228,9 @@ const study: CaseStudy = {
           type: 'list',
           items: [
             'One resource doing two jobs, timer and currency, creates more decisions than two separate resources would.',
-            'Drawing art as code is slower at first and much faster later: both styles, store art and icons all come from one source.',
-            'Fewer, deeper art styles beat more, thinner ones. Cutting two of four styles made room for the scenery and the universes.',
-            'Separate economies per mode are cheaper than balancing one economy against two very different ways to play.',
+            'A second game inside the first only works if each keeps its own pace. They share a look and a shelf, not a rulebook.',
+            'Drawing in code was right for flat styles and wrong for toys. The method should follow the look, not the other way round.',
+            'A hundred maps cannot be balanced by hand. Let the game play itself, and make a stalled battle a failed check.',
             'Store packaging is part of the product. The MSIX wrapper and name rules took as much care as any feature.',
           ],
         },

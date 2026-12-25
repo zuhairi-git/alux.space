@@ -186,6 +186,36 @@
 .theme-dark [data-project='quanto']     { --project-accent: #a5b4fc; }
 .theme-colorful [data-project='quanto'] { --project-accent: #c7d2fe; }
 
+/* Cue Masters: cloth green */
+[data-project='cue-masters']                 { --project-accent: #047857; }
+.theme-dark [data-project='cue-masters']     { --project-accent: #34d399; }
+.theme-colorful [data-project='cue-masters'] { --project-accent: #6ee7b7; }
+
+/* Hollow County: rust */
+[data-project='hollow-county']                 { --project-accent: #8a3512; }
+.theme-dark [data-project='hollow-county']     { --project-accent: #f4a582; }
+.theme-colorful [data-project='hollow-county'] { --project-accent: #f9c5ab; }
+
+/* Horizon Racer: dusk purple */
+[data-project='horizon-racer']                 { --project-accent: #7e22ce; }
+.theme-dark [data-project='horizon-racer']     { --project-accent: #c084fc; }
+.theme-colorful [data-project='horizon-racer'] { --project-accent: #d8b4fe; }
+
+/* Sugar Break: candy pink */
+[data-project='sugar-break']                 { --project-accent: #be185d; }
+.theme-dark [data-project='sugar-break']     { --project-accent: #f472b6; }
+.theme-colorful [data-project='sugar-break'] { --project-accent: #f9a8d4; }
+
+/* Unhoard: coin gold */
+[data-project='unhoard']                 { --project-accent: #7d5a00; }
+.theme-dark [data-project='unhoard']     { --project-accent: #f5c542; }
+.theme-colorful [data-project='unhoard'] { --project-accent: #fcd96b; }
+
+/* WarVerse: steel */
+[data-project='warverse']                 { --project-accent: #3d566e; }
+.theme-dark [data-project='warverse']     { --project-accent: #9fb8cf; }
+.theme-colorful [data-project='warverse'] { --project-accent: #bcd0e2; }
+
 /* ── Where the tokens land ───────────────────────────────────
    Inside a project, the kicker takes the project's colour and voice. */
 [data-project] .editorial-kicker {

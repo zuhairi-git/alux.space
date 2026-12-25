@@ -17,10 +17,16 @@ import axiom from './axiom';
 import delegate from './delegate';
 import intelligenceByDesign from './intelligence-by-design';
 import promptAsUx from './prompt-as-ux';
+import cueMasters from './cue-masters';
 import droneDrift from './drone-drift';
 import flappyPaper from './flappy-paper';
+import hollowCounty from './hollow-county';
+import horizonRacer from './horizon-racer';
 import mugSquads from './mug-squads';
 import quanto from './quanto';
+import sugarBreak from './sugar-break';
+import unhoard from './unhoard';
+import warverse from './warverse';
 
 export const projects: Project[] = [
   workflow,
@@ -34,10 +40,16 @@ export const projects: Project[] = [
   delegate,
   intelligenceByDesign,
   promptAsUx,
+  cueMasters,
   droneDrift,
   flappyPaper,
+  hollowCounty,
+  horizonRacer,
   mugSquads,
   quanto,
+  sugarBreak,
+  unhoard,
+  warverse,
 ];
 
 /** Tiers in the order the hub shows them. */

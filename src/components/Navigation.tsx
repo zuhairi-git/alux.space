@@ -44,10 +44,16 @@ const AI_UX_SERIES: WorkGroupItem[] = [
 ];
 
 const GAMES: WorkGroupItem[] = [
+  { href: '/portfolio/cue-masters', labelKey: 'portfolio.cases.cueMasters', icon: 'pool-8-ball', badge: 'Sports' },
   { href: '/portfolio/drone-drift', labelKey: 'portfolio.cases.droneDrift', icon: 'rocket_launch', badge: 'Arcade' },
   { href: '/portfolio/flappy-paper', labelKey: 'portfolio.cases.flappyPaper', icon: 'send', badge: 'Arcade' },
+  { href: '/portfolio/hollow-county', labelKey: 'portfolio.cases.hollowCounty', icon: 'house-night', badge: '3D' },
+  { href: '/portfolio/horizon-racer', labelKey: 'portfolio.cases.horizonRacer', icon: 'flag-checkered', badge: 'Racing' },
   { href: '/portfolio/mug-squads', labelKey: 'portfolio.cases.mugSquads', icon: 'local_cafe', badge: 'RPG' },
   { href: '/portfolio/quanto', labelKey: 'portfolio.cases.quanto', icon: 'rule', badge: 'Learning' },
+  { href: '/portfolio/sugar-break', labelKey: 'portfolio.cases.sugarBreak', icon: 'candy', badge: 'Casual' },
+  { href: '/portfolio/unhoard', labelKey: 'portfolio.cases.unhoard', icon: 'treasure-chest', badge: 'Puzzle' },
+  { href: '/portfolio/warverse', labelKey: 'portfolio.cases.warverse', icon: 'jet-fighter', badge: 'Strategy' },
 ];
 
 const PRIMARY_LINKS = [
@@ -335,11 +341,14 @@ export default function Navigation() {
                         );
                       })}
                     </div>
+                  </div>
 
-                    <div className="mt-4 mb-3 pt-3 border-t border-[var(--border-subtle)]">
+                  {/* Row: Games, a full-width shelf of their own */}
+                  <div className="col-span-12 pt-4 border-t border-[var(--border-subtle)]">
+                    <div className="mb-2">
                       <span className="editorial-kicker">{t('nav.games')}</span>
                     </div>
-                    <div className="space-y-1">
+                    <div className="grid grid-cols-5 gap-1">
                       {GAMES.map((entry) => {
                         const current = isActivePath(entry.href);
                         return (
@@ -347,16 +356,19 @@ export default function Navigation() {
                           key={entry.href}
                           href={localizedHref(entry.href)}
                           aria-current={current ? 'page' : undefined}
-                          className={`flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg hover:bg-[var(--foreground)]/5 transition-colors group ${current ? CURRENT_ITEM : ''}`}
+                          className={`flex items-center gap-2.5 px-2.5 py-2 rounded-lg hover:bg-[var(--foreground)]/5 transition-colors group min-w-0 ${current ? CURRENT_ITEM : ''}`}
                         >
-                          <span className={`type-ui-meta font-medium group-hover:text-[var(--primary)] truncate ${current ? CURRENT_LABEL : 'text-[var(--foreground)]/85'}`}>
-                            {t(entry.labelKey)}
-                          </span>
-                          {entry.badge && (
-                            <span className="type-ui-meta text-[var(--muted-foreground)] shrink-0">
-                              {entry.badge}
+                          <Icon name={entry.icon} size="sm" tone="primary" />
+                          <span className="min-w-0">
+                            <span className={`block type-ui-meta font-medium group-hover:text-[var(--primary)] truncate ${current ? CURRENT_LABEL : 'text-[var(--foreground)]/85'}`}>
+                              {t(entry.labelKey)}
                             </span>
-                          )}
+                            {entry.badge && (
+                              <span className="block type-ui-meta text-[var(--muted-foreground)] truncate">
+                                {entry.badge}
+                              </span>
+                            )}
+                          </span>
                         </Link>
                         );
                       })}

@@ -179,9 +179,8 @@ function Block({ block, project, locale }: { block: StudyBlock; project: Project
             <li key={item.src}>
               <figure className="space-y-2">
                 <div
-                  className={`relative overflow-hidden rounded-2xl surface-panel ${
-                    portrait ? 'aspect-[9/16]' : 'aspect-[16/9]'
-                  }`}
+                  className="relative overflow-hidden rounded-2xl surface-panel"
+                  style={{ aspectRatio: block.ratio ?? (portrait ? '9/16' : '16/9') }}
                 >
                   <Image
                     src={item.src}

@@ -257,6 +257,97 @@ const MOTIFS: Record<ProjectSlug, React.ReactNode> = {
       <circle cx="80" cy="70" r="4" opacity={O.soft} />
     </g>
   ),
+
+  // Angle: a cue ball sent off the cushion into a corner pocket.
+  'cue-masters': (
+    <g fill="currentColor">
+      <rect x="50" y="35" width="300" height="180" rx="22" fill="none" stroke="currentColor" strokeWidth="14" opacity={O.soft} />
+      {[62, 338].flatMap((x) => [47, 203].map((y) => <circle key={`${x}-${y}`} cx={x} cy={y} r="13" opacity={O.mid} />))}
+      <path d="M118 166 L208 50 L330 194" fill="none" stroke="currentColor" strokeWidth="3" strokeDasharray="2 9" strokeLinecap="round" opacity={O.mid} />
+      <circle cx="118" cy="166" r="14" opacity={O.strong} />
+      <circle cx="282" cy="138" r="14" opacity={O.mid} />
+      <rect x="20" y="198" width="86" height="6" rx="3" transform="rotate(-52 100 190)" opacity={O.strong} />
+    </g>
+  ),
+
+  // Seam: a road to the horizon, split between two realities.
+  'hollow-county': (
+    <g fill="currentColor">
+      <path d="M0 140 L70 96 L128 132 L186 104 L186 250 L0 250 Z" opacity={O.soft} />
+      <path d="M214 104 L262 128 L330 84 L400 138 L400 250 L214 250 Z" opacity={O.faint} />
+      <path d="M190 140 L210 140 L280 250 L120 250 Z" opacity={O.mid} />
+      <path d="M206 10 L184 62 L208 74 L186 124 L214 142 L192 196 L206 240" fill="none" stroke="currentColor" strokeWidth="6" strokeLinejoin="round" strokeLinecap="round" opacity={O.strong} />
+      <circle cx="92" cy="54" r="7" opacity={O.mid} />
+      <path d="M318 34 A20 20 0 1 0 334 62 A16 16 0 0 1 318 34 Z" opacity={O.strong} />
+    </g>
+  ),
+
+  // Vanishing point: a road running into a low striped sun.
+  'horizon-racer': (
+    <g fill="currentColor">
+      <path d="M130 140 A70 70 0 0 1 270 140 Z" opacity={O.mid} />
+      {[104, 118, 131].map((y, i) => (
+        <rect key={y} x="126" y={y} width="148" height={3 + i} fill="var(--surface-2)" />
+      ))}
+      <rect x="20" y="140" width="360" height="2.5" opacity={O.strong} />
+      <path d="M190 144 L210 144 L340 250 L60 250 Z" opacity={O.soft} />
+      {[[154, 14, 3], [178, 20, 5], [210, 30, 8]].map(([y, h, w]) => (
+        <rect key={y} x={200 - w / 2} y={y} width={w} height={h} rx="1.5" opacity={O.strong} />
+      ))}
+      <path d="M20 200 L150 144 M380 200 L250 144" fill="none" stroke="currentColor" strokeWidth="2" opacity={O.faint} />
+    </g>
+  ),
+
+  // Break: a striped sweet split in two.
+  'sugar-break': (
+    <g fill="currentColor">
+      <g transform="translate(-10 6)">
+        <path d="M200 50 A75 75 0 0 0 200 200 L186 162 L208 128 L184 92 Z" opacity={O.strong} />
+        <path d="M150 72 Q 168 106 128 118 M140 170 Q 168 148 184 176" fill="none" stroke="var(--surface-2)" strokeWidth="9" strokeLinecap="round" opacity="0.7" />
+      </g>
+      <g transform="translate(14 -6)">
+        <path d="M200 50 A75 75 0 0 1 200 200 L186 162 L208 128 L184 92 Z" opacity={O.mid} />
+        <path d="M250 72 Q 226 100 268 118 M262 170 Q 236 146 214 172" fill="none" stroke="var(--surface-2)" strokeWidth="9" strokeLinecap="round" opacity="0.7" />
+      </g>
+      <path d="M196 20 L210 26 L200 38 Z" opacity={O.strong} />
+      <path d="M190 214 L204 218 L194 230 Z" opacity={O.mid} />
+      {[[74, 80], [92, 186], [322, 66], [336, 176]].map(([cx, cy]) => (
+        <circle key={cx} cx={cx} cy={cy} r="6" opacity={O.soft} />
+      ))}
+    </g>
+  ),
+
+  // Shelves: coins riding ledges down to a chest.
+  unhoard: (
+    <g fill="currentColor">
+      <path d="M70 30 H330 V130 H290 V220 H110 V130 H70 Z" fill="none" stroke="currentColor" strokeWidth="6" strokeLinejoin="round" opacity={O.soft} />
+      <rect x="82" y="96" width="110" height="14" rx="5" opacity={O.mid} />
+      <rect x="206" y="136" width="74" height="14" rx="5" opacity={O.mid} />
+      <circle cx="108" cy="78" r="16" opacity={O.strong} />
+      <circle cx="146" cy="78" r="16" opacity={O.strong} />
+      <circle cx="238" cy="118" r="16" opacity={O.strong} />
+      <path d="M204 103 H262 M252 94 L262 103 L252 112" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" opacity={O.mid} />
+      <path d="M130 184 Q 130 170 144 170 H176 Q 190 170 190 184 Z" opacity={O.strong} />
+      <rect x="130" y="188" width="60" height="26" rx="4" opacity={O.strong} />
+    </g>
+  ),
+
+  // Domains: air, land and sea on one sweep of the radar.
+  warverse: (
+    <g fill="currentColor">
+      {[100, 68, 36].map((r) => (
+        <circle key={r} cx="200" cy="125" r={r} fill="none" stroke="currentColor" strokeWidth="2" opacity={O.soft} />
+      ))}
+      <path d="M200 125 L200 25 A100 100 0 0 1 286.6 75 Z" opacity={O.soft} />
+      <rect x="199" y="25" width="2.5" height="100" opacity={O.strong} />
+      <path d="M252 62 L262 84 L252 79 L242 84 Z" opacity={O.strong} />
+      <rect x="132" y="112" width="30" height="16" rx="4" opacity={O.strong} />
+      <rect x="150" y="106" width="24" height="5" rx="2.5" opacity={O.strong} />
+      <path d="M204 172 H250 L241 186 H213 Z" opacity={O.mid} />
+      <rect x="222" y="160" width="10" height="11" rx="2" opacity={O.mid} />
+      <circle cx="200" cy="125" r="5" />
+    </g>
+  ),
 };
 
 export default function ProjectCover({

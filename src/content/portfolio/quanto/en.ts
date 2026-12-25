@@ -7,7 +7,7 @@ const study: CaseStudy = {
   roles: ['Product Design', 'Learning Design', 'Design Systems', 'Kotlin Multiplatform'],
   facts: [
     { icon: 'category', label: 'Project Type', value: 'Converter, reference and learning app' },
-    { icon: 'schedule', label: 'Timeline', value: 'July – December 2026' },
+    { icon: 'schedule', label: 'Timeline', value: 'July – December 2026 · 22 commits' },
     { icon: 'build', label: 'Stack', value: 'Kotlin 2.2, Compose Multiplatform 1.7, Material 3' },
     { icon: 'devices', label: 'Platforms', value: 'Android, desktop (Windows, macOS, Linux)' },
   ],
@@ -141,10 +141,15 @@ const study: CaseStudy = {
           ],
         },
         {
+          type: 'note',
+          label: 'Cloud save, without an account wall',
+          text: 'On Android, signing in with Google Play Games keeps a copy of your progress. It is optional: the app works the same without it, and it never replaces or imports a save without asking first.',
+        },
+        {
           type: 'metrics',
           items: [
-            { value: '10.6k', label: 'Lines of Kotlin', source: 'measured' },
-            { value: '57', label: 'Source files', source: 'measured' },
+            { value: '11.5k', label: 'Lines of Kotlin', source: 'measured' },
+            { value: '63', label: 'Source files', source: 'measured' },
             { value: '77', label: 'Accessibility labels', source: 'measured' },
             { value: '27', label: 'Countries', source: 'measured' },
           ],

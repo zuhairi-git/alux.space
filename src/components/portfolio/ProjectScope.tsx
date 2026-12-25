@@ -28,10 +28,16 @@ export const PROJECT_SLUGS = [
   'delegate',
   'intelligence-by-design',
   'prompt-as-ux',
+  'cue-masters',
   'drone-drift',
   'flappy-paper',
+  'hollow-county',
+  'horizon-racer',
   'mug-squads',
   'quanto',
+  'sugar-break',
+  'unhoard',
+  'warverse',
 ] as const;
 
 export type ProjectSlug = (typeof PROJECT_SLUGS)[number];
