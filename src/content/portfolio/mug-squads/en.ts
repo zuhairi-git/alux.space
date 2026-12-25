@@ -11,7 +11,12 @@ const study: CaseStudy = {
     { icon: 'build', label: 'Stack', value: 'Kotlin 2.2, Compose Multiplatform 1.7, Blender for one art world' },
     { icon: 'devices', label: 'Platforms', value: 'Android, desktop (Windows, macOS, Linux)' },
   ],
-  actions: {},
+  actions: {
+    store: {
+      label: 'Get it on Google Play',
+      href: 'https://play.google.com/store/apps/details?id=mini.worlld.mugsquad',
+    },
+  },
   chapters: [
     {
       key: 'overview',

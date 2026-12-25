@@ -11,7 +11,12 @@ const study: CaseStudy = {
     { icon: 'build', label: 'Stack', value: 'Kotlin 2.2, Compose Multiplatform 1.7, Canvas, Kotlin/Wasm' },
     { icon: 'devices', label: 'Platforms', value: 'Android, Windows / macOS / Linux, web browser, iOS' },
   ],
-  actions: {},
+  actions: {
+    store: {
+      label: 'Get it on Google Play',
+      href: 'https://play.google.com/store/apps/details?id=mini.worlld.sugarbreak',
+    },
+  },
   chapters: [
     {
       key: 'overview',

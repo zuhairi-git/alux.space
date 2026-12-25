@@ -11,7 +11,12 @@ const study: CaseStudy = {
     { icon: 'build', label: 'Stack', value: 'TypeScript, three.js (WebGL 2), Vite, Electron, Capacitor' },
     { icon: 'devices', label: 'Platforms', value: 'Web, Windows, Linux, Android, iOS' },
   ],
-  actions: {},
+  actions: {
+    store: {
+      label: 'Get it on Google Play',
+      href: 'https://play.google.com/store/apps/details?id=mini.worlld.warverse',
+    },
+  },
   chapters: [
     {
       key: 'overview',

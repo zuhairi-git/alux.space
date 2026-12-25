@@ -231,6 +231,16 @@ export default function CaseStudyArticle({ slug }: { slug: ProjectSlug }) {
   );
 
   const actions = [
+    ...(study.actions.store
+      ? [
+          {
+            label: study.actions.store.label,
+            icon: 'store',
+            href: study.actions.store.href,
+            variant: 'primary' as const,
+          },
+        ]
+      : []),
     ...(stageChapter && study.actions.prototype
       ? [
           {

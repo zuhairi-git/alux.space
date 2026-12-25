@@ -182,6 +182,8 @@ export interface CaseStudy {
     prototype?: string;
     /** Label of the link to the design system. */
     designSystem?: string;
+    /** Link to the product's store listing, once it is live. */
+    store?: { label: string; href: string };
   };
   chapters: CaseStudyChapter[];
 }

@@ -11,7 +11,12 @@ const study: CaseStudy = {
     { icon: 'build', label: 'Stack', value: 'TypeScript, Babylon.js 8, Canvas 2D, Vite, Tauri 2, Node WebSockets' },
     { icon: 'devices', label: 'Platforms', value: 'Web (installable), Android, Windows' },
   ],
-  actions: {},
+  actions: {
+    store: {
+      label: 'Get it on Google Play',
+      href: 'https://play.google.com/store/apps/details?id=mini.worlld.cuemasters',
+    },
+  },
   chapters: [
     {
       key: 'overview',
