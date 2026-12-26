@@ -36,23 +36,33 @@
 }
 .stop-field {
   --side: 90deg;
+  --reach: 40%;
   width: var(--ds-page);
   margin-inline: auto;
+}
+/* The list of work is wider than the words of a waymarker. */
+#work .stop-field {
+  --reach: 58%;
 }
 html[dir='rtl'] .stop-field {
   --side: -90deg;
 }
-/* At night the sky is deeper behind the words, whatever shines there: northern lights, the
-   beam, a city. --near runs from 0 to 1 as the words come close. */
-html:is([data-appearance='dark'], [data-world='nebula']) .stop-field::before {
+/* The air is thicker behind the words, whatever is there: rocks and trees by day, northern
+   lights and the beam at night. --near runs from 0 to 1 as the words come close. */
+.stop-field::before {
+  --air: var(--sc-sky-3);
   content: '';
   position: absolute;
   z-index: -1;
   inset: calc(clamp(7rem, 15svh, 10rem) * -1) calc(50% - 50vw) 0;
   pointer-events: none;
   opacity: var(--near, 1);
-  background: linear-gradient(var(--side), var(--sc-sky-1), var(--sc-sky-1) 38%, transparent 72%);
-  mask-image: linear-gradient(rgb(0 0 0 / 0.62) 72%, transparent);
+  background: linear-gradient(var(--side), var(--air), var(--air) var(--reach), transparent calc(var(--reach) + 34%));
+  mask-image: linear-gradient(rgb(0 0 0 / 0.24), rgb(0 0 0 / 0.5) 60%, rgb(0 0 0 / 0.5) 88%, transparent);
+}
+html:is([data-appearance='dark'], [data-world='nebula']) .stop-field::before {
+  --air: var(--sc-sky-1);
+  mask-image: linear-gradient(rgb(0 0 0 / 0.74) 84%, transparent);
 }
 
 /* ── Stop 1: the door ───────────────────────────────────── */
@@ -372,9 +382,12 @@ html[dir='rtl'] .home-post {
   .home-path {
     padding-block-end: 38rem;
   }
+  .stop-field::before {
+    background: var(--air);
+    mask-image: linear-gradient(rgb(0 0 0 / 0.4) 56%, transparent 86%);
+  }
   html:is([data-appearance='dark'], [data-world='nebula']) .stop-field::before {
-    background: var(--sc-sky-1);
-    mask-image: linear-gradient(rgb(0 0 0 / 0.62) 80%, transparent);
+    mask-image: linear-gradient(rgb(0 0 0 / 0.7) 88%, transparent);
   }
   .home-question {
     padding-block-start: calc(var(--header-height) + 1rem);
@@ -731,8 +744,39 @@ html[dir='rtl'] .home-tools dd span {
   padding-block: clamp(6rem, 14svh, 9rem) 2.5rem;
 }
 .home-question h2 {
-  max-width: 15em;
+  position: relative;
+  /* Not as far as the lighthouse. */
+  max-width: min(15em, 56vw);
   margin-block-end: calc(var(--ds-u) * 2.4);
+}
+/* The same thicker air as behind the words of the walk. */
+.home-question h2::before {
+  --side: 90deg;
+  --air: var(--sc-sky-3);
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset-block: -9rem;
+  inset-inline-start: calc((100vw - var(--ds-page)) / -2);
+  inline-size: 100vw;
+  pointer-events: none;
+  background: linear-gradient(var(--side), var(--air), var(--air) 30%, transparent 76%);
+  mask-image: linear-gradient(transparent, rgb(0 0 0 / 0.6) 30%, rgb(0 0 0 / 0.6) 72%, transparent);
+}
+html[dir='rtl'] .home-question h2::before {
+  --side: -90deg;
+}
+html:is([data-appearance='dark'], [data-world='nebula']) .home-question h2::before {
+  --air: var(--sc-sky-1);
+}
+@media (max-width: 767px) {
+  .home-question h2 {
+    max-width: 68vw;
+  }
+  .home-question h2::before {
+    background: linear-gradient(var(--side), var(--air), var(--air) 62%, transparent);
+    mask-image: linear-gradient(transparent, rgb(0 0 0 / 0.68) 26%, rgb(0 0 0 / 0.68) 76%, transparent);
+  }
 }
 
 @media (max-width: 1023px) {

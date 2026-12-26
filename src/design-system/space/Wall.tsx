@@ -23,7 +23,7 @@ export type Part = 'face' | 'reveal' | 'leaf' | 'spill';
 
 const box = (x: number, y: number, width: number, height: number) => `M${x} ${y}h${width}v${height}h${-width}Z`;
 /** How far the plain wall runs. The reveal only fills the hole. */
-const REACH = { face: box(-3600, -3000, 8000, 7000), reveal: box(-60, -100, 920, 1080) };
+const REACH = { face: box(-3600, -3000, 8000, 7000), reveal: box(-260, -260, 1320, 1320) };
 /** Where the eye is on the board, in front of a door on the right of a wide screen. The floor boards run toward it. */
 const EYE = { x: -10, y: 520 };
 
@@ -59,8 +59,9 @@ function Plain({ world, part }: { world: WorldId; part: Part }) {
             <stop offset="1" stopColor="var(--sc-reveal)" />
           </linearGradient>
         </defs>
+        {/* This one stays behind the picture: close to the door you look past the edge of it. */}
+        <path d={REACH.reveal + path} fillRule="evenodd" fill={ink('r')} />
         <g className="wall-plain">
-          <path d={REACH.reveal + path} fillRule="evenodd" fill={ink('r')} />
           <path d={box(-60, sill, 920, 200)} fill={ink('t')} />
         </g>
       </>

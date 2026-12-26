@@ -29,7 +29,10 @@ export const plans: { wide: WalkPlan; compact: WalkPlan } = {
 export const reads = { wide: [224, 272, 320], compact: [198, 241, 284] } as const;
 
 /** How far the view looks up: the horizon is at 58% of the screen, plus this. */
-export const LOOK = { work: { wide: 0.25, compact: 0.29 }, path: { wide: 0.06, compact: 0.27 } } as const;
+export const LOOK = { work: { wide: 0.25, compact: 0.35 }, path: { wide: 0.06, compact: 0.27 } } as const;
+
+/** At the work the view moves aside on wide screens, so the lighthouse stands beside the list. */
+const BESIDE = 0.075;
 
 /** How far the wall has to be behind you before it can be put away. */
 export const THROUGH = 0.9;
@@ -44,8 +47,10 @@ const toDoor = track([0, 0], [20, 0.36], [50, 0.95], [66, 1], [400, 1]);
 // Out of the door you look up at the sky, then down at the jetty.
 const look = {
   wide: track([62, 0], [112, LOOK.work.wide], [162, LOOK.work.wide], [214, LOOK.path.wide], [446, LOOK.path.wide]),
-  compact: track([54, 0], [92, LOOK.work.compact], [140, LOOK.work.compact], [188, LOOK.path.compact], [408, LOOK.path.compact]),
+  compact: track([50, 0], [84, LOOK.work.compact], [140, LOOK.work.compact], [188, LOOK.path.compact], [408, LOOK.path.compact]),
 };
+
+const aside = track([74, 0], [116, BESIDE], [164, BESIDE], [216, 0], [446, 0]);
 
 /**
  * Where the door is: how far beside the middle of the screen, on the side of its outer edge,
@@ -55,12 +60,12 @@ export type Door = { x: number; tilt: number; pan: number };
 
 export function cameraAt(position: number, mode: WalkMode, door: Door): Camera {
   const at = mode === 'compact' ? 'compact' : 'wide';
-  const aside = 1 - linear(0, 60, position);
+  const before = 1 - linear(0, 60, position);
   return {
     x: door.x * toDoor(position),
     y: 0,
     z: z[at](position),
-    tilt: door.tilt * aside + look[at](position),
-    pan: door.pan * aside,
+    tilt: door.tilt * before + look[at](position),
+    pan: door.pan * before + (at === 'wide' ? aside(position) : 0),
   };
 }

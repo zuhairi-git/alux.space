@@ -678,12 +678,30 @@ html[dir='rtl'] .opening .scene {
   }
 }
 
-/* While a walk holds the screen nothing passes under the header, so the air there stays clear. */
+/* While a walk holds the screen nothing passes under the header, so by day the air there stays
+   clear. At night the northern lights shine right behind the words: some of it stays. */
 .site-air {
   transition: opacity 420ms linear;
 }
 :root[data-walking] .site-air {
   opacity: 0;
+}
+:root[data-walking]:is([data-appearance='dark'], [data-world='nebula']) .site-air {
+  opacity: 0.8;
+}
+
+/* By day the sky of the walk is hazy at the very top instead, behind the words of the header. */
+:root:not([data-appearance='dark'], [data-world='nebula']) .walk-stage .scene--back::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: calc(var(--header-height) + 11rem);
+  background: linear-gradient(
+    color-mix(in srgb, var(--sc-sky-3) 64%, transparent),
+    color-mix(in srgb, var(--sc-sky-3) 60%, transparent) 22%,
+    color-mix(in srgb, var(--sc-sky-3) 24%, transparent) 60%,
+    transparent
+  );
 }
 
 /* ── The path marker ────────────────────────────────────────

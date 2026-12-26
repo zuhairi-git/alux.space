@@ -128,7 +128,7 @@ function phoneWindow(entry) {
   const cut = (from, to) => ({ x: Math.max(x, Math.round(from)), y, height, width: Math.min(x + width, Math.round(to)) - Math.max(x, Math.round(from)) });
   if (entry.name.endsWith("-phone") && z === undefined) return { x, y, width, height };
   if (doorPart(entry)) return cut(-200, 1000);
-  if (entry.name === "end") return cut(1088 - height * 0.21, 1088 + height * 0.21);
+  if (entry.name === "end" || entry.name === "end-light") return cut(1088 - height * 0.21, 1088 + height * 0.21);
   if (z === undefined) return { x, y, width, height };
   // Phones look at x = 1088, and see 1200 units at most.
   const half = 600 * (z - Math.max(0.28, shown?.[0] ?? 0)) / (z - at);
@@ -262,7 +262,7 @@ async function roomForGlow(entry) {
   entries.set(`${base.name}/${base.mode}`, await onBoard(base, { x: middle - half, y, width: half * 2, height }, pixels / base.width));
 }
 /** A light on the board of the picture it belongs to, so the two always lie on each other. */
-const light = async (entry) => baseOf(entry) && onBoard(entry, boxFrom(baseOf(entry)), 0.5);
+const light = async (entry) => baseOf(entry) && { ...(await onBoard(entry, boxFrom(baseOf(entry)), 0.5)), boxes: baseOf(entry).boxes };
 
 for (const mode of MODES) {
   const entry = await rest(mode);
@@ -281,6 +281,11 @@ const names = [...new Set([...entries.values()].map(({ stem }) => stem))];
 const known = (name) => ["", "-phone"].flatMap((form) => MODES.map((mode) => find(name + form, mode))).find(Boolean);
 const zOf = (name) => known(name).z ?? -Infinity;
 names.sort((a, b) => zOf(b) - zOf(a));
+
+for (const name of names) {
+  const missing = MODES.filter((mode) => !find(name, mode) && !find(`${name}-phone`, mode));
+  if (missing.length) console.warn(`${name}: no picture for ${missing.join(" and ")}. The site shows nothing in its place there.`);
+}
 
 /** Written at the very end, so whatever goes wrong before leaves the world as it was. */
 const files = new Map();

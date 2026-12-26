@@ -21,11 +21,12 @@ const out = path.join(path.dirname(fileURLToPath(import.meta.url)), "../../out")
 
 /**
  * KB, except memory (MB of decoded pictures) and shift (layout shift; text settles by a few
- * pixels when its font arrives, everything else has to stay where it is).
+ * pixels when its font arrives, everything else has to stay where it is). Pages that Next.js
+ * fetches ahead for the links in view are counted apart and have no limit.
  */
 const BUDGET = {
-  desktop: { first: 150, pictures: 380, total: 1056, shift: 0.01 },
-  phone: { first: 70, pictures: 180, total: 1056, shift: 0.01, memory: 60 },
+  desktop: { first: 150, pictures: 380, total: 750, shift: 0.01 },
+  phone: { first: 70, pictures: 180, total: 700, shift: 0.01, memory: 60 },
 };
 const SCREENS = {
   desktop: { viewport: { width: 1440, height: 900 } },
@@ -86,7 +87,7 @@ async function visit(world, light, screen) {
   });
   await context.close();
   const strange = [...files.keys()].filter((name) => name.startsWith("/scenery/") && !name.startsWith(`/scenery/${world}/${light}/`));
-  return { world, light, screen, first, pictures: sum(/\/scenery\//), total: sum(/./), shift, moved, memory, strange, blank };
+  return { world, light, screen, first, pictures: sum(/\/scenery\//), total: sum(/^(?!.*\/index\.txt$)/), ahead: sum(/\/index\.txt$/), shift, moved, memory, strange, blank };
 }
 
 const only = process.argv.slice(2);
@@ -98,11 +99,11 @@ await browser.close();
 server.close();
 
 let broken = false;
-console.log("world     light  screen   first screen   all pictures   whole page   layout shift   pictures in memory");
+console.log("world     light  screen   first screen   all pictures   whole page   other pages ahead   layout shift   pictures in memory");
 for (const { world, light, screen, moved, strange, blank, ...costs } of results.sort((a, b) => `${a.world}${a.light}${a.screen}`.localeCompare(`${b.world}${b.light}${b.screen}`))) {
   const limits = BUDGET[screen];
   const cell = (key, width, digits = 0) => { const over = costs[key] > limits[key]; broken ||= over; return `${costs[key].toFixed(digits)}${over ? "!" : ""}`.padStart(width); };
-  console.log(`${world.padEnd(10)}${light.padEnd(7)}${screen.padEnd(8)}${cell("first", 10)} KB${cell("pictures", 12)} KB${cell("total", 10)} KB${cell("shift", 14, 3)}${cell("memory", 17)} MB`);
+  console.log(`${world.padEnd(10)}${light.padEnd(7)}${screen.padEnd(8)}${cell("first", 10)} KB${cell("pictures", 12)} KB${cell("total", 10)} KB${cell("ahead", 17)} KB${cell("shift", 12, 3)}${cell("memory", 17)} MB`);
   for (const what of moved) console.log(`  jumped by ${what}`);
   if (strange.length) { broken = true; console.log(`  downloads what it doesn't show: ${strange.join(", ")}`); }
   if (blank) { broken = true; console.log(`  ${blank} pictures never arrived`); }

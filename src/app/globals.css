@@ -53,6 +53,8 @@
 
 /* The page is a wall. Light falls on the first screen of it. */
 html {
+  /* Full-width backgrounds are 100vw, which counts the scrollbar too. */
+  overflow-x: clip;
   background: var(--background);
 }
 body {
