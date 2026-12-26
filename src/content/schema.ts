@@ -237,7 +237,8 @@ export type StudyBlock =
       type: 'gallery';
       orientation: 'portrait' | 'landscape';
       ratio?: '1/2' | '16/10';
-      items: { src: string; alt: string; caption?: string }[];
+      /** A `wide` landscape picture takes a whole row. */
+      items: { src: string; alt: string; caption?: string; wide?: boolean }[];
     }
   /**
    * The running prototypes of the project. Labels and notes are keyed by the

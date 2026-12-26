@@ -176,7 +176,7 @@ function Block({ block, project, locale }: { block: StudyBlock; project: Project
       return (
         <ul className={`grid gap-4 ${columns}`}>
           {block.items.map((item) => (
-            <li key={item.src}>
+            <li key={item.src} className={!portrait && item.wide ? 'md:col-span-2' : undefined}>
               <figure className="space-y-2">
                 <div
                   className="relative overflow-hidden rounded-2xl surface-panel"
@@ -186,7 +186,13 @@ function Block({ block, project, locale }: { block: StudyBlock; project: Project
                     src={item.src}
                     alt={item.alt}
                     fill
-                    sizes={portrait ? '(max-width: 768px) 50vw, 270px' : '(max-width: 768px) 100vw, 560px'}
+                    sizes={
+                      portrait
+                        ? '(max-width: 768px) 50vw, 270px'
+                        : item.wide
+                          ? '(max-width: 1200px) 100vw, 1140px'
+                          : '(max-width: 768px) 100vw, 560px'
+                    }
                     className="object-cover"
                   />
                 </div>
