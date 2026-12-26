@@ -82,7 +82,7 @@ function WorkspaceRow({ workspace, onOpen }: { workspace: Workspace; onOpen: () 
         variant="tertiary"
         aria-haspopup="dialog"
         onClick={onOpen}
-        className="h-auto! w-full justify-start! gap-3! rounded-none! px-4! py-3 text-left text-[var(--foreground)]! sm:px-5! rtl:text-right"
+        className="h-auto! w-full justify-start! gap-3! rounded-none! px-4! py-3 text-start text-[var(--foreground)]! sm:px-5!"
       >
         <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-xl bg-[var(--lanes-tint)] text-[var(--primary)]">
           <Icon name={workspace.icon} size="sm" />

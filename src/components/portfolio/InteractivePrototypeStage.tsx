@@ -5,8 +5,7 @@ import Link from 'next/link';
 import { Button, Icon } from '@/design-system';
 import { useLanguage } from '@/context/LanguageContext';
 import { useTranslations } from '@/hooks/useTranslations';
-import ProjectCover from './ProjectCover';
-import { useProject } from './ProjectScope';
+import { PrototypeShot } from './ProjectPreview';
 
 export interface PrototypeVariantSpec {
   id: string;
@@ -54,7 +53,6 @@ export default function InteractivePrototypeStage({
 }: InteractivePrototypeStageProps) {
   const { locale } = useLanguage();
   const { t } = useTranslations(locale);
-  const project = useProject();
   const embed = useRoomForStage();
   const [selectedId, setSelectedId] = useState<string>(variants[0]?.id ?? '');
   const [compareDualMobile, setCompareDualMobile] = useState(false);
@@ -144,13 +142,11 @@ export default function InteractivePrototypeStage({
         /* Compact: a poster and one action. Nothing is embedded. */
         <div className="space-y-5">
           <div className="flex items-center gap-4">
-            <div
-              className={`relative shrink-0 overflow-hidden border-4 border-[var(--border-strong)] bg-[var(--surface-2)] ${
-                current.kind === 'desktop' ? 'w-32 aspect-[16/10] rounded-xl' : 'w-20 aspect-[392/780] rounded-2xl'
-              }`}
-            >
-              {project && <ProjectCover slug={project} className="absolute inset-0" />}
-            </div>
+            <PrototypeShot
+              id={current.id}
+              platform={current.kind === 'desktop' ? 'web' : current.kind}
+              className={`shrink-0 ${current.kind === 'desktop' ? 'w-40' : 'w-32'}`}
+            />
             <div className="space-y-1.5 min-w-0">
               <span className="type-ui-data px-2 py-0.5 rounded-md bg-[var(--project-tint)] text-[var(--project-accent)]">
                 {current.badge}

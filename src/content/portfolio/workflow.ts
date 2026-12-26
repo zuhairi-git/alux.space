@@ -36,6 +36,20 @@ const project: Project = {
     es: "Colaboración empresarial con informes matinales de IA, espacios de trabajo inteligentes, aplicaciones para iOS 26 y Android 16 y un portal de escritorio.",
     da: "Virksomhedssamarbejde med AI-morgenbriefinger, intelligente arbejdsrum, apps til iOS 26 og Android 16 samt en desktopportal.",
   },
+  seo: {
+    en: {
+      title: 'Workflow Platform Case Study | Portfolio',
+      description: 'A case study on building an AI-powered platform for seamless team collaboration, intelligent workspaces, and real-time activity tracking across iOS, Android, and collaboration portal.',
+    },
+    fi: {
+      title: 'Työnkulkualustan tapaustutkimus | Portfolio',
+      description: 'Tapaustutkimus tekoälypohjaisesta alustasta saumattomaan tiimityöskentelyyn, älykkäisiin työtiloihin ja reaaliaikaiseen toiminnan seurantaan iOS:lle, Androidille ja hallintaportaalille.',
+    },
+    ar: {
+      title: 'دراسة حالة منصة سير العمل',
+      description: 'منظومة عمل مؤسسية تجمع الملخص الصباحي الذكي ومساحات العمل وتطبيقات iOS 26 وAndroid 16 وبوابة إدارة مكتبية.',
+    },
+  },
   metrics: [
     {
       text: { en: '92% Copilot Adoption' },

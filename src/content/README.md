@@ -17,9 +17,9 @@ The shapes are defined once, in [schema.ts](schema.ts). Interface text (buttons,
 
 **A translation of a post.** Add the language to `copy` in `post.ts` and put `<locale>.md` beside it. Both are required: a language with copy but no body, or a body that `copy` does not list, fails validation.
 
-**A case study.** Create `portfolio/<slug>.ts`, add it to `portfolio/index.ts`, and create the route at `src/app/[locale]/portfolio/<slug>/page.tsx`. `translated` lists the languages the page itself is written in; the sitemap lists the page only for those.
+**A case study.** Create `portfolio/<slug>.ts`, add it to `portfolio/index.ts`, and create the route at `src/app/[locale]/portfolio/<slug>/page.tsx`. Copy an existing route: it only names the slug. `translated` lists the languages the page itself is written in; the sitemap lists the page only for those.
 
-**A case study as content.** Write `portfolio/<slug>/en.ts` and one file per translation, add them to `portfolio/studies.ts`, and render the route with `<CaseStudyArticle slug="…" />`. A study is a brief and a list of chapters; a chapter is a list of typed blocks (prose, list, features, chips, note, personas, metrics, stage), defined in [schema.ts](schema.ts). The chapter `key` must be the same in every language: it is the chapter's address. The languages written must match `translated` in the project file.
+**A case study as content.** Write `portfolio/<slug>/en.ts` and one file per translation, and add them to `portfolio/studies.ts`. A study is a brief and a list of chapters; a chapter is a list of typed blocks, defined in [schema.ts](schema.ts). `/design/case-study-kit/` shows every block. The chapter `key` must be the same in every language: it is the chapter's address. The languages written must match `translated` in the project file.
 
 **A figure.** Every entry in `metrics` states its `source`: `measured`, `estimated` or `illustrative`. Non-numeric chips (platforms, deliverables) go in `highlights`.
 

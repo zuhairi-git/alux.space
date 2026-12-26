@@ -105,7 +105,7 @@ function WorkspaceDrawer({ workspace, open }: { workspace: Workspace; open: bool
                     size="sm"
                     aria-haspopup="dialog"
                     onClick={() => navigate({ tab: 'copilot-logs', detail: entry.id })}
-                    className="h-auto! w-full justify-start! gap-3! rounded-xl! border border-[var(--border-strong)] px-3! py-2 text-left text-[var(--foreground)]! rtl:text-right"
+                    className="h-auto! w-full justify-start! gap-3! rounded-xl! border border-[var(--border-strong)] px-3! py-2 text-start text-[var(--foreground)]!"
                   >
                     <span className="flex min-w-0 flex-1 flex-col gap-0.5">
                       <span className="line-clamp-2 whitespace-normal type-ui-body font-medium">{entry.prompt}</span>

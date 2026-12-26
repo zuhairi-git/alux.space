@@ -36,10 +36,32 @@ const project: Project = {
     es: "Diseño de prompts como parte de la arquitectura UX, con comparaciones de antes y después y un modelo de especificación de cinco partes.",
     da: "Promptdesign som del af UX-arkitekturen med før-og-efter-sammenligninger og en specifikationsmodel med fem dele.",
   },
+  seo: {
+    en: {
+      title: 'Prompt as UX Case Study | Portfolio',
+      description: 'What if writing prompts is the most important UX skill of the next decade?',
+    },
+    fi: {
+      title: 'Prompt as UX -tapaustutkimus | Portfolio',
+      description: 'Entä jos kehotteiden kirjoittaminen on tulevan vuosikymmenen tärkein UX-taito?',
+    },
+    ar: {
+      title: 'دراسة حالة Prompt as UX',
+      description: 'ماذا لو كانت كتابة الأوامر النصية أهم مهارة في تجربة المستخدم خلال العقد القادم؟',
+    },
+  },
   metrics: [
     {
-      // The number of blueprints in the Prompt Lab (src/content/prompts).
-      text: { en: '5 Blueprints' },
+      // Counted: the blueprints in the Prompt Lab (src/content/prompts). Change it when one is added.
+      text: {
+        en: '5 Blueprints in the Prompt Lab',
+        fi: '5 kehotemallia Kehotelaboratoriossa',
+        ar: '5 قوالب في مختبر الأوامر',
+        sv: '5 promptmallar i labbet',
+        de: '5 Prompt-Vorlagen im Labor',
+        es: '5 plantillas en el laboratorio de prompts',
+        da: '5 promptskabeloner i laboratoriet',
+      },
       source: 'measured',
     },
   ],

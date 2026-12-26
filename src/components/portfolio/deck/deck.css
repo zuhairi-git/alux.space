@@ -1,0 +1,304 @@
+/* The executive deck.
+
+   A slide has two forms. On a wide stage it is a 16:9 frame whose type and
+   spacing are measured against the stage (cqi), so it scales as one picture.
+   On a narrow one it is an ordinary column at the site's own type sizes, as
+   tall as its text needs. Both use the same markup and the same type roles:
+   only the size tokens change.
+
+   Without JavaScript every slide is shown, in order. */
+
+.deck {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  color: var(--foreground);
+}
+
+.deck:focus {
+  outline: none;
+}
+
+.deck:focus-visible,
+.deck :focus-visible {
+  outline: 2px solid var(--project-accent);
+  outline-offset: 3px;
+}
+
+/* As wide as the page allows, but never so wide that the slide, its controls
+   and the site navigation do not fit on the screen together. */
+.deck-measure {
+  inline-size: 100%;
+  max-inline-size: max(56rem, calc((100svh - 15.5rem) * 16 / 9));
+  margin-inline: auto;
+}
+
+.deck-stage {
+  container: deck / inline-size;
+  border-radius: var(--radius-lg);
+  overflow: clip;
+  touch-action: pan-y pinch-zoom;
+}
+
+.deck-slide {
+  --deck-pad: 1.5rem;
+  --deck-gap: 1.5rem;
+  position: relative;
+  display: none;
+  flex-direction: column;
+  gap: var(--deck-gap);
+  min-block-size: 30rem;
+  padding: var(--deck-pad);
+  overflow-wrap: break-word;
+}
+
+.deck-slide[data-current] {
+  display: flex;
+}
+
+@container deck (min-width: 40rem) {
+  .deck-slide {
+    --deck-pad: 2.5rem;
+    --deck-gap: 2rem;
+  }
+}
+
+@container deck (min-width: 56rem) {
+  .deck-slide {
+    --deck-pad: 4.4cqi;
+    --deck-gap: 2.4cqi;
+    --deck-text-scale: 1;
+    --type-display-size: 6.2cqi;
+    --type-h1-size: 4.1cqi;
+    --type-h2-size: 2.9cqi;
+    --type-h3-size: 2.05cqi;
+    --type-h4-size: 1.6cqi;
+    --type-metric-size: 3.4cqi;
+    --type-lead-size: calc(1.85cqi * var(--deck-text-scale));
+    --type-body-size: max(0.875rem, calc(1.45cqi * var(--deck-text-scale)));
+    --type-body-sm-size: max(0.8125rem, calc(1.27cqi * var(--deck-text-scale)));
+    --type-kicker-size: max(0.75rem, calc(1.2cqi * var(--deck-text-scale)));
+    --type-micro-size: max(0.75rem, calc(1.05cqi * var(--deck-text-scale)));
+    aspect-ratio: 16 / 9;
+    /* Longer text makes the slide taller; it is never cut. */
+    min-block-size: auto;
+  }
+
+  .deck-slide:is(:lang(ar), :lang(fa)) {
+    --deck-text-scale: 1.06;
+  }
+}
+
+/* The site fades and lifts cards and text as the page scrolls
+   (ScrollState.tsx). A slide is read as one picture, so it stands still. */
+.deck :is(h2, h3, p, li, div) {
+  opacity: 1 !important;
+  translate: none !important;
+}
+
+/* A full-bleed part of a slide reaches the edge of the frame. */
+.deck-bleed {
+  margin-inline: calc(var(--deck-pad) * -1);
+}
+
+.deck-accent,
+.deck-slide[data-tone='accent'] {
+  background: var(--project-accent);
+  color: var(--project-accent-contrast);
+}
+
+/* Headings set their own colour elsewhere; on the accent they follow it. */
+:is(.deck-accent, .deck-slide[data-tone='accent']) :is(h2, h3) {
+  color: inherit;
+}
+
+/* A world can draw the kicker as a box of its own, so only the accent it
+   reads is changed, and the box is no wider than its text. */
+.deck-slide .editorial-kicker {
+  align-self: start;
+}
+
+.deck-slide[data-tone='accent'] .editorial-kicker {
+  --project-accent: var(--project-accent-contrast);
+}
+
+/* A world can letter h3 like body text. These are set at the size of an h2. */
+.deck .deck-slide h3.type-h2 {
+  font-family: var(--font-heading);
+}
+
+.deck-slide[data-tone='accent'] :focus-visible {
+  outline-color: var(--project-accent-contrast);
+}
+
+/* Name and number, for paper and for a reader without JavaScript. On screen
+   the controls show the number. */
+.deck-folio {
+  display: none;
+}
+
+/* ── Changing slides ───────────────────────────────────────── */
+
+@media (prefers-reduced-motion: no-preference) {
+  .deck[data-direction] .deck-slide[data-current] {
+    animation: deck-enter 320ms var(--world-ease, ease-out);
+  }
+}
+
+.deck[data-direction='forward'] { --deck-shift: 2rem; }
+.deck[data-direction='back'] { --deck-shift: -2rem; }
+[dir='rtl'] .deck[data-direction='forward'] { --deck-shift: -2rem; }
+[dir='rtl'] .deck[data-direction='back'] { --deck-shift: 2rem; }
+
+@keyframes deck-enter {
+  from {
+    opacity: 0;
+    transform: translateX(var(--deck-shift));
+  }
+}
+
+/* ── Controls ──────────────────────────────────────────────── */
+
+/* On a small screen a slide can be taller than the screen, so the controls
+   sit above it and stay in view. */
+.deck-controls {
+  order: -1;
+  position: sticky;
+  inset-block-start: 0.5rem;
+  z-index: 20;
+  border-radius: var(--radius-lg);
+}
+
+@media (min-width: 64rem) {
+  .deck-controls {
+    order: 0;
+    position: relative;
+    inset-block-start: auto;
+  }
+}
+
+.deck-panel {
+  border-radius: var(--radius-lg);
+  inset-inline-end: 0;
+  inset-block-start: calc(100% + 0.75rem);
+  max-block-size: min(30rem, 65svh);
+}
+
+@media (min-width: 64rem) {
+  .deck-panel {
+  border-radius: var(--radius-lg);
+    inset-block: auto calc(100% + 0.75rem);
+  }
+}
+
+/* The keyboard help is for a keyboard. */
+@media (hover: none) {
+  .deck-keys {
+    display: none;
+  }
+}
+
+/* ── Full screen ───────────────────────────────────────────── */
+
+.deck:fullscreen {
+  gap: 0;
+  overflow-y: auto;
+  background: var(--background);
+}
+
+.deck:fullscreen::backdrop {
+  background: var(--background);
+}
+
+.deck:fullscreen .deck-stage {
+  flex: none;
+  max-inline-size: calc((100dvh - 4rem) * 16 / 9);
+  margin-block: auto;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.deck:fullscreen .deck-controls {
+  max-inline-size: none;
+  border-radius: 0;
+}
+
+.deck:fullscreen .deck-keys {
+  display: none;
+}
+
+@media (max-width: 63.99rem) {
+  .deck:fullscreen .deck-stage {
+    max-inline-size: none;
+    margin-block: 0 auto;
+  }
+
+  .deck:fullscreen .deck-controls {
+    inset-block-start: 0;
+  }
+}
+
+/* ── Paper ─────────────────────────────────────────────────── */
+
+/* One slide to a landscape page. Everything that is not the deck, inside it
+   or around it is left out. The page size is set beside the deck, in Deck.tsx,
+   so it is gone once the visitor leaves this page. */
+@media print {
+  html:has(.deck),
+  html:has(.deck) body {
+    min-block-size: 0;
+    margin: 0;
+    padding: 0;
+    background: none;
+  }
+
+  body:has(.deck) *:not(.deck, .deck *, :has(.deck)) {
+    display: none !important;
+  }
+
+  body:has(.deck) *:has(.deck) {
+    max-inline-size: none !important;
+    min-block-size: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .deck,
+  .deck-stage {
+    display: block;
+    max-inline-size: none;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    overflow: visible;
+  }
+
+  .deck-controls,
+  .deck-keys,
+  .deck [role='status'] {
+    display: none !important;
+  }
+
+  .deck-slide,
+  .deck-slide[data-current] {
+    display: flex;
+    animation: none !important;
+    break-inside: avoid;
+    break-after: page;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .deck-slide:last-of-type {
+    break-after: auto;
+  }
+
+  .deck-folio {
+    position: absolute;
+    inset-inline: var(--deck-pad);
+    inset-block-end: calc(var(--deck-pad) * 0.36);
+    display: flex;
+    justify-content: space-between;
+  }
+}

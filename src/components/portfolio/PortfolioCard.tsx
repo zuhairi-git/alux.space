@@ -11,6 +11,7 @@ import { projectPath, prototypeHref } from '@/content/portfolio';
 import { localize, type Project } from '@/content/schema';
 import { useAnalyticsTracking } from '../../../seo/AnalyticsProvider';
 import ProjectCover from './ProjectCover';
+import ProjectPreview from './ProjectPreview';
 import { SourceTag } from './MetricBlock';
 import { isProjectSlug } from './ProjectScope';
 
@@ -37,20 +38,22 @@ export default function PortfolioCard({ project }: PortfolioCardProps) {
     // the project's accent (src/design-system/projects.css).
     <article
       data-project={project.slug}
-      className="@container/card h-full surface-panel rounded-3xl max-sm:rounded-2xl overflow-hidden flex flex-col justify-between group hover:border-[var(--project-rule)] hover:-translate-y-0.5 transition-all duration-300"
+      className="@container/card h-full surface-panel rounded-3xl max-sm:rounded-2xl overflow-hidden group hover:border-[var(--project-rule)] hover:-translate-y-0.5 transition-all duration-300"
     >
-      {/* From 36rem wide the cover sits beside the text. */}
-      <div className="@xl/card:grid @xl/card:grid-cols-[2fr_3fr] @xl/card:items-stretch">
-        {/* Cover: the project's motif in its accent */}
+      {/* From 36rem wide the cover sits beside the text, the full height of the card. */}
+      <div className="h-full flex flex-col @xl/card:grid @xl/card:grid-cols-[2fr_3fr] @xl/card:grid-rows-[1fr_auto]">
+        {/* Cover: the running product, or the project's motif in its accent */}
         <Link
           href={cardLink}
           tabIndex={-1}
           aria-hidden="true"
           onClick={() => trackEvent('portfolio_card_click', 'portfolio', title)}
-          className="block relative aspect-[16/9] @xl/card:aspect-auto @xl/card:min-h-60 w-full"
+          className="block relative aspect-[16/9] @xl/card:aspect-auto @xl/card:min-h-72 @xl/card:row-span-2 w-full"
         >
-          {isProjectSlug(project.slug) && (
-            <ProjectCover slug={project.slug} className="absolute inset-0" />
+          {project.prototypes?.length ? (
+            <ProjectPreview project={project} className="absolute! inset-0" />
+          ) : (
+            isProjectSlug(project.slug) && <ProjectCover slug={project.slug} className="absolute inset-0" />
           )}
         </Link>
 
@@ -65,7 +68,7 @@ export default function PortfolioCard({ project }: PortfolioCardProps) {
           </Link>
           <p
             className={`type-body-sm text-[var(--muted-foreground)] measure-card ${
-              flagship ? 'line-clamp-3 @xl/card:line-clamp-4' : 'line-clamp-2'
+              flagship ? 'line-clamp-3 @xl/card:line-clamp-4' : 'line-clamp-3'
             }`}
           >
             {summary}
@@ -112,13 +115,16 @@ export default function PortfolioCard({ project }: PortfolioCardProps) {
             </div>
           )}
         </div>
-      </div>
 
-      <div className="px-5 @sm/card:px-6 @xl/card:px-8 pb-5 pt-3 max-md:py-1 border-t border-[var(--border-subtle)] flex items-center justify-between type-micro font-semibold text-[var(--primary)]">
-        <Link href={cardLink} className="inline-flex items-center gap-1.5 max-md:min-h-11 hover:underline">
-          <span>{t('portfolioPage.explore')}</span>
-          <Icon name="arrow_forward" size="xs" className="rtl-mirror" />
-        </Link>
+        <div className="mt-auto px-5 @sm/card:px-6 @xl/card:px-8 py-1 md:py-3 border-t border-[var(--border-subtle)]">
+          <Link
+            href={cardLink}
+            className="inline-flex items-center gap-1.5 max-md:min-h-11 type-ui-label font-semibold text-[var(--project-accent)] hover:underline"
+          >
+            <span>{t('portfolioPage.explore')}</span>
+            <Icon name="arrow_forward" size="xs" className="rtl-mirror" />
+          </Link>
+        </div>
       </div>
     </article>
   );

@@ -116,6 +116,11 @@ export interface Project {
   /** The kind of work, shown as the card badge. */
   discipline: Localized;
   summary: Localized;
+  /**
+   * Title and description for search results and link previews. Without it the
+   * page uses `<title> Case Study | Portfolio` and the summary.
+   */
+  seo?: Localized<{ title: string; description: string }>;
   /** Figures. Each one states its source. */
   metrics: Metric[];
   /** Short non-numeric chips: platforms, deliverables. */
@@ -201,27 +206,97 @@ export interface Persona {
   role: string;
   /** Portrait, as a path under /public. */
   photo: string;
-  traits: string[];
-  needs: string[];
-  goals: string[];
-  painPoints: string[];
+  /** Their situation in their own words, or one line that sums it up. */
+  quote?: string;
+  /** Short facts such as age, city or experience. */
+  facts?: { label: string; value: string }[];
+  traits?: string[];
+  needs?: string[];
+  goals?: string[];
+  painPoints?: string[];
 }
 
+/** One side of a before-and-after comparison. */
+export interface CompareSide {
+  label: string;
+  title?: string;
+  text?: string;
+  points?: string[];
+}
+
+/**
+ * Text fields may use two marks: **strong** and `code`. Everything else is
+ * plain text; the layout belongs to the block.
+ */
 export type StudyBlock =
   /** Running text. The first prose block of a study may be marked as its lead. */
   | { type: 'prose'; paragraphs: string[]; lead?: boolean }
   /** A sub-heading inside a chapter. */
   | { type: 'heading'; text: string }
   | { type: 'list'; items: string[] }
-  /** Short items with an icon: requirements, recommendations, deliverables. */
-  | { type: 'features'; items: { icon: string; title: string; text?: string }[] }
+  /**
+   * Short items with an icon: requirements, recommendations, deliverables.
+   * Two columns unless `columns` says otherwise. `meta` is a small label
+   * beside the title; `points` is a short list under the text.
+   */
+  | {
+      type: 'features';
+      columns?: 1 | 2 | 3;
+      items: { icon: string; title: string; meta?: string; text?: string; points?: string[] }[];
+    }
+  /**
+   * An ordered sequence: a journey, a process, a roadmap. `meta` is the time
+   * or phase, `points` what happens in it.
+   */
+  | { type: 'steps'; items: { title: string; meta?: string; text?: string; points?: string[] }[] }
+  /** Two states side by side. The second one carries the project accent. */
+  | { type: 'compare'; before: CompareSide; after: CompareSide }
+  /** Decisions as they were taken: what was open, what was chosen and why. */
+  | {
+      type: 'decisions';
+      labels: { context: string; options?: string; decision: string; consequence?: string };
+      items: {
+        title: string;
+        /** "Accepted", "Deferred", "Rejected", in the language of the study. */
+        status?: string;
+        context: string;
+        options?: string[];
+        decision: string;
+        consequence?: string;
+      }[];
+    }
+  /** A small table. `caption` names it for everyone, not only for screen readers. */
+  | {
+      type: 'matrix';
+      caption: string;
+      columns: string[];
+      rows: { header: string; cells: string[] }[];
+      note?: string;
+    }
+  /** The parts of a system, from the outside in: apps, services, data. */
+  | { type: 'layers'; items: { title: string; text?: string; nodes: string[] }[] }
+  /** Parts of a whole, as one bar and a list. Values are weights; they need not add up to 100. */
+  | {
+      type: 'shares';
+      label: string;
+      source: MetricSource;
+      items: { label: string; value: number; text?: string }[];
+    }
+  /** Links to work outside the study: a repository, a tool, an article. */
+  | {
+      type: 'links';
+      items: { icon: string; title: string; text?: string; href: string; external?: boolean }[];
+    }
+  | { type: 'quote'; text: string; cite?: string }
+  | { type: 'code'; language: string; code: string; caption?: string }
   /** Small labelled chips: focus areas, platforms. */
   | { type: 'chips'; items: { icon: string; label: string }[] }
   /** A labelled statement set apart from the text: a test scenario, a constraint. */
   | { type: 'note'; label: string; text: string }
   | {
       type: 'personas';
-      labels: { traits: string; needs: string; goals: string; painPoints: string };
+      /** Headings for the lists the personas have. */
+      labels: { traits?: string; needs?: string; goals?: string; painPoints?: string };
       items: Persona[];
     }
   /** Figures. Each one states where it comes from. */
@@ -250,4 +325,26 @@ export type StudyBlock =
       labels: Record<string, string>;
       badges: Record<string, string>;
       notes: Record<string, string[]>;
-    };
+    }
+  /**
+   * A working demo, by its id in src/components/portfolio/demos. `title` is
+   * its heading; `intro` says what to try.
+   */
+  | { type: 'demo'; id: DemoId; title: string; intro?: string };
+
+/**
+ * Demos that run inside a case study. Each id has a component in
+ * src/components/portfolio/demos/index.tsx.
+ */
+export const DEMO_IDS = [
+  'healthcare-simulator',
+  'accessibility-audit',
+  'game-economy',
+  'promptforge-canvas',
+  'axiom-workbench',
+  'delegate-control-center',
+  'intelligence-before-after',
+  'prompt-conversation',
+] as const;
+
+export type DemoId = (typeof DEMO_IDS)[number];

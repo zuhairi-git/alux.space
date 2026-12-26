@@ -98,45 +98,43 @@ export default function PortfolioClient() {
       <Navigation />
 
       <main id="main-content" className="pt-10 lg:pt-36 pb-24 container mx-auto px-4 max-w-6xl space-y-12">
-        {/* Masthead */}
-        <header className="max-w-3xl space-y-3">
-          <p className="editorial-kicker">{t('portfolioPage.kicker')}</p>
-          <h1 className="type-h1">{t('portfolioPage.title')}</h1>
-          <p className="type-lead measure-lead text-[var(--muted-foreground)]">
-            {t('portfolioPage.description', { count: publishedProjects.length })}
-          </p>
-        </header>
+        <div className="space-y-8">
+          <header className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+            <div className="max-w-3xl space-y-3">
+              <p className="editorial-kicker">{t('portfolioPage.kicker')}</p>
+              <h1 className="type-h1">{t('portfolioPage.title')}</h1>
+              <p className="type-lead measure-lead text-[var(--muted-foreground)]">
+                {t('portfolioPage.description', { count: publishedProjects.length })}
+              </p>
+            </div>
+            <div className="w-full lg:w-80 shrink-0">
+              <Input
+                type="search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder={searchPlaceholder}
+                aria-label={searchPlaceholder}
+              />
+            </div>
+          </header>
 
-        {/* Filter & Search Bar */}
-        <div className="surface-panel rounded-2xl p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div
             role="group"
             aria-label={t('portfolioPage.filters')}
-            className="flex items-center gap-1.5 overflow-x-auto pb-1 lg:pb-0 no-scrollbar"
+            className="surface-panel rounded-2xl p-2 flex items-center gap-1.5 max-lg:overflow-x-auto lg:flex-wrap no-scrollbar"
           >
             {tabs.map((tab) => (
               <Button
                 key={tab.id}
                 variant={tierFilter === tab.id ? 'primary' : 'tertiary'}
-                size="sm"
                 aria-pressed={tierFilter === tab.id}
                 onClick={() => setTierFilter(tab.id)}
                 className="rounded-xl shrink-0"
               >
                 <span>{t(`portfolioPage.tiers.${tab.id}.tab`)}</span>
-                <span className="type-ui-data opacity-75">{tab.count}</span>
+                <span className="type-ui-data">{tab.count}</span>
               </Button>
             ))}
-          </div>
-
-          <div className="w-full lg:w-72 shrink-0">
-            <Input
-              type="search"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder={searchPlaceholder}
-              aria-label={searchPlaceholder}
-            />
           </div>
         </div>
 

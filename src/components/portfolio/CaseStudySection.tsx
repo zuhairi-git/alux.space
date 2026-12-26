@@ -1,8 +1,4 @@
-'use client';
-
 import React from 'react';
-import { motion } from 'framer-motion';
-import { stagger, transition as t } from '@/design-system';
 import Icon from '@/components/ui/Icon';
 
 interface CaseStudySectionProps {
@@ -22,7 +18,14 @@ interface CaseStudySectionProps {
   showDivider?: boolean;
 }
 
-const CaseStudySection: React.FC<CaseStudySectionProps> = ({
+/**
+ * CaseStudySection — one numbered chapter.
+ *
+ * It renders on the server and its entrance is a CSS scroll animation
+ * (`chapter-rise` in globals.css), so the text is in the page and visible
+ * before any JavaScript has run.
+ */
+export default function CaseStudySection({
   title,
   icon,
   number,
@@ -31,7 +34,7 @@ const CaseStudySection: React.FC<CaseStudySectionProps> = ({
   accent = 'project',
   className = '',
   showDivider = true,
-}) => {
+}: CaseStudySectionProps) {
   const neutral = accent === 'neutral';
   // A numbered section is a chapter. Its id comes from its position, not its
   // translated title, so a link to a chapter works in every language.
@@ -41,16 +44,12 @@ const CaseStudySection: React.FC<CaseStudySectionProps> = ({
     id || (isChapter ? `chapter-${number}` : title.toLowerCase().replace(/[^a-z0-9]+/g, '-'));
 
   return (
-    <motion.section
+    <section
       id={sectionId}
       // Read by <ChapterRail>, which lists every chapter on the page.
       data-chapter={chapterNumber}
       data-chapter-title={isChapter ? title : undefined}
-      initial={{ opacity: 0, y: 12 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-60px' }}
-      transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
-      className={`mb-16 md:mb-24 relative scroll-mt-28 ${className}`}
+      className={`chapter-rise mb-16 md:mb-24 relative scroll-mt-28 ${className}`}
     >
       {showDivider && (
         <div className="relative max-w-5xl mx-auto mb-8 pb-4 border-b border-[var(--border-subtle)] flex items-end justify-between gap-4">
@@ -71,9 +70,7 @@ const CaseStudySection: React.FC<CaseStudySectionProps> = ({
                 icon && <Icon name={icon} size="xs" tone="primary" />
               )}
             </div>
-            <h2 className="type-h2 text-[var(--foreground)]">
-              {title}
-            </h2>
+            <h2 className="type-h2 text-[var(--foreground)]">{title}</h2>
           </div>
           {icon && number !== undefined && (
             <span
@@ -89,44 +86,14 @@ const CaseStudySection: React.FC<CaseStudySectionProps> = ({
         </div>
       )}
 
-      <motion.div
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, margin: '-40px' }}
-        variants={{
-          hidden: {},
-          visible: {
-            transition: {
-              staggerChildren: stagger.fast,
-            },
-          },
-        }}
-        className="max-w-5xl mx-auto"
-      >
-        {children}
-      </motion.div>
-    </motion.section>
+      <div className="max-w-5xl mx-auto">{children}</div>
+    </section>
   );
-};
+}
 
+/** Used only by studies that are not yet written as content. */
 export const CaseStudyItem: React.FC<{
   children: React.ReactNode;
   accent?: string;
   className?: string;
-}> = ({ children, className = '' }) => (
-  <motion.div
-    variants={{
-      hidden: { opacity: 0, y: 12 },
-      visible: {
-        opacity: 1,
-        y: 0,
-        transition: t.enter,
-      },
-    }}
-    className={className}
-  >
-    {children}
-  </motion.div>
-);
-
-export default CaseStudySection;
+}> = ({ children, className = '' }) => <div className={className}>{children}</div>;

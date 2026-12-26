@@ -3,17 +3,20 @@
 import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Button, Icon } from '@/design-system';
+import Button from '@/components/ui/Button';
+import { getButtonClassName } from '@/components/ui/button-classes';
+import Icon from '@/components/ui/Icon';
 import { useLanguage } from '@/context/LanguageContext';
 import { useTranslations } from '@/hooks/useTranslations';
 import { localizePath } from '@/i18n';
 import ProjectCover from './ProjectCover';
 import { useProject } from './ProjectScope';
 
-interface HeroAction {
+export interface HeroAction {
   label: string;
   icon: string;
   onClick?: () => void;
+  /** A route, an address, or `#chapter` for a chapter of this page. */
   href?: string;
   variant?: 'primary' | 'secondary' | 'cosmic' | 'prototype';
 }
@@ -91,21 +94,32 @@ export default function CaseStudyHero({
                     : ('secondary' as const);
                 const icon = <Icon name={action.icon} size="sm" />;
 
+                // A link that looks like a button is one element, not a button
+                // inside a link, so it is announced and focused once.
                 if (action.href) {
+                  const className = getButtonClassName({ variant, className: 'rounded-xl' });
+                  const content = (
+                    <>
+                      {icon}
+                      <span>{action.label}</span>
+                    </>
+                  );
                   if (action.href.startsWith('/')) {
                     return (
-                      <Link key={i} href={action.href}>
-                        <Button variant={variant} leftIcon={icon} className="rounded-xl">
-                          {action.label}
-                        </Button>
+                      <Link key={i} href={action.href} className={className}>
+                        {content}
                       </Link>
                     );
                   }
+                  const external = !action.href.startsWith('#');
                   return (
-                    <a key={i} href={action.href} target="_blank" rel="noopener noreferrer">
-                      <Button variant={variant} leftIcon={icon} className="rounded-xl">
-                        {action.label}
-                      </Button>
+                    <a
+                      key={i}
+                      href={action.href}
+                      {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                      className={className}
+                    >
+                      {content}
                     </a>
                   );
                 }

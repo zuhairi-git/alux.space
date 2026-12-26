@@ -19,12 +19,16 @@ export function SourceTag({ source, className = '' }: { source: MetricSource; cl
   return (
     <span
       title={t(`metric.${source}Hint`)}
-      className={`inline-flex items-center type-micro px-1.5 rounded border border-current/30 opacity-80 ${className}`}
+      className={`inline-flex items-center type-micro px-1.5 rounded border border-current/30 ${className}`}
     >
       {t(`metric.${source}`)}
     </span>
   );
 }
+
+/** A bare figure ("−40%", "42% → 11%") always reads left to right. One with an
+    Arabic word in it ("187.7 مليار") follows the sentence order of the page. */
+const HAS_ARABIC = /\p{Script=Arabic}/u;
 
 interface MetricBlockProps {
   value: string;
@@ -43,7 +47,10 @@ export default function MetricBlock({ value, label, source, className = '' }: Me
       data-source={source}
       className={`surface-panel rounded-2xl p-5 flex flex-col gap-2 ${className}`}
     >
-      <span className="type-metric nums-tabular text-[var(--project-accent)]" dir="ltr">
+      <span
+        className="type-metric nums-tabular self-start text-[var(--project-accent)]"
+        dir={HAS_ARABIC.test(value) ? undefined : 'ltr'}
+      >
         {value}
       </span>
       <span className="type-body-sm wrap-anywhere text-[var(--foreground)]">{label}</span>
