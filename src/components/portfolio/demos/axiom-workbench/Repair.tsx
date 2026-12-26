@@ -13,12 +13,12 @@ export interface AppliedRepair extends Remedy {
   part: PartReading['id'];
 }
 
-/** The change as a diff: the old value struck through, the new one highlighted. */
+/** The change as a diff: the old value struck through, the new one in the accent. */
 function Diff({ remedy, copy }: { remedy: Remedy; copy: WorkbenchCopy }) {
   return (
     <ul dir="ltr" className="type-ui-data">
       {remedy.changes.map((change) => (
-        <li key={`${change.token}${change.from}`} className="rule-t py-3">
+        <li key={`${change.token}${change.from}`} className="py-1.5">
           <p className="wrap-anywhere">{change.token}</p>
           {(['from', 'to'] as const).map((side) => (
             <p key={side} data-diff={side} className="flex flex-wrap items-center gap-x-2 gap-y-1 pt-1">
@@ -27,7 +27,7 @@ function Diff({ remedy, copy }: { remedy: Remedy; copy: WorkbenchCopy }) {
               {side === 'from' ? (
                 <span className="text-quiet line-through">{change.from}</span>
               ) : (
-                <Mark className="font-semibold">{change.to}</Mark>
+                <Mark>{change.to}</Mark>
               )}
             </p>
           ))}
@@ -39,7 +39,7 @@ function Diff({ remedy, copy }: { remedy: Remedy; copy: WorkbenchCopy }) {
 
 function Ratios({ from, to, required, copy }: { from: number; to: number; required: number; copy: WorkbenchCopy }) {
   return (
-    <p className="rule-t flex flex-wrap items-baseline gap-x-4 gap-y-1 pt-3 type-lead">
+    <p className="flex flex-wrap items-baseline gap-x-4 gap-y-1 type-lead">
       <span>{copy.contrast}</span>
       <span className="inline-flex items-baseline gap-2.5 nums-tabular">
         <bdi dir="ltr">{formatRatio(from)}</bdi>
@@ -88,9 +88,9 @@ export default function Repair({ copy, measured, part, remedy, applied, parts, o
     <section
       aria-label={copy.repair}
       data-repair=""
-      className="rule-t-strong space-y-6 pt-4"
+      className="mt-12 grid grid-cols-1 gap-x-16 gap-y-6 @3xl/demo:grid-cols-[minmax(0,6fr)_minmax(0,5fr)]"
     >
-      <div className="space-y-1">
+      <div className="space-y-2">
         <h4 ref={heading} tabIndex={-1} className="type-h3">
           {copy.repair}
         </h4>
@@ -110,7 +110,7 @@ export default function Repair({ copy, measured, part, remedy, applied, parts, o
       </div>
 
       {(applied.length > 0 || (part && remedy)) && (
-        <div className="grid grid-cols-1 gap-x-14 gap-y-8 @3xl/demo:grid-cols-2">
+        <div className="space-y-7">
           {applied.map((entry, index) => {
             const now = parts.find((candidate) => candidate.id === entry.part);
             return (
@@ -132,21 +132,18 @@ export default function Repair({ copy, measured, part, remedy, applied, parts, o
               <Ratios from={remedy.before} to={remedy.after} required={part.required} copy={copy} />
             </div>
           )}
-        </div>
-      )}
-
-      {(applied.length > 0 || (part && remedy)) && (
-        <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
-          {part && remedy && (
-            <Button type="button" onClick={press(onApply)}>
-              {copy.apply}
-            </Button>
-          )}
-          {applied.length > 0 && (
-            <Button type="button" variant="tertiary" onClick={press(onUndo)}>
-              {copy.undo}
-            </Button>
-          )}
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+            {part && remedy && (
+              <Button type="button" onClick={press(onApply)}>
+                {copy.apply}
+              </Button>
+            )}
+            {applied.length > 0 && (
+              <Button type="button" variant="tertiary" onClick={press(onUndo)}>
+                {copy.undo}
+              </Button>
+            )}
+          </div>
         </div>
       )}
     </section>

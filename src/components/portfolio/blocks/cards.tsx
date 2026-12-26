@@ -1,51 +1,50 @@
 import React from 'react';
 import Image from 'next/image';
-import Link from 'next/link';
-import Icon from '@/components/ui/Icon';
+import ArrowLink from '@/components/ui/ArrowLink';
 import type { Persona, StudyBlock } from '@/content/schema';
 import { listText } from '../list-text';
-import { GROUP, Points, rich, ROW, textSize, type ItemHeading } from './rich';
+import { Points, rich, sized, type ItemHeading } from './rich';
 
 type Of<T extends StudyBlock['type']> = Extract<StudyBlock, { type: T }>;
+type Feature = Of<'features'>['items'][number];
 
-const QUIET = 'text-[var(--muted-foreground)]';
+function FeatureName({ item, heading: Name }: { item: Feature; heading: ItemHeading }) {
+  return (
+    <>
+      <Name className="case-item-name">{item.title}</Name>
+      {item.meta && <p className="case-meta">{item.meta}</p>}
+    </>
+  );
+}
 
 /**
- * Three to a row stand as ruled columns. Anything else is a table without a
- * head: the name at the start, what it means beside it.
+ * Three to a row stand side by side, each under a short plank. Anything else stands below each
+ * other: the name at the start of the wall, what it means on the column of the text.
  */
-export function FeaturesBlock({ block, heading: Name }: { block: Of<'features'>; heading: ItemHeading }) {
+export function FeaturesBlock({ block, heading }: { block: Of<'features'>; heading: ItemHeading }) {
   if (block.columns === 3) {
     return (
-      <ul className="grid gap-x-8 gap-y-10 @xl:grid-cols-2 @4xl:grid-cols-3">
+      <ul className="case-columns" data-count={block.items.length}>
         {block.items.map((item) => (
-          <li key={item.title} className={`${GROUP} space-y-2`}>
-            <Name className="type-h3">{item.title}</Name>
-            {item.meta && <p className={`type-body-sm nums-tabular ${QUIET}`}>{item.meta}</p>}
-            {item.text && <p className="type-body">{rich(item.text)}</p>}
-            {item.points && item.points.length > 0 && <Points items={item.points} className="pt-1" />}
+          <li key={item.title}>
+            <FeatureName item={item} heading={heading} />
+            {item.text && <p className="case-body">{rich(item.text)}</p>}
+            {item.points && item.points.length > 0 && <Points items={item.points} />}
           </li>
         ))}
       </ul>
     );
   }
   return (
-    <ul className="ruled-list rule-b">
+    <ul className="case-rows" data-large={block.large || undefined}>
       {block.items.map((item) => (
-        <li key={item.title} className={ROW}>
-          <div className="space-y-1">
-            <Name className="type-h3">{item.title}</Name>
-            {item.meta && <p className={`type-body-sm nums-tabular ${QUIET}`}>{item.meta}</p>}
+        <li key={item.title}>
+          <div>
+            <FeatureName item={item} heading={heading} />
           </div>
-          <div className="space-y-3">
+          <div>
             {item.text && (
-              <p
-                className={
-                  block.large
-                    ? textSize(item.text, 'case-statement', 'case-outcome')
-                    : textSize(item.text, 'type-body measure-reading')
-                }
-              >
+              <p className={block.large ? sized(item.text, 'case-point', 'case-outcome') : sized(item.text, 'case-body')}>
                 {rich(item.text)}
               </p>
             )}
@@ -57,10 +56,10 @@ export function FeaturesBlock({ block, heading: Name }: { block: Of<'features'>;
   );
 }
 
-/** Short labels on one line that wraps. */
+/** Short names in one line that wraps, a stroke of the accent between them. */
 export function ChipsBlock({ block }: { block: Of<'chips'> }) {
   return (
-    <ul className={`${GROUP} flex flex-wrap gap-x-12 gap-y-2 type-lead`}>
+    <ul className="case-names">
       {block.items.map((item) => (
         <li key={item.label}>{item.label}</li>
       ))}
@@ -70,50 +69,26 @@ export function ChipsBlock({ block }: { block: Of<'chips'> }) {
 
 export function LinksBlock({ block }: { block: Of<'links'> }) {
   return (
-    <ul className="ruled-list rule-b">
-      {block.items.map((item) => {
-        const body = (
-          <>
-            <span className="type-h3 underline decoration-2 underline-offset-[0.16em]">
-              <span className="mark-sweep">{item.title}</span>
-            </span>
-            <span className="flex items-start justify-between gap-6">
-              <span className="type-body measure-reading">{item.text && rich(item.text)}</span>
-              <Icon
-                name={item.external ? 'open_in_new' : 'arrow_forward'}
-                size="sm"
-                className={`mt-1 shrink-0 ${item.external ? '' : 'rtl-mirror'}`}
-              />
-            </span>
-          </>
-        );
-        return (
-          <li key={item.href}>
-            {item.external ? (
-              <a href={item.href} target="_blank" rel="noopener noreferrer" className={ROW}>
-                {body}
-              </a>
-            ) : (
-              <Link href={item.href} className={ROW}>
-                {body}
-              </Link>
-            )}
-          </li>
-        );
-      })}
+    <ul className="case-rows">
+      {block.items.map((item) => (
+        <li key={item.href}>
+          <div>
+            <ArrowLink
+              href={item.href}
+              className="case-item-name"
+              {...(item.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+            >
+              {item.title}
+            </ArrowLink>
+          </div>
+          <div>{item.text && <p className="case-body">{rich(item.text)}</p>}</div>
+        </li>
+      ))}
     </ul>
   );
 }
 
-function PersonaEntry({
-  persona,
-  labels,
-  heading: Name,
-}: {
-  persona: Persona;
-  labels: Of<'personas'>['labels'];
-  heading: ItemHeading;
-}) {
+function PersonaEntry({ persona, labels, heading: Name }: { persona: Persona; labels: Of<'personas'>['labels']; heading: ItemHeading }) {
   const Label = Name === 'h3' ? 'h4' : 'h5';
   const lists = (
     [
@@ -124,57 +99,38 @@ function PersonaEntry({
   ).filter((entry): entry is [string, string[]] => Boolean(entry[0] && entry[1]?.length));
 
   return (
-    <article className="rule-t-strong grid gap-x-10 gap-y-6 pt-6 @xl:grid-cols-[12rem_minmax(0,1fr)] @4xl:grid-cols-[16rem_minmax(0,1fr)]">
-      <div className="relative aspect-[4/3] bg-[var(--fill)] @xl:aspect-[4/5]">
-        <Image
-          src={persona.photo}
-          alt=""
-          fill
-          sizes="(max-width: 768px) 100vw, 256px"
-          className="object-cover object-[50%_25%]"
-        />
+    <article className="case-persona">
+      <div className="case-frame case-persona-face">
+        <span>
+          <Image src={persona.photo} alt="" fill sizes="(max-width: 768px) 80vw, 340px" />
+        </span>
       </div>
-
-      <div className="min-w-0 space-y-6">
-        <div>
-          <Name className="type-h2">{persona.name}</Name>
-          <p className={`mt-2 type-body ${QUIET}`}>{persona.role}</p>
-        </div>
-
-        {persona.quote && <p className="type-lead max-w-[46rem]">{rich(persona.quote)}</p>}
-
+      <div className="case-persona-words">
+        <Name className="case-persona-name">{persona.name}</Name>
+        <p className="case-meta">{persona.role}</p>
+        {persona.quote && <p className="case-persona-quote">{rich(persona.quote)}</p>}
         {persona.facts && persona.facts.length > 0 && (
-          <dl className="flex flex-wrap gap-x-8 gap-y-2 type-body-sm">
+          <dl className="case-persona-facts">
             {persona.facts.map((fact) => (
-              <div key={fact.label} className="flex items-baseline gap-2">
-                <dt className={QUIET}>{fact.label}</dt>
+              <div key={fact.label}>
+                <dt>{fact.label}</dt>
                 <dd>{fact.value}</dd>
               </div>
             ))}
           </dl>
         )}
-
         {persona.traits && persona.traits.length > 0 && (
-          <p className="type-body-sm">
+          <p className="case-small">
             {labels.traits && <span className="font-semibold">{labels.traits} </span>}
             {listText(persona.traits)}
           </p>
         )}
-
         {lists.length > 0 && (
-          <div
-            className={`grid gap-x-8 gap-y-6 ${
-              lists.length === 3 ? '@4xl:grid-cols-3' : lists.length === 2 ? '@3xl:grid-cols-2' : ''
-            }`}
-          >
+          <div className="case-persona-lists" data-count={lists.length}>
             {lists.map(([label, items]) => (
-              <div key={label} className="rule-t pt-3">
-                <Label className="type-h4">{label}</Label>
-                <ul className="mt-2 space-y-2 type-body-sm">
-                  {items.map((item) => (
-                    <li key={item}>{rich(item)}</li>
-                  ))}
-                </ul>
+              <div key={label}>
+                <Label className="case-item-name">{label}</Label>
+                <Points items={items} />
               </div>
             ))}
           </div>
@@ -184,9 +140,10 @@ function PersonaEntry({
   );
 }
 
+/** People the study is about: portraits that hang on the wall, now on one side, now on the other. */
 export function PersonasBlock({ block, heading }: { block: Of<'personas'>; heading: ItemHeading }) {
   return (
-    <div className="space-y-16">
+    <div className="case-personas">
       {block.items.map((persona) => (
         <PersonaEntry key={persona.name} persona={persona} labels={block.labels} heading={heading} />
       ))}

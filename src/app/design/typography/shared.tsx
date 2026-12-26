@@ -208,7 +208,7 @@ export function Options<T extends string>({
             disabled={option.disabled}
             aria-pressed={value === option.id}
             onClick={() => onChange(option.id)}
-            className="min-h-11 cursor-pointer aria-pressed:font-semibold disabled:cursor-not-allowed disabled:text-quiet disabled:line-through lg:min-h-9"
+            className="min-h-11 cursor-pointer disabled:cursor-not-allowed disabled:text-quiet disabled:line-through lg:min-h-9"
           >
             <span className="mark-sweep">{option.label}</span>
           </button>

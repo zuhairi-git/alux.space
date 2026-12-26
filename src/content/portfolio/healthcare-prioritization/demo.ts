@@ -24,6 +24,8 @@ export interface SimulatorCopy {
   /** `{n}` is a whole number. */
   percent: string;
   criteria: Record<'safety' | 'ux' | 'debt' | 'arr', Criterion>;
+  /** Which part of every bar stands out. `{goal}` is the name inside a sentence. */
+  held: string;
   backlogTitle: string;
   backlogHint: string;
   /** Names the figure after an item, for screen readers. */
@@ -68,6 +70,7 @@ export const simulatorCopy: Localized<SimulatorCopy> = {
       debt: { label: 'Engineering debt', inline: 'engineering debt' },
       arr: { label: 'Revenue growth', inline: 'revenue growth' },
     },
+    held: 'The thick part of each bar comes from {goal}.',
     backlogTitle: 'Backlog, highest score first',
     backlogHint:
       'The first three items go into Q3 and the rest wait for Q4. The bar is the score out of 100. Open an item to see where its points come from.',
@@ -139,6 +142,7 @@ export const simulatorCopy: Localized<SimulatorCopy> = {
       debt: { label: 'Tekninen velka', inline: 'teknisen velan vähentäminen' },
       arr: { label: 'Tulojen kasvu', inline: 'tulojen kasvu' },
     },
+    held: 'Palkin paksu osa: {goal}.',
     backlogTitle: 'Kehitysjono korkeimmista pisteistä alkaen',
     backlogHint:
       'Kolme ensimmäistä kohdetta otetaan Q3:lle, ja loput odottavat Q4:ää. Palkki näyttää pisteet sadasta. Avaa kohde, niin näet, mistä sen pisteet tulevat.',
@@ -209,6 +213,7 @@ export const simulatorCopy: Localized<SimulatorCopy> = {
       debt: { label: 'الدين التقني', inline: 'خفض الدين التقني' },
       arr: { label: 'نمو الإيرادات', inline: 'نمو الإيرادات' },
     },
+    held: 'الجزء السميك من كل شريط: {goal}.',
     backlogTitle: 'قائمة الأعمال من أعلى نتيجة إلى أدناها',
     backlogHint:
       'تدخل البنود الثلاثة الأولى في الربع الثالث (Q3) وتنتظر البقية الربع الرابع (Q4). يمثّل الشريط النتيجة من 100. افتح أي بند لترى من أين تأتي نقاطه.',

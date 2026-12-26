@@ -3,25 +3,26 @@
 import React, { useRef, useState } from 'react';
 import { Button, Segmented } from '@/design-system';
 import type { OutputView, PromptForgeCopy } from '@/content/portfolio/promptforge/demo';
+import { Verdict } from '../parts';
 import type { CheckText } from './audit';
 
 const VIEWS: OutputView[] = ['prompt', 'tokens', 'checks'];
 
-/** Every check as a ruled row. The word at its end is the result; a failure is red as well. */
+/** Every check, with its result as a sign and a word at the end of the line. */
 function CheckList({ checks, copy }: { checks: CheckText[]; copy: PromptForgeCopy }) {
   return (
-    <ul>
+    <ul className="grid gap-x-14 gap-y-6 @2xl/demo:grid-cols-2">
       {checks.map((check) => (
-        <li key={check.id} data-check={check.id} data-state={check.state} className="rule-b py-3">
-          <p className="flex flex-wrap items-baseline justify-between gap-x-4 type-lead font-semibold">
+        <li key={check.id} data-check={check.id} data-state={check.state}>
+          <p className="flex flex-wrap items-baseline justify-between gap-x-4 type-lead">
             <span>{check.name}</span>
-            <span
-              className={
-                check.state === 'fail' ? 'text-[var(--color-error)]' : check.state === 'pending' ? 'text-quiet' : ''
-              }
-            >
-              {copy.states[check.state]}
-            </span>
+            {check.state === 'pending' ? (
+              <span className="type-body text-quiet">{copy.states.pending}</span>
+            ) : (
+              <Verdict passes={check.state === 'pass'} className="type-body">
+                {copy.states[check.state]}
+              </Verdict>
+            )}
           </p>
           <p className="measure-reading type-body-sm">{check.detail}</p>
           <p className="type-micro text-quiet">
@@ -81,11 +82,12 @@ export default function Output({
   };
 
   return (
-    <div className="rule-t-strong pt-4">
-      <h4 className="type-h3">{copy.outputLabel}</h4>
-      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 pt-1 pb-3">
+    <div className="grid gap-x-16 gap-y-5 @4xl/demo:grid-cols-[minmax(0,17rem)_minmax(0,1fr)]">
+      <div>
+        <h4 className="type-h3">{copy.outputLabel}</h4>
         <Segmented
           size="lg"
+          className="mt-1"
           label={copy.outputLabel}
           options={VIEWS.map((value) => ({
             value,
@@ -100,33 +102,32 @@ export default function Output({
             setFailed(false);
           }}
         />
-        <Button
-          type="button"
-          variant="tertiary"
-          onClick={copyText}
-          data-pf="copy"
-        >
+        <Button type="button" variant="secondary" onClick={copyText} data-pf="copy" className="mt-3">
           {isCopied ? copy.copied : copy.copyView[view]}
         </Button>
+        {failed && <p className="mt-3 type-body-sm font-semibold">{copy.copyFailed}</p>}
       </div>
-      {failed && <p className="pb-3 type-body-sm font-semibold">{copy.copyFailed}</p>}
 
-      <div ref={panel} data-pf="output" data-view={view} className={view === 'checks' ? 'rule-t' : undefined}>
+      <div ref={panel} data-pf="output" data-view={view} className="min-w-0">
         {view === 'checks' ? (
           <CheckList checks={checks} copy={copy} />
         ) : view === 'prompt' ? (
           /* A prompt is prose in the visitor's language, so it is set and directed as text. */
-          <p dir="auto" className="whitespace-pre-wrap wrap-anywhere bg-fill p-5 type-body">
-            {prompt}
-          </p>
+          <div dir="auto" className="space-y-5 gap-x-14 type-body-sm @2xl/demo:columns-2">
+            {prompt.split('\n\n').map((part, index) => (
+              <p key={index} className="break-inside-avoid whitespace-pre-wrap wrap-anywhere">
+                {part}
+              </p>
+            ))}
+          </div>
         ) : (
-          /* Long lines scroll inside the box, so it has to be reachable by keyboard. */
+          /* Long lines scroll sideways, so it has to be reachable by keyboard. */
           <pre
             dir="ltr"
             tabIndex={0}
             role="region"
             aria-label={copy.views.tokens}
-            className="overflow-x-auto bg-fill p-5 type-ui-data font-normal"
+            className="overflow-x-auto pb-1 type-ui-data leading-relaxed"
           >
             {tokens}
           </pre>

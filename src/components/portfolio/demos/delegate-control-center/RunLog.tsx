@@ -31,7 +31,7 @@ function entryText(entry: LogEntry, copy: DelegateDemoCopy): string {
 export default function RunLog({ log, copy }: { log: LogEntry[]; copy: DelegateDemoCopy }) {
   return (
     <div>
-      <GroupHead id="delegate-log" className="pb-2">
+      <GroupHead id="delegate-log" className="pb-1.5">
         {copy.log.title}
       </GroupHead>
       {log.length === 0 ? (
@@ -39,8 +39,8 @@ export default function RunLog({ log, copy }: { log: LogEntry[]; copy: DelegateD
       ) : (
         <ol aria-labelledby="delegate-log">
           {log.map((entry, index) => (
-            <li key={index} className="flex items-baseline gap-5 py-2 not-first:rule-t">
-              <span dir="ltr" className="shrink-0 type-body-sm nums-tabular text-quiet">
+            <li key={index} className="flex items-baseline gap-6 py-1">
+              <span dir="ltr" className="shrink-0 type-ui-data text-quiet">
                 {clock(entry.at)}
               </span>
               <span className="min-w-0 type-body wrap-anywhere">{entryText(entry, copy)}</span>

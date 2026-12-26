@@ -1,72 +1,56 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
-import { durationSeconds } from '@/design-system';
+import React, { useEffect, useRef, useState } from 'react';
 import { useLanguage } from '@/context/LanguageContext';
-import { getTranslation } from '@/utils/translations';
+import { useTranslations } from '@/hooks/useTranslations';
 import { LiveRegion } from '../ui/LiveRegion';
+import './reading.css';
 
-/** A thick rule along the top of the window, drawn as far as the page has been read. */
-export function ReadingProgress() {
-  const [scrollProgress, setScrollProgress] = useState(0);
-  const [mounted, setMounted] = useState(false);
-  const [announcement, setAnnouncement] = useState('');
-  const { locale, isRtl } = useLanguage();
-  const t = (key: string, values?: Record<string, string | number>) =>
-    getTranslation(locale, key, values);
+/** How much of an element has been read: 0 when its first line is in the middle of the screen, 1 when its last line is. */
+export function readShare(id: string) {
+  const text = document.getElementById(id)?.getBoundingClientRect();
+  if (!text) return 0;
+  return Math.min(1, Math.max(0, (window.innerHeight / 2 - text.top) / Math.max(text.height, 1)));
+}
+
+/**
+ * How far you are in an article, for screen readers, and as a thin line along the top of the
+ * window where there is no room for the outline beside the text.
+ */
+export function ReadingProgress({ articleId }: { articleId: string }) {
+  const { locale } = useLanguage();
+  const { t } = useTranslations(locale);
+  const line = useRef<HTMLSpanElement>(null);
+  const [percent, setPercent] = useState<number | null>(null);
+  // Said once per quarter, not at every step.
+  const quarter = Math.floor((percent ?? 0) / 25) * 25;
 
   useEffect(() => {
-    setMounted(true);
-    
-    const handleScroll = () => {
-      const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
-      if (scrollHeight) {
-        const progress = window.scrollY / scrollHeight;
-        setScrollProgress(progress);
-        
-        // Announce progress at 25%, 50%, 75%, and 100%
-        const progressPercent = Math.round(progress * 100);
-        if (progressPercent === 25 || progressPercent === 50 || progressPercent === 75 || progressPercent === 100) {
-          setAnnouncement(
-            getTranslation(locale, 'blog.aria.progressAnnounce', { percent: progressPercent })
-          );
-        }
-      }
+    const onScroll = () => {
+      const share = readShare(articleId);
+      if (line.current) line.current.style.transform = `scaleX(${share.toFixed(4)})`;
+      setPercent(Math.round(share * 100));
     };
-    
-    window.addEventListener('scroll', handleScroll);
-    // Call once to initialize
-    handleScroll();
-    
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, [locale]);
-  
-  if (!mounted) return null;
-  
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener('scroll', onScroll);
+  }, [articleId]);
+
   return (
     <>
-      <div 
-        className="fixed top-0 start-0 w-full h-[var(--rule-width-strong)] z-50 pointer-events-none"
+      <div
+        hidden={percent === null}
+        className="reading-progress"
         role="progressbar"
         aria-label={t('blog.aria.progress')}
         aria-valuemin={0}
         aria-valuemax={100}
-        aria-valuenow={Math.round(scrollProgress * 100)}
-        aria-valuetext={t('blog.aria.progressValue', { percent: Math.round(scrollProgress * 100) })}
+        aria-valuenow={percent ?? 0}
+        aria-valuetext={t('blog.aria.progressValue', { percent: percent ?? 0 })}
       >
-        <motion.div
-          className="h-full bg-foreground"
-          style={{
-            scaleX: scrollProgress,
-            // transform-origin is resolved against the box, not the writing
-            // direction, so RTL has to anchor the bar to the right edge itself.
-            transformOrigin: isRtl ? '100%' : '0%',
-          }}
-          transition={{ duration: durationSeconds.instant }}
-        />
+        <span ref={line} />
       </div>
-      <LiveRegion message={announcement} />
+      <LiveRegion message={quarter > 0 ? t('blog.aria.progressAnnounce', { percent: quarter }) : ''} />
     </>
   );
 }

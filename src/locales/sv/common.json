@@ -1,5 +1,6 @@
 {
   "nav": {
+    "breadcrumb": "Sökväg till den här sidan",
     "home": "Startsida",
     "portfolio": "Portfolio",
     "blog": "Artiklar",
@@ -162,8 +163,8 @@
   "portfolioPage": {
     "metaTitle": "Portfolio och interaktiva appar · Ali Al-Zuhairi",
     "metaDescription": "Utforska {{count}} fallstudier om UX-design, AI-produktarkitektur och produktledning med prototyper för iOS 26, Android 16 och dator.",
-    "title": "Utvalda arbeten, system och interaktiva appar",
-    "description": "{{count}} publicerade fallstudier om produkter för iOS 26, Android 16 och webben, strategisimulatorer för reglerade områden och verktyg för AI-baserad UX.",
+    "title": "Arbetena",
+    "description": "{{count}} fallstudier: produkter, strategi och AI samt spel. Många av dem går att prova direkt i webbläsaren.",
     "tiers": {
       "flagship": {
         "badge": "Huvudprojekt"

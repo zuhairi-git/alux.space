@@ -1,5 +1,6 @@
 {
   "nav": {
+    "breadcrumb": "Polku tälle sivulle",
     "home": "Etusivu",
     "portfolio": "Portfolio",
     "blog": "Artikkelit",
@@ -162,8 +163,8 @@
   "portfolioPage": {
     "metaTitle": "Portfolio & Interaktiiviset Sovellukset | Ali Al-Zuhairi",
     "metaDescription": "Tutustu {{count}} UX-suunnittelun, tekoälyarkkitehtuurin ja tuotejohtajuuden tapaustutkimukseen sekä eläviin iOS-, Android- ja työpöytäprototyyppeihin.",
-    "title": "Valitut työt, järjestelmät & live-prototyypit",
-    "description": "{{count}} julkaistua tapaustutkimusta: kolmesta monialustaisesta tuoteekosysteemistä (iOS 26, Android 16 & Web) strategisiin simulaattoreihin ja AI-natiiveihin UX-työkaluihin.",
+    "title": "Työt",
+    "description": "{{count}} tapaustutkimusta: tuotteita, strategiaa ja tekoälyä sekä pelejä. Monia voi kokeilla suoraan selaimessa.",
     "tiers": {
       "flagship": {
         "badge": "Lippulaiva"

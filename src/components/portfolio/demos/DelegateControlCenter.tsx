@@ -21,7 +21,8 @@ import RunPlan from './delegate-control-center/RunPlan';
 import RunSummary from './delegate-control-center/RunSummary';
 import StepPanel from './delegate-control-center/StepPanel';
 import { fill, stepNumber } from './delegate-control-center/shared';
-import { Figure, Note } from './parts';
+import Bench from './Bench';
+import { Figure } from './parts';
 import type { DemoProps } from './index';
 
 const LEVELS: Level[] = ['suggest', 'stage', 'autopilot'];
@@ -91,11 +92,11 @@ export default function DelegateControlCenter({ locale }: DemoProps) {
   ] as const;
 
   return (
-    <div className="space-y-10">
+    <Bench note={<p>{copy.scripted}</p>}>
       <p role="status" className="sr-only">
         {message}
       </p>
-      <div className="space-y-6">
+      <div>
         <Segmented
           size="lg"
           label={copy.level}
@@ -103,20 +104,20 @@ export default function DelegateControlCenter({ locale }: DemoProps) {
           value={state.level}
           onChange={setLevel}
         />
-        <p className="type-lead measure-reading" data-summary>
+        <p className="mt-2 type-lead measure-reading" data-summary>
           {copy.levels[state.level].summary}
         </p>
-        <dl className="grid grid-cols-1 gap-x-8 gap-y-5 @xl/demo:grid-cols-3">
+        <dl className="mt-8 grid grid-cols-3 gap-x-5 gap-y-5 @xl/demo:gap-x-8">
           {counts.map(([key, label, value]) => (
             <Figure key={key} data-count={key} label={label} value={value} />
           ))}
         </dl>
       </div>
 
-      <div className="grid gap-x-14 gap-y-10 @3xl/demo:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] @3xl/demo:items-start">
+      <div className="mt-12 grid gap-x-16 gap-y-12 @3xl/demo:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] @3xl/demo:items-start">
         <RunPlan state={state} copy={copy} />
 
-        <div className="rule-t-strong min-w-0 space-y-6 pt-4">
+        <div className="min-w-0 space-y-7">
           {state.phase === 'finished' ? (
             <RunSummary state={state} copy={copy} headingRef={headingRef} />
           ) : (
@@ -124,7 +125,7 @@ export default function DelegateControlCenter({ locale }: DemoProps) {
           )}
 
           {state.paused && (
-            <div className="rule-t space-y-3 pt-4">
+            <div className="space-y-3">
               <p className="type-lead font-semibold">
                 <Mark>{pauseTitle}</Mark>
               </p>
@@ -183,11 +184,9 @@ export default function DelegateControlCenter({ locale }: DemoProps) {
         </div>
       </div>
 
-      <RunLog log={state.log} copy={copy} />
-
-      <Note>
-        <p>{copy.scripted}</p>
-      </Note>
-    </div>
+      <div className="mt-12">
+        <RunLog log={state.log} copy={copy} />
+      </div>
+    </Bench>
   );
 }

@@ -3,16 +3,17 @@
 import React from 'react';
 import { formatRatio, type Rgba } from '@/utils/color-contrast';
 import type { WorkbenchCopy } from '@/content/portfolio/axiom/demo';
+import { Verdict as Sign } from '../parts';
 import { MIN_TARGET, type PartReading, type Reading, type TokenUse } from './measure';
 import type { PartId, PartSpec } from './model';
 import { toCss, toValue } from './remedy';
 
-/** Pass or fail, in a word. A failure is red as well, except on the highlighter, where all text is ink. */
+/** Pass or fail, as a sign and a word. */
 export function Verdict({ pass, copy }: { pass: boolean; copy: WorkbenchCopy }) {
   return (
-    <span className={`shrink-0 type-body-sm font-semibold ${pass ? '' : 'text-[var(--color-error)] group-aria-pressed:text-mark-ink'}`}>
+    <Sign passes={pass} className="shrink-0 type-body-sm">
       {pass ? copy.pass : copy.fail}
-    </span>
+    </Sign>
   );
 }
 
@@ -20,7 +21,7 @@ export function Swatch({ colour }: { colour: string }) {
   return (
     <span
       aria-hidden="true"
-      className="inline-block size-4 shrink-0 self-center border border-[var(--foreground)]"
+      className="inline-block size-4 shrink-0 self-center rounded-full border border-[var(--border-control)]"
       style={{ background: colour }}
     />
   );
@@ -47,7 +48,7 @@ const tokenText = ({ name, share }: TokenUse) => (share === 100 ? name : `${name
 
 function Row({ term, children }: { term: string; children: React.ReactNode }) {
   return (
-    <div className="rule-t grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-4 py-2">
+    <div className="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-4 py-1">
       <dt className="type-body-sm text-quiet">{term}</dt>
       <dd className="min-w-0 type-body-sm nums-tabular wrap-anywhere">{children}</dd>
     </div>
@@ -75,42 +76,40 @@ export default function Inspector({ copy, specs, reading, selected, onSelect }: 
   const overflow = reading ? reading.content - reading.box : 0;
 
   return (
-    <section aria-label={copy.inspector} className="rule-t-strong min-w-0 pt-4">
+    <section aria-label={copy.inspector} className="min-w-0">
       <h4 className="type-h3">{copy.inspector}</h4>
-      <p className="pb-4 type-body-sm text-quiet">{copy.inspectorHint}</p>
+      <p className="mt-1 type-body-sm text-quiet">{copy.inspectorHint}</p>
 
-      <ul>
+      <ul className="mt-4 grid grid-cols-[minmax(0,1fr)_auto_auto] gap-x-4">
         {specs.map((spec) => {
           const part = reading?.parts.find((entry) => entry.id === spec.id);
           return (
-            <li key={spec.id} className="rule-t">
+            <li key={spec.id} className="col-span-full grid grid-cols-subgrid">
               {/* eslint-disable-next-line design-system/no-raw-html-elements -- a full-width row, not a button shape */}
               <button
                 type="button"
                 aria-pressed={selected?.id === spec.id}
                 onClick={() => onSelect(spec.id)}
-                className="mark-fill group flex min-h-14 w-full cursor-pointer items-center justify-between gap-4 px-3 py-1.5 text-start"
+                className="group col-span-full grid min-h-11 cursor-pointer grid-cols-subgrid items-baseline py-1.5 text-start"
               >
                 <span className="min-w-0 type-lead">
                   <span className="mark-sweep">{copy.parts[spec.id]}</span>
                 </span>
-                <span className="flex shrink-0 items-baseline gap-4">
-                  <bdi dir="ltr" className="type-lead font-semibold nums-tabular">
-                    {part ? formatRatio(part.ratio) : EMPTY}
-                  </bdi>
-                  {part ? (
-                    <Verdict pass={part.pass} copy={copy} />
-                  ) : (
-                    <span className="type-body-sm">{copy.measuring}</span>
-                  )}
-                </span>
+                <bdi dir="ltr" className="text-end type-lead nums-tabular">
+                  {part ? formatRatio(part.ratio) : EMPTY}
+                </bdi>
+                {part ? (
+                  <Verdict pass={part.pass} copy={copy} />
+                ) : (
+                  <span className="type-body-sm text-quiet">{copy.measuring}</span>
+                )}
               </button>
             </li>
           );
         })}
       </ul>
 
-      <dl data-detail="" className="rule-b">
+      <dl data-detail="" className="mt-5">
         <Row term={copy.rows.needs}>
           {selected ? (
             <>

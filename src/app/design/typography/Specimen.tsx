@@ -106,20 +106,21 @@ export default function Specimen({ stress }: { stress: Record<Locale, StressCopy
   return (
     <div>
       <PageTitle
+        id="type-specimen"
         title="Type specimen"
         summary="Every type role, in every world and all eight languages. The figures beside the samples are read from the browser at this window width."
       />
 
       <ul className="mb-14 grid gap-x-8 gap-y-8 sm:grid-cols-3">
         {FACTS.map(([title, body]) => (
-          <li key={title} className="rule-t-strong pt-3">
+          <li key={title}>
             <h2 className="type-h4">{title}</h2>
             <p className="type-body mt-1">{body}</p>
           </li>
         ))}
       </ul>
 
-      <div className="px-page rule-t rule-b -mx-page mb-14 bg-background py-3 lg:sticky lg:top-0 lg:z-20">
+      <div className="guide-options mb-14">
         <Options<View>
           label="View"
           value={picked.view}
@@ -174,6 +175,7 @@ export default function Specimen({ stress }: { stress: Record<Locale, StressCopy
           locale={locale}
           stress={stress[locale]}
           siteWorld={site.world}
+          elsewhere={!sameAsSite || appearance !== site.resolvedAppearance}
         />
       ) : (
         <Compare locale={locale} stress={stress[locale]} siteWorld={site.world} />

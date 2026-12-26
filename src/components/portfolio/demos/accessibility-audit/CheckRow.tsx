@@ -1,5 +1,5 @@
 import React from 'react';
-import { Mark, Toggle } from '@/design-system';
+import { Icon, Toggle } from '@/design-system';
 import type { AuditCopy } from '@/content/portfolio/accessibility/demo';
 import type { CheckId, Finding } from './engine';
 import Pin, { type CheckState } from './Pin';
@@ -27,16 +27,19 @@ const CHECKS: Record<CheckId, { criteria: Criterion[]; level: 'A' | 'AA'; advice
   name: { criteria: ['4.1.2'], level: 'A' },
 };
 
-/** The result in one word: highlighted when it passes, red when it fails. */
+/** The result in one word, with a sign of its own shape: check, cross, or a note for advice. */
 function StateLabel({ state, advice, copy }: { state: CheckState; advice?: boolean; copy: AuditCopy['result'] }) {
   if (state === 'pending') return null;
+  const look =
+    state === 'passed'
+      ? { icon: 'check', word: copy.passes, tone: '' }
+      : advice
+        ? { icon: 'info', word: copy.advice, tone: '' }
+        : { icon: 'close', word: copy.fails, tone: 'text-[var(--color-error)]' };
   return (
-    <span data-check-state={state} className="type-lead font-semibold">
-      {state === 'passed' ? (
-        <Mark>{copy.passes}</Mark>
-      ) : (
-        <span className={advice ? undefined : 'text-[var(--color-error)]'}>{advice ? copy.advice : copy.fails}</span>
-      )}
+    <span data-check-state={state} className={`inline-flex items-center gap-2 type-body font-semibold ${look.tone}`}>
+      <Icon name={look.icon} size="xs" />
+      {look.word}
     </span>
   );
 }
@@ -65,9 +68,9 @@ export default function CheckRow({
   const state: CheckState = !finding ? 'pending' : finding.pass ? 'passed' : 'open';
 
   return (
-    <li data-check={id} className="flex gap-4 py-5">
+    <li data-check={id} className="flex gap-4 sm:gap-5">
       <Pin number={number} state={state} />
-      <div className="min-w-0 flex-1 space-y-3">
+      <div className="min-w-0 flex-1 space-y-2.5">
         <div>
           <div className="flex flex-wrap items-baseline justify-between gap-x-4">
             <h5 className="type-lead font-semibold">{check.title}</h5>
@@ -94,16 +97,16 @@ export default function CheckRow({
 
         <dl className="space-y-1.5">
           <dt className="sr-only">{copy.result.measured}</dt>
-          <dd data-measured className="flex flex-wrap items-baseline gap-x-3 gap-y-1 type-body font-semibold nums-tabular">
-            <span>{measured ?? copy.result.notMeasured}</span>
+          <dd data-measured className="flex flex-wrap items-baseline gap-x-3 gap-y-1 type-body nums-tabular">
+            <span className="font-semibold">{measured ?? copy.result.notMeasured}</span>
             {finding?.code && (
-              <code dir="ltr" className="max-w-full type-ui-data font-normal wrap-anywhere">
+              <code dir="ltr" className="max-w-full type-ui-data text-quiet wrap-anywhere">
                 {finding.code}
               </code>
             )}
           </dd>
           <dt className="sr-only">{copy.result.affects}</dt>
-          <dd className="type-body-sm measure-reading">{check.affects}</dd>
+          <dd className="type-body-sm measure-reading text-quiet">{check.affects}</dd>
         </dl>
 
         <Toggle checked={fixed} onChange={onFix} label={check.fix} className="min-h-11" />

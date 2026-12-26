@@ -8,41 +8,34 @@ import { rich } from './rich';
 
 type Of<T extends StudyBlock['type']> = Extract<StudyBlock, { type: T }>;
 
+/** Screens of a phone stand in the light, pictures hang on the wall in thin frames. */
 export function GalleryBlock({ block }: { block: Of<'gallery'> }) {
   const portrait = block.orientation === 'portrait';
-  // Phones sit four across, or three when that fills the rows evenly.
-  const columns = !portrait
-    ? '@2xl:grid-cols-2'
-    : block.items.length % 3 === 0 && block.items.length % 4 !== 0
-      ? 'grid-cols-2 @2xl:grid-cols-3'
-      : 'grid-cols-2 @2xl:grid-cols-4';
+  // Two pictures side by side are never the same size. Which one is larger changes from row to row.
+  let place = 0;
   return (
-    <ul className={`grid gap-x-4 gap-y-8 @2xl:gap-x-6 @2xl:gap-y-10 ${columns}`}>
-      {block.items.map((item) => (
-        <li key={item.src} className={!portrait && item.wide ? '@2xl:col-span-2' : undefined}>
-          <figure className="space-y-3">
-            <div
-              className="relative overflow-hidden bg-[var(--fill)]"
-              style={{ aspectRatio: block.ratio ?? (portrait ? '9/16' : '16/9') }}
-            >
-              <Image
-                src={item.src}
-                alt={item.alt}
-                fill
-                sizes={
-                  portrait
-                    ? '(max-width: 768px) 50vw, 280px'
-                    : item.wide
-                      ? '(max-width: 1200px) 100vw, 1160px'
-                      : '(max-width: 768px) 100vw, 570px'
-                }
-                className="object-cover"
-              />
-            </div>
-            {item.caption && <figcaption className="type-body-sm">{item.caption}</figcaption>}
-          </figure>
-        </li>
-      ))}
+    <ul className={`case-gallery case-gallery--${portrait ? 'phones' : 'frames'}`} data-count={block.items.length}>
+      {block.items.map((item) => {
+        const size = portrait ? undefined : item.wide ? 'wide' : ['large', 'small', 'small', 'large'][place++ % 4];
+        if (item.wide) place = 0;
+        return (
+          <li key={item.src} data-size={size}>
+            <figure>
+              <div className={portrait ? 'case-device case-device--phone' : 'case-frame'}>
+                <span style={{ aspectRatio: block.ratio ?? (portrait ? '9/16' : '16/9') }}>
+                  <Image
+                    src={item.src}
+                    alt={item.alt}
+                    fill
+                    sizes={portrait ? '(max-width: 768px) 60vw, 280px' : item.wide ? '(max-width: 1200px) 100vw, 1060px' : '(max-width: 768px) 100vw, 620px'}
+                  />
+                </span>
+              </div>
+              {item.caption && <figcaption>{item.caption}</figcaption>}
+            </figure>
+          </li>
+        );
+      })}
     </ul>
   );
 }
@@ -63,13 +56,13 @@ export function StageBlock({ block, project, locale }: { block: Of<'stage'>; pro
   return <InteractivePrototypeStage variants={variants} subtitle={block.intro} />;
 }
 
-/** Where every demo stands: what it is, what to try, then the demo. */
+/** What a demo is and what to try, then the bench it stands on (../demos/Bench.tsx). */
 export function DemoBlock({ block, locale }: { block: Of<'demo'>; locale: string }) {
   return (
-    <section aria-label={block.title} data-demo={block.id} className="@container/demo rule-t-strong pt-4">
-      <header className="mb-8 grid gap-x-10 gap-y-2 @3xl:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-        <h3 className="type-h3">{block.title}</h3>
-        {block.intro && <p className="type-body measure-reading">{rich(block.intro)}</p>}
+    <section aria-label={block.title} data-demo={block.id} className="case-demo">
+      <header className="case-beside">
+        <h3 className="case-subhead">{block.title}</h3>
+        {block.intro && <p className="case-reading">{rich(block.intro)}</p>}
       </header>
       <DemoSlot id={block.id} locale={locale} />
     </section>

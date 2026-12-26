@@ -5,35 +5,37 @@ import { localize } from '@/content/schema';
 import { localizePath } from '@/i18n';
 import { fillTitle } from '@/utils/title-size';
 import { getTranslation } from '@/utils/translations';
+import Doorway from './door/Doorway';
+import { doorPicture } from './door/pictures';
 import type { ProjectSlug } from './ProjectScope';
 
 /**
- * NextCase — where to go after the last chapter: the next published study in
- * the order the hub shows them, on a band of highlighter as wide as the page.
+ * Where to go after the last chapter: the next published study in the order the hub shows
+ * them. Its door stands ajar further along the same wall, with its name beside it.
  */
 export default function NextCase({ slug, locale }: { slug: ProjectSlug; locale: string }) {
   const index = publishedProjects.findIndex((project) => project.slug === slug);
   const next = publishedProjects[(index + 1) % publishedProjects.length];
-  if (!next || next.slug === slug) return null;
+  const picture = next && doorPicture(next.slug as ProjectSlug);
+  if (!picture || next.slug === slug) return null;
 
   const label = getTranslation(locale, 'caseStudy.next');
   const title = localize(next.title, locale);
 
   return (
-    <nav aria-label={label} className="mt-[var(--section-gap)]">
-      <Link
-        href={localizePath(projectPath(next), locale)}
-        // Focus is drawn inside the band, in ink: the page's own ring is yellow on dark paper.
-        className="group rule-t-strong block bg-[var(--mark)] px-page pt-5 pb-10 text-[var(--mark-ink)] [--focus-ring:var(--mark-ink)] focus-visible:-outline-offset-8! lg:pb-14"
-      >
-        <span className="block type-lead">{label}</span>
-        <span className="@container block">
-          <span
-            className="block type-title underline decoration-[0.045em] underline-offset-[0.1em] group-hover:decoration-[0.09em]"
-            style={fillTitle(title, 32)}
-          >
+    <nav aria-label={label} className="case-next">
+      <Link href={localizePath(projectPath(next), locale)} className="case-next-link">
+        <div className="case-next-door">
+          <Doorway picture={picture} sizes="(max-width: 767px) 100vw, 50vw" />
+        </div>
+        <span className="case-next-words">
+          <span className="case-next-label">{label}</span>
+          <span className="case-next-name" style={fillTitle(title, { height: 70, low: 60, least: '3rem' })}>
             {title}
           </span>
+          <svg className="quiet-link__arrow" viewBox="0 0 29 14" aria-hidden="true">
+            <path d="M0 7h27.5M21.5 1l6 6-6 6" />
+          </svg>
         </span>
       </Link>
     </nav>

@@ -6,28 +6,25 @@ import Preview from './Preview';
 import { fill, StatusTag, stepNumber } from './shared';
 
 /**
- * Confidence as a bar, with a mark where the level draws its line. It is
- * highlighted when it clears that line and grey when it does not. The sentence
+ * Confidence as a length, with a stroke where the level draws its line. It is
+ * solid when it clears that line and an outline when it does not. The sentence
  * above it says the same.
  */
 function Confidence({ value, floor, copy }: { value: number; floor: number; copy: DelegateDemoCopy }) {
   return (
-    <div className="space-y-2">
+    <div className="space-y-1.5">
       <p className="type-body-sm nums-tabular">{fill(copy.confidence, { value, floor })}</p>
-      <div aria-hidden="true" className="relative h-4 border-[length:var(--outline-width)] border-[var(--foreground)]">
-        <span
-          className={`absolute inset-y-0 start-0 ${value >= floor ? 'bg-mark' : 'bg-fill'}`}
-          style={{ width: `${value}%` }}
-        />
-        <span className="absolute -inset-y-2 w-[3px] bg-foreground" style={{ insetInlineStart: `${floor}%` }} />
-      </div>
+      <span aria-hidden="true" className="rod h-5!" data-outline={value >= floor ? undefined : ''}>
+        <span className="rod-piece" style={{ inlineSize: `${value}%` }} />
+        <span className="absolute inset-y-0 w-0.5 bg-foreground" style={{ insetInlineStart: `${floor}%` }} />
+      </span>
     </div>
   );
 }
 
 function Column({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div className="rule-t min-w-0 space-y-3 pt-3">
+    <div className="min-w-0 space-y-3">
       <h5 className="type-body-sm text-quiet">{title}</h5>
       {children}
     </div>
@@ -104,7 +101,7 @@ export default function StepPanel({
   return (
     <div className="space-y-5">
       {heading(status, `${position}. ${copy.risk[risk]}`, title)}
-      <div className="grid gap-x-8 gap-y-6 @2xl/demo:grid-cols-2 @3xl/demo:grid-cols-1 @4xl/demo:grid-cols-2">
+      <div className="grid gap-x-10 gap-y-7 @2xl/demo:grid-cols-2 @3xl/demo:grid-cols-1 @4xl/demo:grid-cols-2">
         <Column title={copy.agentDoes}>
           <p className="type-body">{after?.does ?? does[result === 'ran' ? 'runs' : mode]}</p>
           {!after && (

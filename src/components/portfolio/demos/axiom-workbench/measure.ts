@@ -1,6 +1,8 @@
 import {
   backgroundBehind,
+  colorsIn,
   contrast,
+  gradientLayers,
   over,
   parseColor,
   surfacesUnder,
@@ -82,7 +84,7 @@ function painter(el: Element, stage: Element): Element {
     const plate = getComputedStyle(node, '::before');
     if (
       (flat && flat.a > 0) ||
-      style.backgroundImage.includes('linear-gradient') ||
+      gradientLayers(style).fills.length > 0 ||
       (plate.content !== 'none' && plate.position === 'absolute' && plate.backgroundImage.includes('linear-gradient'))
     ) {
       return node;
@@ -93,7 +95,7 @@ function painter(el: Element, stage: Element): Element {
 
 function surfacesOf(node: Element): { surfaces: Surface[]; gradient: string | null } {
   const style = getComputedStyle(node);
-  const image = style.backgroundImage;
+  const image = gradientLayers(style).fills.join(', ');
   const behind = backgroundBehind(node.parentElement);
   const stops = [...image.matchAll(GRADIENT_COLOUR)]
     .map((match) => parseColor(match[0]))
@@ -121,6 +123,14 @@ function opacityOf(el: Element, stage: Element) {
 }
 
 const near = (a: number, b: number) => Math.abs(a - b) < 1.5;
+
+/** The colour of a field's edge: its border or, where a field is a line, that line. */
+function edgeColour(style: CSSStyleDeclaration): Rgba | null {
+  if (parseFloat(style.borderBottomWidth) > 0) return parseColor(style.borderBottomColor);
+  // The last line is the one that is always there. The one before it runs in with the focus.
+  const line = gradientLayers(style).lines.at(-1);
+  return line ? (colorsIn(line)[0] ?? null) : null;
+}
 
 /** What an element is painted with, as one string to compare. */
 const paintOf = (el: Element) => {
@@ -177,8 +187,7 @@ function readPart(spec: PartSpec, stage: HTMLElement, vision: Vision | null): Pa
   // A border is seen against what is around the field, not what is in it.
   const behind = painter(border ? (el.parentElement ?? stage) : el, stage);
   const { surfaces, gradient } = surfacesOf(behind);
-  // Some worlds draw a field as a single line, so the bottom edge speaks for the border.
-  const colour = parseColor(border ? style.borderBottomColor : style.color);
+  const colour = border ? edgeColour(style) : parseColor(style.color);
   if (!colour || surfaces.length === 0) return null;
 
   const opacity = opacityOf(el, stage);

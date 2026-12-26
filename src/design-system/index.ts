@@ -40,6 +40,7 @@ export { default as TranslationBadge } from '@/components/ui/TranslationBadge';
 // ── Navigation ────────────────────────────────────────────────────────────
 export { default as Tabs }        from '@/components/ui/Tabs';
 export type { TabItem }           from '@/components/ui/Tabs';
+export { default as ArrowLink }   from '@/components/ui/ArrowLink';
 export { default as Breadcrumb }  from '@/components/ui/Breadcrumb';
 export type { BreadcrumbItem }    from '@/components/ui/Breadcrumb';
 
@@ -76,10 +77,6 @@ export { marked, stripMarks }        from '@/utils/marked';
 export { default as QuoteBlock }     from '@/components/ui/QuoteBlock';
 export { default as ChapterDivider } from '@/components/ui/ChapterDivider';
 
-// ── Ruled blocks ──────────────────────────────────────────────────────────
-//   Card         a block under a rule; elevation matters in the other worlds
-//   SurfaceCard  a Card with the standard space inside
-//   CardContent  title, date and place, then the text
+// ── Groups ────────────────────────────────────────────────────────────────
 export { default as Card } from '@/components/ui/Card';
 export type { CardElevation } from '@/components/ui/Card';
-export { SurfaceCard, CardContent } from '@/components/ui/cards';

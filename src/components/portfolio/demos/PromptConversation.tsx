@@ -12,7 +12,8 @@ import { localize } from '@/content/schema';
 import { Button, Input, Toggle } from '@/design-system';
 import { localizePath } from '@/i18n';
 import { assemble, BLUEPRINT_ID, DEFAULT_VALUES, type Values } from './prompt-conversation/assemble';
-import { Cells, GroupHead, Note } from './parts';
+import Bench from './Bench';
+import { Lamps } from './parts';
 import type { DemoProps } from './index';
 
 type Parts = Record<PromptPart, boolean>;
@@ -36,13 +37,13 @@ function fill(text: string, values: Record<string, string | number>): string {
   return text.replace(/\{(\w+)\}/g, (gap, key) => (key in values ? String(values[key]) : gap));
 }
 
-/** How much is left open, in words, and as a track with one cell per settled part. */
+/** How much is left open, in words, and as one lamp for each part that is settled. */
 function Gauge({ open, label }: { open: number; label: string }) {
   const total = PROMPT_PARTS.length;
   return (
-    <div className="space-y-2">
-      <p className="type-lead font-semibold nums-tabular">{fill(label, { n: open, total })}</p>
-      <Cells total={total} filled={total - open} />
+    <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+      <Lamps total={total} filled={total - open} />
+      <p className="type-body nums-tabular">{fill(label, { n: open, total })}</p>
     </div>
   );
 }
@@ -108,15 +109,22 @@ export default function PromptConversation({ locale }: DemoProps) {
   );
 
   return (
-    <div className="space-y-10">
+    <Bench
+      note={
+        <>
+          <p>{copy.method}</p>
+          <p>{copy.origin}</p>
+        </>
+      }
+    >
       <p role="status" className="sr-only">
         {message}
       </p>
-      <div className="grid gap-x-14 gap-y-12 @3xl/demo:grid-cols-2">
+      <div className="grid gap-x-16 gap-y-14 @3xl/demo:grid-cols-2">
         <div className="min-w-0 space-y-12">
-          <div className="space-y-5">
-            <GroupHead>{copy.vagueTitle}</GroupHead>
-            <pre dir="ltr" lang="en" className="type-h3 font-normal whitespace-pre-wrap wrap-anywhere text-start">
+          <div className="space-y-3">
+            <h4 className="type-body-sm text-quiet">{copy.vagueTitle}</h4>
+            <pre dir="ltr" lang="en" className="type-h3 nums-tabular whitespace-pre-wrap wrap-anywhere text-start">
               {VAGUE_PROMPT}
             </pre>
             <Gauge open={PROMPT_PARTS.length} label={copy.guess} />
@@ -124,7 +132,7 @@ export default function PromptConversation({ locale }: DemoProps) {
 
           <div>
             <div className="flex flex-wrap items-baseline justify-between gap-x-6">
-              <h4 id="prompt-parts" className="type-lead font-semibold">
+              <h4 id="prompt-parts" className="type-body-sm text-quiet">
                 {copy.partsTitle}
               </h4>
               <div className="flex flex-wrap gap-x-5">
@@ -136,24 +144,24 @@ export default function PromptConversation({ locale }: DemoProps) {
                 </Button>
               </div>
             </div>
-            <ul aria-labelledby="prompt-parts" className="ruled-list rule-b">
+            <ul aria-labelledby="prompt-parts" className="mt-1 space-y-5">
               {PROMPT_PARTS.map((part) => {
                 const { name, open: missing, settled } = copy.parts[part];
                 const on = present[part];
                 return (
-                  <li key={part} data-part={part} className="py-4 space-y-2">
+                  <li key={part} data-part={part} className="space-y-1">
                     <Toggle
-                      className="min-h-11 [&>span]:type-lead [&>span]:font-semibold [&>span]:opacity-100"
+                      className="min-h-11 [&>span]:type-lead"
                       label={name}
                       checked={parts[part]}
                       onChange={(value) => change({ ...parts, [part]: value }, part)}
                     />
-                    <p className="type-body-sm wrap-anywhere">
-                      <span className="font-semibold">{on ? copy.settled : copy.open}: </span>
+                    <p className="ps-14 type-body-sm wrap-anywhere text-quiet">
+                      <span className="font-semibold text-foreground">{on ? copy.settled : copy.open}: </span>
                       {fill(on ? settled : missing, { ...named })}
                     </p>
-                    {parts.context && part === 'context' && field('domain')}
-                    {parts.constraints && part === 'constraints' && field('constraint')}
+                    {parts.context && part === 'context' && <div className="ps-14 pt-1">{field('domain')}</div>}
+                    {parts.constraints && part === 'constraints' && <div className="ps-14 pt-1">{field('constraint')}</div>}
                   </li>
                 );
               })}
@@ -163,8 +171,8 @@ export default function PromptConversation({ locale }: DemoProps) {
 
         {/* The list is the taller side: the prompt stays in view while its parts are switched. */}
         <div className="min-w-0 space-y-5 @3xl/demo:sticky @3xl/demo:top-24 @3xl/demo:self-start">
-          <GroupHead>{copy.builtTitle}</GroupHead>
-          <pre dir="ltr" lang="en" data-prompt className="type-body whitespace-pre-wrap wrap-anywhere text-start">
+          <h4 className="type-body-sm text-quiet">{copy.builtTitle}</h4>
+          <pre dir="ltr" lang="en" data-prompt className="type-lead nums-tabular whitespace-pre-wrap wrap-anywhere text-start">
             {segments.map((segment, index) => (
               <span key={index} className={segment.part === latest ? 'mark' : undefined}>
                 {segment.text}
@@ -185,11 +193,6 @@ export default function PromptConversation({ locale }: DemoProps) {
           {copyState === 'failed' && <p className="type-body">{copy.copyFailed}</p>}
         </div>
       </div>
-
-      <Note>
-        <p>{copy.method}</p>
-        <p>{copy.origin}</p>
-      </Note>
-    </div>
+    </Bench>
   );
 }

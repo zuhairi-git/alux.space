@@ -209,7 +209,7 @@ export default function Preview({
               options={intent.choice.options.map((option, index) => ({ value: `${index}`, label: option.label }))}
               value={choice}
               onChange={setChoice}
-              className="gap-x-1! rounded-[calc(var(--pf-radius)+4px)] border border-[var(--pf-border)] p-[3px] [&_.mark-sweep]:bg-none! [&>button]:min-h-[var(--pf-control)]! [&>button]:justify-center [&>button]:rounded-[var(--pf-radius)]! [&>button]:px-3.5 [&>button[aria-checked=true]]:bg-[var(--pf-selected)]"
+              className="gap-x-1! rounded-[calc(var(--pf-radius)+4px)] border border-[var(--pf-border)] p-[3px] [&_.mark-sweep]:bg-none! [&_.mark-sweep]:text-[var(--foreground)]! [&>button]:min-h-[var(--pf-control)]! [&>button]:justify-center [&>button]:rounded-[var(--pf-radius)]! [&>button]:px-3.5 [&>button[aria-checked=true]]:bg-[var(--pf-selected)]"
             />
             <p className="type-ui-body" data-pf="detail">
               {detail}

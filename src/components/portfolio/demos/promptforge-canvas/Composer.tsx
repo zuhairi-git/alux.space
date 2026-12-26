@@ -6,12 +6,12 @@ import type { PresetId, PromptForgeCopy } from '@/content/portfolio/promptforge/
 import { DENSITIES, GUARDRAILS, INTENTS, PLATFORMS, PRESETS, TONES, type Brief } from './spec';
 import { fill, listWords, type Match } from './text';
 
-/** One field of the brief, under its own rule. */
+/** One setting of the brief: its name, and beside it, where there is room, its choices. */
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <div className="rule-t py-3">
+    <div className="grid gap-x-5 @lg/demo:grid-cols-[7rem_minmax(0,1fr)]">
       {/* The group names itself for assistive technology. */}
-      <p aria-hidden="true" className="type-body-sm text-quiet">
+      <p aria-hidden="true" className="flex items-center type-body-sm text-quiet @lg/demo:h-11">
         {label}
       </p>
       {children}
@@ -95,31 +95,31 @@ export default function Composer({
 
   return (
     <div>
-      <h4 className="rule-t-strong pt-4 pb-3 type-h3">{copy.compose}</h4>
+      <h4 className="type-h3">{copy.compose}</h4>
 
-      <p aria-hidden="true" className="pb-1.5 type-body-sm text-quiet">
+      <p aria-hidden="true" className="mt-5 type-body-sm text-quiet">
         {copy.presetsLabel}
       </p>
-      <ul aria-label={copy.presetsLabel} className="pb-6">
+      <ul aria-label={copy.presetsLabel} className="mt-1">
         {PRESETS.map(({ id: presetId, brief: settings }) => (
-          <li key={presetId} className="rule-b">
+          <li key={presetId}>
             {/* eslint-disable-next-line design-system/no-raw-html-elements -- a full-width row, not a button shape */}
             <button
               type="button"
               aria-pressed={preset === presetId}
               onClick={() => onPreset(presetId)}
-              className="mark-fill group flex min-h-12 w-full cursor-pointer flex-wrap items-baseline justify-between gap-x-4 px-3 py-2 text-start aria-pressed:font-semibold"
+              className="group flex min-h-11 w-full cursor-pointer flex-wrap items-baseline justify-between gap-x-4 py-2 text-start"
             >
-              <span className="min-w-0 type-lead [font-weight:inherit]">
+              <span className="min-w-0 type-lead">
                 <span className="mark-sweep">{copy.presets[presetId].name}</span>
               </span>
-              <span className="type-body-sm">{copy.platforms[settings.platform].name}</span>
+              <span className="type-body-sm text-quiet">{copy.platforms[settings.platform].name}</span>
             </button>
           </li>
         ))}
       </ul>
 
-      <div className="space-y-2 pb-6">
+      <div className="mt-6">
         <label htmlFor={`${id}-text`} className="block type-body-sm text-quiet">
           {copy.describe.label}
         </label>
@@ -132,58 +132,53 @@ export default function Composer({
           placeholder={copy.describe.placeholder}
           aria-describedby={`${id}-match`}
           onChange={(event) => onDescribe(event.target.value)}
-          className="ds-input block w-full resize-y border-[length:var(--outline-width)] border-[var(--foreground)] bg-[var(--background)] px-3 py-2.5 type-body text-[var(--foreground)] placeholder:text-quiet"
+          className="ds-input block w-full resize-y px-0 py-2 type-lead text-[var(--foreground)] placeholder:text-quiet"
         />
-        <p id={`${id}-match`} className="type-body-sm">
+        <p id={`${id}-match`} className="mt-2 type-body-sm text-quiet">
           <MatchLine text={brief.text} match={match} intent={brief.intent} copy={copy} locale={locale} />
         </p>
       </div>
 
-      <Field label={copy.intentLabel}>
-        <Segmented
-          size="lg"
-          label={copy.intentLabel}
-          options={INTENTS.map((value) => ({ value, label: copy.intents[value].name }))}
-          value={brief.intent}
-          onChange={(intent) => onChange({ intent })}
-        />
-      </Field>
+      <div className="mt-7 space-y-3 @lg/demo:space-y-1.5">
+        <Field label={copy.intentLabel}>
+          <Segmented
+            label={copy.intentLabel}
+            options={INTENTS.map((value) => ({ value, label: copy.intents[value].name }))}
+            value={brief.intent}
+            onChange={(intent) => onChange({ intent })}
+          />
+        </Field>
+        <Field label={copy.platformLabel}>
+          <Segmented
+            label={copy.platformLabel}
+            options={PLATFORMS.map((value) => ({ value, label: copy.platforms[value].name }))}
+            value={brief.platform}
+            onChange={(platform) => onChange({ platform })}
+          />
+        </Field>
+        <Field label={copy.densityLabel}>
+          <Segmented
+            label={copy.densityLabel}
+            options={DENSITIES.map((value) => ({ value, label: copy.densities[value] }))}
+            value={brief.density}
+            onChange={(density) => onChange({ density })}
+          />
+        </Field>
+        <Field label={copy.toneLabel}>
+          <Segmented
+            label={copy.toneLabel}
+            options={TONES.map((value) => ({ value, label: copy.tones[value] }))}
+            value={brief.tone}
+            onChange={(tone) => onChange({ tone })}
+          />
+        </Field>
+      </div>
 
-      <Field label={copy.platformLabel}>
-        <Segmented
-          size="lg"
-          label={copy.platformLabel}
-          options={PLATFORMS.map((value) => ({ value, label: copy.platforms[value].name }))}
-          value={brief.platform}
-          onChange={(platform) => onChange({ platform })}
-        />
-      </Field>
-
-      <Field label={copy.densityLabel}>
-        <Segmented
-          size="lg"
-          label={copy.densityLabel}
-          options={DENSITIES.map((value) => ({ value, label: copy.densities[value] }))}
-          value={brief.density}
-          onChange={(density) => onChange({ density })}
-        />
-      </Field>
-
-      <Field label={copy.toneLabel}>
-        <Segmented
-          size="lg"
-          label={copy.toneLabel}
-          options={TONES.map((value) => ({ value, label: copy.tones[value] }))}
-          value={brief.tone}
-          onChange={(tone) => onChange({ tone })}
-        />
-      </Field>
-
-      <fieldset className="rule-b">
-        <legend className="rule-t w-full pt-3 pb-1 type-body-sm text-quiet">{copy.guardrailsLabel}</legend>
-        <ul>
+      <fieldset className="mt-7">
+        <legend className="type-body-sm text-quiet">{copy.guardrailsLabel}</legend>
+        <ul className="mt-1">
           {GUARDRAILS.map((rule) => (
-            <li key={rule} className="py-2.5">
+            <li key={rule} className="py-2">
               <Toggle
                 checked={brief.guardrails[rule]}
                 onChange={(on) => onChange({ guardrails: { ...brief.guardrails, [rule]: on } })}

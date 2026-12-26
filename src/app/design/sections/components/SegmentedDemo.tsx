@@ -30,7 +30,7 @@ export default function SegmentedSection() {
   return (
     <>
       <Samples>
-        <Sample name="md" note="Plain words. The chosen one is semibold and highlighted. For a long list use a select, for whole panels use tabs.">
+        <Sample name="md" note="Plain words. The chosen one has the accent and a line under it. For a long list use a select, for whole panels use tabs.">
           <Segmented label="View" options={VIEWS} value={view} onChange={setView} />
         </Sample>
         <Sample name="lg" note="For the choice a whole demo depends on.">

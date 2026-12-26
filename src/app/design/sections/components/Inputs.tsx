@@ -26,7 +26,7 @@ export default function InputsSection() {
         <Sample name="With an error" note="Say what to do, not only that it is wrong.">
           <Input className="max-w-md" label="Email" defaultValue="name.example.com" error="Add the @ and what comes after it" />
         </Sample>
-        <Sample name="line" note="For a search beside a list: a single line under the text. Forms use box, the default.">
+        <Sample name="line" note="For a search beside a list. It starts exactly at the edge; in a form the words stand a hair inside.">
           <Input className="max-w-md" variant="line" type="search" aria-label="Search the list" placeholder="Search" />
         </Sample>
         <Sample name="With an icon">

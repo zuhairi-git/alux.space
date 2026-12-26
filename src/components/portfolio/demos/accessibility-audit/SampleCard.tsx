@@ -37,7 +37,7 @@ function Row({
   children: React.ReactNode;
 }) {
   return (
-    <div className={`rule-t flex gap-4 py-4 first:border-t-0 ${center ? 'items-center' : 'items-start'}`}>
+    <div className={`flex gap-4 py-3 ${center ? 'items-center' : 'items-start'}`}>
       <Pin number={CHECK_IDS.indexOf(id) + 1} state={states[id]} />
       <div className="min-w-0 flex-1">{children}</div>
     </div>
@@ -190,9 +190,7 @@ export default function SampleCard({
             aria-label={fixes.name ? copy.save : undefined}
             aria-pressed={sample.saved}
             onClick={() => onSample({ saved: !sample.saved })}
-            className={`size-12! border-[length:var(--outline-width)] border-[var(--foreground)] ${
-              sample.saved ? 'bg-mark! text-mark-ink!' : ''
-            }`}
+            className={`size-12! border border-[var(--foreground)] ${sample.saved ? 'bg-foreground! text-background!' : ''}`}
           >
             <Icon name="bookmark" size="sm" variant={sample.saved ? 'filled' : 'outline'} />
           </Button>
@@ -200,7 +198,7 @@ export default function SampleCard({
         </div>
       </Row>
 
-      <p role="status" className="ps-11 type-body">
+      <p role="status" className="ps-11 type-body empty:hidden">
         {sample.booked ? copy.booked : ''}
       </p>
     </form>

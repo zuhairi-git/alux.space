@@ -1,0 +1,1225 @@
+/* ============================================================
+   THE DESIGN SYSTEM
+   ============================================================
+   A room in the same house: the wall, one opening in it, and the
+   things this site is made of standing in its light.
+
+   .guide        the room: the list of sections and the page
+   .guide-list   the list: a line on the wall, a plank for every
+                 group, a light where you are
+   .guide-title  the name of a page beside its opening
+   .guide-shelf        a board in the light, with something on it
+   .guide-frame        a picture or a view in a thin frame
+   .guide-wide-view    a low window between two chapters
+
+   Below them, the parts of single pages. Nothing here has a colour
+   of its own.
+   ============================================================ */
+
+.guide {
+  isolation: isolate;
+  overflow-x: clip;
+  padding-inline: var(--page-gutter);
+}
+.guide-page {
+  min-inline-size: 0;
+  padding-block: clamp(1.5rem, 5svh, 3.5rem) var(--section-gap);
+  outline: none;
+}
+@media (min-width: 1024px) {
+  .guide {
+    display: grid;
+    grid-template-columns: 13.5rem minmax(0, 1fr);
+    column-gap: clamp(2.5rem, 5vw, 5.5rem);
+  }
+  .guide-bar {
+    display: none;
+  }
+}
+
+/* ── The list of sections ────────────────────────────────── */
+.guide-rail {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.guide-rail__name,
+.guide-bar a {
+  font: var(--type-h4-weight) var(--type-h4-size) / 1.2 var(--font-heading);
+}
+@media (min-width: 1024px) {
+  .guide-rail {
+    position: sticky;
+    z-index: 1;
+    inset-block-start: var(--header-height);
+    block-size: calc(100svh - var(--header-height));
+    padding-block: clamp(1.5rem, 5svh, 3.5rem) 1.25rem;
+  }
+}
+.guide-list {
+  --in: 1.75rem;
+  flex: 1;
+  min-block-size: 0;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  padding-block: 0.25rem 2rem;
+  margin-inline-start: -0.5rem;
+  padding-inline-start: 0.5rem;
+  mask-image: linear-gradient(black calc(100% - 2.5rem), transparent);
+}
+.guide-list > ul {
+  position: relative;
+}
+/* The line, from the first plank to the last. */
+.guide-list > ul::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block: 1.25rem;
+  inline-size: 1px;
+  background: currentcolor;
+  opacity: 0.3;
+}
+.guide-group > :is(p, button) {
+  position: relative;
+  display: flex;
+  align-items: center;
+  inline-size: 100%;
+  min-block-size: 2.5rem;
+  padding-inline-start: var(--in);
+  font: 500 var(--type-ui-label-size) / 1.2 var(--font-body);
+  text-align: start;
+}
+.guide-group > button {
+  cursor: pointer;
+}
+.guide-group > :is(p, button)::before,
+.guide-group li a::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-start: 50%;
+  inline-size: 1rem;
+  block-size: 1px;
+  background: currentcolor;
+  opacity: 0.6;
+  transform-origin: var(--line-x) 50%;
+  transition: transform 240ms var(--ease-out);
+}
+.guide-group > button:is(:hover, :focus-visible)::before {
+  transform: scaleX(1.35);
+}
+.guide-group ul {
+  padding-block-end: 0.75rem;
+}
+.guide-group li a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+  padding-inline-start: var(--in);
+  font-size: var(--type-ui-body-size);
+  line-height: 1.25;
+  color: var(--muted-foreground);
+}
+.guide-group li a::before {
+  inline-size: 0.4375rem;
+  opacity: 0.4;
+}
+.guide-group li a:hover {
+  color: var(--foreground);
+}
+.guide-group li a:hover::before {
+  transform: scaleX(1.6);
+}
+.guide-group li a[aria-current] {
+  color: var(--primary);
+}
+/* The light where you are. */
+.guide-group li a[aria-current]::before {
+  inset-inline-start: calc(-0.25rem + 0.5px);
+  inset-block-start: calc(50% - 0.25rem);
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
+  border-radius: 50%;
+  background: var(--primary);
+  opacity: 1;
+  transform: none;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--primary) 20%, transparent);
+}
+@media (min-width: 1024px) and (pointer: fine) {
+  .guide-group li a {
+    min-block-size: 1.875rem;
+  }
+}
+
+/* Narrow screens: a line of words under the header, and the list on a wall of its own. */
+@media (max-width: 1023.98px) {
+  .guide-bar {
+    position: sticky;
+    z-index: 39;
+    inset-block-start: var(--header-height);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-inline: calc(-1 * var(--page-gutter));
+    padding-inline: var(--page-gutter);
+  }
+  .guide-bar > * {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 2.75rem;
+  }
+  .guide-bar button {
+    font: 500 var(--type-ui-label-size) / 1.2 var(--font-body);
+    color: var(--primary);
+    cursor: pointer;
+  }
+  .guide-rail:not([data-open]) {
+    display: none;
+  }
+  .guide-rail {
+    position: fixed;
+    z-index: 37;
+    inset: 0;
+    overflow: hidden auto;
+    overscroll-behavior: contain;
+    padding: calc(var(--header-height) + 3.5rem) var(--page-gutter) max(1.5rem, env(safe-area-inset-bottom));
+    background: var(--wall-light), var(--background);
+  }
+  .guide-rail__name {
+    display: none;
+  }
+  .guide-list {
+    flex: none;
+    overflow: visible;
+    mask-image: none;
+  }
+}
+
+/* ── The name of a page, and its opening ─────────────────── */
+.guide-title {
+  display: grid;
+  gap: 2.5rem clamp(2rem, 5vw, 5rem);
+  align-items: end;
+  margin-block-end: clamp(3.5rem, 7vw, 6rem);
+}
+.guide-title > div {
+  min-inline-size: 0;
+}
+.guide-way-out {
+  z-index: -1;
+  transform-origin: 50% 100%;
+}
+.guide-way-out.lit-door .opening-view {
+  transition: none;
+}
+/* A window hangs above the floor, so its light stays on the wall. */
+.guide-way-out--window::before {
+  clip-path: none;
+}
+.guide-way-out--window::after {
+  display: none;
+}
+.guide-title > .guide-way-out {
+  --unit: min(30vw, 9rem) / 520;
+  order: -1;
+}
+.guide-title > .guide-way-out--window {
+  --unit: min(56vw, 17rem) / 720;
+}
+@media (min-width: 768px) {
+  .guide-title {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .guide-title > .guide-way-out {
+    --unit: min(17vw, 16.5rem) / 520;
+    order: 0;
+    margin-inline-end: clamp(1rem, 4vw, 4.5rem);
+  }
+  .guide-title > .guide-way-out--window {
+    --unit: min(26vw, 26rem) / 720;
+  }
+}
+
+/* ── Parts ───────────────────────────────────────────────── */
+.guide-part {
+  scroll-margin-block-start: calc(var(--header-height) + 2rem);
+  padding-block-start: var(--section-gap);
+}
+.guide-part > h2 {
+  max-inline-size: 16em;
+  margin-block-end: clamp(1.75rem, 3vw, 2.75rem);
+  text-wrap: balance;
+}
+.guide-code {
+  margin-block-start: clamp(3rem, 6vw, 5rem);
+}
+.guide-code > h2 {
+  margin-block-end: 1rem;
+}
+.guide-terms {
+  display: grid;
+  gap: clamp(1.75rem, 3vw, 2.5rem) clamp(2rem, 5vw, 5rem);
+}
+.guide-terms dt {
+  text-wrap: balance;
+}
+.guide-terms dd {
+  margin-block-start: 0.35rem;
+  max-inline-size: 34rem;
+  color: var(--muted-foreground);
+}
+@media (min-width: 768px) {
+  .guide-terms {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ── The shelf ───────────────────────────────────────────── */
+/* Light falls on the wall behind it, and the board throws a soft shadow. */
+:is(.guide-shelf, .guide-samples > li:first-child > .guide-samples__thing) {
+  --shelf-light: color-mix(in srgb, var(--sc-glow) 58%, var(--sc-wall-lit));
+  --shelf-top: color-mix(in srgb, var(--sc-structure-lit) 46%, var(--sc-wall-lit));
+  --shelf-edge: color-mix(in srgb, var(--sc-structure-lit) 72%, var(--sc-structure));
+  position: relative;
+  isolation: isolate;
+  min-inline-size: 0;
+  padding: clamp(2.5rem, 5vw, 4.5rem) clamp(0.75rem, 5vw, 4rem) calc(clamp(2rem, 3.6vw, 3.25rem) + 13px);
+}
+:root[data-appearance='dark'] :is(.guide-shelf, .guide-samples > li:first-child > .guide-samples__thing) {
+  --shelf-light: color-mix(in srgb, var(--sc-glow) 12%, var(--sc-wall-lit));
+  --shelf-top: color-mix(in srgb, var(--sc-structure-lit) 78%, var(--sc-wall-lit));
+  --shelf-edge: color-mix(in srgb, var(--sc-structure-lit) 52%, var(--sc-shadow));
+}
+:is(.guide-shelf, .guide-samples > li:first-child > .guide-samples__thing)::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -2.5rem -5% 13px;
+  background: var(--shelf-light);
+  mask-image: radial-gradient(
+    ellipse 50% 100% at 50% 100%,
+    color-mix(in srgb, black 88%, transparent),
+    color-mix(in srgb, black 52%, transparent) 42%,
+    color-mix(in srgb, black 14%, transparent) 76%,
+    transparent
+  );
+}
+:is(.guide-shelf, .guide-samples > li:first-child > .guide-samples__thing)::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: auto 0 0;
+  block-size: 13px;
+  border-radius: 1px;
+  background: linear-gradient(var(--shelf-top) 0 4px, var(--shelf-edge) 4px);
+  box-shadow:
+    0 5px 5px -2px color-mix(in srgb, var(--sc-shadow) 30%, transparent),
+    0 26px 26px -12px color-mix(in srgb, var(--sc-shadow) 30%, transparent);
+}
+
+/* ── Examples ────────────────────────────────────────────── */
+.guide-samples {
+  display: grid;
+  gap: clamp(3rem, 5.5vw, 4.75rem);
+}
+.guide-samples > li {
+  display: grid;
+  gap: 1.25rem clamp(2rem, 5vw, 4.5rem);
+  align-items: start;
+}
+.guide-samples__words p {
+  max-inline-size: 26rem;
+}
+.guide-samples__thing {
+  min-inline-size: 0;
+}
+/* The first one is what you came to see. */
+.guide-samples > li:first-child {
+  gap: 2.25rem;
+  margin-block-end: clamp(0.5rem, 2vw, 1.5rem);
+}
+.guide-samples > li:first-child > .guide-samples__words {
+  order: 2;
+}
+@media (min-width: 1024px) {
+  .guide-samples > li:not(:first-child) {
+    grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+  }
+  .guide-samples > li:first-child > .guide-samples__words {
+    display: grid;
+    grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+    column-gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: baseline;
+  }
+}
+
+/* ── Frames ──────────────────────────────────────────────── */
+/* A thin frame of painted wood. What hangs on a wall throws a shadow away from the light. */
+.guide-frame {
+  --fall: -1;
+  position: relative;
+  outline: clamp(5px, 0.55vw, 8px) solid color-mix(in srgb, var(--sc-structure) 82%, var(--sc-accent));
+  box-shadow:
+    calc(var(--fall) * 5px) 10px 10px 7px color-mix(in srgb, var(--sc-shadow) 24%, transparent),
+    calc(var(--fall) * 24px) 42px 58px 4px color-mix(in srgb, var(--sc-shadow) 32%, transparent);
+}
+[dir='rtl'] .guide-frame {
+  --fall: 1;
+}
+
+/* ── A low, wide window ──────────────────────────────────── */
+.guide-wide-view {
+  position: relative;
+  display: block;
+  block-size: clamp(11rem, 24vw, 21rem);
+  margin-block-start: var(--section-gap);
+  background: linear-gradient(90deg, var(--sc-reveal), var(--sc-reveal-shade) 55%);
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--sc-wall-lit) 60%, transparent);
+}
+[dir='rtl'] .guide-wide-view {
+  scale: -1 1;
+}
+[dir='rtl'] .guide-wide-view .scene {
+  scale: none;
+}
+.guide-wide-view > span {
+  position: absolute;
+  inset: 9px 12px 0 0;
+  overflow: hidden;
+}
+
+/* ── Overview ────────────────────────────────────────────── */
+.guide-hero {
+  display: grid;
+  align-content: center;
+  align-items: end;
+  gap: 2.5rem clamp(2rem, 4vw, 4rem);
+}
+.guide-hero > .guide-way-out {
+  --unit: min(48vw, 13rem) / 520;
+  order: -1;
+}
+.guide-hero__ways {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 2.5rem;
+  margin-block-start: 2rem;
+}
+@media (min-width: 768px) {
+  .guide-hero {
+    grid-template-columns: minmax(0, 1fr) auto;
+    min-block-size: calc(100svh - var(--header-height) - clamp(3rem, 10svh, 7rem));
+    padding-block-end: 6svh;
+  }
+  .guide-hero > .guide-way-out {
+    --unit: min(27vw / 520, 64svh / 700);
+    order: 0;
+    margin-inline-end: clamp(1rem, 3vw, 3.5rem);
+  }
+}
+
+/* The four parts. The stage holds still while you walk through what it shows. */
+.guide-follow {
+  position: relative;
+  display: grid;
+  gap: 2rem clamp(2rem, 5vw, 5rem);
+}
+.guide-follow-steps li {
+  position: relative;
+  padding-block: 1.75rem;
+  padding-inline-start: 2.25rem;
+}
+.guide-follow-steps p {
+  max-inline-size: 27rem;
+  margin-block-start: 0.75rem;
+}
+/* The way from one to the next, and the light that goes along it. */
+.guide-follow-steps {
+  position: relative;
+}
+.guide-follow-steps::before,
+.guide-follow-light {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0.25rem;
+  inline-size: 1px;
+  background: currentcolor;
+  opacity: 0.3;
+}
+.guide-follow-light {
+  background: var(--primary);
+  opacity: 1;
+  transform: scaleY(var(--at, 0));
+  transform-origin: 50% 0;
+}
+.guide-follow-stage {
+  position: relative;
+  overflow: hidden;
+  inline-size: 100%;
+  aspect-ratio: 4 / 5;
+  max-block-size: 74svh;
+  background: var(--sc-sky-3);
+}
+.guide-follow-wall {
+  position: absolute;
+  inset: 0;
+  /* The point everything recedes to: VANISH in camera.ts. */
+  transform-origin: 50% 58%;
+  will-change: transform;
+}
+.guide-follow-wall .door-board {
+  position: absolute;
+  inline-size: 100%;
+  inset-inline-start: 0;
+  /* The door stands on the floor of the stage. */
+  inset-block-end: 0;
+  aspect-ratio: 800 / 850;
+}
+.guide-follow-wall[hidden] {
+  display: none;
+}
+@media (max-width: 767.98px) {
+  .guide-follow-stage {
+    aspect-ratio: 1;
+    max-block-size: 44svh;
+  }
+}
+@media (min-width: 768px) {
+  .guide-follow {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 27rem);
+    align-items: start;
+  }
+  .guide-follow-stage {
+    order: 2;
+  }
+}
+@media (min-height: 560px) {
+  html:is([data-motion='full'], [data-motion='light']) {
+    .guide-follow-stage {
+      position: sticky;
+      z-index: 1;
+      inset-block-start: calc(var(--header-height) + 10svh);
+    }
+    .guide-follow-steps li {
+      min-block-size: 58svh;
+    }
+    .guide-follow-steps li:last-child {
+      min-block-size: 46svh;
+    }
+  }
+}
+@media (max-width: 767.98px) and (min-height: 560px) {
+  html:is([data-motion='full'], [data-motion='light']) .guide-follow-stage {
+    inset-block-start: calc(var(--header-height) + 3.25rem);
+  }
+}
+html:is([data-motion='still']) .guide-follow-light {
+  display: none;
+}
+
+/* Five doors on one floor (explorer.css), here inside a page. */
+.guide-doors .world-wall__doors {
+  padding-block-start: clamp(4rem, 9vw, 7rem);
+}
+.guide-doors__light {
+  margin-block-start: 1.5rem;
+}
+
+/* What there is. */
+.guide-contents-foundations > li > a {
+  display: grid;
+  gap: 0.25rem 3rem;
+  padding-block: 0.9rem;
+}
+.guide-contents-foundations p {
+  max-inline-size: 34rem;
+  color: var(--muted-foreground);
+}
+.guide-contents-names {
+  columns: 9.5rem auto;
+  column-gap: 2rem;
+}
+.guide-contents-names a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+}
+.guide-contents-rest {
+  display: grid;
+  gap: 3.5rem clamp(2rem, 5vw, 5rem);
+}
+@media (min-width: 768px) {
+  .guide-contents-rest {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  }
+  .guide-contents-foundations > li > a {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    align-items: baseline;
+  }
+}
+
+/* ── Five worlds ─────────────────────────────────────────── */
+.guide-world-rooms {
+  display: grid;
+  gap: clamp(5rem, 10vw, 9rem);
+  margin-block-start: clamp(3.5rem, 7vw, 6rem);
+}
+.guide-world-room {
+  --unit: min(52vw, 15rem) / 520;
+  isolation: isolate;
+  display: grid;
+  gap: 2.5rem;
+  align-items: end;
+}
+.guide-world-room__light {
+  display: grid;
+  gap: 1.1rem;
+  margin-block-start: 1.75rem;
+}
+.guide-world-room__light > div {
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1fr);
+  gap: 1rem;
+}
+.guide-world-room__light dd {
+  display: grid;
+  gap: 0.5rem;
+  max-inline-size: 25rem;
+}
+/* A strip of paint: sky, horizon, light, wall, accent, ink. */
+.guide-paints {
+  display: flex;
+  inline-size: 13.5rem;
+  block-size: 1.75rem;
+  box-shadow: 0 0 0 1px var(--border-strong);
+}
+.guide-paints > span {
+  flex: 1;
+}
+@media (min-width: 768px) {
+  .guide-world-room {
+    --unit: min(26vw / 520, 25rem / 700);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(3rem, 7vw, 7rem);
+  }
+  .guide-world-room > .lit-door {
+    justify-self: center;
+  }
+  .guide-world-room:nth-child(even) > .lit-door {
+    order: 2;
+  }
+}
+
+/* ── Colour ──────────────────────────────────────────────── */
+.guide-chip {
+  flex: none;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px var(--border-strong);
+}
+.guide-scene-key__view {
+  aspect-ratio: 4 / 3;
+}
+.guide-scene-key__view > span {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.guide-scene-key li {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+@media (max-width: 1023.98px) {
+  .guide-scene-key ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+    gap: 1.25rem 2rem;
+    margin-block-start: 3rem;
+  }
+}
+/* Every colour is written at the height where it is in the picture. */
+@media (min-width: 1024px) {
+  .guide-scene-key {
+    position: relative;
+    padding-inline-end: 21rem;
+  }
+  .guide-scene-key__view {
+    aspect-ratio: auto;
+    block-size: 38rem;
+  }
+  .guide-scene-key li {
+    position: absolute;
+    inset-block-start: calc(var(--y) * 1%);
+    inset-inline-end: 0;
+    inline-size: 20rem;
+    padding-inline-start: 4.5rem;
+    translate: 0 -50%;
+  }
+  .guide-scene-key li::before {
+    content: '';
+    position: absolute;
+    inset-inline: -4rem calc(100% - 4rem);
+    inset-block-start: 50%;
+    block-size: 1px;
+    background: linear-gradient(to var(--to, right), var(--sc-panel-rim) 2.4rem, var(--border-strong) 2.9rem);
+  }
+  [dir='rtl'] .guide-scene-key li {
+    --to: left;
+  }
+}
+.guide-inks {
+  display: grid;
+  gap: clamp(2rem, 4vw, 3.25rem);
+}
+.guide-inks > div {
+  display: grid;
+  gap: 0.75rem 3rem;
+}
+@media (min-width: 1024px) {
+  .guide-inks > div {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: end;
+  }
+}
+.guide-measured {
+  inline-size: 100%;
+  min-inline-size: 46rem;
+  font-variant-numeric: tabular-nums;
+}
+.guide-measured :is(th, td) {
+  padding: 0.7rem 1.25rem 0.7rem 0;
+  text-align: start;
+  font-weight: 400;
+}
+.guide-measured thead th {
+  font-weight: 500;
+  color: var(--muted-foreground);
+}
+.guide-measured tbody tr {
+  border-block-start: 1px solid var(--border-subtle);
+}
+/* A small wall with its accent in the middle. */
+.guide-measured__room {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 1.75rem;
+  block-size: 1.75rem;
+  margin-inline-end: 0.75rem;
+  vertical-align: middle;
+  border-radius: 50%;
+  background: var(--sc-wall);
+  box-shadow: 0 0 0 1px var(--sc-ink-soft);
+}
+.guide-measured__room > span {
+  inline-size: 0.75rem;
+  block-size: 0.75rem;
+  border-radius: 50%;
+  background: var(--sc-accent);
+}
+.guide-roles {
+  display: grid;
+  gap: 1.1rem;
+}
+.guide-roles > li {
+  display: grid;
+  grid-template-columns: 2.75rem minmax(0, 1fr);
+  gap: 0.1rem 1.25rem;
+  align-items: center;
+}
+.guide-roles > li > :last-child {
+  grid-column: 2;
+  max-inline-size: 34rem;
+}
+@media (min-width: 900px) {
+  .guide-roles > li {
+    grid-template-columns: 2.75rem 14rem minmax(0, 1fr);
+  }
+  .guide-roles > li > :last-child {
+    grid-column: auto;
+  }
+}
+
+/* ── Space ───────────────────────────────────────────────── */
+.guide-walk-stand {
+  aspect-ratio: 16 / 9;
+  max-block-size: 72svh;
+  inline-size: 100%;
+  cursor: grab;
+  /* Up and down still scrolls the page. */
+  touch-action: pan-y;
+  user-select: none;
+}
+.guide-walk-stand:active {
+  cursor: grabbing;
+}
+.guide-walk-stand > span {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+@media (max-width: 767.98px) {
+  .guide-walk-stand {
+    aspect-ratio: 1;
+  }
+}
+.guide-walk-hands {
+  display: grid;
+  gap: 1.5rem clamp(2rem, 5vw, 5rem);
+  margin-block-start: clamp(2.5rem, 4vw, 3.5rem);
+}
+@media (min-width: 768px) {
+  .guide-walk-hands {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.guide-plan {
+  inline-size: 100%;
+  block-size: auto;
+  overflow: visible;
+}
+[dir='rtl'] .guide-plan {
+  scale: -1 1;
+}
+
+/* ── Openings and frames ─────────────────────────────────── */
+/* Five doors as a builder draws them. */
+.guide-elevations {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr));
+  gap: 2rem 0;
+  text-align: center;
+}
+.guide-elevations svg {
+  inline-size: 100%;
+  block-size: auto;
+  margin-block-end: 0.75rem;
+}
+[dir='rtl'] .guide-elevations svg {
+  scale: -1 1;
+}
+.guide-hanging {
+  display: grid;
+  gap: 3.5rem;
+  align-items: end;
+  padding-inline: 8px;
+}
+@media (min-width: 1024px) {
+  .guide-hanging {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  }
+}
+.guide-named-pictures {
+  display: grid;
+  gap: 3.5rem clamp(2rem, 4vw, 3.5rem);
+  padding-inline: 8px;
+}
+.guide-named-pictures > li > span {
+  display: grid;
+  block-size: 15rem;
+  margin-block-end: 2.5rem;
+}
+.guide-named-picture {
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: clip;
+}
+.guide-named-pictures .guide-named-mark {
+  align-self: end;
+  block-size: 9rem;
+  inline-size: 7rem;
+  color: var(--primary);
+  overflow: visible;
+}
+@media (min-width: 768px) {
+  .guide-named-pictures {
+    grid-template-columns: 5fr 5fr 3fr;
+  }
+}
+
+/* ── Spacing ─────────────────────────────────────────────── */
+/* Two posts on a floor, one step apart. */
+.guide-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr));
+  gap: 2.75rem 0;
+}
+.guide-steps > li {
+  display: grid;
+  justify-items: start;
+}
+.guide-steps > li > :first-child {
+  block-size: 5.5rem;
+  border-inline: 2px solid var(--primary);
+  box-sizing: content-box;
+  background: linear-gradient(transparent, color-mix(in srgb, var(--primary) 16%, transparent));
+}
+.guide-steps > li::before {
+  content: '';
+  grid-row: 2;
+  justify-self: stretch;
+  block-size: 1px;
+  margin-block-end: 0.9rem;
+  background: var(--border-strong);
+}
+.guide-lengths {
+  position: relative;
+  display: grid;
+  gap: 2rem;
+}
+.guide-lengths > li {
+  display: grid;
+  grid-template-columns: minmax(5.5rem, 8.5rem) minmax(0, 1fr);
+  align-items: baseline;
+}
+.guide-hairlines {
+  display: grid;
+  gap: 2.5rem clamp(2rem, 4vw, 3.5rem);
+}
+@media (min-width: 768px) {
+  .guide-hairlines {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ── Motion ──────────────────────────────────────────────── */
+.guide-levels {
+  display: grid;
+  gap: 2.5rem;
+  justify-items: start;
+}
+.guide-levels > ol {
+  display: grid;
+  gap: 2.25rem clamp(2rem, 4vw, 3.5rem);
+}
+.guide-levels li {
+  position: relative;
+  padding-block-start: 1.75rem;
+}
+/* Three lamps: the one you have is lit. */
+.guide-levels li::before {
+  content: '';
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  inline-size: 0.75rem;
+  block-size: 0.75rem;
+  border: 1px solid var(--border-control);
+  border-radius: 50%;
+}
+.guide-levels li[data-now]::before {
+  border-color: transparent;
+  background: var(--primary);
+  box-shadow: 0 0 0 7px color-mix(in srgb, var(--primary) 18%, transparent);
+}
+@media (min-width: 768px) {
+  .guide-levels > ol {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.guide-wires {
+  display: grid;
+  gap: 2.75rem clamp(2rem, 5vw, 5rem);
+}
+.guide-wires ul {
+  display: grid;
+  gap: 1.75rem;
+  align-content: start;
+}
+.guide-wires li {
+  display: grid;
+  justify-items: start;
+}
+.guide-lantern {
+  position: relative;
+  display: block;
+  inline-size: 100%;
+  block-size: 1.5rem;
+  transition-property: transform;
+  /* The line moves with it, so the light can travel on its own percentage. */
+  transform: translateX(0);
+}
+.guide-lantern::before {
+  content: '';
+  position: absolute;
+  inset-block-start: 0.25rem;
+  inset-inline-start: 0;
+  inline-size: 1rem;
+  block-size: 1rem;
+  border-radius: 50%;
+  background: var(--primary);
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--primary) 18%, transparent);
+}
+.guide-lantern[data-there] {
+  transform: translateX(calc(100% - 1rem));
+}
+[dir='rtl'] .guide-lantern[data-there] {
+  transform: translateX(calc(-100% + 1rem));
+}
+.guide-wires li {
+  position: relative;
+  overflow-x: clip;
+  overflow-clip-margin: 0.5rem;
+}
+.guide-wires li::before {
+  content: '';
+  position: absolute;
+  inset-block-start: 0.75rem;
+  inset-inline: 0;
+  block-size: 1px;
+  background: var(--border-strong);
+}
+@media (min-width: 768px) {
+  .guide-wires {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ── Writing ─────────────────────────────────────────────── */
+.guide-pairs {
+  display: grid;
+  gap: 2.25rem;
+}
+.guide-pairs > li {
+  display: grid;
+  gap: 0.35rem 3rem;
+  align-items: baseline;
+}
+.guide-pairs s {
+  text-decoration-color: var(--primary);
+}
+@media (min-width: 1024px) {
+  .guide-pairs > li {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+}
+.guide-languages {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.75rem 2.5rem;
+}
+
+/* ── Type ────────────────────────────────────────────────── */
+.guide-faces {
+  display: grid;
+  gap: clamp(3rem, 5vw, 4.5rem) clamp(2rem, 6vw, 6rem);
+}
+.guide-faces figure {
+  display: grid;
+  align-content: space-between;
+  gap: 1.5rem;
+}
+.guide-faces figcaption {
+  display: grid;
+  gap: 0.2rem;
+}
+.guide-faces__serif {
+  font: 400 var(--type-title-size) / 1 var(--font-display);
+  letter-spacing: var(--type-title-track);
+  text-wrap: balance;
+}
+.guide-faces__sans {
+  max-inline-size: 26em;
+  font: 400 var(--type-lead-size) / 1.6 var(--font-text);
+}
+.guide-faces__sans:lang(fa) {
+  font-family: var(--font-arabic);
+  line-height: 1.9;
+}
+.guide-faces__markazi {
+  font-family: var(--font-arabic-display);
+  letter-spacing: 0;
+}
+@media (min-width: 900px) {
+  .guide-faces {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+}
+/* What it is lies under each sample, like the label under a picture. */
+.guide-type-roles {
+  display: grid;
+  gap: clamp(2.5rem, 4.5vw, 3.75rem);
+}
+.guide-type-roles > li {
+  display: grid;
+  gap: 0.5rem;
+}
+.guide-role__words {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 1.75rem;
+}
+
+/* ── The specimen ────────────────────────────────────────── */
+/* What is chosen stays in reach while the samples pass under it. */
+.guide-options {
+  padding-block: 1rem;
+  background: var(--background);
+}
+.guide-options button[aria-pressed='true'] {
+  color: var(--primary);
+}
+@media (min-width: 1024px) and (min-height: 700px) {
+  .guide-options {
+    position: sticky;
+    z-index: 20;
+    /* From the top, behind the header, whose lower edge is air. */
+    inset-block-start: 0;
+    margin-inline: -1rem;
+    padding: calc(var(--header-height) + 0.25rem) 1rem 1.75rem;
+    background: linear-gradient(var(--background) calc(100% - 1.25rem), transparent);
+  }
+}
+/* A room of another world: its own wall, in its own light. */
+.guide-room[data-elsewhere] {
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  background: linear-gradient(160deg, var(--sc-wall-lit), var(--sc-wall) 45%, var(--sc-wall-shade));
+  color: var(--foreground);
+}
+/* The edges of a phone's column. */
+.guide-phone {
+  box-shadow:
+    -1px 0 var(--border-subtle),
+    1px 0 var(--border-subtle);
+}
+
+/* ── The case-study kit ──────────────────────────────────── */
+.guide-blocks {
+  display: grid;
+  gap: 2rem clamp(2rem, 5vw, 4.5rem);
+  margin-block-start: clamp(2.5rem, 5vw, 4rem);
+}
+.guide-blocks > div {
+  display: grid;
+  gap: 0.25rem 2rem;
+}
+.guide-blocks ul {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.75rem;
+}
+.guide-blocks a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+}
+@media (min-width: 768px) {
+  .guide-blocks > div {
+    grid-template-columns: 12rem minmax(0, 1fr);
+    align-items: baseline;
+  }
+}
+.guide-block {
+  scroll-margin-block-start: calc(var(--header-height) + 1.5rem);
+  display: grid;
+  gap: 2rem;
+}
+.guide-block + .guide-block {
+  margin-block-start: clamp(4.5rem, 9vw, 8rem);
+}
+.guide-block > header p {
+  max-inline-size: 38rem;
+  margin-block-start: 0.35rem;
+}
+.guide-block > div {
+  min-inline-size: 0;
+}
+.guide-block summary {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+  margin-block-start: 1rem;
+  color: var(--muted-foreground);
+  cursor: pointer;
+}
+.guide-block summary::-webkit-details-marker {
+  display: none;
+}
+.guide-block details[open] summary {
+  color: var(--foreground);
+}
+
+/* ── Working on it ───────────────────────────────────────── */
+.guide-tasks > .guide-part:first-child,
+.guide-reference > .guide-part:first-child {
+  padding-block-start: 0;
+}
+/* Steps in order, hung on a line. */
+.guide-track {
+  counter-reset: step;
+  display: grid;
+  gap: 1.35rem;
+  margin-block-start: 2rem;
+}
+.guide-track > li {
+  counter-increment: step;
+  position: relative;
+  padding-inline-start: 2.75rem;
+}
+.guide-track > li::before {
+  content: '';
+  position: absolute;
+  inset-block: 0.8em -2.15rem;
+  inset-inline-start: 0.3125rem;
+  inline-size: 1px;
+  background: var(--border-strong);
+}
+.guide-track > li:last-child::before {
+  content: none;
+}
+.guide-track > li::after {
+  content: '';
+  position: absolute;
+  inset-block-start: 0.55em;
+  inset-inline-start: 0;
+  inline-size: 0.6875rem;
+  block-size: 0.6875rem;
+  border-radius: 50%;
+  background: var(--foreground);
+}
+.guide-entries > li {
+  margin-inline: -1rem;
+}
+.guide-entries button {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0 1.5rem;
+  align-items: baseline;
+  inline-size: 100%;
+  padding: 0.85rem 1rem;
+  text-align: start;
+  cursor: pointer;
+}
+.guide-entries button > :last-child {
+  grid-column: 1;
+}
+@media (min-width: 900px) {
+  .guide-entries button {
+    grid-template-columns: 19rem minmax(0, 1fr) auto;
+  }
+  .guide-entries button > :last-child {
+    grid-area: 1 / 2;
+  }
+}
+.guide-entry {
+  display: grid;
+  gap: 1.75rem;
+  padding: 0.25rem 1rem 3rem;
+}
+.guide-props {
+  min-inline-size: 44rem;
+}
+.guide-props :is(td, th) {
+  vertical-align: baseline;
+}
+.guide-props > tbody > tr > :nth-child(2) {
+  max-inline-size: 18rem;
+  overflow-wrap: anywhere;
+}

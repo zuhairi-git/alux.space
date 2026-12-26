@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import Link from 'next/link';
+import ArrowLink from '@/components/ui/ArrowLink';
 import { marked } from '@/utils/marked';
 import CopyName from '../../shared/CopyName';
 import { Note, Part } from '../../shared/Samples';
@@ -18,7 +18,7 @@ function useComputedType() {
     if (!ref.current) return;
     const style = getComputedStyle(ref.current);
     const size = parseFloat(style.fontSize);
-    setValues(`${round(size, 1)}px, line height ${round(parseFloat(style.lineHeight) / size, 2)}, weight ${style.fontWeight}`);
+    setValues(`${round(size, 1)}px / ${round(parseFloat(style.lineHeight) / size, 2)} · ${style.fontWeight}`);
   }, []);
   useEffect(() => {
     read();
@@ -38,22 +38,24 @@ function useComputedType() {
 function RoleRow({ role }: { role: TypeRole }) {
   const { ref, values } = useComputedType();
   return (
-    <li className="pt-3 pb-8">
-      <div className="mb-3 flex flex-wrap items-baseline gap-x-6 gap-y-1">
-        <CopyName name={role.cls} />
-        <span className="type-ui-body">{role.use}</span>
-        <span className="type-ui-body text-quiet lg:ms-auto">{values}</span>
-      </div>
+    <li>
       <p ref={ref} className={`${role.cls} wrap-anywhere`}>
         {marked(role.sample)}
       </p>
+      <div className="guide-role__words">
+        <CopyName name={role.cls} />
+        <span className="type-ui-body">{role.use}</span>
+        <span className="type-ui-body nums-tabular text-quiet" dir="ltr">
+          {values}
+        </span>
+      </div>
     </li>
   );
 }
 
 function Roles({ roles }: { roles: TypeRole[] }) {
   return (
-    <ul className="ruled-list">
+    <ul className="guide-type-roles">
       {roles.map((role) => (
         <RoleRow key={role.role} role={role} />
       ))}
@@ -64,56 +66,76 @@ function Roles({ roles }: { roles: TypeRole[] }) {
 export default function TypeScaleSection() {
   return (
     <>
-      <Note className="mb-12">
+      <div className="guide-faces">
+        <figure>
+          <p className="guide-faces__serif">Follow the light</p>
+          <figcaption>
+            <span className="type-h4">Hedvig Letters Serif</span>
+            <span className="type-body text-quiet">Titles, large sentences and figures. One weight, never bold.</span>
+          </figcaption>
+        </figure>
+        <figure>
+          <p className="guide-faces__sans">
+            Everything that is read in lines or pressed is set in this one. It is plain, a little wide, and clear at 14 pixels.
+          </p>
+          <figcaption>
+            <span className="type-h4">Schibsted Grotesk</span>
+            <span className="type-body text-quiet">Text, labels and controls. 400, 500 and 600.</span>
+          </figcaption>
+        </figure>
+        <figure>
+          <p lang="ar" dir="rtl" className="guide-faces__serif guide-faces__markazi">
+            اتبع الضوء
+          </p>
+          <figcaption>
+            <span className="type-h4">Markazi Text</span>
+            <span className="type-body text-quiet">Titles in Arabic and Persian.</span>
+          </figcaption>
+        </figure>
+        <figure>
+          <p lang="fa" dir="rtl" className="guide-faces__sans">
+            متن فارسی همان اندازه‌ها را دارد، با فاصلهٔ بیشتر میان سطرها.
+          </p>
+          <figcaption>
+            <span className="type-h4">Vazirmatn</span>
+            <span className="type-body text-quiet">Text in Arabic and Persian. The letters are joined, so they are never tracked.</span>
+          </figcaption>
+        </figure>
+      </div>
+      <Note className="mt-14">
         <p>
-          Pages are set in IBM Plex Sans, Arabic and Persian in IBM Plex Sans Arabic, code in IBM Plex Mono. There are two
-          weights, 400 and 600, and nothing is smaller than 14 pixels.
+          These are the faces of the Original world, all of them open source. Another world may set its titles and its text in
+          faces of its own. Code is in IBM Plex Mono.
         </p>
         <p>
-          A role sets size, line height, tracking and weight together. The sizes below are the ones in this window; the
-          editorial ones grow with it.
-        </p>
-        <p>
-          <Link href="/design/typography" className="link">
-            See every role in every world and language
-          </Link>
+          <ArrowLink href="/design/typography">Every role in every world and language</ArrowLink>
         </p>
       </Note>
 
-      <h2 className="type-h2 mb-6">Pages and articles</h2>
-      <Roles roles={EDITORIAL_ROLES} />
+      <Part title="Pages and articles">
+        <Note className="mb-12">
+          <p>
+            A role sets the family, size, line height, tracking and weight together, so a size never travels alone. These
+            grow with the window. The figures are measured here and now.
+          </p>
+        </Note>
+        <Roles roles={EDITORIAL_ROLES} />
+      </Part>
 
       <Part title="Tools and forms">
+        <Note className="mb-12">
+          <p>Fixed sizes: a tool does not change its type with the window. Nothing on the site is smaller than 14 pixels.</p>
+        </Note>
         <Roles roles={INTERFACE_ROLES} />
       </Part>
 
-      <Part title="Arabic and Persian">
-        <Note className="mb-8">
-          <p>
-            The script joins its letters, so it is never tracked, and it has taller strokes, so large type has a line height
-            of at least 1.35. The two largest roles are a step smaller than in the Latin languages.
-          </p>
-        </Note>
-        <div className="ruled-list">
-          <p lang="ar" dir="rtl" className="type-display pt-4 pb-8">
-            دراسات الحالة
-          </p>
-          <p lang="fa" dir="rtl" className="type-lead measure-lead pt-4 pb-8">
-            متن فارسی همان اندازه‌ها را دارد، با فاصلهٔ بیشتر میان سطرها.
-          </p>
-        </div>
-      </Part>
-
-      <Part title="In code">
-        <Usage
-          title="Headings and text"
-          code={`import { Heading, Text } from '@/design-system';
+      <Usage
+        code={`import { Heading, Text } from '@/design-system';
 
 <Heading level={1} size="title">Career Coach</Heading>
 <Text variant="lead" measure="lead">…</Text>
 <p className="type-body-sm text-quiet">Product owner, Helsinki</p>`}
-        />
-      </Part>
+      />
     </>
   );
 }

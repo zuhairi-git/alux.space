@@ -1,5 +1,6 @@
 {
   "nav": {
+    "breadcrumb": "Ruta hasta esta página",
     "home": "Inicio",
     "portfolio": "Portafolio",
     "blog": "Artículos",
@@ -162,8 +163,8 @@
   "portfolioPage": {
     "metaTitle": "Portafolio y aplicaciones interactivas · Ali Al-Zuhairi",
     "metaDescription": "Explora {{count}} casos sobre diseño UX, arquitectura de productos con IA y liderazgo de producto, con prototipos para iOS 26, Android 16 y escritorio.",
-    "title": "Proyectos, sistemas y aplicaciones interactivas",
-    "description": "{{count}} casos publicados sobre productos para iOS 26, Android 16 y web, simuladores de estrategia para sectores regulados y herramientas de UX nativa de IA.",
+    "title": "Los trabajos",
+    "description": "{{count}} casos de estudio: productos, estrategia e IA, y juegos. Muchos se pueden probar aquí mismo, en el navegador.",
     "tiers": {
       "flagship": {
         "badge": "Proyecto principal"

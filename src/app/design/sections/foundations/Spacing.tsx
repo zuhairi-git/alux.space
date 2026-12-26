@@ -1,46 +1,65 @@
-import React from 'react';
+'use client';
+
+import React, { useEffect, useRef, useState } from 'react';
 import CopyName from '../../shared/CopyName';
-import { Note, Part } from '../../shared/Samples';
+import { Note, Part, Terms } from '../../shared/Samples';
 import Usage from '../../shared/Usage';
 
-const STEPS = [
-  ['--space-1', '4px'],
-  ['--space-2', '8px'],
-  ['--space-3', '12px'],
-  ['--space-4', '16px'],
-  ['--space-5', '20px'],
-  ['--space-6', '24px'],
-  ['--space-8', '32px'],
-  ['--space-10', '40px'],
-  ['--space-12', '48px'],
-  ['--space-16', '64px'],
-  ['--space-20', '80px'],
-  ['--space-24', '96px'],
-];
+const STEPS = [1, 2, 3, 4, 5, 6, 8, 10, 12, 16, 20, 24];
 
 const PAGE_SPACES = [
-  { token: '--page-gutter', value: '20px on a phone to 40px on a wide screen', use: 'The margin at both sides of the page. Utilities: px-page and -mx-page.' },
-  { token: '--section-gap', value: '64px to 104px', use: 'The space above a section. Utility: pt-section.' },
-  { token: '--header-height', value: '56px, 64px from 1024 pixels up', use: 'The bar at the top. It takes its own space, so a page adds nothing for it.' },
+  { token: '--page-gutter', use: 'The margin at both sides. On very wide windows it grows, so a page is never wider than 1408 pixels. Utilities: px-page and -mx-page.' },
+  { token: '--section-gap', use: 'The room above a section. Utility: pt-section.' },
+  { token: '--header-height', use: 'The header lies over the page and keeps this much room at the top.' },
 ];
 
-const SHAPE = [
-  { token: '--rule-width', value: '1px', use: 'Between rows.' },
-  { token: '--rule-width-strong', value: '3px', use: 'Above a group.' },
-  { token: '--outline-width', value: '2px', use: 'Outlined buttons, fields and sliders.' },
-  { token: '--btn-height-sm', value: '44px', use: 'The smallest button. The others are 48 and 56 pixels high.' },
-  { token: '--radius-md', value: '0', use: 'Every --radius token is 0: corners are square.' },
-  { token: '--shadow-md', value: 'none', use: 'Every --shadow token is empty: nothing floats.' },
+const SHAPES = [
+  { token: '--btn-height-sm', use: 'The smallest button. Everything you can press is at least this high on a touch screen.' },
+  { token: '--btn-height-md', use: 'The usual button and every field.' },
+  { token: '--btn-height-lg', use: 'The one button of a page.' },
+  { token: '--radius-md', use: 'Corners are cut, not round. Only a bead, a dot and a ring are full circles.' },
+  { token: '--rule-width', use: 'Every line on the wall.' },
 ];
 
-function Tokens({ tokens }: { tokens: { token: string; value: string; use: string }[] }) {
+/** Lengths as this window has them, in pixels. */
+function useLengths(tokens: string[]) {
+  const scope = useRef<HTMLUListElement>(null);
+  const [lengths, setLengths] = useState<Record<string, number>>({});
+  const names = tokens.join(' ');
+  useEffect(() => {
+    const read = () => {
+      if (!scope.current) return;
+      const probe = document.createElement('li');
+      probe.style.cssText = 'position:absolute;visibility:hidden;border:0;padding:0';
+      scope.current.append(probe);
+      const next: Record<string, number> = {};
+      for (const token of names.split(' ')) {
+        probe.style.inlineSize = `var(${token})`;
+        next[token] = Math.round(probe.getBoundingClientRect().width * 10) / 10;
+      }
+      probe.remove();
+      setLengths(next);
+    };
+    read();
+    window.addEventListener('resize', read);
+    return () => window.removeEventListener('resize', read);
+  }, [names]);
+  return { scope, lengths };
+}
+
+function Lengths({ tokens }: { tokens: { token: string; use: string }[] }) {
+  const { scope, lengths } = useLengths(tokens.map(({ token }) => token));
   return (
-    <ul className="ruled-list">
-      {tokens.map(({ token, value, use }) => (
-        <li key={token} className="type-body grid items-baseline gap-x-8 py-2 md:grid-cols-[14rem_minmax(0,2fr)_minmax(0,3fr)]">
-          <CopyName name={token} />
-          <span className="font-semibold">{value}</span>
-          <span className="max-md:pb-2">{use}</span>
+    <ul ref={scope} className="guide-lengths">
+      {tokens.map(({ token, use }) => (
+        <li key={token}>
+          <span className="type-h2 nums-tabular" dir="ltr">
+            {lengths[token] ?? '…'}
+          </span>
+          <span>
+            <CopyName name={token} />
+            <span className="type-body measure-lead block text-quiet">{use}</span>
+          </span>
         </li>
       ))}
     </ul>
@@ -50,32 +69,71 @@ function Tokens({ tokens }: { tokens: { token: string; value: string; use: strin
 export default function SpacingSection() {
   return (
     <>
-      <h2 className="type-h2 mb-6">Steps</h2>
-      <ul className="ruled-list">
-        {STEPS.map(([token, value]) => (
-          <li key={token} className="grid grid-cols-[7.5rem_3.5rem_minmax(0,1fr)] items-center gap-x-4 py-1">
-            <CopyName name={token} />
-            <span className="type-body nums-tabular">{value}</span>
-            <span aria-hidden="true" className="h-5 bg-foreground" style={{ inlineSize: `var(${token})` }} />
+      <ul className="guide-steps">
+        {STEPS.map((step) => (
+          <li key={step}>
+            <span style={{ inlineSize: `var(--space-${step})` }} aria-hidden="true" />
+            <span className="type-h4 nums-tabular">{step * 4}</span>
+            <CopyName name={`--space-${step}`} />
           </li>
         ))}
       </ul>
+      <Note className="mt-10">
+        <p>
+          Twelve steps, in pixels, each the gap between two posts on the same floor. What belongs together stands close. What
+          does not has at least twice as much room between it.
+        </p>
+      </Note>
 
-      <Part title="The page">
-        <Tokens tokens={PAGE_SPACES} />
+      <Part title="A page">
+        <Lengths tokens={PAGE_SPACES} />
+        <Note className="mt-10">
+          <p>These follow the window. The numbers are the ones you have now, in pixels.</p>
+        </Note>
       </Part>
 
-      <Part title="Lines and shape">
-        <Tokens tokens={SHAPE} />
-        <Note className="my-10">
-          <p>
-            The radius and shadow tokens stay because the other worlds, and the app prototypes shown inside the case
-            studies, give them values of their own. A component that uses the tokens is square here and round there. A
-            component with its own numbers, such as <code>rounded-[12px]</code>, is wrong in both.
-          </p>
-        </Note>
-        <Usage code={`<div className="rounded-lg shadow-md">…</div>   // square and flat in this look
-<div className="px-page pt-section">…</div>    // the page margin, and the space above a section`} />
+      <Part title="Hairlines" id="hairlines">
+        <div className="guide-hairlines">
+          <div>
+            <h3 className="type-h4">Between rows</h3>
+            <ul className="ruled-list type-body mt-4">
+              <li className="py-3">The first line is a little stronger</li>
+              <li className="py-3">The others are quiet</li>
+              <li className="py-3">Nothing closes the list</li>
+            </ul>
+          </div>
+          <div>
+            <h3 className="type-h4">Above a group</h3>
+            <div className="rule-t-strong mt-4 pt-4">
+              <p className="type-body">One line at the top, and nothing at the sides. The width of the column is the width of the group.</p>
+            </div>
+          </div>
+          <div>
+            <h3 className="type-h4">None at all</h3>
+            <p className="type-body mt-4">
+              Most things need no line. If two parts can be told apart by the room between them, leave it out.
+            </p>
+          </div>
+        </div>
+      </Part>
+
+      <Part title="Shape">
+        <Lengths tokens={SHAPES} />
+        <div className="mt-16">
+          <Terms
+            terms={[
+              { name: 'Shadows are real', text: 'Something that hangs on the wall or stands on a board throws one shadow, away from the light. A card that floats for no reason does not exist here.' },
+              { name: 'Nothing in a box', text: 'No panels, tiles, pills or tinted grounds. The phone and browser frames of the prototypes are the exception, because they show products.' },
+            ]}
+          />
+        </div>
+        <Usage
+          code={`<div className="px-page pt-section">…</div>      // the margins, and the room above a section
+<ul className="ruled-list">…</ul>                // rows with a hairline between them
+<section className="rule-t-strong pt-4">…</section>
+
+gap: var(--space-8);                             /* in CSS, never 32px */`}
+        />
       </Part>
     </>
   );

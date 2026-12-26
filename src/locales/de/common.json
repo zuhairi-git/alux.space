@@ -1,5 +1,6 @@
 {
   "nav": {
+    "breadcrumb": "Pfad zu dieser Seite",
     "home": "Startseite",
     "portfolio": "Portfolio",
     "blog": "Artikel",
@@ -162,8 +163,8 @@
   "portfolioPage": {
     "metaTitle": "Portfolio und interaktive Anwendungen · Ali Al-Zuhairi",
     "metaDescription": "Entdecke {{count}} Fallstudien zu UX-Design, KI-Produktarchitektur und Produktführung mit Prototypen für iOS 26, Android 16 und Desktop.",
-    "title": "Ausgewählte Arbeiten, Systeme und interaktive Anwendungen",
-    "description": "{{count}} veröffentlichte Fallstudien zu Produkten für iOS 26, Android 16 und das Web, Strategiesimulatoren für regulierte Bereiche und Werkzeugen für KI-native UX.",
+    "title": "Die Arbeiten",
+    "description": "{{count}} Fallstudien: Produkte, Strategie und KI sowie Spiele. Viele davon lassen sich direkt im Browser ausprobieren.",
     "tiers": {
       "flagship": {
         "badge": "Hauptprojekt"

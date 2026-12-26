@@ -1,14 +1,16 @@
 'use client';
 
-import React, { useEffect, useMemo, useState } from 'react';
-import Link from 'next/link';
+import React, { useEffect, useMemo, useState, type CSSProperties } from 'react';
 import Navigation from '@/components/Navigation';
-import LibraryTop from '@/components/ui/LibraryTop';
+import ArrowLink from '@/components/ui/ArrowLink';
+import LibraryTop, { LibraryTools } from '@/components/ui/LibraryTop';
 import { useLanguage } from '@/context/LanguageContext';
+import Opening from '@/design-system/space/Opening';
 import { useTranslations } from '@/hooks/useTranslations';
 import { localizePath } from '@/i18n';
 import { PROMPT_CATEGORIES, prompts } from '@/content/prompts';
-import PromptRow from './PromptRow';
+import PromptSheet from './PromptSheet';
+import './prompt.css';
 
 const ALL = 'all';
 
@@ -45,44 +47,47 @@ export default function PromptGallery() {
   }, [category, searchQuery, t]);
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="min-h-screen">
       <Navigation />
 
-      <main id="main-content" className="pb-[var(--section-gap)]">
+      <main id="main-content" className="read-room prompt-room">
         <LibraryTop
           title={t('promptsPage.title')}
           lead={t('promptsPage.subtitle')}
-          filter={{
-            label: t('promptsPage.categories'),
-            value: category,
-            onChange: setCategory,
-            options: [
-              { value: ALL, label: `${t('promptsPage.allCategories')} ${prompts.length}` },
-              ...PROMPT_CATEGORIES.map((name) => ({ value: name, label: t(`promptsPage.categoryLabels.${name}`) })),
-            ],
-          }}
-          search={{ placeholder: t('promptsPage.searchPlaceholder'), value: searchQuery, onChange: setSearchQuery }}
+          opening={
+            <span className="lit-door" style={{ '--w': 520, '--h': 660 } as CSSProperties} aria-hidden="true">
+              <Opening />
+            </span>
+          }
+          standing={
+            <LibraryTools
+              filter={{
+                label: t('promptsPage.categories'),
+                value: category,
+                onChange: setCategory,
+                options: [
+                  { value: ALL, label: `${t('promptsPage.allCategories')} ${prompts.length}` },
+                  ...PROMPT_CATEGORIES.map((name) => ({ value: name, label: t(`promptsPage.categoryLabels.${name}`) })),
+                ],
+              }}
+              search={{ placeholder: t('promptsPage.searchPlaceholder'), value: searchQuery, onChange: setSearchQuery }}
+            />
+          }
         >
-          <div className="flex flex-col items-start gap-1 type-lead">
-            <Link href={localizePath('/portfolio/promptforge', locale)} className="link py-1.5">
-              {t('promptsPage.studioCta')}
-            </Link>
-            <Link href={localizePath('/portfolio/prompt-as-ux', locale)} className="link py-1.5">
-              {t('promptsPage.essayCta')}
-            </Link>
-          </div>
+          <ArrowLink href={localizePath('/portfolio/promptforge', locale)}>{t('promptsPage.studioCta')}</ArrowLink>
+          <ArrowLink href={localizePath('/portfolio/prompt-as-ux', locale)}>{t('promptsPage.essayCta')}</ArrowLink>
         </LibraryTop>
 
         {filtered.length > 0 ? (
-          <ul className="index ruled-list rule-b">
+          <ul className="prompt-pile">
             {filtered.map((prompt) => (
               <li key={prompt.id}>
-                <PromptRow prompt={prompt} startsOpen={prompt === prompts[0]} />
+                <PromptSheet prompt={prompt} startsOpen={prompt === prompts[0]} />
               </li>
             ))}
           </ul>
         ) : (
-          <p className="rule-t-strong rule-b px-page py-7 type-lead">{t('promptsPage.empty')}</p>
+          <p className="prompt-pile type-lead">{t('promptsPage.empty')}</p>
         )}
       </main>
     </div>

@@ -22,7 +22,8 @@ import {
   type RankedItem,
   type Weights,
 } from './healthcare-simulator/model';
-import { GroupHead, Note } from './parts';
+import Bench from './Bench';
+import { GroupHead, Scale } from './parts';
 import type { DemoProps } from './index';
 
 /** The result in words: what comes first, why, and what the weights changed. */
@@ -68,6 +69,8 @@ export default function HealthcareSimulator({ locale }: DemoProps) {
   // make one it is four equal weights.
   const [own, setOwn] = useState<Weights>(EQUAL_WEIGHTS);
   const [opened, setOpened] = useState<ItemId | null>(null);
+  // The slider that was used last. Its goal is the one that stands out in every score.
+  const [held, setHeld] = useState<Criterion>('safety');
 
   const shares = useMemo(() => sharesOf(weights), [weights]);
   const ranked = useMemo(() => rank(shares), [shares]);
@@ -98,6 +101,7 @@ export default function HealthcareSimulator({ locale }: DemoProps) {
       place={index + 1}
       count={ranked.length}
       shares={shares}
+      held={held}
       copy={copy}
       points={points}
       open={opened === item.id}
@@ -107,7 +111,14 @@ export default function HealthcareSimulator({ locale }: DemoProps) {
   );
 
   return (
-    <div className="space-y-7">
+    <Bench
+      note={
+        <>
+          <p>{copy.backlogHint}</p>
+          <p>{copy.note}</p>
+        </>
+      }
+    >
       <Segmented<PresetId | 'own'>
         size="lg"
         label={copy.presetsLabel}
@@ -116,33 +127,41 @@ export default function HealthcareSimulator({ locale }: DemoProps) {
         onChange={(value) => setWeights(value === 'own' ? own : PRESETS[value])}
       />
 
-      <div className="grid gap-x-14 gap-y-8 @4xl/demo:grid-cols-[minmax(0,19rem)_minmax(0,1fr)]">
-        <div className="space-y-5">
+      <div className="mt-6 grid gap-x-16 gap-y-10 @4xl/demo:mt-9 @4xl/demo:grid-cols-[minmax(0,17rem)_minmax(0,1fr)]">
+        <div className="space-y-4">
           {CRITERIA.map((criterion) => (
-            <Slider
+            <div
               key={criterion}
-              size="lg"
-              label={copy.criteria[criterion].label}
-              value={weights[criterion]}
-              min={WEIGHT.min}
-              max={WEIGHT.max}
-              step={WEIGHT.step}
-              valueText={copy.percent.replace('{n}', String(shares[criterion]))}
-              onChange={(value) => setWeight(criterion, value)}
-            />
+              className={criterion === held ? 'held' : 'unheld'}
+              onFocus={() => setHeld(criterion)}
+              onPointerDown={() => setHeld(criterion)}
+            >
+              <Slider
+                size="lg"
+                label={copy.criteria[criterion].label}
+                value={weights[criterion]}
+                min={WEIGHT.min}
+                max={WEIGHT.max}
+                step={WEIGHT.step}
+                valueText={copy.percent.replace('{n}', String(shares[criterion]))}
+                onChange={(value) => setWeight(criterion, value)}
+              />
+            </div>
           ))}
           <p className="type-body-sm text-quiet">{copy.weightsHint}</p>
         </div>
 
         <div className="min-w-0">
-          <GroupHead as="p" className="pb-2">
-            {copy.quarter.now}
-          </GroupHead>
+          <div className="flex flex-wrap items-baseline justify-between gap-x-6">
+            <GroupHead as="p">{copy.quarter.now}</GroupHead>
+            <p className="type-body-sm text-quiet">{copy.held.replace('{goal}', copy.criteria[held].inline)}</p>
+          </div>
+          <Scale max={100} step={5} major={25} className="mt-3 me-[6.5rem] @2xl/demo:me-[8.5rem]" />
           {/* One list, so an item that changes places keeps its row and slides to the new one. */}
           <ol aria-label={copy.backlogTitle}>
             {ranked.slice(0, COMMITTED).map(row)}
             <motion.li key="next" layout={still ? false : 'position'} transition={transition.enter} aria-hidden="true">
-              <GroupHead as="div" strong className="pt-7 pb-2">
+              <GroupHead as="div" className="pt-8 pb-1">
                 {copy.quarter.next}
               </GroupHead>
             </motion.li>
@@ -151,14 +170,13 @@ export default function HealthcareSimulator({ locale }: DemoProps) {
         </div>
       </div>
 
-      <p role="status" className="rule-t pt-4 type-lead">
-        <strong className="font-semibold">{result.first}</strong> {result.why} {result.change}
+      <p role="status" className="mt-9 grid gap-x-16 gap-y-2 @4xl/demo:grid-cols-[minmax(0,17rem)_minmax(0,1fr)]">
+        <strong className="type-ui-title">{result.first}</strong>
+        <span className="type-lead">
+          {' '}
+          {result.why} {result.change}
+        </span>
       </p>
-
-      <Note>
-        <p>{copy.backlogHint}</p>
-        <p>{copy.note}</p>
-      </Note>
-    </div>
+    </Bench>
   );
 }

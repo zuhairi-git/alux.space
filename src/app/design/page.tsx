@@ -1,11 +1,15 @@
 import React, { Suspense } from 'react';
-import SectionView from './SectionView';
+import OldAddress from './OldAddress';
+import Overview from './Overview';
 
-/** The design showcase: /design is the overview, /design?s=<id> one section (see registry.ts). */
+/** The design system. Its sections are at /design/<id> (sections.ts). */
 export default function DesignSystemPage() {
   return (
-    <Suspense>
-      <SectionView />
-    </Suspense>
+    <>
+      <Suspense>
+        <OldAddress />
+      </Suspense>
+      <Overview />
+    </>
   );
 }

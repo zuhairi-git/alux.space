@@ -1,13 +1,14 @@
 'use client';
 
 import React, { useMemo, useState } from 'react';
-import LibraryTop from '@/components/ui/LibraryTop';
+import LibraryTop, { LibraryTools } from '@/components/ui/LibraryTop';
 import { useLanguage } from '@/context/LanguageContext';
 import { useTranslations } from '@/hooks/useTranslations';
-import { leadPost as pickLeadPost, postCopy, posts } from '@/content/blog';
+import { leadPost, postCopy, posts } from '@/content/blog';
 import { topicLabel } from '@/content/blog/topics';
-import ArticleLead from './ArticleLead';
+import ArticleLead, { LeadWindow } from './ArticleLead';
 import ArticleRow from './ArticleRow';
+import './blog.css';
 
 // A small archive is scanned faster than it is searched. Search and the longer
 // topic list come back once there are more posts than this.
@@ -49,15 +50,20 @@ export default function ClientBlogPage() {
     });
   }, [locale, searchQuery, topic]);
 
-  // The featured post leads; without one in the current filter, the newest does.
-  const leadPost = pickLeadPost(filteredPosts);
-  const otherPosts = filteredPosts.filter((post) => post !== leadPost);
+  // The newest article has the window. Under one topic the list is complete, with it as well.
+  const lead = leadPost(posts);
+  const listed = topic === ALL && !searchQuery.trim() ? filteredPosts.filter((post) => post !== lead) : filteredPosts;
 
   return (
-    <main id="main-content" className="min-h-screen bg-background text-foreground pb-[var(--section-gap)]" role="main">
+    <main id="main-content" className="read-room blog-room">
       <LibraryTop
         title={t('blogPage.title')}
         lead={t('blogPage.description')}
+        opening={lead && <LeadWindow post={lead} />}
+        light={lead?.image}
+        standing={lead && <ArticleLead post={lead} />}
+      />
+      <LibraryTools
         filter={{
           label: t('blogPage.topics'),
           value: topic,
@@ -74,19 +80,16 @@ export default function ClientBlogPage() {
         }
       />
 
-      {leadPost ? (
-        <ul className="ruled-list rule-b">
-          <li key={leadPost.slug}>
-            <ArticleLead post={leadPost} />
-          </li>
-          {otherPosts.map((post) => (
+      {listed.length > 0 ? (
+        <ul className="blog-list read-sun">
+          {listed.map((post) => (
             <li key={post.slug}>
               <ArticleRow post={post} />
             </li>
           ))}
         </ul>
       ) : (
-        <p className="rule-t-strong rule-b px-page py-7 type-lead">{t('blogPage.empty')}</p>
+        <p className="read-empty type-lead">{t('blogPage.empty')}</p>
       )}
     </main>
   );

@@ -13,18 +13,16 @@ export default function ButtonsSection() {
   return (
     <>
       <Samples>
-        <Sample name="primary" note="The one main action of a form or a tool.">
+        <Sample name="primary" note="The one main action of a page, a form or a tool. It has the accent of the world.">
           <Button>Send the message</Button>
         </Sample>
-        <Sample name="secondary" note="Everything else that needs a button.">
+        <Sample name="secondary" note="Everything else that needs a button: words on a hairline.">
           <Button variant="secondary">Start again</Button>
         </Sample>
-        <Sample name="tertiary" note="An underlined word, for the smallest actions. On a page, a link does this.">
-          <Button variant="tertiary">
-            Show the calculation
-          </Button>
+        <Sample name="tertiary" note="The same without the line until you reach for it, for the smallest actions.">
+          <Button variant="tertiary">Show the calculation</Button>
         </Sample>
-        <Sample name="icon" note="Square, with an icon only. It needs an aria-label.">
+        <Sample name="icon" note="An icon only. It needs an aria-label.">
           <div className="flex gap-2">
             <Button variant="icon" aria-label="Search">
               <ButtonIcon name="search" emphasis="icon-only" />
@@ -34,7 +32,7 @@ export default function ButtonsSection() {
             </Button>
           </div>
         </Sample>
-        <Sample name="overlay" note="On a picture: a patch of paper.">
+        <Sample name="overlay" note="On a picture: a piece of the wall.">
           <div className="relative w-full max-w-xl">
             <Image {...SAMPLE_PICTURE} alt={SAMPLE_PICTURE.alt} className="block w-full" />
             <Button variant="overlay" className="absolute start-0 bottom-0">
@@ -42,7 +40,7 @@ export default function ButtonsSection() {
             </Button>
           </div>
         </Sample>
-        <Sample name="Pressed" note="With aria-pressed a button is on or off. On is yellow.">
+        <Sample name="Pressed" note="With aria-pressed a button is on or off. When it is on, the line has the accent.">
           <Button variant="secondary" aria-pressed={pressed} onClick={() => setPressed(!pressed)}>
             Compare with last year
           </Button>

@@ -71,7 +71,7 @@ export function Buttons({ world, appearance, locale, label }: ScopeProps & { lab
   return (
     <div ref={ref} className="space-y-10">
       {contexts.map((context) => (
-        <div key={context.id} className="rule-t-strong space-y-5 pt-3">
+        <div key={context.id} className="space-y-5">
           <h3 dir="ltr" lang="en" className="type-h4">
             {context.title}
           </h3>
@@ -147,7 +147,7 @@ export function LinkInText({ world, appearance, locale, siteWorld }: ScopeProps 
   );
 
   return (
-    <div className="rule-t-strong mt-10 space-y-5 pt-5">
+    <div className="mt-14 space-y-5">
       <div ref={ref}>
         <LangScope world={world} appearance={appearance} locale={locale}>
           <Prose>

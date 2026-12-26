@@ -13,7 +13,7 @@ export default function TabsSection() {
   return (
     <>
       <Samples>
-        <Sample name="line" note="Words on a thin line. The open one is semibold and highlighted.">
+        <Sample name="line" note="Words on a thin line. The open one has the accent and the line under it.">
           <Tabs label="Parts of a story" tabs={TABS} />
         </Sample>
         <Sample name="pill" note="An old name for the large tabs, which switch between large panels.">

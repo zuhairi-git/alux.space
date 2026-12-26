@@ -17,10 +17,7 @@ export function SourceTag({ source, className = '' }: { source: MetricSource; cl
   if (source === 'measured') return null;
 
   return (
-    <span
-      title={t(`metric.${source}Hint`)}
-      className={`type-body-sm text-[var(--muted-foreground)] ${className}`}
-    >
+    <span title={t(`metric.${source}Hint`)} className={`case-source ${className}`}>
       {t(`metric.${source}`)}
     </span>
   );
@@ -37,21 +34,15 @@ interface MetricBlockProps {
   className?: string;
 }
 
-/**
- * MetricBlock — one figure in a case study, as a ruled column: the number,
- * what it counts, and where it comes from.
- */
+/** One figure in a case study: the number, what it counts, and where it comes from. */
 export default function MetricBlock({ value, label, source, className = '' }: MetricBlockProps) {
   return (
-    <div data-source={source} className={`rule-t-strong flex flex-col gap-2 pt-4 ${className}`}>
-      <span
-        className="type-metric nums-tabular self-start"
-        dir={HAS_ARABIC.test(value) ? undefined : 'ltr'}
-      >
+    <div data-source={source} className={`case-figure ${className}`}>
+      <span className="case-figure-value" dir={HAS_ARABIC.test(value) ? undefined : 'ltr'}>
         {value}
       </span>
-      <span className="type-body-sm wrap-anywhere">{label}</span>
-      <SourceTag source={source} className="self-start" />
+      <span className="case-figure-label">{label}</span>
+      <SourceTag source={source} />
     </div>
   );
 }

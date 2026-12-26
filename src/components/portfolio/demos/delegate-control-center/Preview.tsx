@@ -1,6 +1,5 @@
 import React from 'react';
 import type { DelegateDemoCopy, StepId } from '@/content/portfolio/delegate/demo';
-import { Mark } from '@/design-system';
 import { isDone, type RunState } from './model';
 import { digestLines } from './shared';
 
@@ -13,9 +12,9 @@ const LABEL = 'type-body-sm text-quiet';
 export default function Preview({ step, state, copy }: { step: StepId; state: RunState; copy: DelegateDemoCopy }) {
   if (step === 'read') {
     return (
-      <ol>
+      <ol className="space-y-3">
         {copy.findings.map((finding) => (
-          <li key={finding.text} className="rule-t py-3">
+          <li key={finding.text}>
             <p className="type-body">{finding.text}</p>
             <p className={LABEL}>{finding.sources}</p>
           </li>
@@ -26,7 +25,7 @@ export default function Preview({ step, state, copy }: { step: StepId; state: Ru
 
   if (step === 'reminder' || step === 'digest') {
     return (
-      <div className="rule-t space-y-1 pt-3" data-preview={step}>
+      <div className="space-y-1" data-preview={step}>
         <p className={LABEL}>{step === 'reminder' ? copy.messageTo : copy.digestTo}</p>
         {step === 'reminder' ? (
           <p className="type-body">
@@ -43,16 +42,14 @@ export default function Preview({ step, state, copy }: { step: StepId; state: Ru
   const change = copy.steps[step].change;
   if (!change) return null;
   return (
-    <dl>
-      <div className="rule-t py-3">
+    <dl className="space-y-3">
+      <div>
         <dt className={LABEL}>{copy.before}</dt>
         <dd className="type-body">{change[0]}</dd>
       </div>
-      <div className="rule-t py-3">
+      <div>
         <dt className={LABEL}>{copy.afterLabel}</dt>
-        <dd className="type-body font-semibold">
-          <Mark>{change[1]}</Mark>
-        </dd>
+        <dd className="type-body font-semibold">{change[1]}</dd>
       </div>
     </dl>
   );

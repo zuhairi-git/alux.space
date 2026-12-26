@@ -47,8 +47,8 @@ export default function TextSection() {
       </Samples>
       <p className="type-body pb-10">
         Every role is shown under{' '}
-        <Link href="/design?s=typography" className="link">
-          Type scale
+        <Link href="/design/type" className="link">
+          Type
         </Link>
         .
       </p>

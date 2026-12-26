@@ -1,5 +1,6 @@
 {
   "nav": {
+    "breadcrumb": "Sti til denne side",
     "home": "Forside",
     "portfolio": "Portefølje",
     "blog": "Artikler",
@@ -162,8 +163,8 @@
   "portfolioPage": {
     "metaTitle": "Portefølje og interaktive apps · Ali Al-Zuhairi",
     "metaDescription": "Se {{count}} cases om UX-design, AI-produktarkitektur og produktledelse med prototyper til iOS 26, Android 16 og desktop.",
-    "title": "Udvalgte projekter, systemer og interaktive apps",
-    "description": "{{count}} udgivne cases om produkter til iOS 26, Android 16 og web, strategisimulatorer til regulerede områder og værktøjer til AI-baseret UX.",
+    "title": "Arbejdet",
+    "description": "{{count}} cases: produkter, strategi og AI samt spil. Mange af dem kan prøves direkte i browseren.",
     "tiers": {
       "flagship": {
         "badge": "Hovedprojekt"

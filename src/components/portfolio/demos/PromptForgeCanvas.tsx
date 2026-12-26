@@ -4,6 +4,7 @@ import React, { useMemo, useRef, useState } from 'react';
 import { Button } from '@/design-system';
 import { promptForgeCopy } from '@/content/portfolio/promptforge/demo';
 import { localize } from '@/content/schema';
+import Bench from './Bench';
 import { Figure } from './parts';
 import type { DemoProps } from './index';
 import { auditSpec, describeCheck } from './promptforge-canvas/audit';
@@ -69,10 +70,8 @@ export default function PromptForgeCanvas({ locale }: DemoProps) {
   ] as const;
 
   return (
-    <div className="space-y-10">
-      <p className="max-w-3xl type-lead">{copy.rules}</p>
-
-      <div className="grid grid-cols-1 gap-x-14 gap-y-12 @4xl/demo:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+    <Bench note={<p>{copy.rules}</p>}>
+      <div className="grid grid-cols-1 gap-x-16 gap-y-12 @4xl/demo:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
         <div>
           <Composer
             brief={brief}
@@ -100,41 +99,41 @@ export default function PromptForgeCanvas({ locale }: DemoProps) {
           </Button>
         </div>
 
-        <div className="min-w-0 space-y-12">
-          <div className="rule-t-strong space-y-5 pt-4">
-            <div>
-              <h4 ref={previewHeading} tabIndex={-1} className="scroll-mt-28 type-h3">
-                {copy.preview}
-              </h4>
-              <p className="type-body-sm text-quiet">{copy.sample}</p>
-            </div>
-            {/* A new intent or a new last step starts the sample screen over. */}
-            <Preview
-              key={`${spec.component}-${spec.action.confirm}`}
-              spec={spec}
-              copy={copy}
-              panel={panel}
-            />
-            <dl className="grid grid-cols-2 gap-x-6 gap-y-4 pt-3 @2xl/demo:grid-cols-4">
-              {readout.map(([label, value]) => (
-                <Figure key={label} size="sm" label={label} value={pixels(value)} />
-              ))}
-            </dl>
+        <div className="min-w-0 space-y-5 @4xl/demo:sticky @4xl/demo:top-24 @4xl/demo:self-start">
+          <div>
+            <h4 ref={previewHeading} tabIndex={-1} className="scroll-mt-28 type-h3">
+              {copy.preview}
+            </h4>
+            <p className="type-body-sm text-quiet">{copy.sample}</p>
           </div>
-
-          <Output
-            prompt={composePrompt(brief, spec, copy)}
-            tokens={tokenJson(spec)}
-            checks={checks}
+          {/* A new intent or a new last step starts the sample screen over. */}
+          <Preview
+            key={`${spec.component}-${spec.action.confirm}`}
+            spec={spec}
             copy={copy}
-            onSay={(sentence) => setSaid({ sentence })}
+            panel={panel}
           />
+          <dl className="grid grid-cols-2 gap-x-6 gap-y-4 pt-3 @2xl/demo:grid-cols-4">
+            {readout.map(([label, value]) => (
+              <Figure key={label} size="sm" label={label} value={pixels(value)} />
+            ))}
+          </dl>
         </div>
+      </div>
+
+      <div className="mt-14">
+        <Output
+          prompt={composePrompt(brief, spec, copy)}
+          tokens={tokenJson(spec)}
+          checks={checks}
+          copy={copy}
+          onSay={(sentence) => setSaid({ sentence })}
+        />
       </div>
 
       <p role="status" className="sr-only">
         {announcement}
       </p>
-    </div>
+    </Bench>
   );
 }

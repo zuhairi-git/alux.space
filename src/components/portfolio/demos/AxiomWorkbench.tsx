@@ -19,7 +19,7 @@ import {
 import Preview from './axiom-workbench/Preview';
 import { findRemedy, type Remedy } from './axiom-workbench/remedy';
 import Repair, { type AppliedRepair } from './axiom-workbench/Repair';
-import { Note } from './parts';
+import Bench from './Bench';
 import type { DemoProps } from './index';
 
 /** Reads a chosen part or, while nothing is chosen, the first one that fails. */
@@ -139,8 +139,8 @@ export default function AxiomWorkbench({ locale }: DemoProps) {
     WEAKENED[component][0];
 
   return (
-    <div className="space-y-10">
-      <div className="space-y-4">
+    <Bench note={<p>{copy.disclosure}</p>}>
+      <div className="space-y-1">
         <Choice label={copy.component}>
           <Segmented
             size="lg"
@@ -160,7 +160,7 @@ export default function AxiomWorkbench({ locale }: DemoProps) {
           />
         </Choice>
         <LiveRegion message={summary} />
-        <p className="type-body-sm measure-reading text-quiet">
+        <p className="pt-3 type-body-sm measure-reading text-quiet">
           {copy.notes[condition]}
           {condition === 'lowContrast' && (
             <>
@@ -175,7 +175,7 @@ export default function AxiomWorkbench({ locale }: DemoProps) {
         </p>
       </div>
 
-      <div className="grid grid-cols-1 gap-x-14 gap-y-10 @3xl/demo:grid-cols-[minmax(0,6fr)_minmax(0,5fr)]">
+      <div className="mt-9 grid grid-cols-1 gap-x-16 gap-y-10 @3xl/demo:grid-cols-[minmax(0,6fr)_minmax(0,5fr)]">
         <Preview
           label={copy.preview}
           component={component}
@@ -207,10 +207,6 @@ export default function AxiomWorkbench({ locale }: DemoProps) {
         onApply={apply}
         onUndo={undo}
       />
-
-      <Note>
-        <p>{copy.disclosure}</p>
-      </Note>
-    </div>
+    </Bench>
   );
 }

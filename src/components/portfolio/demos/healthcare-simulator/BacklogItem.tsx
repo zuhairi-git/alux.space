@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { transition } from '@/design-system';
 import type { SimulatorCopy } from '@/content/portfolio/healthcare-prioritization/demo';
 import { PlusMinus } from '../parts';
-import { COMMITTED, CRITERIA, type RankedItem, type Weights } from './model';
+import { COMMITTED, CRITERIA, type Criterion, type RankedItem, type Weights } from './model';
 
 interface BacklogItemProps {
   item: RankedItem;
@@ -11,6 +11,8 @@ interface BacklogItemProps {
   /** How many items there are, to know which one is last. */
   count: number;
   shares: Weights;
+  /** The goal whose slider was used last. Its part of every bar stands out. */
+  held: Criterion;
   copy: SimulatorCopy;
   /** Writes tenths of a point as a number with one decimal. */
   points: (tenths: number) => string;
@@ -31,14 +33,14 @@ function reasonFor({ item, place, count, copy, points }: Pick<BacklogItemProps, 
 }
 
 /**
- * One item: a bar as long as its score, highlighted while the item is in the
- * quarter and grey while it waits. It opens to show where the points come from.
+ * One item: its score, and under its name a rod as long as that score, made of
+ * the four parts it adds up from. The rod is solid while the item is in the
+ * quarter and a thin line while it waits. It opens to show the parts in figures.
  */
-export default function BacklogItem({ item, place, count, shares, copy, points, open, onToggle, still }: BacklogItemProps) {
+export default function BacklogItem({ item, place, count, shares, held, copy, points, open, onToggle, still }: BacklogItemProps) {
   const text = copy.items[item.id];
   const committed = place <= COMMITTED;
   const panelId = useId();
-  const bar = { inlineSize: `calc((100% - var(--score-room)) * ${item.score / 1000})` };
 
   return (
     <motion.li layout={still ? false : 'position'} transition={transition.enter} data-item={item.id}>
@@ -48,50 +50,44 @@ export default function BacklogItem({ item, place, count, shares, copy, points, 
         aria-expanded={open}
         aria-controls={open ? panelId : undefined}
         onClick={onToggle}
-        className="group relative flex min-h-[5.5rem] w-full cursor-pointer items-center py-[3px] text-start [--score-room:4.75rem] @2xl/demo:[--score-room:7rem]"
+        className="group grid w-full cursor-pointer grid-cols-[minmax(0,1fr)_auto] items-end gap-x-5 py-3.5 text-start @2xl/demo:gap-x-8"
       >
-        <span
-          aria-hidden="true"
-          data-bar={committed ? 'now' : 'next'}
-          className={`absolute inset-y-[3px] start-0 transition-[inline-size,background-color] duration-500 ease-out motion-reduce:transition-none ${
-            committed ? 'bg-mark' : 'bg-fill'
-          }`}
-          style={bar}
-        />
-        {/* On the highlighter the words keep to the bar: on dark paper ink would vanish beside it. */}
-        <span
-          className={`relative block min-w-0 py-3 ps-3 pe-2 ${committed ? 'text-mark-ink' : 'flex-1'}`}
-          style={committed ? bar : undefined}
-        >
+        <span className="block min-w-0">
           <span
-            className={`block type-lead underline decoration-transparent decoration-2 underline-offset-4 transition-colors group-hover:decoration-current ${
-              committed ? 'font-semibold' : ''
+            className={`block type-lead underline decoration-transparent decoration-1 underline-offset-[5px] transition-colors group-hover:decoration-current ${
+              committed ? '' : 'text-quiet'
             }`}
           >
             {text.title}
           </span>
-          <span className="block type-body-sm">
+          <span className="block type-body-sm text-quiet">
             {text.stakeholder}
             {copy.separator}
             {copy.effort[item.effort]}
             {item.moved !== 0 && (
               <>
                 {'. '}
-                <span data-moved={item.moved} className="font-semibold">
+                <span data-moved={item.moved} className="font-semibold text-foreground">
                   {(item.moved > 0 ? copy.up : copy.down)[Math.abs(item.moved) - 1]}
                 </span>
               </>
             )}
           </span>
           <span className="sr-only">. {committed ? copy.commit : copy.defer}.</span>
+          <span aria-hidden="true" className="rod mt-2" data-bar={committed ? 'now' : 'next'} data-open={committed ? undefined : ''}>
+            {CRITERIA.map((criterion) => (
+              <span
+                key={criterion}
+                className="rod-piece"
+                data-held={criterion === held || undefined}
+                style={{ inlineSize: `${item.points[criterion] / 10}%` }}
+              />
+            ))}
+          </span>
         </span>
-        <span className="relative ms-auto flex shrink-0 items-center gap-3">
+        <span className="flex shrink-0 items-center gap-3 @2xl/demo:gap-4">
           <span className="sr-only">{copy.score}: </span>
-          <span
-            data-score
-            dir="ltr"
-            className={`type-h3 nums-tabular @2xl/demo:type-ui-metric ${committed ? '' : 'font-normal!'}`}
-          >
+          <span data-score dir="ltr" className={`min-w-[3.25rem] text-end type-h3 nums-tabular @2xl/demo:min-w-[4.25rem] ${committed ? '' : 'text-quiet'}`}>
             {points(item.score)}
           </span>
           <PlusMinus open={open} />
@@ -99,17 +95,17 @@ export default function BacklogItem({ item, place, count, shares, copy, points, 
       </button>
 
       {open && (
-        <div id={panelId} className="space-y-4 pt-4 pb-6 ps-3">
+        <div id={panelId} className="space-y-5 pt-2 pb-7">
           <p className="type-body measure-reading">{text.text}</p>
           <dl className="grid grid-cols-2 gap-x-6 gap-y-4 @2xl/demo:grid-cols-4">
             {CRITERIA.map((criterion) => (
-              <div key={criterion} className="rule-t flex flex-col justify-between gap-1 pt-2">
+              <div key={criterion} className="flex flex-col justify-end gap-0.5">
                 <dt className="type-body-sm text-quiet">{copy.criteria[criterion].label}</dt>
                 <dd dir="ltr" className="type-body-sm nums-tabular rtl:text-end">
-                  <span data-points={criterion} className="type-lead font-semibold">
+                  <span data-points={criterion} className={`type-lead ${criterion === held ? 'font-semibold text-[var(--primary)]' : ''}`}>
                     {points(item.points[criterion])}
                   </span>{' '}
-                  / {shares[criterion]}
+                  <span className="text-quiet">/ {shares[criterion]}</span>
                 </dd>
               </div>
             ))}

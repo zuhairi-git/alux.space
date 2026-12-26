@@ -90,7 +90,7 @@ function PhoneCopy({ world, appearance, locale, copy }: ScopeProps & { copy: Str
     <div className="grid gap-10 lg:grid-cols-[auto_minmax(0,1fr)]">
       <div ref={ref} className="overflow-hidden">
         <LangScope world={world} appearance={appearance} locale={locale}>
-          <PhoneColumn refreshKey={key} className="space-y-6 border-x border-foreground">
+          <PhoneColumn refreshKey={key} className="guide-phone space-y-6">
             {items.map(({ id, variant, item }) => (
               <div key={id} data-probe={id} className={TEXT_VARIANTS[variant].cls}>
                 {item.text}

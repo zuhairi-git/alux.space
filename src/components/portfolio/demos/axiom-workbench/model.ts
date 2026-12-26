@@ -65,7 +65,7 @@ export const PARTS: Record<ComponentId, PartSpec[]> = {
   input: [
     { id: 'label', kind: 'text', selector: 'label', ink: ['--foreground'], surface: PAGE },
     { id: 'value', kind: 'text', selector: 'input', target: true, ink: ['--foreground'], surface: PAGE },
-    { id: 'border', kind: 'ui', selector: 'input', ink: ['--card-border', '--border-strong', '--hx-line', '--mv-ink'], surface: PAGE },
+    { id: 'border', kind: 'ui', selector: 'input', ink: ['--border-control', '--card-border', '--border-strong', '--hx-line', '--mv-ink'], surface: PAGE },
   ],
   alert: [
     { id: 'title', kind: 'text', selector: '[role="alert"] h4', ink: ['--color-success'], surface: ['--color-success-bg'] },

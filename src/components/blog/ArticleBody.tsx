@@ -1,36 +1,37 @@
 import React from 'react';
-import ChapterDivider from '@/components/ui/ChapterDivider';
 import Mark from '@/components/ui/Mark';
-import Prose from '@/components/ui/Prose';
-import QuoteBlock from '@/components/ui/QuoteBlock';
 import type { Block, Inline } from '@/content/blog/markdown';
+import CalmView from './CalmView';
+import Pane from './Pane';
+import './reading.css';
 
 /**
- * ArticleBody — an article's typed blocks, set as a ruled document.
+ * ArticleBody: the typed blocks of an article in one column, set for long reading. Each `##`
+ * opens a section with room above it, a quotation is set large and hangs out of the column,
+ * and halfway a long article a low window shows the calm view of the world.
  *
- * Each `##` section opens on a thick rule with its heading at full width; the
- * running text keeps its reading measure at the start of the column. A `###`
- * is a ruled row: its heading at the start, its text or list beside it. A
- * quotation runs the whole column as a large statement.
- *
- * A server component: the text is in the HTML, with no client JavaScript.
+ * A server component: the text is in the HTML, with no client JavaScript. The look, also of
+ * tables, figures and notes, is in reading.css.
  */
 
 type Heading = Extract<Block, { type: 'heading' }>;
-interface Part {
+interface Section {
   heading: Heading;
   blocks: Block[];
 }
 
-/** The blocks before the first heading of `level`, then one part per heading. */
-function partsAt(level: 2 | 3, blocks: Block[]): { before: Block[]; parts: Part[] } {
+/** From this many sections on, there is a view between two of them. */
+const LONG = 5;
+
+/** The blocks before the first `##`, then one section per `##`. */
+function sectionsOf(blocks: Block[]): { before: Block[]; sections: Section[] } {
   const before: Block[] = [];
-  const parts: Part[] = [];
+  const sections: Section[] = [];
   for (const block of blocks) {
-    if (block.type === 'heading' && block.level === level) parts.push({ heading: block, blocks: [] });
-    else (parts[parts.length - 1]?.blocks ?? before).push(block);
+    if (block.type === 'heading' && block.level === 2) sections.push({ heading: block, blocks: [] });
+    else (sections[sections.length - 1]?.blocks ?? before).push(block);
   }
-  return { before, parts };
+  return { before, sections };
 }
 
 function renderInline(nodes: Inline[]): React.ReactNode {
@@ -49,7 +50,7 @@ function renderInline(nodes: Inline[]): React.ReactNode {
       case 'link': {
         const external = /^https?:\/\//.test(node.href);
         return (
-          <a key={index} href={node.href} {...(external ? { rel: 'noopener noreferrer' } : {})}>
+          <a key={index} href={node.href} {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
             {renderInline(node.children)}
           </a>
         );
@@ -58,77 +59,53 @@ function renderInline(nodes: Inline[]): React.ReactNode {
   });
 }
 
-type TextBlock = Exclude<Block, { type: 'quote' }>;
-
-function renderText(block: TextBlock, index: number, isLead: boolean): React.ReactNode {
+function renderBlock(block: Block, index: number): React.ReactNode {
   switch (block.type) {
     case 'heading':
-      return <h4 key={index}>{renderInline(block.children)}</h4>;
-
-    case 'paragraph':
-      return (
-        <p key={index} className={isLead ? 'type-lead' : undefined}>
+      return block.level === 4 ? (
+        <h4 key={index}>{renderInline(block.children)}</h4>
+      ) : (
+        <h3 key={index} id={block.id} tabIndex={-1}>
           {renderInline(block.children)}
-        </p>
+        </h3>
       );
 
-    case 'list':
-      // The order of a numbered list means something, so its numbers stay.
+    case 'paragraph':
+      return <p key={index}>{renderInline(block.children)}</p>;
+
+    case 'list': {
+      const items = block.items.map((item, itemIndex) => <li key={itemIndex}>{renderInline(item)}</li>);
+      // Safari forgets that a list without its own signs is one, unless it is told.
       return block.ordered ? (
-        <ol key={index}>
-          {block.items.map((item, itemIndex) => (
-            <li key={itemIndex}>{renderInline(item)}</li>
-          ))}
+        <ol key={index} role="list">
+          {items}
         </ol>
       ) : (
-        <ul key={index} role="list" className="list-none ps-0">
-          {block.items.map((item, itemIndex) => (
-            <li key={itemIndex} className="mt-0 py-2.5 not-first:rule-t">
-              {renderInline(item)}
-            </li>
-          ))}
+        <ul key={index} role="list">
+          {items}
         </ul>
+      );
+    }
+
+    case 'quote':
+      return (
+        <figure key={index} className="reading-quote">
+          <blockquote>
+            {block.paragraphs.map((paragraph, paragraphIndex) => (
+              <p key={paragraphIndex}>{renderInline(paragraph)}</p>
+            ))}
+          </blockquote>
+          {block.attribution && <figcaption>{block.attribution}</figcaption>}
+        </figure>
       );
 
     case 'code':
       return (
-        <pre key={index} tabIndex={0} dir="ltr" className="bg-fill p-5">
+        <pre key={index} tabIndex={0} dir="ltr">
           <code>{block.code}</code>
         </pre>
       );
   }
-}
-
-/** Runs of text at the reading measure, with quotations set between them. */
-function Flow({ blocks, lead = false, large = false }: { blocks: Block[]; lead?: boolean; large?: boolean }) {
-  const runs: (Extract<Block, { type: 'quote' }> | TextBlock[])[] = [];
-  for (const block of blocks) {
-    const last = runs[runs.length - 1];
-    if (block.type === 'quote') runs.push(block);
-    else if (Array.isArray(last)) last.push(block);
-    else runs.push([block]);
-  }
-
-  return (
-    <div className="space-y-12">
-      {runs.map((run, index) =>
-        Array.isArray(run) ? (
-          <Prose key={index}>
-            {run.map((block, blockIndex) => renderText(block, blockIndex, lead && blockIndex === 0 && block.type === 'paragraph'))}
-          </Prose>
-        ) : (
-          <QuoteBlock
-            key={index}
-            variant={large ? 'default' : 'simple'}
-            author={run.attribution}
-            quote={run.paragraphs.map((paragraph, paragraphIndex) => (
-              <p key={paragraphIndex}>{renderInline(paragraph)}</p>
-            ))}
-          />
-        ),
-      )}
-    </div>
-  );
 }
 
 export default function ArticleBody({
@@ -141,42 +118,27 @@ export default function ArticleBody({
   /** Language of the text, when it is not the page's. */
   lang?: string;
 }) {
-  const article = partsAt(2, blocks);
+  const { before, sections } = sectionsOf(blocks);
+  const view = sections.length >= LONG ? Math.ceil(sections.length / 2) : -1;
 
   return (
-    <div id={id} className="@container" {...(lang ? { lang, dir: 'ltr' } : {})}>
-      <Flow blocks={article.before} lead large />
-
-      {article.parts.map((section) => {
-        const { before, parts } = partsAt(3, section.blocks);
-        return (
-          <section key={section.heading.id} aria-labelledby={section.heading.id} className="pt-section">
-            <ChapterDivider id={section.heading.id} title={renderInline(section.heading.children)} size="lg" />
-
-            {before.length > 0 && (
-              <div className="mt-8 lg:mt-10">
-                <Flow blocks={before} large />
-              </div>
-            )}
-
-            {parts.length > 0 && (
-              <div className={before.length > 0 ? 'mt-10' : 'mt-8 lg:mt-10'}>
-                {parts.map((part) => (
-                  <div
-                    key={part.heading.id}
-                    className="rule-t grid gap-x-10 gap-y-3 pt-5 pb-7 @4xl:grid-cols-[minmax(0,5fr)_minmax(0,8fr)]"
-                  >
-                    <h3 id={part.heading.id} className="scroll-mt-10 type-h3">
-                      {renderInline(part.heading.children)}
-                    </h3>
-                    <Flow blocks={part.blocks} />
-                  </div>
-                ))}
-              </div>
-            )}
+    <div id={id} className="reading-text alux-prose" {...(lang ? { lang, dir: 'ltr' } : {})}>
+      {before.map(renderBlock)}
+      {sections.map((section, index) => (
+        <React.Fragment key={section.heading.id}>
+          {index === view && (
+            <Pane className="reading-view">
+              <CalmView />
+            </Pane>
+          )}
+          <section aria-labelledby={section.heading.id}>
+            <h2 id={section.heading.id} tabIndex={-1}>
+              {renderInline(section.heading.children)}
+            </h2>
+            {section.blocks.map(renderBlock)}
           </section>
-        );
-      })}
+        </React.Fragment>
+      ))}
     </div>
   );
 }

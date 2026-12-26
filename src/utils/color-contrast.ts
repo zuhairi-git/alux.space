@@ -133,15 +133,27 @@ export function backgroundBehind(el: Element | null): Rgba {
   return layers.reduceRight<Rgba>((below, layer) => over(layer, below), PAPER);
 }
 
-function fills(style: CSSStyleDeclaration) {
+/**
+ * The gradients an element paints, in two kinds: those that lie behind its
+ * text, and those that are only a line because one side of them is under 4px
+ * (the edge of a field, the line under a link).
+ */
+export function gradientLayers(style: CSSStyleDeclaration): { fills: string[]; lines: string[] } {
   const image = style.backgroundImage;
+  if (!image || image === 'none') return { fills: [], lines: [] };
+  const sizes = splitTopLevel(style.backgroundSize);
   // Radial layers are glows; they are reported separately, not averaged in.
-  const stops =
-    image && image !== 'none'
-      ? splitTopLevel(image)
-          .filter((layer) => /^(repeating-)?linear-gradient/.test(layer))
-          .flatMap(colorsIn)
-      : [];
+  const layers = splitTopLevel(image)
+    .map((layer, index) => ({ layer, isLine: /(?:^|\s)[0-3](?:\.\d+)?px/.test(sizes[index % sizes.length] ?? '') }))
+    .filter(({ layer }) => /^(repeating-)?linear-gradient/.test(layer));
+  return {
+    fills: layers.filter(({ isLine }) => !isLine).map(({ layer }) => layer),
+    lines: layers.filter(({ isLine }) => isLine).map(({ layer }) => layer),
+  };
+}
+
+function fills(style: CSSStyleDeclaration) {
+  const stops = gradientLayers(style).fills.flatMap(colorsIn);
   const flat = parseColor(style.backgroundColor);
   return { stops, flat: flat && flat.a > 0 ? flat : null };
 }

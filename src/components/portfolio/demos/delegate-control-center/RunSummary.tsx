@@ -35,13 +35,13 @@ export default function RunSummary({
       </h4>
       <dl>
         {figures.map(([key, label, value]) => (
-          <div key={key} data-figure={key} className="rule-t flex items-baseline justify-between gap-4 py-2">
-            <dt className="type-body">{label}</dt>
-            <dd className="type-lead font-semibold nums-tabular">{value}</dd>
+          <div key={key} data-figure={key} className="grid grid-cols-[2.5rem_minmax(0,1fr)] items-baseline gap-3 py-1">
+            <dt className="order-last type-body">{label}</dt>
+            <dd className="type-h3 nums-tabular">{value}</dd>
           </div>
         ))}
       </dl>
-      <div className="rule-t space-y-2 pt-3" data-digest>
+      <div className="space-y-1.5" data-digest>
         <h5 className="type-body-sm text-quiet">{copy.summary.digest}</h5>
         {isDone(state, 'digest') ? (
           <DigestText state={state} copy={copy} />

@@ -1,126 +1,114 @@
 'use client';
 
 import React, { useState } from 'react';
-import Link from 'next/link';
 import Button from '@/components/ui/Button';
+import Toggle from '@/components/ui/Toggle';
+import { setMotionPreference, useMotionLevel, type MotionLevel } from '@/design-system/space/motion';
 import CopyName from '../../shared/CopyName';
-import { Note, Part, Sample, Samples } from '../../shared/Samples';
+import { Shelf, Note, Part, Terms } from '../../shared/Samples';
 import Usage from '../../shared/Usage';
 
+const LEVELS: { level: MotionLevel; name: string; text: string }[] = [
+  { level: 'full', name: 'Full', text: 'Scenes follow the scroll, layer by layer. The view leans a little with the mouse, a lamp pulses and mist drifts.' },
+  { level: 'light', name: 'Light', text: 'The same walk with fewer layers. A slow device steps down to this level by itself.' },
+  { level: 'still', name: 'Still', text: 'Nothing moves. Every page is laid out again without the walk, with all its words and pictures in order.' },
+];
+
 const DURATIONS = [
-  ['--duration-fast', '150ms', 'A change of colour.'],
-  ['--duration-normal', '300ms', 'Something small that opens or closes.'],
-  ['--duration-slow', '500ms', 'Something that arrives on the page.'],
-  ['--duration-glacial', '1000ms', 'A picture that fades in. Rarely the right choice.'],
+  { token: '--duration-fast', use: 'A change of colour.' },
+  { token: '--duration-normal', use: 'Something small that opens or closes.' },
+  { token: '--duration-slow', use: 'Something that arrives.' },
+  { token: '--duration-glacial', use: 'A picture that fades in.' },
 ];
 
 const EASINGS = [
-  ['--ease-out', 'cubic-bezier(0.22, 1, 0.36, 1)', 'The highlighter, and everything that answers a pointer.'],
-  ['--ease-standard', 'cubic-bezier(0.4, 0, 0.2, 1)', 'Something that moves from one place to another.'],
-  ['--ease-gentle', 'cubic-bezier(0.16, 1, 0.3, 1)', 'Something large that comes to rest slowly.'],
+  { token: '--ease-out', use: 'Answers to a pointer: quick at first, then calm.' },
+  { token: '--ease-standard', use: 'From one place to another.' },
+  { token: '--ease-gentle', use: 'Something large that comes to rest.' },
 ];
 
-/** Runs a bar across the row with the duration or the easing of a token. */
-function Track({ duration, easing, there }: { duration: string; easing: string; there: boolean }) {
+/** A lantern on a wire. It goes to the other end with the duration and the easing of a token. */
+function Lantern({ token, use, there, easing }: { token: string; use: string; there: boolean; easing?: boolean }) {
   return (
-    <span aria-hidden="true" className="block h-5 w-full bg-fill">
+    <li>
       <span
-        className="block h-full bg-foreground transition-[inline-size] motion-reduce:transition-none"
+        className="guide-lantern"
+        data-there={there || undefined}
         style={{
-          inlineSize: there ? '100%' : '1.25rem',
-          transitionDuration: `var(${duration})`,
-          transitionTimingFunction: `var(${easing})`,
+          transitionDuration: `var(${easing ? '--duration-glacial' : token})`,
+          transitionTimingFunction: `var(${easing ? token : '--ease-standard'})`,
         }}
+        aria-hidden="true"
       />
-    </span>
-  );
-}
-
-function Tokens({ tokens, kind }: { tokens: string[][]; kind: 'duration' | 'easing' }) {
-  const [there, setThere] = useState(false);
-  return (
-    <>
-      <Button variant="secondary" size="sm" className="mb-6" onClick={() => setThere(!there)}>
-        Play
-      </Button>
-      <ul className="ruled-list">
-        {tokens.map(([token, value, use]) => (
-          <li key={token} className="grid items-center gap-x-8 gap-y-1 py-3 lg:grid-cols-[12rem_18rem_minmax(0,1fr)]">
-            <CopyName name={token} />
-            <span className="type-ui-data">{value}</span>
-            <span className="grid gap-2">
-              <Track
-                there={there}
-                duration={kind === 'duration' ? token : '--duration-glacial'}
-                easing={kind === 'easing' ? token : '--ease-out'}
-              />
-              <span className="type-ui-body">{use}</span>
-            </span>
-          </li>
-        ))}
-      </ul>
-    </>
+      <CopyName name={token} />
+      <span className="type-ui-body text-quiet">{use}</span>
+    </li>
   );
 }
 
 export default function MotionSection() {
-  const [marked, setMarked] = useState(false);
-  const [filled, setFilled] = useState(false);
+  const level = useMotionLevel();
+  const [there, setThere] = useState(false);
 
   return (
     <>
-      <Samples>
-        <Sample name="The sweep" note="250ms. The highlighter runs under a word that is pointed at, and stays under the current one.">
-          <button type="button" aria-pressed={marked} onClick={() => setMarked(!marked)} className="type-h2 cursor-pointer text-start">
-            <span className="mark-sweep">Press to mark</span>
-          </button>
-        </Sample>
-        <Sample name="The filled row" note="350ms. A row fills while it opens.">
-          <button
-            type="button"
-            aria-pressed={filled}
-            onClick={() => setFilled(!filled)}
-            className="mark-fill type-h2 rule-t rule-b block w-full cursor-pointer px-4 py-4 text-start"
-          >
-            Press to fill
-          </button>
-        </Sample>
-        <Sample name="On arrival" note="500ms, once. Only the first marked phrase of a page.">
-          <p className="type-body">
-            Shown under{' '}
-            <Link href="/design?s=highlighter" className="link">
-              Highlighter
-            </Link>
-            .
-          </p>
-        </Sample>
-      </Samples>
+      <div className="guide-levels">
+        <ol>
+          {LEVELS.map(({ level: id, name, text }) => (
+            <li key={id} data-now={id === level || undefined}>
+              <h2 className="type-h2">{name}</h2>
+              <p className="type-body mt-2">{text}</p>
+              {id === level && <p className="type-ui-label mt-3 text-[var(--primary)]">This is what you have now</p>}
+            </li>
+          ))}
+        </ol>
+        <Toggle label="Motion" checked={level !== 'still'} onChange={setMotionPreference} />
+      </div>
+      <Note className="mt-10">
+        <p>
+          The switch is in the header of every page. Without a choice the site follows the setting of your device. Your answer
+          is kept on this device and is there before the first paint.
+        </p>
+      </Note>
 
-      <Part title="Durations">
-        <Tokens tokens={DURATIONS} kind="duration" />
-      </Part>
-      <Part title="Easings">
-        <Tokens tokens={EASINGS} kind="easing" />
+      <Part title="Time">
+        <Shelf className="guide-wires">
+          <ul>
+            {DURATIONS.map((duration) => (
+              <Lantern key={duration.token} there={there} {...duration} />
+            ))}
+          </ul>
+          <ul>
+            {EASINGS.map((easing) => (
+              <Lantern key={easing.token} there={there} easing {...easing} />
+            ))}
+          </ul>
+          <Button variant="secondary" className="justify-self-start" onClick={() => setThere(!there)} disabled={level === 'still'}>
+            {there ? 'Send them back' : 'Send the lanterns'}
+          </Button>
+        </Shelf>
       </Part>
 
-      <Part title="What does not move">
-        <Note className="mb-10">
-          <p>
-            Nothing rises, scales or glows under the pointer, nothing pulses, and text does not fade in while the page is
-            scrolled.
-          </p>
-          <p>
-            A visitor who has asked their system for less motion gets none: the highlighter appears at once and rows open
-            at once. Every new transition needs <code>motion-reduce:transition-none</code>, or the same rule in CSS.
-          </p>
-        </Note>
+      <Part title="What moves">
+        <Terms
+          terms={[
+            { name: 'You do', text: 'Scrolling is the walk. It stays the browser’s own: the page only reads where you are and never takes the wheel from you.' },
+            { name: 'The door', text: 'It gives a little when you reach for it, and opens before you walk through.' },
+            { name: 'A line, under a word', text: 'It runs along the baseline when you point at a link, and stays under the page you are on.' },
+            { name: 'The opening of a page', text: 'It comes a little nearer while you scroll away from it.' },
+            { name: 'Air, water and light', text: 'Very slowly, by themselves, and only while you can see them.' },
+            { name: 'Never the words', text: 'Text does not fly in, fade in on scroll or wait for anything. It is there when the page is there.' },
+          ]}
+        />
         <Usage
-          title="In JavaScript"
-          code={`import { transition } from '@/design-system';
+          code={`/* Movement exists only where the visitor has it. Only transform and opacity. */
+html:is([data-motion='full'], [data-motion='light']) .lamp { animation: pulse 2.6s infinite alternate; }
 
-// framer-motion, only where CSS cannot do it. SmoothMotionProvider follows the
-// visitor's motion setting.
-<m.div animate={{ opacity: 1 }} transition={transition.enter} />`}
+// In React
+const level = useMotionLevel();                 // 'full', 'light' or 'still'
+useScrollProgress(ref, (progress) => {          // null at the still level
+  ref.current.style.transform = progress ? \`scale(\${1 + progress * 0.1})\` : '';
+});`}
         />
       </Part>
     </>

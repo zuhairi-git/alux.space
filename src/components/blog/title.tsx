@@ -17,7 +17,7 @@ export function Colon() {
   return <span className="sr-only">: </span>;
 }
 
-/** `text` with `phrase` under the highlighter, when the phrase is in it. */
+/** `text` with `phrase` in the accent, when the phrase is in it. */
 export function withMark(text: string, phrase?: string): React.ReactNode {
   const at = phrase ? text.indexOf(phrase) : -1;
   if (!phrase || at === -1) return text;
@@ -29,12 +29,3 @@ export function withMark(text: string, phrase?: string): React.ReactNode {
     </>
   );
 }
-
-/**
- * The type role of the name of an article at the top of a page. A long title
- * without a claim is a sentence: at full size it would fill the screen.
- */
-export function titleRole({ name, claim }: ReturnType<typeof splitTitle>): 'title' | 'display' {
-  return !claim && name.length > 32 ? 'display' : 'title';
-}
-export const ROLE_CLASS = { title: 'type-title', display: 'type-display' } as const;

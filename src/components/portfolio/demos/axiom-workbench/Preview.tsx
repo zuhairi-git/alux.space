@@ -50,7 +50,7 @@ export default function Preview({
       lang={language}
       dir={rtl ? 'rtl' : 'ltr'}
       style={outer}
-      className="h-full transition-none!"
+      className="in-view h-full transition-none!"
     >
       {vision && (
         <svg aria-hidden="true" focusable="false" className="absolute size-0">
@@ -65,7 +65,7 @@ export default function Preview({
         ref={stageRef}
         data-stage=""
         style={{ ...inner, ...fixes, filter: vision ? `url(#axiom-${vision})` : undefined } as React.CSSProperties}
-        className="h-full min-h-80 rule-t-strong rule-b bg-[var(--background)] px-1.5 py-10 flex items-center [justify-content:safe_center] overflow-x-auto transition-none! [&_*]:transition-none! [&_[data-inspected]]:outline-2 [&_[data-inspected]]:outline-dashed [&_[data-inspected]]:outline-offset-4 [&_[data-inspected]]:outline-[var(--foreground)]"
+        className="h-full min-h-80 bg-[var(--background)] px-4 py-10 flex @2xl/demo:px-8 items-center [justify-content:safe_center] overflow-x-auto transition-none! [&_*]:transition-none! [&_[data-inspected]]:outline-2 [&_[data-inspected]]:outline-dashed [&_[data-inspected]]:outline-offset-4 [&_[data-inspected]]:outline-[var(--primary)]"
       >
         {/* A new component starts from its own state, not from the one before. */}
         <Specimen key={component} component={component} copy={copy} onInspect={onInspect} />

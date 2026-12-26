@@ -30,13 +30,15 @@ interface Props {
   locale: Locale;
   stress: StressCopy;
   siteWorld: WorldId;
+  /** Another world, or another light, than the page around it. */
+  elsewhere: boolean;
 }
 
 /** One world, in depth: its faces, both scales, prose, stress tests, numerals. */
-export default function Detail({ world, appearance, locale, stress, siteWorld }: Props) {
+export default function Detail({ world, appearance, locale, stress, siteWorld, elsewhere }: Props) {
   const scope = { world, appearance, locale };
   return (
-    <WorldScope world={world} appearance={appearance} className="px-page -mx-page space-y-24 bg-background py-10 text-foreground">
+    <WorldScope world={world} appearance={appearance} className="guide-room space-y-24" data-elsewhere={elsewhere || undefined}>
       <section>
         <SectionTitle title={`The faces of ${WORLD_NAMES[world]}`}>
           Read from the browser, in the language chosen above. A component asks for a role (heading, text, kicker or
@@ -86,7 +88,7 @@ export default function Detail({ world, appearance, locale, stress, siteWorld }:
             ['Without', ''],
             ['With nums-tabular', 'nums-tabular'],
           ].map(([label, cls]) => (
-            <div key={label} className="rule-t-strong pt-3">
+            <div key={label}>
               <h3 className="type-h4 mb-3">{label}</h3>
               <div className={`type-h3 ${cls} text-end`}>
                 <div>1,111.11</div>
@@ -167,7 +169,7 @@ function FamilyCard({
   const fallback = info && info.intended && info.rendered !== info.intended.name;
 
   return (
-    <div ref={ref} className="rule-t-strong space-y-4 pt-3">
+    <div ref={ref} className="space-y-4">
       <div dir="ltr" lang="en">
         <h3 className="type-h4">{role}</h3>
         <p className="type-ui-body text-quiet">{use}</p>
@@ -310,7 +312,7 @@ function ProseSample({ world, appearance, locale, siteWorld }: ScopeProps & { si
   const inRange = measure ? measure.average >= 60 && measure.average <= 72 : null;
 
   return (
-    <div className="rule-t-strong space-y-8 pt-8">
+    <div className="space-y-8">
       <div ref={ref}>
         <LangScope world={world} appearance={appearance} locale={locale}>
           <Prose>
@@ -336,7 +338,7 @@ function ProseSample({ world, appearance, locale, siteWorld }: ScopeProps & { si
           </Prose>
         </LangScope>
       </div>
-      <p dir="ltr" lang="en" className="type-ui-body rule-t pt-3">
+      <p dir="ltr" lang="en" className="type-ui-body">
         {!measure ? (
           'Measuring…'
         ) : (

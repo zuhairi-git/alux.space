@@ -10,7 +10,8 @@ import CheckRow from './accessibility-audit/CheckRow';
 import { auditSample, CHECK_IDS, type Audit, type CheckId, type Finding } from './accessibility-audit/engine';
 import type { CheckState } from './accessibility-audit/Pin';
 import SampleCard, { INITIAL_SAMPLE, type Fixes } from './accessibility-audit/SampleCard';
-import { Cells } from './parts';
+import Bench from './Bench';
+import { Lamps } from './parts';
 import type { DemoProps } from './index';
 
 const setAll = (on: boolean) => Object.fromEntries(CHECK_IDS.map((id) => [id, on])) as Fixes;
@@ -127,68 +128,70 @@ export default function AccessibilityAudit({ locale }: DemoProps) {
   ) as Record<CheckId, CheckState>;
 
   return (
-    <div className="grid gap-x-14 gap-y-12 @4xl/demo:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-      <div className="@4xl/demo:sticky @4xl/demo:top-24 @4xl/demo:self-start">
-        <h4 id={titleId} className="type-h3">
-          {copy.sample.title}
-        </h4>
-        <p id={noteId} className="mt-1 type-body-sm text-quiet">
-          {copy.sample.note}
-        </p>
-        <div
-          ref={sampleRef}
-          role="group"
-          aria-labelledby={titleId}
-          aria-describedby={noteId}
-          data-audit-sample
-          className="mt-5 rule-t-strong rule-b-strong bg-background"
-        >
-          <SampleCard
-            copy={copy.sample}
-            fixes={fixes}
-            states={states}
-            sample={sample}
-            onSample={(change) => setSample((current) => ({ ...current, ...change }))}
-          />
-        </div>
-      </div>
-
-      <div className="min-w-0">
-        <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
-          <div>
-            <h4 className="type-h3">{copy.result.title}</h4>
-            <p data-audit-count className="mt-1 type-body-sm nums-tabular text-quiet">
-              {audit ? countOf(passed) : copy.result.pending}
-            </p>
-          </div>
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-            <Button onClick={fixAll}>{copy.result.fixAll}</Button>
-            <Button variant="tertiary" onClick={reset}>
-              {copy.result.reset}
-            </Button>
-          </div>
-        </div>
-        <Cells total={CHECK_IDS.length} filled={passed} className="mt-5" />
-
-        <ol className="mt-5 [&>li]:rule-b">
-          {CHECK_IDS.map((id, index) => (
-            <CheckRow
-              key={id}
-              id={id}
-              number={index + 1}
-              copy={copy}
-              finding={audit?.[id]}
-              measured={audit ? measuredText(id, audit[id]) : undefined}
-              fixed={fixes[id]}
-              onFix={(on) => fix(id, on)}
+    <Bench note={<p>{copy.result.limits}</p>}>
+      <div className="grid gap-x-16 gap-y-12 @4xl/demo:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+        <div className="@4xl/demo:sticky @4xl/demo:top-24 @4xl/demo:self-start">
+          <h4 id={titleId} className="type-h3">
+            {copy.sample.title}
+          </h4>
+          <p id={noteId} className="mt-1 type-body-sm text-quiet">
+            {copy.sample.note}
+          </p>
+          <div
+            ref={sampleRef}
+            role="group"
+            aria-labelledby={titleId}
+            aria-describedby={noteId}
+            data-audit-sample
+            className="in-view bg-background mt-6 -mx-2 px-4 py-3 sm:mx-0 sm:px-6 sm:py-5"
+          >
+            <SampleCard
+              copy={copy.sample}
+              fixes={fixes}
+              states={states}
+              sample={sample}
+              onSample={(change) => setSample((current) => ({ ...current, ...change }))}
             />
-          ))}
-        </ol>
+          </div>
+        </div>
 
-        <p className="pt-4 type-body-sm measure-reading text-quiet">{copy.result.limits}</p>
+        <div className="min-w-0">
+          <div className="flex flex-wrap items-start justify-between gap-x-8 gap-y-4">
+            <div>
+              <h4 className="type-h3">{copy.result.title}</h4>
+              <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2">
+                <Lamps total={CHECK_IDS.length} filled={passed} />
+                <p data-audit-count className="type-body-sm nums-tabular text-quiet">
+                  {audit ? countOf(passed) : copy.result.pending}
+                </p>
+              </div>
+            </div>
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+              <Button onClick={fixAll}>{copy.result.fixAll}</Button>
+              <Button variant="tertiary" onClick={reset}>
+                {copy.result.reset}
+              </Button>
+            </div>
+          </div>
+
+          <ol className="mt-9 space-y-9">
+            {CHECK_IDS.map((id, index) => (
+              <CheckRow
+                key={id}
+                id={id}
+                number={index + 1}
+                copy={copy}
+                finding={audit?.[id]}
+                measured={audit ? measuredText(id, audit[id]) : undefined}
+                fixed={fixes[id]}
+                onFix={(on) => fix(id, on)}
+              />
+            ))}
+          </ol>
+        </div>
       </div>
 
       <LiveRegion message={message} />
-    </div>
+    </Bench>
   );
 }

@@ -33,12 +33,12 @@ const written: Partial<Record<string, SiteMetadata>> = {
       'Ali Al-Zuhairi, Product Owner, Design Leader, Product Designer, AI UX, Design Systems, Enterprise SaaS, Accessibility, Helsinki, Finland',
   },
   fi: {
-    title: 'Ali Al-Zuhairi | Tuoteomistaja & Design-johtaja, Helsinki',
+    title: 'Ali Al-Zuhairi | Tuoteomistaja & muotoilujohtaja, Helsinki',
     name: 'Ali Al-Zuhairi',
     description:
-      'Tuoteomistaja ja design-johtaja, jolla on asiantuntemusta UX-suunnittelussa, ketterissä menetelmissä ja luovassa innovaatiossa. Toimii Helsingissä, Suomessa.',
+      'Tuoteomistaja ja muotoilujohtaja, jolla on asiantuntemusta UX-suunnittelussa, ketterissä menetelmissä ja luovassa innovaatiossa. Toimii Helsingissä, Suomessa.',
     keywords:
-      'Ali Al-Zuhairi, Tuoteomistaja, Design-johtaja, UX-suunnittelu, UI-suunnittelu, Agile, Scrum, Helsinki, Suomi, Digitaalinen innovaatio, Käyttäjäkokemus, Muotoilumenetelmät',
+      'Ali Al-Zuhairi, Tuoteomistaja, Muotoilujohtaja, UX-suunnittelu, UI-suunnittelu, Agile, Scrum, Helsinki, Suomi, Digitaalinen innovaatio, Käyttäjäkokemus, Muotoilumenetelmät',
   },
   ar: {
     title: 'علي الزهيري | مالك منتج وقائد تصميم، هلسنكي',

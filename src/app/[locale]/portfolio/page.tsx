@@ -1,9 +1,11 @@
 import React from 'react';
 import { Metadata } from 'next';
 import Navigation from '@/components/Navigation';
+import GalleryOpening from '@/components/portfolio/work-index/GalleryOpening';
 import WorkIndex from '@/components/portfolio/work-index/WorkIndex';
+import '@/components/portfolio/work-index/gallery.css';
 import { i18n, alternateLanguages } from '@/i18n';
-import { fitTitle } from '@/utils/title-size';
+import { longestWord } from '@/utils/title-size';
 import { getTranslation } from '@/utils/translations';
 import { publishedProjects } from '@/content/portfolio';
 
@@ -31,6 +33,7 @@ export async function generateMetadata({
   };
 }
 
+/** The gallery: a long wall in the house, a window at its end, and every work in its frame. */
 export default async function PortfolioPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const title = getTranslation(locale, 'portfolioPage.title');
@@ -38,18 +41,13 @@ export default async function PortfolioPage({ params }: { params: Promise<{ loca
   return (
     <div className="min-h-screen bg-background text-foreground">
       <Navigation />
-      <main id="main-content">
-        <header className="px-page pt-8 pb-12 lg:pt-12">
-          <div className="@container">
-            <h1 className="type-display -ms-[0.04em]" style={fitTitle(title, 'display')}>
-              {title}
-            </h1>
-          </div>
-          <p className="mt-6 measure-lead type-lead">
-            {getTranslation(locale, 'portfolioPage.description', { count: publishedProjects.length })}
-          </p>
+      <main id="main-content" className="gallery-page" data-under-header="">
+        <header className="gallery-head">
+          <h1 style={{ '--longest': longestWord(title).toFixed(2) } as React.CSSProperties}>{title}</h1>
+          <p>{getTranslation(locale, 'portfolioPage.description', { count: publishedProjects.length })}</p>
         </header>
-        <WorkIndex locale={locale} syncAddress />
+        <GalleryOpening />
+        <WorkIndex locale={locale} />
       </main>
     </div>
   );

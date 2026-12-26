@@ -21,9 +21,9 @@ const LINKS = [
   { href: '/design', textKey: 'nav.designSystem' },
 ];
 
-/** Full-screen tools: the design system, the device studio and the admin portal. */
+/** Full-screen tools: the device studio and the admin portal. */
 const isTool = (pathname: string | null) =>
-  Boolean(pathname && (/^\/(design|mobile)(\/|$)/.test(pathname) || pathname.includes('/portfolio/workflow/admin')));
+  Boolean(pathname && (/^\/mobile(\/|$)/.test(pathname) || pathname.includes('/portfolio/workflow/admin')));
 
 /**
  * The closing shot at the end of every page: one last wide view of the world

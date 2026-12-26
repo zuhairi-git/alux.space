@@ -1,42 +1,53 @@
 import React from 'react';
 
-/** Examples as ruled rows. */
-export function Samples({ children }: { children: React.ReactNode }) {
-  return <ul className="ruled-list">{children}</ul>;
+/** Something shown in the light: a wall behind it and a board under it. */
+export function Shelf({ children, className = '' }: { children: React.ReactNode; className?: string }) {
+  return <div className={`guide-shelf ${className}`}>{children}</div>;
 }
 
-/** One example: its name and when to use it, then the thing itself. */
-export function Sample({
-  name,
-  note,
-  children,
-}: {
-  name: React.ReactNode;
-  note?: React.ReactNode;
-  children: React.ReactNode;
-}) {
+/** Examples of one thing. The first stands on the bench, the others follow beside their names. */
+export function Samples({ children }: { children: React.ReactNode }) {
+  return <ul className="guide-samples">{children}</ul>;
+}
+
+/** One example: its name and when to use it, and the thing itself. */
+export function Sample({ name, note, children }: { name: React.ReactNode; note?: React.ReactNode; children: React.ReactNode }) {
   return (
-    <li className="grid gap-x-10 gap-y-5 pt-5 pb-9 xl:grid-cols-[17rem_minmax(0,1fr)]">
-      <div>
+    <li>
+      <div className="guide-samples__words">
         <h2 className="type-h4">{name}</h2>
-        {note && <p className="type-ui-body mt-1 measure-lead text-quiet">{note}</p>}
+        {note && <p className="type-ui-body mt-1 text-quiet">{note}</p>}
       </div>
-      <div className="min-w-0">{children}</div>
+      <div className="guide-samples__thing">{children}</div>
     </li>
   );
 }
 
 /** The heading of a part that follows the first one on a page. */
-export function Part({ title, children }: { title: string; children: React.ReactNode }) {
+export function Part({ title, id, children }: { title: string; id?: string; children: React.ReactNode }) {
   return (
-    <section className="pt-section">
-      <h2 className="type-h2 mb-6">{title}</h2>
+    <section id={id} className="guide-part">
+      <h2 className="type-h1">{title}</h2>
       {children}
     </section>
   );
 }
 
+/** Rules, facts or names with their explanation: words on the wall, no lines between them. */
+export function Terms({ terms }: { terms: readonly { name: React.ReactNode; text: React.ReactNode }[] }) {
+  return (
+    <dl className="guide-terms">
+      {terms.map(({ name, text }, index) => (
+        <div key={index}>
+          <dt className="type-h4">{name}</dt>
+          <dd className="type-body">{text}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
 /** A short text on a page, at reading size. */
 export function Note({ children, className = '' }: { children: React.ReactNode; className?: string }) {
-  return <div className={`type-reading measure-reading space-y-3 ${className}`}>{children}</div>;
+  return <div className={`type-reading measure-reading space-y-4 ${className}`}>{children}</div>;
 }

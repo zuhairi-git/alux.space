@@ -8,7 +8,7 @@ export default function LogoSection() {
   return (
     <>
       <Samples>
-        <Sample name="The mark" note="Four pieces in one colour: the colour of the text around it. Never yellow, never in a box.">
+        <Sample name="The emblem" note="Four pieces in one colour: the colour of the text around it. Never in the accent, never in a box.">
           <div className="flex items-end gap-10">
             <AluxMark animated={false} sheen={false} className="size-6 fill-current" />
             <AluxMark animated={false} sheen={false} className="size-12 fill-current" />
@@ -18,7 +18,7 @@ export default function LogoSection() {
         <Sample name="The name" note="In its own letters, which are part of the logo and not a typeface.">
           <AluxWordmark animated={false} className="h-10 fill-current" />
         </Sample>
-        <Sample name="While something loads" note="The mark is the only loading sign of the site. With less motion it stands still.">
+        <Sample name="While something loads" note="The emblem is the only loading sign of the site. Without motion it stands still.">
           <BrandLoader size="md" />
         </Sample>
       </Samples>

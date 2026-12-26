@@ -17,7 +17,7 @@ export default function SelectSection() {
   return (
     <>
       <Samples>
-        <Sample name="With a label" note="The menu opens under the field. The chosen option is highlighted.">
+        <Sample name="With a label" note="The menu opens under the field. The chosen option has the accent.">
           <Select className="max-w-md" label="Subject" placeholder="Choose a subject" options={OPTIONS} value={selected} onChange={setSelected} />
         </Sample>
         <Sample name="With an error">

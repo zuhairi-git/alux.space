@@ -27,7 +27,7 @@ export function stepNumber(state: RunState, step: StepId): { n: number; total: n
   return { n: plan.indexOf(step) + 1, total: plan.length };
 }
 
-/** Where the run stands, in words. Highlighted while it waits for the visitor. */
+/** Where the run stands, in words. In the accent while it waits for the visitor. */
 export function StatusTag({
   tone = 'quiet',
   children,

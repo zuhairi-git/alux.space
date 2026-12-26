@@ -12,7 +12,7 @@ interface DayChartProps {
   /** The chart in words, for people who cannot see it. */
   description: string;
   axisLabel: string;
-  /** Days marked with a square and named beside it. */
+  /** Days marked with a point and named beside it. */
   points?: { day: number; label: string }[];
   /** A day set apart with an upright line and named beside it. */
   event?: { day: number; label: string } | null;
@@ -25,8 +25,10 @@ const X_TICKS = [0, 7, 14, 21, 30];
 const at = (day: number) => `${(day / DAYS) * 100}%`;
 
 /**
- * A line over 30 days, with the day being read under the highlighter. The SVG stretches to the space it gets, so
- * it holds only the lines; squares and text are HTML on top and keep their size.
+ * A line over 30 days. The day being read is the one thing in the accent: an
+ * upright hairline, its bead on the line, and the value above it. The SVG
+ * stretches to the space it gets, so it holds only the lines; points and text
+ * are HTML on top and keep their size.
  * Time runs left to right in every language, so the plot is always `ltr` and a
  * label in another direction is isolated in a <bdi>.
  */
@@ -65,7 +67,7 @@ export default function DayChart({
           {/* The day being read, in its own row so it never covers the line. */}
           <div className="relative h-8">
             <span
-              className={`absolute bottom-0 whitespace-nowrap bg-mark px-1.5 py-0.5 type-body-sm font-semibold nums-tabular text-mark-ink ${shift(day)}`}
+              className={`absolute bottom-1 whitespace-nowrap type-body-sm font-semibold nums-tabular text-[var(--primary)] ${shift(day)}`}
               style={{ insetInlineStart: at(day) }}
             >
               <bdi>{dayLabel}</bdi>
@@ -74,7 +76,7 @@ export default function DayChart({
 
           <div
             data-plot
-            className="relative h-56 cursor-crosshair touch-pan-y"
+            className="relative h-60 cursor-crosshair touch-pan-y"
             onPointerDown={readDay}
             onPointerMove={readDay}
           >
@@ -84,27 +86,10 @@ export default function DayChart({
               className="absolute inset-0 size-full overflow-visible"
               fill="none"
             >
-              <path d={`${line}L100 100L0 100Z`} fill="var(--fill)" />
-              <line
-                x1={(day / DAYS) * 100}
-                x2={(day / DAYS) * 100}
-                y1="0"
-                y2="100"
-                stroke="var(--mark)"
-                strokeWidth="10"
-                vectorEffect="non-scaling-stroke"
-              />
-              <line x1="0" x2="100" y1="0" y2="0" stroke="var(--border-strong)" vectorEffect="non-scaling-stroke" />
-              <line x1="0" x2="100" y1="50" y2="50" stroke="var(--border-strong)" vectorEffect="non-scaling-stroke" />
-              <line
-                x1="0"
-                x2="100"
-                y1="100"
-                y2="100"
-                stroke="var(--border-strong)"
-                strokeWidth="3"
-                vectorEffect="non-scaling-stroke"
-              />
+              {[0, 25, 50, 75].map((y) => (
+                <line key={y} x1="0" x2="100" y1={y} y2={y} stroke="var(--border-subtle)" vectorEffect="non-scaling-stroke" />
+              ))}
+              <line x1="0" x2="100" y1="100" y2="100" stroke="var(--border-control)" vectorEffect="non-scaling-stroke" />
               {event && (
                 <line
                   x1={(event.day / DAYS) * 100}
@@ -112,15 +97,25 @@ export default function DayChart({
                   y1="0"
                   y2="100"
                   stroke="var(--foreground)"
-                  strokeWidth="2"
+                  strokeWidth="1.5"
+                  strokeDasharray="2 5"
                   vectorEffect="non-scaling-stroke"
                 />
               )}
+              <line
+                x1={(day / DAYS) * 100}
+                x2={(day / DAYS) * 100}
+                y1="0"
+                y2="100"
+                stroke="var(--primary)"
+                strokeWidth="1.5"
+                vectorEffect="non-scaling-stroke"
+              />
               <path
                 d={line}
                 data-line
                 stroke="var(--foreground)"
-                strokeWidth="3"
+                strokeWidth="2.25"
                 strokeLinejoin="round"
                 vectorEffect="non-scaling-stroke"
               />
@@ -129,7 +124,7 @@ export default function DayChart({
             {[max, max / 2, 0].map((value) => (
               <span
                 key={value}
-                className="absolute end-full pe-2 -translate-y-1/2 type-micro nums-tabular text-quiet"
+                className="absolute end-full pe-3 -translate-y-1/2 type-micro nums-tabular text-quiet"
                 style={{ top: top(value) }}
               >
                 {formatTick(value)}
@@ -138,7 +133,7 @@ export default function DayChart({
 
             {event && (
               <span
-                className={`absolute top-1.5 whitespace-nowrap bg-background px-1.5 type-body-sm font-semibold ${
+                className={`absolute top-2 whitespace-nowrap px-1.5 type-body-sm ${
                   event.day > DAYS / 2 ? '-translate-x-full -ms-1.5' : 'ms-1.5'
                 }`}
                 style={{ insetInlineStart: at(event.day) }}
@@ -150,22 +145,25 @@ export default function DayChart({
             {points.map((point) => (
               <React.Fragment key={point.day}>
                 <span
-                  className="absolute size-2.5 -translate-x-1/2 -translate-y-1/2 bg-foreground"
+                  className="absolute size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-foreground"
                   style={{ insetInlineStart: at(point.day), top: top(values[point.day]) }}
                 />
-                <span
-                  className={`absolute whitespace-nowrap bg-background px-1 type-micro nums-tabular ${
-                    point.day < 5 ? 'ms-3 -translate-y-1/2' : `-mt-3 -translate-y-full ${shift(point.day)}`
-                  }`}
-                  style={{ insetInlineStart: at(point.day), top: top(values[point.day]) }}
-                >
-                  {point.label}
-                </span>
+                {/* The value of the day being read is above the plot already. */}
+                {point.day !== day && (
+                  <span
+                    className={`absolute whitespace-nowrap px-1 type-micro nums-tabular ${
+                      point.day < 5 ? 'ms-3 -translate-y-1/2' : `-mt-3 -translate-y-full ${shift(point.day)}`
+                    }`}
+                    style={{ insetInlineStart: at(point.day), top: top(values[point.day]) }}
+                  >
+                    {point.label}
+                  </span>
+                )}
               </React.Fragment>
             ))}
 
             <span
-              className="absolute size-3.5 -translate-x-1/2 -translate-y-1/2 border-[3px] border-[var(--foreground)] bg-mark"
+              className="absolute size-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-[var(--background)] bg-[var(--primary)]"
               style={{ insetInlineStart: at(day), top: top(values[day]) }}
             />
           </div>

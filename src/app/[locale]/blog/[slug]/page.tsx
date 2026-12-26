@@ -1,6 +1,7 @@
+import path from 'path';
 import React from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
+import sharp from 'sharp';
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Navigation from '@/components/Navigation';
@@ -10,9 +11,10 @@ import ArticleOutline from '@/components/blog/ArticleOutline';
 import ArticleRow from '@/components/blog/ArticleRow';
 import ArticleShare from '@/components/blog/ArticleShare';
 import BlogTableOfContents from '@/components/blog/BlogTableOfContents';
+import Hung from '@/components/blog/Hung';
+import NarrationButton from '@/components/blog/NarrationButton';
 import { ReadingProgress } from '@/components/blog/ReadingProgress';
-import { Colon, ROLE_CLASS, splitTitle, titleRole } from '@/components/blog/title';
-import { fitTitle } from '@/utils/title-size';
+import ArrowLink from '@/components/ui/ArrowLink';
 import { i18n, alternateLanguages, getLocaleConfig, localizePath } from '@/i18n';
 import { getTranslation } from '@/utils/translations';
 import {
@@ -25,6 +27,7 @@ import {
   relatedPosts,
 } from '@/content/blog';
 import { readPostBlocks } from '@/content/blog/body';
+import { topicLabel } from '@/content/blog/topics';
 import { outlineOf, wordCount } from '@/content/blog/markdown';
 import { getAudioBySlug } from '@/content/audio';
 import { getProject, projectPath } from '@/content/portfolio';
@@ -32,6 +35,12 @@ import { localize, type Post, type Project } from '@/content/schema';
 import { structuredDataGenerator } from '../../../../../seo/structured-data';
 
 const ARTICLE_ID = 'article-body';
+
+/** Width through height of the picture of a post. Its window takes this shape when it has to. */
+async function pictureShape(post: Post): Promise<number> {
+  const { width = 3, height = 2 } = await sharp(path.join(process.cwd(), 'public', post.image)).metadata();
+  return width / height;
+}
 
 export function generateStaticParams() {
   const staticParams = [];
@@ -129,50 +138,62 @@ export default async function BlogPost({
   });
 
   const postLink = (target: Post) => localizePath(`/blog/${target.slug}`, locale);
-  // The older article is where a reader of the archive goes next; the oldest one leads back up.
-  const next = older ?? newer;
-  const other = older ? newer : null;
-  const nextTitle = next && splitTitle(postCopy(next, locale).title);
-  const nextRole = nextTitle ? titleRole(nextTitle) : 'title';
+  /** The language of an article that has no translation here. */
+  const ownLanguage = (target: Post) => (isPostTranslated(target, locale) ? {} : { lang: 'en', dir: 'ltr' as const });
 
   return (
-    <main id="main-content" className="min-h-screen bg-background text-foreground">
+    <main id="main-content" className="read-room">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema).replace(/</g, '\\u003c') }}
       />
       <Navigation />
-      <ReadingProgress />
+      <ReadingProgress articleId={ARTICLE_ID} />
 
-      <article aria-labelledby="blog-title" className="pt-2">
-        <BlogPostHeader post={post} narration={narration} />
+      <article aria-labelledby="blog-title">
+        <BlogPostHeader post={post} shape={await pictureShape(post)} />
 
-        <div className="px-page pt-10 lg:pt-14 grid gap-x-12 lg:grid-cols-[13rem_minmax(0,1fr)] xl:gap-x-16">
-          <div className="max-lg:hidden">
-            <BlogTableOfContents
-              sections={sections}
-              articleId={ARTICLE_ID}
-              readingMinutes={post.readingMinutes}
-            />
+        <div className="reading-grid">
+          <div className="reading-side">
+            <BlogTableOfContents sections={sections} articleId={ARTICLE_ID} readingMinutes={post.readingMinutes} />
           </div>
 
-          <div className="min-w-0">
-            {/* Below the wide breakpoint the outline is one closed row above the text. */}
-            <ArticleOutline sections={sections} label={t('blog.onThisPage')} className="lg:hidden mb-9" />
+          <div className="reading-column">
+            <p role="doc-subtitle" className="reading-lead" {...ownLanguage(post)}>
+              {copy.description}
+            </p>
+            <ul aria-label={t('blog.aria.tags')} className="reading-topics">
+              {post.tags.slice(0, 5).map((tag) => (
+                <li key={tag}>{topicLabel(tag, locale)}</li>
+              ))}
+            </ul>
+            {narration && (
+              <div className="reading-listen">
+                <NarrationButton
+                  track={{
+                    id: post.slug,
+                    title: copy.title,
+                    subtitle: `${post.author} · ${t('blog.audioVersion')}`,
+                    src: narration.filePath,
+                    slug: narration.slug,
+                    durationLabel: narration.duration,
+                  }}
+                  playLabel={t('blog.listenNarration')}
+                  pauseLabel={t('blog.pauseNarration')}
+                />
+              </div>
+            )}
+            <ArticleOutline sections={sections} label={t('blog.onThisPage')} />
 
             <ArticleBody blocks={blocks} id={ARTICLE_ID} lang={isUsingFallback ? i18n.defaultLocale : undefined} />
 
-            <footer className="rule-t-strong mt-[var(--section-gap)] pt-6">
-              <div className="flex gap-5 sm:gap-7">
-                <div className="relative aspect-square w-24 shrink-0 bg-fill sm:w-32">
-                  <Image src="/images/me/ali-160.webp" alt={post.author} fill sizes="128px" className="object-cover" />
-                </div>
-                <div className="space-y-1.5">
-                  <p className="type-h3">{post.author}</p>
-                  <p className="type-body-sm measure-reading">{t('blog.authorBio')}</p>
-                </div>
+            <footer className="reading-by">
+              <Hung src="/images/me/ali-160.webp" alt={post.author} ratio="1" sizes="192px" />
+              <div>
+                <p className="type-h3">{post.author}</p>
+                <p className="type-body-sm">{t('blog.authorBio')}</p>
               </div>
-              <div className="rule-t mt-6 py-2">
+              <div className="reading-share">
                 <ArticleShare shareUrl={shareUrl} title={copy.title} />
               </div>
             </footer>
@@ -180,38 +201,17 @@ export default async function BlogPost({
         </div>
       </article>
 
-      {related.length > 0 && (
-        <section aria-labelledby="related-articles" className="pt-section">
-          <h2 id="related-articles" className="px-page pb-5 type-h2">
-            {t('blog.relatedArticles')}
-          </h2>
-          <ul className="ruled-list rule-b">
-            {related.map((candidate) => (
-              <li key={candidate.slug}>
-                <ArticleRow post={candidate} as="h3" />
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
-
       {relatedProjects.length > 0 && (
-        <section aria-labelledby="related-cases" className="pt-section">
-          <h2 id="related-cases" className="px-page pb-5 type-h2">
+        <section aria-labelledby="related-cases" className="reading-more">
+          <h2 id="related-cases" className="type-h3">
             {t('blog.relatedCases')}
           </h2>
-          <ul className="ruled-list rule-b">
+          <ul className="reading-cases">
             {relatedProjects.map((project) => (
               <li key={project.slug}>
-                <Link
-                  href={localizePath(projectPath(project), locale)}
-                  className="group px-page grid items-center gap-x-6 gap-y-1 py-4 focus-visible:-outline-offset-3! lg:grid-cols-[minmax(0,44fr)_minmax(0,33fr)_minmax(0,23fr)]"
-                >
-                  <span className="type-h2">
-                    <span className="mark-sweep">{localize(project.title, locale)}</span>
-                  </span>
-                  <span className="type-body-sm lg:type-body">{localize(project.summary, locale)}</span>
-                  <span className="type-body-sm">{t(`portfolioPage.tiers.${project.tier}.badge`)}</span>
+                <Link href={localizePath(projectPath(project), locale)}>
+                  <span className="type-h2">{localize(project.title, locale)}</span>
+                  <span className="type-body">{localize(project.summary, locale)}</span>
                 </Link>
               </li>
             ))}
@@ -219,42 +219,39 @@ export default async function BlogPost({
         </section>
       )}
 
-      {next && nextTitle && (
-        <nav aria-label={t('blog.aria.postNavigation')} className="pt-section">
-          {other && (
-            <Link
-              href={postLink(other)}
-              rel="next"
-              className="group rule-t px-page grid items-baseline gap-x-6 gap-y-1 py-4 focus-visible:-outline-offset-3! lg:grid-cols-[minmax(0,23fr)_minmax(0,77fr)]"
-            >
-              <span className="type-body-sm">{t('blog.newer')}</span>
-              <span className="type-h3">
-                <span className="mark-sweep">{postCopy(other, locale).title}</span>
-              </span>
-            </Link>
+      {related.length > 0 && (
+        <section aria-labelledby="related-articles" className="reading-more">
+          <h2 id="related-articles" className="type-h3">
+            {t('blog.relatedArticles')}
+          </h2>
+          <ul className="reading-pair">
+            {related.map((candidate) => (
+              <li key={candidate.slug}>
+                <ArticleRow post={candidate} as="h3" large />
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {(newer || older) && (
+        <nav aria-label={t('blog.aria.postNavigation')} className="reading-onward">
+          {newer && (
+            <div>
+              <p className="type-body-sm">{t('blog.newer')}</p>
+              <ArrowLink back href={postLink(newer)} rel="next" className="type-lead">
+                <bdi {...ownLanguage(newer)}>{postCopy(newer, locale).title}</bdi>
+              </ArrowLink>
+            </div>
           )}
-          {/* The same band closes a case study (portfolio/NextCase). Focus is drawn inside it, in ink. */}
-          <Link
-            href={postLink(next)}
-            rel={older ? 'prev' : 'next'}
-            className="group rule-t-strong block bg-[var(--mark)] px-page pt-5 pb-10 text-[var(--mark-ink)] [--focus-ring:var(--mark-ink)] focus-visible:-outline-offset-8! lg:pb-14"
-          >
-            <span className="block type-lead">{t(older ? 'blog.older' : 'blog.newer')}</span>
-            <span className="@container block">
-              <span
-                className={`block ${ROLE_CLASS[nextRole]} underline decoration-[0.045em] underline-offset-[0.1em] group-hover:decoration-[0.09em]`}
-                style={fitTitle(nextTitle.name, nextRole)}
-              >
-                {nextTitle.name}
-              </span>
-            </span>
-            {nextTitle.claim && (
-              <>
-                <Colon />
-                <span className="mt-6 block type-h2 font-normal">{nextTitle.claim}</span>
-              </>
-            )}
-          </Link>
+          {older && (
+            <div>
+              <p className="type-body-sm">{t('blog.older')}</p>
+              <ArrowLink href={postLink(older)} rel="prev" className="type-lead">
+                <bdi {...ownLanguage(older)}>{postCopy(older, locale).title}</bdi>
+              </ArrowLink>
+            </div>
+          )}
         </nav>
       )}
     </main>

@@ -1,14 +1,19 @@
 import React from 'react';
 import Heading from '@/components/ui/Heading';
+import { distanceTo, shapeOf } from '../sections';
+import WayOut from './WayOut';
 
-/** The top of every design page: its name, large, and one line on what it covers. */
-export default function PageTitle({ title, summary }: { title: string; summary: React.ReactNode }) {
+/** The top of a page: its name and one line on what it covers, beside an opening in the wall. Every page stands a step further along the way. */
+export default function PageTitle({ id, title, summary }: { id: string; title: string; summary: React.ReactNode }) {
   return (
-    <header className="mb-10 lg:mb-14">
-      <Heading level={1} size="display" className="wrap-anywhere">
-        {title}
-      </Heading>
-      <p className="type-lead measure-lead mt-5">{summary}</p>
+    <header className="guide-title">
+      <div>
+        <Heading level={1} size="display" className="text-balance">
+          {title}
+        </Heading>
+        <p className="type-lead measure-lead mt-5 text-pretty">{summary}</p>
+      </div>
+      <WayOut shape={shapeOf(id)} along={distanceTo(id)} />
     </header>
   );
 }

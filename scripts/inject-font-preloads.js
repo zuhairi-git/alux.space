@@ -10,8 +10,8 @@
  * links already, and this script leaves those pages alone.
  *
  * What it preloads: the files next/font marked for preloading, which it names
- * `*.p.woff2`. That is IBM Plex Sans; mono, Arabic and the world faces are set
- * to `preload: false` in src/app/layout.tsx and are not touched.
+ * `*.p.woff2`. Those are Hedvig Letters Serif and Schibsted Grotesk; every other
+ * face is set to `preload: false` in src/app/layout.tsx and is not touched.
  *
  * Runs after `next build`, from scripts/run-build.js.
  */

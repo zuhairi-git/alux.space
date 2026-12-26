@@ -1,0 +1,700 @@
+/* ============================================================
+   THE GALLERY: all the works on the long wall of the house
+   ============================================================
+   A title, one opening with the world outside, and then the works
+   in their frames, a large one beside a small one, some closer to
+   you than others. The light comes from the opening at the end of
+   the first line, so every shadow falls down and away from it.
+
+   .gallery-*     the page: title, opening, light, the tools
+   .stretch       a stretch of wall on 12 columns (hang.ts), on a
+                  phone 6
+   .work          one work: .work-piece in .work-frame, .work-text
+   .work-list     the same works as a list of names
+   ============================================================ */
+
+.gallery-page {
+  /* Which way things turn, and the way shadows fall. */
+  --along: 1;
+  /* Between two boards of the wall. Every world builds its walls in its own way. */
+  --seam: max(4.8vw, 3.75rem);
+  --opening: min(27vw, 27rem, 58svh);
+  --rail: clamp(5px, 0.5vw, 8px);
+  --wood: color-mix(in srgb, var(--sc-structure) 82%, var(--sc-accent));
+  --paper: color-mix(in srgb, var(--sc-wall-lit) 82%, var(--sc-panel-rim));
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+  padding-block-end: var(--section-gap);
+}
+html[dir='rtl'] .gallery-page {
+  --along: -1;
+}
+html[data-world='nebula'] .gallery-page {
+  --seam: 200vw;
+}
+html[data-world='multiverse'] .gallery-page {
+  --seam: max(16vw, 11rem);
+}
+html[data-world='hextech'] .gallery-page {
+  --seam: max(9.6vw, 7rem);
+}
+html[data-world='trisolaris'] .gallery-page {
+  --seam: max(24vw, 16rem);
+}
+/* The seams run all the way down. Where a lamp shines or words stand they are hardly there. */
+.gallery-page::before {
+  content: '';
+  position: absolute;
+  z-index: -3;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--sc-shadow) 30%, transparent) 0 1px,
+    color-mix(in srgb, var(--sc-wall-lit) 80%, transparent) 1px 2.5px,
+    transparent 2.5px var(--seam)
+  );
+  opacity: 0.42;
+  mask-image: linear-gradient(black calc(100% - 24rem), transparent);
+}
+/* Not behind a list: together with its lines they would make a grid. */
+.gallery-page:has(.work-list)::before {
+  mask-image: linear-gradient(black 26rem, transparent 42rem);
+}
+
+/* ── The first view ───────────────────────────────────────── */
+.gallery-head {
+  inline-size: var(--ds-page);
+  margin-inline: auto;
+  padding-block-start: calc(var(--header-height) + clamp(3rem, 15svh, 9rem));
+}
+.gallery-head > h1 {
+  /* Never wider than what the opening leaves. */
+  --most: calc((100vw - 2 * var(--page-gutter) - var(--opening) - 5vw) / var(--longest));
+  max-inline-size: calc(100% - var(--opening) - 4vw);
+  font: var(--type-title-weight) min(calc(var(--ds-u) * 11.4), 8.6vw, var(--most)) / var(--type-title-line) var(--font-heading);
+  letter-spacing: var(--type-title-track);
+  margin-inline-start: -0.04em;
+  :is(:lang(ar), :lang(fa)) & {
+    font-size: min(calc(var(--ds-u) * 13), 10vw, var(--most));
+  }
+}
+.gallery-head > p {
+  max-inline-size: min(30em, 100% - var(--opening) - 5vw);
+  margin-block-start: calc(var(--ds-u) * 1.6);
+  font: var(--type-lead-weight) var(--type-lead-size) / var(--type-lead-line) var(--font-body);
+  letter-spacing: var(--type-lead-track);
+  text-wrap: pretty;
+}
+
+.gallery-opening {
+  position: absolute;
+  z-index: -1;
+  inset-block-start: calc(var(--header-height) + clamp(1rem, 4svh, 3rem));
+  inset-inline-end: calc(var(--page-gutter) + 2vw);
+  inline-size: var(--opening);
+  aspect-ratio: 5 / 6.6;
+}
+.gallery-opening > .opening {
+  position: absolute;
+  inset: 0;
+  --depth: clamp(7px, 0.8vw, 12px);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--sc-shadow) 18%, transparent),
+    0 0 0 1px color-mix(in srgb, var(--sc-wall-shade) 70%, transparent);
+}
+.gallery-opening .opening-view {
+  transform-origin: 62% 58%;
+}
+/* The air around it is brighter, and its light lies aslant on the wall. */
+.gallery-opening::before,
+.gallery-light {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  background: color-mix(in srgb, var(--sc-glow) 62%, var(--sc-sky-4));
+}
+.gallery-opening::before {
+  inset: -34% -70%;
+  opacity: 0.62;
+  mask-image: radial-gradient(closest-side, black 20%, rgb(0 0 0 / 0.5) 46%, rgb(0 0 0 / 0.16) 72%, transparent);
+}
+.gallery-light {
+  inset: 58% auto auto 50%;
+  inline-size: 118%;
+  block-size: 172%;
+  translate: calc(-50% + var(--along) * -74%) 0;
+  transform: skew(calc(var(--along) * -34deg), 0deg);
+  filter: blur(14px);
+  opacity: 0.5;
+  mask-image: linear-gradient(transparent, black 26%, rgb(0 0 0 / 0.6) 62%, transparent);
+}
+html:is([data-appearance='dark'], [data-world='nebula']) :is(.gallery-opening::before, .gallery-light) {
+  opacity: 0.13;
+}
+
+/* ── The tools ────────────────────────────────────────────── */
+.gallery-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 1rem clamp(2rem, 4vw, 4rem);
+  inline-size: var(--ds-page);
+  margin-inline: auto;
+  padding-block-start: calc(var(--ds-u) * 2.6);
+  max-inline-size: 88rem;
+}
+.gallery-filters {
+  flex: 1 0 100%;
+}
+.gallery-find {
+  flex: 0 1 21rem;
+}
+.gallery-find input {
+  text-overflow: ellipsis;
+}
+.gallery-find ::-webkit-search-cancel-button {
+  filter: grayscale(1) brightness(0.2);
+}
+[data-appearance='dark'] .gallery-find ::-webkit-search-cancel-button {
+  filter: grayscale(1) brightness(2);
+}
+.gallery-empty {
+  inline-size: var(--ds-page);
+  margin-inline: auto;
+  padding-block: var(--section-gap);
+}
+/* They need the script; the works do not. */
+@media (scripting: none) {
+  .gallery-tools {
+    display: none;
+  }
+}
+/* A label that opens keeps its place itself (Gallery.tsx). */
+@media (scripting: enabled) {
+  .gallery {
+    overflow-anchor: none;
+  }
+}
+
+/* ── The wall ─────────────────────────────────────────────── */
+.stretch {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(1rem, 2.3vw, 2.25rem);
+  row-gap: clamp(5rem, 10vw, 9.5rem);
+  inline-size: var(--ds-page);
+  margin-inline: auto;
+  padding-block-start: calc(var(--ds-u) * 7);
+}
+.stretch ~ .stretch,
+.gallery-rest + .stretch {
+  padding-block-start: clamp(8rem, 17vw, 16rem);
+}
+.stretch[data-titled] {
+  /* The title takes what it needs; a picture that begins beside it fills the rest. */
+  grid-template-rows: auto 1fr;
+}
+.stretch > ul {
+  display: contents;
+}
+.stretch-title {
+  grid-area: 1 / 1;
+  grid-column: var(--column);
+  align-self: start;
+  font: var(--type-display-weight) var(--type-h1-size) / var(--type-h1-line) var(--font-heading);
+  letter-spacing: var(--type-h1-track);
+  text-wrap: balance;
+}
+.stretch[data-titled] > .stretch-title {
+  margin-block-end: calc(var(--ds-u) * -2);
+}
+
+.work {
+  position: relative;
+  grid-column: var(--column);
+  grid-row: var(--row);
+  align-self: start;
+  margin-block-start: calc(var(--drop) * clamp(1.75rem, 3.6vw, 3.5rem));
+  scroll-margin-block-start: calc(var(--header-height) + 2rem);
+}
+.work[data-beside] {
+  grid-row: 1 / span 2;
+}
+.work-hang {
+  position: relative;
+  isolation: isolate;
+  transform: translate3d(0, var(--slide, 0), 0);
+}
+/* A lamp on the wall behind what is large. */
+.work[data-large]::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -22% -26% -8%;
+  background: var(--sc-wall-lit);
+  mask-image: radial-gradient(closest-side, black 30%, rgb(0 0 0 / 0.55) 58%, transparent);
+  pointer-events: none;
+}
+html:is([data-appearance='dark'], [data-world='nebula']) .work[data-large]::before {
+  background: color-mix(in srgb, var(--sc-glow) 13%, var(--sc-wall-lit));
+}
+
+/* ── A frame ──────────────────────────────────────────────── */
+.work-piece {
+  position: relative;
+}
+.work-frame {
+  /* How far it stands from the wall. */
+  --far: calc(0.75 + var(--near, 0) * 0.8);
+  position: relative;
+  display: block;
+  border: var(--rail) solid var(--wood);
+  /* The rail catches the light on the side it comes from. */
+  border-block-start-color: color-mix(in srgb, var(--wood) 78%, var(--sc-wall-lit));
+  border-inline-end-color: color-mix(in srgb, var(--wood) 88%, var(--sc-wall-lit));
+  border-block-end-color: color-mix(in srgb, var(--wood) 84%, var(--sc-shadow));
+  background: var(--paper);
+  box-shadow:
+    calc(var(--along) * var(--far) * -3px) calc(var(--far) * 5px) calc(var(--far) * 7px) color-mix(in srgb, var(--sc-shadow) 30%, transparent),
+    calc(var(--along) * var(--far) * -14px) calc(var(--far) * 24px) calc(var(--far) * 34px) color-mix(in srgb, var(--sc-shadow) 26%, transparent),
+    calc(var(--along) * var(--far) * -40px) calc(var(--far) * 64px) calc(var(--far) * 90px) color-mix(in srgb, var(--sc-shadow) 22%, transparent);
+  transition: transform 620ms var(--ease-out);
+}
+.work-frame--mat {
+  padding: clamp(0.875rem, 1.9vw, 2rem);
+}
+.work-print {
+  position: relative;
+  display: block;
+  aspect-ratio: var(--ratio);
+  overflow: hidden;
+}
+.work-print > img {
+  object-fit: cover;
+}
+/* The lip of the frame lies over the edge of the picture. */
+.work-print::after,
+.work-frame--screens::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--sc-shadow) 24%, transparent),
+    inset calc(var(--along) * -3px) 5px 9px color-mix(in srgb, var(--sc-shadow) 34%, transparent);
+}
+
+/* The screens of an app on one sheet; the frame cuts them off. */
+.work-frame--screens {
+  display: flex;
+  justify-content: center;
+  gap: 5%;
+  aspect-ratio: 16 / 9.4;
+  padding: 6% 4% 0;
+  overflow: hidden;
+}
+.work-screen {
+  flex: 0 1 29%;
+  align-self: start;
+  border: clamp(3px, 0.35vw, 5px) solid var(--color-gray-900);
+  border-radius: clamp(14px, 1.9vw, 30px);
+  overflow: hidden;
+  box-shadow:
+    calc(var(--along) * -4px) 8px 14px color-mix(in srgb, var(--sc-shadow) 30%, transparent),
+    calc(var(--along) * -12px) 26px 44px color-mix(in srgb, var(--sc-shadow) 26%, transparent);
+}
+.work-screen:nth-child(even) {
+  margin-block-start: 7%;
+}
+.work-screen > img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+
+/* A smaller one in front of the large one. */
+.work-second > .work-frame {
+  --far: 1.7;
+}
+.work-second {
+  position: absolute;
+  inset-block-end: -9%;
+  inset-inline-end: calc(var(--rail) * -4);
+  inline-size: calc(var(--share) * 1%);
+  transform: translate3d(0, var(--slide-second, 0), 0);
+}
+
+/* ── The words below ──────────────────────────────────────── */
+.work-text {
+  padding-block-start: clamp(1.1rem, 1.9vw, 1.75rem);
+}
+.work-text > h3 {
+  font: var(--type-h3-weight) var(--type-h3-size) / var(--type-h3-line) var(--font-heading);
+  letter-spacing: var(--type-h3-track);
+  text-wrap: balance;
+}
+.work[data-large] .work-text > h3 {
+  font-size: var(--type-h2-size);
+  line-height: var(--type-h2-line);
+  letter-spacing: var(--type-h2-track);
+}
+.work-text > h3 > a {
+  transition: color 200ms;
+}
+/* The picture and its line belong to the link. */
+.work-text > h3 > a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.work-text > p {
+  max-inline-size: 32em;
+  margin-block-start: 0.4rem;
+  text-wrap: pretty;
+}
+.work-text > details {
+  position: relative;
+  z-index: 1;
+  inline-size: fit-content;
+  max-inline-size: min(100%, 38rem);
+}
+.work-text > details[open] {
+  inline-size: auto;
+}
+.work-text summary {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+  color: var(--muted-foreground);
+  font-size: var(--type-caption-size);
+  line-height: var(--type-caption-line);
+  list-style: none;
+  cursor: pointer;
+  transition: color 200ms;
+}
+.work-text summary::-webkit-details-marker {
+  display: none;
+}
+.work-text summary svg {
+  display: inline-block;
+  inline-size: 0.8rem;
+  margin-inline-start: 0.7rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  overflow: visible;
+}
+.work-text summary svg > path {
+  transform-origin: 50% 50%;
+  transition: transform 320ms var(--ease-out);
+}
+[open] > summary svg > path:last-child {
+  transform: rotate(90deg);
+}
+.work-more {
+  padding-block: 0.25rem 0.5rem;
+  font-size: var(--type-body-sm-size);
+  line-height: var(--type-body-sm-line);
+}
+.work-more > .work-facts {
+  margin-block-start: 0.5rem;
+  color: var(--muted-foreground);
+}
+.work-more > ul {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.5rem;
+  margin-block-start: 0.35rem;
+}
+.work-more a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+}
+
+@media (hover: hover) {
+  .work-hang:has(> .work-text > h3 > a:hover) > .work-text > h3 > a,
+  .work-text summary:hover {
+    color: var(--primary);
+  }
+  html:is([data-motion='full'], [data-motion='light']) .work-hang:has(> .work-text > h3 > a:hover) .work-piece > .work-frame {
+    transform: translateY(-5px) scale(1.008);
+  }
+}
+.work-hang:has(> .work-text > h3 > a:focus-visible) .work-piece > .work-frame {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 5px;
+}
+
+/* ── A door instead of a picture ──────────────────────────── */
+.work-door .picture {
+  position: absolute;
+  inset: 0;
+  --picture-at: 50% 50%;
+}
+/* Its light lies behind the words beside it. */
+.work[data-shape='door'] .work-piece {
+  z-index: -1;
+}
+/* Already mirrored with its frame. */
+html[dir='rtl'] .work-door .picture {
+  scale: none;
+}
+.work-door {
+  --unit: min(25vw, 23rem) / 520;
+  isolation: isolate;
+  z-index: 0;
+}
+.work[data-shape='door'] {
+  margin-block: calc(var(--ds-u) * 2);
+}
+.work[data-shape='door']::before {
+  display: none;
+}
+@media (min-width: 768px) {
+  .work[data-shape='door'] > .work-hang {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: end;
+    column-gap: clamp(3rem, 8vw, 8rem);
+  }
+  .work[data-shape='door'] .work-text {
+    display: flex;
+    flex-direction: column;
+  }
+  .work[data-shape='door'] .work-text > p {
+    order: -1;
+    max-inline-size: 12.6em;
+    margin-block: 0 calc(var(--ds-u) * 2.4);
+    font: var(--type-statement-weight) min(var(--type-statement-size), 5.4vw) / var(--type-statement-line) var(--font-heading);
+    letter-spacing: var(--type-statement-track);
+    text-wrap: balance;
+  }
+  .work[data-shape='door'] .work-text > h3 {
+    font-size: var(--type-h3-size);
+  }
+}
+
+/* ── A rest between two stretches ─────────────────────────── */
+.gallery-rest {
+  position: relative;
+  isolation: isolate;
+  inline-size: var(--ds-page);
+  margin-inline: auto;
+  margin-block-start: clamp(8rem, 17vw, 16rem);
+}
+.gallery-rest > .opening {
+  --opening-radius: 0;
+  --opening-clip: none;
+  --depth: clamp(7px, 0.8vw, 12px);
+  block-size: clamp(13rem, 44svh, 26rem);
+}
+.gallery-page .gallery-rest > .opening {
+  border-radius: 0;
+  clip-path: none;
+}
+.gallery-rest::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 60% 4% -46%;
+  background: color-mix(in srgb, var(--sc-glow) 62%, var(--sc-sky-4));
+  mask-image: radial-gradient(closest-side, black 30%, transparent);
+  opacity: 0.6;
+}
+html:is([data-appearance='dark'], [data-world='nebula']) .gallery-rest::after {
+  opacity: 0.13;
+}
+
+/* ── The list ─────────────────────────────────────────────── */
+.work-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: clamp(3rem, 7vw, 7rem);
+  inline-size: var(--ds-page);
+  margin-inline: auto;
+  padding-block-start: calc(var(--ds-u) * 4.5);
+}
+.work-list section + section {
+  margin-block-start: calc(var(--ds-u) * 3.4);
+}
+.work-list h2 {
+  margin-block-end: 0.75rem;
+  color: var(--muted-foreground);
+  font: var(--type-kicker-weight) var(--type-kicker-size) / var(--type-kicker-line) var(--font-body);
+  letter-spacing: 0;
+}
+.work-list li + li {
+  border-block-start: 1px solid var(--border-subtle);
+}
+.work-list li > a {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr) 3rem;
+  align-items: baseline;
+  column-gap: 1.5rem;
+  min-block-size: 3rem;
+  padding-block: 0.55rem;
+  color: var(--muted-foreground);
+  font-size: var(--type-body-sm-size);
+  line-height: 1.35;
+}
+.work-list li > a > :last-child {
+  text-align: end;
+}
+.work-list-name {
+  color: var(--foreground);
+  font: var(--type-h4-weight) 1.4375rem / 1.25 var(--font-heading);
+  letter-spacing: var(--type-h4-track);
+  transition: color 160ms;
+}
+.work-list li > a:is(:hover, :focus-visible) > .work-list-name {
+  color: var(--primary);
+}
+.work-list-view {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .work-list {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 24rem);
+  }
+  .work-list-view {
+    display: block;
+  }
+  .work-list-view {
+    /* Below the opening. */
+    padding-block-start: calc(var(--ds-u) * 5);
+  }
+  .work-list-view > div {
+    position: sticky;
+    inset-block-start: calc(var(--header-height) + 4svh);
+    padding: 0 var(--rail) 6rem;
+  }
+  .work-list-view > [data-shape='tall'] > .work-piece {
+    inline-size: 66%;
+  }
+  .work-list-view p {
+    margin-block-start: 1.5rem;
+  }
+  .work-list-view .work-door {
+    --unit: 15rem / 520;
+    margin: 1rem 2rem 3rem;
+  }
+}
+html:is([data-motion='full'], [data-motion='light']) .work-list-view > div {
+  animation: work-list-view 320ms var(--ease-out);
+}
+@keyframes work-list-view {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .gallery-head > h1 {
+    font-size: min(10.4vw, var(--most));
+  }
+}
+
+/* ── On a phone ───────────────────────────────────────────── */
+@media (max-width: 767px) {
+  .gallery-page {
+    display: flex;
+    flex-direction: column;
+  }
+  .gallery-page {
+    padding-block-start: var(--header-height);
+  }
+  .gallery-opening {
+    position: relative;
+    order: -1;
+    inset: auto;
+    align-self: end;
+    inline-size: calc(100% - var(--page-gutter) * 2);
+    aspect-ratio: 1 / 0.72;
+    margin: 0.75rem var(--page-gutter) 0;
+  }
+  .gallery-light {
+    inline-size: 90%;
+    block-size: 210%;
+    translate: calc(-50% + var(--along) * -34%) 0;
+  }
+  .gallery-head {
+    padding-block-start: 1.75rem;
+  }
+  .gallery-head > h1,
+  :is(:lang(ar), :lang(fa)) .gallery-head > h1 {
+    max-inline-size: none;
+    font-size: min(4.75rem, calc((100vw - 2 * var(--page-gutter)) / var(--longest)));
+  }
+  :is(:lang(ar), :lang(fa)) .gallery-head > h1 {
+    font-size: 5.25rem;
+  }
+  .gallery-head > p {
+    max-inline-size: none;
+  }
+  .gallery-tools {
+    padding-block-start: 1.5rem;
+  }
+  .gallery-filters [role='radiogroup'] {
+    column-gap: 1.375rem;
+  }
+  .gallery-find {
+    flex: 1 1 11rem;
+  }
+  .gallery-tools > :last-child {
+    column-gap: 1.125rem;
+  }
+  .stretch {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-rows: none !important;
+    row-gap: 4rem;
+    padding-block-start: 3.25rem;
+  }
+  .stretch-title {
+    grid-column: 1 / -1;
+    margin-block-end: -1.5rem !important;
+  }
+  .work,
+  .work[data-beside] {
+    grid-column: var(--phone-column);
+    grid-row: var(--phone-row);
+    margin-block-start: 0;
+  }
+  .work[data-phone-drop] {
+    margin-block-start: 3.5rem;
+  }
+  .work-second {
+    inline-size: calc(var(--share) * 1.2%);
+    inset-block-end: -3%;
+    inset-inline-end: -2.5%;
+  }
+  .work-door {
+    --unit: min(62vw, 18rem) / 520;
+    margin-inline: auto;
+  }
+  .gallery-rest > .opening {
+    block-size: 42vw;
+  }
+  .work-list li > a {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .work-list li > a > .work-list-name {
+    grid-column: 1 / -1;
+  }
+}
+
+@media print {
+  .gallery-tools,
+  .gallery-opening,
+  .gallery-rest {
+    display: none;
+  }
+  .work {
+    break-inside: avoid;
+  }
+}

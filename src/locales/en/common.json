@@ -1,5 +1,6 @@
 {
   "nav": {
+    "breadcrumb": "Path to this page",
     "home": "Home",
     "portfolio": "Portfolio",
     "blog": "Articles",
@@ -162,8 +163,8 @@
   "portfolioPage": {
     "metaTitle": "Portfolio & Live Applications | Ali Al-Zuhairi",
     "metaDescription": "Explore {{count}} UX design, AI product architecture, and product leadership case studies with live iOS 26, Android 16, and desktop prototypes.",
-    "title": "Selected Work, Systems & Live Applications",
-    "description": "{{count}} published studies spanning multi-platform product ecosystems (iOS 26, Android 16 & Web), regulated product strategy simulators, and AI-native UX workbenches.",
+    "title": "The work",
+    "description": "{{count}} case studies: products, strategy and AI, and games. Many of them can be tried right here in the browser.",
     "tiers": {
       "flagship": {
         "badge": "Flagship"

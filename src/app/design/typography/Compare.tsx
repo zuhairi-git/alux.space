@@ -55,7 +55,7 @@ function WorldCard({
       <figcaption className="type-h4">
         {WORLD_NAMES[world]}, {appearance}
       </figcaption>
-      <WorldScope world={world} appearance={appearance} locale={locale} className="space-y-4 border border-foreground bg-background p-5 text-foreground">
+      <WorldScope world={world} appearance={appearance} locale={locale} className="guide-room space-y-4" data-elsewhere="">
         <p className="type-kicker" data-probe="kicker">
           {sample('kicker')}
         </p>
@@ -109,7 +109,7 @@ function WorldCard({
 /** Shown when the page's own world can bleed into the scoped previews. */
 export function LeakNotice({ siteWorld }: { siteWorld: WorldId }) {
   return (
-    <p className="type-reading measure-reading rule-t-strong mb-10 pt-4">
+    <p className="type-reading measure-reading mb-10">
       The site is in {WORLD_NAMES[siteWorld]}. Some of its rules reach the previews of other worlds, so those previews and
       their numbers are not exact. Switch the site to {WORLD_NAMES.original} to see every world as it really is.
     </p>
@@ -158,7 +158,7 @@ export default function Compare({
           ✓ passes, ✕ fails, quiet text is information. Rules that style the whole page follow the site&apos;s world (
           {WORLD_NAMES[siteWorld]}), so a cell marked † is only exact with the site in the world of its column.
         </SectionTitle>
-        <div className="rule-t-strong overflow-x-auto">
+        <div className="overflow-x-auto">
           <table className="type-ui-meta w-full min-w-[88rem] border-collapse text-start">
             <thead>
               <tr className="rule-b">

@@ -7,7 +7,7 @@ export default function ProgressSection() {
   return (
     <>
       <Samples>
-        <Sample name="linear" note="Ink on the neutral fill. sm, md and lg: 4, 8 and 12 pixels high.">
+        <Sample name="linear" note="A line that fills with the accent. sm, md and lg differ in thickness.">
           <div className="max-w-md space-y-6">
             <Progress value={25} size="sm" label="Read" showValue />
             <Progress value={65} size="md" label="Uploaded" showValue />

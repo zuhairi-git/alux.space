@@ -1,15 +1,57 @@
 'use client';
 
 import React from 'react';
+import Image from 'next/image';
 import { fitTitle } from '@/utils/title-size';
 import Input from './Input';
 import Segmented, { type SegmentedOption } from './Segmented';
+import '@/components/blog/room.css';
 
 interface LibraryTopProps {
   title: string;
   lead: string;
-  /** Beside the lead: links to related pages. */
+  /** Under the lead: links to related pages. */
   children?: React.ReactNode;
+  /** The one opening of the page, in the wall beside the title. */
+  opening: React.ReactNode;
+  /** The picture behind it, when it is one: its light lies on the floor. */
+  light?: string;
+  /** What stands on the floor before the opening. */
+  standing?: React.ReactNode;
+}
+
+/**
+ * LibraryTop: the first view of a page that is a list (articles, prompts). A wall with the
+ * title on it, an opening beside it, and the floor its light falls on.
+ */
+export default function LibraryTop({ title, lead, children, opening, light, standing }: LibraryTopProps) {
+  // An "&" goes with the word after it.
+  const whole = title.replace(/ & /g, ' &\u00A0');
+  return (
+    <header className="read-top" data-under-header="">
+      <div className="read-wall read-boards">
+        <div className="read-words">
+          <h1 className="read-title type-title" style={fitTitle(whole)}>
+            {whole}
+          </h1>
+          <p className="type-lead">{lead}</p>
+          {children && <div className="read-ways type-lead">{children}</div>}
+        </div>
+        <div className="read-opening">{opening}</div>
+      </div>
+      <div className="read-ground">
+        <div className="read-floor" aria-hidden="true">
+          <span className="read-plane">
+            <span className="read-light">{light && <Image src={light} alt="" fill sizes="96px" />}</span>
+          </span>
+        </div>
+        {standing}
+      </div>
+    </header>
+  );
+}
+
+interface LibraryToolsProps {
   filter: {
     label: string;
     options: SegmentedOption<string>[];
@@ -20,39 +62,21 @@ interface LibraryTopProps {
   search?: { placeholder: string; value: string; onChange: (value: string) => void };
 }
 
-/**
- * LibraryTop: the opening of a page that is a list (articles, episodes,
- * prompts). A very large title, one line of support, and the filter and search
- * as plain words above the first row.
- */
-export default function LibraryTop({ title, lead, children, filter, search }: LibraryTopProps) {
+/** The filter and the search, as plain words above the list they change. */
+export function LibraryTools({ filter, search }: LibraryToolsProps) {
   return (
-    <header className="px-page pt-[clamp(2.5rem,7svh,5.5rem)] pb-6">
-      <div className="@container">
-        <h1 className="type-title -ms-[0.04em]" style={fitTitle(title)}>
-          {title}
-        </h1>
-      </div>
-      <div className="mt-6 flex flex-wrap items-end justify-between gap-x-14 gap-y-4 lg:mt-8">
-        <p className="type-lead measure-lead">{lead}</p>
-        {children}
-      </div>
-
-      <div className="mt-12 flex flex-wrap items-end justify-between gap-x-10 gap-y-3 lg:mt-20">
-        <Segmented size="lg" {...filter} />
-        {search && (
-          <div className="w-full sm:w-80">
-            <Input
-              type="search"
-              variant="line"
-              value={search.value}
-              onChange={(event) => search.onChange(event.target.value)}
-              placeholder={search.placeholder}
-              aria-label={search.placeholder}
-            />
-          </div>
-        )}
-      </div>
-    </header>
+    <div className="read-tools">
+      <Segmented size="lg" {...filter} />
+      {search && (
+        <Input
+          type="search"
+          variant="line"
+          value={search.value}
+          onChange={(event) => search.onChange(event.target.value)}
+          placeholder={search.placeholder}
+          aria-label={search.placeholder}
+        />
+      )}
+    </div>
   );
 }
