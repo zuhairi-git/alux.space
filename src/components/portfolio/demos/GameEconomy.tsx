@@ -3,7 +3,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { localize } from '@/content/schema';
 import { gameEconomyCopy } from '@/content/portfolio/game-strategy/demo';
-import { Button, Icon, LiveRegion, Segmented, Slider } from '@/design-system';
+import { Button, LiveRegion, Mark, Segmented, Slider } from '@/design-system';
 import DayChart from './game-economy/DayChart';
 import { adviceFor, fill, type Format } from './game-economy/advice';
 import {
@@ -23,28 +23,20 @@ import {
   type Inputs,
   type PlayerId,
 } from './game-economy/model';
+import { Figure } from './parts';
 import type { DemoProps } from './index';
 
 /** The days the study benchmarks: D1, D7 and D30. */
 const BENCHMARKS = [1, 7, 30];
 const DAY_LIST = Array.from({ length: DAYS + 1 }, (_, day) => day);
 
-function Result({ label, value, text }: { label: string; value: string; text: string }) {
+/** One half of the economy: a chart and the two settings that shape it. */
+function Half({ title, text, children }: { title: string; text: string; children: React.ReactNode }) {
   return (
-    <div className="space-y-1 rounded-xl bg-[var(--surface-2)] p-3 @md/demo:p-4">
-      <dt className="type-ui-label text-[var(--muted-foreground)]">{label}</dt>
-      <dd className="type-ui-metric text-[var(--foreground)]">{value}</dd>
-      <dd className="type-ui-meta nums-tabular text-[var(--muted-foreground)]">{text}</dd>
-    </div>
-  );
-}
-
-function Panel({ title, text, children }: { title: string; text: string; children: React.ReactNode }) {
-  return (
-    <section className="min-w-0 space-y-4 rounded-2xl border border-[var(--border-subtle)] p-4 @2xl/demo:p-5">
+    <section className="rule-t-strong min-w-0 space-y-6 pt-4">
       <header>
-        <h4 className="type-ui-heading text-[var(--foreground)]">{title}</h4>
-        <p className="type-ui-meta text-[var(--muted-foreground)]">{text}</p>
+        <h4 className="type-h3">{title}</h4>
+        <p className="type-body-sm text-quiet">{text}</p>
       </header>
       {children}
     </section>
@@ -108,40 +100,37 @@ export default function GameEconomy({ locale }: DemoProps) {
   const pay = `${sessions} × ${inputs.coins}`;
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-12">
       <LiveRegion message={message} />
 
-      <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-3">
-        <div className="space-y-1.5">
-          <p aria-hidden="true" className="type-ui-label text-[var(--foreground)]">
-            {copy.player}
-          </p>
+      <div>
+        <div className="flex flex-wrap items-baseline justify-between gap-x-10">
           <Segmented<PlayerId>
+            size="lg"
             label={copy.player}
             options={PLAYER_IDS.map((id) => ({ value: id, label: copy.names[id] }))}
             value={inputs.player}
             onChange={(player) => change({ player })}
           />
-          <p data-result="playing" className="type-ui-body text-[var(--muted-foreground)]">
-            {fill(copy.playing, { name, from: players.from, to: players.to, sessions, minutes: SESSION_MINUTES })}
-          </p>
+          <Button
+            type="button"
+            variant="tertiary"
+            size="sm"
+            onClick={() => {
+              setDay(7);
+              change(DEFAULTS);
+            }}
+          >
+            {copy.reset}
+          </Button>
         </div>
-        <Button
-          type="button"
-          variant="secondary"
-          size="sm"
-          leftIcon={<Icon name="replay" size="xs" />}
-          onClick={() => {
-            setDay(7);
-            change(DEFAULTS);
-          }}
-        >
-          {copy.reset}
-        </Button>
+        <p data-result="playing" className="mt-1 type-body-sm text-quiet">
+          {fill(copy.playing, { name, from: players.from, to: players.to, sessions, minutes: SESSION_MINUTES })}
+        </p>
       </div>
 
-      <div className="grid gap-4 @3xl/demo:grid-cols-2">
-        <Panel title={copy.retention.title} text={copy.retention.text}>
+      <div className="grid gap-x-14 gap-y-12 @3xl/demo:grid-cols-2">
+        <Half title={copy.retention.title} text={copy.retention.text}>
           <DayChart
             values={retention}
             max={1}
@@ -159,6 +148,7 @@ export default function GameEconomy({ locale }: DemoProps) {
             onDay={setDay}
           />
           <Slider
+            size="lg"
             label={copy.retention.dayOne}
             {...RANGES.dayOne}
             value={inputs.dayOne}
@@ -166,6 +156,7 @@ export default function GameEconomy({ locale }: DemoProps) {
             onChange={(dayOne) => change({ dayOne })}
           />
           <Slider
+            size="lg"
             label={copy.retention.fall}
             {...RANGES.fall}
             value={inputs.fall}
@@ -173,9 +164,9 @@ export default function GameEconomy({ locale }: DemoProps) {
             helperText={copy.retention.fallHelp}
             onChange={(fall) => change({ fall })}
           />
-        </Panel>
+        </Half>
 
-        <Panel title={copy.wallet.title} text={copy.wallet.text}>
+        <Half title={copy.wallet.title} text={copy.wallet.text}>
           <DayChart
             values={wallet.balance}
             max={scaleFor(wallet.balance)}
@@ -197,6 +188,7 @@ export default function GameEconomy({ locale }: DemoProps) {
             onDay={setDay}
           />
           <Slider
+            size="lg"
             label={copy.wallet.coins}
             {...RANGES.coins}
             value={inputs.coins}
@@ -204,6 +196,7 @@ export default function GameEconomy({ locale }: DemoProps) {
             onChange={(coins) => change({ coins })}
           />
           <Slider
+            size="lg"
             label={copy.wallet.price}
             {...RANGES.price}
             value={inputs.price}
@@ -211,11 +204,12 @@ export default function GameEconomy({ locale }: DemoProps) {
             helperText={fill(copy.wallet.priceHelp, { growth: percent(PRICE_GROWTH - 1) })}
             onChange={(price) => change({ price })}
           />
-        </Panel>
+        </Half>
       </div>
 
-      <div className="grid items-center gap-x-8 gap-y-1 @3xl/demo:grid-cols-2">
+      <div className="rule-t-strong grid items-end gap-x-14 gap-y-3 pt-4 @3xl/demo:grid-cols-2">
         <Slider
+          size="lg"
           label={copy.day}
           min={0}
           max={DAYS}
@@ -225,57 +219,52 @@ export default function GameEconomy({ locale }: DemoProps) {
             setSpoken('day');
           }}
         />
-        <p data-result="day" className="type-ui-body nums-tabular text-[var(--foreground)]">
+        <p data-result="day" className="type-lead nums-tabular">
           {dayText}
         </p>
       </div>
 
-      <section aria-label={copy.results.title} className="space-y-4">
-        <dl className="grid grid-cols-2 gap-3 @4xl/demo:grid-cols-4">
-          <Result
+      <section aria-label={copy.results.title} className="space-y-10">
+        <dl className="grid grid-cols-2 gap-x-8 gap-y-8 @4xl/demo:grid-cols-4">
+          <Figure
             label={copy.results.day7}
             value={percent(retention[7])}
-            text={fill(copy.results.ofDayOne, { share: percent(retention[7] / retention[1]) })}
+            note={fill(copy.results.ofDayOne, { share: percent(retention[7] / retention[1]) })}
           />
-          <Result
+          <Figure
             label={copy.results.day30}
             value={percent(retention[30])}
-            text={fill(copy.results.ofDayOne, { share: percent(retention[30] / retention[1]) })}
+            note={fill(copy.results.ofDayOne, { share: percent(retention[30] / retention[1]) })}
           />
-          <Result
-            label={copy.results.daysPlayed}
-            value={number(daysPlayed, 1)}
-            text={copy.results.daysPlayedText}
-          />
-          <Result
+          <Figure label={copy.results.daysPlayed} value={number(daysPlayed, 1)} note={copy.results.daysPlayedText} />
+          <Figure
             label={copy.results.dry}
             value={dryValue}
-            text={
+            note={
               wallet.dryDay === null
                 ? copy.results.neverText
                 : fill(copy.results.dryText, { share: percent(retention[wallet.dryDay]) })
             }
           />
         </dl>
-        <div data-result="advice" className="flex items-start gap-3 border-s-2 border-[var(--project-accent)] ps-4">
-          <Icon name={advice.icon} size="sm" className="mt-0.5 shrink-0 text-[var(--project-accent)]" />
-          <div className="space-y-1">
-            <h4 className="type-ui-heading text-[var(--foreground)]">{advice.title}</h4>
-            <p className="type-ui-body measure-reading text-[var(--foreground)]">{advice.text}</p>
-          </div>
+        <div data-result="advice" className="space-y-3">
+          <h4 className="type-h2">
+            <Mark>{advice.title}</Mark>
+          </h4>
+          <p className="type-lead measure-reading">{advice.text}</p>
         </div>
       </section>
 
-      <section className="space-y-3 border-t border-[var(--border-subtle)] pt-6">
-        <h4 className="type-ui-heading text-[var(--foreground)]">{copy.model.title}</h4>
-        <div className="grid gap-x-8 gap-y-4 @3xl/demo:grid-cols-2">
+      <section className="rule-t space-y-4 pt-4">
+        <h4 className="type-lead font-semibold">{copy.model.title}</h4>
+        <div className="grid gap-x-14 gap-y-5 @3xl/demo:grid-cols-2">
           {/* The formulas with the current settings in them. */}
           <pre
             dir="ltr"
             tabIndex={0}
             aria-label={copy.model.title}
             data-result="formula"
-            className="self-start overflow-x-auto rounded-xl bg-[var(--surface-2)] p-4 type-ui-data font-normal leading-relaxed text-[var(--foreground)]"
+            className="self-start overflow-x-auto bg-fill p-4 type-ui-data leading-relaxed"
           >
             <code>
               {`R(d) = ${(inputs.dayOne / 100).toFixed(2)} × d^−${inputs.fall.toFixed(2)}\nR(0) = 1\n`}
@@ -285,7 +274,7 @@ export default function GameEconomy({ locale }: DemoProps) {
           </pre>
           <div className="space-y-2">
             {copy.model.text.map((paragraph) => (
-              <p key={paragraph} className="type-ui-body measure-reading text-[var(--muted-foreground)]">
+              <p key={paragraph} className="type-body-sm measure-reading text-quiet">
                 {fill(paragraph, { start: START_COINS, minutes: SESSION_MINUTES, upgrades: PILE_UP_UPGRADES })}
               </p>
             ))}

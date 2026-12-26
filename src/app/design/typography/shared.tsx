@@ -5,15 +5,15 @@ import Text from '@/components/ui/Text';
 import Heading from '@/components/ui/Heading';
 import { LOCALE_CONFIG, type Locale } from '@/i18n';
 import { WORLDS } from '@/worlds/registry';
-import { legacyThemeClass } from '@/worlds/store';
 import type { ResolvedAppearance, WorldId } from '@/worlds/types';
 import enCatalog from '@/locales/en/common.json';
+import type { DivProps } from '../shared/WorldScope';
 import { lengthAt, loadFontsFor } from './measure';
 
-/** A phone: a 375px window with 16px of padding either side. */
+/** A phone: a 375px window with the 20px page margin at both sides. */
 export const PHONE_WINDOW = 375;
-export const PHONE_COLUMN = 343;
-const FLUID_ROLES = ['display', 'h1', 'h2', 'h3', 'lead', 'reading', 'metric'];
+export const PHONE_COLUMN = 335;
+const FLUID_ROLES = ['title', 'statement', 'display', 'h1', 'h2', 'h3', 'lead', 'reading', 'metric'];
 
 /**
  * A column the width of a phone's text column, with every fluid type size set
@@ -57,43 +57,13 @@ export const WORLD_NAMES = Object.fromEntries(
   WORLDS.map((w) => [w.id, enCatalog.worlds[w.id].name])
 ) as Record<WorldId, string>;
 
-/** Every world in every appearance it is designed for: nine combinations. */
+/** Every world in every appearance it is designed for. */
 export const COMBINATIONS: Array<{ world: WorldId; appearance: ResolvedAppearance; key: string }> = WORLDS.flatMap(
   (w) =>
     (['light', 'dark'] as const)
       .filter((appearance) => w.appearances.includes(appearance))
       .map((appearance) => ({ world: w.id, appearance, key: `${w.id}-${appearance}` }))
 );
-
-type DivProps = Omit<React.HTMLAttributes<HTMLDivElement>, 'dir' | 'lang'>;
-
-/**
- * A world scoped to one element, as the World Explorer previews it
- * (src/components/worlds/WorldExplorer.tsx): inside, the world's tokens and
- * component rules apply, whatever world the page itself is in.
- */
-export function WorldScope({
-  world,
-  appearance,
-  locale,
-  className = '',
-  children,
-  ...rest
-}: DivProps & { world: WorldId; appearance: ResolvedAppearance; locale?: Locale }) {
-  const config = locale ? LOCALE_CONFIG[locale] : null;
-  return (
-    <div
-      {...rest}
-      className={`world-scope theme-${legacyThemeClass({ world, resolved: appearance })} ${className}`}
-      data-world={world}
-      data-appearance={appearance}
-      lang={config?.htmlLang}
-      dir={config?.dir}
-    >
-      {children}
-    </div>
-  );
-}
 
 /**
  * Sample text in one language inside a scoped world. The world attributes are
@@ -198,23 +168,12 @@ export function useFontsVersion(): number {
   return version;
 }
 
-export function SectionTitle({
-  kicker,
-  title,
-  children,
-}: {
-  kicker: string;
-  title: string;
-  children?: React.ReactNode;
-}) {
+export function SectionTitle({ title, children }: { title: string; children?: React.ReactNode }) {
   return (
-    <header dir="ltr" lang="en" className="mb-4 space-y-2">
-      <Text variant="kicker" tone="primary">
-        {kicker}
-      </Text>
+    <header dir="ltr" lang="en" className="mb-8 space-y-4">
       <Heading level={2}>{title}</Heading>
       {children && (
-        <Text variant="body-sm" tone="muted" measure="reading">
+        <Text variant="reading" measure="reading">
           {children}
         </Text>
       )}
@@ -222,8 +181,8 @@ export function SectionTitle({
   );
 }
 
-/** A row of mutually exclusive options. */
-export function Segmented<T extends string>({
+/** A row of mutually exclusive options, in a language each and with some of them out of reach. */
+export function Options<T extends string>({
   label,
   value,
   options,
@@ -234,13 +193,13 @@ export function Segmented<T extends string>({
   options: Array<{ id: T; label: string; lang?: string; disabled?: boolean }>;
   onChange: (id: T) => void;
 }) {
-  const labelId = `specimen-${label.toLowerCase().replace(/\s+/g, '-')}`;
+  const labelId = `specimen-${label.toLowerCase()}`;
   return (
-    <div className="flex flex-wrap items-center gap-2">
-      <Text variant="ui-label" tone="muted" id={labelId} className="min-w-24">
+    <div className="type-ui-label flex flex-wrap items-baseline gap-x-5">
+      <span id={labelId} className="w-24 text-quiet max-sm:w-full">
         {label}
-      </Text>
-      <div role="group" aria-labelledby={labelId} className="flex flex-wrap gap-1.5">
+      </span>
+      <div role="group" aria-labelledby={labelId} className="flex flex-1 flex-wrap gap-x-5">
         {options.map((option) => (
           <button
             key={option.id}
@@ -249,13 +208,9 @@ export function Segmented<T extends string>({
             disabled={option.disabled}
             aria-pressed={value === option.id}
             onClick={() => onChange(option.id)}
-            className={`type-ui-label min-h-11 rounded-full border px-3.5 transition-colors disabled:cursor-not-allowed disabled:opacity-40 ${
-              value === option.id
-                ? 'border-[var(--primary)] bg-[var(--primary)]/10 text-[var(--primary)]'
-                : 'border-[var(--border-subtle)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]'
-            }`}
+            className="min-h-11 cursor-pointer aria-pressed:font-semibold disabled:cursor-not-allowed disabled:text-quiet disabled:line-through lg:min-h-9"
           >
-            {option.label}
+            <span className="mark-sweep">{option.label}</span>
           </button>
         ))}
       </div>
@@ -267,7 +222,7 @@ export function Segmented<T extends string>({
 export function Verdict({ pass, children }: { pass: boolean | null; children: React.ReactNode }) {
   if (pass === false) {
     return (
-      <span className="text-[var(--color-error)]">
+      <span className="font-semibold text-[var(--color-error)]">
         <span aria-hidden="true">✕ </span>
         <span className="sr-only">Fails: </span>
         {children}
@@ -275,7 +230,7 @@ export function Verdict({ pass, children }: { pass: boolean | null; children: Re
     );
   }
   return (
-    <span className={pass ? 'text-[var(--foreground)]' : 'text-[var(--muted-foreground)]'}>
+    <span className={pass ? '' : 'text-quiet'}>
       {pass && <span aria-hidden="true">✓ </span>}
       {children}
     </span>

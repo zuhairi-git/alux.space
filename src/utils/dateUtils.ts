@@ -51,13 +51,3 @@ export function toISOString(date: string | Date): string {
   
   return dateObj.toISOString();
 }
-
-/**
- * Check if a date string is in ISO format
- * @param dateString - Date string to check
- * @returns True if ISO format, false otherwise
- */
-export function isISOFormat(dateString: string): boolean {
-  const isoRegex = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d{3})?Z?$/;
-  return isoRegex.test(dateString);
-}

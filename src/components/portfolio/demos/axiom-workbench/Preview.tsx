@@ -65,7 +65,7 @@ export default function Preview({
         ref={stageRef}
         data-stage=""
         style={{ ...inner, ...fixes, filter: vision ? `url(#axiom-${vision})` : undefined } as React.CSSProperties}
-        className="h-full min-h-72 rounded-2xl border border-[var(--border-subtle)] bg-[var(--background)] p-5 @2xl/demo:p-8 flex items-center [justify-content:safe_center] overflow-x-auto transition-none! [&_*]:transition-none! [&_[data-inspected]]:outline-2 [&_[data-inspected]]:outline-dashed [&_[data-inspected]]:outline-offset-4 [&_[data-inspected]]:outline-[var(--project-accent)]"
+        className="h-full min-h-80 rule-t-strong rule-b bg-[var(--background)] px-1.5 py-10 flex items-center [justify-content:safe_center] overflow-x-auto transition-none! [&_*]:transition-none! [&_[data-inspected]]:outline-2 [&_[data-inspected]]:outline-dashed [&_[data-inspected]]:outline-offset-4 [&_[data-inspected]]:outline-[var(--foreground)]"
       >
         {/* A new component starts from its own state, not from the one before. */}
         <Specimen key={component} component={component} copy={copy} onInspect={onInspect} />

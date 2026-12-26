@@ -1,5 +1,5 @@
 import type PptxGenJS from 'pptxgenjs';
-import { plain, type ExportOptions } from './index';
+import { pieces, type ExportOptions } from './index';
 
 /** Slide size and margin, in inches. */
 export const WIDTH = 13.333;
@@ -21,6 +21,8 @@ export interface TextStyle {
   color?: Color;
   bold?: boolean;
   strike?: boolean;
+  /** Draws the highlighter behind the words. */
+  marked?: boolean;
   /** Fills the box behind the text. */
   fill?: Color;
   /** Space between the edge of the box and the text, in points. */
@@ -60,48 +62,54 @@ export class Sheet {
       ...(style.color ? { color: this.options.colors[style.color] } : null),
       ...(style.bold === undefined ? null : { bold: style.bold }),
       ...(style.strike ? { strike: 'sngStrike' as const } : null),
+      ...(style.marked ? { highlight: this.options.colors.mark, color: this.options.colors.onMark } : null),
     };
+  }
+
+  /** The runs of a text, cut at its marks. Only the last piece ends the line. */
+  private runs(content: string | Run[], paragraph: PptxGenJS.TextPropsOptions): PptxGenJS.TextProps[] {
+    const runs = typeof content === 'string' ? [{ text: content }] : content;
+    return runs.flatMap(({ text, break: breakLine = true, spaceBefore, ...own }) => {
+      const cut = pieces(text);
+      return cut.map((piece, index) => ({
+        text: piece.text,
+        options: {
+          ...paragraph,
+          breakLine: breakLine && index === cut.length - 1,
+          ...(spaceBefore ? { paraSpaceBefore: spaceBefore } : null),
+          ...this.runStyle(piece.marked ? { ...own, marked: true } : own),
+        },
+      }));
+    });
   }
 
   /** The slide's title, which PowerPoint shows in its outline. */
   title(text: string, style: Partial<TextStyle> = {}) {
-    this.slide.addText(plain(text), {
-      placeholder: 'title',
+    const paragraph = {
       lang: this.options.language,
       rtlMode: this.options.rtl,
       align: this.align(style.align),
+    };
+    this.slide.addText(this.runs(text, paragraph), {
+      placeholder: 'title',
+      ...paragraph,
       ...this.runStyle({ color: this.ink, ...style }),
     });
   }
 
   text(content: string | Run[], box: Box, style: TextStyle) {
     const { rtl, language, colors } = this.options;
-    const runs = typeof content === 'string' ? [{ text: content }] : content;
-    this.slide.addText(
-      runs.map(({ text, break: breakLine = true, spaceBefore, ...own }) => ({
-        text: plain(text),
-        options: {
-          breakLine,
-          rtlMode: rtl,
-          lang: language,
-          align: this.align(style.align),
-          ...(spaceBefore ? { paraSpaceBefore: spaceBefore } : null),
-          ...this.runStyle(own),
-        },
-      })),
-      {
-        ...this.place(box),
-        ...this.runStyle({ color: this.ink, ...style }),
-        fontFace: FONT,
-        lang: language,
-        rtlMode: rtl,
-        align: this.align(style.align),
-        valign: style.valign ?? 'top',
-        margin: style.inset ?? 0,
-        fit: 'shrink',
-        ...(style.fill ? { fill: { color: colors[style.fill] } } : null),
-      },
-    );
+    const paragraph = { lang: language, rtlMode: rtl, align: this.align(style.align) };
+    this.slide.addText(this.runs(content, paragraph), {
+      ...this.place(box),
+      ...paragraph,
+      ...this.runStyle({ color: this.ink, ...style }),
+      fontFace: FONT,
+      valign: style.valign ?? 'top',
+      margin: style.inset ?? 0,
+      fit: 'shrink',
+      ...(style.fill ? { fill: { color: colors[style.fill] } } : null),
+    });
   }
 
   /** A filled area, or with next to no height or width, a rule. */
@@ -113,23 +121,7 @@ export class Sheet {
     });
   }
 
-  rule(x: number, y: number, w: number, color: Color = 'rule') {
-    this.block({ x, y, w, h: 0.015 }, color);
-  }
-
-  dot(x: number, y: number, size: number, color: Color = 'accent') {
-    this.slide.addShape('ellipse' as PptxGenJS.ShapeType, {
-      ...this.place({ x: x - size / 2, y: y - size / 2, w: size, h: size }),
-      fill: { color: this.options.colors[color] },
-      line: { type: 'none' },
-    });
-  }
-
-  arrow(box: Box, color: Color = 'accent') {
-    this.slide.addShape((this.options.rtl ? 'leftArrow' : 'rightArrow') as PptxGenJS.ShapeType, {
-      ...this.place(box),
-      fill: { color: this.options.colors[color] },
-      line: { type: 'none' },
-    });
+  rule(x: number, y: number, w: number, { strong = false, color = 'rule' as Color } = {}) {
+    this.block({ x, y, w, h: strong ? 0.028 : 0.012 }, color);
   }
 }

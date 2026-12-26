@@ -18,7 +18,7 @@
 
    Hooks: .ds-btn(--variant) .ds-input .ds-badge .ds-dialog
           .ds-backdrop .ds-tab .ds-toggle .ds-skeleton
-          .surface-* .theme-card* .editorial-kicker .alux-prose
+          .surface-* .theme-card* .alux-prose
    ============================================================ */
 
 @property --mv-print {
@@ -46,16 +46,16 @@
   --fx-ink: var(--foreground);
 
   /* Loading */
-  --skeleton-base: color-mix(in srgb, var(--foreground) 7%, transparent);
+  --skeleton-base: var(--fill);
   --skeleton-sheen: linear-gradient(90deg, transparent, color-mix(in srgb, var(--foreground) 9%, transparent), transparent);
   --skeleton-radius: var(--radius-sm);
   --skeleton-block-radius: var(--radius-lg);
   --skeleton-border: none;
   --skeleton-speed: 1.6s;
-  --route-progress-size: 2px;
-  --route-progress-fill: var(--primary);
-  --route-progress-glow: 0 0 12px color-mix(in srgb, var(--primary) 60%, transparent);
-  --veil-bg: color-mix(in srgb, var(--background) 86%, transparent);
+  --route-progress-size: 4px;
+  --route-progress-fill: var(--mark);
+  --route-progress-glow: none;
+  --veil-bg: var(--background);
 }
 
 /* ── 2. Page canvas ───────────────────────────────────────── */
@@ -98,7 +98,6 @@ html[data-atmosphere] :is(.min-h-screen, .min-h-dvh):is(.bg-background, .bg-\[va
 @keyframes world-atmosphere-in {
   from { opacity: 0; }
 }
-
 
 /* ── 4. World portal (View Transitions) ──────────────────── */
 /* The engine sets data-vt ('world' | 'appearance' | 'reduced'),
@@ -192,8 +191,6 @@ html[data-vt='reduced']::view-transition-new(root) {
   place-items: center;
   padding: var(--space-6);
   background: var(--veil-bg);
-  -webkit-backdrop-filter: blur(10px) saturate(120%);
-  backdrop-filter: blur(10px) saturate(120%);
   animation: veil-in 180ms var(--ease-out) both;
 }
 .language-veil[data-phase='revealing'] {
@@ -222,7 +219,7 @@ html[data-vt='reduced']::view-transition-new(root) {
   color: var(--muted-foreground);
 }
 @keyframes veil-word-in {
-  from { opacity: 0; transform: translateY(6px); letter-spacing: 0.08em; }
+  from { opacity: 0; transform: translateY(6px); }
 }
 
 /* ── 7. Page loader (route-level suspense) ───────────────── */
@@ -239,14 +236,11 @@ html[data-vt='reduced']::view-transition-new(root) {
 .world-travel-status {
   position: fixed;
   inset-inline: 0;
-  inset-block-end: calc(5.5rem + env(safe-area-inset-bottom, 0px));
+  inset-block-end: calc(1.25rem + var(--player-height, 0px) + env(safe-area-inset-bottom, 0px));
   z-index: 75;
   display: flex;
   justify-content: center;
   pointer-events: none;
-}
-@media (min-width: 1024px) {
-  .world-travel-status { inset-block-end: 2rem; }
 }
 .world-travel-status__pill {
   pointer-events: auto;
@@ -276,7 +270,7 @@ html[data-vt='reduced']::view-transition-new(root) {
   border-radius: var(--skeleton-block-radius);
 }
 .ds-skeleton--circle {
-  border-radius: 999px;
+  border-radius: var(--radius-full);
 }
 .ds-skeleton::after {
   content: '';
@@ -330,8 +324,7 @@ html[data-vt='reduced']::view-transition-new(root) {
 .world-loader--sm { --world-loader-size: 24px; --wl-scale: 0.2; }
 .world-loader--md { --world-loader-size: 64px; --wl-scale: 0.5334; }
 .world-loader--lg { --world-loader-size: 120px; --wl-scale: 1; }
-.wl-glyph,
-.wl-shard {
+.wl-glyph {
   fill: currentColor;
 }
 .world-loader__label {
@@ -374,52 +367,4 @@ html[data-ambient='paused'] :is(.world-atmosphere, .world-motif)::after {
   .world-atmosphere {
     display: none;
   }
-}
-
-/* ── 12. Shared control tokens ───────────────────────────── */
-/* Small chrome controls (the language trigger and menu) used to
-   branch on the theme in JSX. They read these instead; the values
-   for Original and Nebula reproduce the previous classes exactly,
-   and each new world overrides them in its own stylesheet. */
-.theme-light {
-  --control-bg: var(--color-gray-100);
-  --control-bg-hover: var(--color-gray-200);
-  --control-fg: var(--color-gray-700);
-  --control-fg-hover: var(--color-gray-900);
-  --menu-bg: var(--color-white);
-  --menu-border: var(--color-gray-200);
-  --menu-item-fg: var(--color-gray-700);
-  --menu-item-hover: var(--color-gray-100);
-}
-.theme-dark {
-  --control-bg: var(--color-gray-800);
-  --control-bg-hover: var(--color-gray-700);
-  --control-fg: var(--color-gray-300);
-  --control-fg-hover: var(--color-white);
-  --menu-bg: var(--color-gray-900);
-  --menu-border: var(--color-gray-700);
-  --menu-item-fg: var(--color-gray-300);
-  --menu-item-hover: var(--color-gray-800);
-}
-.theme-colorful {
-  --control-bg: color-mix(in srgb, var(--primary) 20%, transparent);
-  --control-bg-hover: color-mix(in srgb, var(--primary) 40%, transparent);
-  --control-fg: var(--accent-text);
-  --control-fg-hover: var(--foreground);
-  --menu-bg: var(--color-gray-900);
-  --menu-border: var(--color-gray-700);
-  --menu-item-fg: var(--color-gray-300);
-  --menu-item-hover: var(--color-gray-800);
-}
-[data-world='multiverse'],
-[data-world='hextech'],
-[data-world='trisolaris'] {
-  --control-bg: var(--surface-2);
-  --control-bg-hover: color-mix(in srgb, var(--primary) 18%, var(--surface-2));
-  --control-fg: var(--foreground);
-  --control-fg-hover: var(--primary);
-  --menu-bg: var(--surface-1);
-  --menu-border: var(--border-strong);
-  --menu-item-fg: var(--foreground);
-  --menu-item-hover: var(--surface-2);
 }

@@ -19,6 +19,7 @@ import {
 import Preview from './axiom-workbench/Preview';
 import { findRemedy, type Remedy } from './axiom-workbench/remedy';
 import Repair, { type AppliedRepair } from './axiom-workbench/Repair';
+import { Note } from './parts';
 import type { DemoProps } from './index';
 
 /** Reads a chosen part or, while nothing is chosen, the first one that fails. */
@@ -27,6 +28,18 @@ const inspected = (reading: Reading | null, picked: PartId | null) =>
   reading?.parts.find((part) => !part.pass) ??
   reading?.parts[0] ??
   null;
+
+/** A choice with its name in front of it. The group names itself for assistive technology. */
+function Choice({ label, children }: { label: string; children: React.ReactNode }) {
+  return (
+    <div className="grid grid-cols-1 gap-x-6 @2xl/demo:grid-cols-[8rem_minmax(0,1fr)]">
+      <p aria-hidden="true" className="flex items-center type-body-sm text-quiet @2xl/demo:h-11">
+        {label}
+      </p>
+      {children}
+    </div>
+  );
+}
 
 /**
  * A component of the design system, rendered for real under one condition,
@@ -126,44 +139,43 @@ export default function AxiomWorkbench({ locale }: DemoProps) {
     WEAKENED[component][0];
 
   return (
-    <div className="space-y-5">
-      <div className="grid grid-cols-1 gap-4">
-        <div className="space-y-2">
-          <p aria-hidden="true" className="type-ui-label">{copy.component}</p>
+    <div className="space-y-10">
+      <div className="space-y-4">
+        <Choice label={copy.component}>
           <Segmented
+            size="lg"
             label={copy.component}
             options={COMPONENTS.map((value) => ({ value, label: copy.components[value] }))}
             value={component}
             onChange={(value) => start(() => setComponent(value))}
           />
-        </div>
-        <div className="space-y-2">
-          <p aria-hidden="true" className="type-ui-label">{copy.condition}</p>
+        </Choice>
+        <Choice label={copy.condition}>
           <Segmented
+            size="lg"
             label={copy.condition}
             options={CONDITIONS.map((value) => ({ value, label: copy.conditions[value] }))}
             value={condition}
             onChange={(value) => start(() => setCondition(value))}
           />
-        </div>
+        </Choice>
         <LiveRegion message={summary} />
+        <p className="type-body-sm measure-reading text-quiet">
+          {copy.notes[condition]}
+          {condition === 'lowContrast' && (
+            <>
+              {' '}
+              <code dir="ltr" className="inline-block type-ui-data text-foreground">
+                {weakened.token}
+              </code>
+              .
+            </>
+          )}
+          {component === 'dialog' && ` ${copy.notes.dialog}`}
+        </p>
       </div>
 
-      <p className="type-ui-body measure-reading text-[var(--muted-foreground)]">
-        {copy.notes[condition]}
-        {condition === 'lowContrast' && (
-          <>
-            {' '}
-            <code dir="ltr" className="inline-block type-ui-data text-[var(--foreground)]">
-              {weakened.token}
-            </code>
-            .
-          </>
-        )}
-        {component === 'dialog' && ` ${copy.notes.dialog}`}
-      </p>
-
-      <div className="grid grid-cols-1 @3xl/demo:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] gap-5">
+      <div className="grid grid-cols-1 gap-x-14 gap-y-10 @3xl/demo:grid-cols-[minmax(0,6fr)_minmax(0,5fr)]">
         <Preview
           label={copy.preview}
           component={component}
@@ -196,7 +208,9 @@ export default function AxiomWorkbench({ locale }: DemoProps) {
         onUndo={undo}
       />
 
-      <p className="type-ui-meta text-[var(--muted-foreground)]">{copy.disclosure}</p>
+      <Note>
+        <p>{copy.disclosure}</p>
+      </Note>
     </div>
   );
 }

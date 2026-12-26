@@ -12,7 +12,7 @@ const project: Project = {
   title: {
     en: 'Inclusive Design System',
     fi: 'Inklusiivinen suunnittelujärjestelmä',
-    ar: 'نظام التصميم الشامل (WCAG 2.2)',
+    ar: 'نظام التصميم الشامل (WCAG\u00A02.2)',
     sv: "Inkluderande designsystem",
     de: "Inklusives Designsystem",
     es: "Sistema de diseño inclusivo",

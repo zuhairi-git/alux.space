@@ -10,7 +10,7 @@
    ring, mono annotations with a glowing signal dot, and suns that
    never settle.
 
-   Type   Space Grotesk (display, tight), Inter (text), IBM Plex
+   Type   Space Grotesk (display, tight), IBM Plex Sans (text), IBM Plex
           Mono (instrument labels); Arabic: IBM Plex Sans Arabic.
    Light  "Observatory": cold white glass, deep navy ink, teal.
    Dark   "The signal":  navy-black space, starlight ink, cyan.
@@ -22,12 +22,12 @@
   /* ALUX loader: a calm, calculated ripple with a faint sheen. */
   --alux-loop: 3.4s;
   --alux-sheen-strength: 0.4;
-  --font-heading: 'Space Grotesk', 'Inter', 'Inter Fallback', system-ui, sans-serif;
-  --font-body: 'Inter', 'Inter Fallback', system-ui, sans-serif;
-  --font-reading: 'Inter', 'Inter Fallback', system-ui, sans-serif;
-  --font-sans: 'Inter', 'Inter Fallback', system-ui, sans-serif;
-  --font-kicker: 'IBM Plex Mono', 'JetBrains Mono', ui-monospace, monospace;
-  --font-mono: 'IBM Plex Mono', 'JetBrains Mono', ui-monospace, monospace;
+  --font-heading: 'Space Grotesk', 'IBM Plex Sans', 'IBM Plex Sans Fallback', system-ui, sans-serif;
+  --font-body: 'IBM Plex Sans', 'IBM Plex Sans Fallback', system-ui, sans-serif;
+  --font-reading: 'IBM Plex Sans', 'IBM Plex Sans Fallback', system-ui, sans-serif;
+  --font-sans: 'IBM Plex Sans', 'IBM Plex Sans Fallback', system-ui, sans-serif;
+  --font-kicker: 'IBM Plex Mono', ui-monospace, monospace;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
 
   --type-display-size: clamp(2.6rem, 1.75rem + 3.6vw, 5rem);
   --type-display-line: 1.02;
@@ -56,10 +56,6 @@
   --btn-radius-sm: 999px;
   --btn-radius-md: 999px;
   --btn-radius-lg: 999px;
-  --icon-surface-radius-sm: 14px;
-  --icon-surface-radius-md: 14px;
-  --icon-surface-radius-lg: 14px;
-  --icon-surface-radius-xl: 14px;
 
   --world-duration: 240ms;
   --world-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -77,7 +73,6 @@
   --surface-1: #0d1729;
   --surface-2: #13203a;
   --surface-floating: rgba(5, 11, 24, 0.86);
-  --surface-glass: rgba(13, 23, 41, 0.72);
   --border-subtle: rgba(189, 222, 240, 0.13);
   --border-strong: rgba(189, 222, 240, 0.28);
   --specular-top: rgba(189, 222, 240, 0.06);
@@ -85,12 +80,9 @@
   --ts-veil-strong: rgba(189, 222, 240, 0.07);
   --ts-accent-soft: rgba(46, 232, 255, 0.08);
 
-  --primary-50: #ecfcfd;  --primary-100: #d2f7fa; --primary-200: #a3eef4; --primary-300: #8ae8f0;
+  --primary-300: #8ae8f0;
   --primary-400: #2ee8ff; --primary-500: #4fd2e0; --primary-600: #2fb3c4; --primary-700: #1e8b9a;
-  --primary-800: #166771; --primary-900: #0e454c; --primary-950: #072a2f;
   --primary: #2ee8ff;
-  --primary-hover: #8af2ff;
-  --primary-dark: #00b8d4;
   --primary-glow: rgba(46, 232, 255, 0.32);
   --gradient-start: #2ee8ff;
   --gradient-mid: #ab9af4;
@@ -104,14 +96,6 @@
   --card-to-bg: rgba(189, 222, 240, 0.025);
   --card-border: rgba(189, 222, 240, 0.13);
   --card-border-hover: rgba(46, 232, 255, 0.55);
-  --card-shadow-color: rgba(46, 232, 255, 0.16);
-  --section-alt: #07101f;
-  --section-alt-2: #0a1426;
-  --dropdown-bg: #0d1729;
-  --dropdown-border: rgba(189, 222, 240, 0.28);
-  --dropdown-text: #edf5ff;
-  --nav-bg: rgba(5, 11, 24, 0.86);
-  --nav-border: rgba(189, 222, 240, 0.13);
   --scrollbar-thumb: #2a3b57;
   --scrollbar-thumb-hover: #2ee8ff;
   --btn-primary-bg: #2ee8ff;
@@ -119,12 +103,6 @@
   --btn-primary-gradient: #2ee8ff;
   --btn-primary-gradient-hover: #edf5ff;
   --text-on-primary: #061323;
-  --text-on-primary-rgb: 6 19 35;
-  --gradient-cosmic: linear-gradient(135deg, #0b2a44, #2c2160 55%, #4a2a10);
-  --glow-primary-rgb: 46 232 255;
-  --glow-secondary-rgb: 171 154 244;
-  --glow-tertiary-rgb: 233 154 66;
-  --mobile-accent-rgb: 115 226 237;
 
   --ts-focus: #2ee8ff;
   --fx-1: #e99a42;
@@ -146,7 +124,6 @@
   --surface-1: #ffffff;
   --surface-2: #e8eff7;
   --surface-floating: rgba(245, 248, 252, 0.88);
-  --surface-glass: rgba(255, 255, 255, 0.8);
   --border-subtle: rgba(19, 42, 72, 0.13);
   --border-strong: rgba(19, 42, 72, 0.25);
   --specular-top: rgba(255, 255, 255, 0.8);
@@ -154,12 +131,9 @@
   --ts-veil-strong: rgba(19, 42, 72, 0.07);
   --ts-accent-soft: rgba(0, 107, 128, 0.07);
 
-  --primary-50: #e8f6f7;  --primary-100: #c9eaec; --primary-200: #93d4d9; --primary-300: #5bbac2;
+  --primary-300: #5bbac2;
   --primary-400: #2c9ea8; --primary-500: #128a94; --primary-600: #006b80; --primary-700: #065e66;
-  --primary-800: #05464c; --primary-900: #032f33; --primary-950: #021c1f;
   --primary: #006b80;
-  --primary-hover: #00515f;
-  --primary-dark: #003d48;
   --primary-glow: rgba(0, 107, 128, 0.2);
   --gradient-start: #006b80;
   --gradient-mid: #6852ac;
@@ -173,14 +147,6 @@
   --card-to-bg: rgba(255, 255, 255, 0.6);
   --card-border: rgba(19, 42, 72, 0.13);
   --card-border-hover: rgba(0, 107, 128, 0.5);
-  --card-shadow-color: rgba(0, 107, 128, 0.12);
-  --section-alt: #edf2f8;
-  --section-alt-2: #e5ecf5;
-  --dropdown-bg: #ffffff;
-  --dropdown-border: rgba(19, 42, 72, 0.25);
-  --dropdown-text: #111e35;
-  --nav-bg: rgba(245, 248, 252, 0.88);
-  --nav-border: rgba(19, 42, 72, 0.13);
   --scrollbar-thumb: #b5c3d6;
   --scrollbar-thumb-hover: #006b80;
   --btn-primary-bg: #006b80;
@@ -188,12 +154,6 @@
   --btn-primary-gradient: #006b80;
   --btn-primary-gradient-hover: #111e35;
   --text-on-primary: #ffffff;
-  --text-on-primary-rgb: 255 255 255;
-  --gradient-cosmic: linear-gradient(135deg, #0b3a4a, #3b2c6e 55%, #6b3410);
-  --glow-primary-rgb: 0 107 128;
-  --glow-secondary-rgb: 104 82 172;
-  --glow-tertiary-rgb: 168 82 26;
-  --mobile-accent-rgb: 8 119 130;
 
   --ts-focus: #006b80;
   --fx-1: #d98530;
@@ -281,14 +241,6 @@
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
 }
-:is(:root, .world-scope)[data-world='trisolaris'] .surface-floating {
-  background: var(--surface-floating);
-  border: 1px solid var(--border-subtle);
-  border-radius: 999px;
-  box-shadow: none;
-  -webkit-backdrop-filter: blur(20px);
-  backdrop-filter: blur(20px);
-}
 :is(:root, .world-scope)[data-world='trisolaris'] .surface-menu {
   background: var(--surface-2);
   border: 1px solid var(--border-strong);
@@ -296,56 +248,36 @@
   box-shadow: 0 24px 80px rgba(0, 0, 0, 0.22);
 }
 
-/* ── 4. Signal eyebrows ───────────────────────────────────── */
-:is(:root, .world-scope)[data-world='trisolaris'] .editorial-kicker {
-  color: var(--primary);
-}
-:is(:root, .world-scope)[data-world='trisolaris'] .editorial-kicker::before {
-  content: '';
-  display: inline-block;
-  inline-size: 6px;
-  block-size: 6px;
-  margin-inline-end: 10px;
-  vertical-align: 0.12em;
-  border-radius: 50%;
-  background: var(--primary);
-  box-shadow: 0 0 15px var(--primary);
-  animation: ts-signal 2.4s ease-in-out infinite;
-}
-@keyframes ts-signal {
-  50% { opacity: 0.45; box-shadow: 0 0 4px var(--primary); }
-}
-
 /* ── 5. Circular controls ─────────────────────────────────── */
 :is(:root, .world-scope)[data-world='trisolaris'] .ds-btn {
   transition: background var(--world-duration) var(--world-ease), color var(--world-duration) var(--world-ease), border-color var(--world-duration) var(--world-ease), transform var(--world-duration) var(--world-ease);
 }
-:is(:root, .world-scope)[data-world='trisolaris'] :is(.ds-btn--primary, .ds-btn--secondary, .ds-btn--outline, .ds-btn--cosmic, .wp-btn, .wp-btn-alt) {
+:is(:root, .world-scope)[data-world='trisolaris'] :is(.ds-btn--primary, .ds-btn--secondary, .wp-btn) {
   border-radius: 999px;
   font-family: var(--font-body);
   font-weight: 600;
   letter-spacing: 0.06em;
 }
-:is(:root, .world-scope)[data-world='trisolaris'] :is(.ds-btn--primary, .ds-btn--cosmic, .wp-btn) {
+:is(:root, .world-scope)[data-world='trisolaris'] :is(.ds-btn--primary, .wp-btn) {
   background: var(--btn-primary-gradient);
   color: var(--text-on-primary);
   border: 1px solid transparent;
   box-shadow: 0 0 0 0 var(--primary-glow);
 }
-:is(:root, .world-scope)[data-world='trisolaris'] :is(.ds-btn--primary, .ds-btn--cosmic, .wp-btn):hover {
+:is(:root, .world-scope)[data-world='trisolaris'] :is(.ds-btn--primary, .wp-btn):hover {
   background: var(--foreground);
   color: var(--background);
   transform: translateY(-2px);
   box-shadow: 0 10px 30px -12px var(--primary-glow);
 }
-:is(:root, .world-scope)[data-world='trisolaris'] :is(.ds-btn--secondary, .ds-btn--outline, .wp-btn-alt) {
+:is(:root, .world-scope)[data-world='trisolaris'] .ds-btn--secondary {
   background: var(--ts-veil);
   color: var(--muted-foreground);
   border: 1px solid var(--border-subtle);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
 }
-:is(:root, .world-scope)[data-world='trisolaris'] :is(.ds-btn--secondary, .ds-btn--outline, .wp-btn-alt):hover {
+:is(:root, .world-scope)[data-world='trisolaris'] .ds-btn--secondary:hover {
   background: var(--ts-veil-strong);
   color: var(--foreground);
   border-color: var(--border-strong);
@@ -360,28 +292,6 @@
 }
 :is(:root, .world-scope)[data-world='trisolaris'] .ds-input:focus {
   border-block-end-color: var(--primary);
-}
-
-/* Search: a capsule of glass with an instrument readout. */
-:is(:root, .world-scope)[data-world='trisolaris'] .search-trigger {
-  border-radius: 999px;
-  border-color: var(--border-subtle);
-  background: var(--ts-veil);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-  transition: color var(--world-duration) var(--world-ease), border-color var(--world-duration) var(--world-ease), background var(--world-duration) var(--world-ease);
-}
-:is(:root, .world-scope)[data-world='trisolaris'] .search-trigger:hover {
-  background: var(--ts-veil-strong);
-  border-color: var(--border-strong);
-}
-:is(:root, .world-scope)[data-world='trisolaris'] .search-trigger--field {
-  padding-inline: 1.35rem 0.6rem;
-}
-:is(:root, .world-scope)[data-world='trisolaris'] .search-trigger__kbd {
-  border-radius: 999px;
-  background: transparent;
-  letter-spacing: 0.08em;
 }
 
 /* Back to top: a body in orbit — the reading progress is a thin
@@ -530,10 +440,7 @@ html[data-vt='world'][data-vt-from='trisolaris']::view-transition-old(root) {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  :is(:root, .world-scope)[data-world='trisolaris'] .editorial-kicker::before {
-    animation: none;
-  }
-  :is(:root, .world-scope)[data-world='trisolaris'] :is(.ds-btn--primary, .ds-btn--cosmic):hover {
+  :is(:root, .world-scope)[data-world='trisolaris'] .ds-btn--primary:hover {
     transform: none;
   }
 }

@@ -1,9 +1,10 @@
 'use client';
 
 import React, { useMemo, useRef, useState } from 'react';
-import { Button, Icon } from '@/design-system';
+import { Button } from '@/design-system';
 import { promptForgeCopy } from '@/content/portfolio/promptforge/demo';
 import { localize } from '@/content/schema';
+import { Figure } from './parts';
 import type { DemoProps } from './index';
 import { auditSpec, describeCheck } from './promptforge-canvas/audit';
 import Composer, { matchSentence } from './promptforge-canvas/Composer';
@@ -68,14 +69,11 @@ export default function PromptForgeCanvas({ locale }: DemoProps) {
   ] as const;
 
   return (
-    <div className="space-y-5">
-      <p className="flex items-start gap-2.5 type-ui-body text-[var(--muted-foreground)]">
-        <Icon name="rule" size="sm" className="mt-0.5 text-[var(--project-accent)]" />
-        <span className="measure-reading">{copy.rules}</span>
-      </p>
+    <div className="space-y-10">
+      <p className="max-w-3xl type-lead">{copy.rules}</p>
 
-      <div className="grid grid-cols-1 gap-6 @2xl/demo:gap-0 @2xl/demo:overflow-hidden @2xl/demo:rounded-2xl @2xl/demo:border @2xl/demo:border-[var(--border-strong)] @4xl/demo:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-        <div className="border-[var(--border-strong)] @2xl/demo:border-b @2xl/demo:p-6 @4xl/demo:border-b-0 @4xl/demo:border-e">
+      <div className="grid grid-cols-1 gap-x-14 gap-y-12 @4xl/demo:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+        <div>
           <Composer
             brief={brief}
             match={match}
@@ -91,9 +89,8 @@ export default function PromptForgeCanvas({ locale }: DemoProps) {
           {/* In one column the preview is below the fold of the controls. */}
           <Button
             type="button"
-            variant="tertiary"
-            size="sm"
-            className="mt-6 w-full border border-[var(--border-strong)] text-[var(--foreground)]! @4xl/demo:hidden"
+            variant="secondary"
+            className="mt-6 @4xl/demo:hidden"
             onClick={() => {
               previewHeading.current?.focus({ preventScroll: true });
               previewHeading.current?.scrollIntoView({ block: 'start' });
@@ -103,13 +100,13 @@ export default function PromptForgeCanvas({ locale }: DemoProps) {
           </Button>
         </div>
 
-        <div className="space-y-8 rounded-2xl bg-[var(--surface-2)] p-3 pt-5 @2xl/demo:rounded-none @2xl/demo:p-6">
-          <div className="space-y-4">
-            <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-              <h4 ref={previewHeading} tabIndex={-1} className="scroll-mt-28 type-ui-heading focus:outline-none">
+        <div className="min-w-0 space-y-12">
+          <div className="rule-t-strong space-y-5 pt-4">
+            <div>
+              <h4 ref={previewHeading} tabIndex={-1} className="scroll-mt-28 type-h3">
                 {copy.preview}
               </h4>
-              <p className="type-ui-meta text-[var(--muted-foreground)]">{copy.sample}</p>
+              <p className="type-body-sm text-quiet">{copy.sample}</p>
             </div>
             {/* A new intent or a new last step starts the sample screen over. */}
             <Preview
@@ -118,12 +115,9 @@ export default function PromptForgeCanvas({ locale }: DemoProps) {
               copy={copy}
               panel={panel}
             />
-            <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--border-subtle)] @2xl/demo:grid-cols-4">
+            <dl className="grid grid-cols-2 gap-x-6 gap-y-4 pt-3 @2xl/demo:grid-cols-4">
               {readout.map(([label, value]) => (
-                <div key={label} className="bg-[var(--surface-1)] px-3 py-2">
-                  <dt className="type-ui-meta text-[var(--muted-foreground)]">{label}</dt>
-                  <dd className="type-ui-body font-semibold nums-tabular">{pixels(value)}</dd>
-                </div>
+                <Figure key={label} size="sm" label={label} value={pixels(value)} />
               ))}
             </dl>
           </div>

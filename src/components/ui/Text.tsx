@@ -8,7 +8,7 @@ import React from 'react';
  * values come from the tokens, so nothing here branches on locale.
  *
  *   <Text variant="lead" measure="lead">…</Text>
- *   <Text variant="kicker" tone="primary">Case study</Text>
+ *   <Text variant="body-sm" tone="muted">2024, Helsinki</Text>
  *   <Text variant="ui-data" as="td">1,204</Text>
  *
  * For headings use <Heading>, which keeps the document outline (h1–h6)
@@ -17,7 +17,7 @@ import React from 'react';
 
 export type TextVariant =
   // A. Editorial
-  | 'display'
+  | 'title' | 'statement' | 'display'
   | 'h1' | 'h2' | 'h3' | 'h4'
   | 'lead' | 'reading' | 'body' | 'body-sm'
   | 'caption' | 'micro' | 'kicker' | 'metric'
@@ -51,6 +51,8 @@ export type TextProps = TextOwnProps &
 
 // The class names are written out in full so Tailwind can see them.
 export const TEXT_VARIANTS: Record<TextVariant, { tag: React.ElementType; cls: string }> = {
+  title:        { tag: 'h1',   cls: 'type-title' },
+  statement:    { tag: 'p',    cls: 'type-statement' },
   display:      { tag: 'h1',   cls: 'type-display' },
   h1:           { tag: 'h1',   cls: 'type-h1' },
   h2:           { tag: 'h2',   cls: 'type-h2' },

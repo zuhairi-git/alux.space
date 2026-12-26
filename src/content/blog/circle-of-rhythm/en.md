@@ -59,4 +59,4 @@ As designers and product owners, our work requires both analytical thinking and 
 
 The future of work isn't about pushing harder—it's about working smarter. By understanding and respecting our natural rhythms, we can achieve more while maintaining our well-being and creative edge.
 
-> Your rhythm might differ slightly from others'. The key is to observe your patterns and adapt this framework to your personal cycle of productivity.
+> Your rhythm might differ slightly from others'. The key is to ==observe your patterns== and adapt this framework to your personal cycle of productivity.

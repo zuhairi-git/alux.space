@@ -73,7 +73,7 @@ function collect() {
 
     // Names handed straight to an icon must resolve to a glyph.
     const direct = [
-      ...text.matchAll(/<(?:Icon|IconSurface|ButtonIcon|Glyph)\b[^>]*?\bname=\{?["']([a-z0-9_-]+)["']/g),
+      ...text.matchAll(/<(?:Icon|ButtonIcon|Glyph)\b[^>]*?\bname=\{?["']([a-z0-9_-]+)["']/g),
       ...text.matchAll(/\bicon:\s*["']([a-z0-9_-]+)["']/g),
       ...text.matchAll(/\bicon=["']([a-z0-9_-]+)["']/g),
     ];

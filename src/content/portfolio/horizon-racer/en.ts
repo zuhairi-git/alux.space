@@ -1,7 +1,7 @@
 import type { CaseStudy } from '../../schema';
 
 const study: CaseStudy = {
-  title: 'Horizon Racer',
+  title: 'Horizon ==Racer==',
   subtitle: 'Five games behind one garage, and not one image file',
   appIcon: '/images/portfolio/horizon-racer/icon.png',
   roles: ['Game Design', 'Art Direction', 'Systems Design', 'Kotlin Multiplatform', 'Store Release'],
@@ -26,7 +26,7 @@ const study: CaseStudy = {
           type: 'prose',
           lead: true,
           paragraphs: [
-            'Horizon Racer started as one road running to the horizon and grew into a platform for games about driving. Three are races and two are quick traffic puzzles. They share a garage, a wallet and a driver level, so a coin earned in one is worth the same in all of them.',
+            'Horizon Racer started as one road running to the horizon and grew into a platform for games about driving. Three are races and two are quick traffic puzzles. They share a garage, a wallet and a driver level, so ==a coin earned in one is worth the same in all of them.==',
             'Everything on screen is drawn by the game itself, and everything you hear is synthesized. The app carries no pictures and no recordings, and it plays offline.',
           ],
         },
@@ -143,7 +143,7 @@ const study: CaseStudy = {
         {
           type: 'list',
           items: [
-            'A shared garage is a promise. Prices have to be fair in every world before a common wallet feels generous.',
+            '==A shared garage is a promise.== Prices have to be fair in every world before a common wallet feels generous.',
             'When a world is a contract rather than a special case, the rest of the app does not have to know how many there are.',
             'Taking out a finished feature is part of the work. A style that changes everything replaced one that changed only the cars.',
             'Small puzzles next to long races give the app a reason to be opened for two minutes.',

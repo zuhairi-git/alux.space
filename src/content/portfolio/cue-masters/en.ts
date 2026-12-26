@@ -1,7 +1,7 @@
 import type { CaseStudy } from '../../schema';
 
 const study: CaseStudy = {
-  title: 'Cue Masters',
+  title: 'Cue ==Masters==',
   subtitle: 'Eight-ball, nine-ball and snooker: four worlds, one engine',
   appIcon: '/images/portfolio/cue-masters/icon.png',
   roles: ['Game Design', 'Product Design', 'Physics & Feel', 'Design Systems', 'Online Play', 'Accessibility'],
@@ -26,7 +26,7 @@ const study: CaseStudy = {
           type: 'prose',
           lead: true,
           paragraphs: [
-            'Cue Masters is a pool and snooker game that takes the table seriously and the player kindly. The balls behave like balls, the pockets have the right size, and nothing is sold for real money.',
+            'Cue Masters is a pool and snooker game that takes the table seriously and the player kindly. The balls behave like balls, the pockets have the right size, and ==nothing is sold for real money.==',
             'I began by studying the genre: what the popular cue games do well, and what their players complain about. The second list became rules for this one. Aim help is a setting and never for sale, there are no entry fees that drain your coins, and a lost match still moves something forward. The only equipment that changes play is two cues bought with coins you earn. They are 12% better at one thing each, and work only against the computer.',
           ],
         },
@@ -177,7 +177,7 @@ const study: CaseStudy = {
             'The complaints about a genre are a better brief than its best features.',
             'Real proportions settle arguments. When the pockets follow the official ratios, a hard shot is hard for a reason a player can accept.',
             'A theme is only finished when a test can fail it. Contrast and missing translations were easy to overlook by eye across four worlds.',
-            'Kind design is mostly leaving things out: no countdowns, no paid aim, no streak that breaks in a day.',
+            'Kind design is ==mostly leaving things out==: no countdowns, no paid aim, no streak that breaks in a day.',
           ],
         },
       ],

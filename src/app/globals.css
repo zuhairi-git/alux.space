@@ -6,10 +6,8 @@
 @import "../design-system/controls.css";
 @import "../design-system/previews.css";
 @import "../design-system/loader.css";
-@import "../design-system/portrait-card.css";
-@import "../design-system/hero-statement.css";
+@import "../design-system/index-rows.css";
 @import "../design-system/worlds/index.css";
-
 
 /* -------------------------------------------------------
    All design tokens (colors, typography, spacing, motion,
@@ -29,7 +27,10 @@
    branching in components.
    ------------------------------------------------------- */
 
-/* Alux Foundations 2.0 — 4-Tier Surface & Editorial Utilities */
+/* ── Surfaces ─────────────────────────────────────────────────
+   Panels as the other worlds and the app prototypes draw them. In the
+   default world the first two are a ruled block and the menus an ink
+   outline on paper (worlds/original.css). */
 .surface-panel {
   background-color: var(--surface-1);
   border: 1px solid var(--border-subtle, var(--card-border));
@@ -42,156 +43,12 @@
   box-shadow: inset 0 1px 0 0 var(--specular-top, transparent), var(--surface-shadow-md);
 }
 
-/* Menus that open over the page: the floating surface, opaque. Translucency
+/* Menus that open over the page: an opaque surface. Translucency
    behind a list of links lets the page's own text show through the menu. */
 .surface-menu {
   background-color: var(--surface-1);
   border: 1px solid var(--border-strong, var(--card-border));
   box-shadow: inset 0 1px 0 0 var(--specular-top, transparent), var(--surface-shadow-lg);
-}
-
-/* The break between the sections of an article (ChapterDivider). */
-.chapter-divider {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  margin-block: 4.5rem 2rem;
-  padding-block-start: 0.5rem;
-}
-.chapter-divider__wash {
-  position: absolute;
-  inset-inline: 0;
-  inset-block-start: 0;
-  block-size: 6rem;
-  border-start-start-radius: 2rem;
-  border-start-end-radius: 2rem;
-  pointer-events: none;
-  opacity: 0.8;
-  background-image: linear-gradient(to bottom, color-mix(in srgb, var(--primary) 18%, transparent) 0%, color-mix(in srgb, var(--primary-glow, var(--primary)) 16%, transparent) 38%, transparent 100%);
-}
-.chapter-divider > :not(.chapter-divider__wash) { position: relative; }
-.chapter-divider__rule {
-  display: flex;
-  align-items: center;
-  inline-size: 100%;
-  max-inline-size: 36rem;
-  margin-block-end: 2rem;
-}
-.chapter-divider__line {
-  flex: 1 1 0;
-  block-size: 1px;
-  background-image: linear-gradient(to right, transparent 0%, color-mix(in srgb, var(--primary) 42%, transparent) 52%, color-mix(in srgb, var(--primary-600, var(--primary)) 72%, transparent) 100%);
-}
-.chapter-divider__line--end { transform: scaleX(-1); }
-.chapter-divider__dots {
-  display: flex;
-  gap: 0.5rem;
-  padding-inline: 0.75rem;
-}
-.chapter-divider__dots > span {
-  inline-size: 6px;
-  block-size: 6px;
-  border-radius: 999px;
-  opacity: 0.7;
-  animation: chapter-divider-breathe 2s ease-in-out infinite alternate;
-}
-.chapter-divider__dots > span:nth-child(1) { background: var(--primary-300, var(--primary)); }
-.chapter-divider__dots > span:nth-child(2) { background: var(--primary); animation-delay: 0.3s; }
-.chapter-divider__dots > span:nth-child(3) { background: var(--primary-700, var(--primary)); animation-delay: 0.6s; }
-@keyframes chapter-divider-breathe {
-  from { transform: scale(1); opacity: 0.55; }
-  to { transform: scale(1.18); opacity: 0.85; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .chapter-divider__dots > span { animation: none; }
-}
-.chapter-divider__tile {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  inline-size: 5rem;
-  block-size: 5rem;
-  margin-block-end: 1rem;
-  border-radius: var(--icon-surface-radius-xl, 1.5rem);
-  color: var(--primary);
-  background-image: linear-gradient(180deg, color-mix(in srgb, var(--primary) 14%, var(--surface-1)) 0%, color-mix(in srgb, var(--surface-1) 94%, transparent) 100%);
-  border: 1px solid color-mix(in srgb, var(--primary) 22%, var(--card-border));
-  box-shadow: 0 20px 40px -28px color-mix(in srgb, var(--primary) 60%, transparent);
-}
-.chapter-divider__tile > span { opacity: 0.9; line-height: 1; }
-.chapter-divider__title {
-  margin: 0;
-  color: var(--foreground);
-  text-wrap: balance;
-  scroll-margin-block-start: 6rem;
-}
-.chapter-divider__title:focus { outline: none; }
-.chapter-divider__accent {
-  display: block;
-  inline-size: 56%;
-  max-inline-size: 20rem;
-  block-size: 2px;
-  margin-block: 0.5rem 1.25rem;
-  border-radius: 999px;
-  background-image: linear-gradient(90deg, color-mix(in srgb, var(--primary-400, var(--primary)) 48%, transparent) 0%, var(--primary) 48%, color-mix(in srgb, var(--primary-700, var(--primary)) 58%, transparent) 100%);
-}
-.chapter-divider__top {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
-  min-block-size: 2.75rem;
-  padding-inline: 0.5rem;
-  color: var(--muted-foreground);
-  text-decoration: none;
-  transition: color 0.3s ease;
-}
-.chapter-divider__top:hover { color: var(--primary); }
-/* What follows a divider starts close to it, as text does after a heading. */
-.alux-prose > .chapter-divider + * { margin-block-start: 0.5rem; }
-
-/* The prefixed blur line goes first. The CSS build keeps only the last of the
-   pair, and Chrome and Firefox read only the unprefixed one; the other way
-   round, the bar loses its blur and the page shows through it. */
-.surface-floating {
-  background-color: var(--surface-floating);
-  -webkit-backdrop-filter: blur(20px) saturate(160%);
-  backdrop-filter: blur(20px) saturate(160%);
-  border: 1px solid var(--border-subtle, var(--card-border));
-  box-shadow: inset 0 1px 0 0 var(--specular-top, transparent), var(--surface-shadow-lg);
-}
-/* Without blur the bar is solid, so nothing behind it shows through. */
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .surface-floating { background-color: var(--surface-1); }
-}
-
-/* A case-study chapter rises into place as it enters the screen. It is tied to
-   the scroll position, so a browser without scroll timelines, a printout and
-   a visitor who prefers less motion all get the text as it is. */
-@supports (animation-timeline: view()) {
-  @media screen and (prefers-reduced-motion: no-preference) {
-    .chapter-rise {
-      animation: chapter-rise linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 22%;
-    }
-  }
-}
-@keyframes chapter-rise {
-  from { opacity: 0; transform: translateY(14px); }
-}
-
-/* Same values as the type-kicker utility, plus the accent colour.
-   The tokens handle Arabic (no caps, no tracking, Arabic face). */
-.editorial-kicker {
-  font-family: var(--font-kicker);
-  font-size: var(--type-kicker-size);
-  line-height: var(--type-kicker-line);
-  font-weight: var(--type-kicker-weight);
-  letter-spacing: var(--type-kicker-track);
-  text-transform: var(--type-kicker-case);
-  color: var(--primary);
 }
 
 .font-mono-tabular {
@@ -254,65 +111,31 @@ body {
   direction: ltr;
 }
 
-/* Card component styling */
+/* ── Cards ────────────────────────────────────────────────────
+   Card.tsx and SurfaceCard.tsx. This is the boxed card of the other
+   worlds and of the app prototypes; in the default world a card is a
+   ruled block (worlds/original.css). */
 .theme-card {
   position: relative;
   border-radius: var(--card-radius);
-  padding: 2px;
-  transform-style: preserve-3d;
 }
 
-.theme-card-glow {
-  position: absolute;
-  inset: -1px;
-  border-radius: var(--card-radius);
-  filter: blur(1.25rem);
-  transition: all 0.4s ease;
-  opacity: 0.5;
-  background: linear-gradient(to right, var(--card-shadow-color), var(--card-shadow-color));
-}
-
-.theme-card-glow-primary {
-  --card-shadow-color: rgba(168, 85, 247, 0.2);
-}
-
-.theme-card-glow-secondary {
-  --card-shadow-color: var(--primary-glow);
-}
-
-.theme-card-glow-tertiary {
-  --card-shadow-color: rgba(124, 58, 237, 0.2);
-}
-
-.theme-card-glow-muted {
-  --card-shadow-color: rgba(156, 163, 175, 0.2);
-}
-
-.theme-card-content {
+.theme-card-content,
+.theme-card-flex {
   position: relative;
-  backdrop-filter: blur(0.25rem);
-  transition: all 0.4s ease;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
   overflow: hidden;
   background: linear-gradient(to bottom right, var(--card-from-bg), var(--card-to-bg));
   border: 1px solid var(--card-border);
   border-radius: var(--card-radius);
-  z-index: 1;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
+  backdrop-filter: blur(var(--blur-xs));
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
-.theme-card-flex {
-  position: relative;
-  border-radius: var(--card-radius);
-  backdrop-filter: blur(0.25rem);
-  transition: all 0.4s ease;
-  overflow: hidden;
-  background: linear-gradient(to bottom right, var(--card-from-bg), var(--card-to-bg));
-  border: 1px solid color-mix(in srgb, var(--card-border) 70%, transparent);
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
+.theme-card-content {
+  height: 100%;
 }
 
 .theme-card-content:hover,
@@ -320,186 +143,16 @@ body {
   border-color: var(--card-border-hover);
 }
 
-/* Light theme specific card styling */
-.theme-light .theme-card-content {
-  border-radius: var(--card-radius);
-  box-shadow: 0 2px 8px -2px rgba(0, 0, 0, 0.04), 0 1px 3px -1px rgba(0, 0, 0, 0.02);
-}
-
-.theme-light .theme-card-content:hover {
-  box-shadow: 0 8px 20px -4px rgba(0, 0, 0, 0.08), 0 4px 8px -4px rgba(0, 0, 0, 0.04);
-}
-
-/* Dark theme specific card styling */
-.theme-dark .theme-card-content {
-  border-radius: var(--card-radius);
-}
-
-.theme-light .theme-card-flex,
-.theme-dark .theme-card-flex {
-  border-radius: var(--card-radius);
-}
-
-.theme-light .theme-card,
-.theme-dark .theme-card {
-  border-radius: var(--card-radius);
-}
-
-.theme-light .theme-card-glow {
-  opacity: 0.3;
-}
-
-.theme-light .theme-card-glow:hover {
-  opacity: 0.5;
-}
-
-.theme-light .theme-card-glow-primary {
-  --card-shadow-color: rgba(168, 85, 247, 0.1);
-}
-
-.theme-light .theme-card-glow-secondary {
-  --card-shadow-color: rgba(59, 130, 246, 0.1);
-}
-
-.theme-light .theme-card-glow-tertiary {
-  --card-shadow-color: rgba(124, 58, 237, 0.1);
-}
-
-/* Ensure images stay contained within cards */
-.theme-card img {
-  transition: transform 0.3s;
-  transform-origin: center center;
-}
-
-.theme-card .overflow-hidden {
-  z-index: 10;
-}
-
-/* Blog cards equal height fix */
-.grid>.flex>.theme-card {
-  height: 100%;
-  width: 100%;
-}
-
-/* Blog filter select styling */
+/* The list of a native select is drawn by the browser, so it needs plain colours. */
 .theme-dark select option,
 .theme-colorful select option {
-  background-color: var(--color-select-dark);
+  background-color: var(--background);
   color: var(--foreground);
 }
 
 .theme-light select option {
   background-color: var(--color-white);
-  color: var(--color-gray-800);
-}
-
-/* Blog post content in light theme */
-.theme-light .prose {
-  color: var(--color-gray-700);
-}
-
-.theme-light .prose h2,
-.theme-light .prose h3,
-.theme-light .prose h4 {
-  color: var(--color-gray-800);
-}
-
-.theme-light .prose a {
-  color: var(--primary);
-}
-
-.theme-light .prose img {
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-}
-
-/* Colorful theme specific card styling */
-.theme-colorful .theme-card {
-  position: relative;
-  border-radius: var(--card-radius);
-  padding: 2px;
-  transform-style: preserve-3d;
-}
-
-.theme-colorful .theme-card-content {
-  position: relative;
-  border-radius: var(--card-radius);
-  backdrop-filter: blur(0.75rem);
-  transition: all 0.4s ease;
-  overflow: hidden;
-  background: linear-gradient(135deg, var(--card-from-bg), var(--card-to-bg));
-  border: 1px solid color-mix(in srgb, var(--card-border) 60%, transparent);
-  z-index: 1;
-}
-
-.theme-colorful .theme-card-flex {
-  position: relative;
-  border-radius: var(--card-radius);
-  backdrop-filter: blur(0.75rem);
-  transition: all 0.4s ease;
-  overflow: hidden;
-  background: linear-gradient(135deg, var(--card-from-bg), var(--card-to-bg));
-  border: 1px solid color-mix(in srgb, var(--card-border) 60%, transparent);
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-}
-
-.theme-colorful .theme-card-content:hover {
-  border-color: var(--card-border-hover);
-  box-shadow: 0 8px 20px -4px rgba(0, 0, 0, 0.15), 0 4px 8px -4px rgba(0, 0, 0, 0.08);
-}
-
-.theme-colorful .theme-card-glow {
-  display: none;
-  /* Hide the glow effect completely */
-}
-
-/* Remove the hover glow state for colorful theme */
-.theme-colorful .theme-card:hover .theme-card-glow {
-  display: none;
-}
-
-.theme-colorful .theme-card-glow-primary,
-.theme-colorful .theme-card-glow-secondary,
-.theme-colorful .theme-card-glow-tertiary,
-.theme-colorful .theme-card-glow-muted {
-  display: none;
-}
-
-/* Headings in colorful theme - no glow */
-.theme-colorful h1,
-.theme-colorful h2,
-.theme-colorful h3 {
-  text-shadow: none;
-}
-
-.theme-colorful .bg-gradient-to-r {
-  background-size: 200% 200%;
-}
-
-/* Color theme text visibility - no glow */
-.theme-colorful .text-transparent.bg-clip-text {
-  filter: none;
-}
-
-/* Improve blog card visibility in colorful theme */
-.theme-colorful .theme-card {
-  transform: translateZ(0);
-  will-change: transform;
-}
-
-/* Ensure navigation name visibility */
-.theme-colorful .text-transparent {
-  -webkit-text-stroke: 0.2px rgba(255, 255, 255, 0.1);
-}
-
-/* Timeline Card specific styles */
-.perspective-1000 h3 {
-  text-shadow: none !important;
-}
-
-.perspective-1000 {
-  perspective: 1000px;
+  color: var(--foreground);
 }
 
 /* Hide scrollbars inside mobile prototype frames */
@@ -528,107 +181,29 @@ body {
   scrollbar-width: none;
 }
 
-/* Global Thin Scrollbar Styling */
+/* A hairline scrollbar in the colours of the look. */
 * {
-  /* Firefox */
   scrollbar-width: thin;
   scrollbar-color: var(--scrollbar-thumb) transparent;
 }
-
-/* WebKit browsers (Chrome, Safari, Edge) */
 ::-webkit-scrollbar {
   width: 1px;
   height: 1px;
 }
-
 ::-webkit-scrollbar-track {
   background: transparent;
 }
-
-/* Theme-specific scrollbar colors */
 ::-webkit-scrollbar-thumb {
   background: var(--scrollbar-thumb);
-  border-radius: 10px;
 }
-
 ::-webkit-scrollbar-thumb:hover {
   background: var(--scrollbar-thumb-hover);
 }
 
-/* Firefox specific customization - using color-scheme */
-@supports (scrollbar-color: var(--scrollbar-thumb) transparent) {
-  * {
-    scrollbar-color: var(--scrollbar-thumb) transparent;
-  }
-
-  /* Firefox theme-specific scrollbar colors */
-  .theme-light * {
-    scrollbar-color: var(--scrollbar-thumb) transparent;
-  }
-
-  .theme-light *:hover {
-    scrollbar-color: var(--scrollbar-thumb-hover) transparent;
-  }
-
-  .theme-dark * {
-    scrollbar-color: var(--scrollbar-thumb) transparent;
-  }
-
-  .theme-dark *:hover {
-    scrollbar-color: var(--scrollbar-thumb-hover) transparent;
-  }
-
-  /* Firefox-specific styling for colorful theme */
-  .theme-colorful * {
-    scrollbar-color: var(--scrollbar-thumb) transparent;
-  }
-
-  .theme-colorful *:hover {
-    scrollbar-color: var(--scrollbar-thumb-hover) transparent;
-  }
-}
-
-/* Edge and IE specific scrollbar styling (uses -ms- prefix) */
-@supports (-ms-overflow-style: none) {
-  * {
-    -ms-overflow-style: auto;
-  }
-
-  *::-ms-scrollbar {
-    width: 1px;
-    height: 1px;
-  }
-
-  *::-ms-scrollbar-thumb {
-    background: var(--scrollbar-thumb);
-  }
-
-  *::-ms-scrollbar-track {
-    background: transparent;
-  }
-}
-
-/* Additional Safari specific customization */
-@supports (-webkit-overflow-scrolling: touch) {
-  ::-webkit-scrollbar {
-    width: 1px !important;
-    height: 1px !important;
-  }
-}
-
-/* Ensure proper stacking context for theme cards */
-.theme-card-content {
-  /* Prevent theme cards from creating isolating stacking contexts */
-  transform: none;
-  will-change: auto;
-}
-
-/* Override any problematic transform styles that create stacking contexts */
+/* Beats overflow-hidden where a chart lets its labels run past its frame. */
 .overflow-visible {
   overflow: visible !important;
 }
-
-/* High-Performance Background Animations */
 
 /* =====================================================
    Anti-flicker & smooth animation utilities
@@ -699,22 +274,6 @@ html[data-reduce-motion] [style*="opacity"] {
 [dir="rtl"] .fa-rotate-left,
 [dir="rtl"] .fa-arrows-rotate {
   transform: none;
-}
-
-/* Escape hatches for the rare case where content must keep a fixed direction
-   (code samples, phone numbers, URLs) or must mirror manually. */
-.force-ltr {
-  direction: ltr;
-  unicode-bidi: isolate;
-}
-
-.force-rtl {
-  direction: rtl;
-  unicode-bidi: isolate;
-}
-
-[dir="rtl"] .rtl-flip {
-  transform: scaleX(-1);
 }
 
 /* Code and preformatted text stay left-to-right inside RTL prose — reversing a

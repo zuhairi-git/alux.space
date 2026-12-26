@@ -18,20 +18,12 @@ const STATUS = {
 function Flow({ step, confirm, copy }: { step: Step; confirm: boolean; copy: PromptForgeCopy }) {
   const steps: Step[] = confirm ? ['review', 'confirm', 'done'] : ['review', 'done'];
   return (
-    <ol aria-label={copy.flowLabel} className="flex flex-wrap items-center gap-x-2 gap-y-1 type-ui-label">
+    <ol aria-label={copy.flowLabel} className="flex flex-wrap items-center gap-x-3 gap-y-1 type-lead">
       {steps.map((each, index) => (
-        <li key={each} aria-current={each === step ? 'step' : undefined} className="flex items-center gap-2">
-          {index > 0 && (
-            <Icon name="chevron_right" size="xs" className="rtl-mirror text-[var(--muted-foreground)]" />
-          )}
-          <span
-            className={
-              each === step
-                ? 'rounded-md bg-[var(--project-tint)] px-2 py-0.5 font-semibold text-[var(--foreground)] shadow-[inset_0_0_0_1px_var(--project-accent)]'
-                : 'px-1 text-[var(--muted-foreground)]'
-            }
-          >
-            {copy.flow[each]}
+        <li key={each} aria-current={each === step ? 'step' : undefined} className="flex items-center gap-3">
+          {index > 0 && <Icon name="arrow_forward" size="xs" className="rtl-mirror" />}
+          <span className={each === step ? 'font-semibold' : ''}>
+            <span className="mark-sweep">{copy.flow[each]}</span>
           </span>
         </li>
       ))}
@@ -40,8 +32,9 @@ function Flow({ step, confirm, copy }: { step: Step; confirm: boolean; copy: Pro
 }
 
 /**
- * The right pane's preview: a working screen drawn from the specification.
- * Every length, radius and colour below is read from `spec`.
+ * A working screen drawn from the specification. Every length, radius and
+ * colour below is read from `spec`. It is a product being shown, so it keeps
+ * the PromptForge palette (`data-prototype`) and not the look of this site.
  */
 export default function Preview({
   spec,
@@ -134,6 +127,8 @@ export default function Preview({
       <div
         ref={panel}
         data-pf="panel"
+        data-project="promptforge"
+        data-prototype=""
         data-actions={layout.actions}
         role="group"
         aria-label={intent.title}
@@ -204,6 +199,8 @@ export default function Preview({
                 gap: sizes.gap / 2,
                 '--pf-control': `${sizes.control}px`,
                 '--pf-radius': `${sizes.controlRadius}px`,
+                '--pf-border': colors.border,
+                '--pf-selected': colors.sourceSurface,
               } as React.CSSProperties
             }
           >
@@ -212,7 +209,7 @@ export default function Preview({
               options={intent.choice.options.map((option, index) => ({ value: `${index}`, label: option.label }))}
               value={choice}
               onChange={setChoice}
-              className="rounded-[calc(var(--pf-radius)+4px)]! [&>button]:h-auto! [&>button]:min-h-[var(--pf-control)]! [&>button]:rounded-[var(--pf-radius)]! [&>button]:py-0!"
+              className="gap-x-1! rounded-[calc(var(--pf-radius)+4px)] border border-[var(--pf-border)] p-[3px] [&_.mark-sweep]:bg-none! [&>button]:min-h-[var(--pf-control)]! [&>button]:justify-center [&>button]:rounded-[var(--pf-radius)]! [&>button]:px-3.5 [&>button[aria-checked=true]]:bg-[var(--pf-selected)]"
             />
             <p className="type-ui-body" data-pf="detail">
               {detail}

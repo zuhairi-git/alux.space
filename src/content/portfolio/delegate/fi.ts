@@ -1,7 +1,7 @@
 import type { CaseStudy } from '../../schema';
 
 const study: CaseStudy = {
-  title: 'Delegate: agenttitekoälyn työnkulut',
+  title: 'Delegate: ==agenttitekoälyn== työnkulut',
   subtitle:
     'Kalibroidun luottamuksen, asteittaisen autonomian ja ihmisen ohjauksen muotoilu monivaiheisille tekoälyagenteille.',
   roles: ['Agentti-UX', 'Ihminen mukana päätöksissä', 'Tekoälyn hallintamallit'],
@@ -23,7 +23,7 @@ const study: CaseStudy = {
           type: 'prose',
           lead: true,
           paragraphs: [
-            'Tekoälyagentit pystyvät suorittamaan monivaiheisia tehtäviä itsenäisesti, mutta useimmat käyttöliittymät pakottavat valitsemaan sokean luottamuksen ja mikromanageerauksen välillä.',
+            'Tekoälyagentit pystyvät suorittamaan monivaiheisia tehtäviä itsenäisesti, mutta useimmat käyttöliittymät pakottavat valitsemaan ==sokean luottamuksen ja mikromanageerauksen välillä.==',
             'Delegate määrittelee selkeän mallin ihmisen ja agentin yhteistyölle.',
           ],
         },
@@ -80,6 +80,7 @@ const study: CaseStudy = {
                 'Sisältöä voi muokata suoraan, toimet voi hyväksyä yksitellen tai hylätä perustellen, jolloin seuraavat ajot tarkentuvat.',
                 'Mallin varmuus ≥\u00a082\u00a0%',
               ],
+              marked: true,
             },
             {
               header: 'Rajattu autopilotti ja 30 sekunnin kumoaminen',
@@ -200,7 +201,7 @@ const study: CaseStudy = {
             {
               title: 'Rajattu tauko ja uudelleenohjaus (ei koskaan pelkkä ”Peruuta”)',
               meta: 'Ihmisen puuttuessa',
-              text: 'Anna käyttäjän keskeyttää agentti kesken ajon, lisätä tarkentava rajaus ja jatkaa niin, etteivät jo tehdyt tutkimusvaiheet katoa.',
+              text: 'Anna käyttäjän keskeyttää agentti kesken ajon, lisätä tarkentava rajaus ja jatkaa niin, ==etteivät jo tehdyt tutkimusvaiheet katoa.==',
             },
             {
               title: 'Epävarmuus myönnetään ajoissa',

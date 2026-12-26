@@ -1,9 +1,8 @@
 import React from 'react';
-import { Icon, Toggle } from '@/design-system';
+import { Mark, Toggle } from '@/design-system';
 import type { AuditCopy } from '@/content/portfolio/accessibility/demo';
 import type { CheckId, Finding } from './engine';
 import Pin, { type CheckState } from './Pin';
-import { STATE_TEXT } from './tones';
 
 type Criterion = keyof AuditCopy['criteria'];
 
@@ -28,16 +27,16 @@ const CHECKS: Record<CheckId, { criteria: Criterion[]; level: 'A' | 'AA'; advice
   name: { criteria: ['4.1.2'], level: 'A' },
 };
 
+/** The result in one word: highlighted when it passes, red when it fails. */
 function StateLabel({ state, advice, copy }: { state: CheckState; advice?: boolean; copy: AuditCopy['result'] }) {
   if (state === 'pending') return null;
-  const look =
-    state === 'passed'
-      ? { icon: 'check_circle', text: copy.passes, tone: STATE_TEXT.passed }
-      : { icon: advice ? 'info' : 'error', text: advice ? copy.advice : copy.fails, tone: STATE_TEXT.open };
   return (
-    <span data-check-state={state} className={`inline-flex items-center gap-1.5 type-ui-label font-semibold ${look.tone}`}>
-      <Icon name={look.icon} size="xs" />
-      {look.text}
+    <span data-check-state={state} className="type-lead font-semibold">
+      {state === 'passed' ? (
+        <Mark>{copy.passes}</Mark>
+      ) : (
+        <span className={advice ? undefined : 'text-[var(--color-error)]'}>{advice ? copy.advice : copy.fails}</span>
+      )}
     </span>
   );
 }
@@ -66,15 +65,15 @@ export default function CheckRow({
   const state: CheckState = !finding ? 'pending' : finding.pass ? 'passed' : 'open';
 
   return (
-    <li data-check={id} className="flex gap-3 py-5 first:pt-0 last:pb-0">
+    <li data-check={id} className="flex gap-4 py-5">
       <Pin number={number} state={state} />
       <div className="min-w-0 flex-1 space-y-3">
-        <div className="space-y-1">
-          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
-            <h5 className="type-ui-heading text-[var(--foreground)]">{check.title}</h5>
+        <div>
+          <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+            <h5 className="type-lead font-semibold">{check.title}</h5>
             <StateLabel state={state} advice={advice} copy={copy.result} />
           </div>
-          <p className="flex flex-wrap items-center gap-x-4 gap-y-1 type-ui-label text-[var(--muted-foreground)]">
+          <p className="flex flex-wrap items-baseline gap-x-4 type-body-sm text-quiet">
             <span>{advice ? copy.result.goodPractice : copy.result.level.replace('{level}', level)}</span>
             {criteria.map((criterion) => (
               <a
@@ -82,12 +81,11 @@ export default function CheckRow({
                 href={`${UNDERSTANDING}${PAGES[criterion]}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 hover:text-[var(--project-accent)] max-md:min-h-11"
+                className="py-0.5 max-md:py-2.5"
               >
-                <span className="underline decoration-[var(--project-rule)] underline-offset-4">
+                <span className="mark-sweep underline underline-offset-4">
                   <bdi>WCAG {criterion}</bdi> {copy.criteria[criterion]}
                 </span>
-                <Icon name="open_in_new" size="xs" />
                 <span className="sr-only">{copy.result.newTab}</span>
               </a>
             ))}
@@ -96,25 +94,19 @@ export default function CheckRow({
 
         <dl className="space-y-1.5">
           <dt className="sr-only">{copy.result.measured}</dt>
-          <dd
-            data-measured
-            className="flex flex-wrap items-center gap-x-3 gap-y-1.5 type-ui-body font-semibold nums-tabular text-[var(--foreground)]"
-          >
+          <dd data-measured className="flex flex-wrap items-baseline gap-x-3 gap-y-1 type-body font-semibold nums-tabular">
             <span>{measured ?? copy.result.notMeasured}</span>
             {finding?.code && (
-              <code
-                dir="ltr"
-                className="max-w-full rounded-md bg-[var(--surface-2)] px-2 py-0.5 type-ui-data font-normal wrap-anywhere"
-              >
+              <code dir="ltr" className="max-w-full type-ui-data font-normal wrap-anywhere">
                 {finding.code}
               </code>
             )}
           </dd>
           <dt className="sr-only">{copy.result.affects}</dt>
-          <dd className="type-ui-body text-[var(--muted-foreground)]">{check.affects}</dd>
+          <dd className="type-body-sm measure-reading">{check.affects}</dd>
         </dl>
 
-        <Toggle checked={fixed} onChange={onFix} label={check.fix} className="max-md:min-h-11" />
+        <Toggle checked={fixed} onChange={onFix} label={check.fix} className="min-h-11" />
       </div>
     </li>
   );

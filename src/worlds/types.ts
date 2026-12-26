@@ -44,6 +44,8 @@ export interface WorldMotion {
   ease: readonly [number, number, number, number];
   /** How much movement the world allows itself; effects scale with it. */
   intensity: 'calm' | 'standard' | 'expressive';
+  /** Cards and text fade and rise as they scroll into view. */
+  scrollReveal: boolean;
 }
 
 /** Context handed to an ambient effect when it mounts or updates. */

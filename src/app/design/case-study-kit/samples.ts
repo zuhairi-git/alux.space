@@ -29,7 +29,7 @@ export const samples: Record<BlockType, BlockSample> = {
     blocks: [{ type: 'heading', text: 'What the interviews showed' }],
   },
   list: {
-    purpose: 'Short points that need no icon and no order.',
+    purpose: 'Short points in no order.',
     blocks: [{ type: 'list', items: ['One search field', 'A source beside **every figure**', 'Alerts for a price or a headline'] }],
   },
   quote: {
@@ -41,7 +41,7 @@ export const samples: Record<BlockType, BlockSample> = {
     blocks: [{ type: 'note', label: 'Scenario', text: 'Set a price alert in under a minute.' }],
   },
   code: {
-    purpose: 'A short piece of code. A long line scrolls inside the panel.',
+    purpose: 'A short piece of code. A long line scrolls.',
     blocks: [
       {
         type: 'code',
@@ -52,7 +52,7 @@ export const samples: Record<BlockType, BlockSample> = {
     ],
   },
   features: {
-    purpose: 'Short items with an icon: requirements, recommendations, deliverables. One, two or three columns.',
+    purpose: 'Short items: requirements, recommendations, deliverables. Three columns, or one row each.',
     blocks: [
       {
         type: 'features',
@@ -66,7 +66,7 @@ export const samples: Record<BlockType, BlockSample> = {
     ],
   },
   chips: {
-    purpose: 'Small labelled chips: focus areas, platforms.',
+    purpose: 'Short labels on one line: focus areas, platforms.',
     blocks: [
       {
         type: 'chips',
@@ -128,12 +128,25 @@ export const samples: Record<BlockType, BlockSample> = {
     ],
   },
   compare: {
-    purpose: 'Two states side by side. The second one carries the project accent.',
+    purpose: 'Two states side by side. The label of the second one is marked.',
     blocks: [
       {
         type: 'compare',
         before: { label: 'Before', title: 'Manual', points: ['Copying figures', 'Two tools'] },
         after: { label: 'After', title: 'Assisted', points: ['One view', 'Sources attached'] },
+      },
+    ],
+  },
+  standoff: {
+    purpose: 'Two sides who wanted opposite things: what each held, and why.',
+    blocks: [
+      {
+        type: 'standoff',
+        caption: 'Two positions on one release',
+        sides: [
+          { name: 'QA Team', position: 'Demanded a delay', reason: 'Incomplete verification documentation' },
+          { name: 'CTO', position: 'Pushed for release', reason: 'To maintain schedule commitments' },
+        ],
       },
     ],
   },
@@ -271,8 +284,8 @@ export const samples: Record<BlockType, BlockSample> = {
 
 export const sampleGroups: { id: string; title: string; types: BlockType[] }[] = [
   { id: 'text', title: 'Text', types: ['prose', 'heading', 'list', 'quote', 'note', 'code'] },
-  { id: 'cards', title: 'Cards', types: ['features', 'chips', 'links', 'personas'] },
-  { id: 'process', title: 'Process', types: ['steps', 'compare', 'decisions', 'layers'] },
+  { id: 'items', title: 'Items', types: ['features', 'chips', 'links', 'personas'] },
+  { id: 'process', title: 'Process', types: ['steps', 'compare', 'standoff', 'decisions', 'layers'] },
   { id: 'data', title: 'Data', types: ['metrics', 'matrix', 'shares'] },
   { id: 'media', title: 'Pictures and prototypes', types: ['gallery', 'stage', 'demo'] },
 ];

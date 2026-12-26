@@ -1,9 +1,9 @@
-import React from 'react';
+import React, { useId } from 'react';
 import { motion } from 'framer-motion';
-import { Icon, transition } from '@/design-system';
+import { transition } from '@/design-system';
 import type { SimulatorCopy } from '@/content/portfolio/healthcare-prioritization/demo';
+import { PlusMinus } from '../parts';
 import { COMMITTED, CRITERIA, type RankedItem, type Weights } from './model';
-import { ShareBar, Swatch } from './ShareBar';
 
 interface BacklogItemProps {
   item: RankedItem;
@@ -14,11 +14,13 @@ interface BacklogItemProps {
   copy: SimulatorCopy;
   /** Writes tenths of a point as a number with one decimal. */
   points: (tenths: number) => string;
+  open: boolean;
+  onToggle: () => void;
   still: boolean;
 }
 
 /** Why the item is where it is, from its largest gain and loss against the average item. */
-function reasonFor({ item, place, count, copy, points }: Omit<BacklogItemProps, 'shares' | 'still'>): string {
+function reasonFor({ item, place, count, copy, points }: Pick<BacklogItemProps, 'item' | 'place' | 'count' | 'copy' | 'points'>): string {
   const template =
     place === 1 ? copy.reason.first : place === count ? copy.reason.last : copy.reason.middle;
   return template
@@ -28,103 +30,95 @@ function reasonFor({ item, place, count, copy, points }: Omit<BacklogItemProps, 
     .replace('{down}', points(Math.abs(item.loss.gap)));
 }
 
-const CHIP = 'inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 type-ui-meta font-semibold';
-
-function MovedChip({ moved, copy }: { moved: number; copy: SimulatorCopy }) {
-  if (moved === 0) return null;
-  const up = moved > 0;
-  return (
-    <span
-      data-moved={moved}
-      className={`${CHIP} ${
-        up
-          ? 'border-[var(--project-rule)] bg-[var(--project-tint)] text-[var(--project-accent)]'
-          : 'border-[var(--border-strong)] text-[var(--muted-foreground)]'
-      }`}
-    >
-      <Icon name={up ? 'expand_less' : 'expand_more'} size="xs" />
-      {(up ? copy.up : copy.down)[Math.abs(moved) - 1]}
-    </span>
-  );
-}
-
-export default function BacklogItem({ item, place, count, shares, copy, points, still }: BacklogItemProps) {
+/**
+ * One item: a bar as long as its score, highlighted while the item is in the
+ * quarter and grey while it waits. It opens to show where the points come from.
+ */
+export default function BacklogItem({ item, place, count, shares, copy, points, open, onToggle, still }: BacklogItemProps) {
   const text = copy.items[item.id];
   const committed = place <= COMMITTED;
-  const bar = Object.fromEntries(CRITERIA.map((key) => [key, item.points[key] / 10])) as Weights;
+  const panelId = useId();
+  const bar = { inlineSize: `calc((100% - var(--score-room)) * ${item.score / 1000})` };
 
   return (
-    <motion.li
-      layout={still ? false : 'position'}
-      transition={transition.snap}
-      data-item={item.id}
-      className={`rounded-2xl border p-4 @2xl/demo:p-5 space-y-3 ${
-        committed ? 'surface-elevated border-[var(--project-rule)]' : 'border-[var(--border-subtle)] bg-[var(--surface-1)]'
-      }`}
-    >
-      <div className="flex items-start gap-3">
+    <motion.li layout={still ? false : 'position'} transition={transition.enter} data-item={item.id}>
+      {/* eslint-disable-next-line design-system/no-raw-html-elements -- a full-width row, not a button shape */}
+      <button
+        type="button"
+        aria-expanded={open}
+        aria-controls={open ? panelId : undefined}
+        onClick={onToggle}
+        className="group relative flex min-h-[5.5rem] w-full cursor-pointer items-center py-[3px] text-start [--score-room:4.75rem] @2xl/demo:[--score-room:7rem]"
+      >
         <span
-          className={`flex size-8 shrink-0 items-center justify-center rounded-full type-ui-data ${
-            committed
-              ? 'bg-[var(--project-accent)] text-[var(--project-accent-contrast)]'
-              : 'bg-[var(--surface-2)] text-[var(--foreground)]'
+          aria-hidden="true"
+          data-bar={committed ? 'now' : 'next'}
+          className={`absolute inset-y-[3px] start-0 transition-[inline-size,background-color] duration-500 ease-out motion-reduce:transition-none ${
+            committed ? 'bg-mark' : 'bg-fill'
           }`}
+          style={bar}
+        />
+        {/* On the highlighter the words keep to the bar: on dark paper ink would vanish beside it. */}
+        <span
+          className={`relative block min-w-0 py-3 ps-3 pe-2 ${committed ? 'text-mark-ink' : 'flex-1'}`}
+          style={committed ? bar : undefined}
         >
-          {place}
+          <span
+            className={`block type-lead underline decoration-transparent decoration-2 underline-offset-4 transition-colors group-hover:decoration-current ${
+              committed ? 'font-semibold' : ''
+            }`}
+          >
+            {text.title}
+          </span>
+          <span className="block type-body-sm">
+            {text.stakeholder}
+            {copy.separator}
+            {copy.effort[item.effort]}
+            {item.moved !== 0 && (
+              <>
+                {'. '}
+                <span data-moved={item.moved} className="font-semibold">
+                  {(item.moved > 0 ? copy.up : copy.down)[Math.abs(item.moved) - 1]}
+                </span>
+              </>
+            )}
+          </span>
+          <span className="sr-only">. {committed ? copy.commit : copy.defer}.</span>
         </span>
-        <div className="min-w-0 flex-1 space-y-2 pt-1">
-          <h5 className="type-ui-heading text-[var(--foreground)]">{text.title}</h5>
-          <div className="flex flex-wrap items-center gap-2">
-            <span
-              className={`${CHIP} ${
-                committed
-                  ? 'border-[var(--color-success-border)] bg-[var(--color-success-bg)] text-[var(--color-success)]'
-                  : 'border-[var(--border-strong)] text-[var(--muted-foreground)]'
-              }`}
-            >
-              <Icon name={committed ? 'check' : 'schedule'} size="xs" />
-              {committed ? copy.commit : copy.defer}
-            </span>
-            <MovedChip moved={item.moved} copy={copy} />
-            <span className="type-ui-label text-[var(--muted-foreground)]">
-              {text.stakeholder} <span className="whitespace-nowrap">· {copy.effort[item.effort]}</span>
-            </span>
-          </div>
-        </div>
-        <p className="shrink-0 text-end">
-          <span className="block type-ui-meta text-[var(--muted-foreground)]">{copy.score}</span>
-          <span data-score className="type-ui-metric text-[var(--foreground)]" dir="ltr">
+        <span className="relative ms-auto flex shrink-0 items-center gap-3">
+          <span className="sr-only">{copy.score}: </span>
+          <span
+            data-score
+            dir="ltr"
+            className={`type-h3 nums-tabular @2xl/demo:type-ui-metric ${committed ? '' : 'font-normal!'}`}
+          >
             {points(item.score)}
           </span>
-        </p>
-      </div>
+          <PlusMinus open={open} />
+        </span>
+      </button>
 
-      <p className="type-ui-body text-[var(--muted-foreground)]">{text.text}</p>
-
-      <ShareBar parts={bar} className="h-3" />
-
-      <dl className="grid grid-cols-2 gap-x-4 gap-y-2 @2xl/demo:grid-cols-4">
-        {CRITERIA.map((criterion) => (
-          <div key={criterion}>
-            <dt className="flex items-center gap-1.5 type-ui-meta text-[var(--muted-foreground)]">
-              <Swatch criterion={criterion} />
-              {copy.criteria[criterion].short}
-            </dt>
-            <dd className="ps-4 type-ui-label nums-tabular text-[var(--muted-foreground)]">
-              <span dir="ltr" className="inline-block">
-                <span data-points={criterion} className="font-semibold text-[var(--foreground)]">
-                  {points(item.points[criterion])}
-                </span>{' '}
-                / {shares[criterion]}
-              </span>
-            </dd>
-          </div>
-        ))}
-      </dl>
-
-      <p data-reason className="type-ui-body text-[var(--foreground)]">
-        {reasonFor({ item, place, count, copy, points })}
-      </p>
+      {open && (
+        <div id={panelId} className="space-y-4 pt-4 pb-6 ps-3">
+          <p className="type-body measure-reading">{text.text}</p>
+          <dl className="grid grid-cols-2 gap-x-6 gap-y-4 @2xl/demo:grid-cols-4">
+            {CRITERIA.map((criterion) => (
+              <div key={criterion} className="rule-t flex flex-col justify-between gap-1 pt-2">
+                <dt className="type-body-sm text-quiet">{copy.criteria[criterion].label}</dt>
+                <dd dir="ltr" className="type-body-sm nums-tabular rtl:text-end">
+                  <span data-points={criterion} className="type-lead font-semibold">
+                    {points(item.points[criterion])}
+                  </span>{' '}
+                  / {shares[criterion]}
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <p data-reason className="type-body measure-reading">
+            {reasonFor({ item, place, count, copy, points })}
+          </p>
+        </div>
+      )}
     </motion.li>
   );
 }

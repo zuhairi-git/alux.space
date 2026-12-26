@@ -1,112 +1,121 @@
 import type { DeckSlide } from '@/content/portfolio/healthcare-prioritization/deck/types';
+import { listText } from '../../list-text';
 import { HEIGHT, INNER, PAD, WIDTH, type Run, type Sheet } from './sheet';
 
 type Slide<Kind extends DeckSlide['kind']> = Extract<DeckSlide, { kind: Kind }>;
 
+const RIGHT = WIDTH - PAD;
+const STRONG = { strong: true } as const;
+
 function title(sheet: Sheet, slide: Slide<'title'>) {
-  sheet.block({ x: 8.6, y: 0, w: WIDTH - 8.6, h: HEIGHT }, 'tint');
-  // The study's cover: requests placed on a two-by-two matrix.
-  sheet.block({ x: 10.96, y: 2.6, w: 0.015, h: 2.3 }, 'accent');
-  sheet.block({ x: 9.2, y: 3.74, w: 3.53, h: 0.015 }, 'accent');
-  sheet.dot(11.9, 3.15, 0.62);
-  sheet.dot(10.05, 3.2, 0.32);
-  sheet.dot(10.2, 4.35, 0.42);
-  sheet.dot(12.15, 4.4, 0.24);
-  sheet.text(slide.label, { x: PAD, y: PAD, w: 7.2, h: 0.35 }, { size: 13, color: 'accent' });
-  sheet.text(slide.lead, { x: PAD, y: 4.95, w: 7.2, h: 1.1 }, { size: 18, color: 'muted' });
-  sheet.text(slide.author, { x: PAD, y: 6.5, w: 7.2, h: 0.35 }, { size: 14 });
+  sheet.text(slide.label, { x: PAD, y: PAD, w: INNER, h: 0.4 }, { size: 18 });
+  sheet.rule(PAD, 5.4, INNER, STRONG);
+  sheet.text(slide.lead, { x: PAD, y: 5.65, w: 8.4, h: 1.3 }, { size: 18 });
+  sheet.text(slide.author, { x: 9.2, y: 5.65, w: RIGHT - 9.2, h: 0.4 }, { size: 14, align: 'end' });
 }
 
 function agenda(sheet: Sheet, slide: Slide<'agenda'>, numberOf: (key: string) => number) {
   const x = 5;
-  const w = WIDTH - PAD - x;
+  const w = RIGHT - x;
   const height = (HEIGHT - PAD * 2) / slide.items.length;
   slide.items.forEach((item, index) => {
     const y = PAD + index * height;
-    sheet.rule(x, y, w);
-    sheet.text(String(index + 1), { x, y: y + 0.24, w: 0.6, h: 0.5 }, { size: 26, color: 'accent', bold: true });
+    sheet.rule(x, y, w, { strong: index === 0 });
     sheet.text(
       [
         { text: item.title, size: 26, bold: true },
-        { text: item.text, size: 14, color: 'muted', spaceBefore: 5 },
+        { text: item.text, color: 'muted', spaceBefore: 5 },
       ],
-      { x: x + 0.7, y: y + 0.24, w: w - 1.4, h: height - 0.35 },
+      { x, y: y + 0.24, w: w - 0.8, h: height - 0.35 },
       { size: 14 },
     );
     sheet.text(
       String(numberOf(item.slide)),
-      { x: x + w - 0.6, y: y + 0.32, w: 0.6, h: 0.35 },
+      { x: RIGHT - 0.6, y: y + 0.32, w: 0.6, h: 0.35 },
       { size: 14, color: 'muted', align: 'end' },
     );
   });
+  sheet.rule(x, HEIGHT - PAD, w);
 }
 
 function criteria(sheet: Sheet, slide: Slide<'criteria'>) {
-  sheet.text(slide.lead, { x: 8.3, y: 1.06, w: WIDTH - PAD - 8.3, h: 1.2 }, { size: 14, color: 'muted' });
+  sheet.text(slide.lead, { x: 8.3, y: 1.06, w: RIGHT - 8.3, h: 1.2 }, { size: 14 });
   const rows = { 3: { size: 54, h: 1.3 }, 2: { size: 36, h: 0.98 }, 1: { size: 25, h: 0.8 } } as const;
   let y = 2.75;
-  for (const item of slide.items) {
+  slide.items.forEach((item, index) => {
     const { size, h } = rows[item.weight];
-    sheet.rule(PAD, y, INNER);
-    sheet.text(item.label, { x: PAD, y, w: 9, h }, { size, bold: true, valign: 'middle' });
+    const heaviest = item.weight === 3;
+    sheet.rule(PAD, y, INNER, { strong: index === 0 });
+    sheet.text(
+      heaviest ? `==${item.label}==` : item.label,
+      { x: PAD, y, w: 9, h },
+      { size, bold: true, valign: 'middle' },
+    );
     sheet.text(
       item.level,
       { x: PAD + 9, y, w: INNER - 9, h },
-      { size: 18, bold: item.weight === 3, color: item.weight === 3 ? 'accent' : 'muted', valign: 'middle', align: 'end' },
+      { size: 18, bold: heaviest, valign: 'middle', align: 'end' },
     );
     y += h;
-  }
+  });
+  sheet.rule(PAD, y, INNER);
 }
 
 function ranking(sheet: Sheet, slide: Slide<'ranking'>) {
   const [first, ...rest] = slide.items;
-  const facts = (item: typeof first): Run => ({
-    text: [...item.tags, `${slide.affectsLabel}: ${item.affects}`].join(' · '),
-    size: 12,
-    color: 'muted',
-    spaceBefore: 6,
-  });
-  const level = { color: 'accent', bold: true, align: 'end' } as const;
+  const facts = (item: typeof first) => listText([...item.tags, `${slide.affectsLabel}: ${item.affects}`]);
   const top = 1.85;
   const h = 5.0;
-  sheet.block({ x: PAD, y: top, w: 5.3, h }, 'tint');
-  sheet.text('1', { x: PAD + 0.3, y: top + 0.2, w: 2, h: 1.0 }, { size: 60, bold: true, color: 'accent' });
-  sheet.text(first.level, { x: PAD + 2.6, y: top + 0.2, w: 2.4, h: 1.0 }, { size: 20, valign: 'bottom', ...level });
+  sheet.block({ x: PAD, y: top, w: 5.3, h }, 'mark');
+  sheet.text('1', { x: PAD + 0.3, y: top + 0.2, w: 2, h: 1.0 }, { size: 60, bold: true, color: 'onMark' });
   sheet.text(
-    [{ text: first.title, size: 25, bold: true }, { text: first.why, spaceBefore: 8 }, facts(first)],
+    first.level,
+    { x: PAD + 2.6, y: top + 0.2, w: 2.4, h: 1.0 },
+    { size: 20, bold: true, color: 'onMark', valign: 'bottom', align: 'end' },
+  );
+  sheet.text(
+    [
+      { text: first.title, size: 25, bold: true },
+      { text: first.why, spaceBefore: 8 },
+      { text: facts(first), size: 12, spaceBefore: 6 },
+    ],
     { x: PAD + 0.3, y: top + 1.35, w: 4.7, h: h - 1.6 },
-    { size: 14, valign: 'bottom' },
+    { size: 14, color: 'onMark', valign: 'bottom' },
   );
   const x = 6.4;
-  const right = WIDTH - PAD;
   const height = h / rest.length;
   rest.forEach((item, index) => {
     const y = top + index * height;
-    if (index > 0) sheet.rule(x, y, right - x);
-    sheet.text(String(index + 2), { x, y: y + 0.14, w: 0.6, h: 0.5 }, { size: 26, bold: true, color: 'accent' });
-    sheet.text(item.level, { x: right - 1, y: y + 0.16, w: 1, h: 0.3 }, { size: 14, ...level });
-    sheet.text(item.title, { x: x + 0.65, y: y + 0.16, w: right - x - 1.65, h: 0.3 }, { size: 14, bold: true });
+    sheet.rule(x, y, RIGHT - x);
+    sheet.text(String(index + 2), { x, y: y + 0.14, w: 0.6, h: 0.5 }, { size: 26, bold: true });
+    sheet.text(item.level, { x: RIGHT - 1.2, y: y + 0.16, w: 1.2, h: 0.3 }, { size: 14, align: 'end' });
+    sheet.text(item.title, { x: x + 0.65, y: y + 0.16, w: RIGHT - x - 1.85, h: 0.3 }, { size: 14, bold: true });
     sheet.text(
-      [{ text: item.why }, facts(item)],
-      { x: x + 0.65, y: y + 0.5, w: right - x - 0.65, h: height - 0.58 },
+      [{ text: item.why }, { text: facts(item), size: 12, color: 'muted', spaceBefore: 6 }],
+      { x: x + 0.65, y: y + 0.5, w: RIGHT - x - 0.65, h: height - 0.58 },
       { size: 13 },
     );
   });
-  sheet.text(slide.note, { x, y: 7.02, w: 4.5, h: 0.28 }, { size: 10, color: 'muted' });
+  sheet.rule(x, top + h, RIGHT - x);
+  sheet.text(slide.note, { x: PAD, y: 7.02, w: 5.3, h: 0.28 }, { size: 10, color: 'muted' });
 }
 
 function rejected(sheet: Sheet, slide: Slide<'rejected'>) {
-  sheet.text(slide.request, { x: PAD, y: 1.9, w: INNER, h: 2.8 }, { size: 50, bold: true, strike: true, valign: 'middle' });
-  sheet.rule(PAD, 5.05, INNER);
+  sheet.text(
+    slide.request,
+    { x: PAD, y: 1.9, w: INNER, h: 2.8 },
+    { size: 50, bold: true, strike: true, valign: 'middle' },
+  );
+  sheet.rule(PAD, 5.05, INNER, STRONG);
   sheet.text(
     [
-      { text: slide.status, size: 22, bold: true, color: 'error' },
-      { text: slide.tags.join(' · '), size: 12, color: 'muted', spaceBefore: 4 },
+      { text: `==${slide.status}==`, size: 26, bold: true },
+      { text: listText(slide.tags), size: 12, color: 'muted', spaceBefore: 4 },
     ],
     { x: PAD, y: 5.3, w: 3.6, h: 1.4 },
     { size: 12 },
   );
-  sheet.text(slide.verdict, { x: 4.6, y: 5.3, w: WIDTH - PAD - 4.6, h: 1.5 }, { size: 18 });
+  sheet.text(slide.verdict, { x: 4.6, y: 5.3, w: RIGHT - 4.6, h: 1.5 }, { size: 18 });
 }
 
 function reasons(sheet: Sheet, slide: Slide<'reasons'>) {
@@ -117,145 +126,130 @@ function reasons(sheet: Sheet, slide: Slide<'reasons'>) {
     x: PAD + (index % 4) * (w + gap),
     y: 1.98 + Math.floor(index / 4) * (h + 0.2),
   });
+  const entry = (item: { title: string; text: string }): Run[] => [
+    { text: item.title, size: 15, bold: true },
+    { text: item.text, spaceBefore: 5 },
+  ];
   slide.items.forEach((item, index) => {
     const { x, y } = at(index);
     sheet.rule(x, y, w);
-    sheet.text(
-      [
-        { text: `${index + 1}  `, size: 15, bold: true, color: 'accent', break: false },
-        { text: item.title, size: 15, bold: true },
-        { text: item.text, color: 'muted', spaceBefore: 5 },
-      ],
-      { x, y: y + 0.14, w, h: h - 0.16 },
-      { size: 13 },
-    );
+    sheet.text(entry(item), { x, y: y + 0.14, w, h: h - 0.16 }, { size: 13 });
   });
   sheet.text(
-    [
-      { text: slide.condition.title, size: 15, bold: true },
-      { text: slide.condition.text, spaceBefore: 5 },
-    ],
+    entry(slide.condition),
     { ...at(slide.items.length), w, h: h - 0.02 },
-    { size: 13, color: 'onAccent', fill: 'accent', inset: 13 },
+    { size: 13, color: 'onMark', fill: 'mark', inset: 13 },
   );
 }
 
 function sides(sheet: Sheet, slide: Slide<'sides'>) {
   const y = 2.05;
-  const h = 3.95;
+  const h = 3.9;
+  const gutter = 0.42;
+  const w = INNER / 2 - gutter;
+  sheet.block({ x: WIDTH / 2, y, w: 0.028, h }, 'rule');
   slide.sides.forEach((side, index) => {
-    const left = index * (WIDTH / 2);
-    const x = left + PAD;
-    const w = WIDTH / 2 - PAD * 2;
-    sheet.block({ x: left, y, w: WIDTH / 2, h }, index === 0 ? 'soft' : 'tint');
-    sheet.text(side.name, { x, y: y + 0.35, w, h: 0.4 }, { size: 20, bold: true, color: 'accent' });
-    sheet.text(side.position, { x, y: y + 0.95, w, h: 1.7 }, { size: 25, bold: true });
-    side.pressures.forEach((pressure, column) => {
-      const width = (w - 0.3) / 2;
-      const start = x + column * (width + 0.3);
-      sheet.block({ x: start, y: y + h - 0.95, w: width, h: 0.025 }, 'accent');
-      sheet.text(pressure, { x: start, y: y + h - 0.82, w: width, h: 0.55 }, { size: 14 });
+    const x = PAD + index * (w + gutter * 2);
+    sheet.text(side.name, { x, y, w, h: 0.4 }, { size: 20, bold: true });
+    sheet.text(side.position, { x, y: y + 0.6, w, h: 1.9 }, { size: 26 });
+    side.pressures.forEach((pressure, row) => {
+      const at = y + h - 0.48 * (side.pressures.length - row);
+      sheet.rule(x, at, w, { strong: row === 0 });
+      sheet.text(pressure, { x, y: at, w, h: 0.48 }, { size: 14, valign: 'middle' });
     });
   });
-  sheet.text(slide.question, { x: PAD, y: 6.2, w: INNER, h: 0.6 }, { size: 20, bold: true, valign: 'middle' });
+  sheet.text(`==${slide.question}==`, { x: PAD, y: 6.2, w: INNER, h: 0.6 }, { size: 24, bold: true, valign: 'middle' });
 }
 
 function statement(sheet: Sheet, slide: Slide<'statement'>) {
-  sheet.text(slide.text, { x: 7.2, y: 5.2, w: WIDTH - PAD - 7.2, h: 1.6 }, { size: 18, valign: 'bottom' });
+  sheet.text(slide.text, { x: 7.2, y: 5.2, w: RIGHT - 7.2, h: 1.6 }, { size: 18, valign: 'bottom' });
 }
 
 function steps(sheet: Sheet, slide: Slide<'steps'>) {
   const gap = 0.35;
   const w = (INNER - gap * 3) / 4;
-  const y = 2.4;
-  sheet.block({ x: PAD, y, w: INNER, h: 0.03 }, 'accent');
+  const y = 2.1;
+  sheet.rule(PAD, y, INNER, STRONG);
   slide.items.forEach((step, index) => {
     const x = PAD + index * (w + gap);
-    sheet.text(String(index + 1), { x, y: y + 0.25, w, h: 0.65 }, { size: 34, bold: true, color: 'accent' });
     const body: Run[] = step.text
       ? [{ text: step.text }]
       : (step.points ?? []).flatMap((point, row) => [
           { text: point.term, bold: true, spaceBefore: row === 0 ? 0 : 8 },
-          { text: point.text, color: 'muted' as const },
+          { text: point.text },
         ]);
-    sheet.text(step.title, { x, y: y + 0.95, w, h: 0.8 }, { size: 19, bold: true });
-    sheet.text(body, { x, y: y + 1.85, w, h: 2.8 }, { size: 14 });
+    sheet.text(step.title, { x, y: y + 0.25, w, h: 0.75 }, { size: 20, bold: true });
+    sheet.text(body, { x, y: y + 1.15, w, h: 3.5 }, { size: 14 });
   });
 }
 
 function actions(sheet: Sheet, slide: Slide<'actions'>) {
-  const top = 2.25;
-  const h = 1.6;
+  const top = 2.1;
+  const h = 1.85;
+  const x = PAD + 8.0;
   slide.lanes.forEach((lane, index) => {
-    const y = top + index * (h + 0.2);
-    sheet.block({ x: PAD, y, w: 7.9, h }, 'tint');
-    sheet.text(String(index + 1), { x: PAD + 0.25, y, w: 0.6, h }, { size: 34, bold: true, color: 'accent', valign: 'middle' });
-    sheet.text(lane.owner, { x: PAD + 0.9, y, w: 1.9, h }, { size: 19, bold: true, valign: 'middle' });
-    sheet.text(lane.text, { x: PAD + 2.85, y, w: 4.0, h }, { size: 15, valign: 'middle' });
-    sheet.arrow({ x: PAD + 7.1, y: y + h / 2 - 0.2, w: 0.55, h: 0.4 });
+    const y = top + index * h;
+    sheet.rule(PAD, y, 8.0, STRONG);
+    sheet.text(lane.owner, { x: PAD, y: y + 0.2, w: 2.3, h: h - 0.3 }, { size: 22, bold: true });
+    sheet.text(lane.text, { x: PAD + 2.5, y: y + 0.2, w: 5.0, h: h - 0.3 }, { size: 17 });
   });
-  const x = PAD + 7.9;
-  sheet.block({ x, y: top, w: WIDTH - PAD - x, h: h * 2 + 0.2 }, 'accent');
-  sheet.text('3', { x: x + 0.3, y: top + 0.25, w: 2, h: 0.65 }, { size: 34, bold: true, color: 'onAccent' });
-  sheet.text(
-    [
-      { text: slide.gate.title, size: 25, bold: true },
-      { text: slide.gate.text, size: 15, spaceBefore: 6 },
-    ],
-    { x: x + 0.3, y: top + 1.0, w: WIDTH - PAD - x - 0.6, h: h * 2 + 0.2 - 1.25 },
-    { size: 14, color: 'onAccent', valign: 'bottom' },
-  );
-  sheet.text(slide.outcome, { x: PAD, y: 5.95, w: 9.6, h: 0.9 }, { size: 17, valign: 'middle' });
+  const gate = { x: x + 0.3, w: RIGHT - x - 0.6 };
+  sheet.block({ x, y: top, w: RIGHT - x, h: h * 2 }, 'mark');
+  sheet.text(slide.gate.title, { ...gate, y: top + 0.25, h: 1.4 }, { size: 25, bold: true, color: 'onMark' });
+  sheet.text(slide.gate.text, { ...gate, y: top + h, h: h - 0.25 }, { size: 17, color: 'onMark', valign: 'bottom' });
+  sheet.text(slide.outcome, { x: PAD, y: 6.05, w: 9.6, h: 0.85 }, { size: 17, valign: 'middle' });
 }
 
 function meetings(sheet: Sheet, slide: Slide<'meetings'>) {
-  const w = 4.1;
-  const y = 2.15;
+  const gap = 0.35;
+  const w = 4.35;
+  const y = 2.1;
+  const h = 3.8;
   slide.items.forEach((meeting, index) => {
-    const x = PAD + index * (w + 0.85);
-    sheet.block({ x, y, w, h: 0.03 }, 'accent');
+    const x = PAD + index * (w + gap);
+    sheet.rule(x, y, w + gap, STRONG);
     sheet.text(
       [
-        { text: String(index + 1), size: 27, bold: true, color: 'accent' },
         { text: meeting.title, size: 25, bold: true },
         { text: meeting.who, size: 12, color: 'muted', spaceBefore: 4 },
         { text: meeting.text, bold: true, spaceBefore: 8 },
-        ...meeting.points.map((point) => ({ text: point, spaceBefore: 6 })),
+        ...meeting.points.map((point) => ({ text: point, spaceBefore: 8 })),
       ],
-      { x, y: y + 0.2, w, h: 3.6 },
+      { x, y: y + 0.22, w, h: h - 0.3 },
       { size: 15 },
     );
-    sheet.arrow({ x: x + w + 0.18, y: y + 1.65, w: 0.5, h: 0.38 });
   });
-  const x = PAD + 2 * (w + 0.85);
+  const x = PAD + slide.items.length * (w + gap);
+  sheet.block({ x, y, w: RIGHT - x, h }, 'mark');
   sheet.text(
     slide.decision,
-    { x, y, w: WIDTH - PAD - x, h: 3.7 },
-    { size: 18, bold: true, color: 'onAccent', fill: 'accent', inset: 6, align: 'center', valign: 'middle' },
+    { x: x + 0.2, y: y + 0.22, w: RIGHT - x - 0.4, h: h - 0.44 },
+    { size: 22, bold: true, color: 'onMark' },
   );
   sheet.text(slide.outcome, { x: PAD, y: 6.1, w: 11, h: 0.75 }, { size: 15 });
 }
 
 function principles(sheet: Sheet, slide: Slide<'principles'>) {
-  sheet.text(slide.lead, { x: PAD, y: 2.9, w: 9, h: 0.8 }, { size: 18, color: 'muted' });
-  const w = INNER / 3;
+  sheet.text(slide.lead, { x: PAD, y: 2.85, w: 9, h: 0.8 }, { size: 18 });
+  const gap = 0.35;
+  const w = (INNER - gap * (slide.items.length - 1)) / slide.items.length;
   slide.items.forEach((item, index) => {
-    const x = PAD + index * w;
-    sheet.block({ x, y: 4.5, w: 0.03, h: 2.2 }, 'accent');
+    const x = PAD + index * (w + gap);
+    sheet.rule(x, 4.7, w, STRONG);
     sheet.text(
       [
         { text: item.title, size: 26, bold: true },
         { text: item.text, spaceBefore: 8 },
       ],
-      { x: x + 0.25, y: 4.5, w: w - 0.6, h: 2.2 },
+      { x, y: 4.9, w, h: 1.95 },
       { size: 16 },
     );
   });
 }
 
 function closing(sheet: Sheet, slide: Slide<'closing'>) {
-  sheet.text(slide.invitation, { x: PAD, y: 2.05, w: INNER, h: 0.6 }, { size: 27, bold: true });
-  sheet.rule(PAD, 5.2, INNER, 'onAccent');
+  sheet.text(slide.invitation, { x: PAD, y: 2.15, w: INNER, h: 0.6 }, { size: 27 });
+  sheet.rule(PAD, 5.2, INNER, { strong: true, color: 'onMark' });
   sheet.text(slide.text, { x: PAD, y: 5.45, w: 8.4, h: 1.3 }, { size: 18 });
 }
 

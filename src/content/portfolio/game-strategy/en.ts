@@ -1,7 +1,7 @@
 import type { CaseStudy } from '../../schema';
 
 const study: CaseStudy = {
-  title: 'Game Development & Marketing Strategy',
+  title: 'Game Development & Marketing ==Strategy==',
   subtitle:
     'A data-driven approach to game design, UX, and growth strategy — from user personas to launch plans.',
   roles: ['Game Design', 'Marketing Strategy', 'User Research', 'Growth'],
@@ -24,7 +24,7 @@ const study: CaseStudy = {
           type: 'prose',
           lead: true,
           paragraphs: [
-            'This strategic case study bridges game design, marketing strategy, and user research into a unified framework. Every decision — from mechanics to monetization — is grounded in audience data and validated through user personas.',
+            'This strategic case study bridges game design, marketing strategy, and user research into a unified framework. Every decision — from mechanics to monetization — is ==grounded in audience data== and validated through user personas.',
           ],
         },
         {
@@ -616,7 +616,7 @@ const study: CaseStudy = {
           items: [
             '**User-Centered.** Every mechanic, feature, and marketing channel traces back to a validated user need.',
             '**Data-Driven.** Quantitative metrics guide prioritization, with persona data and benchmarks as the evidence.',
-            '**Strategic Alignment.** Design, development, and marketing operate as a unified system — not separate functions.',
+            '**Strategic Alignment.** Design, development, and marketing operate as ==a unified system — not separate functions.==',
           ],
         },
       ],

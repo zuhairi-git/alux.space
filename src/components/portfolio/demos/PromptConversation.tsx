@@ -9,9 +9,10 @@ import {
   type PromptPart,
 } from '@/content/portfolio/prompt-as-ux/demo';
 import { localize } from '@/content/schema';
-import { Button, Icon, Input, Toggle } from '@/design-system';
+import { Button, Input, Toggle } from '@/design-system';
 import { localizePath } from '@/i18n';
 import { assemble, BLUEPRINT_ID, DEFAULT_VALUES, type Values } from './prompt-conversation/assemble';
+import { Cells, GroupHead, Note } from './parts';
 import type { DemoProps } from './index';
 
 type Parts = Record<PromptPart, boolean>;
@@ -35,28 +36,16 @@ function fill(text: string, values: Record<string, string | number>): string {
   return text.replace(/\{(\w+)\}/g, (gap, key) => (key in values ? String(values[key]) : gap));
 }
 
-/** How much is left open: one mark per part, and the same in words. */
+/** How much is left open, in words, and as a track with one cell per settled part. */
 function Gauge({ open, label }: { open: number; label: string }) {
   const total = PROMPT_PARTS.length;
   return (
-    <p className="flex flex-wrap items-center gap-x-3 gap-y-1 type-ui-label font-semibold nums-tabular">
-      <span aria-hidden="true" className="flex gap-1">
-        {PROMPT_PARTS.map((part, index) => (
-          <span
-            key={part}
-            className={`h-2 w-5 rounded-full border border-[var(--project-accent)] ${
-              index < total - open ? 'bg-[var(--project-accent)]' : ''
-            }`}
-          />
-        ))}
-      </span>
-      <span>{fill(label, { n: open, total })}</span>
-    </p>
+    <div className="space-y-2">
+      <p className="type-lead font-semibold nums-tabular">{fill(label, { n: open, total })}</p>
+      <Cells total={total} filled={total - open} />
+    </div>
   );
 }
-
-const PROMPT_TEXT =
-  'whitespace-pre-wrap wrap-anywhere rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-2)] p-4 type-ui-data font-normal leading-relaxed text-start';
 
 /**
  * A vague request beside the same request built from one of the lab's
@@ -119,56 +108,49 @@ export default function PromptConversation({ locale }: DemoProps) {
   );
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-10">
       <p role="status" className="sr-only">
         {message}
       </p>
-      <div className="grid gap-8 @3xl/demo:grid-cols-2">
-        <div className="min-w-0 space-y-8">
-          <div className="space-y-3">
-            <h4 className="type-ui-heading">{copy.vagueTitle}</h4>
-            <pre dir="ltr" lang="en" className={PROMPT_TEXT}>
+      <div className="grid gap-x-14 gap-y-12 @3xl/demo:grid-cols-2">
+        <div className="min-w-0 space-y-12">
+          <div className="space-y-5">
+            <GroupHead>{copy.vagueTitle}</GroupHead>
+            <pre dir="ltr" lang="en" className="type-h3 font-normal whitespace-pre-wrap wrap-anywhere text-start">
               {VAGUE_PROMPT}
             </pre>
             <Gauge open={PROMPT_PARTS.length} label={copy.guess} />
           </div>
 
-          <div className="space-y-3">
-            <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-              <h4 id="prompt-parts" className="type-ui-heading">
+          <div>
+            <div className="flex flex-wrap items-baseline justify-between gap-x-6">
+              <h4 id="prompt-parts" className="type-lead font-semibold">
                 {copy.partsTitle}
               </h4>
-              <div className="flex flex-wrap gap-2">
-                <Button size="sm" variant="secondary" onClick={() => change(every(true), null)}>
+              <div className="flex flex-wrap gap-x-5">
+                <Button size="sm" variant="tertiary" onClick={() => change(every(true), null)}>
                   {copy.allOn}
                 </Button>
-                <Button size="sm" variant="secondary" onClick={() => change(every(false), null)}>
+                <Button size="sm" variant="tertiary" onClick={() => change(every(false), null)}>
                   {copy.allOff}
                 </Button>
               </div>
             </div>
-            <ul aria-labelledby="prompt-parts" className="divide-y divide-[var(--border-subtle)] border-y border-[var(--border-subtle)]">
+            <ul aria-labelledby="prompt-parts" className="ruled-list rule-b">
               {PROMPT_PARTS.map((part) => {
                 const { name, open: missing, settled } = copy.parts[part];
                 const on = present[part];
                 return (
-                  <li key={part} data-part={part} className="py-3 space-y-2">
+                  <li key={part} data-part={part} className="py-4 space-y-2">
                     <Toggle
-                      className="max-md:min-h-11 [&>span]:font-semibold [&>span]:opacity-100"
+                      className="min-h-11 [&>span]:type-lead [&>span]:font-semibold [&>span]:opacity-100"
                       label={name}
                       checked={parts[part]}
                       onChange={(value) => change({ ...parts, [part]: value }, part)}
                     />
-                    <p className="flex items-start gap-2 type-ui-body">
-                      <Icon
-                        name={on ? 'check' : 'warning'}
-                        size="xs"
-                        className={`mt-1 shrink-0 ${on ? 'text-[var(--project-accent)]' : 'text-[var(--color-warning)]'}`}
-                      />
-                      <span className="min-w-0 wrap-anywhere text-[var(--muted-foreground)]">
-                        <span className="font-semibold text-[var(--foreground)]">{on ? copy.settled : copy.open}: </span>
-                        {fill(on ? settled : missing, { ...named })}
-                      </span>
+                    <p className="type-body-sm wrap-anywhere">
+                      <span className="font-semibold">{on ? copy.settled : copy.open}: </span>
+                      {fill(on ? settled : missing, { ...named })}
                     </p>
                     {parts.context && part === 'context' && field('domain')}
                     {parts.constraints && part === 'constraints' && field('constraint')}
@@ -180,53 +162,34 @@ export default function PromptConversation({ locale }: DemoProps) {
         </div>
 
         {/* The list is the taller side: the prompt stays in view while its parts are switched. */}
-        <div className="min-w-0 space-y-3 @3xl/demo:sticky @3xl/demo:top-36 @3xl/demo:self-start">
-          <h4 className="type-ui-heading">{copy.builtTitle}</h4>
-          <pre dir="ltr" lang="en" data-prompt className={`${PROMPT_TEXT} border-[var(--project-rule)]!`}>
+        <div className="min-w-0 space-y-5 @3xl/demo:sticky @3xl/demo:top-24 @3xl/demo:self-start">
+          <GroupHead>{copy.builtTitle}</GroupHead>
+          <pre dir="ltr" lang="en" data-prompt className="type-body whitespace-pre-wrap wrap-anywhere text-start">
             {segments.map((segment, index) => (
-              <span
-                key={index}
-                className={
-                  segment.part === latest
-                    ? 'rounded-sm bg-[var(--project-tint)] shadow-[0_0_0_3px_var(--project-tint)]'
-                    : undefined
-                }
-              >
+              <span key={index} className={segment.part === latest ? 'mark' : undefined}>
                 {segment.text}
               </span>
             ))}
           </pre>
           <Gauge open={open} label={copy.guess} />
-          {open === PROMPT_PARTS.length && (
-            <p className="type-ui-body text-[var(--muted-foreground)]">{copy.bare}</p>
-          )}
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-1">
-            <Button
-              size="sm"
-              onClick={copyPrompt}
-              leftIcon={<Icon name={copyState === 'copied' ? 'check' : 'content_copy'} size="xs" />}
-            >
-              {copyState === 'copied' ? copy.copied : copy.copy}
-            </Button>
+          {open === PROMPT_PARTS.length && <p className="type-body">{copy.bare}</p>}
+          <div className="flex flex-wrap items-center gap-x-7 gap-y-2 pt-1">
+            <Button onClick={copyPrompt}>{copyState === 'copied' ? copy.copied : copy.copy}</Button>
             <Link
               href={localizePath(`/prompt#${BLUEPRINT_ID}`, locale)}
-              className="inline-flex min-h-11 items-center gap-2 type-ui-label font-semibold text-[var(--project-accent)] underline underline-offset-4"
+              className="inline-flex min-h-11 items-center type-body"
             >
-              {copy.link}
-              <Icon name="arrow_forward" size="xs" className="rtl-mirror" />
+              <span className="link">{copy.link}</span>
             </Link>
           </div>
-          {copyState === 'failed' && <p className="type-ui-body">{copy.copyFailed}</p>}
+          {copyState === 'failed' && <p className="type-body">{copy.copyFailed}</p>}
         </div>
       </div>
 
-      <div className="flex items-start gap-2 border-t border-[var(--border-subtle)] pt-5 type-ui-meta text-[var(--muted-foreground)]">
-        <Icon name="info" size="xs" className="mt-0.5 shrink-0" />
-        <div className="measure-reading space-y-1.5">
-          <p>{copy.method}</p>
-          <p>{copy.origin}</p>
-        </div>
-      </div>
+      <Note>
+        <p>{copy.method}</p>
+        <p>{copy.origin}</p>
+      </Note>
     </div>
   );
 }

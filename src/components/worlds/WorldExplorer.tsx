@@ -2,31 +2,29 @@
 
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { createPortal } from 'react-dom';
-import { Button, Icon } from '@/design-system';
-import { BrandLogoGlyph } from '@/components/ui/BrandLogo';
+import { Button, Segmented, Toggle } from '@/design-system';
 import { useLanguage } from '@/context/LanguageContext';
 import { useWorld } from '@/context/WorldContext';
 import { useTranslations } from '@/hooks/useTranslations';
 import { prefetchWorld } from '@/worlds/assets';
 import { WORLDS, getWorld, resolveAppearance } from '@/worlds/registry';
 import { legacyThemeClass } from '@/worlds/store';
-import type { AppearancePreference, ResolvedAppearance, WorldId } from '@/worlds/types';
+import type { AppearancePreference, ResolvedAppearance, WorldDefinition, WorldId } from '@/worlds/types';
 import WorldLoader from './WorldLoader';
 
 /*
  * World Explorer — choose the world ALUX is rendered in.
  *
- * The stage is a live preview, not a screenshot: it is scoped to the
- * previewed world (data-world / data-appearance / theme class on the stage
- * element), so it renders with that world's real tokens and component
- * styles. The world tiles sit at the top as a plain, static row: selecting
- * one (click, tap or arrow keys) previews it; "Enter" travels. Arrow keys
- * move between worlds, Enter travels from a tile, Escape cancels a travel
- * that is still preparing, then closes.
+ * The worlds are a ruled list, each row with a strip of its own colours.
+ * Beside it is a live preview, not a picture: it is scoped to the previewed
+ * world (data-world / data-appearance / theme class), so it renders with that
+ * world's real tokens and component styles. Choosing a row (click, tap or
+ * arrow keys) previews it; "Enter" travels, also from the row. Escape cancels
+ * a travel that is still preparing, then closes.
  *
  * On small screens there is no room to show the preview and "Enter" beside
- * the tiles, so selecting and travelling are one step: the worlds are a plain
- * list, a tap travels, and WorldLayer offers Undo afterwards.
+ * the list, so selecting and travelling are one step: a tap travels, and
+ * WorldLayer offers Undo afterwards.
  */
 
 /** Where the Explorer is a one-tap list: narrow, or a phone on its side. */
@@ -39,12 +37,6 @@ const subscribeCompact = (onChange: () => void) => {
 const isCompact = () => window.matchMedia(COMPACT_QUERY).matches;
 
 const APPEARANCES: AppearancePreference[] = ['system', 'light', 'dark'];
-const APPEARANCE_ICON: Record<AppearancePreference, string> = {
-  system: 'contrast',
-  light: 'light_mode',
-  dark: 'dark_mode',
-};
-
 const subscribeScheme = (onChange: () => void) => {
   const query = window.matchMedia('(prefers-color-scheme: dark)');
   query.addEventListener('change', onChange);
@@ -74,67 +66,82 @@ function WorldScope({
   );
 }
 
+type Translate = (key: string, params?: Record<string, string>) => string;
+
 /** "Inspired by <title>" with the title in bold, in any word order: the
  *  translated sentence is split around the {{title}} placeholder. The title is
  *  an untranslated film name, so it is isolated left-to-right: inside an RTL
  *  sentence "3 Body Problem" would otherwise read "Body Problem 3". */
-function InspiredBy({
-  title,
-  t,
-  className = 'world-tile__tagline',
-}: {
-  title: string;
-  t: (key: string, p?: Record<string, string>) => string;
-  className?: string;
-}) {
+function InspiredBy({ title, t }: { title: string; t: Translate }) {
   const marker = '\u0000';
   const [before, after = ''] = t('worldExplorer.inspiredBy', { title: marker }).split(marker);
   return (
-    <span className={className}>
+    <>
       {before}
-      <strong className="world-tile__film" dir="ltr">
+      <strong className="font-semibold" dir="ltr">
         {title}
       </strong>
       {after}
-    </span>
+    </>
   );
 }
 
-function StagePreview({ world, appearance, t }: { world: WorldId; appearance: ResolvedAppearance; t: (key: string, p?: Record<string, string>) => string }) {
-  const name = t(getWorld(world).nameKey);
+/** One world in the list: its name, a line about it, and its colours. */
+function WorldRowContent({
+  definition,
+  appearance,
+  current,
+  preparing,
+  t,
+}: {
+  definition: WorldDefinition;
+  appearance: ResolvedAppearance;
+  current: boolean;
+  preparing: boolean;
+  t: Translate;
+}) {
+  const name = t(definition.nameKey);
+  return (
+    <>
+      <span className="min-w-0 flex-1">
+        <span className="block type-h3">{name}</span>
+        <span className="block type-ui-meta text-[var(--muted-foreground)]" role={preparing ? 'status' : undefined}>
+          {preparing ? (
+            t('worldExplorer.preparing', { world: name })
+          ) : definition.inspiration ? (
+            <InspiredBy title={definition.inspiration} t={t} />
+          ) : (
+            t(definition.taglineKey)
+          )}
+        </span>
+      </span>
+      {current && <span className="shrink-0 type-ui-label">{t('worldExplorer.current')}</span>}
+      <WorldScope world={definition.id} appearance={appearance} className="world-swatch">
+        <span aria-hidden="true" />
+        <span aria-hidden="true" />
+      </WorldScope>
+    </>
+  );
+}
+
+function StagePreview({ world, appearance, t }: { world: WorldId; appearance: ResolvedAppearance; t: Translate }) {
   return (
     <WorldScope world={world} appearance={appearance} className="world-preview">
       <span className="world-motif" aria-hidden="true" />
       <div className="wp-page" aria-hidden="true">
-        <div className="wp-nav surface-floating">
-          <BrandLogoGlyph className="wp-nav__mark" />
-          <span className="wp-nav__item wp-nav__item--active" />
-          <span className="wp-nav__item" />
-          <span className="wp-nav__item" />
-          <span className="wp-nav__spacer" />
-          <span className="wp-nav__dot" />
+        <p className="wp-nav">
+          <span className="wp-nav__name">Ali Al-Zuhairi</span>
+          <span className="wp-nav__item--active">{t('nav.portfolio')}</span>
+          <span>{t('nav.blog')}</span>
+        </p>
+        <p className="wp-headline">{t('worldExplorer.previewHeadline')}</p>
+        <div className="wp-actions">
+          <span className="ds-btn ds-btn--primary wp-btn">{t('worldExplorer.previewCta')}</span>
+          <WorldLoader world={world} size="sm" />
         </div>
-        <div className="wp-hero">
-          <div className="wp-copy">
-            <span className="editorial-kicker wp-kicker">{name}</span>
-            <p className="wp-headline">{t('worldExplorer.previewHeadline')}</p>
-            <p className="wp-meta">{t('worldExplorer.previewMeta')}</p>
-            <div className="wp-actions">
-              <span className="ds-btn ds-btn--primary wp-btn">{t('worldExplorer.previewCta')}</span>
-              <span className="ds-btn ds-btn--secondary wp-btn-alt">⌘K</span>
-            </div>
-          </div>
-          <div className="wp-card-wrap">
-            <div className="theme-card-content wp-card">
-              <span className="wp-card__media" />
-              <span className="wp-card__label">{t('worldExplorer.previewCard')}</span>
-              <span className="wp-line" />
-              <span className="wp-line wp-line--short" />
-            </div>
-            <span className="wp-loader">
-              <WorldLoader world={world} size="md" />
-            </span>
-          </div>
+        <div className="theme-card-content wp-card">
+          <span className="wp-card__label">{t('worldExplorer.previewCard')}</span>
+          <span className="wp-meta">{t('worldExplorer.previewMeta')}</span>
         </div>
       </div>
     </WorldScope>
@@ -254,9 +261,12 @@ export default function WorldExplorer() {
   const unsupported = !focusedDef.appearances.includes(wanted);
   const onlyKey = focusedDef.appearances.length === 1 ? `appearance.${focusedDef.appearances[0]}Only` : null;
 
+  const rowClass =
+    'mark-fill flex min-h-18 w-full cursor-pointer items-center gap-x-4 px-5 py-3 text-start focus-visible:-outline-offset-3! focus-visible:outline-current! sm:px-6';
+
   return createPortal(
     <div className="world-explorer" onKeyDown={onKeyDown}>
-      <div className="world-explorer__backdrop" onClick={closeExplorer} aria-hidden="true" />
+      <div className="ds-backdrop absolute inset-0 bg-black/60" onClick={closeExplorer} aria-hidden="true" />
       <div
         ref={panelRef}
         className="world-explorer__panel surface-menu"
@@ -266,39 +276,42 @@ export default function WorldExplorer() {
         aria-labelledby="world-explorer-title"
         aria-describedby="world-explorer-subtitle"
       >
-        <header className="world-explorer__header">
-          <div>
-            {!compact && <p className="editorial-kicker">{t('worldExplorer.kicker')}</p>}
-            <h2 id="world-explorer-title" className="world-explorer__title">
+        <div className="flex items-start justify-between gap-x-6 px-5 pb-5 pt-4 sm:px-6">
+          <div className="min-w-0">
+            <h2 id="world-explorer-title" className={compact ? 'type-h3' : 'type-h2'}>
               {t(compact ? 'worldExplorer.chooseTitle' : 'worldExplorer.title')}
             </h2>
-            <p id="world-explorer-subtitle" className="world-explorer__subtitle">
+            <p id="world-explorer-subtitle" className="mt-1 type-ui-body text-[var(--muted-foreground)]">
               {t(compact ? 'worldExplorer.chooseSubtitle' : 'worldExplorer.subtitle')}
             </p>
           </div>
-          <Button variant="icon" size="sm" onClick={closeExplorer} aria-label={t('worldExplorer.close')}>
-            <Icon name="close" size="sm" />
-          </Button>
-        </header>
+          {/* eslint-disable-next-line design-system/no-raw-html-elements -- a word that closes, like the one in the search dialog */}
+          <button
+            type="button"
+            onClick={closeExplorer}
+            aria-label={t('worldExplorer.close')}
+            className="inline-flex min-h-11 shrink-0 cursor-pointer items-center type-ui-body font-semibold"
+          >
+            <span className="mark-sweep">{t('close')}</span>
+          </button>
+        </div>
 
         {compact ? (
-          <ul className="world-list" aria-label={t('worldExplorer.worldsLabel')}>
-            {WORLDS.map((definition) => {
+          <ul className="rule-t-strong" aria-label={t('worldExplorer.worldsLabel')}>
+            {WORLDS.map((definition, index) => {
               const id = definition.id;
-              const name = t(definition.nameKey);
               const isPreparing = preparing === id;
               return (
-                <li key={id}>
+                <li key={id} className={index > 0 ? 'rule-t' : ''}>
                   {/* eslint-disable-next-line design-system/no-raw-html-elements -- two-line row with a world-scoped swatch; the DS Button cannot host one */}
                   <button
                     ref={(node) => {
                       tileRefs.current[id] = node;
                     }}
                     type="button"
-                    className="world-row"
+                    className={rowClass}
                     aria-current={id === world || undefined}
                     aria-busy={isPreparing || undefined}
-                    data-preparing={isPreparing || undefined}
                     // The current world just closes the sheet, and drops a
                     // travel that is still preparing.
                     onClick={(event) =>
@@ -309,49 +322,26 @@ export default function WorldExplorer() {
                     onPointerDown={() => prefetchWorld(id)}
                     onFocus={() => prefetchWorld(id)}
                   >
-                    <WorldScope
-                      world={id}
+                    <WorldRowContent
+                      definition={definition}
                       appearance={resolveAppearance(id, appearance, prefersDark)}
-                      className="world-row__swatch"
-                    >
-                      <span className="world-tile__swatch-ink" aria-hidden="true" />
-                    </WorldScope>
-                    <span className="world-tile__text">
-                      <span className="world-tile__name">{name}</span>
-                      {isPreparing ? (
-                        <span className="world-tile__tagline" role="status">
-                          {t('worldExplorer.preparing', { world: name })}
-                        </span>
-                      ) : definition.inspiration ? (
-                        <InspiredBy title={definition.inspiration} t={t} />
-                      ) : (
-                        <span className="world-tile__tagline">{t(definition.taglineKey)}</span>
-                      )}
-                    </span>
-                    {id === world && (
-                      <span className="world-row__current">
-                        <Icon name="check" size="xs" />
-                        {t('worldExplorer.current')}
-                      </span>
-                    )}
+                      current={id === world}
+                      preparing={isPreparing}
+                      t={t}
+                    />
                   </button>
                 </li>
               );
             })}
           </ul>
         ) : (
-          <>
-            {/* The worlds come first: a simple, static row to pick from. Each
-                tile shows its world's palette as a swatch (scoped to that
-                world, so it uses its real tokens); the live preview below
-                follows the selection. */}
-            <div className="world-explorer__tiles" role="radiogroup" aria-label={t('worldExplorer.worldsLabel')}>
+          <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] rule-t-strong">
+            <div className="grid" role="radiogroup" aria-label={t('worldExplorer.worldsLabel')}>
               {WORLDS.map((definition, index) => {
                 const id = definition.id;
                 const selected = id === focused;
-                const tileAppearance = resolveAppearance(id, appearance, prefersDark);
                 return (
-                  // eslint-disable-next-line design-system/no-raw-html-elements -- radio tile with a world-scoped swatch; the DS Button cannot host a scoped preview
+                  // eslint-disable-next-line design-system/no-raw-html-elements -- radio row with a world-scoped swatch; the DS Button cannot host one
                   <button
                     key={id}
                     ref={(node) => {
@@ -360,136 +350,92 @@ export default function WorldExplorer() {
                     type="button"
                     role="radio"
                     aria-checked={selected}
-                    aria-describedby={id === world ? `world-tile-current-${id}` : undefined}
                     aria-busy={preparing === id || undefined}
                     tabIndex={selected ? 0 : -1}
-                    className="world-tile"
-                    data-selected={selected || undefined}
-                    data-current={id === world || undefined}
-                    data-preparing={preparing === id || undefined}
+                    className={`${rowClass} ${index > 0 ? 'rule-t' : ''}`}
                     onClick={() => setFocused(id)}
                     onDoubleClick={(event) => enter(id, event.currentTarget)}
                     onKeyDown={(event) => onTileKeyDown(event, index)}
                     onPointerEnter={() => prefetchWorld(id)}
                     onFocus={() => prefetchWorld(id)}
                   >
-                    <WorldScope world={id} appearance={tileAppearance} className="world-tile__swatch">
-                      <span className="world-tile__swatch-ink" aria-hidden="true" />
-                    </WorldScope>
-                    <span className="world-tile__text">
-                      <span className="world-tile__name">{t(definition.nameKey)}</span>
-                      {definition.inspiration ? (
-                        <InspiredBy title={definition.inspiration} t={t} />
-                      ) : (
-                        <span className="world-tile__tagline">{t(definition.taglineKey)}</span>
-                      )}
-                    </span>
-                    {id === world && (
-                      <span id={`world-tile-current-${id}`} className="world-tile__current">
-                        <Icon name="check" size="xs" />
-                        <span className="sr-only">{t('worldExplorer.current')}</span>
-                      </span>
-                    )}
+                    <WorldRowContent
+                      definition={definition}
+                      appearance={resolveAppearance(id, appearance, prefersDark)}
+                      current={id === world}
+                      preparing={false}
+                      t={t}
+                    />
                   </button>
                 );
               })}
             </div>
 
-            <div className="world-explorer__body">
-              <div className="world-explorer__stage" key={`${focused}-${previewAppearance}`} aria-label={t('worldExplorer.previewLabel', { world: focusedName })} role="img">
+            <div className="flex flex-col border-s border-[var(--border-strong)]">
+              <div
+                className="grow"
+                key={`${focused}-${previewAppearance}`}
+                aria-label={t('worldExplorer.previewLabel', { world: focusedName })}
+                role="img"
+              >
                 <StagePreview world={focused} appearance={previewAppearance} t={t} />
               </div>
-
-              <div className="world-explorer__details">
-                <WorldScope world={focused} appearance={previewAppearance} className="world-explorer__name-scope">
-                  <p className="world-explorer__name">{focusedName}</p>
-                </WorldScope>
-                {focusedDef.inspiration && (
-                  <InspiredBy title={focusedDef.inspiration} t={t} className="world-explorer__inspiration" />
-                )}
-                <p className="world-explorer__tagline">{t(focusedDef.taglineKey)}</p>
-                <p className="world-explorer__description">{t(focusedDef.descriptionKey)}</p>
-                <div className="world-explorer__supports">
-                  <span className="world-explorer__supports-label">{t('appearance.label')}</span>
-                  {focusedDef.appearances.map((mode) => (
-                    <span key={mode} className="world-explorer__chip">
-                      <Icon name={APPEARANCE_ICON[mode]} size="xs" />
-                      {t(`appearance.${mode}`)}
-                    </span>
-                  ))}
-                </div>
-                <Button
-                  ref={enterRef}
-                  variant="primary"
-                  size="lg"
-                  className="world-explorer__enter"
-                  disabled={focused === world && !travelling}
-                  loading={preparing === focused}
-                  onClick={(event) => enter(focused, event.currentTarget)}
-                  rightIcon={focused === world ? undefined : <Icon name="arrow_forward" size="sm" className="rtl-mirror" />}
-                >
-                  {preparing === focused
-                    ? t('worldExplorer.preparing', { world: focusedName })
-                    : focused === world
-                      ? t('worldExplorer.current')
-                      : t('worldExplorer.enter', { world: focusedName })}
-                </Button>
-                {preparing && (
-                  <Button variant="tertiary" size="sm" onClick={cancelTravel}>
-                    {t('loading.dismiss')}
+              <div className="space-y-4 px-6 py-5 rule-t">
+                <p className="type-body-sm">{t(focusedDef.descriptionKey)}</p>
+                <div className="flex flex-wrap items-center gap-3">
+                  <Button
+                    ref={enterRef}
+                    variant="primary"
+                    size="lg"
+                    disabled={focused === world && !travelling}
+                    loading={preparing === focused}
+                    onClick={(event) => enter(focused, event.currentTarget)}
+                  >
+                    {preparing === focused
+                      ? t('worldExplorer.preparing', { world: focusedName })
+                      : focused === world
+                        ? t('worldExplorer.current')
+                        : t('worldExplorer.enter', { world: focusedName })}
                   </Button>
-                )}
+                  {preparing && (
+                    <Button variant="tertiary" size="lg" onClick={cancelTravel}>
+                      {t('loading.dismiss')}
+                    </Button>
+                  )}
+                </div>
               </div>
             </div>
-          </>
+          </div>
         )}
 
-        <footer className="world-explorer__footer">
-          <div className="world-explorer__appearance" role="radiogroup" aria-label={t('appearance.label')}>
-            <span className="world-explorer__appearance-label" aria-hidden="true">
-              {t('appearance.label')}
-            </span>
-            {APPEARANCES.map((mode) => (
-              // eslint-disable-next-line design-system/no-raw-html-elements -- segmented radio control
-              <button
-                key={mode}
-                type="button"
-                role="radio"
-                aria-checked={appearance === mode}
-                className="world-explorer__segment"
-                data-selected={appearance === mode || undefined}
-                onClick={() => setAppearance(mode)}
-              >
-                <Icon name={APPEARANCE_ICON[mode]} size="xs" />
-                {t(`appearance.${mode}`)}
-              </button>
-            ))}
-          </div>
-          {/* eslint-disable-next-line design-system/no-raw-html-elements -- switch role; the DS Toggle renders its own label layout */}
-          <button
-            type="button"
-            role="switch"
-            aria-checked={ambient === 'on'}
-            aria-describedby="world-explorer-ambient-desc"
-            className="world-explorer__ambient"
-            onClick={() => setAmbient(ambient === 'on' ? 'paused' : 'on')}
-          >
-            <span className="world-explorer__ambient-track" aria-hidden="true">
-              <span className="world-explorer__ambient-thumb" />
-            </span>
-            {t('worldExplorer.ambient')}
-            <span id="world-explorer-ambient-desc" className="sr-only">
-              {t('worldExplorer.ambientDescription')}
-            </span>
-          </button>
+        <div className="flex flex-wrap items-center gap-x-8 gap-y-2 px-5 py-3 rule-t-strong sm:px-6">
+          <Segmented
+            label={t('appearance.label')}
+            options={APPEARANCES.map((mode) => ({ value: mode, label: t(`appearance.${mode}`) }))}
+            value={appearance}
+            onChange={setAppearance}
+            className="self-center!"
+          />
+          <Toggle
+            label={t('worldExplorer.ambient')}
+            checked={ambient === 'on'}
+            onChange={(on) => setAmbient(on ? 'on' : 'paused')}
+            aria-describedby="world-explorer-ambient"
+            className="min-h-11"
+          />
+          <span id="world-explorer-ambient" className="sr-only">
+            {t('worldExplorer.ambientDescription')}
+          </span>
           {unsupported && onlyKey ? (
-            <p className="world-explorer__note">
+            <p className="type-ui-meta text-[var(--muted-foreground)]">
               {`${t(onlyKey, { world: focusedName })} ${t('appearance.unsupportedNote')}`}
             </p>
           ) : (
-            !compact && <p className="world-explorer__note">{t('worldExplorer.hint')}</p>
+            !compact && (
+              <p className="ms-auto type-ui-meta text-[var(--muted-foreground)]">{t('worldExplorer.hint')}</p>
+            )
           )}
-        </footer>
+        </div>
       </div>
     </div>,
     document.body,

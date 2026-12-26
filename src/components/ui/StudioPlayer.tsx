@@ -1,20 +1,12 @@
 'use client';
 
 import React from 'react';
+import Button from '@/components/ui/Button';
 import Icon from '@/components/ui/Icon';
 import { useGlobalAudio, type GlobalAudioTrack } from '@/context/AudioPlayerContext';
 import { useLanguage } from '@/context/LanguageContext';
 import { useTranslations } from '@/hooks/useTranslations';
-
-function clock(seconds: number): string {
-  if (!Number.isFinite(seconds) || seconds < 0) return '0:00';
-  const m = Math.floor(seconds / 60);
-  const s = Math.floor(seconds % 60);
-  return `${m}:${s.toString().padStart(2, '0')}`;
-}
-
-const SECONDARY =
-  'inline-flex items-center justify-center size-11 rounded-full surface-elevated text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:border-[var(--primary)]/50 transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed';
+import { formatClock } from '@/utils/formatClock';
 
 /**
  * StudioPlayer — the full-size player on an audio page.
@@ -46,8 +38,8 @@ export default function StudioPlayer({ track }: { track: GlobalAudioTrack }) {
 
   return (
     // Transport runs left to right in every language, like the media itself.
-    <div dir="ltr" className="space-y-4">
-      <div className="space-y-1">
+    <div dir="ltr" className="space-y-5">
+      <div>
         <input
           type="range"
           min={0}
@@ -57,53 +49,33 @@ export default function StudioPlayer({ track }: { track: GlobalAudioTrack }) {
           disabled={!loaded || total === 0}
           onChange={(event) => seekTo(Number(event.target.value))}
           aria-label={t('audioDock.position')}
-          aria-valuetext={`${clock(time)} / ${total > 0 ? clock(total) : (track.durationLabel ?? '')}`}
-          className="block w-full h-11 accent-[var(--primary)] cursor-pointer disabled:cursor-not-allowed"
+          aria-valuetext={`${formatClock(time)} / ${total > 0 ? formatClock(total) : (track.durationLabel ?? '')}`}
+          className="ds-slider"
+          style={{ '--slider-share': `${total > 0 ? (time / total) * 100 : 0}%` } as React.CSSProperties}
         />
-        <div className="flex items-center justify-between type-ui-data text-[var(--muted-foreground)]">
-          <span>{clock(time)}</span>
-          <span>{total > 0 ? clock(total) : (track.durationLabel ?? '--:--')}</span>
+        <div className="flex items-center justify-between type-ui-body nums-tabular text-[var(--muted-foreground)]">
+          <span>{formatClock(time)}</span>
+          <span>{total > 0 ? formatClock(total) : (track.durationLabel ?? '--:--')}</span>
         </div>
       </div>
 
-      <div className="flex items-center justify-center gap-3">
-        <button
-          type="button"
-          onClick={() => skipBy(-15)}
-          disabled={!loaded}
-          aria-label={t('audioDock.Rewind')}
-          className={SECONDARY}
-        >
-          <Icon name="skip_previous" size="sm" />
-        </button>
-
-        <button
-          type="button"
+      <div className="flex flex-wrap items-center gap-3">
+        <Button
+          size="lg"
           onClick={() => playTrack(track)}
-          aria-label={playing ? t('audioDock.pause') : t('audioDock.play')}
-          className="inline-flex items-center justify-center size-14 rounded-full bg-[var(--primary)] text-[var(--text-on-primary)] hover:opacity-90 transition-opacity cursor-pointer"
+          leftIcon={<Icon name={playing ? 'pause' : 'play_arrow'} size="sm" variant="filled" />}
         >
-          <Icon name={playing ? 'pause' : 'play_arrow'} size="lg" />
-        </button>
-
-        <button
-          type="button"
-          onClick={() => skipBy(15)}
-          disabled={!loaded}
-          aria-label={t('audioDock.forward')}
-          className={SECONDARY}
-        >
-          <Icon name="skip_next" size="sm" />
-        </button>
-
-        <button
-          type="button"
-          onClick={cyclePlaybackRate}
-          aria-label={t('audioDock.speed', { rate: playbackRate })}
-          className={`${SECONDARY} w-auto px-4 type-ui-data text-[var(--foreground)]`}
-        >
+          {playing ? t('audioDock.pause') : t('audioDock.play')}
+        </Button>
+        <Button variant="secondary" size="lg" onClick={() => skipBy(-15)} disabled={!loaded} aria-label={t('audioDock.Rewind')}>
+          −15
+        </Button>
+        <Button variant="secondary" size="lg" onClick={() => skipBy(15)} disabled={!loaded} aria-label={t('audioDock.forward')}>
+          +15
+        </Button>
+        <Button variant="secondary" size="lg" onClick={cyclePlaybackRate} aria-label={t('audioDock.speed', { rate: playbackRate })}>
           {playbackRate}×
-        </button>
+        </Button>
       </div>
     </div>
   );

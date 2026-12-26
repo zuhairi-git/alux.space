@@ -1,25 +1,25 @@
 import React from 'react';
 import type { DelegateDemoCopy } from '@/content/portfolio/delegate/demo';
+import { Mark } from '@/design-system';
 import { behaviour, canUndo, FLOOR, STEPS, type RunState } from './model';
 import Preview from './Preview';
-import { fill, RESULT_ICON, StatusTag, stepNumber } from './shared';
+import { fill, StatusTag, stepNumber } from './shared';
 
-/** Confidence as a bar, with a mark where the level draws its line. The sentence above it says the same. */
+/**
+ * Confidence as a bar, with a mark where the level draws its line. It is
+ * highlighted when it clears that line and grey when it does not. The sentence
+ * above it says the same.
+ */
 function Confidence({ value, floor, copy }: { value: number; floor: number; copy: DelegateDemoCopy }) {
   return (
-    <div className="space-y-1.5">
-      <p className="type-ui-meta nums-tabular text-[var(--muted-foreground)]">
-        {fill(copy.confidence, { value, floor })}
-      </p>
-      <div aria-hidden="true" className="relative h-1.5 rounded-full bg-[var(--surface-2)]">
+    <div className="space-y-2">
+      <p className="type-body-sm nums-tabular">{fill(copy.confidence, { value, floor })}</p>
+      <div aria-hidden="true" className="relative h-4 border-[length:var(--outline-width)] border-[var(--foreground)]">
         <span
-          className="absolute inset-y-0 start-0 rounded-full bg-[var(--project-accent)]"
+          className={`absolute inset-y-0 start-0 ${value >= floor ? 'bg-mark' : 'bg-fill'}`}
           style={{ width: `${value}%` }}
         />
-        <span
-          className="absolute -inset-y-1 w-0.5 bg-[var(--foreground)]"
-          style={{ insetInlineStart: `${floor}%` }}
-        />
+        <span className="absolute -inset-y-2 w-[3px] bg-foreground" style={{ insetInlineStart: `${floor}%` }} />
       </div>
     </div>
   );
@@ -27,8 +27,8 @@ function Confidence({ value, floor, copy }: { value: number; floor: number; copy
 
 function Column({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div className="min-w-0 space-y-3">
-      <h5 className="type-ui-label font-semibold text-[var(--project-accent)]">{title}</h5>
+    <div className="rule-t min-w-0 space-y-3 pt-3">
+      <h5 className="type-body-sm text-quiet">{title}</h5>
       {children}
     </div>
   );
@@ -50,20 +50,20 @@ export default function StepPanel({
 }) {
   const step = state.current;
   const heading = (status: React.ReactNode, meta: string | null, title: string) => (
-    <h4 ref={headingRef} tabIndex={-1} data-run-heading className="scroll-mt-32 rounded-lg outline-offset-8! space-y-2">
-      <span className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+    <h4 ref={headingRef} tabIndex={-1} data-run-heading className="scroll-mt-32 space-y-1">
+      <span className="flex flex-wrap items-baseline justify-between gap-x-5">
         {status}
-        {meta && <span className="type-ui-meta nums-tabular text-[var(--muted-foreground)]">{meta}</span>}
+        {meta && <span className="type-body-sm font-normal nums-tabular text-quiet">{meta}</span>}
       </span>
-      <span className="block type-ui-title">{title}</span>
+      <span className="block type-h3">{title}</span>
     </h4>
   );
 
   if (!step) {
     return (
       <div className="space-y-3">
-        {heading(<StatusTag icon="play_arrow">{copy.status.idle}</StatusTag>, null, copy.idle.title)}
-        <p className="type-ui-body text-[var(--muted-foreground)]">{copy.idle.text}</p>
+        {heading(<StatusTag>{copy.status.idle}</StatusTag>, null, copy.idle.title)}
+        <p className="type-body-sm text-quiet">{copy.idle.text}</p>
       </div>
     );
   }
@@ -74,8 +74,8 @@ export default function StepPanel({
   if (state.phase === 'replan') {
     return (
       <div className="space-y-3">
-        {heading(<StatusTag icon="autorenew">{copy.status.replan}</StatusTag>, position, title)}
-        <p className="type-ui-body text-[var(--muted-foreground)]">{copy.replan}</p>
+        {heading(<StatusTag>{copy.status.replan}</StatusTag>, position, title)}
+        <p className="type-body-sm text-quiet">{copy.replan}</p>
       </div>
     );
   }
@@ -92,24 +92,24 @@ export default function StepPanel({
 
   const sees = after?.sees ?? (step === 'read' ? copy.sees.findings : result === 'ran' ? copy.sees.runs : copy.sees[mode]);
   const status = result ? (
-    <StatusTag icon={RESULT_ICON[result]} tone={result === 'ran' || result === 'approved' ? 'done' : 'quiet'}>
+    <StatusTag tone={result === 'ran' || result === 'approved' ? 'done' : 'quiet'}>
       {copy.result[result]}
     </StatusTag>
   ) : (
-    <StatusTag icon={mode === 'suggests' ? 'lightbulb' : 'hourglass_empty'} tone="waiting">
+    <StatusTag tone="waiting">
       {mode === 'suggests' ? copy.status.suggests : copy.status.asks}
     </StatusTag>
   );
 
   return (
     <div className="space-y-5">
-      {heading(status, `${position} · ${copy.risk[risk]}`, title)}
+      {heading(status, `${position}. ${copy.risk[risk]}`, title)}
       <div className="grid gap-x-8 gap-y-6 @2xl/demo:grid-cols-2 @3xl/demo:grid-cols-1 @4xl/demo:grid-cols-2">
         <Column title={copy.agentDoes}>
-          <p className="type-ui-body">{after?.does ?? does[result === 'ran' ? 'runs' : mode]}</p>
+          <p className="type-body">{after?.does ?? does[result === 'ran' ? 'runs' : mode]}</p>
           {!after && (
             <>
-              <p data-reason className="type-ui-body text-[var(--muted-foreground)]">
+              <p data-reason className="type-body-sm text-quiet">
                 {copy.reasons[reason]}
               </p>
               <Confidence value={confidence} floor={FLOOR[state.level]} copy={copy} />
@@ -117,10 +117,10 @@ export default function StepPanel({
           )}
         </Column>
         <Column title={copy.youSee}>
-          <p className="type-ui-body">{sees}</p>
+          <p className="type-body">{sees}</p>
           {!after && reason === 'confidence' && (
-            <p className="rounded-xl border border-[var(--color-warning-border)] bg-[var(--color-warning-bg)] p-3 type-ui-body font-medium">
-              {copy.question}
+            <p className="type-body font-semibold">
+              <Mark>{copy.question}</Mark>
             </p>
           )}
           {(!result || result === 'ran' || result === 'approved' || result === 'task') && (
@@ -129,7 +129,7 @@ export default function StepPanel({
         </Column>
       </div>
       {canUndo(state) && !state.paused && (
-        <p className="type-ui-meta text-[var(--muted-foreground)]">{copy.undoHint}</p>
+        <p className="type-body-sm text-quiet">{copy.undoHint}</p>
       )}
     </div>
   );

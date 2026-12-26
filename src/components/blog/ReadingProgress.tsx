@@ -7,6 +7,7 @@ import { useLanguage } from '@/context/LanguageContext';
 import { getTranslation } from '@/utils/translations';
 import { LiveRegion } from '../ui/LiveRegion';
 
+/** A thick rule along the top of the window, drawn as far as the page has been read. */
 export function ReadingProgress() {
   const [scrollProgress, setScrollProgress] = useState(0);
   const [mounted, setMounted] = useState(false);
@@ -46,7 +47,7 @@ export function ReadingProgress() {
   return (
     <>
       <div 
-        className="fixed top-0 start-0 w-full h-1 z-50"
+        className="fixed top-0 start-0 w-full h-[var(--rule-width-strong)] z-50 pointer-events-none"
         role="progressbar"
         aria-label={t('blog.aria.progress')}
         aria-valuemin={0}
@@ -55,7 +56,7 @@ export function ReadingProgress() {
         aria-valuetext={t('blog.aria.progressValue', { percent: Math.round(scrollProgress * 100) })}
       >
         <motion.div
-          className="h-full bg-gradient-to-r from-start to-end"
+          className="h-full bg-foreground"
           style={{
             scaleX: scrollProgress,
             // transform-origin is resolved against the box, not the writing

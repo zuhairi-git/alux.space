@@ -1,13 +1,13 @@
 import type { ReactNode } from 'react';
 import AluxMark, { AluxWordmark } from './AluxMark';
-import type { BrandLogoTone } from './BrandLogo';
 
 export type BrandLoaderSize = 'inline' | 'sm' | 'md' | 'lg' | 'xl';
+export type BrandLoaderTone = 'primary' | 'accent' | 'foreground';
 
 interface BrandLoaderProps {
   label?: string;
   size?: BrandLoaderSize;
-  tone?: BrandLogoTone;
+  tone?: BrandLoaderTone;
   /** Add the ALUX letters under the mark (splash and redirect screens). */
   wordmark?: boolean;
   className?: string;

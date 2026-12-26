@@ -70,9 +70,6 @@ export const experience = [
   { role: 'Event crew', place: 'Summer Sound Festival', duration: '2 events' },
 ];
 
-/** The hourly pay the user is aiming for; the pay factor is read against it. */
-export const PAY_TARGET = '€13/h';
-
 // ── Jobs ─────────────────────────────────────────────────────────────────────
 
 export type JobType = 'Weekend' | 'Evening' | 'Remote' | 'Retail';

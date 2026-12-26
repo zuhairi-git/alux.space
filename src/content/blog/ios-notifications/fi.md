@@ -72,4 +72,4 @@ Optimaalisen keskittymisen ylläpitämiseksi:
 
 iOS kehittää jatkuvasti ilmoitusjärjestelmäänsä tarjoten enemmän tapoja ylläpitää keskittymistä pysyen samalla yhteydessä. Hyödyntämällä näitä ominaisuuksia voit luoda ilmoitusympäristön, joka tukee tuottavuuttasi ja hyvinvointiasi.
 
-> Muista: Avain tehokkaaseen ilmoitusten hallintaan on löytää oikea tasapaino tiedonsaannin ja keskittymisen ylläpitämisen välillä. Tarkista ja säädä asetuksiasi säännöllisesti vastaamaan muuttuvia tarpeitasi.
+> Muista: Avain tehokkaaseen ilmoitusten hallintaan on löytää ==oikea tasapaino tiedonsaannin ja keskittymisen ylläpitämisen välillä.== Tarkista ja säädä asetuksiasi säännöllisesti vastaamaan muuttuvia tarpeitasi.

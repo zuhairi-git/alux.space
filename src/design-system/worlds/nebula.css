@@ -7,12 +7,14 @@
    the `.theme-colorful …` rules in globals.css, both applied
    because <html> keeps the `theme-colorful` class in Nebula.
    Do not restyle Nebula here. This file adds only what Nebula
-   never had: a loading identity, skeleton/progress styling in its
+   never had: a heading face of its own, a loading identity, skeleton/progress styling in its
    own palette, its portal, and a quiet night-sky atmosphere.
    Motion: the existing cosmic motion and effects.
    ============================================================ */
 
 [data-world='nebula'] {
+  --font-display: 'Space Grotesk', var(--font-text);
+  --font-heading: var(--font-display);
   --skeleton-base: color-mix(in srgb, var(--primary) 9%, transparent);
   --skeleton-sheen: linear-gradient(90deg, transparent, color-mix(in srgb, var(--primary) 20%, transparent), color-mix(in srgb, var(--gradient-mid) 16%, transparent), transparent);
   --skeleton-speed: 2s;

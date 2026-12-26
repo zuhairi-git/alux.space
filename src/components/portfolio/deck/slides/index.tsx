@@ -60,7 +60,7 @@ export default function Slides({ deck, action }: { deck: DeckContent; action?: R
         total={total}
         name={deck.name}
         titleId={titleId}
-        tone={slide.kind === 'statement' || slide.kind === 'closing' ? 'accent' : 'plain'}
+        tone={slide.kind === 'statement' || slide.kind === 'closing' ? 'mark' : 'plain'}
       >
         {draw(slide, number, titleId)}
       </SlideFrame>

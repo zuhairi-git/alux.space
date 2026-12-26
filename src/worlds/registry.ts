@@ -33,14 +33,14 @@ const original: WorldDefinition = {
   appearances: ['light', 'dark'],
   defaultAppearance: 'light',
   themeClass: { light: 'light', dark: 'dark' },
-  chrome: { light: '#FAF9F6', dark: '#090B0E' },
+  chrome: { light: '#FCFCFB', dark: '#101010' },
   fonts: [],
   atmosphere: false,
-  motion: { duration: 0.4, ease: [0.22, 1, 0.36, 1], intensity: 'standard' },
+  motion: { duration: 0.4, ease: [0.22, 1, 0.36, 1], intensity: 'standard', scrollReveal: false },
 };
 
-// Nebula is the pre-Worlds "Cosmic Aurora" (`.theme-colorful`) carried over
-// unchanged. It is a night-sky world, so it only exists in dark. Its
+// Nebula is the pre-Worlds "Cosmic Aurora" (`.theme-colorful`) carried over;
+// its headings are set in Space Grotesk. It is a night-sky world, so it only exists in dark. Its
 // atmosphere (a faint starfield and slow nebula clouds) is pure CSS in
 // nebula.css: no effect module, no canvas, no script.
 const nebula: WorldDefinition = {
@@ -53,9 +53,9 @@ const nebula: WorldDefinition = {
   defaultAppearance: 'dark',
   themeClass: { dark: 'colorful' },
   chrome: { dark: '#080716' },
-  fonts: [],
+  fonts: [{ spec: '600 1em "Space Grotesk"', sample: 'Alux' }],
   atmosphere: true,
-  motion: { duration: 0.4, ease: [0.22, 1, 0.36, 1], intensity: 'standard' },
+  motion: { duration: 0.4, ease: [0.22, 1, 0.36, 1], intensity: 'standard', scrollReveal: true },
 };
 
 const multiverse: WorldDefinition = {
@@ -79,7 +79,7 @@ const multiverse: WorldDefinition = {
   ],
   loadEffect: () => import('./effects/multiverse'),
   atmosphere: true,
-  motion: { duration: 0.34, ease: [0.34, 1.56, 0.64, 1], intensity: 'expressive' },
+  motion: { duration: 0.34, ease: [0.34, 1.56, 0.64, 1], intensity: 'expressive', scrollReveal: true },
 };
 
 const hextech: WorldDefinition = {
@@ -101,7 +101,7 @@ const hextech: WorldDefinition = {
   ],
   loadEffect: () => import('./effects/hextech'),
   atmosphere: true,
-  motion: { duration: 0.6, ease: [0.7, 0, 0.2, 1], intensity: 'standard' },
+  motion: { duration: 0.6, ease: [0.7, 0, 0.2, 1], intensity: 'standard', scrollReveal: true },
 };
 
 const trisolaris: WorldDefinition = {
@@ -117,17 +117,15 @@ const trisolaris: WorldDefinition = {
   chrome: { light: '#F5F8FC', dark: '#050B18' },
   fonts: [
     { spec: '600 1em "Space Grotesk"', sample: 'Alux' },
-    { spec: '500 1em "IBM Plex Mono"', sample: 'ALUX 0123' },
+    { spec: '400 1em "IBM Plex Mono"', sample: 'ALUX 0123' },
   ],
   loadEffect: () => import('./effects/trisolaris'),
   atmosphere: true,
-  motion: { duration: 0.6, ease: [0.2, 0.8, 0.2, 1], intensity: 'calm' },
+  motion: { duration: 0.6, ease: [0.2, 0.8, 0.2, 1], intensity: 'calm', scrollReveal: true },
 };
 
 /** Display order in the World Explorer. */
 export const WORLDS: readonly WorldDefinition[] = [original, nebula, multiverse, hextech, trisolaris];
-
-export const WORLD_IDS: readonly WorldId[] = WORLDS.map((w) => w.id);
 
 const byId = Object.fromEntries(WORLDS.map((w) => [w.id, w])) as Record<WorldId, WorldDefinition>;
 

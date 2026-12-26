@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useCallback, useEffect, useId, useRef, useState } from 'react';
-import { Button, Icon } from '@/design-system';
+import { Button } from '@/design-system';
 import { LiveRegion } from '@/components/ui/LiveRegion';
 import { auditCopy } from '@/content/portfolio/accessibility/demo';
 import { localize } from '@/content/schema';
@@ -10,7 +10,7 @@ import CheckRow from './accessibility-audit/CheckRow';
 import { auditSample, CHECK_IDS, type Audit, type CheckId, type Finding } from './accessibility-audit/engine';
 import type { CheckState } from './accessibility-audit/Pin';
 import SampleCard, { INITIAL_SAMPLE, type Fixes } from './accessibility-audit/SampleCard';
-import { PROJECT_BUTTON } from './accessibility-audit/tones';
+import { Cells } from './parts';
 import type { DemoProps } from './index';
 
 const setAll = (on: boolean) => Object.fromEntries(CHECK_IDS.map((id) => [id, on])) as Fixes;
@@ -127,23 +127,21 @@ export default function AccessibilityAudit({ locale }: DemoProps) {
   ) as Record<CheckId, CheckState>;
 
   return (
-    <div className="grid gap-8 @4xl/demo:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] @4xl/demo:gap-12">
-      <div className="space-y-4 @4xl/demo:sticky @4xl/demo:top-28 @4xl/demo:self-start">
-        <div className="space-y-1">
-          <h4 id={titleId} className="type-ui-title">
-            {copy.sample.title}
-          </h4>
-          <p id={noteId} className="type-ui-body text-[var(--muted-foreground)]">
-            {copy.sample.note}
-          </p>
-        </div>
+    <div className="grid gap-x-14 gap-y-12 @4xl/demo:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+      <div className="@4xl/demo:sticky @4xl/demo:top-24 @4xl/demo:self-start">
+        <h4 id={titleId} className="type-h3">
+          {copy.sample.title}
+        </h4>
+        <p id={noteId} className="mt-1 type-body-sm text-quiet">
+          {copy.sample.note}
+        </p>
         <div
           ref={sampleRef}
           role="group"
           aria-labelledby={titleId}
           aria-describedby={noteId}
           data-audit-sample
-          className="rounded-2xl border border-[var(--border-strong)] bg-[var(--surface-1)] p-4 sm:p-5"
+          className="mt-5 rule-t-strong rule-b-strong bg-background"
         >
           <SampleCard
             copy={copy.sample}
@@ -155,34 +153,24 @@ export default function AccessibilityAudit({ locale }: DemoProps) {
         </div>
       </div>
 
-      <div className="space-y-6">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div className="space-y-1">
-            <h4 className="type-ui-title">{copy.result.title}</h4>
-            <p data-audit-count className="type-ui-body nums-tabular text-[var(--muted-foreground)]">
+      <div className="min-w-0">
+        <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
+          <div>
+            <h4 className="type-h3">{copy.result.title}</h4>
+            <p data-audit-count className="mt-1 type-body-sm nums-tabular text-quiet">
               {audit ? countOf(passed) : copy.result.pending}
             </p>
           </div>
-          <div className="flex flex-wrap gap-2">
-            <Button
-              leftIcon={<Icon name="check" size="xs" />}
-              onClick={fixAll}
-              className={`min-h-11 rounded-xl ${PROJECT_BUTTON}`}
-            >
-              {copy.result.fixAll}
-            </Button>
-            <Button
-              variant="secondary"
-              leftIcon={<Icon name="replay" size="xs" className="rtl-mirror" />}
-              onClick={reset}
-              className="min-h-11 rounded-xl"
-            >
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            <Button onClick={fixAll}>{copy.result.fixAll}</Button>
+            <Button variant="tertiary" onClick={reset}>
               {copy.result.reset}
             </Button>
           </div>
         </div>
+        <Cells total={CHECK_IDS.length} filled={passed} className="mt-5" />
 
-        <ol className="divide-y divide-[var(--border-subtle)] border-t border-[var(--border-subtle)] pt-5">
+        <ol className="mt-5 [&>li]:rule-b">
           {CHECK_IDS.map((id, index) => (
             <CheckRow
               key={id}
@@ -197,10 +185,7 @@ export default function AccessibilityAudit({ locale }: DemoProps) {
           ))}
         </ol>
 
-        <p className="flex items-start gap-2 border-t border-[var(--border-subtle)] pt-5 type-ui-label text-[var(--muted-foreground)]">
-          <Icon name="info" size="xs" className="mt-0.5 shrink-0" />
-          <span>{copy.result.limits}</span>
-        </p>
+        <p className="pt-4 type-body-sm measure-reading text-quiet">{copy.result.limits}</p>
       </div>
 
       <LiveRegion message={message} />

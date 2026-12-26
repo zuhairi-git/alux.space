@@ -1,53 +1,65 @@
 import React from 'react';
-import Text, { type TextVariant } from '@/components/ui/Text';
-import UsageCode from '../../shared/UsageCode';
-
-const VARIANTS: { variant: TextVariant; sample: string }[] = [
-  { variant: 'hero', sample: 'Hero Display Heading' },
-  { variant: 'h1', sample: 'Heading 1 — Page Title' },
-  { variant: 'h2', sample: 'Heading 2 — Section Title' },
-  { variant: 'h3', sample: 'Heading 3 — Sub-section' },
-  { variant: 'h4', sample: 'Heading 4 — Card Title' },
-  { variant: 'body', sample: 'Body text — the main reading size used for paragraphs and content.' },
-  { variant: 'body-sm', sample: 'Body small — slightly reduced for dense layouts and captions.' },
-  { variant: 'caption', sample: 'Caption text — muted supplemental information.' },
-  { variant: 'label', sample: 'Label / Form Field' },
-  { variant: 'overline', sample: 'Overline Category Tag' },
-];
-
-/** These two would each be a second page title, so the samples are shown as paragraphs. */
-const PAGE_TITLES: TextVariant[] = ['hero', 'h1'];
+import Link from 'next/link';
+import Heading from '@/components/ui/Heading';
+import Text from '@/components/ui/Text';
+import { Sample, Samples } from '../../shared/Samples';
+import Usage from '../../shared/Usage';
 
 export default function TextSection() {
   return (
-    <div className="space-y-6">
-      <p className="type-ui-body text-muted-foreground">
-        The original ten variants of the <code className="type-ui-meta font-mono">Text</code> component. Each renders the
-        semantic HTML tag for its scale by default; hero and h1 are shown here as paragraphs, because this page already
-        has its title.
-      </p>
-      <div className="space-y-4">
-        {VARIANTS.map(({ variant, sample }) => (
-          <div key={variant} className="flex items-baseline gap-4">
-            <span className="w-20 shrink-0 text-end type-ui-meta font-mono text-muted-foreground">{variant}</span>
-            <div className="flex-1 min-w-0">
-              <Text variant={variant} as={PAGE_TITLES.includes(variant) ? 'p' : undefined}>
-                {sample}
-              </Text>
-            </div>
+    <>
+      <Samples>
+        <Sample name="Heading" note="level is the outline of the page, size is how large it looks. They are set apart, so that no level is skipped.">
+          <Heading level={3} size="h1">
+            An h3 that looks like a chapter
+          </Heading>
+          <Heading level={3} size="h4" className="mt-4">
+            An h3 that looks like a small heading
+          </Heading>
+        </Sample>
+        <Sample name="Text" note="variant is a role from the type scale. It sets size, line height, tracking and weight together.">
+          <Text variant="lead" measure="lead">
+            A lead says in one or two sentences what the page is about.
+          </Text>
+          <Text variant="body" className="mt-4">
+            Body text follows it.
+          </Text>
+          <Text variant="body-sm" tone="muted" className="mt-1">
+            Quiet facts come last.
+          </Text>
+        </Sample>
+        <Sample name="measure" note="Ends a line where it is still easy to find the next one.">
+          <Text variant="reading" measure="reading">
+            Long lines make the eye lose its place on the way back. A line of sixty to seventy characters is comfortable, so
+            articles and case studies stop there, however wide the window is.
+          </Text>
+        </Sample>
+        <Sample name="tabular" note="Digits of one width, so columns line up and a counter does not jump.">
+          <div className="inline-grid text-end">
+            <Text variant="h3" as="span" tabular>
+              1,111
+            </Text>
+            <Text variant="h3" as="span" tabular>
+              8,088
+            </Text>
           </div>
-        ))}
-      </div>
+        </Sample>
+      </Samples>
+      <p className="type-body pb-10">
+        Every role is shown under{' '}
+        <Link href="/design?s=typography" className="link">
+          Type scale
+        </Link>
+        .
+      </p>
+      <Usage
+        code={`import { Heading, Text } from '@/design-system';
 
-      <UsageCode
-        title="Usage"
-        code={`import { Text } from '@/design-system';
-
-<Text variant="h2">Section Title</Text>
-<Text variant="body">Paragraph content here.</Text>
-<Text variant="overline">Category</Text>
-<Text variant="label" as="span">A label that is not tied to a field</Text>`}
+<Heading level={2}>Selected work</Heading>
+<Heading level={3} size="h4">Who decides</Heading>
+<Text variant="lead" measure="lead">…</Text>
+<Text variant="body-sm" tone="muted">Helsinki, 2024</Text>`}
       />
-    </div>
+    </>
   );
 }

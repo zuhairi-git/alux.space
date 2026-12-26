@@ -18,11 +18,11 @@
 [data-world='multiverse'] {
   --font-heading: 'Bangers', 'Rubik', system-ui, sans-serif;
   --font-subheading: 'Rubik', system-ui, sans-serif;
-  --font-body: 'Rubik', 'Inter', system-ui, sans-serif;
-  --font-reading: 'Rubik', 'Inter', system-ui, sans-serif;
-  --font-sans: 'Rubik', 'Inter', system-ui, sans-serif;
-  --font-kicker: 'Space Mono', 'JetBrains Mono', ui-monospace, monospace;
-  --font-mono: 'Space Mono', 'JetBrains Mono', ui-monospace, monospace;
+  --font-body: 'Rubik', 'IBM Plex Sans', system-ui, sans-serif;
+  --font-reading: 'Rubik', 'IBM Plex Sans', system-ui, sans-serif;
+  --font-sans: 'Rubik', 'IBM Plex Sans', system-ui, sans-serif;
+  --font-kicker: 'Space Mono', 'IBM Plex Mono', ui-monospace, monospace;
+  --font-mono: 'Space Mono', 'IBM Plex Mono', ui-monospace, monospace;
 
   --type-display-size: clamp(3rem, 2.1rem + 3.9vw, 5.75rem);
   --type-display-line: 1;
@@ -53,15 +53,10 @@
   --btn-radius-sm: 4px;
   --btn-radius-md: 4px;
   --btn-radius-lg: 6px;
-  --icon-surface-radius-sm: 4px;
-  --icon-surface-radius-md: 6px;
-  --icon-surface-radius-lg: 6px;
-  --icon-surface-radius-xl: 8px;
 
   --mv-magenta: #ff3d8b;
   --mv-cyan: #22e0f0;
   --mv-yellow: #ffd93d;
-  --mv-violet: #8b5cf6;
   --mv-ink-black: #121016;
 
   --world-duration: 340ms;
@@ -83,17 +78,13 @@
   --surface-1: #17131f;
   --surface-2: #211b2e;
   --surface-floating: #17131f;
-  --surface-glass: rgba(23, 19, 31, 0.9);
   --border-subtle: rgba(255, 248, 231, 0.2);
   --border-strong: rgba(255, 248, 231, 0.75);
   --specular-top: transparent;
 
-  --primary-50: #fff0f6;  --primary-100: #ffd6e7; --primary-200: #ffadcf; --primary-300: #ff85b6;
+  --primary-300: #ff85b6;
   --primary-400: #ff5c9c; --primary-500: #ff3d8b; --primary-600: #e01e6e; --primary-700: #b8125a;
-  --primary-800: #8c0d45; --primary-900: #5e0830; --primary-950: #3a041d;
   --primary: #ff5c9c;
-  --primary-hover: #ff85b6;
-  --primary-dark: #e01e6e;
   --primary-glow: rgba(255, 61, 139, 0.3);
   --gradient-start: #ff5c9c;
   --gradient-mid: #22e0f0;
@@ -107,14 +98,6 @@
   --card-to-bg: #17131f;
   --card-border: #fff8e7;
   --card-border-hover: #ffd93d;
-  --card-shadow-color: rgba(255, 61, 139, 0.4);
-  --section-alt: #120f1a;
-  --section-alt-2: #1a1525;
-  --dropdown-bg: #17131f;
-  --dropdown-border: #fff8e7;
-  --dropdown-text: #fff8e7;
-  --nav-bg: #17131f;
-  --nav-border: #fff8e7;
   --scrollbar-thumb: #ff3d8b;
   --scrollbar-thumb-hover: #ffd93d;
   --btn-primary-bg: #ffd93d;
@@ -122,12 +105,6 @@
   --btn-primary-gradient: #ffd93d;
   --btn-primary-gradient-hover: #ffe873;
   --text-on-primary: #121016;
-  --text-on-primary-rgb: 18 16 22;
-  --gradient-cosmic: linear-gradient(135deg, #8c0d45, #5b21b6 55%, #0e5d70);
-  --glow-primary-rgb: 255 61 139;
-  --glow-secondary-rgb: 34 224 240;
-  --glow-tertiary-rgb: 255 217 61;
-  --mobile-accent-rgb: 255 61 139;
 
   --mv-ink: #fff8e7;
   --mv-shadow: #ff3d8b;
@@ -157,17 +134,13 @@
   --surface-1: #ffffff;
   --surface-2: #ffefc2;
   --surface-floating: #ffffff;
-  --surface-glass: rgba(255, 255, 255, 0.92);
   --border-subtle: rgba(18, 16, 22, 0.24);
   --border-strong: #121016;
   --specular-top: transparent;
 
-  --primary-50: #fff0f5;  --primary-100: #ffd6e4; --primary-200: #ffa8c6; --primary-300: #ff6f9f;
+  --primary-300: #ff6f9f;
   --primary-400: #f0367a; --primary-500: #d6115a; --primary-600: #b30d4b; --primary-700: #8f0a3c;
-  --primary-800: #6b072d; --primary-900: #47051e; --primary-950: #2a0311;
   --primary: #c8104f;
-  --primary-hover: #9e0c3f;
-  --primary-dark: #8f0a3c;
   --primary-glow: rgba(200, 16, 79, 0.22);
   --gradient-start: #c8104f;
   --gradient-mid: #005f92;
@@ -181,14 +154,6 @@
   --card-to-bg: #ffffff;
   --card-border: #121016;
   --card-border-hover: #121016;
-  --card-shadow-color: rgba(18, 16, 22, 0.3);
-  --section-alt: #ffeccc;
-  --section-alt-2: #ffe6b8;
-  --dropdown-bg: #ffffff;
-  --dropdown-border: #121016;
-  --dropdown-text: #121016;
-  --nav-bg: #ffffff;
-  --nav-border: #121016;
   --scrollbar-thumb: #c8104f;
   --scrollbar-thumb-hover: #121016;
   --btn-primary-bg: #ffd23f;
@@ -196,12 +161,6 @@
   --btn-primary-gradient: #ffd23f;
   --btn-primary-gradient-hover: #ffe066;
   --text-on-primary: #121016;
-  --text-on-primary-rgb: 18 16 22;
-  --gradient-cosmic: linear-gradient(135deg, #8f0a3c, #4c1d95 55%, #005f92);
-  --glow-primary-rgb: 200 16 79;
-  --glow-secondary-rgb: 0 95 146;
-  --glow-tertiary-rgb: 91 28 204;
-  --mobile-accent-rgb: 200 16 79;
 
   --mv-ink: #121016;
   --mv-shadow: #121016;
@@ -259,22 +218,21 @@
    because a 3px offset ghost behind small type hurts legibility.
    A thin page-coloured layer sits between glyph and shadow so
    condensed Bangers letters stay separate and readable. */
-:is(:root, .world-scope)[data-world='multiverse'] :is(h1, h2, .type-display, .type-h1, .type-h2, .wp-headline):not(.editorial-kicker, .type-h3, .type-h4, .type-body, .type-body-sm, .type-micro, .type-lead) {
+:is(:root, .world-scope)[data-world='multiverse'] :is(h1, h2, .type-display, .type-h1, .type-h2, .wp-headline):not(.type-h3, .type-h4, .type-body, .type-body-sm, .type-micro, .type-lead) {
   text-shadow: 3px 3px 0 var(--mv-shadow) !important;
 }
-:is(:root, .world-scope)[data-world='multiverse'][data-appearance='dark'] :is(h1, h2, .type-display, .type-h1, .type-h2, .wp-headline):not(.editorial-kicker, .type-h3, .type-h4, .type-body, .type-body-sm, .type-micro, .type-lead),
-:is(:root, .world-scope)[data-world='multiverse'][data-appearance='dark'] :is(h1, h2, .type-display) .bg-clip-text {
+:is(:root, .world-scope)[data-world='multiverse'][data-appearance='dark'] :is(h1, h2, .type-display, .type-h1, .type-h2, .wp-headline):not(.type-h3, .type-h4, .type-body, .type-body-sm, .type-micro, .type-lead) {
   text-shadow: 1.5px 1.5px 0 var(--mv-shadow-gap), 3px 3px 0 var(--mv-shadow) !important;
 }
-:is(:root, .world-scope)[data-world='multiverse'][data-appearance='light'] :is(h1, h2, .type-display, .type-h1, .type-h2, .wp-headline):not(.editorial-kicker, .type-h3, .type-h4, .type-body, .type-body-sm, .type-micro, .type-lead) {
+:is(:root, .world-scope)[data-world='multiverse'][data-appearance='light'] :is(h1, h2, .type-display, .type-h1, .type-h2, .wp-headline):not(.type-h3, .type-h4, .type-body, .type-body-sm, .type-micro, .type-lead) {
   text-shadow: 1.5px 1.5px 0 var(--mv-shadow-gap), 3px 3px 0 var(--mv-shadow-2) !important;
 }
 /* Light pages use a cyan shadow, which melts into white lettering
-   set on a dark surface (the cosmic gradient hero cards). There the
+   set on a dark surface. There the
    lettering takes an ink shadow instead. Wrapped in a media query so
    the prefers-contrast reset below still removes it. */
 @media (prefers-contrast: no-preference) {
-  :is(:root, .world-scope)[data-world='multiverse'][data-appearance='light'] :is(h1, h2):is(.text-white, [class*='text-on-cosmic'], [class*='gradient-cosmic'] *):not(.editorial-kicker, .type-h3, .type-h4, .type-body, .type-body-sm, .type-micro, .type-lead) {
+  :is(:root, .world-scope)[data-world='multiverse'][data-appearance='light'] :is(h1, h2):is(.text-white):not(.type-h3, .type-h4, .type-body, .type-body-sm, .type-micro, .type-lead) {
     text-shadow: 3px 3px 0 var(--mv-ink-black) !important;
   }
 }
@@ -282,26 +240,12 @@
    utilities written for the other worlds (tracking-tight on page
    titles) jam its letters together. Lettering-sized headings keep
    the world's own positive tracking; Arabic tokens reset it to 0. */
-:is(:root, .world-scope)[data-world='multiverse'] h1:not(.editorial-kicker, [class*='type-']) {
+:is(:root, .world-scope)[data-world='multiverse'] h1:not([class*='type-']) {
   letter-spacing: var(--type-h1-track);
 }
-:is(:root, .world-scope)[data-world='multiverse'] h2:not(.editorial-kicker, [class*='type-']) {
+:is(:root, .world-scope)[data-world='multiverse'] h2:not([class*='type-']) {
   letter-spacing: var(--type-h2-track);
 }
-/* Gradient highlight words become flat spot colour with an ink
-   outline-shadow — gradients do not print. */
-:is(:root, .world-scope)[data-world='multiverse'] :is(h1, h2, .type-display) .bg-clip-text {
-  background-image: none !important;
-  color: var(--mv-caption-bg) !important;
-  -webkit-text-fill-color: var(--mv-caption-bg);
-  text-shadow: 3px 3px 0 var(--mv-shadow) !important;
-}
-:is(:root, .world-scope)[data-world='multiverse'][data-appearance='light'] :is(h1, h2, .type-display) .bg-clip-text {
-  color: var(--primary) !important;
-  -webkit-text-fill-color: var(--primary);
-  text-shadow: 1.5px 1.5px 0 var(--mv-shadow-gap), 3px 3px 0 var(--mv-ink) !important;
-}
-
 /* ── 3. Panels: cards and surfaces ─────────────────────────── */
 :is(:root, .world-scope)[data-world='multiverse'] :is(.theme-card-content, .theme-card-flex, .surface-panel, .surface-elevated) {
   background: var(--surface-1);
@@ -343,14 +287,6 @@
 :is(:root, .world-scope)[data-world='multiverse'] .theme-card-glow {
   display: none;
 }
-:is(:root, .world-scope)[data-world='multiverse'] .surface-floating {
-  background: var(--surface-floating);
-  border: 3px solid var(--mv-ink);
-  border-radius: 6px;
-  box-shadow: 5px 5px 0 0 var(--mv-shadow);
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
-}
 :is(:root, .world-scope)[data-world='multiverse'] .surface-menu {
   background: var(--surface-1);
   border: 3px solid var(--mv-ink);
@@ -364,39 +300,12 @@
   box-shadow: 3px 3px 0 0 var(--mv-shadow-2);
 }
 
-/* World switch in the navigation: an inked capsule. */
-:root[data-world='multiverse'] .world-switch {
-  border: 2px solid var(--mv-ink);
-  background: var(--surface-1);
-  box-shadow: 3px 3px 0 0 var(--mv-shadow);
-}
-:root[data-world='multiverse'] .world-switch :is(.world-switch__toggle, .world-switch__world):hover {
-  background: var(--mv-caption-bg);
-  color: var(--mv-caption-ink);
-}
-:root[data-world='multiverse'] .world-switch .world-switch__world:hover .world-switch__caption,
-:root[data-world='multiverse'] .world-switch .world-switch__world:hover .world-switch__name {
-  color: var(--mv-caption-ink);
-}
-
-/* ── 4. Caption boxes (kickers) ────────────────────────────── */
-:is(:root, .world-scope)[data-world='multiverse'] .editorial-kicker {
-  display: inline-block;
-  padding: 0.3em 0.65em 0.2em;
-  color: var(--mv-caption-ink);
-  background: var(--mv-caption-bg);
-  border: 2px solid var(--mv-caption-ink);
-  box-shadow: 3px 3px 0 0 var(--mv-ink);
-  text-shadow: none !important;
-  transform: rotate(-1.2deg);
-  transform-origin: 0 50%;
-}
 
 /* ── 5. Buttons: inked, pressable ─────────────────────────── */
 :is(:root, .world-scope)[data-world='multiverse'] .ds-btn {
   transition: transform 120ms var(--mv-step), box-shadow 120ms var(--mv-step), background-color 120ms var(--mv-step);
 }
-:is(:root, .world-scope)[data-world='multiverse'] :is(.ds-btn--primary, .ds-btn--cosmic, .wp-btn) {
+:is(:root, .world-scope)[data-world='multiverse'] :is(.ds-btn--primary, .wp-btn) {
   background: var(--btn-primary-gradient);
   color: var(--text-on-primary);
   border: 3px solid var(--mv-caption-ink);
@@ -406,16 +315,16 @@
   letter-spacing: 0.06em;
   font-weight: 400;
 }
-:is(:root, .world-scope)[data-world='multiverse'] :is(.ds-btn--primary, .ds-btn--cosmic, .wp-btn):hover {
+:is(:root, .world-scope)[data-world='multiverse'] :is(.ds-btn--primary, .wp-btn):hover {
   background: var(--btn-primary-gradient-hover);
   transform: translate(-2px, -2px);
   box-shadow: 7px 7px 0 0 var(--mv-shadow);
 }
-:is(:root, .world-scope)[data-world='multiverse'] :is(.ds-btn--primary, .ds-btn--cosmic, .ds-btn--secondary, .ds-btn--outline, .wp-btn):active {
+:is(:root, .world-scope)[data-world='multiverse'] :is(.ds-btn--primary, .ds-btn--secondary, .wp-btn):active {
   transform: translate(3px, 3px);
   box-shadow: 0 0 0 0 var(--mv-shadow);
 }
-:is(:root, .world-scope)[data-world='multiverse'] :is(.ds-btn--secondary, .ds-btn--outline, .wp-btn-alt) {
+:is(:root, .world-scope)[data-world='multiverse'] .ds-btn--secondary {
   background: var(--surface-1);
   color: var(--foreground);
   border: 3px solid var(--mv-ink);
@@ -423,52 +332,14 @@
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
 }
-:is(:root, .world-scope)[data-world='multiverse'] :is(.ds-btn--secondary, .ds-btn--outline):hover {
+:is(:root, .world-scope)[data-world='multiverse'] .ds-btn--secondary:hover {
   transform: translate(-2px, -2px);
   box-shadow: 7px 7px 0 0 var(--mv-shadow-2);
   background: var(--surface-2);
 }
-:is(:root, .world-scope)[data-world='multiverse'] :is(.ds-btn--tertiary, .ds-btn--ghost, .ds-btn--icon):hover {
+:is(:root, .world-scope)[data-world='multiverse'] :is(.ds-btn--tertiary, .ds-btn--icon):hover {
   background: var(--mv-caption-bg);
   color: var(--mv-caption-ink);
-}
-
-/* Search: an inked caption field with the shortcut on a yellow tag. */
-:is(:root, .world-scope)[data-world='multiverse'] .search-trigger {
-  background: var(--surface-1);
-  color: var(--foreground);
-  border: 2px solid var(--mv-ink);
-  border-radius: 4px;
-  box-shadow: 3px 3px 0 0 var(--mv-shadow-2);
-  transition: transform 120ms var(--mv-step), box-shadow 120ms var(--mv-step);
-}
-:is(:root, .world-scope)[data-world='multiverse'] .search-trigger:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: 5px 5px 0 0 var(--mv-shadow-2);
-  border-color: var(--mv-ink);
-}
-:is(:root, .world-scope)[data-world='multiverse'] .search-trigger:active {
-  transform: translate(2px, 2px);
-  box-shadow: 0 0 0 0 var(--mv-shadow-2);
-}
-:is(:root, .world-scope)[data-world='multiverse'] .search-trigger--field {
-  border-width: 3px;
-  border-radius: 6px;
-  box-shadow: 5px 5px 0 0 var(--mv-shadow);
-}
-:is(:root, .world-scope)[data-world='multiverse'] .search-trigger--field:hover {
-  box-shadow: 8px 8px 0 0 var(--mv-shadow);
-}
-:is(:root, .world-scope)[data-world='multiverse'] .search-trigger--field .search-trigger__icon {
-  color: var(--primary);
-}
-:is(:root, .world-scope)[data-world='multiverse'] .search-trigger__kbd {
-  background: var(--mv-caption-bg);
-  color: var(--mv-caption-ink);
-  border: 2px solid var(--mv-caption-ink);
-  border-radius: 3px;
-  font-family: var(--font-kicker);
-  font-weight: 700;
 }
 
 /* Back to top: a yellow caption button in an inked ring; the
@@ -820,8 +691,7 @@ html[data-vt='world'][data-vt-from='multiverse']::view-transition-old(root) {
 /* Readers who ask for more contrast get clean lettering and a
    blank page: no ghost shadows behind headings, no halftone. */
 @media (prefers-contrast: more) {
-  :is(:root, .world-scope)[data-world='multiverse'][data-appearance] :is(h1, h2, .type-display, .type-h1, .type-h2, .wp-headline):not(.editorial-kicker, .type-h3, .type-h4, .type-body, .type-body-sm, .type-micro, .type-lead),
-  :is(:root, .world-scope)[data-world='multiverse'][data-appearance] :is(h1, h2, .type-display) .bg-clip-text {
+  :is(:root, .world-scope)[data-world='multiverse'][data-appearance] :is(h1, h2, .type-display, .type-h1, .type-h2, .wp-headline):not(.type-h3, .type-h4, .type-body, .type-body-sm, .type-micro, .type-lead) {
     text-shadow: none !important;
   }
   :root[data-world='multiverse'] #footer {
@@ -833,12 +703,10 @@ html[data-vt='world'][data-vt-from='multiverse']::view-transition-old(root) {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  :is(:root, .world-scope)[data-world='multiverse'] :is(.theme-card-content, .theme-card-flex):hover,
-  :is(:root, .world-scope)[data-world='multiverse'] .ds-btn:hover {
+  :is(:root, .world-scope)[data-world='multiverse'] :is(.theme-card-content, .theme-card-flex):hover, :is(:root, .world-scope)[data-world='multiverse'] .ds-btn:hover {
     transform: none;
   }
-  :is(:root[data-world='multiverse'] .world-motif:not(.world-scope *), .world-scope[data-world='multiverse'] > .world-motif),
-  :is(:root, .world-scope)[data-world='multiverse'] .ds-skeleton {
+  :is(:root[data-world='multiverse'] .world-motif:not(.world-scope *), .world-scope[data-world='multiverse'] > .world-motif), :is(:root, .world-scope)[data-world='multiverse'] .ds-skeleton {
     animation: none;
   }
 }

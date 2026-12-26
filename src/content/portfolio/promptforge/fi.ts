@@ -1,7 +1,7 @@
 import type { CaseStudy } from '../../schema';
 
 const study: CaseStudy = {
-  title: 'PromptForge Desktop Studio',
+  title: '==PromptForge== Desktop Studio',
   subtitle: 'Jäsennettyjen tuotekehotteiden muuntaminen suoraan tokenisoiduiksi ja saavutettaviksi käyttöliittymiksi.',
   roles: ['Työpöytästudio', 'Tekoälypohjaiset suunnittelutyökalut', 'Design-tokenit'],
   facts: [
@@ -23,7 +23,7 @@ const study: CaseStudy = {
           type: 'prose',
           lead: true,
           paragraphs: [
-            'Perinteiset tekoälygeneraattorit tuottavat kertakäyttöisiä kuvia ilman design system -tokeneita tai saavutettavuutta. PromptForge sitoo generoinnin semanttisiin tokeneihin, alustasääntöihin ja WCAG 2.2 AA -vaatimuksiin.',
+            'Perinteiset tekoälygeneraattorit tuottavat kertakäyttöisiä kuvia ilman design system -tokeneita tai saavutettavuutta. PromptForge ==sitoo generoinnin semanttisiin tokeneihin==, alustasääntöihin ja WCAG 2.2 AA -vaatimuksiin.',
           ],
         },
         {
@@ -224,7 +224,7 @@ const study: CaseStudy = {
         {
           type: 'prose',
           paragraphs: [
-            'Jokainen valmis toimeksianto kuvaa näkymää, jonka tietojen varassa ihminen toimii: liikevaihtolukua, allergiaa tai viestiä, jonka agentti on lähettämässä. Mukana ovat vaatimukset, jotka tällaisen näkymän on täytettävä.',
+            'Jokainen valmis toimeksianto kuvaa näkymää, ==jonka tietojen varassa ihminen toimii==: liikevaihtolukua, allergiaa tai viestiä, jonka agentti on lähettämässä. Mukana ovat vaatimukset, jotka tällaisen näkymän on täytettävä.',
           ],
         },
         {

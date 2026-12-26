@@ -1,14 +1,14 @@
 import React from 'react';
 import { getByCategory, type ComponentEntry } from '@/design-system/components';
-import ComponentCard from '../../shared/ComponentCard';
+import ComponentRow from '../../shared/ComponentRow';
 
 function RegistryList({ category }: { category: ComponentEntry['category'] }) {
   return (
-    <div className="space-y-3">
+    <ul className="ruled-list">
       {getByCategory(category).map((entry) => (
-        <ComponentCard key={entry.name} entry={entry} />
+        <ComponentRow key={entry.name} entry={entry} />
       ))}
-    </div>
+    </ul>
   );
 }
 

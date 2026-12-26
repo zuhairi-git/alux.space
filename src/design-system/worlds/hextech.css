@@ -19,9 +19,9 @@
 /* ── 1. World tokens ──────────────────────────────────────── */
 [data-world='hextech'] {
   --font-heading: 'Oxanium', 'Titillium Web', system-ui, sans-serif;
-  --font-body: 'Titillium Web', 'Inter', system-ui, sans-serif;
-  --font-reading: 'Titillium Web', 'Inter', system-ui, sans-serif;
-  --font-sans: 'Titillium Web', 'Inter', system-ui, sans-serif;
+  --font-body: 'Titillium Web', 'IBM Plex Sans', system-ui, sans-serif;
+  --font-reading: 'Titillium Web', 'IBM Plex Sans', system-ui, sans-serif;
+  --font-sans: 'Titillium Web', 'IBM Plex Sans', system-ui, sans-serif;
   --font-kicker: 'Oxanium', 'Titillium Web', system-ui, sans-serif;
 
   --type-display-size: clamp(2.5rem, 1.75rem + 3.2vw, 4.6rem);
@@ -57,10 +57,6 @@
   --btn-radius-sm: 999px;
   --btn-radius-md: 999px;
   --btn-radius-lg: 999px;
-  --icon-surface-radius-sm: 2px;
-  --icon-surface-radius-md: 3px;
-  --icon-surface-radius-lg: 3px;
-  --icon-surface-radius-xl: 4px;
 
   --world-duration: 600ms;
   --world-ease: cubic-bezier(0.7, 0, 0.2, 1);
@@ -92,17 +88,13 @@
   --surface-1: #0e1626;
   --surface-2: #142038;
   --surface-floating: rgba(10, 16, 30, 0.9);
-  --surface-glass: rgba(14, 22, 38, 0.82);
   --border-subtle: rgba(226, 176, 85, 0.22);
   --border-strong: rgba(232, 190, 104, 0.6);
   --specular-top: rgba(242, 201, 122, 0.12);
 
-  --primary-50: #fdf7ea;  --primary-100: #f9ead0; --primary-200: #f2d6a1; --primary-300: #ffcc5c;
+  --primary-300: #ffcc5c;
   --primary-400: #ffb829; --primary-500: #f0a92a; --primary-600: #d18f0c; --primary-700: #966821;
-  --primary-800: #74501a; --primary-900: #523812; --primary-950: #33220a;
   --primary: #ffb829;
-  --primary-hover: #ffcc5c;
-  --primary-dark: #d18f0c;
   --primary-glow: rgba(255, 184, 41, 0.3);
   --gradient-start: #ffcc5c;
   --gradient-mid: #5cc8ff;
@@ -116,14 +108,6 @@
   --card-to-bg: rgba(9, 15, 28, 0.94);
   --card-border: rgba(226, 176, 85, 0.34);
   --card-border-hover: rgba(240, 201, 122, 0.85);
-  --card-shadow-color: rgba(92, 200, 255, 0.22);
-  --section-alt: #0a111f;
-  --section-alt-2: #0d1628;
-  --dropdown-bg: rgba(10, 16, 30, 0.96);
-  --dropdown-border: rgba(226, 176, 85, 0.4);
-  --dropdown-text: #f2e8d0;
-  --nav-bg: rgba(10, 16, 30, 0.9);
-  --nav-border: rgba(226, 176, 85, 0.3);
   --scrollbar-thumb: #966821;
   --scrollbar-thumb-hover: #ffb829;
   --btn-primary-bg: #f0a92a;
@@ -131,17 +115,10 @@
   --btn-primary-gradient: linear-gradient(180deg, #ffe08f 0%, #ffb829 42%, #b97a0e 100%);
   --btn-primary-gradient-hover: linear-gradient(180deg, #fff0c4 0%, #ffcc5c 42%, #d18f0c 100%);
   --text-on-primary: #0b0f1a;
-  --text-on-primary-rgb: 11 15 26;
-  --gradient-cosmic: linear-gradient(135deg, #0e2a4d, #3b2a6b 52%, #0b4d3c);
-  --glow-primary-rgb: 255 184 41;
-  --glow-secondary-rgb: 92 200 255;
-  --glow-tertiary-rgb: 61 217 160;
-  --mobile-accent-rgb: 255 184 41;
 
   --hx-gold: #ffb829;
   --hx-gold-ink: #ffb829; /* gold as text */
   --hx-arcane: #5cc8ff;
-  --hx-emerald: #3dd9a0;
   --hx-violet: #8b6cf6;
   --hx-ornament: rgba(255, 184, 41, 0.7);
   --hx-line: rgba(226, 176, 85, 0.34);
@@ -180,17 +157,13 @@
   --surface-1: #fbf7ee;
   --surface-2: #eadfc8;
   --surface-floating: rgba(251, 247, 238, 0.94);
-  --surface-glass: rgba(251, 247, 238, 0.86);
   --border-subtle: rgba(122, 88, 30, 0.24);
   --border-strong: rgba(122, 88, 30, 0.55);
   --specular-top: rgba(255, 255, 255, 0.7);
 
-  --primary-50: #eef4fb;  --primary-100: #d8e5f5; --primary-200: #b0cbeb; --primary-300: #7fa8db;
+  --primary-300: #7fa8db;
   --primary-400: #3b7ee8; --primary-500: #1a62dc; --primary-600: #0b4fc4; --primary-700: #083d9c;
-  --primary-800: #102d50; --primary-900: #0a1e36; --primary-950: #061322;
   --primary: #0b4fc4;
-  --primary-hover: #083d9c;
-  --primary-dark: #062f78;
   --primary-glow: rgba(11, 79, 196, 0.22);
   --gradient-start: #0b4fc4;
   --gradient-mid: #8a5d0e;
@@ -204,14 +177,6 @@
   --card-to-bg: rgba(246, 239, 224, 0.95);
   --card-border: rgba(138, 93, 14, 0.38);
   --card-border-hover: rgba(138, 93, 14, 0.8);
-  --card-shadow-color: rgba(11, 79, 196, 0.16);
-  --section-alt: #ede3cf;
-  --section-alt-2: #e6d9bf;
-  --dropdown-bg: rgba(251, 247, 238, 0.97);
-  --dropdown-border: rgba(138, 93, 14, 0.4);
-  --dropdown-text: #16203a;
-  --nav-bg: rgba(251, 247, 238, 0.92);
-  --nav-border: rgba(138, 93, 14, 0.3);
   --scrollbar-thumb: #8a5d0e;
   --scrollbar-thumb-hover: #0b4fc4;
   --btn-primary-bg: #0b4fc4;
@@ -219,17 +184,10 @@
   --btn-primary-gradient: linear-gradient(180deg, #2563d6 0%, #0b4fc4 50%, #083d9c 100%);
   --btn-primary-gradient-hover: linear-gradient(180deg, #3274e6 0%, #1258d0 50%, #0a44a8 100%);
   --text-on-primary: #fbf3df;
-  --text-on-primary-rgb: 251 243 223;
-  --gradient-cosmic: linear-gradient(135deg, #143a68, #3b2a6b 52%, #0c5a44);
-  --glow-primary-rgb: 11 79 196;
-  --glow-secondary-rgb: 138 93 14;
-  --glow-tertiary-rgb: 12 107 80;
-  --mobile-accent-rgb: 11 79 196;
 
   --hx-gold: #a8792a;
   --hx-gold-ink: #7f550c; /* gold as text: the metal itself is 3.6:1 on the panels */
   --hx-arcane: #1f72e0;
-  --hx-emerald: #138a66;
   --hx-violet: #5b3fc4;
   --hx-ornament: rgba(138, 93, 14, 0.75);
   --hx-line: rgba(138, 93, 14, 0.36);
@@ -336,15 +294,6 @@
   border-radius: var(--radius-md);
   box-shadow: inset 0 1px 0 0 var(--specular-top);
 }
-:is(:root, .world-scope)[data-world='hextech'] .surface-floating {
-  background: var(--surface-floating);
-  border: 1px solid var(--hx-line);
-  border-radius: 3px;
-  box-shadow:
-    inset 0 0 0 3px var(--surface-floating),
-    inset 0 0 0 4px color-mix(in srgb, var(--hx-gold) 22%, transparent),
-    0 18px 40px -22px rgba(0, 0, 0, 0.7);
-}
 :is(:root, .world-scope)[data-world='hextech'] .surface-menu {
   background: var(--surface-1);
   border: 1px solid var(--hx-line);
@@ -353,21 +302,6 @@
 }
 
 /* ── 4. Kickers: engraved captions between rules ──────────── */
-:is(:root, .world-scope)[data-world='hextech'] .editorial-kicker {
-  color: var(--hx-gold-ink);
-}
-:is(:root, .world-scope)[data-world='hextech'] .editorial-kicker::before {
-  content: '';
-  display: inline-block;
-  inline-size: 1.75em;
-  block-size: 1px;
-  margin-inline-end: 0.75em;
-  vertical-align: 0.3em;
-  background: linear-gradient(90deg, transparent, currentColor);
-}
-:is(:root, .world-scope)[data-world='hextech'] .editorial-kicker:dir(rtl)::before {
-  background: linear-gradient(270deg, transparent, currentColor);
-}
 
 /* ── 5. Hextech controls ──────────────────────────────────── */
 /* A control is a small device: a fully rounded capsule with a
@@ -377,7 +311,7 @@
    brightens and flows on hover, and a light sweep across the
    brass (::after). No clip paths: the outline follows the
    radius, so the keyboard focus ring hugs the capsule too. */
-:is(:root, .world-scope)[data-world='hextech'] :is(.ds-btn--primary, .ds-btn--secondary, .ds-btn--outline, .ds-btn--cosmic, .ds-btn--glass, .ds-btn--overlay, .wp-btn, .wp-btn-alt) {
+:is(:root, .world-scope)[data-world='hextech'] :is(.ds-btn--primary, .ds-btn--secondary, .ds-btn--overlay, .wp-btn) {
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -394,7 +328,7 @@
   backdrop-filter: none;
   transition: filter 450ms var(--world-ease), color 450ms var(--world-ease), transform 200ms var(--world-ease);
 }
-:is(:root, .world-scope)[data-world='hextech'] :is(.ds-btn--primary, .ds-btn--secondary, .ds-btn--outline, .ds-btn--cosmic, .ds-btn--glass, .ds-btn--overlay, .wp-btn, .wp-btn-alt)::before {
+:is(:root, .world-scope)[data-world='hextech'] :is(.ds-btn--primary, .ds-btn--secondary, .ds-btn--overlay, .wp-btn)::before {
   content: '';
   position: absolute;
   inset: 1.5px;
@@ -406,12 +340,12 @@
   transition: background 450ms var(--world-ease);
 }
 /* Primary: the full brass rim, gold lettering, a live core. */
-:is(:root, .world-scope)[data-world='hextech'] :is(.ds-btn--primary, .ds-btn--cosmic, .wp-btn) {
+:is(:root, .world-scope)[data-world='hextech'] :is(.ds-btn--primary, .wp-btn) {
   background: linear-gradient(180deg, var(--hx-rim-light), var(--hx-rim) 45%, var(--hx-rim-dark));
   color: var(--hx-label);
   text-shadow: 0 0 14px var(--hx-glow);
 }
-:is(:root, .world-scope)[data-world='hextech'] :is(.ds-btn--primary, .ds-btn--cosmic, .wp-btn)::after {
+:is(:root, .world-scope)[data-world='hextech'] :is(.ds-btn--primary, .wp-btn)::after {
   content: '';
   position: absolute;
   inset: 0;
@@ -420,39 +354,39 @@
   background: linear-gradient(100deg, transparent 35%, rgba(255, 244, 214, 0.38) 50%, transparent 65%);
   transform: translateX(-130%);
 }
-:is(:root, .world-scope)[data-world='hextech'] :is(.ds-btn--primary, .ds-btn--cosmic, .wp-btn):hover {
+:is(:root, .world-scope)[data-world='hextech'] :is(.ds-btn--primary, .wp-btn):hover {
   background: linear-gradient(180deg, var(--hx-rim-light), var(--hx-rim-light) 45%, var(--hx-rim));
   color: var(--hx-label-hover);
   filter: drop-shadow(0 0 12px var(--hx-glow));
   transform: none;
 }
-:is(:root, .world-scope)[data-world='hextech'] :is(.ds-btn--primary, .ds-btn--cosmic, .wp-btn):hover::before {
+:is(:root, .world-scope)[data-world='hextech'] :is(.ds-btn--primary, .wp-btn):hover::before {
   background:
     radial-gradient(ellipse 85% 110% at 50% 115%, var(--hx-core-hot), transparent 72%),
     linear-gradient(180deg, var(--hx-plate-top-hot), var(--hx-plate-bottom));
 }
-:is(:root, .world-scope)[data-world='hextech'] :is(.ds-btn--primary, .ds-btn--cosmic, .wp-btn):hover::after {
+:is(:root, .world-scope)[data-world='hextech'] :is(.ds-btn--primary, .wp-btn):hover::after {
   transform: translateX(130%);
   transition: transform 1000ms var(--world-ease);
 }
-:is(:root, .world-scope)[data-world='hextech'] :is(.ds-btn--primary, .ds-btn--secondary, .ds-btn--outline, .ds-btn--cosmic, .ds-btn--glass, .ds-btn--overlay):active {
+:is(:root, .world-scope)[data-world='hextech'] :is(.ds-btn--primary, .ds-btn--secondary, .ds-btn--overlay):active {
   transform: scale(0.97);
 }
 /* Secondary: a hairline brass rim on a dimmer plate. */
-:is(:root, .world-scope)[data-world='hextech'] :is(.ds-btn--secondary, .ds-btn--outline, .wp-btn-alt) {
+:is(:root, .world-scope)[data-world='hextech'] .ds-btn--secondary {
   --hx-core: transparent;
   background: linear-gradient(180deg, color-mix(in srgb, var(--hx-rim) 42%, transparent), color-mix(in srgb, var(--hx-rim-dark) 30%, transparent));
   color: var(--hx-secondary-label);
 }
-:is(:root, .world-scope)[data-world='hextech'] :is(.ds-btn--secondary, .ds-btn--outline, .wp-btn-alt)::before {
+:is(:root, .world-scope)[data-world='hextech'] .ds-btn--secondary::before {
   background: linear-gradient(180deg, var(--hx-plate-quiet-top), var(--hx-plate-quiet-bottom));
 }
-:is(:root, .world-scope)[data-world='hextech'] :is(.ds-btn--secondary, .ds-btn--outline):hover {
+:is(:root, .world-scope)[data-world='hextech'] .ds-btn--secondary:hover {
   color: var(--foreground);
   filter: drop-shadow(0 0 8px var(--hx-glow));
   transform: none;
 }
-:is(:root, .world-scope)[data-world='hextech'] :is(.ds-btn--secondary, .ds-btn--outline):hover::before {
+:is(:root, .world-scope)[data-world='hextech'] .ds-btn--secondary:hover::before {
   background:
     radial-gradient(ellipse 80% 100% at 50% 120%, var(--hx-core), transparent 70%),
     linear-gradient(180deg, var(--hx-plate-quiet-top), var(--hx-plate-quiet-bottom));
@@ -460,23 +394,23 @@
 /* Glass and overlay controls sit on photographs and the cosmic
    card, so they keep a dark smoked plate in both appearances:
    a brass hairline around a translucent sapphire core. */
-:is(:root, .world-scope)[data-world='hextech'] :is(.ds-btn--glass, .ds-btn--overlay) {
+:is(:root, .world-scope)[data-world='hextech'] .ds-btn--overlay {
   --hx-core: rgba(92, 200, 255, 0.4);
   background: linear-gradient(180deg, rgba(251, 230, 176, 0.9), rgba(217, 164, 65, 0.85) 45%, rgba(138, 95, 30, 0.9));
   color: #fbe6b8;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
 }
-:is(:root, .world-scope)[data-world='hextech'] :is(.ds-btn--glass, .ds-btn--overlay)::before {
+:is(:root, .world-scope)[data-world='hextech'] .ds-btn--overlay::before {
   background:
     radial-gradient(ellipse 70% 90% at 50% 125%, var(--hx-core), transparent 70%),
     linear-gradient(180deg, rgba(22, 38, 66, 0.86), rgba(7, 11, 20, 0.92));
 }
-:is(:root, .world-scope)[data-world='hextech'] :is(.ds-btn--glass, .ds-btn--overlay):hover {
+:is(:root, .world-scope)[data-world='hextech'] .ds-btn--overlay:hover {
   color: #fff6df;
   filter: drop-shadow(0 0 10px rgba(92, 200, 255, 0.45));
   transform: none;
 }
-:is(:root, .world-scope)[data-world='hextech'] :is(.ds-btn--glass, .ds-btn--overlay):hover::before {
+:is(:root, .world-scope)[data-world='hextech'] .ds-btn--overlay:hover::before {
   background:
     radial-gradient(ellipse 85% 110% at 50% 115%, rgba(120, 214, 255, 0.7), transparent 72%),
     linear-gradient(180deg, rgba(30, 52, 88, 0.9), rgba(10, 16, 30, 0.94));
@@ -484,63 +418,16 @@
 /* Quiet controls: rounded plates that light up on hover with a
    brass hairline, a faint brass wash and a glint of arc-blue
    along the lower edge. */
-:is(:root, .world-scope)[data-world='hextech'] :is(.ds-btn--tertiary, .ds-btn--ghost, .ds-btn--icon) {
+:is(:root, .world-scope)[data-world='hextech'] :is(.ds-btn--tertiary, .ds-btn--icon) {
   border-radius: 999px;
   transition: color 300ms var(--world-ease), background-color 300ms var(--world-ease), box-shadow 300ms var(--world-ease);
 }
-:is(:root, .world-scope)[data-world='hextech'] :is(.ds-btn--tertiary, .ds-btn--ghost, .ds-btn--icon):hover {
+:is(:root, .world-scope)[data-world='hextech'] :is(.ds-btn--tertiary, .ds-btn--icon):hover {
   color: var(--hx-gold-ink);
   background: color-mix(in srgb, var(--hx-gold) 10%, transparent);
   box-shadow:
     inset 0 0 0 1px color-mix(in srgb, var(--hx-gold) 45%, transparent),
     inset 0 -2px 0 -1px color-mix(in srgb, var(--hx-arcane) 55%, transparent);
-}
-
-/* Search: an engraved brass capsule, the same rim-and-plate build. */
-:is(:root, .world-scope)[data-world='hextech'] .search-trigger {
-  isolation: isolate;
-  padding-inline: 1rem 0.5rem;
-  border: none;
-  border-radius: 999px;
-  background: linear-gradient(180deg, color-mix(in srgb, var(--hx-rim) 60%, transparent), color-mix(in srgb, var(--hx-rim-dark) 50%, transparent));
-  color: var(--muted-foreground);
-  box-shadow: none;
-  transition: color 450ms var(--world-ease), filter 450ms var(--world-ease);
-}
-:is(:root, .world-scope)[data-world='hextech'] .search-trigger::before {
-  content: '';
-  position: absolute;
-  inset: 1px;
-  z-index: -1;
-  border-radius: inherit;
-  background: linear-gradient(180deg, var(--hx-plate-quiet-top), var(--hx-plate-quiet-bottom));
-  transition: background 450ms var(--world-ease);
-}
-:is(:root, .world-scope)[data-world='hextech'] .search-trigger:hover {
-  color: var(--foreground);
-  background: linear-gradient(180deg, var(--hx-rim-light), var(--hx-rim) 50%, var(--hx-rim-dark));
-  filter: drop-shadow(0 0 8px var(--hx-glow));
-}
-:is(:root, .world-scope)[data-world='hextech'] .search-trigger:hover::before {
-  background:
-    radial-gradient(ellipse 60% 140% at 50% 140%, var(--hx-core), transparent 70%),
-    linear-gradient(180deg, var(--hx-plate-quiet-top), var(--hx-plate-quiet-bottom));
-}
-:is(:root, .world-scope)[data-world='hextech'] .search-trigger--field {
-  padding-inline: 1.4rem 0.6rem;
-}
-:is(:root, .world-scope)[data-world='hextech'] .search-trigger--field .search-trigger__icon {
-  color: var(--hx-gold-ink);
-}
-:is(:root, .world-scope)[data-world='hextech'] .search-trigger__kbd {
-  border: 1px solid var(--hx-line);
-  border-radius: 999px;
-  padding-inline: 0.55rem;
-  background: color-mix(in srgb, var(--hx-gold) 10%, transparent);
-  color: var(--hx-secondary-label);
-  font-family: var(--font-kicker);
-  font-weight: 600;
-  letter-spacing: 0.06em;
 }
 
 /* Back to top: a round brass-rimmed core; the reading progress
@@ -581,16 +468,6 @@
   background:
     radial-gradient(ellipse 90% 70% at 50% 100%, var(--hx-core-hot), transparent 72%),
     linear-gradient(180deg, var(--hx-plate-top-hot), var(--hx-plate-bottom));
-}
-
-/* World switch in the navigation: an engraved brass capsule. */
-:root[data-world='hextech'] .world-switch {
-  border-radius: 4px;
-  border-color: var(--hx-line);
-  box-shadow: inset 0 0 0 2px var(--surface-floating), inset 0 0 0 3px color-mix(in srgb, var(--hx-gold) 18%, transparent);
-}
-:root[data-world='hextech'] .world-switch :is(.world-switch__toggle, .world-switch__world) {
-  border-radius: 2px;
 }
 
 /* ── 6. Form controls, badges, tabs ───────────────────────── */

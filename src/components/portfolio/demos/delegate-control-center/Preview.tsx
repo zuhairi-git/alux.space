@@ -1,10 +1,10 @@
 import React from 'react';
 import type { DelegateDemoCopy, StepId } from '@/content/portfolio/delegate/demo';
+import { Mark } from '@/design-system';
 import { isDone, type RunState } from './model';
 import { digestLines } from './shared';
 
-const BOX = 'rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-1)] p-3 space-y-1.5';
-const LABEL = 'type-ui-meta text-[var(--muted-foreground)]';
+const LABEL = 'type-body-sm text-quiet';
 
 /**
  * What the visitor gets to judge: findings, a change as before and after, or
@@ -13,10 +13,10 @@ const LABEL = 'type-ui-meta text-[var(--muted-foreground)]';
 export default function Preview({ step, state, copy }: { step: StepId; state: RunState; copy: DelegateDemoCopy }) {
   if (step === 'read') {
     return (
-      <ol className="space-y-2">
+      <ol>
         {copy.findings.map((finding) => (
-          <li key={finding.text} className={BOX}>
-            <p className="type-ui-body">{finding.text}</p>
+          <li key={finding.text} className="rule-t py-3">
+            <p className="type-body">{finding.text}</p>
             <p className={LABEL}>{finding.sources}</p>
           </li>
         ))}
@@ -26,10 +26,10 @@ export default function Preview({ step, state, copy }: { step: StepId; state: Ru
 
   if (step === 'reminder' || step === 'digest') {
     return (
-      <div className={BOX} data-preview={step}>
+      <div className="rule-t space-y-1 pt-3" data-preview={step}>
         <p className={LABEL}>{step === 'reminder' ? copy.messageTo : copy.digestTo}</p>
         {step === 'reminder' ? (
-          <p className="type-ui-body">
+          <p className="type-body">
             {copy.message}
             {isDone(state, 'ticket') && ` ${copy.messageExtra}`}
           </p>
@@ -43,14 +43,16 @@ export default function Preview({ step, state, copy }: { step: StepId; state: Ru
   const change = copy.steps[step].change;
   if (!change) return null;
   return (
-    <dl className="grid gap-2">
-      <div className={BOX}>
+    <dl>
+      <div className="rule-t py-3">
         <dt className={LABEL}>{copy.before}</dt>
-        <dd className="type-ui-body">{change[0]}</dd>
+        <dd className="type-body">{change[0]}</dd>
       </div>
-      <div className={`${BOX} border-[var(--project-rule)]!`}>
+      <div className="rule-t py-3">
         <dt className={LABEL}>{copy.afterLabel}</dt>
-        <dd className="type-ui-body font-medium">{change[1]}</dd>
+        <dd className="type-body font-semibold">
+          <Mark>{change[1]}</Mark>
+        </dd>
       </div>
     </dl>
   );
@@ -60,7 +62,7 @@ export function DigestText({ state, copy }: { state: RunState; copy: DelegateDem
   return (
     <ul className="space-y-1">
       {digestLines(state, copy).map((line) => (
-        <li key={line} className="type-ui-body">
+        <li key={line} className="type-body">
           {line}
         </li>
       ))}

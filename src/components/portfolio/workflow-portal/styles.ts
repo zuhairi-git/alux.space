@@ -29,6 +29,7 @@ export const PORTAL_CSS = `
   --text-on-primary: var(--project-accent-contrast);
   --gradient-mid: var(--project-accent);
   --border-strong: color-mix(in srgb, var(--foreground) 20%, transparent);
+  --mark: color-mix(in srgb, var(--project-accent) 16%, var(--background));
   --lanes-tint: color-mix(in srgb, var(--project-accent) 12%, transparent);
   --lanes-control-border: color-mix(in srgb, var(--foreground) 50%, transparent);
   --lanes-track: color-mix(in srgb, var(--foreground) 14%, transparent);

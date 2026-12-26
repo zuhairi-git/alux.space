@@ -1,7 +1,7 @@
 import type { CaseStudy } from '../../schema';
 
 const study: CaseStudy = {
-  title: 'Työnkulkualusta',
+  title: '==Työnkulkualusta==',
   subtitle: 'Tekoälyllä toimiva yhteistyöalusta tiimeille',
   roles: ['Tuotesuunnittelija', 'AI/UX-strategi', 'Käyttäjätutkimus', 'Prototypointi', 'Analytiikka'],
   facts: [
@@ -23,7 +23,7 @@ const study: CaseStudy = {
           type: 'prose',
           lead: true,
           paragraphs: [
-            'Tekoälyllä toimiva alusta, joka tehostaa tiimien yhteistyötä älykkäiden työtilojen, tekoälyavustajan ja reaaliaikaisen toiminnan seurannan avulla — rakennettu saumattomiin kokemuksiin iOS:lle, Androidille ja portaalille.',
+            'Tekoälyllä toimiva alusta, joka ==tehostaa tiimien yhteistyötä== älykkäiden työtilojen, tekoälyavustajan ja reaaliaikaisen toiminnan seurannan avulla — rakennettu saumattomiin kokemuksiin iOS:lle, Androidille ja portaalille.',
           ],
         },
         {
@@ -211,7 +211,7 @@ const study: CaseStudy = {
             {
               icon: 'verified',
               title: 'Laadunvarmistus',
-              text: 'Monialustainen testaus mobiilissa ja portaalissa johdonmukaisen tekoälyavustajakokemuksen varmistamiseksi',
+              text: 'Monialustainen testaus mobiilissa ja portaalissa ==johdonmukaisen tekoäly\u00ADavustaja\u00ADkokemuksen== varmistamiseksi',
             },
             {
               icon: 'folder',

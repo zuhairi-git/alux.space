@@ -168,7 +168,6 @@ function DrawerSurface({ onClose, title, subtitle, icon, children, footer, bare 
           <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-4 sm:px-5">{children}</div>
         )}
         {footer && (
-          // A div, not <footer>: the route's layout hides every footer element to remove the site's own.
           <div className="flex flex-wrap items-center gap-2 border-t border-[var(--border-subtle)] px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:px-5">
             {footer}
           </div>

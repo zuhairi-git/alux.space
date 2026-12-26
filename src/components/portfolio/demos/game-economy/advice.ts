@@ -38,7 +38,6 @@ export function adviceFor(inputs: Inputs, wallet: Wallet, copy: GameEconomyCopy,
             : advice.fixTogether;
     const share = format.percent(retentionOn(wallet.dryDay, inputs));
     return {
-      icon: 'warning',
       title: advice.dryTitle,
       text: `${fill(advice.dry, { name, day: wallet.dryDay, share })} ${fill(fix, settings)}`,
     };
@@ -49,14 +48,12 @@ export function adviceFor(inputs: Inputs, wallet: Wallet, copy: GameEconomyCopy,
     // A price already as high as it can go leaves the pay to change.
     const change = price !== null && price > inputs.price ? advice.pilePrice : advice.pileCoins;
     return {
-      icon: 'info',
       title: advice.pileTitle,
       text: `${fill(advice.pile, { name, times: format.number(Math.floor(upgrades)) })} ${fill(change, settings)}`,
     };
   }
 
   return {
-    icon: 'check_circle',
     title: advice.holdsTitle,
     text: fill(advice.holds, { coins: format.number(end), price: format.number(wallet.nextPrice) }),
   };

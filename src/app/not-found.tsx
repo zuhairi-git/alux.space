@@ -1,3 +1,4 @@
+import Navigation from '@/components/Navigation';
 import StatusPage from '@/components/StatusPage';
 
 export const metadata = { title: 'Page not found' };
@@ -13,6 +14,8 @@ export default function NotFound() {
         { href: '/en/portfolio/', label: 'See the portfolio' },
         { href: '/', label: 'Go to the home page' },
       ]}
-    />
+    >
+      <Navigation />
+    </StatusPage>
   );
 }

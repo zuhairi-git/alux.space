@@ -1,49 +1,30 @@
 import React from 'react';
-import Divider from '@/components/ui/Divider';
 import Skeleton from '@/components/ui/Skeleton';
-import { DemoLabel } from '../../shared/DemoLabel';
-import DemoSection from '../../shared/DemoSection';
+import { Sample, Samples } from '../../shared/Samples';
+import Usage from '../../shared/Usage';
 
 export default function SkeletonSection() {
   return (
-    <DemoSection code={`import { Skeleton } from '@/design-system';
-
-<Skeleton variant="text" lines={3} />
-<Skeleton variant="circular" width={48} />
-<Skeleton variant="rectangular" height={120} />`}>
-      <div className="space-y-6">
-        <div>
-          <DemoLabel>Text Lines</DemoLabel>
+    <>
+      <Samples>
+        <Sample name="text" note="Lines of text. The last one is shorter.">
           <div className="max-w-md">
             <Skeleton variant="text" lines={3} />
           </div>
-        </div>
-        <Divider />
-        <div>
-          <DemoLabel>Circular</DemoLabel>
-          <div className="flex gap-4">
-            <Skeleton variant="circular" width={32} />
-            <Skeleton variant="circular" width={48} />
-            <Skeleton variant="circular" width={64} />
-          </div>
-        </div>
-        <Divider />
-        <div>
-          <DemoLabel>Rectangular</DemoLabel>
-          <Skeleton variant="rectangular" height={100} />
-        </div>
-        <Divider />
-        <div>
-          <DemoLabel>Card Placeholder</DemoLabel>
-          <div className="flex gap-4 items-start">
-            <Skeleton variant="circular" width={48} />
-            <div className="flex-1 space-y-2">
-              <Skeleton variant="text" width="60%" />
-              <Skeleton variant="text" lines={2} />
-            </div>
-          </div>
-        </div>
-      </div>
-    </DemoSection>
+        </Sample>
+        <Sample name="rectangular" note="A picture or a chart, at its final height, so that nothing jumps.">
+          <Skeleton variant="rectangular" height={160} />
+        </Sample>
+        <Sample name="circular" note="An avatar or an icon.">
+          <Skeleton variant="circular" width={56} />
+        </Sample>
+      </Samples>
+      <Usage
+        code={`import { Skeleton } from '@/design-system';
+
+<Skeleton variant="rectangular" height={160} />
+<Skeleton variant="text" lines={3} decorative />   // decorative: another one already says "loading"`}
+      />
+    </>
   );
 }

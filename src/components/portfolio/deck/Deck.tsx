@@ -3,6 +3,7 @@ import { deckLabels } from '@/content/portfolio/healthcare-prioritization/deck/l
 import type { DeckContent } from '@/content/portfolio/healthcare-prioritization/deck/types';
 import { localize } from '@/content/schema';
 import { getLocaleConfig } from '@/i18n';
+import { stripMarks } from '@/utils/marked';
 import Link from 'next/link';
 import DeckPlayer from './DeckPlayer';
 import Slides from './slides';
@@ -20,7 +21,7 @@ interface DeckProps {
 
 /** Without JavaScript the slides follow each other and nothing needs controls. */
 const WITHOUT_SCRIPT =
-  '.deck-slide{display:flex}.deck-slide+.deck-slide{border-block-start:1px solid var(--border-strong)}.deck-controls,.deck-keys{display:none!important}.deck-folio{display:flex;justify-content:space-between}';
+  '.deck-slide{display:flex}.deck-slide+.deck-slide{border-block-start:var(--rule-width-strong) solid var(--border-strong)}.deck-controls,.deck-keys{display:none!important}.deck-folio{display:flex;justify-content:space-between}';
 
 /** A shared address opens on its slide before anything is painted. */
 const OPEN_ON_SLIDE =
@@ -36,7 +37,7 @@ export default function Deck({ deck, locale, language, studyHref }: DeckProps) {
     <>
       <DeckPlayer
         labels={labels}
-        titles={deck.slides.map((slide) => slide.title.replaceAll('\u00AD', ''))}
+        titles={deck.slides.map((slide) => stripMarks(slide.title).replaceAll('\u00AD', ''))}
         language={language}
         slidesLang={foreign ? language : undefined}
         slidesDir={foreign ? getLocaleConfig(language).dir : undefined}
@@ -46,7 +47,7 @@ export default function Deck({ deck, locale, language, studyHref }: DeckProps) {
           action={
             <Link
               href={studyHref}
-              className="type-lead inline-flex min-h-11 items-center justify-self-start underline underline-offset-4 @4xl/deck:justify-self-end"
+              className="link type-lead font-semibold justify-self-start @4xl/deck:justify-self-end"
               lang={foreign ? locale : undefined}
               dir={foreign ? getLocaleConfig(locale).dir : undefined}
             >

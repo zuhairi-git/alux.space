@@ -1,7 +1,7 @@
 import type { CaseStudy } from '../../schema';
 
 const study: CaseStudy = {
-  title: 'Mug Squads',
+  title: 'Mug ==Squads==',
   subtitle: 'Kitchen mugs as tiny heroes, balanced by tests',
   appIcon: '/images/portfolio/mug-squads/icon.png',
   roles: ['Game Design', 'Systems & Economy Design', 'Character Art', 'Kotlin Multiplatform'],
@@ -26,7 +26,7 @@ const study: CaseStudy = {
           type: 'prose',
           lead: true,
           paragraphs: [
-            'The kettle-queen has been taken under the counter, and a squad of kitchen mugs chases her back through history. Mug Squads is a casual action RPG: fights run themselves, and the player makes the choices that matter between them.',
+            'The kettle-queen has been taken under the counter, and a squad of kitchen mugs chases her back through history. Mug Squads is a casual action RPG: fights run themselves, and ==the player makes the choices that matter== between them.',
             'The interesting part is under the surface. With 16 heroes, 55 weapons, 20 skill cards and 100 stages, the economy is large enough to break easily, so balance is written as tests that fail the build, and one of them plays the whole campaign.',
           ],
         },
@@ -163,7 +163,7 @@ const study: CaseStudy = {
         {
           type: 'list',
           items: [
-            'Balance rules belong in tests. A spreadsheet can be ignored; a failing build cannot.',
+            'Balance rules belong in tests. ==A spreadsheet can be ignored; a failing build cannot.==',
             'Separating simulation from skin made three art worlds possible without touching the engine, and later let one of them move to 3D renders.',
             'Replacing licensed art with my own characters was the biggest rewrite and the best decision: it gave the game its own identity.',
             'Generous economics (no timers, free picks) still need a sink. Rerolls and merges carry that weight.',

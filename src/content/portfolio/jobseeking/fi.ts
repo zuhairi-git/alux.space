@@ -1,7 +1,7 @@
 import type { CaseStudy } from '../../schema';
 
 const study: CaseStudy = {
-  title: 'Työnhakusovellus',
+  title: '==Työnhakusovellus==',
   subtitle: 'Työnhakusovellus tehokkaaseen työpaikan etsintään',
   roles: ['Tuotesuunnittelija', 'Frontend-kehittäjä', 'Tekoälyintegraatio', 'Prototypointi'],
   facts: [
@@ -24,7 +24,7 @@ const study: CaseStudy = {
           type: 'prose',
           lead: true,
           paragraphs: [
-            'Monialustainen mobiilisovellus, joka on suunniteltu tehostamaan paikallisten ja osa-aikaisten töiden sekä viikonlopputöiden hakua. Sovelluksessa on älykäs AI Copilot ja omat teemat iOS:lle ja Androidille, jotta luotettavat keikkatyöt löytyvät nopeammin ja älykkäämmin.',
+            'Monialustainen mobiilisovellus, joka on suunniteltu tehostamaan paikallisten ja osa-aikaisten töiden sekä viikonlopputöiden hakua. Sovelluksessa on älykäs AI Copilot ja omat teemat iOS:lle ja Androidille, jotta ==luotettavat keikkatyöt löytyvät nopeammin ja älykkäämmin.==',
             'Toimivan prototyypin nimi on **Stride**, ja sen AI Copilotin nimi on Coach.',
           ],
         },
@@ -165,7 +165,7 @@ const study: CaseStudy = {
     },
     {
       key: 'ai-capabilities',
-      title: 'Tekoälyominaisuudet',
+      title: 'Tekoäly\u00ADominaisuudet',
       icon: 'auto_awesome',
       blocks: [
         { type: 'prose', paragraphs: ['Tekoäly auttaa sovelluksessa kolmessa kohdassa: ansioluettelossa, työpaikan valinnassa ja haastattelussa.'] },
@@ -256,7 +256,7 @@ const study: CaseStudy = {
         {
           type: 'note',
           label: 'Päätavoite (epic)',
-          text: 'Mahdollistaa nopeat tulomahdollisuudet paikallisten keikkatöiden kautta',
+          text: 'Mahdollistaa ==nopeat tulomahdollisuudet== paikallisten keikkatöiden kautta',
         },
         {
           type: 'note',

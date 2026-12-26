@@ -1,7 +1,7 @@
 import type { CaseStudy } from '../../schema';
 
 const study: CaseStudy = {
-  title: 'Workflow Platform',
+  title: '==Workflow== Platform',
   subtitle: 'AI-powered collaboration platform for teams',
   roles: ['Product Designer', 'AI/UX Strategist', 'User Research', 'Prototyping', 'Analytics'],
   facts: [
@@ -23,7 +23,7 @@ const study: CaseStudy = {
           type: 'prose',
           lead: true,
           paragraphs: [
-            'An AI-powered platform designed to streamline team collaboration through intelligent workspaces, an AI copilot assistant, and real-time activity tracking — built for seamless experiences across iOS, Android, and a dedicated admin portal.',
+            'An AI-powered platform designed to ==streamline team collaboration== through intelligent workspaces, an AI copilot assistant, and real-time activity tracking — built for seamless experiences across iOS, Android, and a dedicated admin portal.',
           ],
         },
         {
@@ -210,7 +210,7 @@ const study: CaseStudy = {
             {
               icon: 'verified',
               title: 'Quality Assurance',
-              text: 'Cross-platform testing across mobile and admin to ensure consistent AI copilot experience',
+              text: 'Cross-platform testing across mobile and admin to ensure ==consistent AI copilot experience==',
             },
             {
               icon: 'folder',

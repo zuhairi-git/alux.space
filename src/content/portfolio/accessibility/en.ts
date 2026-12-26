@@ -1,7 +1,7 @@
 import type { CaseStudy } from '../../schema';
 
 const study: CaseStudy = {
-  title: 'Inclusive Design System',
+  title: '==Inclusive== Design System',
   subtitle: 'Accessibility-First Design Philosophy',
   roles: ['Scalable Design System', 'WCAG 2.2 AA', 'ARIA 1.2'],
   facts: [
@@ -24,7 +24,7 @@ const study: CaseStudy = {
           type: 'prose',
           lead: true,
           paragraphs: [
-            'Building the future of inclusive digital products—from research to implementation. This system powers applications used by millions, and its aim is that no one is left behind.',
+            'Building the future of inclusive digital products—from research to implementation. This system powers applications used by millions, and its aim is that ==no one is left behind.==',
           ],
         },
         {
@@ -289,7 +289,7 @@ const study: CaseStudy = {
       blocks: [
         {
           type: 'prose',
-          paragraphs: ['Three technical standards apply to every component.'],
+          paragraphs: ['Three technical standards ==apply to every component.=='],
         },
         {
           type: 'list',

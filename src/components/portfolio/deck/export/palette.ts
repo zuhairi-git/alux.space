@@ -4,12 +4,9 @@ import { enterLightScope } from './light-scope';
 const TOKENS = {
   ink: '--foreground',
   muted: '--muted-foreground',
-  soft: '--surface-2',
-  tint: '--project-tint',
-  accent: '--project-accent',
-  onAccent: '--project-accent-contrast',
   rule: '--border-strong',
-  error: '--color-error',
+  mark: '--mark',
+  onMark: '--mark-ink',
 } as const;
 
 /** Colours as RRGGBB, the form Office files use. */
@@ -23,7 +20,7 @@ const toHex = (channels: Iterable<number>) =>
 /**
  * The deck's light colours, read from the design tokens. Each is painted on
  * the paper colour first, because Office files cannot hold a half-transparent
- * tint the way CSS can.
+ * colour the way CSS can.
  */
 export function readPalette(root: HTMLElement): Palette {
   const canvas = document.createElement('canvas');
@@ -32,6 +29,9 @@ export function readPalette(root: HTMLElement): Palette {
   if (!context) throw new Error('No canvas to read colours with');
 
   const probe = document.createElement('span');
+  // Reduced motion gives every element a very short transition (globals.css).
+  // In the middle of one, each colour would read as the one before it.
+  probe.style.setProperty('transition', 'none', 'important');
   const leave = enterLightScope();
   root.append(probe);
   try {

@@ -13,7 +13,7 @@ const deck: DeckContent = {
       key: 'title',
       kind: 'title',
       label: 'Tapaustutkimus tuoteomistajuudesta',
-      title: 'Priorisointi ja konfliktin\u00ADratkaisu',
+      title: '==Priorisointi== ja konfliktin\u00ADratkaisu',
       lead: 'Mitä terveydenhuollon SaaS-alustalle rakennetaan ensin, ja miten QA:n ja teknologiajohtajan kiista julkaisusta ratkaistiin.',
       author: 'Esittäjä: Ali Al-Zuhairi',
     },
@@ -169,7 +169,7 @@ const deck: DeckContent = {
       key: 'common-ground',
       kind: 'statement',
       part: 1,
-      title: 'Vaatimusten\u00ADmukaisuudesta ja tuoteturvallisuudesta ei neuvotella.',
+      title: 'Vaatimusten\u00ADmukaisuudesta ja tuote\u00ADturvallisuudesta ei neuvotella.',
       text: 'Se oli yhteinen lähtökohta. Molemmat osapuolet tunnistivat myös, että ennakoitavat toimitukset ja kehityksen vauhti ovat tärkeitä.',
     },
     {
@@ -258,7 +258,7 @@ const deck: DeckContent = {
       key: 'principles',
       kind: 'principles',
       part: 3,
-      title: 'Priorisoi vaikutuksen, riskin ja arvon mukaan.',
+      title: 'Priorisoi ==vaikutuksen, riskin ja arvon== mukaan.',
       lead: 'Pidä tiimi samalla linjalla jäsennellyillä perusteluilla ja avoimella viestinnällä.',
       items: [
         {

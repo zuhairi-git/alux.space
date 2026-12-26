@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useRef } from 'react';
-import Button from './Button';
 import Icon from './Icon';
 
 export interface SegmentedOption<T extends string> {
@@ -17,6 +16,8 @@ interface SegmentedProps<T extends string> {
   value: T;
   onChange: (value: T) => void;
   disabled?: boolean;
+  /** `lg` sets the words at lead size, for the choice a whole demo hangs on. */
+  size?: 'md' | 'lg';
   className?: string;
 }
 
@@ -24,7 +25,7 @@ interface SegmentedProps<T extends string> {
  * Segmented — one choice from a short set, all of it visible.
  *
  * A radio group with one tab stop: arrow keys move and select, Tab leaves.
- * The selected segment is marked by a check as well as by colour.
+ * The options are plain words; the selected one is semibold and highlighted.
  */
 export default function Segmented<T extends string>({
   label,
@@ -32,6 +33,7 @@ export default function Segmented<T extends string>({
   value,
   onChange,
   disabled = false,
+  size = 'md',
   className = '',
 }: SegmentedProps<T>) {
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -61,38 +63,32 @@ export default function Segmented<T extends string>({
       role="radiogroup"
       aria-label={label}
       aria-disabled={disabled || undefined}
-      className={`inline-flex max-w-full flex-wrap gap-1 self-start rounded-xl border border-[var(--border-strong)] bg-[var(--surface-1)] p-1 ${className}`}
+      className={`flex max-w-full flex-wrap self-start ${size === 'lg' ? 'gap-x-7' : 'gap-x-5'} ${className}`}
     >
       {options.map((option, index) => {
         const selected = option.value === value;
         return (
-          <Button
+          <button
             key={option.value}
             ref={(element) => {
               refs.current[index] = element;
             }}
             type="button"
-            variant="tertiary"
-            size="sm"
             role="radio"
             aria-checked={selected}
             tabIndex={index === tabStop ? 0 : -1}
             disabled={disabled}
             onClick={() => onChange(option.value)}
             onKeyDown={(event) => onKeyDown(event, index)}
-            className={`min-w-11 gap-1.5! rounded-lg! px-3! ${
-              selected
-                ? 'bg-[var(--project-tint)]! font-semibold! text-[var(--foreground)]! shadow-[inset_0_0_0_1.5px_var(--project-accent)]'
-                : 'text-[var(--muted-foreground)]!'
+            className={`inline-flex min-h-11 min-w-11 cursor-pointer items-center gap-1.5 rounded-md text-start ${
+              size === 'lg' ? 'type-lead' : 'type-ui-label'
+            } text-[var(--foreground)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)] disabled:cursor-not-allowed disabled:opacity-50 ${
+              selected ? 'font-semibold' : ''
             }`}
           >
-            {selected ? (
-              <Icon name="check" size="xs" />
-            ) : (
-              option.icon && <Icon name={option.icon} size="xs" />
-            )}
-            <span>{option.label}</span>
-          </Button>
+            {option.icon && <Icon name={option.icon} size="xs" />}
+            <span className="mark-sweep">{option.label}</span>
+          </button>
         );
       })}
     </div>

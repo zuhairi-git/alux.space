@@ -1,7 +1,7 @@
 import type { CaseStudy } from '../../schema';
 
 const study: CaseStudy = {
-  title: 'Healthcare Product Prioritization',
+  title: 'Healthcare Product ==Prioritization==',
   subtitle: 'Strategic Conflict Resolution in SaaS',
   roles: ['Product Owner'],
   facts: [
@@ -12,6 +12,7 @@ const study: CaseStudy = {
   ],
   actions: {
     prototype: 'Try the simulator',
+    deck: 'Executive deck',
     designSystem: 'Design System',
   },
   chapters: [
@@ -20,15 +21,14 @@ const study: CaseStudy = {
       title: 'The Context',
       blocks: [
         {
+          type: 'quote',
+          text: "In a healthcare SaaS platform supporting nurses and doctors, prioritization isn't just about business value—==it's about patient safety.==",
+        },
+        {
           type: 'prose',
-          lead: true,
           paragraphs: [
             'Navigating the complex balance between strict regulatory compliance and agile product delivery. A case study on prioritization, stakeholder management, and process optimization.',
           ],
-        },
-        {
-          type: 'quote',
-          text: "In a healthcare SaaS platform supporting nurses and doctors, prioritization isn't just about business value—it's about patient safety.",
         },
         {
           type: 'prose',
@@ -56,6 +56,7 @@ const study: CaseStudy = {
             {
               header: 'Patient Safety `HC\u2011134`',
               cells: ['Critical', 'Active', 'Fixing data-sync failures. **Non-negotiable.**'],
+              marked: true,
             },
             {
               header: 'Nurse UX `HC\u2011142`',
@@ -72,6 +73,8 @@ const study: CaseStudy = {
             {
               header: 'Automated Urgent Messages `HC\u2011168`',
               cells: ['—', 'Rejected', 'Urgent messages sent automatically, based on form answers.'],
+              marked: true,
+              struck: true,
             },
           ],
         },
@@ -105,7 +108,7 @@ const study: CaseStudy = {
               status: 'Rejected',
               context: 'Automated urgent messages based on form answers.',
               decision:
-                'We rejected the request due to **high clinical risk** and lack of medical oversight/regulatory guardrails.',
+                'We rejected the request due to ==high clinical risk== and lack of medical oversight/regulatory guardrails.',
             },
             {
               title: 'HL7/FHIR Export',
@@ -153,18 +156,11 @@ const study: CaseStudy = {
           ],
         },
         {
-          type: 'matrix',
+          type: 'standoff',
           caption: 'Two positions on one release',
-          columns: ['Side', 'Position', 'Reason'],
-          rows: [
-            {
-              header: 'QA Team',
-              cells: ['Demanded a delay', 'Incomplete verification documentation'],
-            },
-            {
-              header: 'CTO',
-              cells: ['Pushed for release', 'To maintain schedule commitments'],
-            },
+          sides: [
+            { name: 'QA Team', position: 'Demanded a\u00A0delay', reason: 'Incomplete verification documentation' },
+            { name: 'CTO', position: 'Pushed for release', reason: 'To maintain schedule commitments' },
           ],
         },
         { type: 'heading', text: 'Conflict Resolution' },
@@ -198,8 +194,13 @@ const study: CaseStudy = {
         {
           type: 'prose',
           paragraphs: [
-            'To permanently resolve the friction between speed and safety, we re-engineered our delivery process.',
+            'To permanently resolve the friction between speed and safety, ==we re-engineered our delivery process.==',
           ],
+        },
+        {
+          type: 'note',
+          label: 'Shift-Left Concept',
+          text: "Moving critical testing and compliance activities earlier in the development lifecycle (to the 'left') rather than waiting for the final validation phase.",
         },
         {
           type: 'features',
@@ -216,11 +217,6 @@ const study: CaseStudy = {
             },
           ],
         },
-        {
-          type: 'note',
-          label: 'Shift-Left Concept',
-          text: "Moving critical testing and compliance activities earlier in the development lifecycle (to the 'left') rather than waiting for the final validation phase.",
-        },
       ],
     },
     {
@@ -235,12 +231,12 @@ const study: CaseStudy = {
         },
         {
           type: 'features',
-          columns: 3,
+          large: true,
           items: [
             {
               icon: 'health_and_safety',
               title: 'Impact-Driven',
-              text: 'Patient safety and reliability always come first.',
+              text: 'Patient safety and reliability ==always come first.==',
             },
             {
               icon: 'speed',

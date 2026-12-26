@@ -1,7 +1,7 @@
 import type { CaseStudy } from '../../schema';
 
 const study: CaseStudy = {
-  title: 'AI-Powered Market Intelligence',
+  title: 'AI-Powered ==Market Intelligence==',
   subtitle: 'Mobile-First Enterprise App Design',
   roles: ['Mobile UX/UI Design', 'Product Manager & Designer'],
   facts: [
@@ -23,7 +23,7 @@ const study: CaseStudy = {
           type: 'prose',
           lead: true,
           paragraphs: [
-            'Designing the future of market research—a mobile application delivering conversational AI search, source-grounded summaries, and personalized intelligence for enterprise users.',
+            'Designing the future of market research—a mobile application delivering conversational AI search, ==source-grounded summaries==, and personalized intelligence for enterprise users.',
             'The design can be tried today in two interactive prototypes, one for iOS and one for Android. In them the app goes by the name **Meridian**. The native apps are still planned.',
           ],
         },
@@ -367,7 +367,7 @@ const study: CaseStudy = {
         { type: 'heading', text: 'Success Metrics Framework' },
         {
           type: 'prose',
-          paragraphs: ['These figures are targets for the launch plan, not results. None of them has been measured.'],
+          paragraphs: ['These figures are ==targets for the launch plan, not results.== None of them has been measured.'],
         },
         {
           type: 'metrics',

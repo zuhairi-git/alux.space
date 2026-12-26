@@ -4,7 +4,7 @@
  * To add a project: create `<slug>.ts` beside this file, add it to the list
  * below, and create the route at src/app/[locale]/portfolio/<slug>/page.tsx.
  */
-import type { Project, ProjectTier, Prototype } from '../schema';
+import type { Project, Prototype } from '../schema';
 
 import workflow from './workflow';
 import marketIntelligence from './market-intelligence';
@@ -51,9 +51,6 @@ export const projects: Project[] = [
   unhoard,
   warverse,
 ];
-
-/** Tiers in the order the hub shows them. */
-export const PROJECT_TIERS: ProjectTier[] = ['flagship', 'strategy', 'ai-ux', 'games'];
 
 export const publishedProjects: Project[] = projects.filter(
   (project) => project.state === 'published'

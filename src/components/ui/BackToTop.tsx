@@ -28,6 +28,7 @@ const BackToTop: React.FC = () => {
 
   useEffect(() => {
     let frame = 0;
+    let last = 0;
 
     const update = () => {
       frame = 0;
@@ -35,6 +36,9 @@ const BackToTop: React.FC = () => {
       const y = window.scrollY;
       const progress = scrollable > 0 ? Math.min(1, Math.max(0, y / scrollable)) : 0;
       buttonRef.current?.style.setProperty('--btt-progress', progress.toFixed(4));
+      // Reading on: the button would only lie over the text. It is there again on the way up and at the end.
+      if (y !== last) buttonRef.current?.toggleAttribute('data-reading', y > last && progress < 0.98);
+      last = y;
       setIsVisible(y > SHOW_AFTER_PX);
     };
 

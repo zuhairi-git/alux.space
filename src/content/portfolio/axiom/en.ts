@@ -1,7 +1,7 @@
 import type { CaseStudy } from '../../schema';
 
 const study: CaseStudy = {
-  title: 'Axiom: AI-Native Design System',
+  title: 'Axiom: ==AI-Native== Design System',
   subtitle:
     'Embedding AI into semantic token governance, automated WCAG 2.2 verification, and multi-script parity.',
   roles: ['AI Design System', 'WCAG 2.2 AA', 'Semantic Tokens', 'RTL'],
@@ -25,7 +25,7 @@ const study: CaseStudy = {
           type: 'prose',
           lead: true,
           paragraphs: [
-            'Design systems rarely fail at launch; they erode over quarters as naming drifts, raw hex values sneak into PRs, and accessibility gets deferred.',
+            'Design systems rarely fail at launch; ==they erode over quarters== as naming drifts, raw hex values sneak into PRs, and accessibility gets deferred.',
             'Axiom embeds AI directly into the token and component pipeline—governing Alux Foundations 2.0 across Paper, Obsidian, and Cosmic themes.',
           ],
         },
@@ -188,7 +188,7 @@ const study: CaseStudy = {
       blocks: [
         {
           type: 'prose',
-          paragraphs: ['Some problems are settled before anyone has to inspect them: in CI, or by the browser itself.'],
+          paragraphs: ['Some problems are ==settled before anyone has to inspect them==: in CI, or by the browser itself.'],
         },
         {
           type: 'features',

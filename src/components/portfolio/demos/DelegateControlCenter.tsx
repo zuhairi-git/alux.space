@@ -3,7 +3,7 @@
 import React, { useEffect, useReducer, useRef, useState } from 'react';
 import { delegateDemo, type Level, type Limit } from '@/content/portfolio/delegate/demo';
 import { localize } from '@/content/schema';
-import { Button, Icon, Segmented, Toggle } from '@/design-system';
+import { Button, Mark, Segmented, Toggle } from '@/design-system';
 import {
   behaviour,
   canUndo,
@@ -21,6 +21,7 @@ import RunPlan from './delegate-control-center/RunPlan';
 import RunSummary from './delegate-control-center/RunSummary';
 import StepPanel from './delegate-control-center/StepPanel';
 import { fill, stepNumber } from './delegate-control-center/shared';
+import { Figure, Note } from './parts';
 import type { DemoProps } from './index';
 
 const LEVELS: Level[] = ['suggest', 'stage', 'autopilot'];
@@ -83,43 +84,39 @@ export default function DelegateControlCenter({ locale }: DemoProps) {
   const openLimits = LIMITS.filter((limit) => !state.results[LIMITED_STEP[limit]]);
   const suggesting = state.level === 'suggest';
 
+  const counts = [
+    ['alone', copy.counts.alone, alone],
+    ['stops', copy.counts.stops, stops],
+    ['floor', copy.counts.floor, fill(copy.percent, { n: FLOOR[state.level] })],
+  ] as const;
+
   return (
-    <div className="space-y-6">
+    <div className="space-y-10">
       <p role="status" className="sr-only">
         {message}
       </p>
-      <div className="space-y-4">
+      <div className="space-y-6">
         <Segmented
+          size="lg"
           label={copy.level}
           options={LEVELS.map((level) => ({ value: level, label: copy.levels[level].label }))}
           value={state.level}
           onChange={setLevel}
         />
-        <div className="grid gap-x-8 gap-y-3 @3xl/demo:grid-cols-[minmax(0,1fr)_auto] @3xl/demo:items-start">
-          <p className="type-ui-body measure-reading" data-summary>
-            {copy.levels[state.level].summary}
-          </p>
-          <dl className="flex flex-wrap gap-x-6 gap-y-1 type-ui-label">
-            {(
-              [
-                ['alone', copy.counts.alone, alone],
-                ['stops', copy.counts.stops, stops],
-                ['floor', copy.counts.floor, fill(copy.percent, { n: FLOOR[state.level] })],
-              ] as const
-            ).map(([key, label, value]) => (
-              <div key={key} data-count={key} className="flex items-baseline gap-1.5">
-                <dt className="text-[var(--muted-foreground)]">{label}</dt>
-                <dd className="font-semibold nums-tabular">{value}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
+        <p className="type-lead measure-reading" data-summary>
+          {copy.levels[state.level].summary}
+        </p>
+        <dl className="grid grid-cols-1 gap-x-8 gap-y-5 @xl/demo:grid-cols-3">
+          {counts.map(([key, label, value]) => (
+            <Figure key={key} data-count={key} label={label} value={value} />
+          ))}
+        </dl>
       </div>
 
-      <div className="grid gap-6 @3xl/demo:grid-cols-[17rem_minmax(0,1fr)] @3xl/demo:items-start">
+      <div className="grid gap-x-14 gap-y-10 @3xl/demo:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] @3xl/demo:items-start">
         <RunPlan state={state} copy={copy} />
 
-        <div className="rounded-2xl border border-[var(--project-rule)] bg-[var(--surface-1)] p-4 sm:p-6 space-y-6">
+        <div className="rule-t-strong min-w-0 space-y-6 pt-4">
           {state.phase === 'finished' ? (
             <RunSummary state={state} copy={copy} headingRef={headingRef} />
           ) : (
@@ -127,9 +124,11 @@ export default function DelegateControlCenter({ locale }: DemoProps) {
           )}
 
           {state.paused && (
-            <div className="rounded-xl border border-[var(--color-warning-border)] bg-[var(--color-warning-bg)] p-4 space-y-3">
-              <p className="type-ui-heading">{pauseTitle}</p>
-              <p className="type-ui-body">{openLimits.length > 0 ? copy.pause.text : copy.pause.none}</p>
+            <div className="rule-t space-y-3 pt-4">
+              <p className="type-lead font-semibold">
+                <Mark>{pauseTitle}</Mark>
+              </p>
+              <p className="type-body">{openLimits.length > 0 ? copy.pause.text : copy.pause.none}</p>
               {openLimits.length > 0 && (
                 <div className="flex flex-col items-start gap-3">
                   {openLimits.map((limit) => (
@@ -146,39 +145,33 @@ export default function DelegateControlCenter({ locale }: DemoProps) {
             </div>
           )}
 
-          <div className="flex flex-wrap items-center gap-3 border-t border-[var(--border-subtle)] pt-5">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
             {!state.paused && state.phase === 'asking' && (
               <>
-                <Button onClick={() => move({ type: 'decide', yes: true })} leftIcon={<Icon name="check" size="xs" />}>
+                <Button onClick={() => move({ type: 'decide', yes: true })}>
                   {suggesting ? copy.actions.makeTask : copy.actions.approve}
                 </Button>
-                <Button variant="secondary" onClick={() => move({ type: 'decide', yes: false })} leftIcon={<Icon name="close" size="xs" />}>
+                <Button variant="secondary" onClick={() => move({ type: 'decide', yes: false })}>
                   {suggesting ? copy.actions.ignore : copy.actions.reject}
                 </Button>
               </>
             )}
             {!state.paused && state.phase !== 'asking' && state.phase !== 'finished' && (
-              <Button onClick={() => move({ type: 'next' })} rightIcon={<Icon name="arrow_forward" size="xs" className="rtl-mirror" />}>
+              <Button onClick={() => move({ type: 'next' })}>
                 {state.phase === 'idle' ? copy.actions.start : hasNext ? copy.actions.next : copy.actions.finish}
               </Button>
             )}
             {!state.paused && canUndo(state) && (
-              <Button variant="secondary" onClick={() => move({ type: 'undo' })} leftIcon={<Icon name="replay" size="xs" />}>
+              <Button variant="secondary" onClick={() => move({ type: 'undo' })}>
                 {copy.actions.undo}
               </Button>
             )}
             {state.phase === 'finished' && (
-              <Button onClick={() => move({ type: 'reset' })} leftIcon={<Icon name="replay" size="xs" />}>
-                {copy.actions.again}
-              </Button>
+              <Button onClick={() => move({ type: 'reset' })}>{copy.actions.again}</Button>
             )}
             {running && (
-              <div className={`flex flex-wrap items-center ${state.paused ? '' : '@2xl/demo:ms-auto'}`}>
-                <Button
-                  variant={state.paused ? 'primary' : 'tertiary'}
-                  onClick={togglePause}
-                  leftIcon={<Icon name={state.paused ? 'play_arrow' : 'stop'} size="xs" />}
-                >
+              <div className={`flex flex-wrap items-center gap-x-5 ${state.paused ? '' : '@4xl/demo:ms-auto'}`}>
+                <Button variant={state.paused ? 'primary' : 'tertiary'} onClick={togglePause}>
                   {state.paused ? copy.actions.resume : copy.actions.pause}
                 </Button>
                 <Button variant="tertiary" onClick={() => move({ type: 'reset' })}>
@@ -192,10 +185,9 @@ export default function DelegateControlCenter({ locale }: DemoProps) {
 
       <RunLog log={state.log} copy={copy} />
 
-      <p className="flex items-start gap-2 type-ui-meta text-[var(--muted-foreground)]">
-        <Icon name="info" size="xs" className="mt-0.5 shrink-0" />
-        <span>{copy.scripted}</span>
-      </p>
+      <Note>
+        <p>{copy.scripted}</p>
+      </Note>
     </div>
   );
 }

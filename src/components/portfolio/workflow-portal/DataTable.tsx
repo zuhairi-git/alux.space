@@ -115,7 +115,7 @@ export function DataTable<T>({
               <th scope="col" className="w-12 py-1.5 ps-2">
                 <Checkbox checked={allState} onChange={selection.toggleAll} label={`Select all ${caption.toLowerCase()}`} />
               </th>
-              <th scope="col" aria-sort={nameSortKey ? ariaSort(sort, nameSortKey) : undefined} className="px-3 py-1.5">
+              <th scope="col" aria-sort={nameSortKey ? ariaSort(sort, nameSortKey) : undefined} className="px-3 py-1.5 text-start">
                 {nameSortKey ? (
                   <SortButton label={nameHeader} active={sort.key === nameSortKey} dir={sort.dir} onClick={() => onSort(nameSortKey)} />
                 ) : (
@@ -127,7 +127,7 @@ export function DataTable<T>({
                   key={column.key}
                   scope="col"
                   aria-sort={column.sortable ? ariaSort(sort, column.key) : undefined}
-                  className={cx('whitespace-nowrap px-3 py-1.5', column.numeric && 'lanes-num', column.className)}
+                  className={cx('whitespace-nowrap px-3 py-1.5', column.numeric ? 'lanes-num' : 'text-start', column.className)}
                 >
                   {column.sortable ? (
                     <SortButton

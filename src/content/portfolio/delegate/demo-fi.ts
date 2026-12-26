@@ -5,9 +5,9 @@ const fi: DelegateDemoCopy = {
     'Ajo on käsikirjoitettu: havainnot, tekstit ja varmuusluvut ovat kiinteitä, eikä mitään lähetetä. Se, missä agentti pysähtyy, lasketaan valinnoistasi.',
   level: 'Autonomiataso',
   levels: {
-    suggest: { label: '1 · Ehdotustila', summary: 'Agentti lukee ja ehdottaa. Näet, mitä se löysi, ja teet työn itse.' },
-    stage: { label: '2 · Valmistelu ja hyväksyntä', summary: 'Agentti valmistelee jokaisen muutoksen. Näet sen etukäteen ja hyväksyt tai hylkäät sen.' },
-    autopilot: { label: '3 · Rajattu autopilotti', summary: 'Agentti hoitaa rutiinit yksin. Näet ne jälkikäteen ja voit kumota ne. Kaikessa muussa se pysähtyy edelleen.' },
+    suggest: { label: 'Ehdotustila', summary: 'Agentti lukee ja ehdottaa. Näet, mitä se löysi, ja teet työn itse.' },
+    stage: { label: 'Valmistelu ja hyväksyntä', summary: 'Agentti valmistelee jokaisen muutoksen. Näet sen etukäteen ja hyväksyt tai hylkäät sen.' },
+    autopilot: { label: 'Rajattu autopilotti', summary: 'Agentti hoitaa rutiinit yksin. Näet ne jälkikäteen ja voit kumota ne. Kaikessa muussa se pysähtyy edelleen.' },
   },
   counts: { alone: 'Vaiheita, jotka se tekee yksin', stops: 'Vaiheita, joissa se odottaa sinua', floor: 'Varmuuden alaraja' },
   plan: 'Suunnitelma',

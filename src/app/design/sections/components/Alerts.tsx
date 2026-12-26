@@ -1,21 +1,35 @@
 import React from 'react';
 import Alert from '@/components/ui/Alert';
-import DemoSection from '../../shared/DemoSection';
+import { Sample, Samples } from '../../shared/Samples';
+import Usage from '../../shared/Usage';
 
 export default function AlertsSection() {
   return (
-    <DemoSection code={`import { Alert } from '@/design-system';
+    <>
+      <Samples>
+        <Sample name="info" note="Something to know before going on.">
+          <Alert variant="info" title="This page is in English only">The other languages are not ready yet.</Alert>
+        </Sample>
+        <Sample name="success" note="Something has worked. The words say what.">
+          <Alert variant="success" title="Saved">Your changes are kept on this device.</Alert>
+        </Sample>
+        <Sample name="warning" note="Something may go wrong, and there is still time to stop it.">
+          <Alert variant="warning" title="This cannot be undone">The list will be empty after this step.</Alert>
+        </Sample>
+        <Sample name="error" note="Something went wrong. The only one with a colour.">
+          <Alert variant="error" title="The message was not sent" dismissible>
+            Check the connection and send it again.
+          </Alert>
+        </Sample>
+      </Samples>
+      <Usage
+        code={`import { Alert } from '@/design-system';
 
-<Alert variant="info" title="Info">Informational message.</Alert>
-<Alert variant="success" title="Success">Operation completed.</Alert>
-<Alert variant="warning" title="Warning">Proceed with caution.</Alert>
-<Alert variant="error" title="Error" dismissible>Something went wrong.</Alert>`}>
-      <div className="space-y-3 max-w-2xl">
-        <Alert variant="info" title="Information">This is an informational alert using semantic state tokens.</Alert>
-        <Alert variant="success" title="Success">Operation completed successfully. All changes have been saved.</Alert>
-        <Alert variant="warning" title="Warning">Your session will expire in 5 minutes. Please save your work.</Alert>
-        <Alert variant="error" title="Error" dismissible>Something went wrong. Please try again or contact support.</Alert>
-      </div>
-    </DemoSection>
+<Alert variant="success" title="Saved">Your changes are kept on this device.</Alert>
+<Alert variant="error" title="The message was not sent" dismissible>
+  Check the connection and send it again.
+</Alert>`}
+      />
+    </>
   );
 }

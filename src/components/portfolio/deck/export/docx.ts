@@ -9,6 +9,7 @@ import {
   Packer,
   PageNumber,
   Paragraph,
+  ShadingType,
   TextRun,
   type IRunOptions,
   type ISectionOptions,
@@ -17,7 +18,8 @@ import type {
   DeckContent,
   DeckSlide,
 } from '@/content/portfolio/healthcare-prioritization/deck/types';
-import { plain, type ExportOptions } from './index';
+import { listText } from '../../list-text';
+import { pieces, plain, type ExportOptions } from './index';
 
 const FONT = 'Arial';
 /** 2.2 cm, in twentieths of a point. */
@@ -27,8 +29,17 @@ const MARGIN = 1247;
 class Writer {
   constructor(private options: ExportOptions) {}
 
-  run(text: string, style: IRunOptions = {}) {
-    return new TextRun({ text: plain(text), rightToLeft: this.options.rtl, ...style });
+  /** The text as runs, with the highlighter behind its marked words. */
+  runs(text: string, style: IRunOptions = {}) {
+    const { rtl, colors } = this.options;
+    const highlighter = {
+      color: colors.onMark,
+      shading: { type: ShadingType.CLEAR, color: 'auto', fill: colors.mark },
+    };
+    return pieces(text).map(
+      (piece) =>
+        new TextRun({ text: piece.text, rightToLeft: rtl, ...style, ...(piece.marked ? highlighter : null) }),
+    );
   }
 
   paragraph(text: string, extra: { style?: string; after?: number; run?: IRunOptions } = {}) {
@@ -36,7 +47,7 @@ class Writer {
       style: extra.style,
       bidirectional: this.options.rtl,
       ...(extra.after === undefined ? null : { spacing: { after: extra.after } }),
-      children: [this.run(text, extra.run)],
+      children: this.runs(text, extra.run),
     });
   }
 
@@ -48,7 +59,7 @@ class Writer {
     return new Paragraph({
       heading: level === 1 ? HeadingLevel.HEADING_1 : HeadingLevel.HEADING_2,
       bidirectional: this.options.rtl,
-      children: [this.run(text)],
+      children: this.runs(text),
     });
   }
 
@@ -58,7 +69,7 @@ class Writer {
       numbering: { reference: list, level, instance },
       bidirectional: this.options.rtl,
       spacing: { after: 80 },
-      children: [...(term ? [this.run(`${term}: `, { bold: true })] : []), this.run(text)],
+      children: [...(term ? this.runs(`${term}: `, { bold: true }) : []), ...this.runs(text)],
     });
   }
 }
@@ -79,16 +90,17 @@ function write(writer: Writer, slide: DeckSlide, list: number): Paragraph[] {
     case 'ranking':
       return [
         ...slide.items.flatMap((item, index) => [
-          writer.heading(`${index + 1}. ${item.title}`, 2),
+          writer.heading(`${index + 1}. ${index === 0 ? `==${item.title}==` : item.title}`, 2),
           writer.paragraph(item.why),
-          writer.muted(`${[item.level, ...item.tags].join(' · ')}. ${slide.affectsLabel}: ${item.affects}`),
+          writer.muted(`${listText([item.level, ...item.tags])}. ${slide.affectsLabel}: ${item.affects}`),
         ]),
         writer.muted(slide.note),
       ];
     case 'rejected':
       return [
         writer.heading(slide.request, 2),
-        writer.muted([slide.status, ...slide.tags].join(' · ')),
+        writer.paragraph(`==${slide.status}==`, { run: strong }),
+        writer.muted(listText(slide.tags)),
         writer.paragraph(slide.verdict),
       ];
     case 'reasons':
@@ -104,13 +116,13 @@ function write(writer: Writer, slide: DeckSlide, list: number): Paragraph[] {
           writer.paragraph(side.position),
           ...side.pressures.map((pressure) => writer.item('bullets', list, pressure)),
         ]),
-        writer.paragraph(slide.question, { run: strong }),
+        writer.paragraph(`==${slide.question}==`, { run: strong }),
       ];
     case 'statement':
       return [writer.paragraph(slide.text)];
     case 'steps':
-      return slide.items.flatMap((step, index) => [
-        writer.heading(`${index + 1}. ${step.title}`, 2),
+      return slide.items.flatMap((step) => [
+        writer.heading(step.title, 2),
         ...(step.text ? [writer.paragraph(step.text)] : []),
         ...(step.points ?? []).map((point) => writer.item('bullets', list, point.text, point.term)),
       ]);
@@ -122,13 +134,13 @@ function write(writer: Writer, slide: DeckSlide, list: number): Paragraph[] {
       ];
     case 'meetings':
       return [
-        ...slide.items.flatMap((meeting, index) => [
-          writer.heading(`${index + 1}. ${meeting.title}`, 2),
+        ...slide.items.flatMap((meeting) => [
+          writer.heading(meeting.title, 2),
           writer.muted(meeting.who),
           writer.paragraph(meeting.text),
           ...meeting.points.map((point) => writer.item('bullets', list, point)),
         ]),
-        writer.heading(`${slide.items.length + 1}. ${slide.decision}`, 2),
+        writer.heading(`==${slide.decision}==`, 2),
         writer.paragraph(slide.outcome),
       ];
     case 'principles':
@@ -150,9 +162,9 @@ export async function buildDocx(deck: DeckContent, options: ExportOptions): Prom
   const body: Paragraph[] = [];
   if (cover) {
     body.push(
-      writer.paragraph(cover.label, { run: { color: colors.accent } }),
+      writer.muted(cover.label),
       writer.paragraph(cover.title, { style: 'Title' }),
-      writer.paragraph(cover.lead, { run: { size: 26, color: colors.muted } }),
+      writer.paragraph(cover.lead, { run: { size: 26 } }),
       writer.paragraph(cover.author),
     );
   }
@@ -189,7 +201,7 @@ export async function buildDocx(deck: DeckContent, options: ExportOptions): Prom
           new Paragraph({
             bidirectional: rtl,
             children: [
-              writer.run(`${plain(deck.name)}  `, { size: 18, color: colors.muted }),
+              ...writer.runs(`${plain(deck.name)}  `, { size: 18, color: colors.muted }),
               new TextRun({ children: [PageNumber.CURRENT], size: 18, color: colors.muted, rightToLeft: rtl }),
             ],
           }),
@@ -220,11 +232,11 @@ export async function buildDocx(deck: DeckContent, options: ExportOptions): Prom
           name: 'Part',
           basedOn: 'Normal',
           next: 'Heading1',
-          run: { color: colors.accent, bold: true, size: 22 },
+          run: { color: colors.muted, size: 22 },
           paragraph: {
             spacing: { before: 520, after: 0 },
             keepNext: true,
-            border: { top: { style: BorderStyle.SINGLE, size: 8, space: 10, color: colors.accent } },
+            border: { top: { style: BorderStyle.SINGLE, size: 12, space: 10, color: colors.rule } },
           },
         },
       ],

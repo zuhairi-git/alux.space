@@ -2,7 +2,7 @@ import { prompts } from '../../prompts';
 import type { CaseStudy } from '../../schema';
 
 const study: CaseStudy = {
-  title: 'Prompt as UX: kehote käyttö\u00adkokemuksena',
+  title: 'Prompt as UX: kehote ==käyttö\u00adkokemuksena==',
   subtitle:
     'Miksi ihmisen tarkoituksen jäsentäminen tekoälylle vaatii täsmälleen samaa kurinalaisuutta kuin käyttöliittymäarkkitehtuuri.',
   roles: ['Intent-UX', 'Kehotearkkitehtuuri', 'Suunnittelumenetelmät'],
@@ -24,7 +24,7 @@ const study: CaseStudy = {
           type: 'prose',
           lead: true,
           paragraphs: [
-            'Kehotesuunnittelu nähdään usein väliaikaisena kikkojen kokoelmana. Tämä tutkimus osoittaa, että hyvä kehote on puhdasta UX-arkkitehtuuria: informaatiohierarkiaa, reunaehtojen rajausta ja virhetilanteiden hallintaa.',
+            'Kehotesuunnittelu nähdään usein väliaikaisena kikkojen kokoelmana. Tämä tutkimus osoittaa, että hyvä kehote on ==puhdasta UX-arkkitehtuuria==: informaatiohierarkiaa, reunaehtojen rajausta ja virhetilanteiden hallintaa.',
             'Jokaisella tutulla UX-työn osa-alueella on vastineensa kehotteessa. Viimeisen sarakkeen rivit ovat Kehotelaboratorion malleista, ja ne ovat englanniksi kuten laboratoriossakin.',
           ],
         },
@@ -41,7 +41,7 @@ const study: CaseStudy = {
               ],
             },
             {
-              header: 'Informaatioarkkitehtuuri',
+              header: 'Informaatio\u00adarkkitehtuuri',
               cells: ['Rakenteen ja hierarkian lohkot', '”Define four strict surface tiers”'],
             },
             {
@@ -191,7 +191,7 @@ Output Schema:
           type: 'prose',
           paragraphs: [
             'Muokkaa muuttujia livenä ja kopioi tuotantokäytössä testattuja kehotemalleja uudistetusta laboratoriosta.',
-            'Jokaisessa mallissa on kaksi täytettävää kohtaa, ja jokainen nimeää, mitä vastauksena pitää tulla. Siksi pyynnön voi käyttää uudelleen ja vastauksen voi tarkistaa.',
+            'Jokaisessa mallissa on kaksi täytettävää kohtaa, ja jokainen nimeää, mitä vastauksena pitää tulla. Siksi ==pyynnön voi käyttää uudelleen ja vastauksen voi tarkistaa.==',
           ],
         },
         {
@@ -212,7 +212,7 @@ Output Schema:
               cells: [
                 'Suunnittelujärjestelmät',
                 'Indigo ja smaragdi · WCAG 2.2 AA (teksti 4,5:1, käyttöliittymä 3:1)',
-                'tokens.css-määrittely ja kontrastien tarkistustaulukko',
+                'tokens.css-määrittely ja kontrastien tarkistus\u00adtaulukko',
               ],
             },
             {
@@ -236,7 +236,7 @@ Output Schema:
               cells: [
                 'Käyttäjätutkimus',
                 'Tekoälyavustajan sivupalkki lyhentää analyytikon tutkimusaikaa 40\u00a0% · Epäileväinen kokenut salkunhoitaja',
-                'Etukäteisarvio riskeistä ja kumottavissa oleva käytettävyystestisuunnitelma',
+                'Etukäteisarvio riskeistä ja kumottavissa oleva käytettävyys\u00adtesti\u00adsuunnitelma',
               ],
             },
           ],

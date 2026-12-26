@@ -1,7 +1,7 @@
 import type { CaseStudy } from '../../schema';
 
 const study: CaseStudy = {
-  title: 'Intelligence by Design',
+  title: 'Intelligence ==by Design==',
   subtitle: 'Workflow acceleration and trust in a live enterprise analytics platform.',
   roles: ['Enterprise AI', 'UX Research'],
   facts: [
@@ -23,7 +23,7 @@ const study: CaseStudy = {
           type: 'prose',
           lead: true,
           paragraphs: [
-            'Many AI features ship as decorative chat buttons that users try once and abandon.',
+            'Many AI features ship as decorative chat buttons that users ==try once and abandon.==',
             'At Webropol, the goal was to embed intelligence directly into the highest-friction moments of survey design, open-text clustering, and executive reporting.',
           ],
         },
@@ -108,7 +108,7 @@ const study: CaseStudy = {
       blocks: [
         {
           type: 'prose',
-          paragraphs: ['Three figures sum up what changed: the time, the handoffs and how usable people found it. The time here is the whole time it takes to generate a report, not the active minutes compared above.'],
+          paragraphs: ['Three figures sum up what changed: ==the time, the handoffs and how usable people found it.== The time here is the whole time it takes to generate a report, not the active minutes compared above.'],
         },
         {
           type: 'metrics',

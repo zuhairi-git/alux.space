@@ -1,28 +1,35 @@
 import React from 'react';
-import Button from '@/components/ui/Button';
+import Button, { ButtonIcon } from '@/components/ui/Button';
 import Tooltip from '@/components/ui/Tooltip';
-import { DemoLabel } from '../../shared/DemoLabel';
-import DemoSection from '../../shared/DemoSection';
+import { Sample, Samples } from '../../shared/Samples';
+import Usage from '../../shared/Usage';
 
 export default function TooltipsSection() {
   return (
-    <DemoSection code={`import { Button, Tooltip } from '@/design-system';
+    <>
+      <Samples>
+        <Sample name="On an icon" note="The name of what the button does. It opens under the pointer and on keyboard focus.">
+          <Tooltip text="Copy the link">
+            <Button variant="icon" aria-label="Copy the link">
+              <ButtonIcon name="content_copy" emphasis="icon-only" />
+            </Button>
+          </Tooltip>
+        </Sample>
+        <Sample name="On a word" note="A few words more. Nothing that has to be read, because many people never see it.">
+          <Tooltip text="The visitor's own system setting">
+            <Button variant="secondary">System</Button>
+          </Tooltip>
+        </Sample>
+      </Samples>
+      <Usage
+        code={`import { Button, ButtonIcon, Tooltip } from '@/design-system';
 
-<Tooltip text="I appear on hover">
-  <Button variant="secondary" size="sm">Hover me</Button>
-</Tooltip>`}>
-      <div>
-        <DemoLabel className="mb-4">Hover over each button</DemoLabel>
-        <div className="flex flex-wrap gap-4">
-          {['Top tooltip', 'Another tooltip', 'With longer text that wraps nicely', 'Quick tip'].map((text) => (
-            <Tooltip key={text} text={text}>
-              <Button variant="secondary" size="sm">
-                {text.split(' ').slice(0, 2).join(' ')}
-              </Button>
-            </Tooltip>
-          ))}
-        </div>
-      </div>
-    </DemoSection>
+<Tooltip text="Copy the link">
+  <Button variant="icon" aria-label="Copy the link">
+    <ButtonIcon name="content_copy" emphasis="icon-only" />
+  </Button>
+</Tooltip>`}
+      />
+    </>
   );
 }

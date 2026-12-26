@@ -1,7 +1,7 @@
 import type { CaseStudy } from '../../schema';
 
 const study: CaseStudy = {
-  title: 'Drone Drift: Overcharge',
+  title: 'Drone Drift: ==Overcharge==',
   subtitle: 'Two games in one app: a shooter where the battery is the clock, and a war over toy islands',
   appIcon: '/images/portfolio/drone-drift/icon.png',
   roles: ['Game Design', 'Product Design', 'Kotlin Multiplatform', 'Art Direction', 'Audio & VFX', 'Store Release'],
@@ -26,7 +26,7 @@ const study: CaseStudy = {
           type: 'prose',
           lead: true,
           paragraphs: [
-            'The app opens on a choice of two games. In Drone Drift you fly a drone up the screen while its battery drains, so every pickup, kill and dodge is a decision about time. In Drone Dominion you take small toy islands base by base, sending tanks, hovercraft and drones against one to three rivals.',
+            'The app opens on a choice of two games. In Drone Drift you fly a drone up the screen while its battery drains, so ==every pickup, kill and dodge is a decision about time.== In Drone Dominion you take small toy islands base by base, sending tanks, hovercraft and drones against one to three rivals.',
             'There is no game engine underneath. The simulations, the renderer and the sound are written in Kotlin and drawn with Compose, from one codebase that ships to Android and the Microsoft Store.',
           ],
         },
@@ -232,7 +232,7 @@ const study: CaseStudy = {
         {
           type: 'list',
           items: [
-            'One resource doing two jobs, timer and currency, creates more decisions than two separate resources would.',
+            '==One resource doing two jobs==, timer and currency, creates more decisions than two separate resources would.',
             'A second game inside the first only works if each keeps its own pace. They share a look and a shelf, not a rulebook.',
             'Drawing in code was right for flat styles and wrong for toys. The method should follow the look, not the other way round.',
             'A hundred maps cannot be balanced by hand. Let the game play itself, and make a stalled battle a failed check.',

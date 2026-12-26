@@ -1,13 +1,13 @@
 'use client';
 
 import React, { useMemo, useState } from 'react';
-import { useReducedMotion } from 'framer-motion';
-import { Button, ButtonIcon, Segmented, Slider } from '@/design-system';
-import { simulatorCopy } from '@/content/portfolio/healthcare-prioritization/demo';
+import { motion, useReducedMotion } from 'framer-motion';
+import { Segmented, Slider, transition } from '@/design-system';
+import { simulatorCopy, type SimulatorCopy } from '@/content/portfolio/healthcare-prioritization/demo';
 import { localize } from '@/content/schema';
 import BacklogItem from './healthcare-simulator/BacklogItem';
-import { ShareBar, Swatch } from './healthcare-simulator/ShareBar';
 import {
+  COMMITTED,
   CRITERIA,
   EQUAL_WEIGHTS,
   PRESET_IDS,
@@ -17,17 +17,48 @@ import {
   rank,
   sharesOf,
   type Criterion,
+  type ItemId,
   type PresetId,
+  type RankedItem,
   type Weights,
 } from './healthcare-simulator/model';
+import { GroupHead, Note } from './parts';
 import type { DemoProps } from './index';
+
+/** The result in words: what comes first, why, and what the weights changed. */
+function resultOf(ranked: RankedItem[], copy: SimulatorCopy, points: (tenths: number) => string, locale: string) {
+  const list = new Intl.ListFormat(locale, { type: 'conjunction' });
+  const titles = (items: RankedItem[]) => list.format(items.map((item) => copy.items[item.id].title));
+  // `moved` counts from the balanced order, so it also gives the place an item had there.
+  const placeWas = (item: RankedItem) => ranked.indexOf(item) + item.moved;
+
+  const [first] = ranked;
+  const best = CRITERIA.reduce((most, key) => (first.points[key] > first.points[most] ? key : most));
+  const now = ranked.slice(0, COMMITTED);
+  const next = ranked.slice(COMMITTED);
+  const into = now.filter((item) => placeWas(item) >= COMMITTED);
+  const out = next.filter((item) => placeWas(item) < COMMITTED);
+
+  return {
+    first: copy.result.first.replace('{item}', copy.items[first.id].title),
+    why: copy.result.why
+      .replace('{goal}', copy.criteria[best].label)
+      .replace('{points}', points(first.points[best]))
+      .replace('{score}', points(first.score)),
+    change: into.length
+      ? copy.result.swaps.replace('{into}', titles(into)).replace('{out}', titles(out))
+      : ranked.every((item) => item.moved === 0)
+        ? copy.result.waits.replace('{items}', titles(next))
+        : copy.result.reorders,
+  };
+}
 
 /**
  * A backlog ranked by four strategic weights.
  *
  * The visitor sets how much each goal matters next to the others; the weights
  * are normalised to whole shares of 100%, and those shares are the ones used
- * in every score below them.
+ * in every score beside them.
  */
 export default function HealthcareSimulator({ locale }: DemoProps) {
   const copy = localize(simulatorCopy, locale);
@@ -36,6 +67,7 @@ export default function HealthcareSimulator({ locale }: DemoProps) {
   // The visitor's own mix is kept while they look at a preset. Until they
   // make one it is four equal weights.
   const [own, setOwn] = useState<Weights>(EQUAL_WEIGHTS);
+  const [opened, setOpened] = useState<ItemId | null>(null);
 
   const shares = useMemo(() => sharesOf(weights), [weights]);
   const ranked = useMemo(() => rank(shares), [shares]);
@@ -48,7 +80,6 @@ export default function HealthcareSimulator({ locale }: DemoProps) {
     });
     return (tenths: number) => format.format(tenths / 10);
   }, [locale]);
-  const percent = (value: number) => copy.percent.replace('{n}', String(value));
 
   const setWeight = (criterion: Criterion, value: number) => {
     const next = { ...weights, [criterion]: value };
@@ -56,101 +87,78 @@ export default function HealthcareSimulator({ locale }: DemoProps) {
     if (!presetOf(next)) setOwn(next);
   };
 
-  const reset = () => {
-    setWeights(PRESETS.balanced);
-    setOwn(EQUAL_WEIGHTS);
-  };
-
   const options = [...PRESET_IDS, 'own' as const].map((value) => ({ value, label: copy.presets[value] }));
+  // The copy a study falls back to is English, and so are its lists.
+  const result = resultOf(ranked, copy, points, copy === simulatorCopy.en ? 'en' : locale);
+
+  const row = (item: RankedItem, index: number) => (
+    <BacklogItem
+      key={item.id}
+      item={item}
+      place={index + 1}
+      count={ranked.length}
+      shares={shares}
+      copy={copy}
+      points={points}
+      open={opened === item.id}
+      onToggle={() => setOpened(opened === item.id ? null : item.id)}
+      still={still}
+    />
+  );
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-7">
       <Segmented<PresetId | 'own'>
+        size="lg"
         label={copy.presetsLabel}
         options={options}
         value={presetOf(weights) ?? 'own'}
         onChange={(value) => setWeights(value === 'own' ? own : PRESETS[value])}
       />
 
-      <div className="grid gap-8 @4xl/demo:grid-cols-[minmax(0,2fr)_minmax(0,5fr)]">
-        {/* Beside the list the weights stay in view while it is read. */}
-        <div className="space-y-5 self-start @4xl/demo:sticky @4xl/demo:top-24">
-          <div className="space-y-1">
-            <h4 className="type-ui-title text-[var(--foreground)]">{copy.weightsTitle}</h4>
-            <p className="type-ui-body text-[var(--muted-foreground)]">{copy.weightsHint}</p>
-          </div>
-
-          <div className="space-y-2">
-            <ShareBar parts={shares} className="h-4" />
-            <p className="flex items-baseline justify-between gap-3 type-ui-label font-semibold text-[var(--foreground)]">
-              <span>{copy.total}</span>
-              <span data-total dir="ltr" className="type-ui-data">
-                {percent(CRITERIA.reduce((sum, key) => sum + shares[key], 0))}
-              </span>
-            </p>
-          </div>
-
-          <div className="space-y-2">
-            {CRITERIA.map((criterion) => (
-              <div key={criterion} className="flex gap-2.5">
-                <Swatch criterion={criterion} className="mt-1" />
-                <Slider
-                  label={copy.criteria[criterion].label}
-                  value={weights[criterion]}
-                  min={WEIGHT.min}
-                  max={WEIGHT.max}
-                  step={WEIGHT.step}
-                  valueText={percent(shares[criterion])}
-                  onChange={(value) => setWeight(criterion, value)}
-                  className="min-w-0 flex-1"
-                />
-              </div>
-            ))}
-          </div>
-
-          {/* The list may be out of view on a phone, so its order is also said here. */}
-          <p role="status" className="type-ui-body text-[var(--foreground)]">
-            {copy.orderNow.replace(
-              '{items}',
-              ranked.map((item) => copy.items[item.id].short).join(copy.separator)
-            )}
-          </p>
-
-          <Button
-            type="button"
-            variant="tertiary"
-            size="sm"
-            className="border border-[var(--border-strong)]"
-            onClick={reset}
-            leftIcon={<ButtonIcon name="replay" buttonSize="sm" />}
-          >
-            {copy.reset}
-          </Button>
+      <div className="grid gap-x-14 gap-y-8 @4xl/demo:grid-cols-[minmax(0,19rem)_minmax(0,1fr)]">
+        <div className="space-y-5">
+          {CRITERIA.map((criterion) => (
+            <Slider
+              key={criterion}
+              size="lg"
+              label={copy.criteria[criterion].label}
+              value={weights[criterion]}
+              min={WEIGHT.min}
+              max={WEIGHT.max}
+              step={WEIGHT.step}
+              valueText={copy.percent.replace('{n}', String(shares[criterion]))}
+              onChange={(value) => setWeight(criterion, value)}
+            />
+          ))}
+          <p className="type-body-sm text-quiet">{copy.weightsHint}</p>
         </div>
 
-        <div className="min-w-0 space-y-4">
-          <div className="space-y-1">
-            <h4 className="type-ui-title text-[var(--foreground)]">{copy.backlogTitle}</h4>
-            <p className="type-ui-body text-[var(--muted-foreground)]">{copy.backlogHint}</p>
-          </div>
-          <ol className="space-y-3">
-            {ranked.map((item, index) => (
-              <BacklogItem
-                key={item.id}
-                item={item}
-                place={index + 1}
-                count={ranked.length}
-                shares={shares}
-                copy={copy}
-                points={points}
-                still={still}
-              />
-            ))}
+        <div className="min-w-0">
+          <GroupHead as="p" className="pb-2">
+            {copy.quarter.now}
+          </GroupHead>
+          {/* One list, so an item that changes places keeps its row and slides to the new one. */}
+          <ol aria-label={copy.backlogTitle}>
+            {ranked.slice(0, COMMITTED).map(row)}
+            <motion.li key="next" layout={still ? false : 'position'} transition={transition.enter} aria-hidden="true">
+              <GroupHead as="div" strong className="pt-7 pb-2">
+                {copy.quarter.next}
+              </GroupHead>
+            </motion.li>
+            {ranked.slice(COMMITTED).map((item, index) => row(item, index + COMMITTED))}
           </ol>
         </div>
       </div>
 
-      <p className="type-ui-body measure-reading text-[var(--muted-foreground)]">{copy.note}</p>
+      <p role="status" className="rule-t pt-4 type-lead">
+        <strong className="font-semibold">{result.first}</strong> {result.why} {result.change}
+      </p>
+
+      <Note>
+        <p>{copy.backlogHint}</p>
+        <p>{copy.note}</p>
+      </Note>
     </div>
   );
 }

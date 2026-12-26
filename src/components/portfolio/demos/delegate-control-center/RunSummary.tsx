@@ -28,36 +28,28 @@ export default function RunSummary({
   ];
 
   return (
-    <div className="space-y-5">
-      <h4 ref={headingRef} tabIndex={-1} data-run-heading className="scroll-mt-32 rounded-lg outline-offset-8! space-y-2">
-        <StatusTag icon="check_circle" tone="done">
-          {copy.status.finished}
-        </StatusTag>
-        <span className="block type-ui-title">{copy.summary.title}</span>
+    <div className="space-y-6">
+      <h4 ref={headingRef} tabIndex={-1} data-run-heading className="scroll-mt-32 space-y-1">
+        <StatusTag tone="done">{copy.status.finished}</StatusTag>
+        <span className="block type-h3">{copy.summary.title}</span>
       </h4>
-      <div className="grid gap-x-8 gap-y-6 @2xl/demo:grid-cols-2 @3xl/demo:grid-cols-1 @4xl/demo:grid-cols-2">
-        <dl className="divide-y divide-[var(--border-subtle)] self-start">
-          {figures.map(([key, label, value]) => (
-            <div key={key} data-figure={key} className="flex items-baseline justify-between gap-4 py-2 first:pt-0">
-              <dt className="type-ui-body text-[var(--muted-foreground)]">{label}</dt>
-              <dd className="type-ui-heading nums-tabular">{value}</dd>
-            </div>
-          ))}
-        </dl>
-        <div className="space-y-3" data-digest>
-          <h5 className="type-ui-label font-semibold text-[var(--project-accent)]">{copy.summary.digest}</h5>
-          <div className="rounded-xl border border-[var(--border-subtle)] p-3">
-            {isDone(state, 'digest') ? (
-              <DigestText state={state} copy={copy} />
-            ) : (
-              <p className="type-ui-body">
-                {state.results.digest === 'task' ? copy.summary.draft : copy.summary.none}
-              </p>
-            )}
+      <dl>
+        {figures.map(([key, label, value]) => (
+          <div key={key} data-figure={key} className="rule-t flex items-baseline justify-between gap-4 py-2">
+            <dt className="type-body">{label}</dt>
+            <dd className="type-lead font-semibold nums-tabular">{value}</dd>
           </div>
-        </div>
+        ))}
+      </dl>
+      <div className="rule-t space-y-2 pt-3" data-digest>
+        <h5 className="type-body-sm text-quiet">{copy.summary.digest}</h5>
+        {isDone(state, 'digest') ? (
+          <DigestText state={state} copy={copy} />
+        ) : (
+          <p className="type-body">{state.results.digest === 'task' ? copy.summary.draft : copy.summary.none}</p>
+        )}
       </div>
-      <p className="type-ui-body text-[var(--muted-foreground)]">{copy.summary.hint}</p>
+      <p className="type-body-sm text-quiet">{copy.summary.hint}</p>
     </div>
   );
 }

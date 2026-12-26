@@ -29,9 +29,9 @@ const en = {
     'The run is a script: the findings, the texts and the confidence values are fixed, and nothing is sent. Where the agent stops is worked out from your choices.',
   level: 'Autonomy level',
   levels: {
-    suggest: { label: '1 · Suggest Mode', summary: 'The agent reads and suggests. You see what it found and do the work yourself.' },
-    stage: { label: '2 · Stage & Approve', summary: 'The agent prepares every change. You see it before it happens, and approve or reject it.' },
-    autopilot: { label: '3 · Bounded Autopilot', summary: 'The agent does routine work alone. You see it afterwards and can undo it. For everything else it still stops.' },
+    suggest: { label: 'Suggest Mode', summary: 'The agent reads and suggests. You see what it found and do the work yourself.' },
+    stage: { label: 'Stage & Approve', summary: 'The agent prepares every change. You see it before it happens, and approve or reject it.' },
+    autopilot: { label: 'Bounded Autopilot', summary: 'The agent does routine work alone. You see it afterwards and can undo it. For everything else it still stops.' },
   } as Record<Level, { label: string; summary: string }>,
   counts: { alone: 'Steps it takes alone', stops: 'Steps where it stops for you', floor: 'Confidence floor' },
   plan: 'The plan',

@@ -1,6 +1,6 @@
 import React from 'react';
 import Image from 'next/image';
-import type { Project, Prototype } from '@/content/schema';
+import type { Prototype } from '@/content/schema';
 
 /**
  * A photograph of a running prototype, in the visitor's appearance.
@@ -36,40 +36,5 @@ export function PrototypeShot({
         />
       ))}
     </span>
-  );
-}
-
-/**
- * ProjectPreview — the running product as its cover: the desktop app behind a
- * phone, or the two phones side by side, on the project's own wash.
- * Styles: src/design-system/previews.css.
- */
-export default function ProjectPreview({
-  project,
-  alt,
-  className = '',
-}: {
-  project: Project;
-  /** Names what is shown. Without it the preview is decoration. */
-  alt?: string;
-  className?: string;
-}) {
-  const shown = project.prototypes ?? [];
-  const web = shown.find((prototype) => prototype.platform === 'web');
-  const phones = shown.filter((prototype) => prototype.platform !== 'web').slice(0, web ? 1 : 2);
-
-  return (
-    // The apps are in English, so the picture keeps its left-to-right layout.
-    <div
-      dir="ltr"
-      data-project={project.slug}
-      {...(alt ? { role: 'img', 'aria-label': alt } : { 'aria-hidden': true })}
-      className={`project-preview ${web ? 'project-preview--desk' : 'project-preview--pair'} ${className}`}
-    >
-      {web && <PrototypeShot id={web.id} platform="web" />}
-      {phones.map((prototype) => (
-        <PrototypeShot key={prototype.id} id={prototype.id} platform={prototype.platform} />
-      ))}
-    </div>
   );
 }

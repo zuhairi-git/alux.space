@@ -3,18 +3,19 @@
    ============================================================
    All raw values live here. Components and Tailwind reference
    these CSS custom properties exclusively.
-   
-   Categories:
-     1.  Color Palette (raw values)
-     1b. Tonal Palettes (M3-compatible — --palette-{role}-{tone})
-     2.  Semantic Colors (theme-switched via .theme-* classes)
-     3. Typography
-     4. Spacing Scale
-     5. Radius
-     6. Shadows / Elevation
-     7. Motion / Duration / Easing
-     8. Z-Index Scale
-     9. Font Awesome
+
+     1.  Color palette (raw values)
+     2.  Semantic colors: light and dark, then Nebula
+     3.  Typography
+     4.  Spacing
+     5.  Shape: rules, radius, shadow
+     6.  Button sizing
+     7.  Motion
+     8.  Z-index
+     9.  Icons
+
+   The values are the default world's, "Original". The other
+   worlds build on worlds/base.css and their own files.
    ============================================================ */
 
 /* -------------------------------------------------------
@@ -22,59 +23,17 @@
    ------------------------------------------------------- */
 :root {
   /* Emeralds */
-  --color-emerald-50: #ecfdf5;
-  --color-emerald-100: #d1fae5;
-  --color-emerald-200: #a7f3d0;
   --color-emerald-300: #6ee7b7;
   --color-emerald-400: #34d399;
   --color-emerald-500: #10b981;
   --color-emerald-600: #059669;
   --color-emerald-700: #047857;
-  --color-emerald-800: #065f46;
-  --color-emerald-900: #064e3b;
-  --color-emerald-950: #022c22;
-
-  /* Golds */
-  --color-gold-50:  #fffcf0;
-  --color-gold-100: #fff5d6;
-  --color-gold-200: #fde89b;
-  --color-gold-300: #fbd564;
-  --color-gold-400: #f7c12b;
-  --color-gold-500: #e9a912;
-  --color-gold-600: #c98a0a;
-  --color-gold-700: #a26c08;
-  --color-gold-800: #7d5107;
-  --color-gold-900: #5e3b05;
-  --color-gold-950: #3a2002;
 
   /* Blues */
-  --color-blue-50:  #eff6ff;
-  --color-blue-100: #dbeafe;
-  --color-blue-200: #bfdbfe;
-  --color-blue-300: #93c5fd;
-  --color-blue-400: #60a5fa;
-  --color-blue-500: #3b82f6;
   --color-blue-600: #2563eb;
   --color-blue-700: #1e40af;
-  --color-blue-800: #1e3a8a;
-  --color-blue-900: #1e2756;
-  --color-blue-950: #172554;
-
-  /* Purples */
-  --color-purple-50:  #faf5ff;
-  --color-purple-100: #f3e8ff;
-  --color-purple-200: #e9d5ff;
-  --color-purple-300: #c4b5fd;
-  --color-purple-400: #a78bfa;
-  --color-purple-500: #a855f7;
-  --color-purple-600: #9333ea;
-  --color-purple-700: #7c3aed;
-  --color-purple-800: #6d28d9;
-  --color-purple-900: #581c87;
-  --color-purple-950: #3b0764;
 
   /* Violets — single-source primary color family */
-  --color-violet-50:  #f5f3ff;
   --color-violet-100: #ede9fe;
   --color-violet-200: #ddd6fe;
   --color-violet-300: #c4b5fd;
@@ -83,625 +42,169 @@
   --color-violet-600: #7c3aed;  /* light-theme interactive — 5.3:1 on white ✓ AA */
   --color-violet-700: #6d28d9;  /* light-theme hover    — 7.4:1 on white ✓ AA */
   --color-violet-800: #5b21b6;
-  --color-violet-900: #4c1d95;
-  --color-violet-950: #2e1065;
 
   /* Indigos */
-  --color-indigo-50:  #eef2ff;
-  --color-indigo-100: #e0e7ff;
-  --color-indigo-200: #c7d2fe;
   --color-indigo-300: #a5b4fc;
   --color-indigo-400: #818cf8;
   --color-indigo-500: #6366f1;
   --color-indigo-600: #4f46e5;
   --color-indigo-700: #4338ca;
-  --color-indigo-800: #3730a3;
-  --color-indigo-900: #312e81;
-  --color-indigo-950: #1e1b4b;
 
   /* Pinks */
-  --color-pink-50:  #fdf2f8;
-  --color-pink-100: #fce7f3;
-  --color-pink-200: #fbcfe8;
-  --color-pink-300: #f9a8d4;
   --color-pink-400: #f472b6;
   --color-pink-500: #ec4899;
   --color-pink-600: #db2777;
   --color-pink-700: #be185d;
-  --color-pink-800: #9d174d;
-  --color-pink-900: #831843;
-  --color-pink-950: #500724;
-
-  /* Rose */
-  --color-rose-500: #f43f5e;
-
-  /* Fuchsias */
-  --color-fuchsia-50:  #fdf4ff;
-  --color-fuchsia-100: #fae8ff;
-  --color-fuchsia-200: #f5d0fe;
-  --color-fuchsia-300: #f0abfc;
-  --color-fuchsia-400: #e879f9;
-  --color-fuchsia-500: #d946ef;
-  --color-fuchsia-600: #c026d3;
-  --color-fuchsia-700: #a21caf;
-  --color-fuchsia-800: #86198f;
-  --color-fuchsia-900: #701a75;
-  --color-fuchsia-950: #4a044e;
-  --color-magenta:     #ff00cc;
-  --color-magenta-dark:#d100ff;
-
-  /* Cyan / Teal */
-  --color-cyan-400: #22d3ee;
-  --color-cyan-500: #06b6d4;
-  --color-cyan:     #00ffff;
-
-  /* Slates (blue-tinted gray) */
-  --color-slate-50: #f8fafc;
-  --color-slate-100: #f1f5f9;
 
   /* Grays (neutral) */
   --color-gray-50:  #f9fafb;
-  --color-gray-100: #f3f4f6;
   --color-gray-200: #e5e7eb;
   --color-gray-300: #d1d5db;
   --color-gray-400: #9ca3af;
-  --color-gray-500: #6b7280;
   --color-gray-600: #4b5563;
   --color-gray-700: #374151;
   --color-gray-800: #1f2937;
   --color-gray-900: #111827;
-  --color-gray-950: #0a0a0a;
 
   /* Specialty */
   --color-white:    #ffffff;
   --color-black:    #000000;
-  --color-yellow-500: #eab308;
-  --color-orange-500: #ff9500;
-  --color-colorful-bg: #09091C;         /* Midnight Aurora: deep midnight blue-indigo */
-  --color-colorful-bg-rgb: 9 9 28;       /* RGB triplet — for Tailwind /alpha modifier */
-  /* Ember scale (50–950) anchored to the three named stops */
-  --color-ember-50:  #fff7f0;
-  --color-ember-100: #ffead3;
-  --color-ember-200: #fdd0a7;
-  --color-ember-300: #fbb87a;
-  --color-ember-400: #ffb07a;           /* = ember-light */
-  --color-ember-500: #ff8c42;           /* = ember base */
-  --color-ember-600: #d96820;           /* = ember-dark */
-  --color-ember-700: #b04c10;
-  --color-ember-800: #8a360c;
-  --color-ember-900: #6b2808;
-  --color-ember-950: #431504;
-  /* Named aliases (backwards-compat) */
-  --color-ember:       #ff8c42;         /* electric amber — colorful primary */
-  --color-ember-dark:  #d96820;         /* ember hover/darker */
-  --color-ember-light: #ffb07a;         /* ember lighter shade */
-  --color-cobalt-700: #4338ca;          /* gradient end for colorful */
-
-  /* Dark UI surface spectrum (blue-tinted near-blacks) */
-  --color-dark-1: #0b0b13;             /* deepest dark surface — panels, sidebars */
-  --color-dark-2: #12121a;             /* floating dark surface — search modals */
-  --color-dark-3: #1a1a24;             /* medium dark surface — dropdowns, notifications */
-
-  /* Stamp / AI-badge inner backgrounds */
-  --color-stamp-dark:  #1c1730;        /* AI stamp inner bg — dark theme */
-  --color-stamp-light: #eae6f8;        /* AI stamp inner bg — light theme */
-
-  /* Colorful card solid background */
-  --color-card-colorful-from: #0E0C24; /* colorful card / KPI bg (dark slate-violet) */
-  --color-card-colorful-from-rgb: 14 12 36; /* RGB triplet — for Tailwind /alpha modifier */
-
-  /* Midnight Aurora theme backgrounds & foreground */
-  --color-neon-void-bg:     #09091C;  /* deep midnight blue-indigo — colorful theme bg */
-  --color-neon-void-bg-rgb: 9 9 28;   /* RGB triplet — for Tailwind /alpha modifier */
-  --color-neon-fg:          #F0EEFF;  /* lavender-white — colorful theme fg — 15.2:1 on bg ✓ AAA */
-  --color-neon-card-from:   #0E0C24;  /* dark slate-violet — colorful card start */
-  --color-neon-card-from-rgb: 14 12 36; /* RGB triplet — for Tailwind /alpha modifier */
-
-  /* Select option background */
-  --color-select-dark: #1a1a2e;        /* dark/colorful theme select option bg */
-
-  /* Timeline card gradient stops */
-  --color-timeline-dark-from:     #0a1425; /* dark theme card gradient start */
-  --color-timeline-dark-to:       #040a20; /* dark theme card gradient end */
-  --color-timeline-colorful-from: #0C0A20; /* colorful theme card gradient start */
-  --color-timeline-colorful-to:   #060618; /* colorful theme card gradient end */
 }
 
 /* -------------------------------------------------------
-   1b. TONAL PALETTES — Material Design 3 compatible
+   2. SEMANTIC COLORS — "Index", the default look
    -------------------------------------------------------
-   5 roles × 13 tones: 0 / 10 / 20 / 30 / 40 / 50 / 60 /
-                        70 / 80 / 90 / 95 / 99 / 100
-   Token name: --palette-{role}-{tone}
-   Source: Figma "Design System - Ali" → node 1307-2340
-           ".Tonal palettes" component.
+   Near-white paper, black ink, one neutral fill and a yellow
+   highlighter. The highlighter is the only colour, and it means
+   something: this is the part that matters (who, the outcome, the
+   open row, the decision, the current item).
 
-   Role guide (light theme on-surface tone in brackets):
-     primary   [40] — violet-purple spectrum
-     secondary [40] — muted violet-grey spectrum
-     tertiary  [40] — rose-pink spectrum
-     error     [40] — red spectrum
-     neutral   [40] — warm-grey spectrum
-
-   These are raw, theme-independent colour values.
-   Semantic tokens (--primary, --background, etc.) are
-   resolved per theme in Section 2 and do NOT need to
-   change — this layer only provides the shared Figma ↔
-   code vocabulary.
+   Light and dark set the few values below; everything else is
+   derived from them. The other worlds start from
+   worlds/base.css, which gives them a palette, radii, shadows
+   and a type scale of their own.
    ------------------------------------------------------- */
-:root {
-  /* ── Primary (Violet) ───────────────────────────────── */
-  --palette-primary-0:    #000000;
-  --palette-primary-10:   #2e1065;  /* violet-950 — deepest */
-  --palette-primary-20:   #4c1d95;  /* violet-900 */
-  --palette-primary-30:   #5b21b6;  /* violet-800 */
-  --palette-primary-40:   #6d28d9;  /* violet-700 — on-surface default (light) */
-  --palette-primary-50:   #7c3aed;  /* violet-600 */
-  --palette-primary-60:   #8b5cf6;  /* violet-500 */
-  --palette-primary-70:   #a78bfa;  /* violet-400 */
-  --palette-primary-80:   #c4b5fd;  /* violet-300 — dark-theme on-primary */
-  --palette-primary-90:   #ddd6fe;  /* violet-200 */
-  --palette-primary-95:   #ede9fe;  /* violet-100 */
-  --palette-primary-99:   #f5f3ff;  /* violet-50  */
-  --palette-primary-100:  #FFFFFF;
-
-  /* ── Secondary ───────────────────────────────────────── */
-  --palette-secondary-0:   #000000;
-  --palette-secondary-10:  #1D192B;
-  --palette-secondary-20:  #332D41;
-  --palette-secondary-30:  #4A4458;
-  --palette-secondary-40:  #625B71;  /* on-surface default */
-  --palette-secondary-50:  #7A7289;
-  --palette-secondary-60:  #958DA5;
-  --palette-secondary-70:  #B0A7C0;
-  --palette-secondary-80:  #CCC2DC;  /* dark-theme on-secondary */
-  --palette-secondary-90:  #E8DEF8;
-  --palette-secondary-95:  #F6EDFF;
-  --palette-secondary-99:  #FFFBFE;
-  --palette-secondary-100: #FFFFFF;
-
-  /* ── Tertiary ────────────────────────────────────────── */
-  --palette-tertiary-0:   #000000;
-  --palette-tertiary-10:  #31111D;
-  --palette-tertiary-20:  #492532;
-  --palette-tertiary-30:  #633B48;
-  --palette-tertiary-40:  #7D5260;  /* on-surface default */
-  --palette-tertiary-50:  #986977;
-  --palette-tertiary-60:  #B58392;
-  --palette-tertiary-70:  #D29DAC;
-  --palette-tertiary-80:  #EFB8C8;  /* dark-theme on-tertiary */
-  --palette-tertiary-90:  #FFD8E4;
-  --palette-tertiary-95:  #FFECF1;
-  --palette-tertiary-99:  #FFFBFA;
-  --palette-tertiary-100: #FFFFFF;
-
-  /* ── Error ───────────────────────────────────────────── */
-  --palette-error-0:   #000000;
-  --palette-error-10:  #410E0B;
-  --palette-error-20:  #601410;
-  --palette-error-30:  #8C1D18;
-  --palette-error-40:  #B3261E;    /* on-surface default */
-  --palette-error-50:  #DC362E;
-  --palette-error-60:  #E46962;
-  --palette-error-70:  #EC928E;
-  --palette-error-80:  #F2B8B5;   /* dark-theme on-error */
-  --palette-error-90:  #F9DEDC;
-  --palette-error-95:  #FCEEEE;
-  --palette-error-99:  #FFFBF9;
-  --palette-error-100: #FFFFFF;
-
-  /* ── Neutral ─────────────────────────────────────────── */
-  --palette-neutral-0:   #000000;
-  --palette-neutral-10:  #1D1B20;
-  --palette-neutral-20:  #322F35;
-  --palette-neutral-30:  #48464C;
-  --palette-neutral-40:  #605D64;  /* on-surface default */
-  --palette-neutral-50:  #79767D;
-  --palette-neutral-60:  #938F96;
-  --palette-neutral-70:  #AEA9B1;
-  --palette-neutral-80:  #CAC5CD;  /* dark-theme surface */
-  --palette-neutral-90:  #E6E0E9;
-  --palette-neutral-95:  #F5EFF7;
-  --palette-neutral-99:  #FFFBFF;
-  --palette-neutral-100: #FFFFFF;
-}
-
-/* -------------------------------------------------------
-   2. SEMANTIC COLORS — resolved per theme
-   ------------------------------------------------------- */
-:root {
-  --background:          var(--color-slate-50);
-  --foreground:          #171717;
-  /* ── Palette primary overrides → indigo family (default / light theme) ──── */
-  --palette-primary-10:  var(--color-indigo-950);      /* #1e1b4b */
-  --palette-primary-20:  var(--color-indigo-900);      /* #312e81 */
-  --palette-primary-30:  var(--color-indigo-800);      /* #3730a3 */
-  --palette-primary-40:  var(--color-indigo-700);      /* #4338ca — interactive */
-  --palette-primary-50:  var(--color-indigo-600);      /* #4f46e5 */
-  --palette-primary-60:  var(--color-indigo-500);      /* #6366f1 */
-  --palette-primary-70:  var(--color-indigo-400);      /* #818cf8 */
-  --palette-primary-80:  var(--color-indigo-300);      /* #a5b4fc */
-  --palette-primary-90:  var(--color-indigo-200);      /* #c7d2fe */
-  --palette-primary-100: #ffffff;
-  --primary-50:  var(--color-indigo-50);       /* #eef2ff — palest tint */
-  --primary-100: var(--color-indigo-100);      /* #e0e7ff */
-  --primary-200: var(--color-indigo-200);      /* #c7d2fe */
-  --primary-300: var(--color-indigo-300);      /* #a5b4fc */
-  --primary-400: var(--color-indigo-400);      /* #818cf8 */
-  --primary-500: var(--color-indigo-500);      /* #6366f1 */
-  --primary-600: var(--color-indigo-600);      /* #4f46e5 — light interactive 5.9:1 ✓ AA */
-  --primary-700: var(--color-indigo-700);      /* #4338ca — light hover 7.5:1 ✓ AA */
-  --primary-800: var(--color-indigo-800);      /* #3730a3 */
-  --primary-900: var(--color-indigo-900);      /* #312e81 */
-  --primary-950: var(--color-indigo-950);      /* #1e1b4b — deepest */
-  --primary:          var(--primary-600);      /* #4f46e5 — 5.9:1 on white ✓ AA */
-  --primary-hover:    var(--primary-700);      /* #4338ca — 7.5:1 on white ✓ AA */
-  --primary-dark:     var(--primary-800);      /* #3730a3 */
-  --gradient-start:   var(--primary-600);
-  --gradient-mid:     var(--color-pink-500);
-  --gradient-end:     var(--color-blue-600);
-  --primary-glow:     rgba(79, 70, 229, 0.20);  /* indigo-600 */
-
-  /* Card surfaces */
-  --card-from-bg:        rgba(255, 255, 255, 0.82);
-  --card-to-bg:          rgba(248, 250, 252, 0.78);
-  --card-border:         rgba(0, 0, 0, 0.08);
-  --card-border-hover:   rgba(79, 70, 229, 0.4);     /* indigo-600 */
-  --card-shadow-color:   rgba(79, 70, 229, 0.18);    /* indigo-600 */
-
-  /* Card hover shadow — theme-switched glow for interactive cards */
-  --card-hover-shadow-color: rgba(15, 23, 42, 0.06);
-
-  /* Sidebar edge shadow — panel edge glow */
-  --sidebar-edge-shadow-color: rgba(0, 0, 0, 0.08);
-
-  /* Ambient grid overlay — subtle grid lines on page backgrounds */
-  --grid-line-color:     rgba(0, 0, 0, 0.02);
-
-  /* Chart bar gradient — used in bar-chart data visualizations */
-  --chart-bar-gradient:  linear-gradient(to top, var(--color-yellow-500), rgba(234, 179, 8, 0.3));
-
-  /* Row hover background — used in activity list / table row hover states */
-  --row-hover-bg:        rgba(255, 255, 255, 0.5);
-
-  /* Stepper inactive dot background — for onboarding / wizard dot indicators */
-  --stepper-inactive-color: rgba(0, 0, 0, 0.1);
-
-  /* Accent text — for labels, icons, tag text */
-  --accent-text:           var(--primary-700);
-  --accent-text-2:         var(--color-indigo-500);
-
-  /* Section backgrounds — alternating page section fills */
-  --section-alt:           rgba(241, 245, 249, 1);   /* slate-100 — subtly cooler than bg */
-  --section-alt-2:         rgba(226, 232, 240, 0.6); /* slate-200/60 — deeper stripe for emphasis */
-
-  /* Overlay panels — dropdowns, menus */
-  --dropdown-bg:           rgba(17, 24, 39, 0.18);   /* very low alpha — backdrop-filter blur shows through */
-  --dropdown-border:       var(--color-gray-700);
-  --dropdown-text:         var(--color-gray-300);
-
-  /* Navigation */
-  --nav-bg:              rgba(255, 255, 255, 0.8);
-  --nav-border:          rgba(255, 255, 255, 0.5);
-
-  /* Scrollbar */
-  --scrollbar-thumb:       var(--primary-500);
-  --scrollbar-thumb-hover: var(--primary-600);
-
-  /* Button */
-  --btn-primary-bg:              var(--primary-600);   /* white text 6.3:1 ✓ AA */
-  --btn-primary-hover:           var(--primary-700);   /* 7.9:1 */
-  --btn-primary-gradient:        var(--btn-primary-bg);
-  --btn-primary-gradient-hover:  var(--btn-primary-hover);
-
-  /* State colors — all values pass WCAG AA (4.5:1) on white/near-white backgrounds */
-  --color-success:         #15803d;  /* green-700 — 7.8:1 on white */
-  --color-success-bg:      rgba(21, 128, 61, 0.12);
-  --color-success-border:  rgba(21, 128, 61, 0.25);
-  --color-warning:         #b45309;  /* amber-700 — 5.1:1 on white */
-  --color-warning-bg:      rgba(180, 83, 9, 0.12);
-  --color-warning-border:  rgba(180, 83, 9, 0.25);
-  --color-error:           #b91c1c;  /* red-700 — 5.8:1 on white */
-  --color-error-bg:        rgba(185, 28, 28, 0.12);
-  --color-error-border:    rgba(185, 28, 28, 0.25);
-  --color-info:            #0369a1;  /* sky-700 — 5.6:1 on white */
-  --color-info-bg:         rgba(3, 105, 161, 0.12);
-  --color-info-border:     rgba(3, 105, 161, 0.25);
-
-  /* State — soft variant (tinted bg + high-contrast text) */
-  --color-success-soft:    #166534;   /* green-800 — 11.5:1 on white ✓ AAA */
-  --color-success-soft-bg: #f0fdf4;   /* green-50 */
-  --color-warning-soft:    #92400e;   /* amber-800 — 7.5:1 on white ✓ AA  */
-  --color-warning-soft-bg: #fffbeb;   /* amber-50 */
-  --color-error-soft:      #991b1b;   /* red-800  — 9.0:1 on white ✓ AAA */
-  --color-error-soft-bg:   #fef2f2;   /* red-50   */
-  --color-info-soft:       #075985;   /* sky-800  — 9.5:1 on white ✓ AAA */
-  --color-info-soft-bg:    #f0f9ff;   /* sky-50   */
-
-  /* RGB channels for Tailwind opacity modifier support */
-  --color-success-rgb:     22 163 74;
-  --color-warning-rgb:     217 119 6;
-  --color-error-rgb:       220 38 38;
-  --color-info-rgb:        2 132 199;
-  --color-ember-rgb:       255 140 66;
-  --color-ember-dark-rgb:  217 104 32;
-  --color-ember-light-rgb: 255 176 122;
-
-  /* Muted / secondary text */
-  --muted-foreground:      var(--color-gray-600);  /* 7.6:1 on white — matches .theme-light */
-
-  /* Floating overlay badge (e.g. TranslationBadge) */
-  --badge-overlay-bg:      rgba(0, 0, 0, 0.6);
-  --badge-overlay-border:  rgba(0, 0, 0, 0.1);
-
-  /* Badge — glass (frosted, placed on top of images) */
-  --badge-glass-bg:         rgba(255, 255, 255, 0.15);
-  --badge-glass-border:     rgba(255, 255, 255, 0.20);
-  --badge-glass-text:       var(--text-on-dark);
-
-  /* Cosmic gradient surface — themed per palette; keep every stop dark
-     enough that --text-on-cosmic (white) holds ≥4.5:1 on top of it */
-  --gradient-cosmic:        linear-gradient(135deg, var(--color-indigo-800), var(--color-violet-700), var(--color-blue-700));
-
-  /* Badge — accent (indigo, e.g. case-study category) */
-  --badge-accent-bg:        rgba(79, 70, 229, 0.80);     /* indigo-600 */
-  --badge-accent-border:    rgba(99, 102, 241, 0.50);    /* indigo-500 */
-  --badge-accent-text:      var(--text-on-primary);
-
-  /* Button — overlay (dark frosted, on-image buttons) */
-  /* glass variant uses var(--primary)/30 opacity directly via Tailwind */
-  --btn-overlay-bg:         rgba(0, 0, 0, 0.45);
-  --btn-overlay-bg-hover:   rgba(0, 0, 0, 0.60);
-  --btn-overlay-border:     rgba(255, 255, 255, 0.15);
-  --btn-overlay-text:       var(--text-on-dark);
-
-  /* ── Text-colour semantic tokens ──────────────────────────────────────────
-     Use these instead of raw hex or opacity hacks for colouring text.
-     On-surface text:
-       --text-on-primary   text placed ON a primary-coloured fill (buttons, filled badges)
-       --text-on-dark      text placed ON a dark or gradient surface
-     Low-emphasis text:
-       --text-subtle       decorative / hint text — intentionally below WCAG AA for body text.
-                           Do NOT use for essential information; use --muted-foreground instead.
-     ─────────────────────────────────────────────────────────────────────── */
-  --text-on-primary:        var(--color-white);     /* text ON primary-bg buttons/badges */
-  --text-on-primary-rgb:    255 255 255;            /* Tailwind opacity-modifier channels  */
-  --text-on-dark:           var(--color-white);     /* text ON dark / gradient surfaces    */
-  --text-on-dark-rgb:       255 255 255;            /* Tailwind opacity-modifier channels  */
-  --text-on-cosmic:         var(--color-white);     /* theme-invariant cosmic foreground   */
-  --text-on-cosmic-rgb:     255 255 255;            /* white for Tailwind opacity          */
-  --text-subtle:        var(--color-gray-400);      /* decorative low-emphasis (light theme: 3.0:1 — decorative only) */
-}
-
+:root,
 .theme-light {
-  /* ── Daylight Paper (Alux Foundations 2.0) ─────────────────────────── */
-  --background:          #FAF9F6;
-  --foreground:          #0F172A;
-  --surface-canvas:      #FAF9F6;
-  --surface-1:           #FFFFFF;
-  --surface-2:           #F4F3EE;
-  --surface-floating:    rgba(255, 255, 255, 0.92);
-  --surface-glass:       rgba(255, 255, 255, 0.76);
-  --border-subtle:       rgba(15, 23, 42, 0.08);
-  --border-strong:       rgba(15, 23, 42, 0.16);
-  --specular-top:        rgba(255, 255, 255, 0.9);
-  /* ── Palette primary overrides → indigo family ──────────────────────── */
-  --palette-primary-10:  var(--color-indigo-950);      /* #1e1b4b */
-  --palette-primary-20:  var(--color-indigo-900);      /* #312e81 */
-  --palette-primary-30:  var(--color-indigo-800);      /* #3730a3 */
-  --palette-primary-40:  var(--color-indigo-700);      /* #4338ca — interactive */
-  --palette-primary-50:  var(--color-indigo-600);      /* #4f46e5 */
-  --palette-primary-60:  var(--color-indigo-500);      /* #6366f1 */
-  --palette-primary-70:  var(--color-indigo-400);      /* #818cf8 */
-  --palette-primary-80:  var(--color-indigo-300);      /* #a5b4fc */
-  --palette-primary-90:  var(--color-indigo-200);      /* #c7d2fe */
-  --palette-primary-100: #ffffff;
-  --primary-50:  var(--color-indigo-50);       /* #eef2ff — palest tint */
-  --primary-100: var(--color-indigo-100);      /* #e0e7ff */
-  --primary-200: var(--color-indigo-200);      /* #c7d2fe */
-  --primary-300: var(--color-indigo-300);      /* #a5b4fc */
-  --primary-400: var(--color-indigo-400);      /* #818cf8 */
-  --primary-500: var(--color-indigo-500);      /* #6366f1 */
-  --primary-600: var(--color-indigo-600);      /* #4f46e5 — interactive 5.9:1 ✓ AA */
-  --primary-700: var(--color-indigo-700);      /* #4338ca — hover     7.5:1 ✓ AA */
-  --primary-800: var(--color-indigo-800);      /* #3730a3 */
-  --primary-900: var(--color-indigo-900);      /* #312e81 */
-  --primary-950: var(--color-indigo-950);      /* #1e1b4b */
-  --primary:          var(--primary-600);
-  --primary-hover:    var(--primary-700);
-  --primary-dark:     var(--primary-800);
-  --gradient-start:   var(--primary-600);
-  --gradient-mid:     var(--color-pink-500);
-  --gradient-end:     var(--color-blue-600);
-  --primary-glow:     rgba(79, 70, 229, 0.20);  /* indigo-600 */
-  --card-from-bg:        rgba(255, 255, 255, 0.82);
-  --card-to-bg:          rgba(248, 250, 252, 0.78);
-  --card-border:         rgba(0, 0, 0, 0.08);
-  --card-border-hover:   rgba(79, 70, 229, 0.4);     /* indigo-600 */
-  --card-shadow-color:   rgba(79, 70, 229, 0.18);    /* indigo-600 */
-  --card-hover-shadow-color: rgba(15, 23, 42, 0.06);
-  --sidebar-edge-shadow-color: rgba(0, 0, 0, 0.08);
-  --grid-line-color:     rgba(0, 0, 0, 0.02);
-  --chart-bar-gradient:  linear-gradient(to top, var(--color-yellow-500), rgba(234, 179, 8, 0.3));
-  --row-hover-bg:        rgba(255, 255, 255, 0.5);
-  --stepper-inactive-color: rgba(0, 0, 0, 0.1);
-  /* Accent text */
-  --accent-text:           var(--primary-700);
-  --accent-text-2:         var(--color-indigo-600);
-  /* Section backgrounds */
-  --section-alt:           rgba(241, 245, 249, 1);   /* slate-100 */
-  --section-alt-2:         rgba(226, 232, 240, 0.6); /* slate-200/60 */
-  /* Overlay panels */
-  --dropdown-bg:           rgba(250, 250, 255, 0.18); /* very low alpha — backdrop-filter blur shows through */
-  --dropdown-border:       var(--color-gray-200);
-  --dropdown-text:         var(--color-gray-700);
-  --nav-bg:              rgba(255, 255, 255, 0.8);
-  --nav-border:          rgba(255, 255, 255, 0.5);
-  --scrollbar-thumb:       var(--primary-500);
-  --scrollbar-thumb-hover: var(--primary-600);
-  --btn-primary-bg:              var(--primary-600);   /* white text 6.3:1 ✓ AA */
-  --btn-primary-hover:           var(--primary-700);   /* 7.9:1 */
-  --btn-primary-gradient:        var(--btn-primary-bg);
-  --btn-primary-gradient-hover:  var(--btn-primary-hover);
-  --color-success:         #15803d;  /* green-700 — 7.8:1 on white */
-  --color-success-bg:      rgba(21, 128, 61, 0.10);
-  --color-success-border:  rgba(21, 128, 61, 0.20);
-  --color-warning:         #b45309;  /* amber-700 — 5.1:1 on white */
-  --color-warning-bg:      rgba(180, 83, 9, 0.10);
-  --color-warning-border:  rgba(180, 83, 9, 0.20);
-  --color-error:           var(--palette-error-40);  /* #B3261E — 5.8:1 on white ✓ AA */
-  --color-error-bg:        rgba(179, 38, 30, 0.10);
-  --color-error-border:    rgba(179, 38, 30, 0.20);
-  --color-info:            #0369a1;  /* sky-700 — 5.6:1 on white */
-  --color-info-bg:         rgba(3, 105, 161, 0.10);
-  --color-info-border:     rgba(3, 105, 161, 0.20);
+  --background:        #FCFCFB;   /* paper */
+  --foreground:        #101010;   /* ink: 18.5:1 on paper */
+  --muted-foreground:  #5A5A57;   /* quiet text: 6.7:1 on paper */
+  --fill:              #E7E7E3;   /* neutral fill: quiet bars, code, empty media */
 
-  /* Soft variant */
-  --color-success-soft:    #166534;   /* green-800 */
-  --color-success-soft-bg: #f0fdf4;   /* green-50  */
-  --color-warning-soft:    #92400e;   /* amber-800 */
-  --color-warning-soft-bg: #fffbeb;   /* amber-50  */
-  --color-error-soft:      #991b1b;   /* red-800   */
-  --color-error-soft-bg:   #fef2f2;   /* red-50    */
-  --color-info-soft:       #075985;   /* sky-800   */
-  --color-info-soft-bg:    #f0f9ff;   /* sky-50    */
+  --focus-ring:        var(--foreground);
 
-  --muted-foreground:      var(--color-gray-600);
-  --badge-overlay-bg:      rgba(0, 0, 0, 0.6);
-  --badge-overlay-border:  rgba(0, 0, 0, 0.1);
-  --badge-accent-bg:        rgba(79, 70, 229, 0.85);     /* indigo-600 */
-  --badge-accent-border:    rgba(99, 102, 241, 0.60);    /* indigo-500 */
-  --badge-accent-text:      var(--text-on-primary);
+  --color-error:         #B3261E;  /* 6.4:1 on paper */
 
-  /* RGB triplets for dynamic glow/shadow/particle effects — use with rgb(var(--x) / alpha) */
-  --glow-primary-rgb:      79 70 229;       /* indigo-600 #4f46e5 — matches --primary */
-  --glow-secondary-rgb:    99 102 241;     /* indigo-500 — hero orb/gradient accent */
-  --glow-tertiary-rgb:     129 140 248;    /* indigo-400 — hero CTA accent */
-
-  /* ── Mobile surface tokens (RGB triplets for Tailwind /alpha support) ── */
-  --mobile-surface-rgb:  249 250 251;  /* gray-50  #f9fafb — card/sheet bg */
-  --mobile-border-rgb:   229 231 235;  /* gray-200 #e5e7eb — border */
-  --mobile-header-rgb:   249 250 251;  /* gray-50  #f9fafb — header bg */
-  --mobile-nav-rgb:      243 244 246;  /* gray-100 #f3f4f6 — nav bg */
-  --mobile-accent-rgb:   79 70 229;    /* indigo-600 #4f46e5 — accent */
+  /* How the highlighter sits behind a line of text: how much of the line it
+     covers, where, and how it mixes. On dark paper it covers the letters
+     completely, because the ink on it would vanish outside it. */
+  --mark-cover:  74%;
+  --mark-offset: 60%;
+  --mark-blend:  multiply;
 }
 
 .theme-dark {
-  /* ── Obsidian Emerald (Alux Foundations 2.0) ───────────────────────── */
-  --background:          #090B0E;
-  --foreground:          #F1F5F9;
-  --surface-canvas:      #090B0E;
-  --surface-1:           #11151C;
-  --surface-2:           #171D26;
-  --surface-floating:    rgba(20, 25, 34, 0.94);
-  --surface-glass:       rgba(17, 21, 28, 0.78);
-  --border-subtle:       rgba(255, 255, 255, 0.07);
-  --border-strong:       rgba(52, 211, 153, 0.28);
-  --specular-top:        rgba(255, 255, 255, 0.08);
-  /* ── Palette primary overrides → emerald family ─────────────────────── */
-  --palette-primary-10:  var(--color-emerald-950);     /* #022c22 */
-  --palette-primary-20:  var(--color-emerald-900);     /* #064e3b */
-  --palette-primary-30:  var(--color-emerald-800);     /* #065f46 */
-  --palette-primary-40:  var(--color-emerald-700);     /* #047857 */
-  --palette-primary-50:  var(--color-emerald-600);     /* #059669 */
-  --palette-primary-60:  var(--color-emerald-500);     /* #10b981 */
-  --palette-primary-70:  var(--color-emerald-400);     /* #34d399 */
-  --palette-primary-80:  var(--color-emerald-300);     /* #6ee7b7 — on-primary */
-  --palette-primary-90:  var(--color-emerald-200);     /* #a7f3d0 */
-  --palette-primary-100: #ffffff;
-  --primary-50:  var(--color-emerald-50);      /* #ecfdf5 */
-  --primary-100: var(--color-emerald-100);     /* #d1fae5 */
-  --primary-200: var(--color-emerald-200);     /* #a7f3d0 */
-  --primary-300: var(--color-emerald-300);     /* #6ee7b7 */
-  --primary-400: var(--color-emerald-400);     /* #34d399 — dark interactive */
-  --primary-500: var(--color-emerald-500);     /* #10b981 */
-  --primary-600: var(--color-emerald-600);     /* #059669 */
-  --primary-700: var(--color-emerald-700);     /* #047857 */
-  --primary-800: var(--color-emerald-800);     /* #065f46 */
-  --primary-900: var(--color-emerald-900);     /* #064e3b */
-  --primary-950: var(--color-emerald-950);     /* #022c22 */
-  --primary:          var(--primary-400);      /* #34d399 — high contrast on dark bg */
-  --primary-hover:    var(--primary-300);      /* #6ee7b7 — lighter on hover */
-  --primary-dark:     var(--primary-600);      /* #059669 */
-  --gradient-start:   var(--primary-500);
-  --gradient-mid:     var(--color-emerald-300);
-  --gradient-end:     var(--color-emerald-400);
-  --primary-glow:     rgba(52, 211, 153, 0.28);  /* emerald-400 */
-  --card-from-bg:        rgba(31, 41, 55, 0.78);
-  --card-to-bg:          rgba(17, 24, 39, 0.75);
-  --card-border:         rgba(75, 85, 99, 0.5);
-  --card-border-hover:   rgba(52, 211, 153, 0.5);    /* emerald-400 */
-  --card-shadow-color:   rgba(52, 211, 153, 0.2);    /* emerald-400 */
-  --card-hover-shadow-color: rgba(0, 0, 0, 0.25);
-  --sidebar-edge-shadow-color: rgba(0, 0, 0, 0.08);
-  --grid-line-color:     rgba(255, 255, 255, 0.015);
-  --chart-bar-gradient:  linear-gradient(to top, var(--color-emerald-400), rgba(52, 211, 153, 0.15));
-  --row-hover-bg:        rgba(255, 255, 255, 0.05);
-  --stepper-inactive-color: rgba(255, 255, 255, 0.15);
-  /* Cosmic surface — emerald depths (white text: emerald-700 = 5.5:1 ✓ AA) */
-  --gradient-cosmic:     linear-gradient(135deg, var(--color-emerald-950), var(--color-emerald-700), var(--color-emerald-900));
-  /* Accent text */
-  --accent-text:           var(--primary-400);
-  --accent-text-2:         var(--color-emerald-300);
-  /* Section backgrounds — between background and card surface, same gray family */
-  --section-alt:           var(--color-gray-900);          /* gray-900 — one step above bg, matches card-to-bg base */
-  --section-alt-2:         var(--color-gray-800);          /* gray-800 — slightly elevated, matches card-from-bg base */
-  /* Overlay panels */
-  --dropdown-bg:           rgba(17, 24, 39, 0.18);       /* very low alpha — backdrop-filter blur shows through */
-  --dropdown-border:       var(--color-gray-700);
-  --dropdown-text:         var(--color-gray-300);
-  --nav-bg:              rgba(17, 24, 39, 0.8);
-  --nav-border:          rgba(255, 255, 255, 0.1);
-  --scrollbar-thumb:       var(--primary-600);
-  --scrollbar-thumb-hover: var(--primary-500);
-  --btn-primary-bg:              var(--primary-700);   /* white text 5.5:1 ✓ AA */
-  --btn-primary-hover:           color-mix(in srgb, var(--primary-700) 80%, var(--primary-500)); /* 4.6:1 */
-  --btn-primary-gradient:        var(--btn-primary-bg);
-  --btn-primary-gradient-hover:  var(--btn-primary-hover);
-  --color-success:         #4ade80;
-  --color-success-bg:      rgba(74, 222, 128, 0.15);
-  --color-success-border:  rgba(74, 222, 128, 0.30);
-  --color-warning:         #fbbf24;
-  --color-warning-bg:      rgba(251, 191, 36, 0.15);
-  --color-warning-border:  rgba(251, 191, 36, 0.30);
-  --color-error:           #f87171;
-  --color-error-bg:        rgba(248, 113, 113, 0.15);
-  --color-error-border:    rgba(248, 113, 113, 0.30);
-  --color-info:            #38bdf8;
-  --color-info-bg:         rgba(56, 189, 248, 0.15);
-  --color-info-border:     rgba(56, 189, 248, 0.30);
+  --background:        #101010;
+  --foreground:        #F4F4F0;   /* 17.2:1 */
+  --muted-foreground:  #ABABA5;   /* 8.2:1 */
+  --fill:              #2A2A28;
 
-  /* Soft variant */
-  --color-success-soft:    #86efac;                       /* green-300 — on dark bg */
-  --color-success-soft-bg: rgba(74, 222, 128, 0.10);
-  --color-warning-soft:    #fde68a;                       /* amber-200 — on dark bg */
-  --color-warning-soft-bg: rgba(251, 191, 36, 0.10);
-  --color-error-soft:      #fca5a5;                       /* red-300   — on dark bg */
-  --color-error-soft-bg:   rgba(248, 113, 113, 0.10);
-  --color-info-soft:       #7dd3fc;                       /* sky-300   — on dark bg */
-  --color-info-soft-bg:    rgba(56, 189, 248, 0.10);
+  --focus-ring:        var(--mark);
 
-  --muted-foreground:      var(--color-gray-400);
-  --text-subtle:           var(--color-gray-400);      /* gray-400 on #0a0a0a = 5.8:1 ✓ AA */
-  --badge-overlay-bg:      rgba(255, 255, 255, 0.2);
-  --badge-overlay-border:  rgba(255, 255, 255, 0.1);
-  --badge-accent-bg:        rgba(52, 211, 153, 0.80);    /* emerald-400 */
-  --badge-accent-border:    rgba(110, 231, 183, 0.50);   /* emerald-300 */
-  --badge-accent-text:      var(--text-on-primary);
+  --color-error:         #FF9C92;  /* 9.4:1 */
 
-  /* RGB triplets for dynamic glow/shadow/particle effects */
-  --glow-primary-rgb:      52 211 153;    /* emerald-400 #34d399 — matches --primary */
-  --glow-secondary-rgb:    16 185 129;    /* emerald-500 — hero orb/gradient accent */
-  --glow-tertiary-rgb:     110 231 183;   /* emerald-300 — CTA accent */
-
-  /* ── Mobile surface tokens (RGB triplets for Tailwind /alpha support) ── */
-  --mobile-surface-rgb:  26 26 36;     /* dark-3 #1a1a24 — card/sheet bg */
-  --mobile-border-rgb:   75 85 99;     /* gray-600 #4b5563 — border */
-  --mobile-header-rgb:   18 18 26;     /* dark-2 #12121a — header bg */
-  --mobile-nav-rgb:      18 18 26;     /* dark-2 #12121a — nav bg */
-  --mobile-accent-rgb:   52 211 153;   /* emerald-400 #34d399 — accent */
+  --mark-cover:  79%;
+  --mark-offset: 84%;
+  --mark-blend:  normal;
 }
 
+:root,
+.theme-light,
+.theme-dark {
+  /* The highlighter. Text on it is always ink, in both themes; no word is
+     ever set in yellow (it fails on paper). */
+  --mark:      #FFE83D;
+  --mark-ink:  #101010;           /* 15.3:1 on the highlighter */
+
+  /* "Primary" is ink. Its tints are the neutral fill, never a colour. */
+  --primary-300: var(--foreground);
+  --primary-400: var(--foreground);
+  --primary-500: var(--foreground);
+  --primary-600: var(--foreground);
+  --primary-700: var(--foreground);
+  --primary:        var(--foreground);
+  --primary-glow:   transparent;
+  --accent-text:    var(--foreground);
+  --accent-text-2:  var(--foreground);
+  --text-subtle:    var(--muted-foreground);
+
+  /* One surface: the paper. Things are separated by rules, not by boxes. */
+  --surface-canvas:   var(--background);
+  --surface-1:        var(--background);
+  --surface-2:        var(--background);
+  --surface-floating: var(--background);
+  --border-subtle:    var(--foreground);
+  --border-strong:    var(--foreground);
+  --specular-top:     transparent;
+
+  --card-from-bg:       var(--background);
+  --card-to-bg:         var(--background);
+  --card-border:        var(--foreground);
+  --card-border-hover:  var(--foreground);
+  --scrollbar-thumb:       var(--foreground);
+  --scrollbar-thumb-hover: var(--muted-foreground);
+
+  /* No gradients: every stop is ink. */
+  --gradient-start:  var(--foreground);
+  --gradient-mid:    var(--foreground);
+  --gradient-end:    var(--foreground);
+
+  /* Buttons: solid ink; under the pointer, highlighted. */
+  --text-on-primary:             var(--background);
+  --btn-primary-bg:              var(--foreground);
+  --btn-primary-hover:           var(--foreground);
+  --btn-primary-gradient:        var(--foreground);
+  --btn-primary-gradient-hover:  var(--mark);
+  --btn-primary-hover-text:      var(--mark-ink);
+  --btn-overlay-bg:              var(--background);
+  --btn-overlay-border:          var(--background);
+  --btn-overlay-text:            var(--foreground);
+
+  /* Status is said in words. Only an error keeps a colour. */
+  --color-success:         var(--foreground);
+  --color-success-bg:      transparent;
+  --color-success-border:  var(--foreground);
+  --color-warning:         var(--foreground);
+  --color-warning-bg:      transparent;
+  --color-warning-border:  var(--foreground);
+  --color-info:            var(--foreground);
+  --color-info-bg:         transparent;
+  --color-info-border:     var(--foreground);
+  --color-error-bg:        transparent;
+  --color-error-border:    var(--color-error);
+
+  /* Labels that sit on a picture: a patch of paper. */
+  --badge-overlay-bg:      var(--background);
+  --badge-overlay-border:  var(--background);
+  --badge-overlay-text:    var(--foreground);
+  --badge-accent-bg:       var(--mark);
+  --badge-accent-border:   var(--mark);
+  --badge-accent-text:     var(--mark-ink);
+
+  /* Text on photographs and on a page's own dark ground. */
+  --text-on-dark:        var(--color-white);
+}
+
+/* The side the highlighter's stroke starts from. */
+:root {
+  --mark-x: 0%;
+}
+[dir='rtl'] {
+  --mark-x: 100%;
+}
+
+/* Nebula (`.theme-colorful`). Radii, shadows and type come from
+   worlds/base.css, like every world but the default one. */
 .theme-colorful {
   /* ── Cosmic Aurora (Alux Foundations 2.0) ──────────────────────────
      Primary: vibrant violet (#a78bfa)
@@ -714,35 +217,16 @@
   --surface-1:           #100E24;
   --surface-2:           #171432;
   --surface-floating:    rgba(19, 16, 42, 0.94);
-  --surface-glass:       rgba(16, 14, 36, 0.78);
   --border-subtle:       rgba(167, 139, 250, 0.14);
   --border-strong:       rgba(196, 181, 253, 0.34);
   --specular-top:        rgba(196, 181, 253, 0.14);
   /* ── Palette primary overrides → violet/aurora family ──────────────── */
-  --palette-primary-10:  var(--color-violet-950);      /* #2e1065 */
-  --palette-primary-20:  var(--color-violet-900);      /* #4c1d95 */
-  --palette-primary-30:  var(--color-violet-800);      /* #5b21b6 */
-  --palette-primary-40:  var(--color-violet-700);      /* #6d28d9 */
-  --palette-primary-50:  var(--color-violet-600);      /* #7c3aed */
-  --palette-primary-60:  var(--color-violet-500);      /* #8b5cf6 */
-  --palette-primary-70:  var(--color-violet-400);      /* #a78bfa */
-  --palette-primary-80:  var(--color-violet-300);      /* #c4b5fd — on-primary */
-  --palette-primary-90:  var(--color-violet-200);      /* #ddd6fe */
-  --palette-primary-100: #ffffff;
-  --primary-50:  var(--color-violet-50);       /* #f5f3ff */
-  --primary-100: var(--color-violet-100);      /* #ede9fe */
-  --primary-200: var(--color-violet-200);      /* #ddd6fe */
   --primary-300: var(--color-violet-300);      /* #c4b5fd */
   --primary-400: var(--color-violet-400);      /* #a78bfa — interactive 7.6:1 on midnight ✓ AAA */
   --primary-500: var(--color-violet-500);      /* #8b5cf6 */
   --primary-600: var(--color-violet-600);      /* #7c3aed */
   --primary-700: var(--color-violet-700);      /* #6d28d9 */
-  --primary-800: var(--color-violet-800);      /* #5b21b6 */
-  --primary-900: var(--color-violet-900);      /* #4c1d95 */
-  --primary-950: var(--color-violet-950);      /* #2e1065 */
   --primary:          var(--primary-400);      /* #a78bfa — 7.6:1 on midnight ✓ AAA */
-  --primary-hover:    var(--primary-300);      /* #c4b5fd — lighter on hover */
-  --primary-dark:     var(--primary-600);      /* #7c3aed */
   --gradient-start:   var(--primary-700);              /* #6d28d9 — deep violet */
   --gradient-mid:        var(--color-pink-500);              /* #ec4899 — rich rose */
   --gradient-end:        var(--color-blue-600);              /* #2563eb — sapphire blue */
@@ -753,30 +237,9 @@
   --card-to-bg:          rgba(8, 8, 28, 0.85);               /* near-background */
   --card-border:         rgba(167, 139, 250, 0.18);
   --card-border-hover:   rgba(244, 114, 182, 0.50);          /* pink hover glow */
-  --card-shadow-color:   rgba(167, 139, 250, 0.22);
-  --card-hover-shadow-color: rgba(167, 139, 250, 0.12);
-  --sidebar-edge-shadow-color: rgba(167, 139, 250, 0.06);
-  --grid-line-color:     rgba(96, 165, 250, 0.03);           /* blue tint */
-  --chart-bar-gradient:  linear-gradient(to top, var(--color-purple-400), rgba(167, 139, 250, 0.25));
-  --row-hover-bg:        rgba(167, 139, 250, 0.08);
-  --stepper-inactive-color: rgba(196, 181, 253, 0.20);
-  /* Cosmic surface — aurora sweep (white text: pink-600 = 4.6:1 ✓ AA) */
-  --gradient-cosmic:     linear-gradient(135deg, var(--color-violet-800), var(--color-pink-600), var(--color-blue-700));
   /* Accent text */
   --accent-text:           var(--primary-300);               /* #c4b5fd — 9.6:1 ✓ AAA */
   --accent-text-2:         var(--color-pink-400);            /* #f472b6 — 6.6:1 ✓ AA */
-  /* Section backgrounds */
-  --section-alt:           rgba(14, 12, 36, 1);              /* #0E0C24 — slate-violet elevation */
-  --section-alt-2:         rgba(20, 17, 48, 0.8);            /* deeper violet stripe */
-  /* Overlay panels */
-  --dropdown-bg:           rgba(9, 9, 28, 0.18);         /* very low alpha — backdrop-filter blur shows through */
-  --dropdown-border:       rgba(167, 139, 250, 0.40);
-  --dropdown-text:         var(--color-gray-200);            /* #e5e7eb — 14.2:1 ✓ AAA */
-
-  /* Navigation */
-  --nav-bg:              rgba(9, 9, 28, 0.92);
-  --nav-border:          rgba(167, 139, 250, 0.20);
-
   /* Scrollbar */
   --scrollbar-thumb:       var(--primary-500);
   --scrollbar-thumb-hover: var(--primary-600);
@@ -802,16 +265,6 @@
   --color-info-bg:         rgba(56, 189, 248, 0.14);
   --color-info-border:     rgba(56, 189, 248, 0.28);
 
-  /* Soft variant */
-  --color-success-soft:    #86efac;                       /* green-300 */
-  --color-success-soft-bg: rgba(74, 222, 128, 0.12);
-  --color-warning-soft:    #fde68a;                       /* amber-200 */
-  --color-warning-soft-bg: rgba(251, 191, 36, 0.12);
-  --color-error-soft:      #fca5a5;                       /* red-300   */
-  --color-error-soft-bg:   rgba(248, 113, 113, 0.12);
-  --color-info-soft:       #7dd3fc;                       /* sky-300   */
-  --color-info-soft-bg:    rgba(56, 189, 248, 0.12);
-
   --muted-foreground:      #9B97C0;                          /* blue-purple muted — 6.3:1 on bg ✓ AA */
   --text-subtle:           #6A668F;                         /* muted aurora lavender — 3.8:1 on midnight bg — decorative only */
   --badge-overlay-bg:      rgba(9, 9, 28, 0.92);
@@ -819,208 +272,191 @@
   --badge-accent-bg:        rgba(167, 139, 250, 0.18);
   --badge-accent-border:    rgba(196, 181, 253, 0.40);
   --badge-accent-text:      var(--text-on-primary);
-
-  /* RGB triplets for dynamic glow/shadow/particle effects */
-  --glow-primary-rgb:      167 139 250;   /* violet-400 #a78bfa — matches --primary */
-  --glow-secondary-rgb:    236 72 153;    /* pink-500 — matches --gradient-mid */
-  --glow-tertiary-rgb:     37 99 235;     /* blue-600 — matches --gradient-end */
-
-  /* ── Mobile surface tokens (RGB triplets for Tailwind /alpha support) ── */
-  --mobile-surface-rgb:  14 12 36;     /* #0E0C24 — slate-violet card bg */
-  --mobile-border-rgb:   167 139 250;  /* violet-400 #a78bfa — border */
-  --mobile-header-rgb:   9 9 28;       /* bg #09091C — header bg */
-  --mobile-nav-rgb:      9 9 28;       /* bg #09091C — nav bg */
-  --mobile-accent-rgb:   167 139 250;  /* violet-400 #a78bfa — accent */
 }
 
 /* -------------------------------------------------------
    3. TYPOGRAPHY
-   See REDESIGN_STRATEGY.md §3. Three rules hold everywhere:
+   Three rules hold everywhere:
      - a size never travels without its line height, tracking and weight
        (use the type-* utilities in typography.css, or <Text>/<Heading>);
-     - 12px is the smallest text on the site;
-     - Arabic has its own values (bottom of this block), not a translation
-       of the Latin ones.
+     - 14px is the smallest text on the site;
+     - Arabic and Persian have their own values (bottom of this block).
    ------------------------------------------------------- */
-:root {
+:root,
+[data-world='original'] {
   /* ── Families, by role ─────────────────────────────────────────────────
      The names match what next/font registers in src/app/layout.tsx; the
-     "Fallback" faces are next/font's metric-adjusted system fallbacks. */
-  --font-display:  'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', system-ui, -apple-system, sans-serif;
-  --font-text:     'Inter', 'Inter Fallback', system-ui, -apple-system, sans-serif;
-  --font-mono:     'JetBrains Mono', 'JetBrains Mono Fallback', ui-monospace, SFMono-Regular, monospace;
-  --font-arabic:   'IBM Plex Sans Arabic', 'Inter', 'Inter Fallback', system-ui, sans-serif;
-  /* Long-form prose. An alias today, so a reading face can be trialled later
-     by changing this one line. */
-  --font-reading:  var(--font-text);
+     "Fallback" face is next/font's metric-adjusted system fallback. The
+     Arabic face follows, so an Arabic word in a Latin page is set in it. */
+  --font-text:     'IBM Plex Sans', 'IBM Plex Sans Fallback', 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif;
+  --font-display:  var(--font-text);
+  --font-arabic:   'IBM Plex Sans Arabic', 'IBM Plex Sans', system-ui, sans-serif;
+  --font-mono:     'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
 
   /* Role to family, switched as a set for Arabic below. */
   --font-heading:  var(--font-display);
   --font-body:     var(--font-text);
-  --font-kicker:   var(--font-mono);
+  --font-reading:  var(--font-text);
+  --font-kicker:   var(--font-text);
   --font-sans:     var(--font-text);
 
-  /* Deprecated names from before the typeface change. They no longer describe
-     the fonts they point at; remove once nothing references them. */
-  --font-poppins:  var(--font-display);
-  --font-roboto:   var(--font-text);
-  --font-tajawal:  var(--font-arabic);
+  /* ── A. Editorial scale ────────────────────────────────────────────────
+     Fluid between 390px and 1440px. rem + vw (not bare vw) so the text
+     still responds to browser zoom. Two weights only: 400 and 600. */
 
-  /* ── A. Editorial scale: Home, blog, case-study prose, hub ─────────────
-     Fluid between 375px and 1440px. rem + vw (not bare vw) so the text
-     still responds to browser zoom. */
-  --type-display-size:   clamp(2.5rem, 1.796rem + 3.005vw, 4.5rem);    /* 40 to 72 */
-  --type-display-line:   1.04;
-  --type-display-track:  -0.035em;
-  --type-display-weight: 700;
+  /* The title of a page. One that fills the page (utils/title-size.ts) goes on up to the maximum. */
+  --type-title-size:     clamp(4rem, -0.175rem + 12vw, 10.625rem);  /* 64 to 170 */
+  --type-title-max:      16.5rem;  /* 264 */
+  --type-title-line:     0.94;
+  --type-title-track:    -0.05em;
+  --type-title-weight:   600;
 
-  --type-h1-size:        clamp(2rem, 1.648rem + 1.502vw, 3rem);        /* 32 to 48 */
-  --type-h1-line:        1.1;
-  --type-h1-track:       -0.03em;
-  --type-h1-weight:      700;
+  /* A sentence as large as a title, with marked phrases. */
+  --type-statement-size:   clamp(2.375rem, 1.214rem + 4.762vw, 5.5rem); /* 38 to 88 */
+  --type-statement-line:   1.06;
+  --type-statement-track:  -0.04em;
+  --type-statement-weight: 400;
 
-  --type-h2-size:        clamp(1.5rem, 1.324rem + 0.751vw, 2rem);      /* 24 to 32 */
-  --type-h2-line:        1.18;
-  --type-h2-track:       -0.02em;
+  /* The title of any other page. */
+  --type-display-size:   clamp(3.25rem, 0.96rem + 6.857vw, 7.125rem);  /* 52 to 114 */
+  --type-display-line:   1;
+  --type-display-track:  -0.045em;
+  --type-display-weight: 600;
+
+  /* A chapter. */
+  --type-h1-size:        clamp(2.25rem, 1.183rem + 4.38vw, 5.125rem);   /* 36 to 82 */
+  --type-h1-line:        1.02;
+  --type-h1-track:       -0.045em;
+  --type-h1-weight:      600;
+
+  /* A section, and the title of a row. */
+  --type-h2-size:        clamp(1.875rem, 1.364rem + 2.095vw, 3.25rem);  /* 30 to 52 */
+  --type-h2-line:        1.06;
+  --type-h2-track:       -0.035em;
   --type-h2-weight:      600;
 
-  --type-h3-size:        clamp(1.25rem, 1.162rem + 0.376vw, 1.5rem);   /* 20 to 24 */
-  --type-h3-line:        1.25;
-  --type-h3-track:       -0.015em;
+  --type-h3-size:        clamp(1.375rem, 1.236rem + 0.571vw, 1.75rem);  /* 22 to 28 */
+  --type-h3-line:        1.16;
+  --type-h3-track:       -0.025em;
   --type-h3-weight:      600;
 
-  --type-h4-size:        1.125rem;                                     /* 18 */
-  --type-h4-line:        1.35;
-  --type-h4-track:       -0.01em;
+  --type-h4-size:        1.25rem;                                       /* 20 */
+  --type-h4-line:        1.25;
+  --type-h4-track:       -0.015em;
   --type-h4-weight:      600;
 
-  --type-lead-size:      clamp(1.125rem, 1.081rem + 0.188vw, 1.25rem); /* 18 to 20 */
-  --type-lead-line:      1.5;
-  --type-lead-track:     0em;
+  --type-lead-size:      clamp(1.25rem, 1.111rem + 0.571vw, 1.625rem);  /* 20 to 26 */
+  --type-lead-line:      1.35;
+  --type-lead-track:     -0.018em;
   --type-lead-weight:    400;
 
-  --type-reading-size:   clamp(1.0625rem, 1.019rem + 0.188vw, 1.1875rem); /* 17 to 19 */
-  --type-reading-line:   1.7;
+  --type-reading-size:   clamp(1.125rem, 1.079rem + 0.19vw, 1.25rem);   /* 18 to 20 */
+  --type-reading-line:   1.6;
   --type-reading-track:  0em;
   --type-reading-weight: 400;
 
-  --type-body-size:      1rem;                                         /* 16 */
-  --type-body-line:      1.6;
+  --type-body-size:      1.125rem;                                      /* 18 */
+  --type-body-line:      1.5;
   --type-body-track:     0em;
   --type-body-weight:    400;
 
-  --type-body-sm-size:   0.875rem;                                     /* 14 */
-  --type-body-sm-line:   1.5;
+  --type-body-sm-size:   1.0625rem;                                     /* 17, quiet facts */
+  --type-body-sm-line:   1.4;
   --type-body-sm-track:  0em;
   --type-body-sm-weight: 400;
 
-  --type-caption-size:   0.8125rem;                                    /* 13 */
-  --type-caption-line:   1.45;
-  --type-caption-track:  0.005em;
+  --type-caption-size:   1rem;                                          /* 16 */
+  --type-caption-line:   1.4;
+  --type-caption-track:  0em;
   --type-caption-weight: 400;
 
-  --type-micro-size:     0.75rem;                                      /* 12, the floor */
+  --type-micro-size:     0.9375rem;                                     /* 15 */
   --type-micro-line:     1.35;
-  --type-micro-track:    0.01em;
-  --type-micro-weight:   500;
+  --type-micro-track:    0em;
+  --type-micro-weight:   400;
 
-  --type-kicker-size:    0.75rem;                                      /* 12 */
-  --type-kicker-line:    1.3;
-  --type-kicker-track:   0.12em;
-  --type-kicker-weight:  500;
-  --type-kicker-case:    uppercase;
+  /* A label beside a heading: plain words, never capitals. */
+  --type-kicker-size:    1.0625rem;                                     /* 17 */
+  --type-kicker-line:    1.35;
+  --type-kicker-track:   0em;
+  --type-kicker-weight:  400;
+  --type-kicker-case:    none;
 
-  --type-metric-size:    clamp(1.75rem, 1.486rem + 1.127vw, 2.5rem);   /* 28 to 40 */
+  --type-metric-size:    clamp(2.25rem, 1.69rem + 2.286vw, 3.75rem);    /* 36 to 60 */
   --type-metric-line:    1;
-  --type-metric-track:   -0.02em;
+  --type-metric-track:   -0.04em;
   --type-metric-weight:  600;
 
-  /* ── B. Interface scale: portal, workbenches, studio chrome ────────────
+  /* ── B. Interface scale: tools, forms, workbenches ─────────────────────
      Fixed. Product UI does not reflow its type with the viewport. */
-  --type-ui-title-size:     1.25rem;    /* 20 / 28 */
-  --type-ui-title-line:     1.4;
-  --type-ui-title-track:    -0.01em;
+  --type-ui-title-size:     1.5rem;     /* 24 */
+  --type-ui-title-line:     1.2;
+  --type-ui-title-track:    -0.02em;
   --type-ui-title-weight:   600;
 
-  --type-ui-heading-size:   1rem;       /* 16 / 24 */
-  --type-ui-heading-line:   1.5;
-  --type-ui-heading-track:  -0.005em;
+  --type-ui-heading-size:   1.1875rem;  /* 19 */
+  --type-ui-heading-line:   1.3;
+  --type-ui-heading-track:  -0.01em;
   --type-ui-heading-weight: 600;
 
-  --type-ui-body-size:      0.875rem;   /* 14 / 20 */
-  --type-ui-body-line:      1.43;
+  --type-ui-body-size:      1.0625rem;  /* 17 */
+  --type-ui-body-line:      1.4;
   --type-ui-body-track:     0em;
   --type-ui-body-weight:    400;
 
-  --type-ui-label-size:     0.8125rem;  /* 13 / 18 */
-  --type-ui-label-line:     1.385;
+  --type-ui-label-size:     1.0625rem;  /* 17 */
+  --type-ui-label-line:     1.35;
   --type-ui-label-track:    0em;
-  --type-ui-label-weight:   500;
+  --type-ui-label-weight:   400;
 
-  --type-ui-meta-size:      0.75rem;    /* 12 / 16 */
-  --type-ui-meta-line:      1.334;
-  --type-ui-meta-track:     0.005em;
+  --type-ui-meta-size:      0.9375rem;  /* 15 */
+  --type-ui-meta-line:      1.4;
+  --type-ui-meta-track:     0em;
   --type-ui-meta-weight:    400;
 
-  --type-ui-data-size:      0.8125rem;  /* 13 / 18, mono, tabular */
-  --type-ui-data-line:      1.385;
+  --type-ui-data-size:      0.9375rem;  /* 15, mono, tabular */
+  --type-ui-data-line:      1.4;
   --type-ui-data-track:     0em;
-  --type-ui-data-weight:    500;
+  --type-ui-data-weight:    400;
 
-  --type-ui-metric-size:    1.75rem;    /* 28 / 32, tabular */
-  --type-ui-metric-line:    1.143;
-  --type-ui-metric-track:   -0.02em;
+  --type-ui-metric-size:    2.25rem;    /* 36, tabular */
+  --type-ui-metric-line:    1.05;
+  --type-ui-metric-track:   -0.035em;
   --type-ui-metric-weight:  600;
 
-  /* ── Measure (line length) ───────────────────────────────────────────── */
-  /* `ch` is the width of "0", which in Inter is about 1.3 average letters, so
-     these are set by measured characters per line, not by the number in `ch`:
-     reading 60–72, lead 45–60, card 35–50 (strategy §3.5). */
-  --measure-reading: 52ch;
-  --measure-lead:    42ch;
-  --measure-card:    34ch;
-
-  /* ── Legacy scale ──────────────────────────────────────────────────────
-     Still referenced by older components. New code uses the roles above. */
-  --font-size-xs:   0.75rem;   /* 12px */
-  --font-size-sm:   0.875rem;  /* 14px */
-  --font-size-base: 1rem;      /* 16px */
-  --font-size-lg:   1.125rem;  /* 18px */
-  --font-size-xl:   1.25rem;   /* 20px */
-  --font-size-2xl:  1.5rem;    /* 24px */
-  --font-size-3xl:  1.875rem;  /* 30px */
-  --font-size-4xl:  2.25rem;   /* 36px */
-  --font-size-5xl:  3rem;      /* 48px */
-
-  --leading-tight:  1.25;
-  --leading-snug:   1.375;
-  --leading-normal: 1.5;
-  --leading-relaxed:1.625;
-
-  --font-normal:    400;
-  --font-medium:    500;
-  --font-semibold:  600;
-  --font-bold:      700;
-
-  --ls-tight:    -0.025em;
-  --ls-normal:    0em;
-  --ls-wide:      0.04em;
-  --ls-wider:     0.08em;
-
-  --text-hero:  var(--type-display-size);
-  --text-h1:    var(--type-h1-size);
-  --text-h2:    var(--type-h2-size);
-  --text-h3:    var(--type-h3-size);
-  --text-h4:    var(--type-h4-size);
+  /* Tailwind's own names, where a class sets type without a role: the floor
+     is 14px and nothing is tracked. */
+  --text-xs: 0.875rem;
+  --tracking-wider: 0em;
+  --font-weight-medium: 400;
+  --font-weight-bold: 600;
+  --font-weight-black: 600;
 }
 
-/* ── Arabic ──────────────────────────────────────────────────────────────
+/* ── Measure (line length) ─────────────────────────────────────────────
+   `ch` is the width of "0", which in Plex Sans is about 1.2 average letters:
+   reading 60 to 70 characters, lead 45 to 55, card 35 to 45. */
+:root {
+  --measure-reading: 54ch;
+  --measure-lead:    44ch;
+  --measure-card:    34ch;
+
+  /* Fixed steps for the few places that set a value directly. */
+  --leading-relaxed: 1.6;
+
+  --font-normal:    400;
+  --font-medium:    400;
+  --font-semibold:  600;
+  --font-bold:      600;
+}
+
+/* ── Arabic and Persian ──────────────────────────────────────────────────
    - No tracking, ever: letter-spacing pulls joined letterforms apart.
-   - No uppercase: the script has no case, so the kicker changes face instead.
-   - Looser leading for the taller ascenders, descenders and diacritics.
-   - Small sizes step up about 6%: Plex Arabic reads smaller than Inter at
-     the same pixel size.
-   - IBM Plex Sans Arabic stops at 700.
+   - No uppercase: the script has no case.
+   - Looser leading for the taller ascenders, descenders and diacritics:
+     at least 1.35 on large type.
+   - The two largest sizes step down: the script is wider and taller at the
+     same size.
    The second selector gives an Arabic passage inside an English or Finnish
    page (a quotation, the specimen page) the same values. */
 :root:is(:lang(ar), :lang(fa)),
@@ -1032,38 +468,39 @@
   --font-kicker:   var(--font-arabic);
   --font-sans:     var(--font-arabic);
 
-  --type-display-track: 0em;  --type-display-line: 1.2;
-  --type-h1-track:      0em;  --type-h1-line:      1.25;
-  --type-h2-track:      0em;  --type-h2-line:      1.3;
-  --type-h3-track:      0em;  --type-h3-line:      1.4;
-  --type-h4-track:      0em;  --type-h4-line:      1.5;
-  --type-lead-line:     1.7;
-  --type-reading-line:  1.85;
-  --type-body-size:     1.0625rem;  --type-body-line:    1.75;
-  --type-body-sm-size:  0.9375rem;  --type-body-sm-line: 1.7;
-  --type-caption-size:  0.875rem;   --type-caption-line: 1.6;  --type-caption-track: 0em;
-  --type-micro-size:    0.8125rem;  --type-micro-line:   1.5;  --type-micro-track:   0em;
-  --type-kicker-size:   0.8125rem;  --type-kicker-line:  1.5;  --type-kicker-track:  0em;
-  --type-kicker-case:   none;
-  --type-metric-track:  0em;
+  --type-title-size:      clamp(3.5rem, 0.225rem + 9.333vw, 8.625rem);  /* 56 to 138 */
+  --type-title-track:     0em;  --type-title-line:     1.35;
+  --type-statement-size:  clamp(2.125rem, 1.196rem + 3.81vw, 4.625rem); /* 34 to 74 */
+  --type-statement-track: 0em;  --type-statement-line: 1.4;
+  --type-display-track:   0em;  --type-display-line:   1.35;
+  --type-h1-track:        0em;  --type-h1-line:        1.35;
+  --type-h2-track:        0em;  --type-h2-line:        1.35;
+  --type-h3-track:        0em;  --type-h3-line:        1.45;
+  --type-h4-track:        0em;  --type-h4-line:        1.5;
+  --type-lead-track:      0em;  --type-lead-line:      1.65;
+  --type-reading-line:    1.85;
+  --type-body-line:       1.75;
+  --type-body-sm-line:    1.7;
+  --type-caption-line:    1.6;
+  --type-micro-track:     0em;  --type-micro-line:     1.5;
+  --type-kicker-track:    0em;  --type-kicker-line:    1.5;
+  --type-kicker-case:     none;
+  --type-metric-track:    0em;
 
   --type-ui-title-track:   0em;  --type-ui-title-line:   1.5;
   --type-ui-heading-track: 0em;  --type-ui-heading-line: 1.6;
-  --type-ui-body-size:     0.9375rem;  --type-ui-body-line:  1.6;
-  --type-ui-label-size:    0.875rem;   --type-ui-label-line: 1.5;
-  --type-ui-meta-size:     0.8125rem;  --type-ui-meta-line:  1.5;  --type-ui-meta-track: 0em;
+  --type-ui-body-line:     1.6;
+  --type-ui-label-line:    1.5;
+  --type-ui-meta-line:     1.5;  --type-ui-meta-track: 0em;
   --type-ui-metric-track:  0em;
 
   --measure-reading: 50ch;
-
-  --ls-tight: 0em;  --ls-wide: 0em;  --ls-wider: 0em;
 }
 
 /* -------------------------------------------------------
    4. SPACING SCALE
    ------------------------------------------------------- */
 :root {
-  --space-0:  0;
   --space-1:  0.25rem;   /* 4px */
   --space-2:  0.5rem;    /* 8px */
   --space-3:  0.75rem;   /* 12px */
@@ -1076,31 +513,83 @@
   --space-16: 4rem;      /* 64px */
   --space-20: 5rem;      /* 80px */
   --space-24: 6rem;      /* 96px */
+
+  /* The page's side margin. Rules and pictures run edge to edge; text keeps
+     this distance from the edge (utility: px-page). */
+  --page-gutter: clamp(1.25rem, 0.858rem + 1.6vw, 2.5rem);  /* 20 to 40 */
+  /* The space between two sections of a page. */
+  --section-gap: clamp(4rem, 2.6rem + 5.8vw, 6.5rem);       /* 64 to 104 */
+  /* The bar at the top of the page. It stays there and takes its own space,
+     so a page needs no padding for it; anything sticky goes below it. */
+  --header-height: 3.5rem;                                  /* 56 */
+}
+@media (min-width: 1024px) {
+  :root {
+    --header-height: 4rem;                                  /* 64 */
+  }
+}
+html {
+  scroll-padding-block-start: var(--header-height);
 }
 
 /* -------------------------------------------------------
-   5. RADIUS
+   5. SHAPE — rules, radius
+   -------------------------------------------------------
+   Things are separated by ink lines: thin between rows, thick at the
+   start of a group. Nothing has a rounded corner, a shadow or a glass
+   effect; the names stay because the other worlds give them values
+   (worlds/base.css and each world's own file).
    ------------------------------------------------------- */
-:root {
-  --radius-sm:   0.375rem;  /* 6px  */
-  --radius-md:   0.5rem;    /* 8px  */
-  --radius-lg:   0.75rem;   /* 12px */
-  --radius-xl:   1rem;      /* 16px — "theme" */
-  --radius-2xl:  1.25rem;   /* 20px — form controls, inputs */
-  --radius-3xl:  2rem;      /* 32px — cards (unified across all themes) */
-  --radius-full: 9999px;
+:root,
+[data-world='original'] {
+  --rule-width:         1px;
+  --rule-width-strong:  3px;
+  --outline-width:      2px;   /* buttons, fields, sliders */
 
-  /* Semantic card radius — used by .theme-card, .theme-card-content, .theme-card-flex */
-  --card-radius: var(--radius-3xl);
+  --radius-xs:   0;
+  --radius-sm:   0;
+  --radius-md:   0;
+  --radius-lg:   0;
+  --radius-xl:   0;
+  --radius-2xl:  0;
+  --radius-3xl:  0;
+  --radius-4xl:  0;
+  --radius-full: 0;
+  --card-radius: 0;
+  --btn-radius-sm: 0;
+  --btn-radius-md: 0;
+  --btn-radius-lg: 0;
+
+  /* `0 0 #0000`, not `none`: these sit in lists with focus rings, and
+     `none` inside a list would cancel the whole list. */
+  --shadow-xs:   0 0 #0000;
+  --shadow-sm:   0 0 #0000;
+  --shadow-md:   0 0 #0000;
+  --shadow-lg:   0 0 #0000;
+  --shadow-xl:   0 0 #0000;
+  --shadow-2xl:  0 0 #0000;
+  --surface-shadow-sm: 0 0 #0000;
+  --surface-shadow-md: 0 0 #0000;
+  --surface-shadow-lg: 0 0 #0000;
+
+  /* Tailwind's blur steps, which backdrop-blur-* reads. */
+  --blur-xs: 0px;
+  --blur-md: 0px;
+  --blur-xl: 0px;
+}
+:root {
+  --surface-0:       var(--background);
+  --surface-border:  var(--border-subtle);
 }
 
 /* -------------------------------------------------------
-   5.1 BUTTON SIZING
+   6. BUTTON SIZING
    ------------------------------------------------------- */
 :root {
-  --btn-height-sm: 2.25rem;
-  --btn-height-md: 2.5rem;
-  --btn-height-lg: 3rem;
+  /* 44px is the smallest target, with a pointer as well as with a finger. */
+  --btn-height-sm: 2.75rem;
+  --btn-height-md: 3rem;
+  --btn-height-lg: 3.5rem;
 
   --btn-icon-box-size-sm: var(--btn-height-sm);
   --btn-icon-box-size-md: var(--btn-height-md);
@@ -1116,11 +605,7 @@
 
   --btn-font-size-sm: var(--type-ui-body-size);
   --btn-font-size-md: var(--type-ui-body-size);
-  --btn-font-size-lg: var(--type-body-size);
-
-  --btn-radius-sm: var(--radius-md);
-  --btn-radius-md: var(--radius-md);
-  --btn-radius-lg: var(--radius-lg);
+  --btn-font-size-lg: var(--type-h4-size);
 
   --btn-content-icon-size-sm: var(--icon-size-sm);
   --btn-content-icon-size-md: var(--icon-size-sm);
@@ -1131,46 +616,6 @@
   --btn-icon-only-icon-size-lg: var(--icon-size-lg);
 }
 
-/* Touch: on small screens and on any touch-first device, the two smaller
-   button sizes grow to the 44px minimum target (WCAG 2.5.5, and both
-   platform guidelines). Their type and padding stay the same. */
-@media (max-width: 639.98px), (pointer: coarse) {
-  :root {
-    --btn-height-sm: 2.75rem;
-    --btn-height-md: 2.75rem;
-  }
-}
-
-/* -------------------------------------------------------
-   6. SHADOWS / ELEVATION
-   ------------------------------------------------------- */
-:root {
-  --shadow-sm:    0 1px 2px 0 rgba(0, 0, 0, 0.05);
-  --shadow-md:    0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
-  --shadow-lg:    0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
-  --shadow-xl:    0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
-
-  /* Glow shadows */
-  --shadow-glow-sm:     0 0 10px rgba(59, 130, 246, 0.3);
-  --shadow-glow:        0 0 20px rgba(59, 130, 246, 0.4);
-  --shadow-glow-lg:     0 0 30px rgba(59, 130, 246, 0.5);
-  --shadow-glow-purple: 0 0 20px rgba(168, 85, 247, 0.4);
-  --shadow-glow-pink:   0 0 20px rgba(255, 0, 204, 0.4);
-  --shadow-glow-cyan:   0 0 20px rgba(0, 255, 255, 0.4);
-
-  /* Card-specific shadows */
-  --shadow-card-light:       0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
-  --shadow-card-light-hover: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.08);
-  --shadow-card-colorful:    0 10px 25px -5px rgba(0, 0, 0, 0.2), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
-
-  /* Surface elevation (references semantic 4-tier tokens) */
-  --surface-0:          var(--background);
-  --surface-border:     var(--border-subtle, var(--card-border));
-  --surface-shadow-sm:  0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
-  --surface-shadow-md:  0 4px 12px rgba(0,0,0,0.08), 0 2px 4px rgba(0,0,0,0.04);
-  --surface-shadow-lg:  0 8px 24px rgba(0,0,0,0.12), 0 4px 8px rgba(0,0,0,0.06);
-}
-
 /* -------------------------------------------------------
    7. MOTION / DURATION / EASING
    ------------------------------------------------------- */
@@ -1179,8 +624,6 @@
   --duration-normal:   300ms;
   --duration-slow:     500ms;
   --duration-glacial:  1000ms;
-  --motion-reveal-offset: 16px;
-  --motion-reveal-offset-strong: 24px;
 
   --ease-out:          cubic-bezier(0.22, 1, 0.36, 1);
   --ease-standard:     cubic-bezier(0.4, 0, 0.2, 1);
@@ -1191,14 +634,8 @@
    8. Z-INDEX SCALE
    ------------------------------------------------------- */
 :root {
-  --z-behind:   -1;
-  --z-base:      0;
-  --z-content:   1;
-  --z-elevated: 10;
-  --z-overlay:  20;
   --z-dropdown: 30;
   --z-modal:    40;
-  --z-tooltip:  50;
 }
 
 /* -------------------------------------------------------
@@ -1215,17 +652,4 @@
   --icon-size-xl:  32px;
   --icon-size-2xl: 48px;
   --icon-size-display: clamp(2rem, 4vw, 2.75rem);
-
-  /* Icon surface sizes — standardized icon-to-padding ratios for boxed icons */
-  --icon-surface-size-xs: var(--space-6);
-  --icon-surface-size-sm: var(--space-8);
-  --icon-surface-size-md: var(--space-10);
-  --icon-surface-size-lg: var(--space-12);
-  --icon-surface-size-xl: var(--space-16);
-
-  --icon-surface-radius-xs: var(--radius-md);
-  --icon-surface-radius-sm: var(--radius-lg);
-  --icon-surface-radius-md: var(--radius-xl);
-  --icon-surface-radius-lg: var(--radius-xl);
-  --icon-surface-radius-xl: var(--radius-2xl);
 }

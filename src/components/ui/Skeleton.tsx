@@ -68,20 +68,3 @@ export default function Skeleton({
     </div>
   );
 }
-
-/**
- * A card-shaped placeholder built from the real card shell, so it takes the
- * active world's geometry, border and surface automatically.
- */
-export function SkeletonCard({ media = true, lines = 3, className = '' }: { media?: boolean; lines?: number; className?: string }) {
-  const { locale } = useLanguage();
-  return (
-    <div role="status" aria-busy="true" aria-label={getTranslation(locale, 'loading.content')} className={`theme-card ${className}`}>
-      <div className="theme-card-content p-5 gap-4">
-        {media && <Skeleton variant="rectangular" height={160} decorative />}
-        <Skeleton variant="text" width="40%" height={12} decorative />
-        <Skeleton variant="text" lines={lines} decorative />
-      </div>
-    </div>
-  );
-}

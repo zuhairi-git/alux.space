@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
-import { getButtonClassName } from '@/components/ui/button-classes';
+import { fitTitle } from '@/utils/title-size';
 
 interface StatusPageProps {
   title: string;
@@ -15,16 +15,22 @@ export default function StatusPage({ title, body, links, children }: StatusPageP
   return (
     <>
       {children}
-      <main id="main-content" className="container mx-auto flex min-h-[70vh] max-w-2xl flex-col justify-center gap-5 px-4 py-32">
-        <h1 className="type-h1 text-[var(--foreground)]">{title}</h1>
-        <p className="type-body text-[var(--muted-foreground)] measure-lead">{body}</p>
-        <div className="flex flex-wrap gap-3 pt-2">
-          {links.map(({ href, label }, index) => (
-            <Link key={href} href={href} className={getButtonClassName({ variant: index === 0 ? 'primary' : 'outline' })}>
-              {label}
-            </Link>
-          ))}
+      <main id="main-content" className="flex min-h-[70vh] flex-col justify-center gap-y-8 px-page py-16">
+        <div className="@container">
+          <h1 className="type-title -ms-[0.04em]" style={fitTitle(title)}>
+            {title}
+          </h1>
         </div>
+        <p className="type-lead measure-lead text-[var(--foreground)]">{body}</p>
+        <ul className="ruled-list rule-b -mx-page mt-4">
+          {links.map(({ href, label }) => (
+            <li key={href}>
+              <Link href={href} className="flex min-h-18 items-center px-page py-3 type-h2">
+                <span className="mark-sweep">{label}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </main>
     </>
   );

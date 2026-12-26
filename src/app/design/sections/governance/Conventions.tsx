@@ -1,78 +1,90 @@
 import React from 'react';
+import { marked } from '@/utils/marked';
+import { Part, Sample, Samples } from '../../shared/Samples';
+
+const LOOK = [
+  { name: 'One colour', rule: 'The highlighter marks what matters, ==once in a group==. Everything else is ink, paper, quiet text or the fill.' },
+  { name: 'Rules, not boxes', rule: 'Things are separated by lines and space. No cards, panels, tiles or pills, and no box inside a box.' },
+  { name: 'Square and flat', rule: 'No rounded corners, shadows, gradients, blur or glow. The phone and browser frames of the prototypes are the exception: they show products.' },
+  { name: 'Two weights', rule: '400 and 600, in roles from the type scale. Nothing under 14 pixels, no capitals for decoration, no numbers in front of headings.' },
+  { name: 'Links look like links', rule: 'Ink, 600, underlined. A large title that is a link gets the highlighter under the pointer instead of the line.' },
+  { name: 'Status in words', rule: 'Passed, failed, at risk. Red only for an error that would be missed otherwise.' },
+  { name: 'Large enough to hit', rule: 'Buttons, tabs and menu entries are at least 44 pixels high.' },
+];
+
+const CONTEXTS = [
+  ['Classes', 'bg-background, text-quiet, bg-fill', 'bg-white, a hex value in brackets'],
+  // eslint-disable-next-line design-system/no-arbitrary-type -- the example of what not to write
+  ['Type', 'type-body, <Heading level={2}>', 'text-[17px], font-black, uppercase'],
+  ['Inline styles', 'var(--space-4)', '16px'],
+  // eslint-disable-next-line design-system/no-physical-css -- the example of what not to write
+  ['Sides', 'ms-4, pe-6, start-0, text-start', 'ml-4, pr-6, left-0, text-left'],
+  ['Framer Motion', 'transition.enter', 'duration: 0.5'],
+];
+
+const FILES = [
+  { name: 'tokens.css', rule: 'Every value: colours, type, spaces, lines, motion.' },
+  { name: 'typography.css', rule: 'The type roles, rules, links and the highlighter as classes.' },
+  { name: 'tokens.ts', rule: 'The motion values again, as numbers for Framer Motion. Nothing else.' },
+  { name: 'worlds/', rule: 'original.css is this look. base.css gives the other worlds their radii, shadows and type, and each has a file of its own.' },
+  { name: 'components.ts', rule: 'The reference shown under Component reference.' },
+];
+
+const NAMES = [
+  { name: 'Components', rule: 'PascalCase: ChapterDivider.tsx' },
+  { name: 'Hooks and functions', rule: 'camelCase: useTranslations.ts' },
+  { name: 'Addresses', rule: 'kebab-case: case-study-kit' },
+  { name: 'Tokens', rule: '--what-which-size: --type-body-size, --space-4' },
+];
+
+function Rules({ rules }: { rules: { name: string; rule: string }[] }) {
+  return (
+    <Samples>
+      {rules.map(({ name, rule }) => (
+        <Sample key={name} name={name}>
+          <p className="type-body measure-reading">{marked(rule)}</p>
+        </Sample>
+      ))}
+    </Samples>
+  );
+}
 
 export default function ConventionsSection() {
   return (
-    <div className="space-y-6">
-      <div className="theme-card-flex p-5 rounded-xl space-y-4">
-        <h2 className="type-ui-body font-semibold">Token Usage Rules</h2>
-        <div className="overflow-x-auto">
-          <table className="w-full type-ui-body">
+    <>
+      <h2 className="type-h2 mb-6">The look</h2>
+      <Rules rules={LOOK} />
+
+      <Part title="Values in code">
+        <div dir="ltr" className="overflow-x-auto">
+          <table className="type-body w-full min-w-[36rem] text-start">
             <thead>
-              <tr className="border-b border-[var(--card-border)]">
-                <th className="py-1.5 pe-4 text-start font-medium">Context</th>
-                <th className="py-1.5 pe-4 text-start font-medium">Use</th>
-                <th className="py-1.5 text-start font-medium">Avoid</th>
+              <tr className="rule-b-strong">
+                <th className="py-3 pe-6 text-start font-semibold">Where</th>
+                <th className="py-3 pe-6 text-start font-semibold">Write</th>
+                <th className="py-3 text-start font-semibold">Not</th>
               </tr>
             </thead>
-            <tbody className="font-mono type-ui-meta">
-              {/* eslint-disable design-system/no-hardcoded-colors -- example content showing what to avoid */}
-              {[
-                ['CSS / Tailwind', 'var(--primary), bg-primary', '#3b82f6, bg-[#3b82f6]'],
-                ['Inline styles', 'var(--space-4)', '16px'],
-                ['Framer Motion', 'tokens.durationSeconds.normal', '0.3'],
-                ['Canvas / SVG JS', 'palette.blue[500]', "'#3b82f6'"],
-              ].map(([ctx, use, avoid]) => (
-              /* eslint-enable design-system/no-hardcoded-colors */
-                <tr key={ctx} className="border-b border-[var(--card-border)]/60">
-                  <td className="py-1.5 pe-4 font-sans type-ui-body">{ctx}</td>
-                  <td className="py-1.5 pe-4 text-[var(--color-success)]">{use}</td>
-                  <td className="py-1.5 text-[var(--color-error)] line-through">{avoid}</td>
+            <tbody className="align-baseline">
+              {CONTEXTS.map(([where, write, not]) => (
+                <tr key={where} className="[&:not(:last-child)]:rule-b">
+                  <td className="py-3 pe-6">{where}</td>
+                  <td className="type-ui-data py-3 pe-6">{write}</td>
+                  <td className="type-ui-data py-3 text-quiet line-through">{not}</td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
-      </div>
+      </Part>
 
-      <div className="theme-card-flex p-5 rounded-xl space-y-3">
-        <h2 className="type-ui-body font-semibold">Token Files</h2>
-        <ul className="space-y-2 type-ui-body">
-          {[
-            ['tokens.css', 'Single source of truth — CSS custom properties'],
-            ['tokens.ts', 'Typed JS mirror for Framer Motion / canvas'],
-            ['components.ts', 'Component registry (props, tokens, a11y)'],
-          ].map(([file, desc]) => (
-            <li key={file} className="flex gap-2">
-              <code className="type-ui-meta px-1.5 py-0.5 rounded bg-foreground/8 shrink-0">{file}</code>
-              <span className="text-muted-foreground">{desc}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
+      <Part title="Files in src/design-system">
+        <Rules rules={FILES} />
+      </Part>
 
-      <div className="theme-card-flex p-5 rounded-xl space-y-3">
-        <h2 className="type-ui-body font-semibold">Theme Compatibility</h2>
-        <p className="type-ui-body text-muted-foreground">Every new color must work across all three themes:</p>
-        <div className="flex gap-2">
-          {['Light', 'Dark', 'Colorful'].map(t => (
-            <span key={t} className="px-3 py-1 type-ui-meta font-medium rounded-full bg-primary/10 text-primary">{t}</span>
-          ))}
-        </div>
-        <p className="type-ui-body text-muted-foreground">
-          Define defaults in <code className="type-ui-meta bg-foreground/8 px-1 rounded">:root</code> and
-          override in each <code className="type-ui-meta bg-foreground/8 px-1 rounded">.theme-*</code> block.
-        </p>
-      </div>
-
-      <div className="theme-card-flex p-5 rounded-xl space-y-3">
-        <h2 className="type-ui-body font-semibold">Naming Conventions</h2>
-        <ul className="space-y-1 type-ui-body text-muted-foreground">
-          <li><strong className="text-foreground">Components:</strong> PascalCase — <code className="type-ui-meta">CardContent.tsx</code></li>
-          <li><strong className="text-foreground">Hooks/utils:</strong> camelCase — <code className="type-ui-meta">useTheme.ts</code></li>
-          <li><strong className="text-foreground">Routes:</strong> kebab-case — <code className="type-ui-meta">timeline-cards/page.tsx</code></li>
-          <li><strong className="text-foreground">Tokens:</strong> --category-name — <code className="type-ui-meta">--color-blue-500</code>, <code className="type-ui-meta">--space-4</code></li>
-        </ul>
-      </div>
-    </div>
+      <Part title="Names">
+        <Rules rules={NAMES} />
+      </Part>
+    </>
   );
 }

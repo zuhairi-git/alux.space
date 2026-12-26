@@ -1,11 +1,10 @@
 'use client';
 
 import React, { useEffect, useId, useRef, useState } from 'react';
-import Button, { ButtonIcon } from '@/components/ui/Button';
+import Button from '@/components/ui/Button';
 
 interface DeckPanelProps {
   label: string;
-  icon: string;
   children: (close: () => void) => React.ReactNode;
 }
 
@@ -13,7 +12,7 @@ interface DeckPanelProps {
  * A button in the control bar that opens a panel. It is a plain disclosure:
  * the panel follows its button in the page, so Tab goes straight into it.
  */
-export default function DeckPanel({ label, icon, children }: DeckPanelProps) {
+export default function DeckPanel({ label, children }: DeckPanelProps) {
   const [open, setOpen] = useState(false);
   const wrapper = useRef<HTMLDivElement>(null);
   const button = useRef<HTMLButtonElement>(null);
@@ -51,18 +50,15 @@ export default function DeckPanel({ label, icon, children }: DeckPanelProps) {
         variant="tertiary"
         aria-expanded={open}
         aria-controls={open ? id : undefined}
-        aria-label={label}
         onClick={() => setOpen(!open)}
-        className="max-sm:min-w-11 max-sm:px-3"
-        leftIcon={<ButtonIcon name={icon} />}
       >
-        <span className="hidden sm:inline">{label}</span>
+        {label}
       </Button>
       {open && (
         <div
           id={id}
           data-deck-panel
-          className="deck-panel surface-menu absolute z-10 w-[min(24rem,calc(100vw-2rem))] overflow-y-auto overscroll-contain p-2"
+          className="deck-panel absolute z-10 w-[min(28rem,100%)] overflow-y-auto overscroll-contain sm:w-[28rem]"
         >
           {children(close)}
         </div>

@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import Script from "next/script";
 import {
-  Plus_Jakarta_Sans,
-  Inter,
-  JetBrains_Mono,
+  IBM_Plex_Sans,
   IBM_Plex_Sans_Arabic,
+  IBM_Plex_Mono,
   Bangers,
   Rubik,
   Space_Mono,
@@ -13,7 +12,6 @@ import {
   Titillium_Web,
   Reem_Kufi,
   Space_Grotesk,
-  IBM_Plex_Mono,
 } from "next/font/google";
 import "./globals.css";
 import "./no-glow.css";
@@ -24,7 +22,6 @@ import { LanguageProvider } from "@/context/LanguageContext";
 import { AudioPlayerProvider } from "@/context/AudioPlayerContext";
 import BackToTop from "@/components/ui/BackToTop";
 import ScrollState from "@/components/ui/ScrollState";
-import TranslationBadge from "@/components/ui/TranslationBadge";
 import CommandMenu from "@/components/ui/CommandMenu";
 import GlobalMiniPlayer from "@/components/ui/GlobalMiniPlayer";
 import Footer from "@/components/Footer";
@@ -38,42 +35,33 @@ import { worldBootstrapScript } from "@/worlds/bootstrap";
 import { structuredDataGenerator, toJsonLd } from "../../seo/structured-data";
 import { seoConfig } from "../../seo/config";
 
-// Typefaces. Roles (display / text / mono / arabic) are assigned in
+// Typefaces. One family carries the whole site: IBM Plex Sans, in two weights,
+// with its Arabic and mono companions. Roles are assigned in
 // src/design-system/tokens.css, which refers to these families by name; the
 // `variable` here only exposes each face for debugging and one-off use.
 // `subsets` chooses what is preloaded, not what is available: latin-ext (names
 // and loanwords beyond basic Latin) still loads on demand through unicode-range.
-
-// Display: headings from 18px up.
-const displayFace = Plus_Jakarta_Sans({
-  variable: "--face-jakarta",
+const textFace = IBM_Plex_Sans({
+  variable: "--face-plex-sans",
+  weight: ['400', '600'],
   subsets: ["latin"],
   display: 'swap',
 });
 
-// Text: body and UI. The optical-size axis gives small captions and large
-// headings different drawings of the same letters.
-const textFace = Inter({
-  variable: "--face-inter",
-  subsets: ["latin"],
-  axes: ["opsz"],
-  display: 'swap',
-});
-
-// Arabic: static weights only, and 700 is the heaviest it has. Not preloaded,
-// so English and Finnish pages don't pay for it.
+// Arabic and Persian. Not preloaded, so the six Latin languages don't pay for it.
 const arabicFace = IBM_Plex_Sans_Arabic({
   variable: "--face-plex-arabic",
-  weight: ['400', '500', '600', '700'],
+  weight: ['400', '600'],
   subsets: ["arabic"],
   display: 'swap',
   preload: false,
 });
 
-// Mono: code, data and the kicker. Never above the fold on its own.
-const monoFace = JetBrains_Mono({
-  variable: "--face-jetbrains-mono",
-  subsets: ["latin", "latin-ext"],
+// Code and data only. Never above the fold on its own.
+const monoFace = IBM_Plex_Mono({
+  variable: "--face-plex-mono",
+  weight: ['400', '600'],
+  subsets: ["latin"],
   display: 'swap',
   preload: false,
 });
@@ -91,8 +79,7 @@ const oxanium = Oxanium({ display: 'swap', preload: false, subsets: ['latin'], v
 const titillium = Titillium_Web({ display: 'swap', preload: false, weight: ['400', '600', '700'], subsets: ['latin'], variable: '--face-titillium' });
 const reemKufi = Reem_Kufi({ display: 'swap', preload: false, subsets: ['arabic'], variable: '--face-reem-kufi' });
 const spaceGrotesk = Space_Grotesk({ display: 'swap', preload: false, subsets: ['latin'], variable: '--face-space-grotesk' });
-const plexMono = IBM_Plex_Mono({ display: 'swap', preload: false, weight: ['400', '500'], subsets: ['latin'], variable: '--face-plex-mono' });
-const worldFaceVariables = [bangers, rubik, spaceMono, lalezar, oxanium, titillium, reemKufi, spaceGrotesk, plexMono]
+const worldFaceVariables = [bangers, rubik, spaceMono, lalezar, oxanium, titillium, reemKufi, spaceGrotesk]
   .map((face) => face.variable)
   .join(' ');
 
@@ -202,7 +189,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: siteGraph }}
         />
       </head>
-      <body className={`${displayFace.variable} ${textFace.variable} ${arabicFace.variable} ${monoFace.variable} ${worldFaceVariables}`}>
+      <body className={`${textFace.variable} ${arabicFace.variable} ${monoFace.variable} ${worldFaceVariables}`}>
         <ThemeProvider>
           <LanguageProvider>
             <AudioPlayerProvider>
@@ -215,7 +202,6 @@ export default function RootLayout({
                   <GlobalMiniPlayer />
                   <BackToTop />
                   <ScrollState />
-                  <TranslationBadge />
                   <Footer />
                   <WorldLayer />
                 </SmoothMotionProvider>

@@ -16,16 +16,19 @@ const post: Post = {
   copy: {
     en: {
       title: 'Claude AI: The Next Generation of Artificial Intelligence',
+      mark: 'The Next Generation',
       description:
         'Discover how Claude AI is revolutionizing the field of artificial intelligence with its advanced capabilities and human-like understanding.',
     },
     fi: {
       title: 'Claude AI: Tekoälyn seuraava sukupolvi',
+      mark: 'seuraava sukupolvi',
       description:
         'Tutustu siihen, miten Claude AI mullistaa tekoälyn kentän edistyneillä kyvyillään ja ihmismäisellä ymmärryksellään.',
     },
     ar: {
       title: 'كلود للذكاء الاصطناعي: الجيل القادم من الذكاء الاصطناعي',
+      mark: 'الجيل القادم',
       description:
         'اكتشف كيف يحدث كلود للذكاء الاصطناعي ثورة في مجال الذكاء الاصطناعي بقدراته المتقدمة وفهمه البشري.',
     },

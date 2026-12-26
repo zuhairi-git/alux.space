@@ -346,7 +346,6 @@
   border-radius: var(--d-r-card);
 }
 .device .d-tile { border-radius: var(--d-r-tile); }
-.device .d-fill { background: var(--d-fill); }
 .device .d-tint { background: var(--d-accent-tint); color: var(--d-on-accent-tint); }
 
 /* Status badge: a tinted capsule on iOS, a tonal label on Android. */
@@ -1149,7 +1148,6 @@
   background: var(--d-accent-fill);
   color: var(--d-on-accent);
 }
-.device[data-os='ios'] .dk-chip-check { display: none; }
 .device[data-os='ios'] .dk-chip:active { opacity: 0.6; }
 
 /* Android: a Material chip. Outlined when idle; selected, it fills with the

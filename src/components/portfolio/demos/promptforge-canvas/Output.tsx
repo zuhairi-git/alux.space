@@ -1,36 +1,32 @@
 'use client';
 
 import React, { useRef, useState } from 'react';
-import { Button, Icon, Segmented } from '@/design-system';
+import { Button, Segmented } from '@/design-system';
 import type { OutputView, PromptForgeCopy } from '@/content/portfolio/promptforge/demo';
 import type { CheckText } from './audit';
 
 const VIEWS: OutputView[] = ['prompt', 'tokens', 'checks'];
 
-const MARKS: Record<CheckText['state'], { icon: string; className: string }> = {
-  pass: { icon: 'check_circle', className: 'text-[var(--color-success)]' },
-  fail: { icon: 'error', className: 'text-[var(--color-error)]' },
-  pending: { icon: 'hourglass_empty', className: 'text-[var(--muted-foreground)]' },
-};
-
+/** Every check as a ruled row. The word at its end is the result; a failure is red as well. */
 function CheckList({ checks, copy }: { checks: CheckText[]; copy: PromptForgeCopy }) {
   return (
-    <ul className="divide-y divide-[var(--border-subtle)]">
+    <ul>
       {checks.map((check) => (
-        <li key={check.id} data-check={check.id} data-state={check.state} className="flex items-start gap-3 py-3">
-          <Icon name={MARKS[check.state].icon} size="sm" className={`mt-0.5 ${MARKS[check.state].className}`} />
-          <div className="min-w-0 flex-1 space-y-0.5">
-            <p className="flex flex-wrap items-baseline justify-between gap-x-3 type-ui-body">
-              <span className="font-semibold">{check.name}</span>
-              <span className={`type-ui-label font-semibold ${MARKS[check.state].className}`}>
-                {copy.states[check.state]}
-              </span>
-            </p>
-            <p className="type-ui-body text-[var(--muted-foreground)]">{check.detail}</p>
-            <p className="type-ui-meta text-[var(--muted-foreground)]">
-              <bdi>{check.rule}</bdi>
-            </p>
-          </div>
+        <li key={check.id} data-check={check.id} data-state={check.state} className="rule-b py-3">
+          <p className="flex flex-wrap items-baseline justify-between gap-x-4 type-lead font-semibold">
+            <span>{check.name}</span>
+            <span
+              className={
+                check.state === 'fail' ? 'text-[var(--color-error)]' : check.state === 'pending' ? 'text-quiet' : ''
+              }
+            >
+              {copy.states[check.state]}
+            </span>
+          </p>
+          <p className="measure-reading type-body-sm">{check.detail}</p>
+          <p className="type-micro text-quiet">
+            <bdi>{check.rule}</bdi>
+          </p>
         </li>
       ))}
     </ul>
@@ -85,10 +81,11 @@ export default function Output({
   };
 
   return (
-    <div className="space-y-3">
-      <h4 className="type-ui-heading">{copy.outputLabel}</h4>
-      <div className="flex flex-wrap items-center justify-between gap-3">
+    <div className="rule-t-strong pt-4">
+      <h4 className="type-h3">{copy.outputLabel}</h4>
+      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 pt-1 pb-3">
         <Segmented
+          size="lg"
           label={copy.outputLabel}
           options={VIEWS.map((value) => ({
             value,
@@ -102,30 +99,24 @@ export default function Output({
             setView(next);
             setFailed(false);
           }}
-          className="@max-2xl/demo:grid! @max-2xl/demo:w-full @max-2xl/demo:grid-cols-[1fr_1fr_1.3fr] @max-2xl/demo:[&>button]:px-1!"
         />
         <Button
           type="button"
           variant="tertiary"
-          size="sm"
           onClick={copyText}
-          className="border border-[var(--border-strong)] text-[var(--foreground)]! @max-2xl/demo:w-full"
-          leftIcon={<Icon name={isCopied ? 'check' : 'content_copy'} size="sm" />}
           data-pf="copy"
         >
           {isCopied ? copy.copied : copy.copyView[view]}
         </Button>
       </div>
-      {failed && <p className="type-ui-label text-[var(--color-warning)]">{copy.copyFailed}</p>}
+      {failed && <p className="pb-3 type-body-sm font-semibold">{copy.copyFailed}</p>}
 
-      <div ref={panel} data-pf="output" data-view={view} className="surface-panel rounded-xl overflow-hidden">
+      <div ref={panel} data-pf="output" data-view={view} className={view === 'checks' ? 'rule-t' : undefined}>
         {view === 'checks' ? (
-          <div className="px-4 py-1">
-            <CheckList checks={checks} copy={copy} />
-          </div>
+          <CheckList checks={checks} copy={copy} />
         ) : view === 'prompt' ? (
           /* A prompt is prose in the visitor's language, so it is set and directed as text. */
-          <p dir="auto" className="whitespace-pre-wrap wrap-anywhere p-4 type-ui-body">
+          <p dir="auto" className="whitespace-pre-wrap wrap-anywhere bg-fill p-5 type-body">
             {prompt}
           </p>
         ) : (
@@ -135,7 +126,7 @@ export default function Output({
             tabIndex={0}
             role="region"
             aria-label={copy.views.tokens}
-            className="overflow-x-auto p-4 type-ui-data font-normal"
+            className="overflow-x-auto bg-fill p-5 type-ui-data font-normal"
           >
             {tokens}
           </pre>

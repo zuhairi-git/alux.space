@@ -13,7 +13,7 @@ const deck: DeckContent = {
       key: 'title',
       kind: 'title',
       label: 'Product ownership case study',
-      title: 'Prioritization and conflict resolution',
+      title: '==Prioritization== and conflict resolution',
       lead: 'Deciding what to build first on a healthcare SaaS platform, and settling a release dispute between QA and the CTO.',
       author: 'Presented by Ali Al-Zuhairi',
     },
@@ -258,7 +258,7 @@ const deck: DeckContent = {
       key: 'principles',
       kind: 'principles',
       part: 3,
-      title: 'Prioritize by impact, risk and value.',
+      title: 'Prioritize by ==impact, risk and value.==',
       lead: 'Keep the team aligned through structured reasoning and transparent communication.',
       items: [
         {

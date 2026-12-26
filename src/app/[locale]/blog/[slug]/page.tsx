@@ -5,16 +5,16 @@ import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Navigation from '@/components/Navigation';
 import BlogPostHeader from '@/components/blog/BlogPostHeader';
-import BlogPostClient from '@/components/blog/BlogPostClient';
 import ArticleBody from '@/components/blog/ArticleBody';
 import ArticleOutline from '@/components/blog/ArticleOutline';
+import ArticleRow from '@/components/blog/ArticleRow';
+import ArticleShare from '@/components/blog/ArticleShare';
 import BlogTableOfContents from '@/components/blog/BlogTableOfContents';
 import { ReadingProgress } from '@/components/blog/ReadingProgress';
-import Icon from '@/components/ui/Icon';
+import { Colon, ROLE_CLASS, splitTitle, titleRole } from '@/components/blog/title';
+import { fitTitle } from '@/utils/title-size';
 import { i18n, alternateLanguages, getLocaleConfig, localizePath } from '@/i18n';
 import { getTranslation } from '@/utils/translations';
-import { formatDate } from '@/utils/dateUtils';
-import { readingTimeLabel } from '@/utils/readingTime';
 import {
   adjacentPosts,
   getPost,
@@ -129,6 +129,11 @@ export default async function BlogPost({
   });
 
   const postLink = (target: Post) => localizePath(`/blog/${target.slug}`, locale);
+  // The older article is where a reader of the archive goes next; the oldest one leads back up.
+  const next = older ?? newer;
+  const other = older ? newer : null;
+  const nextTitle = next && splitTitle(postCopy(next, locale).title);
+  const nextRole = nextTitle ? titleRole(nextTitle) : 'title';
 
   return (
     <main id="main-content" className="min-h-screen bg-background text-foreground">
@@ -139,172 +144,119 @@ export default async function BlogPost({
       <Navigation />
       <ReadingProgress />
 
-      <article className="pt-10 lg:pt-36 pb-20">
-        <div className="container mx-auto px-4 max-w-6xl">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-            {/* Main Editorial Column */}
-            <div className="lg:col-span-8 min-w-0">
-              <BlogPostClient shareUrl={shareUrl} title={copy.title}>
-                {isUsingFallback && (
-                  <div className="mb-6 p-4 rounded-2xl surface-panel border-[var(--border-strong)] flex items-center gap-3 type-body-sm text-[var(--muted-foreground)]">
-                    <Icon name="info" size="sm" tone="primary" />
-                    <span>{t('blog.fallbackNotice')}</span>
-                  </div>
-                )}
+      <article aria-labelledby="blog-title" className="pt-2">
+        <BlogPostHeader post={post} narration={narration} />
 
-                <BlogPostHeader
-                  title={copy.title}
-                  description={copy.description}
-                  publishedDate={post.date}
-                  readTime={readingTimeLabel(t, post.readingMinutes)}
-                  author={post.author}
-                  tags={post.tags}
-                  image={post.image}
-                  imageCredit={post.imageCredit}
-                  slug={post.slug}
-                  narration={
-                    narration
-                      ? { src: narration.filePath, duration: narration.duration, slug: narration.slug }
-                      : undefined
-                  }
-                />
+        <div className="px-page pt-10 lg:pt-14 grid gap-x-12 lg:grid-cols-[13rem_minmax(0,1fr)] xl:gap-x-16">
+          <div className="max-lg:hidden">
+            <BlogTableOfContents
+              sections={sections}
+              articleId={ARTICLE_ID}
+              readingMinutes={post.readingMinutes}
+            />
+          </div>
 
-                {/* Below the wide breakpoint the outline is a closed panel above the text. */}
-                <ArticleOutline
-                  sections={sections}
-                  label={t('blog.onThisPage')}
-                  className="lg:hidden mb-8"
-                />
+          <div className="min-w-0">
+            {/* Below the wide breakpoint the outline is one closed row above the text. */}
+            <ArticleOutline sections={sections} label={t('blog.onThisPage')} className="lg:hidden mb-9" />
 
-                <ArticleBody blocks={blocks} id={ARTICLE_ID} backToTop={t('blog.backToTop')} />
+            <ArticleBody blocks={blocks} id={ARTICLE_ID} lang={isUsingFallback ? i18n.defaultLocale : undefined} />
 
-                {/* Next and previous */}
-                {(newer || older) && (
-                  <nav
-                    aria-label={t('blog.aria.postNavigation')}
-                    className="mt-14 pt-10 border-t border-[var(--border-subtle)] grid grid-cols-1 sm:grid-cols-2 gap-4"
-                  >
-                    {older && (
-                      <Link
-                        href={postLink(older)}
-                        rel="prev"
-                        className="surface-panel rounded-2xl p-5 hover:border-[var(--primary)]/50 transition-colors group"
-                      >
-                        <span className="flex items-center gap-1.5 type-micro text-[var(--muted-foreground)]">
-                          <Icon name="arrow_back" size="xs" className="rtl-mirror" />
-                          {t('blog.older')}
-                        </span>
-                        <span className="block type-h4 mt-1.5 group-hover:text-[var(--primary)] transition-colors">
-                          {postCopy(older, locale).title}
-                        </span>
-                      </Link>
-                    )}
-                    {newer && (
-                      <Link
-                        href={postLink(newer)}
-                        rel="next"
-                        className="surface-panel rounded-2xl p-5 sm:col-start-2 sm:text-end hover:border-[var(--primary)]/50 transition-colors group"
-                      >
-                        <span className="flex items-center sm:justify-end gap-1.5 type-micro text-[var(--muted-foreground)]">
-                          {t('blog.newer')}
-                          <Icon name="arrow_forward" size="xs" className="rtl-mirror" />
-                        </span>
-                        <span className="block type-h4 mt-1.5 group-hover:text-[var(--primary)] transition-colors">
-                          {postCopy(newer, locale).title}
-                        </span>
-                      </Link>
-                    )}
-                  </nav>
-                )}
-
-                {/* Related articles */}
-                {related.length > 0 && (
-                  <section className="mt-10 space-y-4">
-                    <h2 className="editorial-kicker">{t('blog.relatedArticles')}</h2>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      {related.map((candidate) => {
-                        const candidateCopy = postCopy(candidate, locale);
-                        return (
-                          <Link
-                            key={candidate.slug}
-                            href={postLink(candidate)}
-                            className="surface-panel rounded-2xl p-5 hover:border-[var(--primary)]/50 transition-colors group"
-                          >
-                            <div className="type-micro nums-tabular text-[var(--muted-foreground)]">
-                              {formatDate(candidate.date, locale)} ·{' '}
-                              {readingTimeLabel(t, candidate.readingMinutes)}
-                            </div>
-                            <div className="type-h4 mt-1.5 group-hover:text-[var(--primary)] transition-colors">
-                              {candidateCopy.title}
-                            </div>
-                            <p className="type-caption text-[var(--muted-foreground)] mt-1.5 line-clamp-2">
-                              {candidateCopy.description}
-                            </p>
-                          </Link>
-                        );
-                      })}
-                    </div>
-                  </section>
-                )}
-
-                {/* Related Case Studies Bridge */}
-                {relatedProjects.length > 0 && (
-                  <section className="mt-10 space-y-4">
-                    <h2 className="editorial-kicker">{t('blog.relatedCases')}</h2>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      {relatedProjects.map((project) => (
-                        <Link
-                          key={project.slug}
-                          href={localizePath(projectPath(project), locale)}
-                          className="surface-panel rounded-2xl p-5 hover:border-[var(--primary)]/50 transition-colors group"
-                        >
-                          <div className="type-micro text-[var(--muted-foreground)]">
-                            {t(`portfolioPage.tiers.${project.tier}.badge`)}
-                          </div>
-                          <div className="type-h4 mt-1.5 group-hover:text-[var(--primary)] transition-colors">
-                            {localize(project.title, locale)}
-                          </div>
-                          <p className="type-caption text-[var(--muted-foreground)] mt-1.5 line-clamp-2">
-                            {localize(project.summary, locale)}
-                          </p>
-                        </Link>
-                      ))}
-                    </div>
-                  </section>
-                )}
-
-                {/* Author Colophon */}
-                <section className="mt-10 surface-panel rounded-3xl max-sm:rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row gap-5 items-start">
-                  <div className="relative w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden shrink-0 border border-[var(--border-strong)]">
-                    <Image
-                      src="/images/me/ali-160.webp"
-                      alt={post.author}
-                      fill
-                      sizes="80px"
-                      className="object-cover"
-                    />
-                  </div>
-                  <div className="space-y-2">
-                    <div className="type-h4">{post.author}</div>
-                    <p className="type-body-sm measure-reading text-[var(--muted-foreground)]">
-                      {t('blog.authorBio')}
-                    </p>
-                  </div>
-                </section>
-              </BlogPostClient>
-            </div>
-
-            {/* Sticky rail on wide screens */}
-            <div className="hidden lg:block lg:col-span-4">
-              <BlogTableOfContents
-                sections={sections}
-                articleId={ARTICLE_ID}
-                readingMinutes={post.readingMinutes}
-              />
-            </div>
+            <footer className="rule-t-strong mt-[var(--section-gap)] pt-6">
+              <div className="flex gap-5 sm:gap-7">
+                <div className="relative aspect-square w-24 shrink-0 bg-fill sm:w-32">
+                  <Image src="/images/me/ali-160.webp" alt={post.author} fill sizes="128px" className="object-cover" />
+                </div>
+                <div className="space-y-1.5">
+                  <p className="type-h3">{post.author}</p>
+                  <p className="type-body-sm measure-reading">{t('blog.authorBio')}</p>
+                </div>
+              </div>
+              <div className="rule-t mt-6 py-2">
+                <ArticleShare shareUrl={shareUrl} title={copy.title} />
+              </div>
+            </footer>
           </div>
         </div>
       </article>
+
+      {related.length > 0 && (
+        <section aria-labelledby="related-articles" className="pt-section">
+          <h2 id="related-articles" className="px-page pb-5 type-h2">
+            {t('blog.relatedArticles')}
+          </h2>
+          <ul className="ruled-list rule-b">
+            {related.map((candidate) => (
+              <li key={candidate.slug}>
+                <ArticleRow post={candidate} as="h3" />
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {relatedProjects.length > 0 && (
+        <section aria-labelledby="related-cases" className="pt-section">
+          <h2 id="related-cases" className="px-page pb-5 type-h2">
+            {t('blog.relatedCases')}
+          </h2>
+          <ul className="ruled-list rule-b">
+            {relatedProjects.map((project) => (
+              <li key={project.slug}>
+                <Link
+                  href={localizePath(projectPath(project), locale)}
+                  className="group px-page grid items-center gap-x-6 gap-y-1 py-4 focus-visible:-outline-offset-3! lg:grid-cols-[minmax(0,44fr)_minmax(0,33fr)_minmax(0,23fr)]"
+                >
+                  <span className="type-h2">
+                    <span className="mark-sweep">{localize(project.title, locale)}</span>
+                  </span>
+                  <span className="type-body-sm lg:type-body">{localize(project.summary, locale)}</span>
+                  <span className="type-body-sm">{t(`portfolioPage.tiers.${project.tier}.badge`)}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {next && nextTitle && (
+        <nav aria-label={t('blog.aria.postNavigation')} className="pt-section">
+          {other && (
+            <Link
+              href={postLink(other)}
+              rel="next"
+              className="group rule-t px-page grid items-baseline gap-x-6 gap-y-1 py-4 focus-visible:-outline-offset-3! lg:grid-cols-[minmax(0,23fr)_minmax(0,77fr)]"
+            >
+              <span className="type-body-sm">{t('blog.newer')}</span>
+              <span className="type-h3">
+                <span className="mark-sweep">{postCopy(other, locale).title}</span>
+              </span>
+            </Link>
+          )}
+          {/* The same band closes a case study (portfolio/NextCase). Focus is drawn inside it, in ink. */}
+          <Link
+            href={postLink(next)}
+            rel={older ? 'prev' : 'next'}
+            className="group rule-t-strong block bg-[var(--mark)] px-page pt-5 pb-10 text-[var(--mark-ink)] [--focus-ring:var(--mark-ink)] focus-visible:-outline-offset-8! lg:pb-14"
+          >
+            <span className="block type-lead">{t(older ? 'blog.older' : 'blog.newer')}</span>
+            <span className="@container block">
+              <span
+                className={`block ${ROLE_CLASS[nextRole]} underline decoration-[0.045em] underline-offset-[0.1em] group-hover:decoration-[0.09em]`}
+                style={fitTitle(nextTitle.name, nextRole)}
+              >
+                {nextTitle.name}
+              </span>
+            </span>
+            {nextTitle.claim && (
+              <>
+                <Colon />
+                <span className="mt-6 block type-h2 font-normal">{nextTitle.claim}</span>
+              </>
+            )}
+          </Link>
+        </nav>
+      )}
     </main>
   );
 }

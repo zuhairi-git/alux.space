@@ -1,56 +1,39 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import Button from '@/components/ui/Button';
 
 interface CodeSnippetProps {
   code: string;
   language?: string;
 }
 
+/** A block of code on the neutral fill, with a button that copies it. Code reads left to right on every page. */
 export default function CodeSnippet({ code, language = 'jsx' }: CodeSnippetProps) {
   const [copied, setCopied] = useState(false);
-  const codeRef = useRef<HTMLPreElement>(null);
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  useEffect(() => () => clearTimeout(timer.current), []);
 
-  const copyToClipboard = () => {
-    if (codeRef.current) {
-      const text = codeRef.current.textContent || '';
-      navigator.clipboard.writeText(text);
-      setCopied(true);
-      
-      setTimeout(() => {
-        setCopied(false);
-      }, 2000);
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(code);
+    } catch {
+      return; // Clipboard access was refused. The code is still there to select.
     }
+    setCopied(true);
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => setCopied(false), 2000);
   };
 
   return (
-    <div className="relative font-mono text-sm rounded-xl overflow-hidden bg-ds-gray-950">
-      <div className="flex items-center justify-between bg-ds-gray-900 px-4 py-2 border-b border-ds-gray-800">
-        <div className="text-ds-gray-400 font-medium">{language}</div>
-        {/* eslint-disable-next-line design-system/no-raw-html-elements -- specialized code block toolbar button with context-specific dark theme styling */}
-        <button
-          onClick={copyToClipboard}
-          className={`copy-btn flex items-center space-x-1 px-2 py-1 rounded-md transition-all ${
-            copied 
-              ? 'bg-primary-500 text-white' 
-              : 'bg-ds-gray-800 hover:bg-ds-gray-700 text-ds-gray-300 hover:text-white'
-          }`}
-        >
-          <span className="copy-icon">
-            <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-            </svg>
-          </span>
-          <span className="check-icon">
-            <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-            </svg>
-          </span>
-          <span>{copied ? 'Copied!' : 'Copy'}</span>
-        </button>
+    <div dir="ltr" className="bg-fill">
+      <div className="flex items-center justify-between gap-4 px-4">
+        <span className="type-ui-meta">{language}</span>
+        <Button variant="tertiary" size="sm" onClick={copy}>
+          <span role="status">{copied ? 'Copied' : 'Copy'}</span>
+        </Button>
       </div>
-      
-      <pre ref={codeRef} className="p-4 overflow-x-auto text-ds-gray-200 leading-relaxed">
+      <pre tabIndex={0} className="type-ui-data overflow-x-auto px-4 pt-1 pb-5">
         <code>{code}</code>
       </pre>
     </div>

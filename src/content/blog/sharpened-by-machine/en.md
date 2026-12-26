@@ -1,4 +1,4 @@
-> "Intelligence is not about having the answers. It's about knowing how to question everything—even the machine that seems to know it all."
+> "Intelligence is not about having the answers. It's about ==knowing how to question everything==—even the machine that seems to know it all."
 >
 > — Ali
 
@@ -8,7 +8,7 @@ We are here to confront it.
 In an era where answers are just a prompt away, the real question is: Are we getting smarter—or just faster at outsourcing thought?
 
 AI isn't your partner. It's not your assistant. It's not your co-pilot.
-It is a mirror, a rival, a simulator that reflects back the strength—or weakness—of your thinking. And in that friction lies our greatest opportunity.
+It is a mirror, a rival, a simulator that reflects back the strength—or weakness—of your thinking. And ==in that friction lies our greatest opportunity.==
 
 ## The Age of Convenience Is the Death of Depth
 
@@ -34,7 +34,7 @@ Like a mental sparring partner, AI forces you to:
 * Defend your assumptions
 * See from unfamiliar perspectives
 
-If you don't challenge it, it won't challenge you. And without resistance, there is no growth.
+If you don't challenge it, it won't challenge you. And ==without resistance, there is no growth.==
 
 ## Intelligence Is Built in the Tension
 
@@ -61,7 +61,7 @@ Create intellectual combat scenarios. Pit different schools of thought against e
 Never accept the first response. Push deeper. Ask "why" until the reasoning becomes transparent. Make it justify every assumption.
 
 This isn't about efficiency.
-It's about building intellectual stamina.
+It's about ==building intellectual stamina.==
 
 Just like your muscles grow under tension, your mind grows by resisting easy conclusions. AI offers infinite tension—if you treat it as a force to push against, not lean on.
 
@@ -112,4 +112,4 @@ Don't depend on it. Dance with it—then dominate.
 AI won't make you obsolete.
 Only you can do that.
 
-> The future belongs not to those who surrender their thinking to machines, but to those who use machines to think better. In the collision between human creativity and artificial intelligence, we don't just survive—we evolve.
+> The future belongs not to those who surrender their thinking to machines, but to ==those who use machines to think better.== In the collision between human creativity and artificial intelligence, we don't just survive—we evolve.

@@ -4,6 +4,8 @@ import React, { useEffect, useRef, useCallback } from 'react';
 import { createPortal } from 'react-dom';
 import Button from '@/components/ui/Button';
 import Icon from '@/components/ui/Icon';
+import { useLanguage } from '@/context/LanguageContext';
+import { getTranslation } from '@/utils/translations';
 
 type ModalSize = 'sm' | 'md' | 'lg' | 'full';
 
@@ -31,6 +33,8 @@ export default function Modal({
   children,
   className = '',
 }: ModalProps) {
+  const { locale } = useLanguage();
+  const closeLabel = getTranslation(locale, 'close');
   const dialogRef = useRef<HTMLDivElement>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
 
@@ -110,7 +114,7 @@ export default function Modal({
     >
       {/* Backdrop */}
       <div
-        className="ds-backdrop absolute inset-0 bg-black/50 backdrop-blur-sm transition-opacity"
+        className="ds-backdrop absolute inset-0 bg-black/60"
         onClick={onClose}
         aria-hidden="true"
       />
@@ -126,17 +130,16 @@ export default function Modal({
           sizeClasses[size],
           'rounded-[var(--radius-2xl)] shadow-xl',
           'bg-[var(--background)] border border-[var(--card-border)]',
-          'animate-in fade-in zoom-in-95 duration-200',
           className,
         ].join(' ')}
       >
         {/* Header */}
         {title && (
-          <div className="flex items-center justify-between px-6 py-4 border-b border-[var(--card-border)]">
-            <h2 id={titleId} className="text-lg font-semibold text-[var(--foreground)]">
+          <div className="flex items-center justify-between gap-4 px-6 py-3 rule-b">
+            <h2 id={titleId} className="type-ui-title text-[var(--foreground)]">
               {title}
             </h2>
-            <Button variant="icon" size="sm" onClick={onClose} aria-label="Close dialog">
+            <Button variant="icon" size="sm" onClick={onClose} aria-label={closeLabel}>
               <Icon name="close" />
             </Button>
           </div>
@@ -149,7 +152,7 @@ export default function Modal({
 
         {/* Close button if no title */}
         {!title && (
-          <Button variant="icon" size="sm" onClick={onClose} aria-label="Close dialog" className="absolute top-3 end-3">
+          <Button variant="icon" size="sm" onClick={onClose} aria-label={closeLabel} className="absolute top-3 end-3">
             <Icon name="close" />
           </Button>
         )}

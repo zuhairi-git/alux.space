@@ -1,7 +1,7 @@
 import type { CaseStudy } from '../../schema';
 
 const study: CaseStudy = {
-  title: 'Sugar Break',
+  title: 'Sugar ==Break==',
   subtitle: 'Four sweet games, one purse and two complete looks',
   appIcon: '/images/portfolio/sugar-break/icon.png',
   roles: ['Game Design', 'Level Generation', 'Art Direction', 'Kotlin Multiplatform', 'Store Release'],
@@ -26,7 +26,7 @@ const study: CaseStudy = {
           type: 'prose',
           lead: true,
           paragraphs: [
-            'Sugar Break began as one game about breaking a wall of sweets. It is now a box of four, each with its own levels, story and trophies. What they share is the sugar you earn and the hands you play with.',
+            'Sugar Break began as one game about breaking a wall of sweets. It is now a box of four, each with its own levels, story and trophies. What they share is ==the sugar you earn and the hands you play with.==',
             'The aim is a game anyone in the family can open and understand. An earlier version asked each player to choose between Kids, Teens and Adults. I built it, tried it and took it out: one look that suits everyone turned out to be the better design.',
           ],
         },
@@ -140,7 +140,7 @@ const study: CaseStudy = {
         {
           type: 'list',
           items: [
-            'Asking people who they are before they play is a cost. A look that suits everyone removed the question.',
+            '==Asking people who they are before they play is a cost.== A look that suits everyone removed the question.',
             'Sharing the purse but not the progress lets a player try a new game without losing their place in the old one.',
             'A test player should be a little bad at the game. Perfect bots approve levels that people cannot finish.',
             'Naming the hard levels in advance is kinder than making them easier.',

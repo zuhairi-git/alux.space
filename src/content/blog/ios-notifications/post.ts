@@ -16,16 +16,19 @@ const post: Post = {
   copy: {
     en: {
       title: 'How to Get Notifications on iOS with Personal Focus On',
+      mark: 'Personal Focus',
       description:
         'Learn how to effectively manage and customize notifications on iOS devices while maintaining focus on what matters most to you.',
     },
     fi: {
       title: 'iOS-ilmoitusten hallinta Henkilökohtaisella Fokus-tilalla',
+      mark: 'Fokus-tilalla',
       description:
         'Opi hallitsemaan ja mukauttamaan ilmoituksia iOS-laitteilla säilyttäen samalla keskittymisen sinulle tärkeisiin asioihin.',
     },
     ar: {
       title: 'كيفية الحصول على إشعارات iOS مع تشغيل وضع التركيز الشخصي',
+      mark: 'وضع التركيز الشخصي',
       description:
         'تعلم كيفية إدارة وتخصيص الإشعارات على أجهزة iOS بشكل فعال مع الحفاظ على التركيز على ما يهمك أكثر.',
     },

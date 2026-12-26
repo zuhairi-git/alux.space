@@ -39,7 +39,11 @@ export default function FocusTrap({
         '[contenteditable="true"]'
       ].join(', ')
 
-      return Array.from(container.querySelectorAll(focusableSelectors)) as HTMLElement[]
+      // Only what Tab can reach: a list moved through with the arrow keys keeps
+      // its rows at tabindex -1, and a closed section has no boxes.
+      return Array.from(container.querySelectorAll<HTMLElement>(focusableSelectors)).filter(
+        (element) => element.tabIndex >= 0 && element.getClientRects().length > 0,
+      )
     }
 
     const handleKeyDown = (event: KeyboardEvent) => {

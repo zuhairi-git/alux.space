@@ -40,7 +40,7 @@ function ButtonSpecimen({ copy, onInspect }: SpecimenProps) {
 
 function CardSpecimen({ copy }: SpecimenProps) {
   return (
-    <Card className="w-full max-w-md" contentClassName="p-5 gap-2">
+    <Card className="w-full max-w-md" contentClassName="overflow-visible! p-5 gap-2">
       <h5 data-part="title" className="type-ui-heading text-[var(--foreground)]">
         {copy.card.title}
       </h5>
@@ -86,7 +86,7 @@ function InputSpecimen({ copy }: SpecimenProps) {
           <>
             <span
               aria-hidden="true"
-              className="size-4 shrink-0 rounded border border-[var(--border-strong)]"
+              className="size-4 shrink-0 border border-[var(--foreground)]"
               style={{ background: value }}
             />
             <span>{copy.input.found}</span>

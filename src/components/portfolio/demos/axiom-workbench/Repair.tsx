@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useRef } from 'react';
-import { Button, Icon } from '@/design-system';
+import { Button, Icon, Mark } from '@/design-system';
 import { formatRatio } from '@/utils/color-contrast';
 import type { WorkbenchCopy } from '@/content/portfolio/axiom/demo';
 import { Swatch, Verdict } from './Inspector';
@@ -13,27 +13,22 @@ export interface AppliedRepair extends Remedy {
   part: PartReading['id'];
 }
 
-/** The change as a diff: a token's old value above its new one. */
+/** The change as a diff: the old value struck through, the new one highlighted. */
 function Diff({ remedy, copy }: { remedy: Remedy; copy: WorkbenchCopy }) {
   return (
-    <ul dir="ltr" className="space-y-3">
+    <ul dir="ltr" className="type-ui-data">
       {remedy.changes.map((change) => (
-        <li key={`${change.token}${change.from}`} className="rounded-xl overflow-hidden border border-[var(--border-subtle)] type-ui-data">
+        <li key={`${change.token}${change.from}`} className="rule-t py-3">
+          <p className="wrap-anywhere">{change.token}</p>
           {(['from', 'to'] as const).map((side) => (
-            <p
-              key={side}
-              data-diff={side}
-              className={`flex flex-wrap items-center gap-x-2 gap-y-1 px-3 py-2 ${
-                side === 'from' ? 'bg-[var(--color-error-bg)]' : 'bg-[var(--color-success-bg)]'
-              }`}
-            >
-              <span aria-hidden="true" className="w-3 shrink-0">
-                {side === 'from' ? '−' : '+'}
-              </span>
+            <p key={side} data-diff={side} className="flex flex-wrap items-center gap-x-2 gap-y-1 pt-1">
               <span className="sr-only">{side === 'from' ? copy.before : copy.after}</span>
-              <span className="wrap-anywhere">{change.token}:</span>
               <Swatch colour={change.swatch[side]} />
-              <span>{change[side]};</span>
+              {side === 'from' ? (
+                <span className="text-quiet line-through">{change.from}</span>
+              ) : (
+                <Mark className="font-semibold">{change.to}</Mark>
+              )}
             </p>
           ))}
         </li>
@@ -44,12 +39,14 @@ function Diff({ remedy, copy }: { remedy: Remedy; copy: WorkbenchCopy }) {
 
 function Ratios({ from, to, required, copy }: { from: number; to: number; required: number; copy: WorkbenchCopy }) {
   return (
-    <p className="flex flex-wrap items-center gap-x-3 gap-y-1 type-ui-body">
-      <span className="text-[var(--muted-foreground)]">{copy.contrast}</span>
-      <span className="inline-flex items-center gap-2 type-ui-data nums-tabular">
+    <p className="rule-t flex flex-wrap items-baseline gap-x-4 gap-y-1 pt-3 type-lead">
+      <span>{copy.contrast}</span>
+      <span className="inline-flex items-baseline gap-2.5 nums-tabular">
         <bdi dir="ltr">{formatRatio(from)}</bdi>
         <Icon name="arrow_forward" size="xs" className="rtl-mirror" />
-        <bdi dir="ltr">{formatRatio(to)}</bdi>
+        <bdi dir="ltr" className="font-semibold">
+          {formatRatio(to)}
+        </bdi>
       </span>
       <Verdict pass={to >= required} copy={copy} />
     </p>
@@ -91,13 +88,13 @@ export default function Repair({ copy, measured, part, remedy, applied, parts, o
     <section
       aria-label={copy.repair}
       data-repair=""
-      className="surface-elevated rounded-2xl p-4 @2xl/demo:p-5 space-y-5"
+      className="rule-t-strong space-y-6 pt-4"
     >
       <div className="space-y-1">
-        <h4 ref={heading} tabIndex={-1} className="type-ui-heading">
+        <h4 ref={heading} tabIndex={-1} className="type-h3">
           {copy.repair}
         </h4>
-        <p className="type-ui-body measure-reading text-[var(--muted-foreground)]">
+        <p className="type-body measure-reading">
           {!measured
             ? copy.measuring
             : part && remedy
@@ -113,13 +110,12 @@ export default function Repair({ copy, measured, part, remedy, applied, parts, o
       </div>
 
       {(applied.length > 0 || (part && remedy)) && (
-        <div className="grid grid-cols-1 @3xl/demo:grid-cols-2 gap-5">
+        <div className="grid grid-cols-1 gap-x-14 gap-y-8 @3xl/demo:grid-cols-2">
           {applied.map((entry, index) => {
             const now = parts.find((candidate) => candidate.id === entry.part);
             return (
               <div key={index} data-applied="" className="space-y-3">
-                <h5 className="flex items-center gap-2 type-ui-label">
-                  <Icon name="check" size="xs" className="text-[var(--project-accent)]" />
+                <h5 className="type-body-sm font-semibold">
                   {copy.applied} {copy.parts[entry.part]}
                 </h5>
                 <Diff remedy={entry} copy={copy} />
@@ -129,7 +125,7 @@ export default function Repair({ copy, measured, part, remedy, applied, parts, o
           })}
           {part && remedy && (
             <div data-proposed="" className="space-y-3">
-              <h5 className="type-ui-label">
+              <h5 className="type-body-sm font-semibold">
                 {copy.proposed} {copy.parts[part.id]}
               </h5>
               <Diff remedy={remedy} copy={copy} />
@@ -140,14 +136,14 @@ export default function Repair({ copy, measured, part, remedy, applied, parts, o
       )}
 
       {(applied.length > 0 || (part && remedy)) && (
-        <div className="flex flex-wrap gap-3">
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
           {part && remedy && (
-            <Button type="button" variant="secondary" onClick={press(onApply)} leftIcon={<Icon name="check" size="sm" />}>
+            <Button type="button" onClick={press(onApply)}>
               {copy.apply}
             </Button>
           )}
           {applied.length > 0 && (
-            <Button type="button" variant="tertiary" onClick={press(onUndo)} leftIcon={<Icon name="replay" size="sm" />}>
+            <Button type="button" variant="tertiary" onClick={press(onUndo)}>
               {copy.undo}
             </Button>
           )}

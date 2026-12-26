@@ -2,54 +2,45 @@
 
 import React, { useState } from 'react';
 import Select from '@/components/ui/Select';
-import DemoSection from '../../shared/DemoSection';
+import { Sample, Samples } from '../../shared/Samples';
+import Usage from '../../shared/Usage';
 
 const OPTIONS = [
-  { value: 'react', label: 'React' },
-  { value: 'next', label: 'Next.js' },
-  { value: 'vue', label: 'Vue' },
-  { value: 'angular', label: 'Angular' },
-  { value: 'svelte', label: 'Svelte' },
+  { value: 'all', label: 'All subjects' },
+  { value: 'design', label: 'Design' },
+  { value: 'product', label: 'Product' },
+  { value: 'ai', label: 'AI' },
 ];
 
 export default function SelectSection() {
   const [selected, setSelected] = useState('');
   return (
-    <DemoSection code={`import { Select } from '@/design-system';
+    <>
+      <Samples>
+        <Sample name="With a label" note="The menu opens under the field. The chosen option is highlighted.">
+          <Select className="max-w-md" label="Subject" placeholder="Choose a subject" options={OPTIONS} value={selected} onChange={setSelected} />
+        </Sample>
+        <Sample name="With an error">
+          <Select className="max-w-md" label="Subject" placeholder="Choose a subject" options={OPTIONS} error="Choose a subject to go on" />
+        </Sample>
+        <Sample name="Disabled">
+          <Select className="max-w-md" label="Subject" placeholder="No subjects yet" options={OPTIONS} disabled />
+        </Sample>
+      </Samples>
+      <Usage
+        code={`import { Select } from '@/design-system';
 
 <Select
-  label="Framework"
-  placeholder="Choose a framework"
+  label="Subject"
+  placeholder="Choose a subject"
   options={[
-    { value: 'react', label: 'React' },
-    { value: 'next', label: 'Next.js' },
+    { value: 'design', label: 'Design' },
+    { value: 'product', label: 'Product' },
   ]}
-  value={selected}
-  onChange={setSelected}
-/>
-<Select label="With error" error="Selection required" options={options} />
-<Select label="Disabled" disabled options={options} />`}>
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-3xl">
-        <Select
-          label="Framework"
-          placeholder="Choose a framework"
-          options={OPTIONS}
-          value={selected}
-          onChange={setSelected}
-        />
-        <Select
-          label="With error"
-          placeholder="Select..."
-          options={OPTIONS}
-          error="This field is required"
-        />
-        <Select
-          label="Disabled"
-          placeholder="Can't select"
-          options={OPTIONS}
-          disabled
-        />
-      </div>
-    </DemoSection>
+  value={subject}
+  onChange={setSubject}
+/>`}
+      />
+    </>
   );
 }

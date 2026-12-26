@@ -6,11 +6,10 @@ import { usePathname, useSearchParams } from 'next/navigation';
 import ThemeSwitch from '@/components/ThemeSwitch';
 import Icon from '@/components/ui/Icon';
 import Input from '@/components/ui/Input';
+import Segmented from '@/components/ui/Segmented';
 import { designGroups, pageHref, type DesignEntry } from './registry';
 
 type Direction = 'ltr' | 'rtl';
-
-const FOCUS = 'focus-visible:outline-2 focus-visible:outline-[var(--primary)]';
 
 /** Tells whether an entry is the page being shown. */
 function useIsCurrent() {
@@ -18,42 +17,6 @@ function useIsCurrent() {
   const section = useSearchParams().get('s');
   return (entry: DesignEntry) =>
     path.endsWith('/design') ? section === entry.id && Boolean(entry.Body) : Boolean(entry.href && path.endsWith(entry.href));
-}
-
-function SidebarHeader({
-  onNavigate,
-  previewDir,
-  onPreviewDirChange,
-}: {
-  onNavigate: () => void;
-  previewDir: Direction;
-  onPreviewDirChange: (dir: Direction) => void;
-}) {
-  return (
-    <div className="hidden lg:block shrink-0 px-5 pt-6 pb-3">
-      <Link href="/design" className={`block rounded-md ${FOCUS}`} onClick={onNavigate}>
-        <span className="editorial-kicker">ALUX FOUNDATIONS 2.0</span>
-        <p className="type-ui-title font-heading font-bold mt-0.5">Design System Studio</p>
-        <p className="type-ui-meta text-muted-foreground mt-1">Paper · Obsidian · Cosmic · RTL</p>
-      </Link>
-      <div className="mt-3 flex items-center gap-1.5">
-        <button
-          type="button"
-          aria-label={`Page direction: ${previewDir === 'ltr' ? 'left to right' : 'right to left'}`}
-          onClick={() => onPreviewDirChange(previewDir === 'ltr' ? 'rtl' : 'ltr')}
-          className={`font-mono-tabular type-ui-meta px-2.5 py-1 rounded-lg bg-foreground/[0.06] border border-[var(--card-border)] hover:border-primary/50 transition-colors cursor-pointer ${FOCUS}`}
-        >
-          Dir: {previewDir.toUpperCase()}
-        </button>
-        <Link
-          href="/en/portfolio/axiom"
-          className={`type-ui-meta px-2.5 py-1 rounded-lg bg-primary/10 text-primary font-semibold hover:bg-primary/20 transition-colors ${FOCUS}`}
-        >
-          Axiom Study →
-        </Link>
-      </div>
-    </div>
-  );
 }
 
 function SidebarNav({ query, onNavigate }: { query: string; onNavigate: () => void }) {
@@ -76,39 +39,31 @@ function SidebarNav({ query, onNavigate }: { query: string; onNavigate: () => vo
 
   return (
     <>
-      <p role="status" className={query ? 'type-ui-meta text-muted-foreground px-4 pb-2' : 'sr-only'}>
+      <p role="status" className={query ? 'type-ui-body px-page pb-2 lg:px-6' : 'sr-only'}>
         {query && `${matches} result${matches === 1 ? '' : 's'}`}
       </p>
       <nav
         ref={nav}
         id="navigation"
         aria-label="Design system"
-        className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-3 py-1 space-y-5"
+        className="px-page min-h-0 flex-1 space-y-6 overflow-y-auto overscroll-contain py-2 lg:px-6"
       >
         {groups.map((group) => (
           <div key={group.title}>
-            <p className="px-2 type-ui-meta font-semibold uppercase tracking-wider text-muted-foreground">{group.title}</p>
-            <ul className="mt-1.5 space-y-0.5">
-              {group.entries.map((entry) => {
-                const current = isCurrent(entry);
-                return (
-                  <li key={entry.id}>
-                    <Link
-                      href={pageHref(entry)}
-                      onClick={onNavigate}
-                      aria-current={current ? 'page' : undefined}
-                      className={`flex items-center gap-2.5 px-2.5 py-1.5 max-lg:min-h-11 rounded-lg type-ui-body transition-colors focus-visible:-outline-offset-2 ${FOCUS} ${
-                        current
-                          ? 'bg-primary/10 text-primary font-medium'
-                          : 'text-muted-foreground hover:text-foreground hover:bg-foreground/8'
-                      }`}
-                    >
-                      <Icon name={entry.icon} size="md" />
-                      {entry.label}
-                    </Link>
-                  </li>
-                );
-              })}
+            <p className="type-ui-body rule-t pt-2 pb-1 font-semibold">{group.title}</p>
+            <ul>
+              {group.entries.map((entry) => (
+                <li key={entry.id}>
+                  <Link
+                    href={pageHref(entry)}
+                    onClick={onNavigate}
+                    aria-current={isCurrent(entry) ? 'page' : undefined}
+                    className="type-ui-body flex items-center py-1 focus-visible:-outline-offset-2 max-lg:min-h-11"
+                  >
+                    <span className="mark-sweep">{entry.label}</span>
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
         ))}
@@ -118,8 +73,9 @@ function SidebarNav({ query, onNavigate }: { query: string; onNavigate: () => vo
 }
 
 /**
- * The section list. From 1024px up it stands beside the page; below that it is
- * a drawer, and `invisible` keeps a closed drawer out of the tab order.
+ * The section list. From 1024px up it stands beside the page; below that it
+ * covers the page while it is open, and `hidden` keeps it out of the tab order
+ * while it is closed.
  */
 export default function Sidebar({
   id,
@@ -139,39 +95,48 @@ export default function Sidebar({
   return (
     <aside
       id={id}
-      className={`absolute inset-y-0 start-0 z-30 w-64 flex flex-col border-e border-[var(--card-border)] bg-[var(--background)] transition-[translate,visibility] duration-200 ease-out motion-reduce:transition-none lg:relative lg:z-auto lg:shrink-0 lg:visible lg:translate-x-0! ${
-        open ? '' : 'invisible -translate-x-full rtl:translate-x-full'
+      className={`inset-0 z-30 flex-col bg-background max-lg:absolute lg:flex lg:w-72 lg:shrink-0 lg:border-e lg:border-foreground ${
+        open ? 'flex' : 'hidden'
       }`}
     >
-      <SidebarHeader onNavigate={onNavigate} previewDir={previewDir} onPreviewDirChange={onPreviewDirChange} />
+      <div className="hidden shrink-0 px-6 pt-8 pb-5 lg:block">
+        <Link href="/design" onClick={onNavigate} className="type-ui-title">
+          <span className="mark-sweep">ALUX design system</span>
+        </Link>
+      </div>
 
       <Input
         type="search"
         aria-label="Search design system sections"
-        placeholder="Search components…"
+        placeholder="Search sections"
         value={query}
         onChange={(event) => setQuery(event.target.value)}
         leftIcon={<Icon name="search" size="sm" />}
-        className="shrink-0 px-3 pb-3 max-lg:pt-3"
+        className="px-page shrink-0 pb-4 max-lg:pt-4 lg:px-6"
       />
 
       <SidebarNav query={query.trim().toLowerCase()} onNavigate={onNavigate} />
 
       {/* No id="footer" here: it switches on ScrollState, which follows the window, and this page scrolls inside <main>. */}
-      <div className="shrink-0 px-4 py-4 border-t border-[var(--card-border)]">
-        <div className="flex items-center justify-between px-2.5">
-          <Link
-            href="/"
-            aria-label="Back to site"
-            className={`grid place-items-center size-9 max-lg:size-11 rounded-lg text-muted-foreground hover:text-foreground hover:bg-foreground/8 transition-colors ${FOCUS}`}
-          >
-            <Icon name="home" size="md" />
+      <div className="px-page rule-t shrink-0 pt-2 pb-4 lg:px-6">
+        <Segmented
+          label="Page direction"
+          options={[
+            { value: 'ltr', label: 'Left to right' },
+            { value: 'rtl', label: 'Right to left' },
+          ]}
+          value={previewDir}
+          onChange={onPreviewDirChange}
+        />
+        <p className="type-ui-body flex flex-wrap gap-x-5">
+          <Link href="/" className="inline-flex min-h-11 items-center">
+            <span className="link">Back to site</span>
           </Link>
-          <ThemeSwitch />
-        </div>
-        <p className="type-ui-meta text-muted-foreground px-2.5 mt-3">
-          Tokens in <code>design-system/tokens.css</code>
+          <Link href="/en/portfolio/axiom" className="inline-flex min-h-11 items-center">
+            <span className="link">Axiom study</span>
+          </Link>
         </p>
+        <ThemeSwitch />
       </div>
     </aside>
   );

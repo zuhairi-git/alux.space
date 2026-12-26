@@ -18,7 +18,7 @@ export default function Divider({
       <div
         role="separator"
         aria-orientation="vertical"
-        className={`inline-block w-px self-stretch bg-[var(--card-border)] ${className}`}
+        className={`inline-block w-px self-stretch bg-[var(--border-strong)] ${className}`}
       />
     );
   }
@@ -30,11 +30,8 @@ export default function Divider({
         aria-orientation="horizontal"
         className={`flex items-center gap-4 ${className}`}
       >
-        <div className="flex-1 h-px bg-[var(--card-border)]" />
-        <span className="text-xs font-medium text-[var(--foreground)] opacity-40 uppercase tracking-wider whitespace-nowrap">
-          {label}
-        </span>
-        <div className="flex-1 h-px bg-[var(--card-border)]" />
+        <span className="type-ui-label font-semibold text-[var(--foreground)]">{label}</span>
+        <div className="flex-1 h-px bg-[var(--border-strong)]" />
       </div>
     );
   }
@@ -43,7 +40,7 @@ export default function Divider({
     <hr
       role="separator"
       aria-orientation="horizontal"
-      className={`border-0 h-px bg-[var(--card-border)] ${className}`}
+      className={`border-0 h-px bg-[var(--border-strong)] ${className}`}
     />
   );
 }

@@ -1,215 +1,130 @@
-# Design System — Conventions & Governance
+# Design system: conventions
 
-> Rules and guidelines for maintaining design-system consistency across alux.space.
+The rules behind the look of alux.space and of the code that makes it. The same
+rules, with live samples and values read from the browser, are on `/design`.
 
----
+## The look
 
-## 1. Token Usage
+Light paper, near-black ink, thin rules and one yellow highlighter.
 
-### Rule: Always use tokens, never hardcode
+| | Light | Dark |
+|---|---|---|
+| Paper, `--background` | #FCFCFB | #101010 |
+| Ink, `--foreground` | #101010 | #F4F4F0 |
+| Quiet text, `--muted-foreground` | #5A5A57 | #ABABA5 |
+| Fill, `--fill` | #E7E7E3 | #2A2A28 |
+| Highlighter, `--mark` | #FFE83D | #FFE83D |
+| Ink on the highlighter, `--mark-ink` | #101010 | #101010 |
 
-| Context | Use | Avoid |
-|---------|-----|-------|
-| CSS / Tailwind | `var(--primary)`, `bg-primary` | `#3b82f6`, `bg-[#3b82f6]` |
+- **The highlighter means something.** It marks who, the outcome, the decision,
+  the open row or the current item, once in a group. It is never decoration.
+- **Rules, not boxes.** Lines and space separate things. No cards, tiles or
+  pills, and no box inside a box.
+- **Square and flat.** No rounded corners, shadows, gradients, blur or glow. The
+  frames of the prototypes are the exception: they show products.
+- **Two weights**, 400 and 600. Nothing under 14px. No capitals for decoration
+  and no numbers in front of headings.
+- **Links look like links**: ink, 600, underlined.
+- **Status is a word**, not a colour. Red is for an error only.
+- **44px** is the smallest target of a button, a tab or a menu entry.
+- **Motion** happens on arrival or as an answer, and never under
+  `prefers-reduced-motion`.
+
+## Where things are
+
+| File | What it holds |
+|---|---|
+| `tokens.css` | Every value: colour, type, space, lines, motion |
+| `typography.css` | Type roles, rules, links and the highlighter, as classes |
+| `tokens.ts` | The motion values as numbers, for Framer Motion |
+| `controls.css`, `index-rows.css`, `loader.css`, `previews.css` | Styles of single components |
+| `worlds/original.css` | What only the default look needs |
+| `worlds/base.css` | Corners, shadows, accent and type for the other worlds and the app prototypes |
+| `worlds/<name>.css` | One world each |
+| `projects.css` | The accent of a project, in the worlds that show one |
+| `components.ts` | The component reference shown on `/design` |
+| `index.ts` | What `@/design-system` exports |
+
+## Values
+
+Write a token, or a class that resolves to one. Never a raw value.
+
+| Where | Write | Not |
+|---|---|---|
+| Classes | `bg-background`, `text-quiet`, `bg-fill` | `bg-white`, `bg-[#fff]` |
+| Type | `type-body`, `<Heading level={2}>` | `text-[17px]`, `font-black`, `uppercase` |
 | Inline styles | `var(--space-4)` | `16px` |
-| Framer Motion | `tokens.durationSeconds.normal` | `0.3` |
-| Canvas / SVG JS | `palette.blue[500]` | `'#3b82f6'` |
+| Sides | `ms-4`, `pe-6`, `start-0`, `text-start` | `ml-4`, `pr-6`, `left-0`, `text-left` |
+| Framer Motion | `transition.enter` | `{ duration: 0.5 }` |
 
-### Where tokens live
+## Type
 
-| File | Purpose |
-|------|---------|
-| `src/design-system/tokens.css` | Single source of truth — CSS custom properties |
-| `src/design-system/tokens.ts` | Typed JS mirror for Framer Motion / canvas / inline styles |
-| `src/design-system/components.ts` | Component registry (props, tokens, a11y) |
+IBM Plex Sans sets everything, IBM Plex Sans Arabic the Arabic and Persian
+pages, and IBM Plex Mono code and ids. A component asks for a role, never for a
+typeface.
 
-### Adding a new token
+A role sets the size, line height, tracking and weight together, so a size never
+travels alone:
 
-1. Add the CSS custom property to `tokens.css` under the correct category section.
-2. If the token is theme-dependent, add it under `:root` (default) **and** each `.theme-*` block.
-3. Add the JS mirror to `tokens.ts` if needed for programmatic access.
-4. Update `tailwind.config.js` if the token should be available as a Tailwind utility.
+- Pages: `type-title`, `type-statement`, `type-display`, `type-h1` to `type-h4`,
+  `type-lead`, `type-reading`, `type-body`, `type-body-sm`, `type-caption`,
+  `type-micro`, `type-kicker`, `type-metric`. The large ones grow with the
+  window, from 390 to 1440px.
+- Tools and forms: `type-ui-title`, `type-ui-heading`, `type-ui-body`,
+  `type-ui-label`, `type-ui-meta`, `type-ui-data`, `type-ui-metric`. Fixed.
 
-### Known exceptions
+`<Text>` and `<Heading>` set the same roles. `<Heading>` keeps the outline level
+apart from the size. Long text goes inside `<Prose>`.
 
-Some contexts can't resolve `var()` at runtime (e.g. canvas `fillStyle`, SVG computed in JS, Tailwind opacity modifiers). In these cases:
+## The highlighter
 
-- Use the raw hex from `palette` in `tokens.ts` — never from a magic string.
-- Leave a comment: `// palette.blue[500] — can't use var() here`
+| Use | For |
+|---|---|
+| `<Mark>` | A phrase. `animate` draws it once, on arrival |
+| `marked('I turned ==11 roadmaps into one==.')` | A phrase inside a string, also in translations |
+| `stripMarks(text)` | The same string where only plain text fits: metadata, `aria-label` |
+| `.mark-sweep` | A word that is current (`aria-current`, `aria-pressed`, `aria-selected`) or under the pointer |
+| `.mark-fill` | A whole row that is open or chosen |
 
----
+Text on the highlighter is always `--mark-ink`, also in dark.
 
-## 2. Color Guidelines
+## Layout
 
-### Semantic first
+- `px-page` is the margin of the page, `-mx-page` reaches back to its edge.
+- `rule-t`, `rule-t-strong`, `rule-b` and `rule-b-strong` draw a line of 1 or 3px.
+  `ruled-list` puts one between the items of a list.
+- `pt-section` is the space before a section.
+- Three things are columns under a rule. Anything else is a list of rows.
 
-Use semantic tokens (`--primary`, `--background`, `--card-border`) over palette tokens (`--color-blue-500`). Semantic tokens auto-switch across themes.
+## Components
 
-### Tonal palette convention
+Use the shared component where there is one. `Button`, `Input` and `Select` take
+the place of the raw elements; a link that looks like a button uses
+`getButtonClassName()`.
 
-The design system includes Material Design 3-compatible tonal palettes sourced from Figma ("Design System - Ali" → node `1307-2340`). These are **raw, theme-independent** tokens and mirror the vocabulary used in Figma for a shared design ↔ code language:
+- Components are PascalCase (`ChapterDivider.tsx`), hooks and functions camelCase
+  (`useTranslations.ts`), addresses kebab-case (`case-study-kit`).
+- A component stays on the server unless it needs state, an effect or a handler.
+- A component never asks which world or appearance is on. It reads tokens, and
+  the tokens change.
+- Text comes from the caller, in all eight languages of the site: en, fi, ar, fa,
+  sv, de, es, da.
 
-| Token pattern | Example | Role |
-|---------------|---------|------|
-| `--palette-primary-{tone}` | `--palette-primary-40` | Violet-purple |
-| `--palette-secondary-{tone}` | `--palette-secondary-80` | Muted violet-grey |
-| `--palette-tertiary-{tone}` | `--palette-tertiary-70` | Rose-pink |
-| `--palette-error-{tone}` | `--palette-error-40` | Red |
-| `--palette-neutral-{tone}` | `--palette-neutral-90` | Warm-grey |
+## Lint
 
-Tones available: **0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 95, 99, 100**.
+`npm run lint` checks four rules of our own, all errors, in `src/components` and
+`src/app`. Their code is in `eslint-rules`.
 
-Lower tones are darker (0 = black), higher tones are lighter (100 = white). Light-theme on-surface defaults sit at tone **40**; dark-theme on-surface defaults sit at tone **80**.
+| Rule | Finds | Not checked |
+|---|---|---|
+| `no-hardcoded-colors` | A colour written as a hex value | App prototypes |
+| `no-raw-html-elements` | `<button>`, `<input>`, `<select>` by hand | `src/components/ui`, app prototypes, `/design` |
+| `no-arbitrary-type` | A size in brackets, a weight above bold, a typeface by name | The studio around the app prototypes |
+| `no-physical-css` | Classes that name a side, such as `ml-4` | The phone frame, `Tooltip` |
 
-> These do **not** replace semantic tokens — they are a vocabulary bridge between Figma and code. Semantic tokens (Section 2 of `tokens.css`) continue to drive theming.
+If a line has a good reason to break a rule, switch it off for that line and
+write the reason beside it:
 
-### Theme compatibility
-
-Every new color must work across all three themes: **light**, **dark**, **colorful**. Add overrides in each `.theme-*` block in `tokens.css`.
-
-### Hardcoded hex audit
-
-Run the lint rule to find violations:
-
-```bash
-npm run lint
+```tsx
+// eslint-disable-next-line design-system/no-raw-html-elements -- a plain word, not a button shape
 ```
-
-The custom ESLint rule `no-hardcoded-colors` flags any hex color (`#xxx`, `#xxxxxx`, `#xxxxxxxx`) in `.tsx` and `.ts` files under `src/components/`. Known exceptions (canvas, SVG) should use a `// eslint-disable-next-line` with explanation.
-
----
-
-## 3. Component Standards
-
-### File structure
-
-```
-src/components/
-  ui/           ← primitives (Icon, Tooltip, QuoteBlock)
-  hero/         ← hero section variants
-  portfolio/    ← portfolio page components
-  mobile/       ← mobile app mockups
-  blog/         ← blog-specific components
-  *.tsx         ← shared/section-level components
-```
-
-### Naming
-
-- **PascalCase** for component files and exports: `CardContent.tsx` → `export default function CardContent`
-- **camelCase** for hooks, utils, config files: `useTheme.ts`, `animations.ts`
-- **kebab-case** for route segments: `timeline-cards/page.tsx`
-
-### Required patterns
-
-| Pattern | Rule |
-|---------|------|
-| `'use client'` | All components using hooks, event handlers, or browser APIs |
-| Token consumption | Reference `var(--token)` or import from `@/design-system` |
-| Accessibility | Semantic HTML, ARIA attributes where needed, keyboard support |
-| Animation | Use `AnimatedSection` or Framer Motion with `tokens.durationSeconds` and `tokens.easing` |
-
-### Registering a new component
-
-When adding a component that is reusable beyond a single page:
-
-1. Add an entry to `src/design-system/components.ts` with `name`, `path`, `category`, `props`, `tokens`, `a11y`, and `variants`.
-2. Add a live demo section in the design system showcase page (`src/app/design/page.tsx`).
-3. Add a sidebar link in `src/app/design/layout.tsx` if it deserves its own section.
-
----
-
-## 4. Spacing & Layout
-
-- Use the spacing scale tokens: `--space-1` (4px) through `--space-24` (96px).
-- Prefer Tailwind spacing utilities mapped to tokens where possible.
-- Use `gap-*` over manual margins for flex/grid layouts.
-
----
-
-## 5. Typography
-
-- **Headings**: `font-heading` (Poppins)
-- **Body**: `font-body` (Roboto)
-- **Arabic**: `font-arabic` (Tajawal)
-- **Code/mono**: `font-mono`
-- Use the font-size scale tokens: `--font-size-xs` through `--font-size-5xl`.
-
----
-
-## 6. Motion
-
-- Prefer `var(--duration-fast)` / `var(--duration-normal)` / `var(--duration-slow)` over hardcoded ms values.
-- Use `var(--ease-out)` / `var(--ease-standard)` / `var(--ease-gentle)` for timing functions.
-- In Framer Motion, import from `@/design-system`:
-  ```ts
-  import { durationSeconds, easing } from '@/design-system';
-  ```
-- `prefers-reduced-motion` — animations should respect this. `AnimatedSection` handles it automatically.
-
----
-
-## 7. Theming
-
-### Three themes
-
-| Class | Theme |
-|-------|-------|
-| `.theme-light` | Light backgrounds, dark text |
-| `.theme-dark` | Dark backgrounds, light text |
-| `.theme-colorful` | Deep purple/blue gradients, vivid accents |
-
-### Adding theme-aware styles
-
-1. Define the default in `:root` in `tokens.css`.
-2. Override in `.theme-light`, `.theme-dark`, `.theme-colorful` blocks.
-3. Components should **never** check theme class directly — use CSS custom properties so they resolve automatically.
-
----
-
-## 8. Pre-commit Checklist
-
-Before committing changes that touch components or tokens:
-
-- [ ] No new hardcoded hex colors (run `npm run lint`)
-- [ ] No raw `<button>`, `<input>`, or `<select>` — use DS components
-- [ ] New tokens added to both `tokens.css` and `tokens.ts` (if needed)
-- [ ] Component works in all 3 themes
-- [ ] Component registered in `components.ts` (if reusable)
-- [ ] Accessibility: keyboard navigable, screen reader tested
-- [ ] Build passes: `npm run build`
-
----
-
-## 9. Component Usage
-
-### Rule: Always use design-system components
-
-Do **not** use raw HTML interactive elements when a design-system equivalent exists:
-
-| HTML element | DS component | Import |
-|-------------|-------------|--------|
-| `<button>` | `Button` | `@/components/ui/Button` |
-| `<input>` | `Input` | `@/components/ui/Input` |
-| `<select>` | `Select` | `@/components/ui/Select` |
-
-### ESLint enforcement
-
-The custom rule `design-system/no-raw-html-elements` flags violations. Run:
-
-```bash
-npm run lint
-```
-
-### Exceptions
-
-Some cases legitimately need raw elements (e.g. internal toggle thumb, audio `<input type="range">`). Use:
-
-```ts
-// eslint-disable-next-line design-system/no-raw-html-elements -- <reason>
-```
-
-### Excluded paths
-
-- `src/components/ui/` — the DS component sources themselves
-- `src/app/mobile/`, `src/components/mobile/` — prototype mockups
-- `src/app/design/` — showcase page

@@ -1,5 +1,6 @@
 import React from 'react';
 import type { DelegateDemoCopy } from '@/content/portfolio/delegate/demo';
+import { GroupHead } from '../parts';
 import { clock, type LogEntry } from './model';
 import { fill } from './shared';
 
@@ -29,20 +30,20 @@ function entryText(entry: LogEntry, copy: DelegateDemoCopy): string {
 /** The log is not a live region: each step moves focus, and that already announces it. */
 export default function RunLog({ log, copy }: { log: LogEntry[]; copy: DelegateDemoCopy }) {
   return (
-    <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-2)] p-4 sm:p-5 space-y-3">
-      <h4 id="delegate-log" className="type-ui-heading">
+    <div>
+      <GroupHead id="delegate-log" className="pb-2">
         {copy.log.title}
-      </h4>
+      </GroupHead>
       {log.length === 0 ? (
-        <p className="type-ui-body text-[var(--muted-foreground)]">{copy.log.empty}</p>
+        <p className="type-body-sm text-quiet">{copy.log.empty}</p>
       ) : (
-        <ol aria-labelledby="delegate-log" className="space-y-2">
+        <ol aria-labelledby="delegate-log">
           {log.map((entry, index) => (
-            <li key={index} className="flex items-start gap-3">
-              <span dir="ltr" className="shrink-0 type-ui-data text-[var(--muted-foreground)]">
+            <li key={index} className="flex items-baseline gap-5 py-2 not-first:rule-t">
+              <span dir="ltr" className="shrink-0 type-body-sm nums-tabular text-quiet">
                 {clock(entry.at)}
               </span>
-              <span className="min-w-0 type-ui-body wrap-anywhere">{entryText(entry, copy)}</span>
+              <span className="min-w-0 type-body wrap-anywhere">{entryText(entry, copy)}</span>
             </li>
           ))}
         </ol>

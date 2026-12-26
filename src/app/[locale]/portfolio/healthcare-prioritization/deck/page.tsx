@@ -71,25 +71,17 @@ export default async function DeckPage({ params }: CaseStudyParams) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toJsonLd(breadcrumb) }} />
       <Navigation />
       <ProjectScope project={SLUG}>
-        <main id="main-content" className="flex flex-col gap-3 px-4 pt-6 pb-28 sm:px-6 lg:pt-22 lg:pb-12">
-          <header className="deck-measure flex flex-col gap-x-6 gap-y-1 md:flex-row-reverse md:items-center md:justify-between">
-            <Link
-              href={studyHref}
-              className="inline-flex min-h-11 shrink-0 items-center gap-2 type-ui-label text-[var(--muted-foreground)] transition-colors hover:text-[var(--project-accent)]"
-            >
-              <Icon name="arrow_back" size="sm" className="rtl-mirror" />
-              {labels.back}
-            </Link>
+        <main id="main-content" className="flex flex-col gap-3 px-page pt-2 pb-16 lg:pt-6">
+          {!translated && <p className="deck-measure rule-t rule-b py-3 type-body-sm">{labels.fallback}</p>}
+          <header className="deck-measure flex flex-wrap items-baseline justify-between gap-x-8">
             <Heading level={1} size="ui-title" lang={translated ? undefined : 'en'}>
               {deck.heading}
             </Heading>
+            <Link href={studyHref} className="inline-flex min-h-11 items-center gap-2 type-body-sm">
+              <Icon name="arrow_back" size="xs" className="rtl-mirror" />
+              <span className="mark-sweep">{labels.back}</span>
+            </Link>
           </header>
-          {!translated && (
-            <p className="deck-measure flex items-start gap-3 rounded-[var(--radius-md)] surface-panel p-4 type-body-sm text-[var(--muted-foreground)]">
-              <Icon name="info" size="sm" className="mt-0.5" />
-              {labels.fallback}
-            </p>
-          )}
           <Deck deck={deck} locale={locale} language={language} studyHref={studyHref} />
         </main>
       </ProjectScope>

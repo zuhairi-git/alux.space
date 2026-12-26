@@ -126,7 +126,7 @@ const Select = forwardRef<HTMLDivElement, SelectProps>(
         {label && (
           <label
             htmlFor={selectId}
-            className="block text-sm font-medium text-[var(--foreground)] mb-1.5 opacity-80"
+            className="mb-1.5 block type-ui-label font-semibold text-[var(--foreground)]"
           >
             {label}
           </label>
@@ -149,17 +149,13 @@ const Select = forwardRef<HTMLDivElement, SelectProps>(
             onKeyDown={handleKeyDown}
             className={[
               'ds-input ds-select',
-              'w-full min-h-11 flex items-center justify-between',
+              'w-full min-h-12 flex items-center justify-between gap-3',
               'px-3.5 py-2 type-ui-body rounded-md text-start',
-              'border transition-all duration-150 ease-out',
+              'border-[length:var(--outline-width)]',
               'bg-[var(--background)] text-[var(--foreground)]',
-              'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--primary)]',
+              'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)]',
               'cursor-pointer',
-              hasError
-                ? 'border-[var(--color-error)]'
-                : open
-                  ? 'border-[var(--primary)]'
-                  : 'border-[var(--card-border)] hover:border-[var(--primary)]/50',
+              hasError ? 'border-[var(--color-error)]' : 'border-[var(--border-strong)]',
               disabled && 'opacity-50 cursor-not-allowed',
             ]
               .filter(Boolean)
@@ -169,7 +165,7 @@ const Select = forwardRef<HTMLDivElement, SelectProps>(
               {selectedOption?.label ?? placeholder}
             </span>
             <Icon name="expand_more"
-              className={`text-[length:var(--icon-size-md)] opacity-50 transition-transform duration-200 ${open ? 'rotate-180' : ''}`} />
+              className={`text-[length:var(--icon-size-md)] transition-transform duration-200 ${open ? 'rotate-180' : ''}`} />
           </button>
 
           {open && (
@@ -181,9 +177,8 @@ const Select = forwardRef<HTMLDivElement, SelectProps>(
               className={[
                 'absolute z-[var(--z-dropdown)] w-full mt-1',
                 'max-h-60 overflow-auto rounded-[var(--radius-lg)]',
-                'border border-[var(--card-border)]',
+                'border-[length:var(--outline-width)] border-[var(--border-strong)]',
                 'bg-[var(--background)] shadow-lg',
-                'py-1',
               ].join(' ')}
             >
               {enabledOptions.map((option, index) => (
@@ -193,11 +188,14 @@ const Select = forwardRef<HTMLDivElement, SelectProps>(
                   role="option"
                   aria-selected={option.value === value}
                   className={[
-                    'flex min-h-11 items-center px-3 py-2 text-sm cursor-pointer transition-colors',
-                    index === activeIndex && 'bg-[var(--btn-primary-bg)]/10',
-                    option.value === value && 'text-[var(--primary)] font-medium',
-                    option.value !== value && 'text-[var(--foreground)]',
-                    'hover:bg-[var(--btn-primary-bg)]/10',
+                    'flex min-h-11 items-center px-3.5 py-2 type-ui-body cursor-pointer',
+                    // The chosen option is highlighted; the one under the pointer or the arrow keys is filled.
+                    option.value === value
+                      ? 'bg-[var(--mark)] font-semibold text-[var(--mark-ink)]'
+                      : index === activeIndex
+                        ? 'bg-[var(--fill)] text-[var(--foreground)]'
+                        : 'text-[var(--foreground)]',
+                    option.value === value && index === activeIndex && 'underline decoration-2 underline-offset-4',
                   ]
                     .filter(Boolean)
                     .join(' ')}
@@ -215,12 +213,12 @@ const Select = forwardRef<HTMLDivElement, SelectProps>(
         </div>
 
         {error && (
-          <p id={`${selectId}-error`} role="alert" className="mt-1 text-xs text-[var(--color-error)]">
+          <p id={`${selectId}-error`} role="alert" className="mt-1.5 type-ui-meta font-semibold text-[var(--color-error)]">
             {error}
           </p>
         )}
         {!error && helperText && (
-          <p id={`${selectId}-helper`} className="mt-1 text-xs text-[var(--muted-foreground)]">
+          <p id={`${selectId}-helper`} className="mt-1.5 type-ui-meta text-[var(--muted-foreground)]">
             {helperText}
           </p>
         )}

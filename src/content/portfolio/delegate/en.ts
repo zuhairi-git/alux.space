@@ -1,7 +1,7 @@
 import type { CaseStudy } from '../../schema';
 
 const study: CaseStudy = {
-  title: 'Delegate: Agentic AI Workflows',
+  title: 'Delegate: ==Agentic AI== Workflows',
   subtitle:
     'Designing calibrated trust, progressive autonomy, and human intervention for multi-step AI agents.',
   roles: ['Agentic UX', 'Human-in-the-Loop', 'AI Governance'],
@@ -23,7 +23,7 @@ const study: CaseStudy = {
           type: 'prose',
           lead: true,
           paragraphs: [
-            'Autonomous AI agents can now execute multi-step workflows across tools—yet most agent interfaces force an all-or-nothing choice between blind trust and exhausting micromanagement.',
+            'Autonomous AI agents can now execute multi-step workflows across tools—yet most agent interfaces force an all-or-nothing choice between ==blind trust and exhausting micromanagement.==',
             'Delegate establishes an interaction architecture for calibrated human-in-the-loop control.',
           ],
         },
@@ -80,6 +80,7 @@ const study: CaseStudy = {
                 'Edit payload inline, approve single actions, or reject with reason to tune future runs.',
                 '≥ 82% Model Confidence',
               ],
+              marked: true,
             },
             {
               header: 'Bounded Autopilot + 30s Undo',
@@ -198,7 +199,7 @@ const study: CaseStudy = {
             {
               title: 'Scoped Pause & Redirect (Never Just "Cancel")',
               meta: 'When a person steps in',
-              text: 'Let users pause an agent mid-run, inject a clarifying constraint, and resume without losing completed research steps.',
+              text: 'Let users pause an agent mid-run, inject a clarifying constraint, and ==resume without losing completed research steps.==',
             },
             {
               title: 'Honest Uncertainty Escalation',

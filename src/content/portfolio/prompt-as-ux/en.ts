@@ -2,7 +2,7 @@ import { prompts } from '../../prompts';
 import type { CaseStudy } from '../../schema';
 
 const study: CaseStudy = {
-  title: 'Prompt as UX',
+  title: 'Prompt as ==UX==',
   subtitle:
     'Why structuring human intent for probabilistic AI requires the exact rigor of interaction architecture.',
   roles: ['Intent UX', 'Prompt Architecture', 'Design Methodology'],
@@ -24,7 +24,7 @@ const study: CaseStudy = {
           type: 'prose',
           lead: true,
           paragraphs: [
-            'Prompt engineering is often dismissed as temporary syntax trickery. This study reframes prompt architecture as pure UX design: information hierarchy, constraint framing, error recovery, and deterministic output schemas.',
+            'Prompt engineering is often dismissed as temporary syntax trickery. This study reframes prompt architecture ==as pure UX design==: information hierarchy, constraint framing, error recovery, and deterministic output schemas.',
             'Each familiar UX discipline has a counterpart in a prompt. The lines in the last column are taken from the blueprints in the Prompt Lab.',
           ],
         },
@@ -191,7 +191,7 @@ Output Schema:
           type: 'prose',
           paragraphs: [
             'Customize variables live and copy production-tested blueprints in the redesigned AI Lab.',
-            'Every blueprint has two blanks to fill in and names what should come back, so the request can be reused and the answer can be checked.',
+            'Every blueprint has two blanks to fill in and names what should come back, so ==the request can be reused and the answer can be checked.==',
           ],
         },
         {

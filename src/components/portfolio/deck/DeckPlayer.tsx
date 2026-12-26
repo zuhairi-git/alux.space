@@ -55,7 +55,7 @@ export default function DeckPlayer({ labels, titles, language, slidesLang, slide
   return (
     <section ref={root} aria-label={labels.region} aria-describedby="deck-keys" tabIndex={-1} className="deck">
       <div
-        className="deck-stage deck-measure surface-panel"
+        className="deck-stage deck-measure"
         lang={slidesLang}
         dir={slidesDir}
         onClick={(event) => {
@@ -68,8 +68,8 @@ export default function DeckPlayer({ labels, titles, language, slidesLang, slide
         {children}
       </div>
 
-      <div className="deck-controls deck-measure surface-floating flex items-center justify-between gap-1 p-1.5 sm:gap-2">
-        <div className="flex items-center gap-1">
+      <div className="deck-controls deck-measure flex flex-wrap items-center justify-between gap-x-6 py-1">
+        <div className="-ms-2 flex items-center gap-1">
           {/* Not `disabled`: that would drop keyboard focus at either end. */}
           <Button
             variant="icon"
@@ -80,7 +80,7 @@ export default function DeckPlayer({ labels, titles, language, slidesLang, slide
           >
             <ButtonIcon name="chevron_left" emphasis="icon-only" className="rtl-mirror" />
           </Button>
-          <p dir="ltr" className="type-ui-label nums-tabular min-w-[4.5ch] text-center" aria-hidden="true">
+          <p dir="ltr" className="type-body font-semibold nums-tabular min-w-[4.5ch] text-center" aria-hidden="true">
             {current} / {total}
           </p>
           <Button
@@ -94,12 +94,12 @@ export default function DeckPlayer({ labels, titles, language, slidesLang, slide
           </Button>
         </div>
 
-        <div className="flex items-center sm:gap-1">
-          <DeckPanel label={labels.allSlides} icon="list">
+        <div className="flex items-center gap-x-4 sm:gap-x-7">
+          <DeckPanel label={labels.allSlides}>
             {(close) => (
-              <ol lang={slidesLang} dir={slidesDir} className="flex flex-col">
+              <ol lang={slidesLang} dir={slidesDir}>
                 {titles.map((title, index) => (
-                  <li key={index}>
+                  <li key={index} className="border-t border-[var(--border-strong)] first:border-t-0">
                     <Button
                       variant="tertiary"
                       aria-current={index + 1 === current ? 'true' : undefined}
@@ -107,14 +107,14 @@ export default function DeckPlayer({ labels, titles, language, slidesLang, slide
                         show(index + 1);
                         close();
                       }}
-                      className={`w-full h-auto! min-h-11 py-2 justify-start! items-baseline! text-start ${
-                        index + 1 === current ? 'bg-[var(--project-tint)]!' : ''
-                      }`}
+                      className="deck-row deck-row--numbered"
                     >
-                      <span aria-hidden="true" className="nums-tabular w-[2ch] shrink-0 text-end text-[var(--project-accent)]">
+                      <span aria-hidden="true" className="nums-tabular text-end text-[var(--muted-foreground)]">
                         {index + 1}
                       </span>
-                      <span className="text-[var(--foreground)]">{title}</span>
+                      <span>
+                        <span className="mark-sweep">{title}</span>
+                      </span>
                     </Button>
                   </li>
                 ))}
@@ -123,22 +123,14 @@ export default function DeckPlayer({ labels, titles, language, slidesLang, slide
           </DeckPanel>
           <ExportMenu labels={labels} language={language} root={root} announce={setMessage} />
           {fullscreen.supported && (
-            <Button
-              variant="tertiary"
-              aria-label={fullscreen.active ? labels.closeFullscreen : labels.openFullscreen}
-              onClick={fullscreen.toggle}
-              className="max-sm:min-w-11 max-sm:px-3"
-              leftIcon={<ButtonIcon name={fullscreen.active ? 'close' : 'photo_size_select_large'} />}
-            >
-              <span className="hidden sm:inline">
-                {fullscreen.active ? labels.closeFullscreen : labels.openFullscreen}
-              </span>
+            <Button variant="tertiary" onClick={fullscreen.toggle}>
+              {fullscreen.active ? labels.closeFullscreen : labels.openFullscreen}
             </Button>
           )}
         </div>
       </div>
 
-      <p id="deck-keys" className="deck-keys type-caption text-center text-[var(--muted-foreground)]">
+      <p id="deck-keys" className="deck-keys deck-measure type-body-sm text-[var(--muted-foreground)]">
         {labels.keys}
       </p>
       <LiveRegion message={message} />

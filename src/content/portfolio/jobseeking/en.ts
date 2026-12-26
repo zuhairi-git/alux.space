@@ -1,7 +1,7 @@
 import type { CaseStudy } from '../../schema';
 
 const study: CaseStudy = {
-  title: 'Job Seeking Application',
+  title: '==Job Seeking== Application',
   subtitle: 'Job seeking app for efficient job searching',
   roles: ['Product Designer', 'Frontend Developer', 'AI Integration', 'Prototyping'],
   facts: [
@@ -24,7 +24,7 @@ const study: CaseStudy = {
           type: 'prose',
           lead: true,
           paragraphs: [
-            'A cross-platform mobile app designed to streamline job searches for local, part-time, and weekend work. Built with an intelligent AI Copilot and custom iOS/Android themes to make finding trusted gig opportunities faster and smarter.',
+            'A cross-platform mobile app designed to streamline job searches for local, part-time, and weekend work. Built with an intelligent AI Copilot and custom iOS/Android themes to make ==finding trusted gig opportunities faster and smarter.==',
             'The running prototype is called **Stride**, and its AI Copilot goes by the name Coach.',
           ],
         },
@@ -249,7 +249,7 @@ const study: CaseStudy = {
       title: 'Develop Phase & Deliver Phase',
       icon: 'rocket_launch',
       blocks: [
-        { type: 'note', label: 'Epic Goal', text: 'Enable fast income opportunities via local gigs' },
+        { type: 'note', label: 'Epic Goal', text: 'Enable ==fast income opportunities== via local gigs' },
         {
           type: 'note',
           label: 'User Testing',

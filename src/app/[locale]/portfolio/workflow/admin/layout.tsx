@@ -8,19 +8,11 @@ export const metadata: Metadata = {
 };
 
 /**
- * The portal is a full-page app, so the site's own chrome is switched off here.
- *
- * The back-to-top button and the machine-translation badge float over every
- * page from the root layout and have no id or class of their own, so they are
- * matched as fixed-position children of <body>. (The badge sat on top of the
- * portal's bottom navigation in fi and ar; the portal's content is English.)
- * The site's "Skip to footer" link is hidden too: this page has no footer.
+ * The portal is a full-page app. The site header, its footer and the note about
+ * machine translation leave it out themselves; the two bars that float over
+ * every page are switched off here.
  */
-const PORTAL_CHROME_CSS = `
-footer, #back-to-top, .translation-badge-container, nav.main-nav { display: none !important; }
-body > button.fixed.rounded-full, body > div.fixed.bottom-6.z-50 { display: none !important; }
-nav[aria-label="Skip navigation links"] li:nth-child(3) { display: none; }
-`;
+const PORTAL_CHROME_CSS = '#back-to-top, .mini-player { display: none !important; }';
 
 export default function PortalLayout({
     children,

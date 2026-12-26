@@ -5,7 +5,7 @@ import { Popover, PopoverButton, PopoverPanel } from '@headlessui/react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import Icon from '@/components/ui/Icon';
-import { BrandLoader, Button, Select } from '@/design-system';
+import { BrandLoader, Select } from '@/design-system';
 import { isLocale } from '@/i18n';
 import { DevicePresentationContext, type DevicePresentation } from './kit/DeviceApp';
 import { replayTour } from './kit/DeviceTour';
@@ -127,13 +127,9 @@ function GlassAppearanceControls({ glassEffect, onGlassChange, transparency, onT
   const isSolid = glassEffect === 'solid';
   return (
     <Popover className="theme-dark relative">
-      <PopoverButton
-        as={Button}
-        variant="overlay"
-        size="sm"
-        rightIcon={<Icon name="expand_more" size="xs" />}
-      >
-        Glass
+      <PopoverButton className={`${CONTROL} ${CONTROL_IDLE} cursor-pointer`}>
+        <span>Glass</span>
+        <Icon name="expand_more" size="xs" />
       </PopoverButton>
       <PopoverPanel
         focus
@@ -181,7 +177,7 @@ function DeviceHardwareShell({
 }) {
   if (platform === 'ios') {
     return (
-      <div className="mobile-frame relative w-[392px] h-[844px] rounded-[54px] p-[10px] bg-gradient-to-b from-[#3A3D45] via-[#1E2026] to-[#2E3138] shadow-[0_30px_80px_rgba(0,0,0,0.65),inset_0_1px_1px_rgba(255,255,255,0.28)] shrink-0">
+      <div data-prototype="" className="mobile-frame relative w-[392px] h-[844px] rounded-[54px] p-[10px] bg-gradient-to-b from-[#3A3D45] via-[#1E2026] to-[#2E3138] shadow-[0_30px_80px_rgba(0,0,0,0.65),inset_0_1px_1px_rgba(255,255,255,0.28)] shrink-0">
         {/* Side Hardware Buttons */}
         <div className="absolute -left-[3px] top-[132px] w-[3px] h-8 rounded-l bg-[#4A4E58]" aria-hidden="true" />
         <div className="absolute -left-[3px] top-[184px] w-[3px] h-14 rounded-l bg-[#4A4E58]" aria-hidden="true" />
@@ -189,7 +185,7 @@ function DeviceHardwareShell({
         <div className="absolute -right-[3px] top-[200px] w-[3px] h-20 rounded-r bg-[#4A4E58]" aria-hidden="true" />
 
         {/* Screen Viewport */}
-        <div className="relative w-full h-full rounded-[45px] overflow-hidden bg-ds-dark-1 ring-1 ring-black">
+        <div className="relative w-full h-full rounded-[45px] overflow-hidden bg-black ring-1 ring-black">
           {/* iOS Status Bar + Dynamic Island */}
           <div className="pointer-events-none absolute top-0 inset-x-0 h-11 px-7 flex items-center justify-between z-50 type-ui-meta font-semibold text-current mix-blend-difference" aria-hidden="true">
             <span className="font-mono-tabular text-white">9:41</span>
@@ -216,12 +212,12 @@ function DeviceHardwareShell({
 
   // Android 16 Pixel Pro Hardware Shell
   return (
-    <div className="mobile-frame relative w-[400px] h-[848px] rounded-[40px] p-[8px] bg-gradient-to-b from-[#2C3036] via-[#171A1F] to-[#262A30] shadow-[0_30px_80px_rgba(0,0,0,0.65),inset_0_1px_1px_rgba(255,255,255,0.2)] shrink-0">
+    <div data-prototype="" className="mobile-frame relative w-[400px] h-[848px] rounded-[40px] p-[8px] bg-gradient-to-b from-[#2C3036] via-[#171A1F] to-[#262A30] shadow-[0_30px_80px_rgba(0,0,0,0.65),inset_0_1px_1px_rgba(255,255,255,0.2)] shrink-0">
       {/* Right-edge Pixel Power + Volume Rocker */}
       <div className="absolute -right-[3px] top-[168px] w-[3px] h-12 rounded-r bg-[#454A54]" aria-hidden="true" />
       <div className="absolute -right-[3px] top-[236px] w-[3px] h-20 rounded-r bg-[#454A54]" aria-hidden="true" />
 
-      <div className="relative w-full h-full rounded-[33px] overflow-hidden bg-ds-dark-1 ring-1 ring-black">
+      <div className="relative w-full h-full rounded-[33px] overflow-hidden bg-black ring-1 ring-black">
         {/* Android Status Bar + Centered Pinhole Camera */}
         <div className="pointer-events-none absolute top-0 inset-x-0 h-9 px-5 flex items-center justify-between z-50 type-ui-meta font-medium text-white mix-blend-difference" aria-hidden="true">
           <span className="font-mono-tabular">09:41</span>
@@ -372,9 +368,9 @@ export default function AluxDeviceStudio({ children }: { children: React.ReactNo
   // so the app takes the same safe areas as the first device and draws nothing.
   if (mode === 'framed') {
     return (
-      <div className="mobile-frame w-full h-[100dvh] overflow-hidden relative">
+      <div data-prototype="" className="mobile-frame w-full h-[100dvh] overflow-hidden relative">
         <style>{`
-          footer, #back-to-top, .translation-badge-container { display: none !important; }
+          footer, #back-to-top { display: none !important; }
           .mobile-frame * { scrollbar-width: none !important; -ms-overflow-style: none !important; }
           .mobile-frame *::-webkit-scrollbar { display: none !important; width: 0 !important; height: 0 !important; }
         `}</style>
@@ -386,9 +382,9 @@ export default function AluxDeviceStudio({ children }: { children: React.ReactNo
   // Embedded inside case study iframe -> render pure edge-to-edge screen with status bar chrome
   if (mode === 'embed') {
     return (
-      <div className="mobile-frame w-full h-[100dvh] overflow-hidden relative bg-background text-foreground font-sans">
+      <div data-prototype="" className="mobile-frame w-full h-[100dvh] overflow-hidden relative bg-background text-foreground font-sans">
         <style>{`
-          footer, #back-to-top, .translation-badge-container { display: none !important; }
+          footer, #back-to-top { display: none !important; }
           .mobile-frame * { scrollbar-width: none !important; -ms-overflow-style: none !important; }
           .mobile-frame *::-webkit-scrollbar { display: none !important; width: 0 !important; height: 0 !important; }
         `}</style>
@@ -417,7 +413,7 @@ export default function AluxDeviceStudio({ children }: { children: React.ReactNo
       style={showsIos ? navStyle : undefined}
     >
       <style>{`
-        footer, #back-to-top, .translation-badge-container { display: none !important; }
+        footer, #back-to-top { display: none !important; }
         .mobile-frame * { scrollbar-width: none !important; -ms-overflow-style: none !important; }
         .mobile-frame *::-webkit-scrollbar { display: none !important; width: 0 !important; height: 0 !important; }
       `}</style>
@@ -524,7 +520,7 @@ export default function AluxDeviceStudio({ children }: { children: React.ReactNo
 
       {/* Real Phone View (< 768px): Pure 100dvh Native Edge-to-Edge Experience */}
       {mode === 'phone' && (
-        <div className="mobile-frame w-full h-[100dvh] overflow-hidden relative bg-background text-foreground">
+        <div data-prototype="" className="mobile-frame w-full h-[100dvh] overflow-hidden relative bg-background text-foreground">
           {present('phone', children)}
           {/* The way out, and the other platform: compare mode's equivalent on a phone (§7). */}
           <nav

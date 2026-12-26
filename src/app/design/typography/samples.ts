@@ -4,8 +4,8 @@ import type { TextVariant } from '@/components/ui/Text';
 /**
  * Sample copy for the typography specimen, in every language the site ships.
  *
- * The en, fi and ar lines are the specimen's original samples. The sv, de, es
- * and da lines translate the same sentences so the languages can be compared
+ * The en, fi and ar lines are the specimen's original samples. The fa, sv, de,
+ * es and da lines translate the same sentences so the languages can be compared
  * role by role; they were written for the specimen and have not been reviewed
  * by a native reader. The stress tests use the site's real copy instead
  * (copy.ts).
@@ -21,8 +21,36 @@ export interface RoleSample {
 
 export const EDITORIAL: RoleSample[] = [
   {
+    variant: 'title',
+    use: 'The title of a page. A case study sets it larger still, up to 264px.',
+    sample: {
+      en: 'Trust',
+      fi: 'Luottamus',
+      ar: 'الثقة',
+      fa: 'اعتماد',
+      sv: 'Förtroende',
+      de: 'Vertrauen',
+      es: 'Confianza',
+      da: 'Tillid',
+    },
+  },
+  {
+    variant: 'statement',
+    use: 'A sentence as large as a title, with its key phrase marked.',
+    sample: {
+      en: 'What we measured, and ==what we left out==',
+      fi: 'Mitä mittasimme ja ==mitä jätimme pois==',
+      ar: 'ما قسناه ==وما استبعدناه==',
+      fa: 'آنچه اندازه گرفتیم و ==آنچه کنار گذاشتیم==',
+      sv: 'Vad vi mätte och ==vad vi lämnade utanför==',
+      de: 'Was wir gemessen haben und ==was nicht==',
+      es: 'Qué medimos y ==qué dejamos fuera==',
+      da: 'Hvad vi målte, og ==hvad vi udelod==',
+    },
+  },
+  {
     variant: 'display',
-    use: 'One per page: the Home hero and case-study titles.',
+    use: 'The title of any other page.',
     sample: {
       en: 'Design that earns trust',
       fi: 'Muotoilu, joka ansaitsee luottamuksen',
@@ -36,7 +64,7 @@ export const EDITORIAL: RoleSample[] = [
   },
   {
     variant: 'h1',
-    use: 'Page title.',
+    use: 'A chapter.',
     sample: {
       en: 'Selected work, 2019 to 2026',
       fi: 'Valikoidut työt 2019–2026',
@@ -50,7 +78,7 @@ export const EDITORIAL: RoleSample[] = [
   },
   {
     variant: 'h2',
-    use: 'Section title.',
+    use: 'A section, and the title of a row.',
     sample: {
       en: 'How the research changed the brief',
       fi: 'Miten käyttäjätutkimus muutti toimeksiantoa',
@@ -64,7 +92,7 @@ export const EDITORIAL: RoleSample[] = [
   },
   {
     variant: 'h3',
-    use: 'Sub-section and large card title.',
+    use: 'A part of a section.',
     sample: {
       en: 'What we measured, and what we left out',
       fi: 'Mitä mittasimme ja mitä jätimme pois',
@@ -78,7 +106,7 @@ export const EDITORIAL: RoleSample[] = [
   },
   {
     variant: 'h4',
-    use: 'Card title, list group heading.',
+    use: 'A small heading: a column, a step, a question.',
     sample: {
       en: 'Accessibility review',
       fi: 'Saavutettavuusarviointi',
@@ -92,7 +120,7 @@ export const EDITORIAL: RoleSample[] = [
   },
   {
     variant: 'lead',
-    use: 'The opening paragraph under a title.',
+    use: 'The paragraph under a title.',
     sample: {
       en: 'A survey platform used by thousands of teams, redesigned so that the first useful insight arrives in minutes rather than hours.',
       fi: 'Tuhansien tiimien käyttämä kyselyalusta, joka suunniteltiin uudelleen niin, että ensimmäinen hyödyllinen havainto syntyy minuuteissa.',
@@ -106,7 +134,7 @@ export const EDITORIAL: RoleSample[] = [
   },
   {
     variant: 'reading',
-    use: 'Article and case-study prose.',
+    use: 'Articles and case studies.',
     sample: {
       en: 'Most of the friction was not in the interface at all. It sat in the handover between people, where context was lost and decisions were made twice.',
       fi: 'Suurin osa kitkasta ei ollut käyttöliittymässä. Se syntyi työn siirtyessä ihmiseltä toiselle, jolloin asiayhteys katosi ja päätökset tehtiin kahdesti.',
@@ -120,7 +148,7 @@ export const EDITORIAL: RoleSample[] = [
   },
   {
     variant: 'body',
-    use: 'Default text everywhere else.',
+    use: 'Short text on a page.',
     sample: {
       en: 'Each case study opens with the problem, the constraints and the outcome, so a reader can decide in a few seconds whether to keep going.',
       fi: 'Jokainen tapaustutkimus alkaa ongelmasta, rajoitteista ja lopputuloksesta, jotta lukija voi päättää nopeasti, jatkaako lukemista.',
@@ -134,21 +162,21 @@ export const EDITORIAL: RoleSample[] = [
   },
   {
     variant: 'body-sm',
-    use: 'Card descriptions, secondary paragraphs.',
+    use: 'Quiet facts beside a title.',
     sample: {
-      en: 'Interactive prototype with real data flows and three themes.',
-      fi: 'Vuorovaikutteinen prototyyppi, jossa on aidot tietovirrat ja kolme teemaa.',
-      ar: 'نموذج تفاعلي بتدفقات بيانات حقيقية وثلاث سمات.',
-      fa: 'نمونهٔ تعاملی با جریان‌های دادهٔ واقعی و سه تم.',
-      sv: 'Interaktiv prototyp med riktiga dataflöden och tre teman.',
-      de: 'Interaktiver Prototyp mit echten Datenflüssen und drei Themes.',
-      es: 'Prototipo interactivo con flujos de datos reales y tres temas.',
-      da: 'Interaktiv prototype med rigtige datastrømme og tre temaer.',
+      en: 'Interactive prototype with real data flows.',
+      fi: 'Vuorovaikutteinen prototyyppi, jossa on aidot tietovirrat.',
+      ar: 'نموذج تفاعلي بتدفقات بيانات حقيقية.',
+      fa: 'نمونهٔ تعاملی با جریان‌های دادهٔ واقعی.',
+      sv: 'Interaktiv prototyp med riktiga dataflöden.',
+      de: 'Interaktiver Prototyp mit echten Datenflüssen.',
+      es: 'Prototipo interactivo con flujos de datos reales.',
+      da: 'Interaktiv prototype med rigtige datastrømme.',
     },
   },
   {
     variant: 'caption',
-    use: 'Image captions, dates, reading time.',
+    use: 'The text under a picture, a date, a reading time.',
     sample: {
       en: 'Published 28 June 2023 · 8 min read',
       fi: 'Julkaistu 28.6.2023 · lukuaika 8 min',
@@ -162,7 +190,7 @@ export const EDITORIAL: RoleSample[] = [
   },
   {
     variant: 'micro',
-    use: 'The smallest text on the site. Badges, tags, footnotes.',
+    use: 'The smallest text: a source, a footnote.',
     sample: {
       en: 'Illustrative figure',
       fi: 'Suuntaa-antava luku',
@@ -176,7 +204,7 @@ export const EDITORIAL: RoleSample[] = [
   },
   {
     variant: 'kicker',
-    use: 'The label above a title. At most one per section.',
+    use: 'A few plain words that place what follows.',
     sample: {
       en: 'Case study',
       fi: 'Tapaustutkimus',
@@ -190,7 +218,7 @@ export const EDITORIAL: RoleSample[] = [
   },
   {
     variant: 'metric',
-    use: 'Headline numbers.',
+    use: 'A number that is the news.',
     sample: { en: '67 → 81', fi: '67 → 81', ar: '67 ← 81', fa: '67 ← 81', sv: '67 → 81', de: '67 → 81', es: '67 → 81', da: '67 → 81' },
   },
 ];
@@ -198,7 +226,7 @@ export const EDITORIAL: RoleSample[] = [
 export const INTERFACE: RoleSample[] = [
   {
     variant: 'ui-title',
-    use: 'Screen or panel title.',
+    use: 'The name of a tool.',
     sample: {
       en: 'Workflow portal',
       fi: 'Työnkulkuportaali',
@@ -212,7 +240,7 @@ export const INTERFACE: RoleSample[] = [
   },
   {
     variant: 'ui-heading',
-    use: 'Card and group heading.',
+    use: 'A group of controls.',
     sample: {
       en: 'Pending approvals',
       fi: 'Odottavat hyväksynnät',
@@ -226,7 +254,7 @@ export const INTERFACE: RoleSample[] = [
   },
   {
     variant: 'ui-body',
-    use: 'Default text in product UI.',
+    use: 'Text in tools, tables and menus.',
     sample: {
       en: 'Three requests are waiting for your review.',
       fi: 'Kolme pyyntöä odottaa tarkistustasi.',
@@ -240,7 +268,7 @@ export const INTERFACE: RoleSample[] = [
   },
   {
     variant: 'ui-label',
-    use: 'Buttons, form labels, tabs, menu items.',
+    use: 'The label of a field or a control.',
     sample: {
       en: 'Assign reviewer',
       fi: 'Määritä tarkistaja',
@@ -254,7 +282,7 @@ export const INTERFACE: RoleSample[] = [
   },
   {
     variant: 'ui-meta',
-    use: 'Timestamps, helper text, table headers.',
+    use: 'A hint under a field, a time, a count.',
     sample: {
       en: 'Updated 4 minutes ago',
       fi: 'Päivitetty 4 minuuttia sitten',
@@ -268,7 +296,7 @@ export const INTERFACE: RoleSample[] = [
   },
   {
     variant: 'ui-data',
-    use: 'Ids, codes and table numerals. Mono, fixed-width digits.',
+    use: 'Ids, paths and columns of numbers, in the mono face.',
     sample: {
       en: 'REQ-20418 · 1,204.50',
       fi: 'REQ-20418 · 1 204,50',
@@ -282,12 +310,12 @@ export const INTERFACE: RoleSample[] = [
   },
   {
     variant: 'ui-metric',
-    use: 'KPI tiles.',
+    use: 'The result of a calculation.',
     sample: { en: '94.2%', fi: '94,2 %', ar: '94.2%', fa: '94.2%', sv: '94,2 %', de: '94,2 %', es: '94,2 %', da: '94,2 %' },
   },
 ];
 
-export { PROSE, type ProseSample } from './prose-samples';
+export { PROSE } from './prose-samples';
 
 /**
  * The letters and marks each language needs beyond basic Latin, plus the
@@ -296,7 +324,7 @@ export { PROSE, type ProseSample } from './prose-samples';
  *
  * Arrows (→) are left out on purpose: Google's latin subset stops short of
  * them, so every web face on the site lacks them and they always come from a
- * system font (TYPOGRAPHY_PLAN.md, Phase 0 finding F9).
+ * system font.
  */
 const PUNCTUATION = '“”‘’–—…·×';
 export const COVERAGE: Record<Locale, string> = {

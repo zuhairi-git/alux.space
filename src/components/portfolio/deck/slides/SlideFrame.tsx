@@ -1,4 +1,5 @@
 import React from 'react';
+import { marked } from '@/utils/marked';
 
 export interface SlideProps<Slide> {
   slide: Slide;
@@ -13,7 +14,8 @@ interface SlideFrameProps {
   total: number;
   name: string;
   titleId: string;
-  tone?: 'plain' | 'accent';
+  /** `mark` is a page of highlighter, for the slides that say the one thing to remember. */
+  tone?: 'plain' | 'mark';
   children: React.ReactNode;
 }
 
@@ -50,19 +52,22 @@ export function SlideHeading({
   part,
   size = 'type-h1',
   className = '',
+  style,
   children,
 }: {
   id: string;
   part?: string;
   size?: string;
   className?: string;
-  children: React.ReactNode;
+  /** Of the heading itself. */
+  style?: React.CSSProperties;
+  children: string;
 }) {
   return (
-    <div className={`flex flex-col gap-[0.6em] ${className}`}>
-      {part && <p className="editorial-kicker">{part}</p>}
-      <h2 id={id} className={`${size} project-title`}>
-        {children}
+    <div className={`flex flex-col gap-[0.5em] ${className}`}>
+      {part && <p className="type-body text-[var(--muted-foreground)]">{part}</p>}
+      <h2 id={id} className={size} style={style}>
+        {marked(children)}
       </h2>
     </div>
   );

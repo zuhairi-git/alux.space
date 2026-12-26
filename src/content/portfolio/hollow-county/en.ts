@@ -1,7 +1,7 @@
 import type { CaseStudy } from '../../schema';
 
 const study: CaseStudy = {
-  title: 'Hollow County',
+  title: 'Hollow ==County==',
   subtitle: 'Three games on one engine, with worlds, people and sound made in code',
   appIcon: '/images/portfolio/hollow-county/icon.png',
   roles: ['Game Design', 'Narrative Design', 'Art Direction', '3D in Code', 'Tools & Testing'],
@@ -21,7 +21,7 @@ const study: CaseStudy = {
           type: 'prose',
           lead: true,
           paragraphs: [
-            'The app opens on three doors. Hollow County: Fracture is a road-trip horror story. Neon Tide is an open city by the sea. Blockout is a battle royale where you build your own cover. They look and play nothing alike, and they run on the same engine.',
+            'The app opens on three doors. Hollow County: Fracture is a road-trip horror story. Neon Tide is an open city by the sea. Blockout is a battle royale where you build your own cover. They look and play nothing alike, and ==they run on the same engine.==',
             'Every person, car, street, texture and sound is made by code while the game runs. The only pictures in the app are the cards on the opening screen, and those are printed from the games’ own scenes. The project is young and still growing, so this study describes what can be played today and says what is only planned.',
           ],
         },
@@ -191,7 +191,7 @@ const study: CaseStudy = {
           type: 'list',
           items: [
             'An art style means more when it changes what you can do. Sound you can read is a style and a rule at once.',
-            'One engine for three genres keeps the engine honest: anything that only suits one game does not belong in it.',
+            '==One engine for three genres keeps the engine honest==: anything that only suits one game does not belong in it.',
             'Stories need tests as much as code does. Broken branches are invisible until someone walks into one.',
             'Saying clearly what is not built yet makes the finished parts easier to trust.',
           ],

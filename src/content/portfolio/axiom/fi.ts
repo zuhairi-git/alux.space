@@ -1,7 +1,7 @@
 import type { CaseStudy } from '../../schema';
 
 const study: CaseStudy = {
-  title: 'Axiom: Tekoälyohjattu suunnittelu\u00ADjärjestelmä',
+  title: 'Axiom: ==Tekoälyohjattu== suunnittelu\u00ADjärjestelmä',
   subtitle:
     'Tekoäly osana semanttista token-hallintaa, automaattista WCAG 2.2 \u2011varmistusta ja RTL-monikielisyyttä.',
   roles: ['Tekoälyohjattu järjestelmä', 'WCAG 2.2 AA', 'Semanttiset tokenit', 'RTL'],
@@ -25,7 +25,7 @@ const study: CaseStudy = {
           type: 'prose',
           lead: true,
           paragraphs: [
-            'Suunnittelujärjestelmät rapautuvat ajan myötä, kun nimeäminen hajoaa ja saavutettavuus tarkistetaan vasta lopuksi.',
+            'Suunnittelujärjestelmät ==rapautuvat ajan myötä==, kun nimeäminen hajoaa ja saavutettavuus tarkistetaan vasta lopuksi.',
             'Axiom kytkee tekoälyn ja AST-linttauksen suoraan komponenttiputkeen. Se ohjaa Alux Foundations 2.0 -järjestelmää Paper-, Obsidian- ja Cosmic-teemoissa.',
           ],
         },
@@ -52,7 +52,7 @@ const study: CaseStudy = {
     },
     {
       key: 'workbench',
-      title: 'Interaktiivinen Axiom-komponentti- ja saavutettavuustarkastaja',
+      title: 'Interaktiivinen Axiom-komponentti- ja saavutettavuus\u00ADtarkastaja',
       icon: 'token',
       blocks: [
         {
@@ -185,7 +185,7 @@ const study: CaseStudy = {
       blocks: [
         {
           type: 'prose',
-          paragraphs: ['Osa ongelmista ratkeaa ennen kuin kenenkään tarvitsee tarkastaa niitä: CI:ssä tai selaimessa itsessään.'],
+          paragraphs: ['Osa ongelmista ==ratkeaa ennen kuin kenenkään tarvitsee tarkastaa niitä==: CI:ssä tai selaimessa itsessään.'],
         },
         {
           type: 'features',

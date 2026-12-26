@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
+import { useWorld } from '@/context/WorldContext';
 
 /** Cards, panels and articles, by the surface classes they wear. */
 const CARD = '.theme-card-content, .theme-card-flex, .surface-panel, .surface-elevated, article';
@@ -20,9 +21,9 @@ const PROSE = '.alux-prose, .alux-prose-ui';
  */
 const CHIP = 56;
 /** A section's own text: headings, kickers, leads and paragraphs. */
-const TEXT = 'section :is(h2, h3, p, .editorial-kicker, .type-lead)';
+const TEXT = 'section :is(h2, h3, p, .type-lead)';
 /** Buttons are never animated, and neither is text inside a control. */
-const BUTTON = 'button, [role="button"], .ds-btn, .search-trigger';
+const BUTTON = 'button, [role="button"], .ds-btn';
 const CONTROL = `${BUTTON}, a, label, input, select, textarea`;
 
 /** How far an item sits below its place while it is still arriving or leaving. */
@@ -137,7 +138,9 @@ function collectItems(): HTMLElement[] {
   };
 
   // Buttons can wear a card surface (.surface-elevated); they are not cards.
-  const named = [...main.querySelectorAll<HTMLElement>(CARD)].filter((el) => !el.matches(BUTTON));
+  // An <article> taller than the screen is the page's own text, not one either.
+  const isPageText = (el: HTMLElement) => el.matches('article') && el.offsetHeight > window.innerHeight;
+  const named = [...main.querySelectorAll<HTMLElement>(CARD)].filter((el) => !el.matches(BUTTON) && !isPageText(el));
   const namedSet = new Set<Element>(named);
   const cards = new Set<Element>(named.filter((el) => !isSmall(el)));
   const holdsCard = (el: Element) => [...el.querySelectorAll(CARD)].some((inner) => cards.has(inner));
@@ -347,10 +350,12 @@ function startReveal(): () => void {
  *    (the browser restores the position), links to an #anchor, and
  *    language switches (same page, another language).
  *
- * 2. Scroll reveal for cards and text (startReveal above).
+ * 2. Scroll reveal for cards and text (startReveal above), in every world but
+ *    the default one.
  */
 export default function ScrollState() {
   const pathname = usePathname();
+  const { scrollReveal } = useWorld().definition.motion;
   const previousPath = useRef(pathname);
   const fromHistory = useRef(false);
 
@@ -372,7 +377,8 @@ export default function ScrollState() {
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
   }, [pathname]);
 
-  useEffect(() => startReveal(), [pathname]);
+  // The default world is a document: its text is simply there.
+  useEffect(() => (scrollReveal ? startReveal() : undefined), [pathname, scrollReveal]);
 
   return null;
 }

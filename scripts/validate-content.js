@@ -7,16 +7,17 @@
  *
  *   Blog       every post directory is registered and its slug matches;
  *              dates are real; each language in `copy` has a Markdown body and
- *              each body is listed in `copy`; cover, audio and related case
- *              studies resolve; at most one post is featured; every body
- *              uses only the article format (src/content/blog/markdown.ts)
+ *              each body is listed in `copy`; a marked phrase is in its title;
+ *              cover, audio and related case studies resolve; at most one post
+ *              is featured; every body uses only the article format
+ *              (src/content/blog/markdown.ts)
  *   Portfolio  slugs are unique and have a route; covers exist; every figure
  *              states its source; prototypes point at real routes
  *   Studies    every project has a study, in exactly the languages it lists;
  *              every language has the same chapters made of the same blocks;
  *              figures state a source; the stage names real prototypes and
- *              each demo is shown once; links, photos and images exist; no
- *              placeholder text
+ *              each demo is shown once; links, photos and images exist; every
+ *              marked phrase is closed; no placeholder text
  *   Audio      slugs are unique; audio files and covers exist; recordings are
  *              compressed (.m4a) and together stay under the payload budget
  *   Prompts    ids are unique; template variables and declared variables agree
@@ -202,6 +203,9 @@ function checkBlog(locales, audioSlugs, projectSlugs) {
         continue;
       }
       requireText(text || {}, ['title', 'description'], `${where}: copy.${locale}`);
+      if (text?.mark !== undefined && !(isText(text.mark) && String(text.title).includes(text.mark))) {
+        errors.push(`${where}: copy.${locale}: "mark" is not a part of the title`);
+      }
       const body = path.join(directory, `${locale}.md`);
       if (!fs.existsSync(body)) {
         errors.push(`${where}: copy lists "${locale}" but ${rel(body)} does not exist`);
@@ -472,6 +476,11 @@ function checkStudies(locales) {
       if (study.chapters.length === 0) errors.push(`${at}: has no chapters`);
       if (study.appIcon !== undefined) requirePublicFile(study.appIcon, `${at}: appIcon`);
       requireUnique(study.chapters.map((chapter) => chapter.key), `${at}: chapter key`);
+      for (const text of stringsIn(study)) {
+        // Outside code, `==` opens and closes a marked phrase.
+        const signs = text.replace(/`[^`]*`/g, '').match(/(?<!=)==(?!=)/g);
+        if (signs && signs.length % 2) errors.push(`${at}: "==" without its pair in "${text.slice(0, 60)}"`);
+      }
 
       const own = outline(study);
       if (own.map((c) => c.split('(')[0]).join() !== englishOutline.map((c) => c.split('(')[0]).join()) {

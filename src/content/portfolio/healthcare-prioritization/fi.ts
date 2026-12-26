@@ -1,7 +1,7 @@
 import type { CaseStudy } from '../../schema';
 
 const study: CaseStudy = {
-  title: 'Terveydenhuollon tuotepriorisointi',
+  title: 'Terveydenhuollon ==tuotepriorisointi==',
   subtitle: 'Strateginen konfliktinratkaisu SaaS-palvelussa',
   roles: ['Tuoteomistaja (Product Owner)'],
   facts: [
@@ -12,6 +12,7 @@ const study: CaseStudy = {
   ],
   actions: {
     prototype: 'Kokeile simulaattoria',
+    deck: 'Johdon esitys',
     designSystem: 'Tarkastele suunnittelu\u00ADjärjestelmää',
   },
   chapters: [
@@ -20,15 +21,14 @@ const study: CaseStudy = {
       title: 'Konteksti',
       blocks: [
         {
+          type: 'quote',
+          text: 'Sairaanhoitajia ja lääkäreitä tukevassa terveydenhuollon SaaS-alustassa priorisoinnissa ei ole kyse vain liiketoiminta-arvosta – ==kyse on potilasturvallisuudesta.==',
+        },
+        {
           type: 'prose',
-          lead: true,
           paragraphs: [
             'Tasapainoilu tiukan sääntelyn noudattamisen ja ketterän tuotekehityksen välillä. Tapaustutkimus priorisoinnista, sidosryhmien hallinnasta ja prosessien optimoinnista.',
           ],
-        },
-        {
-          type: 'quote',
-          text: 'Sairaanhoitajia ja lääkäreitä tukevassa terveydenhuollon SaaS-alustassa priorisoinnissa ei ole kyse vain liiketoiminta-arvosta – kyse on potilasturvallisuudesta.',
         },
         {
           type: 'prose',
@@ -56,6 +56,7 @@ const study: CaseStudy = {
             {
               header: 'Potilasturvallisuus `HC\u2011134`',
               cells: ['Kriittinen', 'Työn alla', 'Tietojen synkronointivirheiden korjaaminen. **Ei neuvoteltavissa.**'],
+              marked: true,
             },
             {
               header: 'Hoitaja-UX `HC\u2011142`',
@@ -72,6 +73,8 @@ const study: CaseStudy = {
             {
               header: 'Automaattiset viestit `HC\u2011168`',
               cells: ['—', 'Hylätty', 'Kiireelliset viestit, jotka lähtisivät automaattisesti lomakevastausten perusteella.'],
+              marked: true,
+              struck: true,
             },
           ],
         },
@@ -105,7 +108,7 @@ const study: CaseStudy = {
               status: 'Hylätty',
               context: 'Automaattiset kiireelliset viestit lomakevastausten perusteella.',
               decision:
-                'Hylkäsimme pyynnön **korkean kliinisen riskin** sekä lääketieteellisen valvonnan ja sääntelyn edellyttämien suojakeinojen puutteen vuoksi.',
+                'Hylkäsimme pyynnön ==korkean kliinisen riskin== sekä lääketieteellisen valvonnan ja sääntelyn edellyttämien suojakeinojen puutteen vuoksi.',
             },
             {
               title: 'HL7/FHIR-vienti',
@@ -153,18 +156,11 @@ const study: CaseStudy = {
           ],
         },
         {
-          type: 'matrix',
+          type: 'standoff',
           caption: 'Kaksi kantaa samaan julkaisuun',
-          columns: ['Osapuoli', 'Kanta', 'Perustelu'],
-          rows: [
-            {
-              header: 'QA-tiimi',
-              cells: ['Vaati viivästystä', 'Puutteellinen dokumentaatio'],
-            },
-            {
-              header: 'Teknologiajohtaja',
-              cells: ['Vaati julkaisua', 'Aikataulussa pysyminen'],
-            },
+          sides: [
+            { name: 'QA-tiimi', position: 'Vaati viivästystä', reason: 'Puutteellinen dokumentaatio' },
+            { name: 'Teknologiajohtaja', position: 'Vaati julkaisua', reason: 'Aikataulussa pysyminen' },
           ],
         },
         { type: 'heading', text: 'Konfliktinratkaisu' },
@@ -193,13 +189,18 @@ const study: CaseStudy = {
     },
     {
       key: 'prevention',
-      title: 'Ennaltaehkäisystrategia',
+      title: 'Ennaltaehkäisy\u00ADstrategia',
       blocks: [
         {
           type: 'prose',
           paragraphs: [
-            'Ratkaistaksemme pysyvästi nopeuden ja turvallisuuden välisen ristiriidan suunnittelimme toimitusprosessimme uudelleen.',
+            'Ratkaistaksemme pysyvästi nopeuden ja turvallisuuden välisen ristiriidan ==suunnittelimme toimitusprosessimme uudelleen.==',
           ],
+        },
+        {
+          type: 'note',
+          label: 'Shift-Left-käsite',
+          text: 'Kriittisten testaus- ja vaatimustenmukaisuustoimien siirtäminen kehityskaaren aikaisempaan vaiheeseen (”vasemmalle”) sen sijaan, että odotettaisiin lopputarkistuksia.',
         },
         {
           type: 'features',
@@ -216,11 +217,6 @@ const study: CaseStudy = {
             },
           ],
         },
-        {
-          type: 'note',
-          label: 'Shift-Left-käsite',
-          text: 'Kriittisten testaus- ja vaatimustenmukaisuustoimien siirtäminen kehityskaaren aikaisempaan vaiheeseen (”vasemmalle”) sen sijaan, että odotettaisiin lopputarkistuksia.',
-        },
       ],
     },
     {
@@ -235,12 +231,12 @@ const study: CaseStudy = {
         },
         {
           type: 'features',
-          columns: 3,
+          large: true,
           items: [
             {
               icon: 'health_and_safety',
               title: 'Vaikutuslähtöinen',
-              text: 'Potilasturvallisuus ja luotettavuus tulevat aina ensin.',
+              text: 'Potilasturvallisuus ja luotettavuus ==tulevat aina ensin.==',
             },
             {
               icon: 'speed',

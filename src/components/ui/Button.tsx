@@ -58,7 +58,12 @@ const buttonIconSlotClassName = [
 function ButtonIconSlot({ children }: { children: React.ReactNode }) {
   if (!children) return null;
 
-  return <span className={buttonIconSlotClassName}>{children}</span>;
+  // The inner span keeps the underline of a tertiary button to its words.
+  return (
+    <span className="shrink-0">
+      <span className={buttonIconSlotClassName}>{children}</span>
+    </span>
+  );
 }
 
 const Button = forwardRef<HTMLButtonElement, ButtonProps>(

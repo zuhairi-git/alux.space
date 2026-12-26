@@ -1,7 +1,7 @@
 import type { CaseStudy } from '../../schema';
 
 const study: CaseStudy = {
-  title: 'Intelligence by Design',
+  title: 'Intelligence ==by Design==',
   subtitle: 'Tekoälyintegraation vaikutus ja luottamus tuotantokäytössä olevassa analytiikka-alustassa.',
   roles: ['Yritysten tekoäly', 'UX-tutkimus'],
   facts: [
@@ -23,7 +23,7 @@ const study: CaseStudy = {
           type: 'prose',
           lead: true,
           paragraphs: [
-            'Monet tekoälyominaisuudet jäävät irrallisiksi kokeiluiksi: koristeellisiksi chat-painikkeiksi, joita kokeillaan kerran ja jotka sitten unohdetaan.',
+            'Monet tekoälyominaisuudet jäävät irrallisiksi kokeiluiksi: koristeellisiksi chat-painikkeiksi, ==joita kokeillaan kerran ja jotka sitten unohdetaan.==',
             'Webropolilla tavoitteena oli upottaa älykkyys suoraan kyselysuunnittelun, avoimen palautteen luokittelun ja johdon raportoinnin kriittisimpiin vaiheisiin.',
           ],
         },
@@ -108,7 +108,7 @@ const study: CaseStudy = {
       blocks: [
         {
           type: 'prose',
-          paragraphs: ['Kolme lukua tiivistää muutoksen: ajan, käsin tehtävät siirrot ja koetun käytettävyyden. Aika tarkoittaa tässä raportin laatimisen koko kestoa, ei edellä vertailtuja aktiivisia työminuutteja.'],
+          paragraphs: ['Kolme lukua tiivistää muutoksen: ==ajan, käsin tehtävät siirrot ja koetun käytettävyyden.== Aika tarkoittaa tässä raportin laatimisen koko kestoa, ei edellä vertailtuja aktiivisia työminuutteja.'],
         },
         {
           type: 'metrics',

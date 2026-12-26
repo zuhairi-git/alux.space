@@ -47,6 +47,16 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
+## Design
+
+Light paper, near-black ink, thin rules and one yellow highlighter, set in IBM Plex. The values are CSS custom properties in `src/design-system/tokens.css`. The live reference, with every component, is on `/design`.
+
+- [Conventions](src/design-system/CONVENTIONS.md): the rules of the look and the code.
+- [Contributing](src/design-system/CONTRIBUTING.md): how to change a token or add a component.
+- [Components](src/components/README.md): what to use before writing a new one.
+
+A visitor can also open the site in one of four other worlds. They share the components and change the tokens (`src/design-system/worlds`).
+
 ## Icons and images
 
 **Icons.** The site ships only the icons it uses. The full Font Awesome kit stays in `assets/font-awesome` and is never deployed. After using an icon for the first time, run `npm run icons`; the build fails if one is missing.

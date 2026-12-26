@@ -10,7 +10,7 @@
  *   1. item               numbered list
  *   > quote               last line `> — Name` becomes the attribution
  *   ```lang … ```         code
- *   **strong**  *emphasis*  `code`  [text](https://…)
+ *   **strong**  *emphasis*  `code`  [text](https://…)  ==highlighted==
  *
  * `#` is not allowed in a body: the page title is the only h1. Anything the
  * parser does not recognise is reported in `problems`, which fails
@@ -23,6 +23,7 @@ export type Inline =
   | { type: 'text'; text: string }
   | { type: 'strong'; children: Inline[] }
   | { type: 'em'; children: Inline[] }
+  | { type: 'mark'; children: Inline[] }
   | { type: 'code'; text: string }
   | { type: 'link'; href: string; children: Inline[] };
 
@@ -57,11 +58,12 @@ export interface OutlineEntry {
 
 /* ── Inline ───────────────────────────────────────────────────────────────── */
 
-const INLINE_PATTERNS: { type: 'code' | 'link' | 'strong' | 'em'; pattern: RegExp }[] = [
+const INLINE_PATTERNS: { type: 'code' | 'link' | 'strong' | 'em' | 'mark'; pattern: RegExp }[] = [
   { type: 'code', pattern: /`([^`]+)`/ },
   { type: 'link', pattern: /\[([^\]]+)\]\(([^)\s]+)\)/ },
   { type: 'strong', pattern: /\*\*([^*]+(?:\*(?!\*)[^*]*)*)\*\*/ },
   { type: 'em', pattern: /\*([^*\s][^*]*)\*/ },
+  { type: 'mark', pattern: /==([^=]+)==/ },
 ];
 
 export function parseInline(source: string): Inline[] {

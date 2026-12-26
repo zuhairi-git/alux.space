@@ -9,22 +9,23 @@ import { drawSlide } from './pptx-slides';
 
 /** Where the title goes on each kind of slide, and its size in points. */
 const TITLES: Record<DeckSlide['kind'], Box & { size: number; valign?: 'top' | 'bottom' }> = {
-  title: { x: PAD, y: 2.0, w: 7.2, h: 2.7, size: 50, valign: 'bottom' },
+  title: { x: PAD, y: 1.75, w: INNER, h: 3.4, size: 72, valign: 'bottom' },
   agenda: { x: PAD, y: PAD, w: 4, h: 1, size: 48 },
   criteria: { x: PAD, y: 1.02, w: 7.2, h: 1.3, size: 26 },
   ranking: { x: PAD, y: 0.98, w: INNER, h: 0.6, size: 26 },
   rejected: { x: PAD, y: 0.98, w: INNER, h: 0.6, size: 26 },
   reasons: { x: PAD, y: 0.98, w: INNER, h: 0.8, size: 36 },
   sides: { x: PAD, y: 0.98, w: INNER, h: 0.8, size: 36 },
-  statement: { x: PAD, y: 1.1, w: 10.6, h: 3.2, size: 54 },
+  statement: { x: PAD, y: 1.0, w: INNER, h: 3.6, size: 66 },
   steps: { x: PAD, y: 0.98, w: INNER, h: 0.8, size: 34 },
   actions: { x: PAD, y: 0.98, w: INNER, h: 0.95, size: 26 },
   meetings: { x: PAD, y: 0.98, w: INNER, h: 0.8, size: 36 },
-  principles: { x: PAD, y: 1.02, w: INNER, h: 1.75, size: 48 },
-  closing: { x: PAD, y: 0.9, w: INNER, h: 1.1, size: 56 },
+  principles: { x: PAD, y: 1.0, w: INNER, h: 1.7, size: 48 },
+  closing: { x: PAD, y: 0.75, w: INNER, h: 1.4, size: 72 },
 };
 
-const onAccent = (slide: DeckSlide) => slide.kind === 'statement' || slide.kind === 'closing';
+/** The slides that are one page of highlighter, as on the web. */
+const isMarked = (slide: DeckSlide) => slide.kind === 'statement' || slide.kind === 'closing';
 
 export async function buildPptx(deck: DeckContent, options: ExportOptions): Promise<Blob> {
   const { colors, rtl } = options;
@@ -42,11 +43,11 @@ export async function buildPptx(deck: DeckContent, options: ExportOptions): Prom
   const agenda = deck.slides.find((slide) => slide.kind === 'agenda');
 
   deck.slides.forEach((slide, index) => {
-    const accent = onAccent(slide);
+    const onMark = isMarked(slide);
     const { size, valign, ...box } = TITLES[slide.kind];
     file.defineSlideMaster({
       title: slide.key,
-      background: { color: accent ? colors.accent : colors.paper },
+      background: { color: onMark ? colors.mark : colors.paper },
       ...(index > 0
         ? {
             slideNumber: {
@@ -58,7 +59,7 @@ export async function buildPptx(deck: DeckContent, options: ExportOptions): Prom
               align: rtl ? 'left' : 'right',
               fontFace: FONT,
               fontSize: 10,
-              color: accent ? colors.onAccent : colors.muted,
+              color: onMark ? colors.onMark : colors.muted,
             },
           }
         : null),
@@ -73,7 +74,7 @@ export async function buildPptx(deck: DeckContent, options: ExportOptions): Prom
               fontSize: size,
               fontFace: FONT,
               bold: true,
-              color: accent ? colors.onAccent : colors.ink,
+              color: onMark ? colors.onMark : colors.ink,
               align: rtl ? 'right' : 'left',
               valign: valign ?? 'top',
               margin: 0,
@@ -85,11 +86,11 @@ export async function buildPptx(deck: DeckContent, options: ExportOptions): Prom
     });
 
     const page = file.addSlide({ masterName: slide.key });
-    const sheet = new Sheet(page, options, accent ? 'onAccent' : 'ink');
+    const sheet = new Sheet(page, options, onMark ? 'onMark' : 'ink');
     sheet.title(slide.title, { size, bold: true });
     const part = slide.part === undefined ? undefined : agenda?.items[slide.part]?.title;
     if (part) {
-      sheet.text(part, { x: PAD, y: 0.55, w: INNER, h: 0.3 }, { size: 12, color: accent ? 'onAccent' : 'accent' });
+      sheet.text(part, { x: PAD, y: 0.55, w: INNER, h: 0.3 }, { size: 12, color: onMark ? 'onMark' : 'muted' });
     }
     drawSlide(sheet, slide, (key) => deck.slides.findIndex((other) => other.key === key) + 1);
   });

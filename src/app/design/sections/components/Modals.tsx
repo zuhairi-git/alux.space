@@ -3,34 +3,41 @@
 import React, { useState } from 'react';
 import Modal from '@/components/ui/Modal';
 import Button from '@/components/ui/Button';
-import DemoSection from '../../shared/DemoSection';
+import { Sample, Samples } from '../../shared/Samples';
+import Usage from '../../shared/Usage';
+
+const SIZES = [
+  { size: 'sm', name: 'Small', note: 'A question with two answers.' },
+  { size: 'md', name: 'Medium', note: 'A short form or a few paragraphs.' },
+  { size: 'lg', name: 'Large', note: 'A table or a preview.' },
+] as const;
 
 export default function ModalSection() {
-  const [openSm, setOpenSm] = useState(false);
-  const [openMd, setOpenMd] = useState(false);
-  const [openLg, setOpenLg] = useState(false);
+  const [open, setOpen] = useState<(typeof SIZES)[number] | null>(null);
   return (
-    <DemoSection code={`import { Modal } from '@/design-system';
+    <>
+      <Samples>
+        {SIZES.map((entry) => (
+          <Sample key={entry.size} name={entry.name} note={entry.note}>
+            <Button variant="secondary" onClick={() => setOpen(entry)}>
+              Open it
+            </Button>
+          </Sample>
+        ))}
+      </Samples>
+      <Modal open={open !== null} onClose={() => setOpen(null)} title={`${open?.name ?? ''} window`} size={open?.size}>
+        <p className="type-body">
+          The Tab key stays inside the window. The Escape key, the cross and a click beside the window close it, and the
+          focus goes back to the button that opened it.
+        </p>
+      </Modal>
+      <Usage
+        code={`import { Modal } from '@/design-system';
 
-<Modal open={isOpen} onClose={() => setOpen(false)} title="Dialog Title" size="md">
-  <p>Modal content goes here.</p>
-</Modal>`}>
-      <div className="space-y-4">
-        <div className="flex flex-wrap gap-3">
-          <Button variant="primary" size="sm" onClick={() => setOpenSm(true)}>Open Small</Button>
-          <Button variant="secondary" size="sm" onClick={() => setOpenMd(true)}>Open Medium</Button>
-          <Button variant="outline" size="sm" onClick={() => setOpenLg(true)}>Open Large</Button>
-        </div>
-        <Modal open={openSm} onClose={() => setOpenSm(false)} title="Small Dialog" size="sm">
-          <p className="type-ui-body text-muted-foreground">This is a small modal. Press Escape or click the backdrop to close.</p>
-        </Modal>
-        <Modal open={openMd} onClose={() => setOpenMd(false)} title="Medium Dialog" size="md">
-          <p className="type-ui-body text-muted-foreground">This is the default medium-sized modal with focus trapping and keyboard dismissal.</p>
-        </Modal>
-        <Modal open={openLg} onClose={() => setOpenLg(false)} title="Large Dialog" size="lg">
-          <p className="type-ui-body text-muted-foreground">A larger modal for content-heavy dialogs. Supports all three themes automatically.</p>
-        </Modal>
-      </div>
-    </DemoSection>
+<Modal open={open} onClose={() => setOpen(false)} title="Remove the list?" size="sm">
+  <p className="type-body">…</p>
+</Modal>`}
+      />
+    </>
   );
 }

@@ -14,6 +14,8 @@ interface SliderProps {
   /** One line under the control. */
   helperText?: string;
   disabled?: boolean;
+  /** `lg` sets the label and the value at lead size. */
+  size?: 'md' | 'lg';
   className?: string;
 }
 
@@ -35,18 +37,24 @@ export default function Slider({
   valueText,
   helperText,
   disabled = false,
+  size = 'md',
   className = '',
 }: SliderProps) {
   const id = useId();
+  const large = size === 'lg';
   const share = max > min ? ((value - min) / (max - min)) * 100 : 0;
 
   return (
-    <div className={`space-y-1 ${disabled ? 'opacity-50' : ''} ${className}`}>
+    <div className={`${large ? '' : 'space-y-1'} ${disabled ? 'opacity-50' : ''} ${className}`}>
       <div className="flex items-baseline justify-between gap-3">
-        <label htmlFor={id} className="type-ui-label text-[var(--foreground)]">
+        <label htmlFor={id} className={`${large ? 'type-lead' : 'type-ui-label'} text-[var(--foreground)]`}>
           {label}
         </label>
-        <output htmlFor={id} className="type-ui-data text-[var(--foreground)]" dir="ltr">
+        <output
+          htmlFor={id}
+          className={`${large ? 'type-lead font-semibold nums-tabular' : 'type-ui-data'} text-[var(--foreground)]`}
+          dir="ltr"
+        >
           {valueText ?? value}
         </output>
       </div>

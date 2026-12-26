@@ -3,9 +3,7 @@
 import React, { Suspense, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useSearchParams } from 'next/navigation';
-import ThemeSwitch from '@/components/ThemeSwitch';
-import Button, { ButtonIcon } from '@/components/ui/Button';
-import Icon from '@/components/ui/Icon';
+import Button from '@/components/ui/Button';
 import Sidebar from './Sidebar';
 
 const SIDEBAR_ID = 'design-sidebar';
@@ -55,33 +53,26 @@ function DesignFrame({ children }: { children: React.ReactNode }) {
   }, [menuOpen]);
 
   return (
-    <div className="h-dvh flex flex-col">
-      <div className="lg:hidden shrink-0 flex items-center gap-2 px-3 py-2 border-b border-[var(--card-border)] bg-[var(--background)]">
+    <div className="flex h-dvh flex-col">
+      <header className="px-page rule-b flex shrink-0 items-center justify-between gap-4 py-1 lg:hidden">
+        {/* A label, not a heading: each design page has its own h1. */}
+        <Link href="/design" onClick={closeMenu} className="type-ui-heading inline-flex min-h-11 items-center">
+          <span className="mark-sweep">ALUX design system</span>
+        </Link>
         <Button
           ref={menuButton}
           type="button"
-          variant="icon"
-          size="lg"
-          aria-label="Sections"
+          variant="tertiary"
+          size="sm"
           aria-expanded={menuOpen}
           aria-controls={SIDEBAR_ID}
           onClick={() => setMenuOpen(!menuOpen)}
         >
-          <ButtonIcon name={menuOpen ? 'close' : 'menu'} emphasis="icon-only" />
+          {menuOpen ? 'Close' : 'Sections'}
         </Button>
-        {/* A label, not a heading: each design page has its own h1. */}
-        <p className="type-ui-title flex-1">Design System</p>
-        <Link
-          href="/"
-          aria-label="Back to site"
-          className="grid place-items-center size-11 rounded-lg text-muted-foreground hover:text-foreground hover:bg-foreground/8 transition-colors focus-visible:outline-2 focus-visible:outline-[var(--primary)]"
-        >
-          <Icon name="home" size="md" />
-        </Link>
-        <ThemeSwitch />
-      </div>
+      </header>
 
-      <div className="relative flex flex-1 min-h-0 overflow-hidden">
+      <div className="relative flex min-h-0 flex-1 overflow-hidden">
         <Sidebar
           id={SIDEBAR_ID}
           open={menuOpen}
@@ -90,17 +81,15 @@ function DesignFrame({ children }: { children: React.ReactNode }) {
           onPreviewDirChange={setPreviewDir}
         />
 
-        {menuOpen && <div aria-hidden="true" className="absolute inset-0 z-20 bg-black/30 lg:hidden" onClick={closeMenu} />}
-
         <main
           ref={main}
           id="main-content"
           tabIndex={-1}
           dir={previewDir}
           inert={menuOpen}
-          className="flex-1 min-w-0 min-h-0 overflow-y-auto focus:outline-none"
+          className="min-h-0 min-w-0 flex-1 overflow-x-hidden overflow-y-auto focus:outline-none"
         >
-          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-10 py-8">{children}</div>
+          <div className="px-page pt-8 pb-24 lg:pt-12">{children}</div>
         </main>
       </div>
     </div>

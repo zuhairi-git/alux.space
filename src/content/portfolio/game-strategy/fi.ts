@@ -1,7 +1,7 @@
 import type { CaseStudy } from '../../schema';
 
 const study: CaseStudy = {
-  title: 'Pelinkehitys- ja markkinointi\u00ADstrategia',
+  title: 'Pelinkehitys- ja ==markkinointi\u00ADstrategia==',
   subtitle:
     'Dataohjattu lähestymistapa pelisuunnitteluun, käyttäjäkokemukseen ja kasvustrategiaan — käyttäjäpersoonista julkaisusuunnitelmiin.',
   roles: ['Pelisuunnittelu', 'Markkinointistrategia', 'Käyttäjätutkimus', 'Kasvu'],
@@ -24,7 +24,7 @@ const study: CaseStudy = {
           type: 'prose',
           lead: true,
           paragraphs: [
-            'Tämä strateginen tapaustutkimus yhdistää pelisuunnittelun, markkinointistrategian ja käyttäjätutkimuksen yhtenäiseksi viitekehykseksi. Jokainen päätös — mekaniikasta monetisaatioon — pohjautuu kohderyhmätietoihin ja käyttäjäpersooniin.',
+            'Tämä strateginen tapaustutkimus yhdistää pelisuunnittelun, markkinointistrategian ja käyttäjätutkimuksen yhtenäiseksi viitekehykseksi. Jokainen päätös — mekaniikasta monetisaatioon — ==pohjautuu kohderyhmätietoihin ja käyttäjäpersooniin.==',
           ],
         },
         {
@@ -442,7 +442,7 @@ const study: CaseStudy = {
     },
     {
       key: 'marketing-and-launch',
-      title: 'Markkinointistrategia, julkaisu ja yhteisö',
+      title: 'Markkinointi\u00ADstrategia, julkaisu ja yhteisö',
       icon: 'campaign',
       blocks: [
         {
@@ -616,7 +616,7 @@ const study: CaseStudy = {
           items: [
             '**Käyttäjälähtöinen.** Jokainen mekaniikka, ominaisuus ja markkinointikanava on jäljitettävissä tunnistettuun käyttäjätarpeeseen.',
             '**Dataohjattu.** Kvantitatiiviset mittarit ohjaavat priorisointia, ja näyttö tulee persoonatiedoista ja vertailuarvoista.',
-            '**Strateginen linjaus.** Suunnittelu, kehitys ja markkinointi toimivat yhtenäisenä järjestelmänä — ei erillisinä toimintoina.',
+            '**Strateginen linjaus.** Suunnittelu, kehitys ja markkinointi toimivat ==yhtenäisenä järjestelmänä — ei erillisinä toimintoina.==',
           ],
         },
       ],

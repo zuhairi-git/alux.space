@@ -60,7 +60,7 @@ export default function Progress({
             cy={svgSize / 2}
             r={radius}
             fill="none"
-            stroke="var(--card-border)"
+            stroke="var(--fill)"
             strokeWidth={stroke}
           />
           {/* Progress circle */}
@@ -71,7 +71,6 @@ export default function Progress({
             fill="none"
             stroke="var(--primary)"
             strokeWidth={stroke}
-            strokeLinecap="round"
             strokeDasharray={circumference}
             strokeDashoffset={offset}
             className="transition-all duration-500 ease-out"
@@ -91,9 +90,9 @@ export default function Progress({
     <div className={className}>
       {(label || showValue) && (
         <div className="flex items-center justify-between mb-1.5">
-          {label && <span className="text-sm font-medium text-[var(--foreground)] opacity-80">{label}</span>}
+          {label && <span className="type-ui-label text-[var(--foreground)]">{label}</span>}
           {showValue && (
-            <span className="text-xs font-medium text-[var(--foreground)] opacity-60">
+            <span className="type-ui-meta nums-tabular font-semibold text-[var(--foreground)]">
               {Math.round(percentage)}%
             </span>
           )}
@@ -105,7 +104,7 @@ export default function Progress({
         aria-valuemin={0}
         aria-valuemax={max}
         aria-label={label || `${Math.round(percentage)}% complete`}
-        className={`w-full bg-[var(--card-border)] rounded-full overflow-hidden ${linearHeight[size]}`}
+        className={`w-full bg-[var(--fill)] rounded-full overflow-hidden ${linearHeight[size]}`}
       >
         <div
           className="h-full bg-[var(--primary)] rounded-full transition-all duration-500 ease-out"

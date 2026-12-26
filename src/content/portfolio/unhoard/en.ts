@@ -1,7 +1,7 @@
 import type { CaseStudy } from '../../schema';
 
 const study: CaseStudy = {
-  title: 'Unhoard',
+  title: '==Unhoard==',
   subtitle: 'A shelf puzzle where every move does the same thing every time',
   appIcon: '/images/portfolio/unhoard/icon.png',
   roles: ['Game Design', 'Puzzle Design', 'Visual Design', 'Accessibility', 'Kotlin Multiplatform'],
@@ -21,7 +21,7 @@ const study: CaseStudy = {
           type: 'prose',
           lead: true,
           paragraphs: [
-            'Slide a shelf, and whatever stands on it rides along. When it runs out of shelf, it falls. Bring every treasure home to its chest. That is the whole game, and the thinking is in the order.',
+            'Slide a shelf, and whatever stands on it rides along. When it runs out of shelf, it falls. Bring every treasure home to its chest. That is the whole game, and ==the thinking is in the order.==',
             'There are 48 puzzles in four dens, each kept by an animal that collects things, and a new puzzle every day. Nothing depends on speed or luck, and undo is free and unlimited.',
           ],
         },
@@ -151,7 +151,7 @@ const study: CaseStudy = {
         {
           type: 'list',
           items: [
-            'If the outcome can change, the player learns to retry instead of to think. Certainty made the game harder and fairer at once.',
+            'If the outcome can change, the player learns to retry instead of to think. ==Certainty made the game harder and fairer at once.==',
             'A solver is a design tool. It proves the score, writes the hints and finds boards I would not have drawn.',
             'Taking away timers, lives and the losing screen does not make a puzzle easier. It takes away the reasons to stop trying.',
             'One gold thing per screen settles most layout arguments.',

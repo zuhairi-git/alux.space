@@ -1,7 +1,7 @@
 import type { CaseStudy } from '../../schema';
 
 const study: CaseStudy = {
-  title: 'PromptForge Desktop Studio',
+  title: '==PromptForge== Desktop Studio',
   subtitle: 'Turning structured product prompts directly into tokenized, accessible UI specifications.',
   roles: ['Desktop Workbench', 'AI Design Tooling', 'Design Tokens'],
   facts: [
@@ -23,7 +23,7 @@ const study: CaseStudy = {
           type: 'prose',
           lead: true,
           paragraphs: [
-            'Unconstrained AI UI generators output throwaway screenshots with hardcoded hex colors and broken accessibility. PromptForge constrains generation to your semantic design-system tokens, target OS conventions, and WCAG 2.2 AA rules.',
+            'Unconstrained AI UI generators output throwaway screenshots with hardcoded hex colors and broken accessibility. PromptForge ==constrains generation to your semantic design-system tokens==, target OS conventions, and WCAG 2.2 AA rules.',
           ],
         },
         {
@@ -224,7 +224,7 @@ const study: CaseStudy = {
         {
           type: 'prose',
           paragraphs: [
-            'Each preset is a screen where people act on what they read: a revenue figure, an allergy, a message an agent is about to send. Each comes with the requirements that kind of screen has to meet.',
+            'Each preset is a screen where ==people act on what they read==: a revenue figure, an allergy, a message an agent is about to send. Each comes with the requirements that kind of screen has to meet.',
           ],
         },
         {

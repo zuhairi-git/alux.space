@@ -1,7 +1,7 @@
 import type { CaseStudy } from '../../schema';
 
 const study: CaseStudy = {
-  title: 'Inklusiivinen suunnittelu\u00ADjärjestelmä',
+  title: '==Inklusiivinen== suunnittelu\u00ADjärjestelmä',
   subtitle: 'Suunnittelufilosofia, jossa saavutettavuus tulee ensin',
   roles: ['Skaalautuva suunnittelujärjestelmä', 'WCAG 2.2 AA', 'ARIA 1.2'],
   facts: [
@@ -24,7 +24,7 @@ const study: CaseStudy = {
           type: 'prose',
           lead: true,
           paragraphs: [
-            'Rakennamme inklusiivisten digitaalisten tuotteiden tulevaisuutta tutkimuksesta toteutukseen. Tämä järjestelmä on miljoonien käyttäjien sovellusten perustana, ja sen tavoitteena on, ettei ketään jätetä jälkeen.',
+            'Rakennamme inklusiivisten digitaalisten tuotteiden tulevaisuutta tutkimuksesta toteutukseen. Tämä järjestelmä on miljoonien käyttäjien sovellusten perustana, ja sen tavoitteena on, ==ettei ketään jätetä jälkeen.==',
           ],
         },
         {
@@ -40,7 +40,7 @@ const study: CaseStudy = {
         },
         {
           type: 'quote',
-          text: 'Jos rakennamme saavutettavuuden suunnittelujärjestelmämme ytimeen, tiimit luovat luonnostaan inklusiivisempia tuotteita.',
+          text: 'Jos rakennamme saavutettavuuden suunnittelu\u00ADjärjestelmämme ytimeen, tiimit luovat luonnostaan inklusiivisempia tuotteita.',
           cite: 'Hypoteesimme',
         },
         { type: 'heading', text: 'Tavoitteet' },
@@ -58,7 +58,7 @@ const study: CaseStudy = {
     },
     {
       key: 'process',
-      title: 'Suunnitteluprosessini',
+      title: 'Suunnittelu\u00ADprosessini',
       icon: 'route',
       blocks: [
         {
@@ -244,7 +244,7 @@ const study: CaseStudy = {
     },
     {
       key: 'system',
-      title: 'Suunnittelujärjestelmä',
+      title: 'Suunnittelu\u00ADjärjestelmä',
       icon: 'design_services',
       blocks: [
         {
@@ -289,7 +289,7 @@ const study: CaseStudy = {
       blocks: [
         {
           type: 'prose',
-          paragraphs: ['Kolme teknistä standardia koskee jokaista komponenttia.'],
+          paragraphs: ['Kolme teknistä standardia ==koskee jokaista komponenttia.=='],
         },
         {
           type: 'list',

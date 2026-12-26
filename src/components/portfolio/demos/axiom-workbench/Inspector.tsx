@@ -1,22 +1,16 @@
 'use client';
 
 import React from 'react';
-import { Button, Icon } from '@/design-system';
 import { formatRatio, type Rgba } from '@/utils/color-contrast';
 import type { WorkbenchCopy } from '@/content/portfolio/axiom/demo';
 import { MIN_TARGET, type PartReading, type Reading, type TokenUse } from './measure';
 import type { PartId, PartSpec } from './model';
 import { toCss, toValue } from './remedy';
 
-/** Pass or fail, in a word, a shape and a colour. */
+/** Pass or fail, in a word. A failure is red as well, except on the highlighter, where all text is ink. */
 export function Verdict({ pass, copy }: { pass: boolean; copy: WorkbenchCopy }) {
   return (
-    <span
-      className={`inline-flex shrink-0 items-center gap-1 type-ui-label ${
-        pass ? 'text-[var(--color-success)]' : 'text-[var(--color-error)]'
-      }`}
-    >
-      <Icon name={pass ? 'check_circle' : 'error'} size="xs" />
+    <span className={`shrink-0 type-body-sm font-semibold ${pass ? '' : 'text-[var(--color-error)] group-aria-pressed:text-mark-ink'}`}>
       {pass ? copy.pass : copy.fail}
     </span>
   );
@@ -26,7 +20,7 @@ export function Swatch({ colour }: { colour: string }) {
   return (
     <span
       aria-hidden="true"
-      className="inline-block size-4 shrink-0 rounded border border-[var(--border-strong)]"
+      className="inline-block size-4 shrink-0 self-center border border-[var(--foreground)]"
       style={{ background: colour }}
     />
   );
@@ -40,7 +34,7 @@ function Colour({ painted, seen, copy }: { painted: Rgba; seen: Rgba; copy: Work
       <bdi dir="ltr">{toValue(painted)}</bdi>
       {!same && (
         <>
-          <span className="type-ui-meta text-[var(--muted-foreground)]">{copy.seenAs}</span>
+          <span className="type-micro text-quiet">{copy.seenAs}</span>
           <Swatch colour={toCss(seen)} />
           <bdi dir="ltr">{toValue(seen)}</bdi>
         </>
@@ -53,9 +47,9 @@ const tokenText = ({ name, share }: TokenUse) => (share === 100 ? name : `${name
 
 function Row({ term, children }: { term: string; children: React.ReactNode }) {
   return (
-    <div className="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-3 py-2 border-t border-[var(--border-subtle)]">
-      <dt className="type-ui-label text-[var(--muted-foreground)]">{term}</dt>
-      <dd className="min-w-0 type-ui-data wrap-anywhere">{children}</dd>
+    <div className="rule-t grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-4 py-2">
+      <dt className="type-body-sm text-quiet">{term}</dt>
+      <dd className="min-w-0 type-body-sm nums-tabular wrap-anywhere">{children}</dd>
     </div>
   );
 }
@@ -81,51 +75,49 @@ export default function Inspector({ copy, specs, reading, selected, onSelect }: 
   const overflow = reading ? reading.content - reading.box : 0;
 
   return (
-    <section aria-label={copy.inspector} className="surface-elevated rounded-2xl p-4 @2xl/demo:p-5 space-y-4">
-      <div className="space-y-1">
-        <h4 className="type-ui-heading">{copy.inspector}</h4>
-        <p className="type-ui-meta text-[var(--muted-foreground)]">{copy.inspectorHint}</p>
-      </div>
+    <section aria-label={copy.inspector} className="rule-t-strong min-w-0 pt-4">
+      <h4 className="type-h3">{copy.inspector}</h4>
+      <p className="pb-4 type-body-sm text-quiet">{copy.inspectorHint}</p>
 
-      <ul className="space-y-1.5">
+      <ul>
         {specs.map((spec) => {
           const part = reading?.parts.find((entry) => entry.id === spec.id);
-          const active = selected?.id === spec.id;
           return (
-            <li key={spec.id}>
-              <Button
+            <li key={spec.id} className="rule-t">
+              {/* eslint-disable-next-line design-system/no-raw-html-elements -- a full-width row, not a button shape */}
+              <button
                 type="button"
-                variant="tertiary"
-                size="sm"
-                aria-pressed={active}
+                aria-pressed={selected?.id === spec.id}
                 onClick={() => onSelect(spec.id)}
-                className={`w-full h-auto! min-h-11 justify-between! gap-3! rounded-lg! border px-3! py-1.5 text-start text-[var(--foreground)]! ${
-                  active
-                    ? 'border-[var(--project-accent)] bg-[var(--project-tint)]!'
-                    : 'border-[var(--border-subtle)] bg-[var(--surface-1)]!'
-                }`}
+                className="mark-fill group flex min-h-14 w-full cursor-pointer items-center justify-between gap-4 px-3 py-1.5 text-start"
               >
-                <span className="min-w-0 type-ui-label">{copy.parts[spec.id]}</span>
-                <span className="flex shrink-0 items-center gap-3">
-                  <bdi dir="ltr" className="type-ui-data nums-tabular">
+                <span className="min-w-0 type-lead">
+                  <span className="mark-sweep">{copy.parts[spec.id]}</span>
+                </span>
+                <span className="flex shrink-0 items-baseline gap-4">
+                  <bdi dir="ltr" className="type-lead font-semibold nums-tabular">
                     {part ? formatRatio(part.ratio) : EMPTY}
                   </bdi>
-                  {part ? <Verdict pass={part.pass} copy={copy} /> : <span className="type-ui-meta">{copy.measuring}</span>}
+                  {part ? (
+                    <Verdict pass={part.pass} copy={copy} />
+                  ) : (
+                    <span className="type-body-sm">{copy.measuring}</span>
+                  )}
                 </span>
-              </Button>
+              </button>
             </li>
           );
         })}
       </ul>
 
-      <dl data-detail="">
+      <dl data-detail="" className="rule-b">
         <Row term={copy.rows.needs}>
           {selected ? (
             <>
               <bdi dir="ltr" className="nums-tabular">
                 {selected.required}:1
               </bdi>{' '}
-              <span className="type-ui-meta text-[var(--muted-foreground)]">{rule(selected, copy)}</span>
+              <span className="type-micro text-quiet">{rule(selected, copy)}</span>
             </>
           ) : (
             EMPTY
@@ -142,7 +134,7 @@ export default function Inspector({ copy, specs, reading, selected, onSelect }: 
             [selected.inkToken, selected.surfaceToken]
               .filter((token): token is TokenUse => token !== null)
               .map((token) => (
-                <code key={token.name} dir="ltr" className="block w-fit">
+                <code key={token.name} dir="ltr" className="block w-fit type-ui-data">
                   {tokenText(token)}
                 </code>
               ))
@@ -166,7 +158,7 @@ export default function Inspector({ copy, specs, reading, selected, onSelect }: 
                 {Math.round(selected.target.width)} × {Math.round(selected.target.height)} px
               </bdi>
               <Verdict pass={selected.target.pass} copy={copy} />
-              <span className="basis-full type-ui-meta text-[var(--muted-foreground)]">
+              <span className="basis-full type-micro text-quiet">
                 {copy.minimum}{' '}
                 <bdi dir="ltr">
                   {MIN_TARGET} × {MIN_TARGET} px
@@ -184,7 +176,7 @@ export default function Inspector({ copy, specs, reading, selected, onSelect }: 
                 {reading.content} / {reading.box} px
               </bdi>
               <Verdict pass={overflow <= 1 && reading.clipped === 0} copy={copy} />
-              <span className="basis-full type-ui-meta text-[var(--muted-foreground)]">
+              <span className="basis-full type-micro text-quiet">
                 {overflow <= 1 && reading.clipped === 0 ? copy.fits : copy.clips}
               </span>
             </span>
@@ -193,7 +185,7 @@ export default function Inspector({ copy, specs, reading, selected, onSelect }: 
           )}
         </Row>
         <Row term={copy.rows.direction}>
-          {reading ? <span className="type-ui-label">{copy.directions[reading.direction]}</span> : EMPTY}
+          {reading ? copy.directions[reading.direction] : EMPTY}
         </Row>
       </dl>
     </section>

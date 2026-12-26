@@ -1,541 +1,415 @@
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'framer-motion';
-import ThemeSwitch from './ThemeSwitch';
-import WorldMenuRow from './worlds/WorldMenuRow';
-import LanguageSwitcher from './LanguageSwitcher';
+import FocusTrap from '@/components/ui/FocusTrap';
+import SearchTrigger from '@/components/ui/SearchTrigger';
+import Segmented from '@/components/ui/Segmented';
+import TranslationBadge from '@/components/ui/TranslationBadge';
+import { triggerCommandMenu } from '@/components/ui/command-menu-event';
 import { useLanguage } from '@/context/LanguageContext';
 import { useWorld } from '@/context/WorldContext';
 import { useTranslations } from '@/hooks/useTranslations';
-import { i18n } from '@/i18n';
+import { localizePath } from '@/i18n';
+import type { AppearancePreference } from '@/worlds/types';
 import { useAnalyticsTracking } from '../../seo/AnalyticsProvider';
-import { BrandLogo, Button, Icon } from '@/design-system';
-import { triggerCommandMenu } from '@/components/ui/command-menu-event';
-import SearchTrigger from '@/components/ui/SearchTrigger';
+import LanguageSwitcher, { LanguageList } from './LanguageSwitcher';
+import ThemeSwitch from './ThemeSwitch';
+import WorldMenuRow from './worlds/WorldMenuRow';
 
-interface WorkGroupItem {
+interface NavItem {
   href: string;
   labelKey: string;
-  icon: string;
-  badge?: string;
 }
 
-const FLAGSHIP_ECOSYSTEMS: WorkGroupItem[] = [
-  { href: '/portfolio/workflow', labelKey: 'portfolio.cases.collaboration', icon: 'groups', badge: 'iOS · Android · Web' },
-  { href: '/portfolio/market-intelligence', labelKey: 'portfolio.cases.marketIntelligence', icon: 'candlestick_chart', badge: 'iOS · Android' },
-  { href: '/portfolio/jobseeking', labelKey: 'portfolio.cases.jobseeking', icon: 'work_history', badge: 'iOS · Android' },
+const HOME: NavItem = { href: '/', labelKey: 'nav.home' };
+const PORTFOLIO: NavItem = { href: '/portfolio', labelKey: 'nav.portfolio' };
+const DESIGN: NavItem = { href: '/design', labelKey: 'nav.designSystem' };
+const SECTIONS: NavItem[] = [
+  { href: '/blog', labelKey: 'nav.blog' },
+  { href: '/audio', labelKey: 'nav.audio' },
+  { href: '/prompt', labelKey: 'nav.prompts' },
 ];
 
-const STRATEGY_SYSTEMS: WorkGroupItem[] = [
-  { href: '/portfolio/healthcare-prioritization', labelKey: 'portfolio.cases.healthcare', icon: 'verified', badge: 'Simulator' },
-  { href: '/portfolio/accessibility', labelKey: 'portfolio.cases.accessibility', icon: 'accessibility_new', badge: 'WCAG 2.2' },
-  { href: '/portfolio/game-strategy', labelKey: 'portfolio.cases.gameStrategy', icon: 'rocket_launch', badge: 'Strategy' },
+/** Every work, grouped as the header's panel and the phone menu list them. */
+const WORK_GROUPS: { labelKey: string; items: NavItem[] }[] = [
+  {
+    labelKey: 'nav.liveApps',
+    items: [
+      { href: '/portfolio/workflow', labelKey: 'portfolio.cases.collaboration' },
+      { href: '/portfolio/market-intelligence', labelKey: 'portfolio.cases.marketIntelligence' },
+      { href: '/portfolio/jobseeking', labelKey: 'portfolio.cases.jobseeking' },
+    ],
+  },
+  {
+    labelKey: 'nav.strategyCases',
+    items: [
+      { href: '/portfolio/healthcare-prioritization', labelKey: 'portfolio.cases.healthcare' },
+      { href: '/portfolio/accessibility', labelKey: 'portfolio.cases.accessibility' },
+      { href: '/portfolio/game-strategy', labelKey: 'portfolio.cases.gameStrategy' },
+      DESIGN,
+    ],
+  },
+  {
+    labelKey: 'nav.aiSeries',
+    items: [
+      { href: '/portfolio/promptforge', labelKey: 'portfolio.cases.promptforge' },
+      { href: '/portfolio/axiom', labelKey: 'portfolio.cases.axiom' },
+      { href: '/portfolio/delegate', labelKey: 'portfolio.cases.delegate' },
+      { href: '/portfolio/intelligence-by-design', labelKey: 'portfolio.cases.intelligenceByDesign' },
+      { href: '/portfolio/prompt-as-ux', labelKey: 'portfolio.cases.promptAsUx' },
+    ],
+  },
+  {
+    labelKey: 'nav.games',
+    items: [
+      { href: '/portfolio/cue-masters', labelKey: 'portfolio.cases.cueMasters' },
+      { href: '/portfolio/drone-drift', labelKey: 'portfolio.cases.droneDrift' },
+      { href: '/portfolio/flappy-paper', labelKey: 'portfolio.cases.flappyPaper' },
+      { href: '/portfolio/hollow-county', labelKey: 'portfolio.cases.hollowCounty' },
+      { href: '/portfolio/horizon-racer', labelKey: 'portfolio.cases.horizonRacer' },
+      { href: '/portfolio/mug-squads', labelKey: 'portfolio.cases.mugSquads' },
+      { href: '/portfolio/quanto', labelKey: 'portfolio.cases.quanto' },
+      { href: '/portfolio/sugar-break', labelKey: 'portfolio.cases.sugarBreak' },
+      { href: '/portfolio/unhoard', labelKey: 'portfolio.cases.unhoard' },
+      { href: '/portfolio/warverse', labelKey: 'portfolio.cases.warverse' },
+    ],
+  },
 ];
 
-const AI_UX_SERIES: WorkGroupItem[] = [
-  { href: '/portfolio/promptforge', labelKey: 'portfolio.cases.promptforge', icon: 'auto_awesome', badge: 'Studio' },
-  { href: '/portfolio/axiom', labelKey: 'portfolio.cases.axiom', icon: 'token', badge: 'Inspector' },
-  { href: '/portfolio/delegate', labelKey: 'portfolio.cases.delegate', icon: 'smart_toy' },
-  { href: '/portfolio/intelligence-by-design', labelKey: 'portfolio.cases.intelligenceByDesign', icon: 'insights' },
-  { href: '/portfolio/prompt-as-ux', labelKey: 'portfolio.cases.promptAsUx', icon: 'edit_document' },
-];
+const APPEARANCES: AppearancePreference[] = ['system', 'light', 'dark'];
 
-const GAMES: WorkGroupItem[] = [
-  { href: '/portfolio/cue-masters', labelKey: 'portfolio.cases.cueMasters', icon: 'pool-8-ball', badge: 'Sports' },
-  { href: '/portfolio/drone-drift', labelKey: 'portfolio.cases.droneDrift', icon: 'rocket_launch', badge: 'Arcade' },
-  { href: '/portfolio/flappy-paper', labelKey: 'portfolio.cases.flappyPaper', icon: 'send', badge: 'Arcade' },
-  { href: '/portfolio/hollow-county', labelKey: 'portfolio.cases.hollowCounty', icon: 'house-night', badge: '3D' },
-  { href: '/portfolio/horizon-racer', labelKey: 'portfolio.cases.horizonRacer', icon: 'flag-checkered', badge: 'Racing' },
-  { href: '/portfolio/mug-squads', labelKey: 'portfolio.cases.mugSquads', icon: 'local_cafe', badge: 'RPG' },
-  { href: '/portfolio/quanto', labelKey: 'portfolio.cases.quanto', icon: 'rule', badge: 'Learning' },
-  { href: '/portfolio/sugar-break', labelKey: 'portfolio.cases.sugarBreak', icon: 'candy', badge: 'Casual' },
-  { href: '/portfolio/unhoard', labelKey: 'portfolio.cases.unhoard', icon: 'treasure-chest', badge: 'Puzzle' },
-  { href: '/portfolio/warverse', labelKey: 'portfolio.cases.warverse', icon: 'jet-fighter', badge: 'Strategy' },
-];
+/** Where the words of the header fit on one line; narrower screens get the menu. */
+const WIDE_QUERY = '(min-width: 1024px)';
 
-const PRIMARY_LINKS = [
-  { href: '/', labelKey: 'nav.home', icon: 'home' },
-  { href: '/portfolio', labelKey: 'nav.portfolio', icon: 'work', hasMega: true },
-  { href: '/blog', labelKey: 'nav.blog', icon: 'article' },
-  { href: '/audio', labelKey: 'nav.audio', icon: 'podcasts' },
-  { href: '/prompt', labelKey: 'nav.prompts', icon: 'smart_toy' },
-];
+const subscribeScroll = (onChange: () => void) => {
+  window.addEventListener('scroll', onChange, { passive: true });
+  return () => window.removeEventListener('scroll', onChange);
+};
+const isScrolled = () => window.scrollY > 4;
 
+/** A plus that loses its upright when the thing it opens is open. */
+function PlusMinus({ open, size }: { open: boolean; size: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 26 26" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
+      <path d={open ? 'M2 13h22' : 'M2 13h22M13 2v22'} />
+    </svg>
+  );
+}
+
+/**
+ * The bar at the top of every page: the name, then the site's sections, search,
+ * language and theme as plain words. It lies flat on the paper and gets a rule
+ * once the page moves under it. On a phone it is the name and "Menu", which
+ * opens a page of large ruled rows.
+ */
 export default function Navigation() {
-  const { scrollY } = useScroll();
-  const [hidden, setHidden] = useState(false);
-  const [lastScrollY, setLastScrollY] = useState(0);
-  const [workMenuOpen, setWorkMenuOpen] = useState(false);
-  const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
-  const workMenuRef = useRef<HTMLDivElement>(null);
-  const menuButtonRef = useRef<HTMLButtonElement>(null);
-  const { openExplorer } = useWorld();
-
   const { locale } = useLanguage();
   const { t } = useTranslations(locale);
+  const { definition, appearance, setAppearance, openExplorer } = useWorld();
   const { trackEvent } = useAnalyticsTracking();
   const pathname = usePathname() || '/';
+  const scrolled = useSyncExternalStore(subscribeScroll, isScrolled, () => false);
 
-  useMotionValueEvent(scrollY, 'change', (latest) => {
-    if (latest > lastScrollY && latest > 160 && !workMenuOpen) {
-      setHidden(true);
-    } else {
-      setHidden(false);
-    }
-    setLastScrollY(latest);
-  });
+  const [worksOpen, setWorksOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [menuWorksOpen, setMenuWorksOpen] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
+  const worksButtonRef = useRef<HTMLButtonElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const closeMenu = useCallback(() => setMenuOpen(false), []);
 
   useEffect(() => {
-    setWorkMenuOpen(false);
-    setMobileDrawerOpen(false);
+    setWorksOpen(false);
+    setMenuOpen(false);
   }, [pathname]);
 
   useEffect(() => {
-    if (!workMenuOpen) return;
-    const onOutside = (e: MouseEvent) => {
-      if (workMenuRef.current && !workMenuRef.current.contains(e.target as Node)) {
-        setWorkMenuOpen(false);
-      }
+    if (!worksOpen) return;
+    const onPointerDown = (event: PointerEvent) => {
+      if (!headerRef.current?.contains(event.target as Node)) setWorksOpen(false);
     };
-    document.addEventListener('mousedown', onOutside);
-    return () => document.removeEventListener('mousedown', onOutside);
-  }, [workMenuOpen]);
+    document.addEventListener('pointerdown', onPointerDown);
+    return () => document.removeEventListener('pointerdown', onPointerDown);
+  }, [worksOpen]);
 
-  const localizedHref = (path: string) => {
-    if (path === '/design') return '/design';
-    if (path.startsWith('/') && i18n.locales.some((loc) => path === `/${loc}` || path.startsWith(`/${loc}/`))) {
-      return path;
-    }
-    if (path.startsWith('#') || path.startsWith('/#')) {
-      return path.startsWith('/#') ? `/${locale}${path}` : `/${locale}/${path}`;
-    }
-    return path === '/' ? `/${locale}` : `/${locale}${path}`;
+  // The menu covers the page, so the page behind it stays still. A window that
+  // grows wide enough for the full header closes it.
+  useLayoutEffect(() => {
+    if (!menuOpen) return;
+    const root = document.documentElement;
+    const overflow = root.style.overflow;
+    root.style.overflow = 'hidden';
+    const wide = window.matchMedia(WIDE_QUERY);
+    wide.addEventListener('change', closeMenu);
+    return () => {
+      root.style.overflow = overflow;
+      wide.removeEventListener('change', closeMenu);
+    };
+  }, [menuOpen, closeMenu]);
+
+  const hrefOf = (href: string) => (href === DESIGN.href ? href : localizePath(href, locale));
+
+  /** `page` on the page itself, `true` on the section it belongs to. */
+  const currentOf = (href: string): 'page' | 'true' | undefined => {
+    const target = hrefOf(href);
+    const here = pathname.replace(/\/$/, '') || '/';
+    if (here === target || (href === HOME.href && here === '/')) return 'page';
+    return href !== HOME.href && here.startsWith(`${target}/`) ? 'true' : undefined;
   };
 
-  const isActivePath = (href: string) => {
-    const target = localizedHref(href).replace(/\/$/, '') || '/';
-    const cleanCurrent = pathname.split('#')[0].replace(/\/$/, '') || '/';
-    if (href === '/') {
-      return cleanCurrent === `/${locale}` || cleanCurrent === '/';
-    }
-    return cleanCurrent === target || cleanCurrent.startsWith(`${target}/`);
+  const sectionLink = (item: NavItem) => {
+    const current = currentOf(item.href);
+    return (
+      <Link
+        href={hrefOf(item.href)}
+        aria-current={current}
+        onClick={() => trackEvent('nav_click', 'navigation', item.href)}
+        className="inline-flex min-h-11 items-center"
+      >
+        <span className={current ? 'underline decoration-2 underline-offset-[0.35em]' : 'mark-sweep'}>
+          {t(item.labelKey)}
+        </span>
+      </Link>
+    );
   };
 
-  // The menu entry for the page you are on: tinted and outlined, label in the primary colour.
-  const CURRENT_ITEM = 'bg-[var(--primary)]/12 ring-1 ring-inset ring-[var(--primary)]/30';
-  const CURRENT_LABEL = 'text-[var(--primary)]';
+  const brand = (
+    <Link
+      href={hrefOf(HOME.href)}
+      aria-current={currentOf(HOME.href)}
+      onClick={() => trackEvent('nav_brand_click', 'navigation', 'home')}
+      className="inline-flex min-h-11 shrink-0 items-center font-semibold"
+    >
+      <span dir="ltr">Ali Al-Zuhairi</span>
+    </Link>
+  );
+
+  /** A large row of the phone menu, filled when it is the current page. */
+  const insetFocus = 'focus-visible:-outline-offset-3! focus-visible:outline-current!';
+  const menuRow = `flex min-h-16 flex-1 items-center py-2 px-page type-h2 text-start mark-fill ${insetFocus}`;
+  const menuLink = (item: NavItem) => (
+    <Link
+      href={hrefOf(item.href)}
+      aria-current={currentOf(item.href)}
+      onClick={() => {
+        closeMenu();
+        trackEvent('nav_click', 'navigation', item.href);
+      }}
+      className={menuRow}
+    >
+      {t(item.labelKey)}
+    </Link>
+  );
+
+  /** The works of one group under a quiet label. */
+  const workGroup = (group: (typeof WORK_GROUPS)[number], id: string, listClass: string, linkClass: string) => (
+    <>
+      <p id={id} className="self-end pb-2 type-ui-meta text-[var(--muted-foreground)]">
+        {t(group.labelKey)}
+      </p>
+      <ul aria-labelledby={id} className={listClass}>
+        {group.items.map((item) => (
+          <li key={item.href} className="break-inside-avoid">
+            <Link
+              href={hrefOf(item.href)}
+              aria-current={currentOf(item.href)}
+              onClick={() => {
+                setWorksOpen(false);
+                closeMenu();
+              }}
+              className={linkClass}
+            >
+              <span className="mark-sweep">{t(item.labelKey)}</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </>
+  );
 
   return (
     <>
-      {/* Desktop Adaptive Editorial Capsule Header. From lg: the links,
-          world switch and language switch do not fit a tablet width. */}
-      <motion.header
-        initial={false}
-        animate={{ y: hidden ? -96 : 0, opacity: hidden ? 0 : 1 }}
-        transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
-        className="hidden lg:block fixed top-4 inset-x-0 z-40 px-4 pointer-events-none"
+      <header
+        ref={headerRef}
+        className={`fixed inset-x-0 top-0 z-40 bg-[var(--background)] text-[var(--foreground)] ${
+          scrolled || worksOpen ? 'rule-b' : ''
+        }`}
+        onKeyDown={(event) => {
+          if (event.key !== 'Escape' || !worksOpen) return;
+          setWorksOpen(false);
+          worksButtonRef.current?.focus();
+        }}
+        onBlur={(event) => {
+          if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget as Node)) setWorksOpen(false);
+        }}
       >
-        <div
-          ref={workMenuRef}
-          className="mx-auto max-w-6xl pointer-events-auto relative"
+        <nav
+          id="navigation"
+          tabIndex={-1}
+          aria-label={t('nav.main')}
+          className="flex h-[var(--header-height)] items-center justify-between gap-x-8 px-page type-ui-body outline-none"
         >
-          <nav
-            aria-label="Main navigation"
-            className="surface-floating rounded-2xl px-3.5 py-2 flex items-center justify-between gap-3"
-          >
-            {/* Brand Identity */}
-            <Link
-              href={localizedHref('/')}
-              onClick={() => trackEvent('nav_brand_click', 'navigation', 'home')}
-              className="inline-flex items-center gap-2.5 ps-1 pe-2 py-1 rounded-xl hover:bg-[var(--foreground)]/5 transition-colors"
-            >
-              <BrandLogo size="sm" tone="primary" label="none" />
-              <span className="font-semibold type-ui-body tracking-tight text-[var(--foreground)]">
-                Ali Al-Zuhairi
-              </span>
-            </Link>
+          {brand}
 
-            {/* Primary Navigation Links */}
-            <div className="flex items-center gap-1">
-              {PRIMARY_LINKS.map((item) => {
-                const active = isActivePath(item.href);
-
-                if (item.hasMega) {
-                  return (
+          <div className="hidden items-center gap-x-5 lg:flex xl:gap-x-7">
+            <div className="flex items-center">
+              {sectionLink(PORTFOLIO)}
+              {/* eslint-disable-next-line design-system/no-raw-html-elements -- a bare plus beside the word it opens */}
+              <button
+                ref={worksButtonRef}
+                type="button"
+                aria-label={t('portfolio.overview')}
+                aria-expanded={worksOpen}
+                aria-controls="header-works"
+                onClick={() => setWorksOpen((open) => !open)}
+                className="-me-2 grid h-11 w-8 cursor-pointer place-items-center hover:bg-[var(--mark)] hover:text-[var(--mark-ink)]"
+              >
+                <PlusMinus open={worksOpen} size={12} />
+              </button>
+              {/* Beside its button for Tab; placed under the whole bar. */}
+              {worksOpen && (
+                <div
+                  id="header-works"
+                  className="absolute inset-x-0 top-full hidden max-h-[calc(100dvh-var(--header-height))] grid-cols-5 gap-x-8 overflow-y-auto border-t bg-[var(--background)] px-page pb-10 pt-6 rule-b-strong lg:grid xl:gap-x-10"
+                >
+                  {WORK_GROUPS.map((group) => (
+                    // The rows are shared, so every list starts on the same line.
                     <div
-                      key={item.href}
-                      onMouseEnter={() => setWorkMenuOpen(true)}
-                      className="relative"
+                      key={group.labelKey}
+                      className={`row-span-2 grid grid-rows-subgrid ${group.items.length > 5 ? 'col-span-2' : ''}`}
                     >
-                      <Link
-                        href={localizedHref(item.href)}
-                        onClick={() => setWorkMenuOpen(false)}
-                        className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl type-ui-body font-medium transition-colors ${
-                          active
-                            ? 'bg-[var(--primary)]/14 text-[var(--primary)]'
-                            : 'text-[var(--foreground)]/75 hover:text-[var(--foreground)] hover:bg-[var(--foreground)]/5'
-                        }`}
-                      >
-                        <span>{t(item.labelKey)}</span>
-                        <Icon
-                          name="expand_more"
-                          size="xs"
-                          className={`transition-transform duration-200 ${workMenuOpen ? 'rotate-180' : ''}`}
-                        />
-                      </Link>
+                      {workGroup(
+                        group,
+                        `header-works-${group.labelKey}`,
+                        `self-start rule-t-strong ${group.items.length > 5 ? 'columns-2 gap-x-8 xl:gap-x-10' : ''}`,
+                        'flex min-h-12 items-center py-2 type-ui-heading rule-b',
+                      )}
                     </div>
-                  );
-                }
+                  ))}
+                </div>
+              )}
+            </div>
+            {SECTIONS.map((item) => (
+              <React.Fragment key={item.href}>{sectionLink(item)}</React.Fragment>
+            ))}
+            <SearchTrigger label={t('nav.search')} />
+            <LanguageSwitcher />
+            <ThemeSwitch />
+          </div>
 
-                return (
-                  <Link
-                    key={item.href}
-                    href={localizedHref(item.href)}
-                    onClick={() => trackEvent('nav_click', 'navigation', item.href)}
-                    className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl type-ui-body font-medium transition-colors ${
-                      active
-                        ? 'bg-[var(--primary)]/14 text-[var(--primary)]'
-                        : 'text-[var(--foreground)]/75 hover:text-[var(--foreground)] hover:bg-[var(--foreground)]/5'
-                    }`}
-                  >
-                    <span>{t(item.labelKey)}</span>
-                  </Link>
-                );
-              })}
+          {/* eslint-disable-next-line design-system/no-raw-html-elements -- a plain word in the bar, not a button shape */}
+          <button
+            ref={menuButtonRef}
+            type="button"
+            aria-haspopup="dialog"
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen(true)}
+            className="inline-flex min-h-11 cursor-pointer items-center font-semibold lg:hidden"
+          >
+            {t('nav.menu')}
+          </button>
+        </nav>
+      </header>
+
+      {/* The bar is fixed; this keeps its place in the page. */}
+      <div aria-hidden="true" className="h-[var(--header-height)]" />
+      <TranslationBadge />
+
+      {menuOpen && (
+        <FocusTrap active initialFocus="[data-menu-close]">
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label={t('nav.menu')}
+            onKeyDown={(event) => {
+              if (event.key === 'Escape') closeMenu();
+            }}
+            className="fixed inset-0 z-50 overflow-y-auto overscroll-contain bg-[var(--background)] pb-[max(1.5rem,env(safe-area-inset-bottom))] text-[var(--foreground)] lg:hidden"
+          >
+            <div className="sticky top-0 z-10 flex h-[var(--header-height)] items-center justify-between bg-[var(--background)] px-page type-ui-body">
+              {brand}
+              {/* eslint-disable-next-line design-system/no-raw-html-elements -- a plain word in the bar, not a button shape */}
+              <button
+                type="button"
+                data-menu-close=""
+                onClick={closeMenu}
+                className="inline-flex min-h-11 cursor-pointer items-center font-semibold"
+              >
+                {t('close')}
+              </button>
             </div>
 
-            {/* Omnibar Trigger + Appearance + Locale */}
-            <div className="flex items-center gap-2">
-              <SearchTrigger label={t('nav.search')} labelClassName="max-lg:sr-only" />
-              <div className="h-5 w-px bg-[var(--border-subtle)]" />
-              <ThemeSwitch />
-              <LanguageSwitcher />
-            </div>
-          </nav>
-
-          {/* Structured Portfolio Mega-Popover */}
-          <AnimatePresence>
-            {workMenuOpen && (
-              <motion.div
-                initial={{ opacity: 0, y: 8, scale: 0.99 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, y: 6, scale: 0.99 }}
-                transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-                onMouseLeave={() => setWorkMenuOpen(false)}
-                className="mt-2 surface-menu rounded-2xl p-5 shadow-2xl"
-              >
-                <div className="grid grid-cols-12 gap-5">
-                  {/* Column 1: Flagship Product Ecosystems */}
-                  <div className="col-span-5 pe-3 border-e border-[var(--border-subtle)]">
-                    <div className="flex items-center justify-between mb-3">
-                      <span className="editorial-kicker">{t('nav.liveApps')}</span>
-                      <Link
-                        href={localizedHref('/portfolio')}
-                        className="type-ui-meta font-medium text-[var(--primary)] hover:underline inline-flex items-center gap-1"
-                      >
-                        <span>{t('portfolio.overview')}</span>
-                        <Icon name="arrow_forward" size="xs" className="rtl-mirror" />
-                      </Link>
-                    </div>
-                    <div className="space-y-1.5">
-                      {FLAGSHIP_ECOSYSTEMS.map((entry) => {
-                        const current = isActivePath(entry.href);
-                        return (
-                        <Link
-                          key={entry.href}
-                          href={localizedHref(entry.href)}
-                          aria-current={current ? 'page' : undefined}
-                          className={`flex items-center justify-between gap-3 p-2.5 rounded-xl hover:bg-[var(--primary)]/10 transition-colors group ${current ? CURRENT_ITEM : ''}`}
-                        >
-                          <div className="flex items-center gap-3 min-w-0">
-                            <span className="h-9 w-9 rounded-xl bg-[var(--primary)]/12 text-[var(--primary)] flex items-center justify-center shrink-0">
-                              <Icon name={entry.icon} size="sm" />
-                            </span>
-                            <span className={`type-ui-body font-semibold group-hover:text-[var(--primary)] truncate ${current ? CURRENT_LABEL : 'text-[var(--foreground)]'}`}>
-                              {t(entry.labelKey)}
-                            </span>
-                          </div>
-                          {entry.badge && (
-                            <span className="type-ui-meta px-2 py-0.5 rounded-md bg-[var(--surface-2)] border border-[var(--border-subtle)] text-[var(--muted-foreground)] shrink-0">
-                              {entry.badge}
-                            </span>
-                          )}
-                        </Link>
-                        );
-                      })}
-                    </div>
+            <nav aria-label={t('nav.menu')}>
+              <ul className="ruled-list rule-b">
+                <li className="flex">{menuLink(HOME)}</li>
+                <li>
+                  <div className="flex">
+                    {menuLink(PORTFOLIO)}
+                    {/* eslint-disable-next-line design-system/no-raw-html-elements -- a bare plus at the end of the row it opens */}
+                    <button
+                      type="button"
+                      aria-label={t('portfolio.overview')}
+                      aria-expanded={menuWorksOpen}
+                      aria-controls="menu-works"
+                      onClick={() => setMenuWorksOpen((open) => !open)}
+                      className={`grid w-16 shrink-0 cursor-pointer place-items-center mark-fill ${insetFocus}`}
+                    >
+                      <PlusMinus open={menuWorksOpen} size={24} />
+                    </button>
                   </div>
-
-                  {/* Column 2: Strategy & Systems */}
-                  <div className="col-span-4 pe-3 border-e border-[var(--border-subtle)]">
-                    <div className="mb-3">
-                      <span className="editorial-kicker">{t('nav.strategyCases')}</span>
-                    </div>
-                    <div className="space-y-1.5">
-                      {STRATEGY_SYSTEMS.map((entry) => {
-                        const current = isActivePath(entry.href);
-                        return (
-                        <Link
-                          key={entry.href}
-                          href={localizedHref(entry.href)}
-                          aria-current={current ? 'page' : undefined}
-                          className={`flex items-center justify-between gap-2 p-2.5 rounded-xl hover:bg-[var(--foreground)]/5 transition-colors group ${current ? CURRENT_ITEM : ''}`}
-                        >
-                          <div className="flex items-center gap-2.5 min-w-0">
-                            <Icon name={entry.icon} size="sm" tone="primary" />
-                            <span className={`type-ui-body font-medium group-hover:text-[var(--primary)] truncate ${current ? CURRENT_LABEL : 'text-[var(--foreground)]/90'}`}>
-                              {t(entry.labelKey)}
-                            </span>
-                          </div>
-                          {entry.badge && (
-                            <span className="type-ui-meta text-[var(--muted-foreground)] shrink-0">
-                              {entry.badge}
-                            </span>
-                          )}
-                        </Link>
-                        );
-                      })}
-                      <Link
-                        href="/design"
-                        aria-current={isActivePath('/design') ? 'page' : undefined}
-                        className={`flex items-center justify-between gap-2 p-2.5 rounded-xl bg-[var(--surface-2)]/70 hover:bg-[var(--primary)]/12 border border-[var(--border-subtle)] transition-colors mt-2 ${isActivePath('/design') ? CURRENT_ITEM : ''}`}
-                      >
-                        <div className="flex items-center gap-2.5">
-                          <Icon name="palette" size="sm" tone="primary" />
-                          <span className="type-ui-meta font-semibold text-[var(--foreground)]">
-                            {t('nav.designSystem')}
-                          </span>
-                        </div>
-                        <Icon name="arrow_forward" size="xs" tone="primary" className="rtl-mirror" />
-                      </Link>
-                    </div>
+                  <div id="menu-works" hidden={!menuWorksOpen} className="gap-x-10 px-page pb-6 rule-t sm:columns-2">
+                    {WORK_GROUPS.map((group) => (
+                      <div key={group.labelKey} className="break-inside-avoid pt-5">
+                        {workGroup(group, `menu-works-${group.labelKey}`, '', 'flex min-h-11 items-center type-h4')}
+                      </div>
+                    ))}
                   </div>
-
-                  {/* Column 3: AI-Native UX Series */}
-                  <div className="col-span-3">
-                    <div className="mb-3">
-                      <span className="editorial-kicker">{t('nav.aiSeries')}</span>
-                    </div>
-                    <div className="space-y-1">
-                      {AI_UX_SERIES.map((entry) => {
-                        const current = isActivePath(entry.href);
-                        return (
-                        <Link
-                          key={entry.href}
-                          href={localizedHref(entry.href)}
-                          aria-current={current ? 'page' : undefined}
-                          className={`flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg hover:bg-[var(--foreground)]/5 transition-colors group ${current ? CURRENT_ITEM : ''}`}
-                        >
-                          <span className={`type-ui-meta font-medium group-hover:text-[var(--primary)] truncate ${current ? CURRENT_LABEL : 'text-[var(--foreground)]/85'}`}>
-                            {t(entry.labelKey)}
-                          </span>
-                          {entry.badge && (
-                            <span className="type-ui-meta px-1.5 py-0.5 rounded bg-[var(--primary)]/12 text-[var(--primary)] shrink-0">
-                              {entry.badge}
-                            </span>
-                          )}
-                        </Link>
-                        );
-                      })}
-                    </div>
-                  </div>
-
-                  {/* Row: Games, a full-width shelf of their own */}
-                  <div className="col-span-12 pt-4 border-t border-[var(--border-subtle)]">
-                    <div className="mb-2">
-                      <span className="editorial-kicker">{t('nav.games')}</span>
-                    </div>
-                    <div className="grid grid-cols-5 gap-1">
-                      {GAMES.map((entry) => {
-                        const current = isActivePath(entry.href);
-                        return (
-                        <Link
-                          key={entry.href}
-                          href={localizedHref(entry.href)}
-                          aria-current={current ? 'page' : undefined}
-                          className={`flex items-center gap-2.5 px-2.5 py-2 rounded-lg hover:bg-[var(--foreground)]/5 transition-colors group min-w-0 ${current ? CURRENT_ITEM : ''}`}
-                        >
-                          <Icon name={entry.icon} size="sm" tone="primary" />
-                          <span className="min-w-0">
-                            <span className={`block type-ui-meta font-medium group-hover:text-[var(--primary)] truncate ${current ? CURRENT_LABEL : 'text-[var(--foreground)]/85'}`}>
-                              {t(entry.labelKey)}
-                            </span>
-                            {entry.badge && (
-                              <span className="block type-ui-meta text-[var(--muted-foreground)] truncate">
-                                {entry.badge}
-                              </span>
-                            )}
-                          </span>
-                        </Link>
-                        );
-                      })}
-                    </div>
-                  </div>
-                </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </div>
-      </motion.header>
-
-      {/* Mobile Bottom Dock + Sheet */}
-      <div className="lg:hidden">
-        <AnimatePresence>
-          {mobileDrawerOpen && (
-            <motion.div
-              key="mobile-nav-sheet"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={() => setMobileDrawerOpen(false)}
-              className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-end"
-            >
-              <motion.div
-                initial={{ y: '100%' }}
-                animate={{ y: 0 }}
-                exit={{ y: '100%' }}
-                transition={{ type: 'spring', stiffness: 360, damping: 34 }}
-                onClick={(e) => e.stopPropagation()}
-                className="w-full max-w-2xl mx-auto max-h-[82dvh] overflow-y-auto surface-menu rounded-t-3xl p-5 pb-8"
-              >
-                <div className="w-10 h-1 rounded-full bg-[var(--foreground)]/20 mx-auto mb-5" />
-                <div className="flex items-center justify-between gap-3 mb-5 pb-4 border-b border-[var(--border-subtle)]">
-                  <div className="flex items-center gap-2.5">
-                    <BrandLogo size="sm" tone="primary" label="none" />
-                    <span className="font-semibold type-ui-body">Ali Al-Zuhairi</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <ThemeSwitch showWorld={false} />
-                    <LanguageSwitcher />
-                  </div>
-                </div>
-
-                {/* The menu closes first, so the new world is what you see
-                    after choosing; focus then returns to the menu button. */}
-                <div className="mb-3">
-                  <WorldMenuRow
-                    onOpen={() => {
-                      setMobileDrawerOpen(false);
-                      openExplorer(menuButtonRef.current);
-                    }}
-                  />
-                </div>
-
-                <div className="mb-4">
-                  <Button
-                    variant="secondary"
-                    size="md"
+                </li>
+                {[...SECTIONS, DESIGN].map((item) => (
+                  <li key={item.href} className="flex">
+                    {menuLink(item)}
+                  </li>
+                ))}
+                <li className="flex">
+                  {/* eslint-disable-next-line design-system/no-raw-html-elements -- a row like the links around it */}
+                  <button
+                    type="button"
                     onClick={() => {
-                      setMobileDrawerOpen(false);
+                      closeMenu();
                       triggerCommandMenu();
                     }}
-                    leftIcon={<Icon name="search" size="sm" />}
-                    className="w-full justify-start rounded-xl"
+                    className={`${menuRow} cursor-pointer`}
                   >
                     {t('nav.search')}
-                  </Button>
-                </div>
+                  </button>
+                </li>
+              </ul>
+            </nav>
 
-                <div className="space-y-4">
-                  <div>
-                    <div className="editorial-kicker mb-2">{t('nav.liveApps')}</div>
-                    <div className="grid grid-cols-1 gap-1.5">
-                      {FLAGSHIP_ECOSYSTEMS.map((entry) => (
-                        <Link
-                          key={entry.href}
-                          href={localizedHref(entry.href)}
-                          aria-current={isActivePath(entry.href) ? 'page' : undefined}
-                          className={`flex items-center justify-between p-3 rounded-xl surface-panel ${isActivePath(entry.href) ? CURRENT_ITEM : ''}`}
-                        >
-                          <span className={`type-ui-body font-medium ${isActivePath(entry.href) ? CURRENT_LABEL : ''}`}>{t(entry.labelKey)}</span>
-                          <span className="type-ui-meta text-[var(--muted-foreground)]">
-                            {entry.badge}
-                          </span>
-                        </Link>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div>
-                    <div className="editorial-kicker mb-2">{t('nav.aiSeries')}</div>
-                    <div className="grid grid-cols-2 gap-1.5">
-                      {[...STRATEGY_SYSTEMS, ...AI_UX_SERIES].map((entry) => (
-                        <Link
-                          key={entry.href}
-                          href={localizedHref(entry.href)}
-                          aria-current={isActivePath(entry.href) ? 'page' : undefined}
-                          className={`px-2.5 py-3.5 rounded-xl surface-panel type-ui-meta font-medium truncate ${isActivePath(entry.href) ? `${CURRENT_ITEM} ${CURRENT_LABEL}` : ''}`}
-                        >
-                          {t(entry.labelKey)}
-                        </Link>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div>
-                    <div className="editorial-kicker mb-2">{t('nav.games')}</div>
-                    <div className="grid grid-cols-2 gap-1.5">
-                      {GAMES.map((entry) => (
-                        <Link
-                          key={entry.href}
-                          href={localizedHref(entry.href)}
-                          aria-current={isActivePath(entry.href) ? 'page' : undefined}
-                          className={`px-2.5 py-3.5 rounded-xl surface-panel type-ui-meta font-medium truncate ${isActivePath(entry.href) ? `${CURRENT_ITEM} ${CURRENT_LABEL}` : ''}`}
-                        >
-                          {t(entry.labelKey)}
-                        </Link>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </motion.div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-
-        {/* Thumb-friendly Bottom Capsule */}
-        <motion.nav
-          aria-label="Mobile navigation"
-          initial={false}
-          animate={{ y: hidden && !mobileDrawerOpen ? 96 : 0 }}
-          transition={{ duration: 0.24 }}
-          className="fixed bottom-3 inset-x-3 mx-auto max-w-xl z-40 surface-floating rounded-2xl px-2 py-1.5 flex items-center justify-around shadow-2xl"
-        >
-          {[
-            { href: '/', labelKey: 'nav.home', icon: 'home' },
-            { href: '/portfolio', labelKey: 'nav.portfolio', icon: 'work' },
-            { href: '/blog', labelKey: 'nav.blog', icon: 'article' },
-            { href: '/audio', labelKey: 'nav.audio', icon: 'podcasts' },
-          ].map((item) => {
-            const active = isActivePath(item.href);
-            return (
-              <Link
-                key={item.href}
-                href={localizedHref(item.href)}
-                className={`flex min-w-0 flex-1 flex-col items-center justify-center gap-0.5 px-0.5 py-1.5 rounded-xl type-ui-meta font-medium transition-colors ${
-                  active ? 'text-[var(--primary)] bg-[var(--primary)]/12' : 'text-[var(--muted-foreground)]'
-                }`}
-              >
-                <Icon name={item.icon} size="sm" />
-                <span className="max-w-full truncate">{t(item.labelKey)}</span>
-              </Link>
-            );
-          })}
-          <Button
-            ref={menuButtonRef}
-            variant="icon"
-            size="sm"
-            aria-label="More menu"
-            onClick={() => setMobileDrawerOpen((v) => !v)}
-            className="shrink-0 rounded-xl"
-          >
-            <Icon name={mobileDrawerOpen ? 'close' : 'menu'} size="sm" />
-          </Button>
-        </motion.nav>
-      </div>
+            <div className="flex flex-col gap-y-3 px-page pt-5">
+              <LanguageList className="type-lead" onChoose={closeMenu} />
+              {definition.appearances.length > 1 && (
+                <Segmented
+                  label={t('appearance.label')}
+                  value={appearance}
+                  onChange={setAppearance}
+                  options={APPEARANCES.map((mode) => ({ value: mode, label: t(`appearance.${mode}`) }))}
+                />
+              )}
+              {/* The menu closes first, so the new world is what you see after
+                  choosing; focus then returns to the menu button. */}
+              <WorldMenuRow
+                onOpen={() => {
+                  closeMenu();
+                  openExplorer(menuButtonRef.current);
+                }}
+              />
+            </div>
+          </div>
+        </FocusTrap>
+      )}
     </>
   );
 }

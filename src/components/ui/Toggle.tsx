@@ -8,6 +8,8 @@ interface ToggleProps {
   checked: boolean;
   onChange: (checked: boolean) => void;
   label?: string;
+  /** Id of a text that says more than the label. */
+  'aria-describedby'?: string;
   disabled?: boolean;
   size?: ToggleSize;
   className?: string;
@@ -42,6 +44,7 @@ export default function Toggle({
   checked,
   onChange,
   label,
+  'aria-describedby': describedBy,
   disabled = false,
   size = 'md',
   className = '',
@@ -64,6 +67,7 @@ export default function Toggle({
         role="switch"
         aria-checked={checked}
         aria-label={label || 'Toggle'}
+        aria-describedby={describedBy}
         disabled={disabled}
         onClick={handleClick}
         onKeyDown={handleKeyDown}
@@ -72,7 +76,7 @@ export default function Toggle({
           // The track is small; the area that takes a tap is 44px tall.
           "after:absolute after:-inset-x-1 after:-inset-y-2.5 after:content-['']",
           'transition-colors duration-200 ease-out',
-          'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2',
+          'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)]',
           'cursor-pointer',
           trackSize[size],
           checked
@@ -96,7 +100,7 @@ export default function Toggle({
       </button>
       {label && (
         <span
-          className={`text-sm text-foreground ${disabled ? 'opacity-50' : 'opacity-80'}`}
+          className={`type-ui-label text-foreground ${disabled ? 'opacity-50' : ''}`}
           onClick={handleClick}
           role="presentation"
         >

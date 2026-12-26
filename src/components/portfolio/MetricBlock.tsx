@@ -19,7 +19,7 @@ export function SourceTag({ source, className = '' }: { source: MetricSource; cl
   return (
     <span
       title={t(`metric.${source}Hint`)}
-      className={`inline-flex items-center type-micro px-1.5 rounded border border-current/30 ${className}`}
+      className={`type-body-sm text-[var(--muted-foreground)] ${className}`}
     >
       {t(`metric.${source}`)}
     </span>
@@ -38,23 +38,20 @@ interface MetricBlockProps {
 }
 
 /**
- * MetricBlock — one figure in a case study: the number in the project accent,
+ * MetricBlock — one figure in a case study, as a ruled column: the number,
  * what it counts, and where it comes from.
  */
 export default function MetricBlock({ value, label, source, className = '' }: MetricBlockProps) {
   return (
-    <div
-      data-source={source}
-      className={`surface-panel rounded-2xl p-5 flex flex-col gap-2 ${className}`}
-    >
+    <div data-source={source} className={`rule-t-strong flex flex-col gap-2 pt-4 ${className}`}>
       <span
-        className="type-metric nums-tabular self-start text-[var(--project-accent)]"
+        className="type-metric nums-tabular self-start"
         dir={HAS_ARABIC.test(value) ? undefined : 'ltr'}
       >
         {value}
       </span>
-      <span className="type-body-sm wrap-anywhere text-[var(--foreground)]">{label}</span>
-      <SourceTag source={source} className="self-start text-[var(--muted-foreground)]" />
+      <span className="type-body-sm wrap-anywhere">{label}</span>
+      <SourceTag source={source} className="self-start" />
     </div>
   );
 }

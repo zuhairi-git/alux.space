@@ -1,0 +1,125 @@
+/* What a case study needs beyond the shared type and rule utilities. */
+
+/* The sentence a block is about, set large, and the one a study ends on. */
+.case-statement,
+.case-outcome {
+  font-family: var(--font-heading);
+  font-size: var(--type-h2-size);
+  font-weight: 400;
+  line-height: 1.14;
+  letter-spacing: var(--type-h2-track);
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+}
+.case-outcome {
+  font-size: var(--type-h1-size);
+  line-height: 1.06;
+  letter-spacing: var(--type-h1-track);
+}
+:is(.case-statement, .case-outcome):is(:lang(ar), :lang(fa)) {
+  line-height: 1.5;
+}
+
+/* A piece of code in a sentence: Plex Mono looks larger than Plex Sans at the same size. */
+.case-code {
+  font-size: 0.9em;
+  overflow-wrap: anywhere;
+}
+
+/* All text on the highlighter is ink, and the fill runs a little past the text
+   of the row at both ends. */
+.case-row--marked * {
+  color: inherit;
+}
+@container (min-width: 42rem) {
+  .case-row--marked > :is(:first-child, :last-child) {
+    position: relative;
+  }
+  .case-row--marked > :is(:first-child, :last-child)::before {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    inline-size: calc(0.75rem + 1px);
+    background: var(--mark);
+  }
+  .case-row--marked > :first-child::before {
+    inset-inline-start: -0.75rem;
+  }
+  .case-row--marked > :last-child::before {
+    inset-inline-end: -0.75rem;
+  }
+}
+
+/* ── Text with a note in the margin ────────────────────────────
+   Where the text ends in a marked phrase, the stroke runs on across the
+   margin to the note. The band is a mark of its own, as long as the column is
+   wide, and lies behind the text; the text stands on paper, which covers the
+   band as far as the marked phrase. Only in the default world: the others do
+   not have plain paper to stand on. */
+.case-note {
+  display: block;
+  margin-block-start: 1.25rem;
+  padding-block-start: 0.75rem;
+  border-block-start: var(--rule-width) solid var(--border-strong);
+  font-size: var(--type-body-sm-size);
+  line-height: var(--type-body-sm-line);
+  letter-spacing: 0;
+}
+.case-note__band {
+  display: none;
+}
+
+@container (min-width: 60rem) {
+  .case-annotated {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 21.25rem;
+    column-gap: 3.5rem;
+  }
+  .case-note {
+    margin-block-start: 0.4rem;
+  }
+
+  .case-annotated--linked {
+    position: relative;
+    z-index: 0;
+    display: block;
+    padding-inline-end: 24.75rem;
+  }
+  .case-annotated--linked .case-note {
+    float: inline-end;
+    position: relative;
+    inline-size: 21.25rem;
+    margin-block-start: 0;
+    margin-inline-end: -24.75rem;
+  }
+
+  [data-world='original'] .case-annotated--linked .case-note {
+    padding-block-start: 0;
+    border: 0;
+  }
+  [data-world='original'] .case-annotated--linked .case-note__label {
+    padding-block-end: 0.35rem;
+    color: var(--mark-ink);
+    line-height: calc(var(--type-lead-size) * var(--type-lead-line));
+  }
+  [data-world='original'] .case-annotated--linked .case-note__band {
+    display: block;
+    position: absolute;
+    z-index: -1;
+    inset-block-start: 0;
+    inset-inline-end: 0;
+    font-size: var(--type-lead-size);
+    line-height: var(--type-lead-line);
+    white-space: nowrap;
+  }
+  [data-world='original'] .case-annotated--linked .case-note__band > .mark {
+    padding-inline-start: 100cqi;
+  }
+  /* One stroke, so the parts it is made of must not add up. */
+  [data-world='original'] .case-annotated--linked .mark {
+    mix-blend-mode: normal;
+  }
+  [data-world='original'] .case-annotated--linked .case-text {
+    background: var(--background);
+  }
+}

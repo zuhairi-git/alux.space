@@ -1,7 +1,7 @@
 import type { CaseStudy } from '../../schema';
 
 const study: CaseStudy = {
-  title: 'Quanto',
+  title: '==Quanto==',
   subtitle: 'An offline unit converter that becomes a world to explore',
   appIcon: '/images/portfolio/quanto/icon.png',
   roles: ['Product Design', 'Learning Design', 'Design Systems', 'Kotlin Multiplatform'],
@@ -26,7 +26,7 @@ const study: CaseStudy = {
           type: 'prose',
           lead: true,
           paragraphs: [
-            'Quanto started as a plain unit converter. The redesign kept one accurate converter at the centre and built around it: a knowledge base, a country explorer and optional learning games, all of it offline.',
+            'Quanto started as a plain unit converter. The redesign kept ==one accurate converter at the centre== and built around it: a knowledge base, a country explorer and optional learning games, all of it offline.',
             'The guiding question was how to make a utility worth exploring without making it worse as a utility. The answer was to make every playful layer optional: turn games off and Quanto is a clean converter and reference app.',
           ],
         },
@@ -168,7 +168,7 @@ const study: CaseStudy = {
         {
           type: 'list',
           items: [
-            'A utility earns play only if play can be removed. The off switch shaped every other decision.',
+            '==A utility earns play only if play can be removed.== The off switch shaped every other decision.',
             'Theming by data (palette, shape, type, guide) scales further than theming by screen.',
             'Calm gamification is a constraint worth writing down first; it rules out half the usual patterns.',
             'Accuracy is the product. One wrong temperature formula undoes any amount of polish.',

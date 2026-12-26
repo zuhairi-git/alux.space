@@ -1,4 +1,4 @@
-> "Älykkyys ei ole vastausten omaamista. Se on kaiken kyseenalaistamisen taitoa—jopa koneen, joka näyttää tietävän kaiken."
+> "Älykkyys ei ole vastausten omaamista. Se on ==kaiken kyseenalaistamisen taitoa==—jopa koneen, joka näyttää tietävän kaiken."
 >
 > — Ali
 
@@ -8,7 +8,7 @@ Olemme täällä kohtaamassa sen.
 Aikakaudella, jolloin vastaukset ovat vain promptin päässä, todellinen kysymys on: Tulemmeko älykkäämmiksi—vai vain nopeammiksi ulkoistamaan ajattelun?
 
 Tekoäly ei ole kumppanisi. Se ei ole assistenttisi. Se ei ole apupiloottisi.
-Se on peili, kilpailija, simulaattori, joka heijastaa takaisin ajattelusi voiman—tai heikkouden. Ja tuossa kitkassa piilee suurin mahdollisuutemme.
+Se on peili, kilpailija, simulaattori, joka heijastaa takaisin ajattelusi voiman—tai heikkouden. Ja ==tuossa kitkassa piilee suurin mahdollisuutemme.==
 
 ## Mukavuuden aikakausi on syvyyden kuolema
 
@@ -34,7 +34,7 @@ Kuten henkinen sparraus-kumppani, tekoäly pakottaa sinut:
 * Puolustamaan oletuksiasi
 * Näkemään tuntemattomista näkökulmista
 
-Jos et haasta sitä, se ei haasta sinua. Ja ilman vastustusta ei ole kasvua.
+Jos et haasta sitä, se ei haasta sinua. Ja ==ilman vastustusta ei ole kasvua.==
 
 ## Älykkyys rakennetaan jännitteessä
 
@@ -61,7 +61,7 @@ Luo älyllisiä taisteluskenaarioita. Aseta eri ajattelukoulut vastakkain. Katso
 Älä koskaan hyväksy ensimmäistä vastausta. Painele syvemmälle. Kysy "miksi" kunnes perustelut tulevat läpinäkyviksi. Laita se perustelemaan jokainen oletus.
 
 Tämä ei ole tehokkuudesta.
-Se on älyllisen kestävyyden rakentamista.
+Se on ==älyllisen kestävyyden rakentamista.==
 
 Aivan kuten lihaksesi kasvavat jännitteen alla, mielesi kasvaa vastustamalla helppoja johtopäätöksiä. Tekoäly tarjoaa ääretöntä jännitettä—jos käsittelet sitä työntävänä voimana, et nojattavana tukena.
 
@@ -112,4 +112,4 @@ Nyt teroitamme itsemme konetta vasten.
 Tekoäly ei tee sinusta vanhentunutta.
 Vain sinä voit tehdä sen.
 
-> Tulevaisuus ei kuulu niille, jotka luovuttavat ajattelunsa koneille, vaan niille, jotka käyttävät koneita ajatellakseen paremmin. Inhimillisen luovuuden ja tekoälyn törmäyksessä emme vain selviä—me kehitymme.
+> Tulevaisuus ei kuulu niille, jotka luovuttavat ajattelunsa koneille, vaan ==niille, jotka käyttävät koneita ajatellakseen paremmin.== Inhimillisen luovuuden ja tekoälyn törmäyksessä emme vain selviä—me kehitymme.

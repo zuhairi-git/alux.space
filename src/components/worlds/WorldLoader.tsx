@@ -2,7 +2,6 @@
 
 import React from 'react';
 import AluxMark from '@/components/ui/AluxMark';
-import { BrandLogoGlyph } from '@/components/ui/BrandLogo';
 import { useWorld } from '@/context/WorldContext';
 import type { WorldId } from '@/worlds/types';
 
@@ -167,6 +166,3 @@ export default function WorldLoader({ size = 'md', label, showLabel = false, wor
     </span>
   );
 }
-
-/** The bare ALUX glyph, for places that only need a mark. */
-export { BrandLogoGlyph };

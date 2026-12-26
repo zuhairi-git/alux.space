@@ -1,23 +1,7 @@
 'use client';
 
-import React, { useSyncExternalStore } from 'react';
-import Icon from './Icon';
+import { useSyncExternalStore } from 'react';
 import { triggerCommandMenu } from './command-menu-event';
-
-type SearchTriggerVariant = 'compact' | 'field';
-
-interface SearchTriggerProps {
-  /** `compact` for toolbars, `field` for a full-width omnibar that reads as an input. */
-  variant?: SearchTriggerVariant;
-  /** The compact variant's label, and part of the field's accessible name. */
-  label: string;
-  /** The field variant's visible prompt. */
-  placeholder?: string;
-  /** Extra classes for the compact label. Hide it with `sr-only`, not `hidden`: it names the button. */
-  labelClassName?: string;
-  className?: string;
-  onClick?: () => void;
-}
 
 const noopSubscribe = () => () => {};
 
@@ -28,52 +12,34 @@ function isApplePlatform() {
 }
 
 /**
- * The command menu opens with ⌘K on Apple platforms and Ctrl+K elsewhere;
- * show the one that works on this device. The server render (and hydration)
- * uses ⌘K, then the client corrects it.
+ * The word that opens the command menu, with its shortcut where there is a
+ * keyboard: Command K on Apple platforms, Ctrl K elsewhere. The server render
+ * (and hydration) uses the first, then the client corrects it.
  */
-export function useCommandShortcutLabel() {
-  return useSyncExternalStore(
+export default function SearchTrigger({ label }: { label: string }) {
+  const shortcut = useSyncExternalStore(
     noopSubscribe,
     () => (isApplePlatform() ? '⌘K' : 'Ctrl K'),
     () => '⌘K',
   );
-}
-
-/**
- * Opens the command menu. Every world restyles it through the
- * `.search-trigger` hook (base styles in src/design-system/controls.css).
- */
-export default function SearchTrigger({
-  variant = 'compact',
-  label,
-  placeholder,
-  labelClassName = '',
-  className = '',
-  onClick,
-}: SearchTriggerProps) {
-  const shortcut = useCommandShortcutLabel();
-  const isField = variant === 'field';
 
   return (
     <button
       type="button"
-      onClick={onClick ?? triggerCommandMenu}
+      onClick={triggerCommandMenu}
       aria-keyshortcuts="Meta+K Control+K"
-      className={`search-trigger search-trigger--${variant} ${className}`.trim()}
+      className="inline-flex min-h-11 cursor-pointer items-center whitespace-nowrap"
     >
-      <Icon name="search" size={isField ? 'sm' : 'xs'} className="search-trigger__icon" />
-      {isField ? (
-        <span className="search-trigger__placeholder">
-          <span className="sr-only">{label}: </span>
-          {placeholder ?? label}
+      {/* One line of text, so the word and its shortcut share a baseline. */}
+      <span>
+        <span className="mark-sweep">{label}</span>
+        {/* The space is on a wrapper: kbd itself always reads left to right. */}
+        <span className="ms-2 inline-block [@media(hover:none)]:hidden">
+          <kbd aria-hidden="true" className="font-[inherit] type-ui-meta text-[var(--muted-foreground)]">
+            {shortcut}
+          </kbd>
         </span>
-      ) : (
-        <span className={`search-trigger__label ${labelClassName}`.trim()}>{label}</span>
-      )}
-      <kbd aria-hidden="true" className="search-trigger__kbd">
-        {shortcut}
-      </kbd>
+      </span>
     </button>
   );
 }

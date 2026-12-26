@@ -1,7 +1,7 @@
 import type { CaseStudy } from '../../schema';
 
 const study: CaseStudy = {
-  title: 'Tekoälypohjainen markkinatieto',
+  title: 'Tekoälypohjainen ==markkinatieto==',
   subtitle: 'Mobiililähtöisen yrityssovelluksen suunnittelu',
   roles: ['Mobiilin UX/UI-suunnittelu', 'Tuotepäällikkö ja suunnittelija'],
   facts: [
@@ -23,7 +23,7 @@ const study: CaseStudy = {
           type: 'prose',
           lead: true,
           paragraphs: [
-            'Suunnittelemme markkinatutkimuksen tulevaisuutta: mobiilisovellusta, joka tarjoaa yrityskäyttäjille keskustelevan tekoälyhaun, lähteisiin perustuvia yhteenvetoja ja personoitua tietoa.',
+            'Suunnittelemme markkinatutkimuksen tulevaisuutta: mobiilisovellusta, joka tarjoaa yrityskäyttäjille keskustelevan tekoälyhaun, ==lähteisiin perustuvia yhteenvetoja== ja personoitua tietoa.',
             'Ratkaisua voi kokeilla jo nyt kahdella interaktiivisella prototyypillä, joista toinen on tehty iOS:lle ja toinen Androidille. Niissä sovelluksen nimi on **Meridian**. Natiivisovellukset ovat vielä suunnitteilla.',
           ],
         },
@@ -242,7 +242,7 @@ const study: CaseStudy = {
     },
     {
       key: 'trust',
-      title: 'Suunnittelujärjestelmä ja luottamus',
+      title: 'Suunnittelu\u00ADjärjestelmä ja luottamus',
       blocks: [
         {
           type: 'prose',
@@ -309,7 +309,7 @@ const study: CaseStudy = {
     },
     {
       key: 'plan',
-      title: 'Toteutussuunnitelma',
+      title: 'Toteutus\u00ADsuunnitelma',
       blocks: [
         {
           type: 'prose',
@@ -367,7 +367,7 @@ const study: CaseStudy = {
         { type: 'heading', text: 'Menestyksen mittarit' },
         {
           type: 'prose',
-          paragraphs: ['Luvut ovat julkaisusuunnitelman tavoitteita, eivät tuloksia. Yhtäkään niistä ei ole mitattu.'],
+          paragraphs: ['Luvut ovat ==julkaisusuunnitelman tavoitteita, eivät tuloksia.== Yhtäkään niistä ei ole mitattu.'],
         },
         {
           type: 'metrics',

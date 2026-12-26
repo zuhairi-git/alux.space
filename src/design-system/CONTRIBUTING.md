@@ -1,106 +1,63 @@
-# Contributing to the Design System
+# Contributing to the design system
 
-Quick-start guide for adding tokens, components, or pages to the alux.space design system.
-
----
-
-## Setup
+How to change a token, a component or a page of `/design`. The rules themselves
+are in [CONVENTIONS.md](./CONVENTIONS.md).
 
 ```bash
-npm install
-npm run dev          # Start dev server with Turbopack
-npm run lint         # Run ESLint (includes design-system/no-hardcoded-colors)
-npm run build        # Production build — must pass before committing
+npm run dev     # the site; the design system is on /design
+npm run lint    # includes the four design-system rules
 ```
 
----
+## Change a token
 
-## Adding a Token
+1. Look for an existing token first. A new one needs a use that none of them has.
+2. Write the value in `tokens.css`. A colour needs one for light and one for dark;
+   everything else needs one.
+3. Give it a Tailwind name in `tailwind.config.js` if components should use it as
+   a class.
+4. Give it a value in `worlds/base.css` if the other worlds need their own.
+5. Show it on `/design`: colours in `src/app/design/sections/foundations/Colors.tsx`,
+   spaces and lines in `Spacing.tsx` and `Rules.tsx`.
 
-1. **Define** the CSS custom property in `src/design-system/tokens.css`:
-   - Palette values go under `:root` in the **Color Palette** section.
-   - Theme-dependent values get a default in `:root` plus overrides in `.theme-light`, `.theme-dark`, `.theme-colorful`.
+`tokens.ts` is only for motion values that Framer Motion needs as numbers.
 
-2. **Mirror** in `src/design-system/tokens.ts` if the token needs programmatic access (Framer Motion, canvas, etc.).
+## Add a component
 
-3. **Extend Tailwind** in `tailwind.config.js` if the token should generate utility classes (e.g. `bg-*`, `shadow-*`).
+1. Check that no existing one does the job with a new variant.
+2. Write it in `src/components/ui`, with tokens and type roles only.
+3. Describe it in `components.ts`:
 
-4. **Document** by adding a swatch to the relevant section in `src/app/design/page.tsx`.
-
----
-
-## Adding a Component
-
-1. **Create** the component file under `src/components/` (or appropriate subfolder).
-
-2. **Use tokens** — reference `var(--*)` in CSS/Tailwind, or import from `@/design-system` for JS.
-
-3. **Register** in `src/design-system/components.ts`:
    ```ts
    {
-     name: 'MyComponent',
-     path: 'src/components/MyComponent.tsx',
-     category: 'composite',   // primitive | composite | section | a11y | layout
-     props: [{ name: 'variant', type: "'a' | 'b'", default: "'a'", description: '...' }],
-     tokens: ['--primary', '--radius-lg'],
-     a11y: ['role="button"', 'keyboard navigable'],
-     variants: ['a', 'b'],
+     name: 'Mark',
+     path: 'src/components/ui/Mark.tsx',
+     category: 'primitive', // primitive | composite | section | layout | a11y
+     props: [{ name: 'animate', type: 'boolean', default: 'false', description: 'Draw the stroke once, on arrival' }],
+     tokens: ['--mark', '--mark-ink'],
+     a11y: ['mark element'],
+     variants: [],
    }
    ```
 
-4. **Add a demo** in the design system showcase (`src/app/design/page.tsx`) — add a section renderer and wire it into `allSections`.
+4. Export it from `index.ts` if more than one part of the site uses it.
+5. Add a section with live samples in `src/app/design/sections/components`.
+6. List the section in `src/app/design/registry.ts`. The sidebar and the overview
+   read that file.
 
-5. **Add sidebar link** in `src/app/design/layout.tsx` if the component is significant enough to have its own page section.
+An icon used for the first time needs `npm run icons`.
 
----
+## Add a page of its own
 
-## Adding a Design System Page
+For something too large for a section, like the case-study kit.
 
-For standalone pages (like Timeline Cards or Media Cards):
+1. Create `src/app/design/<name>/page.tsx` and start it with `PageTitle`.
+2. List it in `src/app/design/registry.ts` with its address.
 
-1. Create `src/app/design/<slug>/page.tsx`.
-2. Add a sidebar entry under the **Pages** group in `layout.tsx` with `href: '/design/<slug>'`.
-3. The page inherits the sidebar layout automatically.
+## Before it is done
 
----
-
-## Governance Rules
-
-### ESLint: `design-system/no-hardcoded-colors`
-
-- **Severity**: `warn` (set to `error` when migration is complete)
-- **Scope**: `src/components/**` and `src/app/**`
-- **What it flags**: Hex color literals (`#xxx`, `#xxxxxx`, `#xxxxxxxx`)
-- **How to fix**: Replace with `var(--token-name)` or import from `@/design-system`
-- **Exceptions**: Add `// eslint-disable-next-line design-system/no-hardcoded-colors -- <reason>` for canvas/SVG contexts that can't use `var()`
-
-### Pre-commit
-
-The `precommit` script runs `npm run lint && npm run seo:audit`. Add it to your git hooks or run manually before pushing.
-
-The lint step includes two design-system rules:
-- `no-hardcoded-colors` — flags hex literals; use tokens instead
-- `no-raw-html-elements` — flags raw `<button>`, `<input>`, `<select>`; use DS components instead
-
----
-
-## File Map
-
-```
-src/design-system/
-  tokens.css         ← CSS custom properties (source of truth)
-  tokens.ts          ← JS/TS typed mirror
-  components.ts      ← Component registry
-  index.ts           ← Barrel export
-  CONVENTIONS.md     ← Detailed style & governance rules
-  CONTRIBUTING.md    ← This file
-
-eslint-rules/
-  no-hardcoded-colors.js  ← Custom ESLint rule
-
-src/app/design/
-  layout.tsx         ← Sidebar layout
-  page.tsx           ← Token & component showcase (single-section view)
-  timeline-cards/    ← Standalone demo page
-  media-cards/       ← Standalone demo page
-```
+- `npm run lint` and `npx tsc --noEmit` pass.
+- It works at 1440, 768 and 390px, in light and in dark.
+- It works in English and in Arabic, where the page runs from right to left.
+- It works with the keyboard alone, and the focus is always visible.
+- With less motion switched on, nothing moves.
+- It can be read in the other four worlds.

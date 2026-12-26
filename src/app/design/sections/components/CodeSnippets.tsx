@@ -1,28 +1,27 @@
 import React from 'react';
 import CodeSnippet from '@/components/CodeSnippet';
-import DemoSection from '../../shared/DemoSection';
+import { Sample, Samples } from '../../shared/Samples';
+import Usage from '../../shared/Usage';
 
 export default function CodeSnippetSection() {
   return (
-    <DemoSection code={`import CodeSnippet from '@/components/CodeSnippet';
+    <>
+      <Samples>
+        <Sample name="A block of code" note="Code reads left to right on every page. A long line scrolls inside the block.">
+          <CodeSnippet
+            language="css"
+            code={`.row {
+  border-block-start: var(--rule-width) solid var(--border-strong);
+  padding-block: var(--space-4);
+}`}
+          />
+        </Sample>
+      </Samples>
+      <Usage
+        code={`import CodeSnippet from '@/components/CodeSnippet';
 
-<CodeSnippet
-  code="const greeting = 'Hello, World!';"
-  language="javascript"
-/>`}>
-      <div className="space-y-4">
-        <CodeSnippet
-          code={`import { palette, semantic, transition } from '@/design-system';
-
-// Use tokens in Framer Motion
-const fadeIn = {
-  initial: { opacity: 0, y: 16 },
-  animate: { opacity: 1, y: 0 },
-  transition: transition.enter,
-};`}
-          language="typescript"
-        />
-      </div>
-    </DemoSection>
+<CodeSnippet code={source} language="css" />`}
+      />
+    </>
   );
 }

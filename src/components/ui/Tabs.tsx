@@ -15,7 +15,7 @@ interface TabsProps {
   label?: string;
   defaultTab?: string;
   onChange?: (key: string) => void;
-  /** `line` underlines the active tab; `pill` fills it, for a switch between large panels. */
+  /** `pill` sets the tab names large, for a switch between large panels. */
   variant?: 'line' | 'pill';
   className?: string;
 }
@@ -26,6 +26,8 @@ interface TabsProps {
  * Every panel is in the page, hidden until its tab is chosen, so the content
  * is there for search engines and for find-in-page, and a panel keeps its
  * state while another is open. Arrow keys follow the reading direction.
+ *
+ * The tabs are words on a rule; the open one is semibold and highlighted.
  */
 export default function Tabs({
   tabs,
@@ -68,11 +70,7 @@ export default function Tabs({
       <div
         role="tablist"
         aria-label={label}
-        className={
-          pill
-            ? 'inline-flex max-w-full gap-1.5 overflow-x-auto no-scrollbar p-1.5 rounded-2xl surface-elevated'
-            : 'flex gap-1 border-b border-[var(--card-border)] relative'
-        }
+        className={`flex max-w-full gap-x-7 overflow-x-auto no-scrollbar ${pill ? 'rule-b-strong pb-3' : 'rule-b'}`}
       >
         {tabs.map((tab, index) => {
           const active = tab.key === activeKey;
@@ -91,27 +89,16 @@ export default function Tabs({
               onClick={() => select(tab.key)}
               onKeyDown={(event) => onKeyDown(event, index)}
               className={[
-                'ds-tab relative inline-flex items-center gap-2 shrink-0 min-h-11 px-4 type-ui-label font-medium',
-                'transition-colors duration-200 cursor-pointer',
-                'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--primary)]',
-                pill ? 'rounded-xl' : 'rounded-t-lg',
-                pill
-                  ? active
-                    ? '[background:var(--btn-primary-gradient)] text-[var(--text-on-primary)] font-semibold'
-                    : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'
-                  : active
-                    ? 'text-[var(--primary)]'
-                    : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]',
+                'ds-tab inline-flex items-center gap-2 shrink-0 min-h-12 cursor-pointer',
+                'text-[var(--foreground)]',
+                // The scrolling row would cut an outline drawn outside the tab.
+                'focus-visible:outline-2 focus-visible:-outline-offset-3 focus-visible:outline-[var(--focus-ring)]',
+                pill ? 'type-lead' : 'type-ui-label',
+                active ? 'font-semibold' : '',
               ].join(' ')}
             >
               {tab.icon}
-              {tab.label}
-              {active && !pill && (
-                <span
-                  className="absolute bottom-0 start-0 end-0 h-0.5 bg-[var(--primary)] rounded-full"
-                  aria-hidden="true"
-                />
-              )}
+              <span className="mark-sweep">{tab.label}</span>
             </button>
           );
         })}
@@ -125,7 +112,7 @@ export default function Tabs({
           aria-labelledby={`${id}-tab-${tab.key}`}
           tabIndex={0}
           hidden={tab.key !== activeKey}
-          className={`${pill ? 'pt-6 panel-in' : 'pt-4'} rounded-3xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--primary)]`}
+          className={`${pill ? 'pt-6' : 'pt-4'} focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--focus-ring)]`}
         >
           {tab.content}
         </div>

@@ -35,6 +35,8 @@ export function localesOf(value: Localized<unknown>): Locale[] {
 
 export interface PostCopy {
   title: string;
+  /** The words of the title to highlight on the article page, exactly as they stand in it. */
+  mark?: string;
   description: string;
 }
 
@@ -173,18 +175,21 @@ export interface PromptBlueprint {
  * One file per language: src/content/portfolio/<slug>/<locale>.ts.
  */
 export interface CaseStudy {
+  /** The name of the study, with its key word ==highlighted==. */
   title: string;
   /** One line under the title. */
   subtitle: string;
-  /** The product's store icon, as a path under /public, shown in the hero in place of the generated cover. */
+  /** The product's store icon, as a path under /public, shown in the hero. */
   appIcon?: string;
-  /** Disciplines or roles, shown as small tags in the hero. */
+  /** Disciplines or roles, listed under the subtitle. */
   roles: string[];
   /** The fact strip under the hero: type of project, timeline, tools. */
   facts: { icon: string; label: string; value: string }[];
   actions: {
-    /** Label of the button that jumps to the prototype chapter. */
+    /** Label of the link to the prototype chapter. */
     prototype?: string;
+    /** Label of the link to the study's slide deck, at `<study>/deck`. */
+    deck?: string;
     /** Label of the link to the design system. */
     designSystem?: string;
     /** Link to the product's store listing, once it is live. */
@@ -224,24 +229,39 @@ export interface CompareSide {
   points?: string[];
 }
 
+export interface StandoffSide {
+  name: string;
+  position: string;
+  reason: string;
+}
+
 /**
- * Text fields may use two marks: **strong** and `code`. Everything else is
- * plain text; the layout belongs to the block.
+ * Text fields may use three marks: ==highlighted==, **strong** and `code`.
+ * Everything else is plain text; the layout belongs to the block.
+ *
+ * The highlighter says "this is the point". A study marks its title, one
+ * phrase of its lead and its outcome, and little else.
  */
 export type StudyBlock =
-  /** Running text. The first prose block of a study may be marked as its lead. */
+  /**
+   * Running text. `lead` sets the first paragraph large: for the opening of a
+   * study, or the sentence a chapter comes down to.
+   */
   | { type: 'prose'; paragraphs: string[]; lead?: boolean }
   /** A sub-heading inside a chapter. */
   | { type: 'heading'; text: string }
   | { type: 'list'; items: string[] }
   /**
-   * Short items with an icon: requirements, recommendations, deliverables.
-   * Two columns unless `columns` says otherwise. `meta` is a small label
-   * beside the title; `points` is a short list under the text.
+   * Short named items: requirements, recommendations, deliverables. Each is a
+   * row, its name at the start and its text beside it; with `columns: 3` they
+   * stand side by side instead. `meta` is a small label under the name;
+   * `points` is a short list under the text. `large` sets the texts of the
+   * rows large, for a few short sentences that are the point themselves.
    */
   | {
       type: 'features';
       columns?: 1 | 2 | 3;
+      large?: boolean;
       items: { icon: string; title: string; meta?: string; text?: string; points?: string[] }[];
     }
   /**
@@ -249,8 +269,10 @@ export type StudyBlock =
    * or phase, `points` what happens in it.
    */
   | { type: 'steps'; items: { title: string; meta?: string; text?: string; points?: string[] }[] }
-  /** Two states side by side. The second one carries the project accent. */
+  /** Two states side by side. The second is the one that was reached, and is highlighted. */
   | { type: 'compare'; before: CompareSide; after: CompareSide }
+  /** Two people or teams who wanted opposite things: what each held, set large, and why. */
+  | { type: 'standoff'; caption: string; sides: [StandoffSide, StandoffSide] }
   /** Decisions as they were taken: what was open, what was chosen and why. */
   | {
       type: 'decisions';
@@ -265,17 +287,25 @@ export type StudyBlock =
         consequence?: string;
       }[];
     }
-  /** A small table. `caption` names it for everyone, not only for screen readers. */
+  /**
+   * A small table. `caption` names it for everyone, not only for screen
+   * readers. `marked` highlights the row that decides; `struck` strikes out
+   * the name of one that was turned down.
+   */
   | {
       type: 'matrix';
       caption: string;
       columns: string[];
-      rows: { header: string; cells: string[] }[];
+      rows: { header: string; cells: string[]; marked?: boolean; struck?: boolean }[];
       note?: string;
     }
   /** The parts of a system, from the outside in: apps, services, data. */
   | { type: 'layers'; items: { title: string; text?: string; nodes: string[] }[] }
-  /** Parts of a whole, as one bar and a list. Values are weights; they need not add up to 100. */
+  /**
+   * Parts of a whole, as one bar and a list. Values are weights; they need not
+   * add up to 100. The first part is the one the figure is about, and is
+   * highlighted.
+   */
   | {
       type: 'shares';
       label: string;
@@ -289,9 +319,13 @@ export type StudyBlock =
     }
   | { type: 'quote'; text: string; cite?: string }
   | { type: 'code'; language: string; code: string; caption?: string }
-  /** Small labelled chips: focus areas, platforms. */
+  /** A line of short labels: focus areas, platforms. */
   | { type: 'chips'; items: { icon: string; label: string }[] }
-  /** A labelled statement set apart from the text: a test scenario, a constraint. */
+  /**
+   * A labelled statement set apart from the text: a test scenario, a
+   * constraint. After a prose block it stands in the margin beside it, and if
+   * the prose ends in a highlighted phrase, the stroke runs on to the note.
+   */
   | { type: 'note'; label: string; text: string }
   | {
       type: 'personas';

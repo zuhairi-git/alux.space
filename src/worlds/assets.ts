@@ -83,10 +83,6 @@ export function prepareWorld(id: WorldId, { timeoutMs = 4000, lang = documentLan
   return Promise.race([work, timeout]);
 }
 
-export function isWorldPrepared(id: WorldId, lang = documentLang()): boolean {
-  return prepared.has(`${id}|${lang}`) || (getWorld(id).fonts.length === 0 && !getWorld(id).loadEffect);
-}
-
 /** Warm a likely destination (hover / focus in the World Explorer). */
 export function prefetchWorld(id: WorldId) {
   if (typeof window === 'undefined') return;

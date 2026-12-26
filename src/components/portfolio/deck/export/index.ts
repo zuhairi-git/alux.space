@@ -1,5 +1,6 @@
 import { loadDeck } from '@/content/portfolio/healthcare-prioritization/deck/load';
 import { isRtl } from '@/i18n';
+import { stripMarks } from '@/utils/marked';
 import { readPalette, type Palette } from './palette';
 
 export type ExportFormat = 'pptx' | 'docx';
@@ -11,8 +12,18 @@ export interface ExportOptions {
   colors: Palette;
 }
 
-/** Titles can hold soft hyphens for the screen; a file is better without. */
-export const plain = (text: string) => text.replaceAll('\u00AD', '');
+/** Texts can hold soft hyphens for the screen; a file is better without. */
+const unhyphenated = (text: string) => text.replaceAll('\u00AD', '');
+
+/** A text without its ==marks==, for the places of a file that hold only letters. */
+export const plain = (text: string) => unhyphenated(stripMarks(text));
+
+/** A text cut at its ==marks==, so that a file can highlight the same words as the slide. */
+export const pieces = (text: string) =>
+  unhyphenated(text)
+    .split(/==(.+?)==/)
+    .map((piece, index) => ({ text: piece, marked: index % 2 === 1 }))
+    .filter((piece) => piece.text !== '');
 
 // Each library is a chunk of its own, fetched when its format is chosen.
 const builders = {

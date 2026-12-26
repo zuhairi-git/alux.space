@@ -1,53 +1,63 @@
 import React from 'react';
-import Icon from '@/components/ui/Icon';
+import { Sample, Samples } from '../../shared/Samples';
 
-const STEPS = [
+const GUIDES = [
   {
-    title: 'Adding a Token',
-    icon: 'add_circle',
-    items: [
-      'Define the CSS custom property in tokens.css under the correct category',
-      'Add theme overrides in .theme-light, .theme-dark, .theme-colorful if needed',
-      'Mirror in tokens.ts for programmatic access',
-      'Extend tailwind.config.js if it needs utility classes',
-      'Add a swatch to the design system showcase page',
+    title: 'Change a token',
+    note: 'A value is written down in one place: src/design-system/tokens.css.',
+    steps: [
+      'Look for an existing token first. A new one needs a use that none of them has.',
+      'Set a colour in both the light and the dark block. Everything else needs one value.',
+      'Give it a Tailwind name in tailwind.config.js if components should use it as a class.',
+      'Give it a value in src/design-system/worlds/base.css if the other worlds need their own.',
+      'Show it here: colours in sections/foundations/Colors.tsx, spaces and lines in Spacing.tsx.',
     ],
   },
   {
-    title: 'Adding a Component',
-    icon: 'widgets',
-    items: [
-      'Create the file under src/components/ (use tokens, not hardcoded values)',
-      'Register in components.ts with props, tokens, a11y, and variants',
-      'Add a live demo in src/app/design/sections/components/',
-      'Add a section for it in src/app/design/registry.ts — the sidebar and the overview both read that list',
+    title: 'Add a component',
+    note: 'Check first that no existing one does the job with a new variant.',
+    steps: [
+      'Write it in src/components/ui, with tokens and type roles only.',
+      'Describe it in src/design-system/components.ts: props, variants, tokens and accessibility.',
+      'Export it from src/design-system/index.ts if more than one part of the site uses it.',
+      'Add a section with live samples in src/app/design/sections/components.',
+      'List the section in src/app/design/registry.ts. The sidebar and the overview read that file.',
     ],
   },
   {
-    title: 'Adding a Demo Page',
-    icon: 'web',
-    items: [
-      'Create src/app/design/<slug>/page.tsx',
-      'Add an entry with its address to src/app/design/registry.ts',
-      'The page inherits the sidebar layout automatically',
+    title: 'Add a page of its own here',
+    note: 'For something too large for a section, like the case-study kit.',
+    steps: [
+      'Create src/app/design/<name>/page.tsx and start it with PageTitle.',
+      'List it in src/app/design/registry.ts with its address.',
+    ],
+  },
+  {
+    title: 'Before it is done',
+    note: 'The same list for every change.',
+    steps: [
+      'npm run lint and npx tsc --noEmit pass.',
+      'It works at 1440, 768 and 390 pixels, in light and in dark.',
+      'It works in English and in Arabic, where the page runs from right to left.',
+      'It works with the keyboard alone, and the focus is always visible.',
+      'With less motion switched on, nothing moves.',
+      'It can be read in the other four worlds.',
     ],
   },
 ];
 
 export default function ContributingSection() {
   return (
-    <div className="space-y-4">
-      {STEPS.map((step) => (
-        <div key={step.title} className="theme-card-flex p-5 rounded-xl">
-          <div className="flex items-center gap-2 mb-3">
-            <Icon name={step.icon} size="md" className="text-primary" />
-            <h2 className="type-ui-body font-semibold">{step.title}</h2>
-          </div>
-          <ol className="list-decimal list-inside space-y-1 type-ui-body text-muted-foreground">
-            {step.items.map((item, i) => <li key={i}>{item}</li>)}
+    <Samples>
+      {GUIDES.map((guide) => (
+        <Sample key={guide.title} name={guide.title} note={guide.note}>
+          <ol className="type-body measure-reading list-decimal space-y-2 ps-6">
+            {guide.steps.map((step) => (
+              <li key={step}>{step}</li>
+            ))}
           </ol>
-        </div>
+        </Sample>
       ))}
-    </div>
+    </Samples>
   );
 }

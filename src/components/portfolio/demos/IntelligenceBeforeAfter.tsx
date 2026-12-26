@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Icon, LiveRegion, Segmented, Slider } from '@/design-system';
+import { LiveRegion, Segmented, Slider } from '@/design-system';
 import {
   demoText,
   REPORTS,
@@ -10,6 +10,7 @@ import {
   type View,
 } from '@/content/portfolio/intelligence-by-design/demo';
 import { SourceTag } from '../MetricBlock';
+import { Figure, Note } from './parts';
 import type { DemoProps } from './index';
 
 /**
@@ -18,19 +19,14 @@ import type { DemoProps } from './index';
  *
  * Every bar is drawn on one scale, the length of the whole manual workflow,
  * so the three tasks and their total can be compared by eye. The scale stays
- * the same in every view; only the bars that are shown change.
+ * the same in every view; only the bars that are shown change. Grey is the
+ * manual way, the highlighter is what the embedded AI leaves to do.
  */
 
 const SIDES: Side[] = ['before', 'after'];
 
 const sum = (side: Side) => tasks.reduce((total, task) => total + task[side], 0);
 const TOTAL = { before: sum('before'), after: sum('after') };
-
-/** One hue at two strengths. Each bar is also named, so colour is not the only cue. */
-const FILL: Record<Side, string> = {
-  before: 'color-mix(in oklab, var(--project-accent) 55%, var(--surface-1))',
-  after: 'var(--project-accent)',
-};
 
 export default function IntelligenceBeforeAfter({ locale }: DemoProps) {
   const { text, minutes, duration, change, perReport, monthResult } = demoText(locale);
@@ -54,16 +50,17 @@ export default function IntelligenceBeforeAfter({ locale }: DemoProps) {
   ];
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-14">
       <LiveRegion message={announcement} />
 
-      <div className="space-y-4">
-        <div className="flex flex-col items-start gap-4 @2xl/demo:flex-row @2xl/demo:items-center @2xl/demo:justify-between">
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-            <h4 className="type-ui-title">{text.chartTitle}</h4>
-            <SourceTag source="illustrative" className="text-[var(--muted-foreground)]" />
+      <div>
+        <div className="flex flex-wrap items-baseline justify-between gap-x-10 gap-y-2 pb-4">
+          <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+            <h4 className="type-h3">{text.chartTitle}</h4>
+            <SourceTag source="illustrative" className="text-quiet" />
           </div>
           <Segmented
+            size="lg"
             label={text.viewLabel}
             value={view}
             onChange={(next) => {
@@ -83,42 +80,42 @@ export default function IntelligenceBeforeAfter({ locale }: DemoProps) {
             <li
               key={row.key}
               data-task={row.key}
-              className={`py-5 space-y-3 border-t ${
-                row.isTotal ? 'border-[var(--border-strong)]' : 'border-[var(--border-subtle)]'
-              }`}
+              className={`py-5 space-y-3 ${row.isTotal ? 'rule-t-strong' : 'rule-t'}`}
             >
               <div className="flex items-baseline justify-between gap-4">
-                <h5 className="type-ui-heading">{row.title}</h5>
+                <h5 className="type-lead font-semibold">{row.title}</h5>
                 {view === 'both' && (
-                  <span data-change className="type-ui-heading nums-tabular shrink-0" dir="ltr">
+                  <span data-change className="type-ui-metric shrink-0" dir="ltr">
                     {change(row.time.before, row.time.after)}
                   </span>
                 )}
               </div>
-              <ul className="space-y-3 @3xl/demo:space-y-0">
+              <ul className="space-y-3 @3xl/demo:space-y-1.5">
                 {shown.map((side) => (
                   <li
                     key={side}
                     data-side={side}
-                    className="grid grid-cols-1 gap-x-6 gap-y-1 @3xl/demo:grid-cols-[21rem_minmax(0,1fr)] @3xl/demo:items-center"
+                    className="grid grid-cols-1 gap-x-6 gap-y-1 @3xl/demo:grid-cols-[19rem_minmax(0,1fr)] @3xl/demo:items-center"
                   >
-                    <span className="type-ui-label text-[var(--muted-foreground)]">
-                      <span className="font-semibold text-[var(--foreground)]">{text.sides[side]}</span>
-                      {' · '}
+                    <span className="type-body-sm">
+                      <span className="font-semibold">{text.sides[side]}</span>
+                      {': '}
                       {row[side]}
                     </span>
-                    {/* The rule at the start is the zero line, shared by both bars. */}
-                    <span className="flex items-center gap-2.5 self-stretch py-1 border-s border-[var(--project-rule)]">
+                    <span className="flex items-center gap-3">
                       <span
                         aria-hidden="true"
-                        className="h-3.5 shrink-0 rounded-e-sm transition-[width] duration-300 motion-reduce:transition-none"
+                        className={`h-10 shrink-0 transition-[width] duration-500 ease-out motion-reduce:transition-none ${
+                          side === 'after' ? 'bg-mark' : 'bg-fill'
+                        }`}
                         style={{
                           // The value sits after the bar, so the bar leaves it room.
-                          width: `calc((100% - 5.5rem) * ${row.time[side] / TOTAL.before})`,
-                          background: FILL[side],
+                          width: `calc((100% - 7.5rem) * ${row.time[side] / TOTAL.before})`,
                         }}
                       />
-                      <span className="type-ui-label font-semibold nums-tabular whitespace-nowrap">
+                      <span
+                        className={`type-lead nums-tabular whitespace-nowrap ${side === 'after' ? 'font-semibold' : ''}`}
+                      >
                         {minutes(row.time[side])}
                       </span>
                     </span>
@@ -130,13 +127,14 @@ export default function IntelligenceBeforeAfter({ locale }: DemoProps) {
         </ul>
       </div>
 
-      <div className="surface-elevated rounded-2xl p-5 @2xl/demo:p-6 space-y-6">
-        <div className="grid grid-cols-1 gap-x-10 gap-y-4 @2xl/demo:grid-cols-2 @2xl/demo:items-start">
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-            <h4 className="type-ui-title">{text.monthTitle}</h4>
-            <SourceTag source="illustrative" className="text-[var(--muted-foreground)]" />
+      <div className="rule-t-strong pt-5">
+        <div className="grid grid-cols-1 gap-x-14 gap-y-5 @3xl/demo:grid-cols-2 @3xl/demo:items-start">
+          <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+            <h4 className="type-h3">{text.monthTitle}</h4>
+            <SourceTag source="illustrative" className="text-quiet" />
           </div>
           <Slider
+            size="lg"
             label={text.reportsLabel}
             value={reports}
             min={REPORTS.min}
@@ -148,23 +146,23 @@ export default function IntelligenceBeforeAfter({ locale }: DemoProps) {
             helperText={text.reportsHint}
           />
         </div>
-        <dl className="grid grid-cols-1 gap-5 @2xl/demo:grid-cols-3">
+        <dl className="mt-8 grid grid-cols-1 gap-x-8 gap-y-6 @2xl/demo:grid-cols-3">
           {figures.map((figure) => (
-            <div key={figure.key} data-month={figure.key} className="border-s-2 border-[var(--project-rule)] ps-4 space-y-1">
-              <dt className="type-ui-label text-[var(--muted-foreground)]">{figure.label}</dt>
-              <dd className="space-y-1">
-                <span className="block type-ui-metric nums-tabular">{duration(figure.value)}</span>
-                <span className="block type-ui-label text-[var(--muted-foreground)]">{perReport(figure.each)}</span>
-              </dd>
-            </div>
+            <Figure
+              key={figure.key}
+              data-month={figure.key}
+              label={figure.label}
+              value={duration(figure.value)}
+              note={perReport(figure.each)}
+              marked={figure.key === 'difference'}
+            />
           ))}
         </dl>
       </div>
 
-      <p className="flex items-start gap-2 type-ui-label measure-reading text-[var(--muted-foreground)]">
-        <Icon name="info" size="xs" className="mt-0.5 shrink-0" />
-        <span>{text.source}</span>
-      </p>
+      <Note>
+        <p>{text.source}</p>
+      </Note>
     </div>
   );
 }

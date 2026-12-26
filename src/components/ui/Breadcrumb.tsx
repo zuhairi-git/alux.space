@@ -21,33 +21,28 @@ export default function Breadcrumb({
   className = '',
 }: BreadcrumbProps) {
   const separatorEl = separator || (
-    <Icon name="chevron_right" className="text-[length:var(--icon-size-xs)] opacity-30" />
+    <Icon name="chevron_right" className="text-[length:var(--icon-size-xs)] text-[var(--muted-foreground)]" />
   );
 
   return (
     <nav aria-label="Breadcrumb" className={className}>
-      <ol className="flex items-center gap-1.5 text-sm">
+      <ol className="flex flex-wrap items-center gap-x-2 type-ui-label">
         {items.map((item, index) => {
           const isLast = index === items.length - 1;
           return (
-            <li key={`${item.label}-${index}`} className="inline-flex items-center gap-1.5">
+            <li key={`${item.label}-${index}`} className="inline-flex items-center gap-2">
               {index > 0 && separatorEl}
               {isLast || !item.href ? (
                 <span
                   aria-current={isLast ? 'page' : undefined}
-                  className={[
-                    'font-medium',
-                    isLast
-                      ? 'text-[var(--foreground)]'
-                      : 'text-[var(--foreground)] opacity-60',
-                  ].join(' ')}
+                  className={isLast ? 'text-[var(--foreground)]' : 'text-[var(--muted-foreground)]'}
                 >
                   {item.label}
                 </span>
               ) : (
                 <Link
                   href={item.href}
-                  className="text-[var(--foreground)] opacity-60 hover:opacity-100 hover:text-[var(--primary)] transition-colors"
+                  className="link"
                 >
                   {item.label}
                 </Link>

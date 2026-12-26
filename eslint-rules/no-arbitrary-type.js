@@ -13,7 +13,7 @@
  *             (colours such as text-[var(--foreground)] are left alone, and so
  *             is a size read from a component token: text-[length:var(--btn-…)])
  *   weights   font-extrabold  font-black  font-[650]
- *             (the scale stops at 700, and so does the Arabic face)
+ *             (the scale has two weights, 400 and 600)
  *   families  font-poppins  font-roboto  font-tajawal  font-[family-name:…]
  *             (use the role: font-heading, font-body, font-mono)
  *   tracking  tracking-[0.2em]          — off by default
@@ -66,14 +66,15 @@ function nearestRole(cls) {
   const m = cls.match(/text-\[(?:length:)?([\d.]+)(px|rem|em)?\]/);
   if (!m) return 'the matching type-* role';
   const px = m[2] === 'px' || !m[2] ? parseFloat(m[1]) : parseFloat(m[1]) * 16;
-  if (px <= 12) return 'type-micro (12px, the smallest size) or type-ui-meta';
-  if (px <= 13) return 'type-caption or type-ui-label';
-  if (px <= 14) return 'type-body-sm or type-ui-body';
-  if (px <= 16) return 'type-body or type-ui-heading';
-  if (px <= 19) return 'type-lead or type-h4';
-  if (px <= 24) return 'type-h3 or type-ui-title';
-  if (px <= 32) return 'type-h2';
-  if (px <= 48) return 'type-h1';
+  if (px <= 15) return 'type-micro (15px, the smallest role) or type-ui-meta';
+  if (px <= 16) return 'type-caption';
+  if (px <= 17) return 'type-body-sm or type-ui-body';
+  if (px <= 18) return 'type-body';
+  if (px <= 20) return 'type-h4, type-reading or type-ui-heading';
+  if (px <= 26) return 'type-lead or type-ui-title';
+  if (px <= 28) return 'type-h3';
+  if (px <= 52) return 'type-h2';
+  if (px <= 82) return 'type-h1';
   return 'type-display';
 }
 
@@ -88,7 +89,7 @@ const rule = {
       size:
         '"{{cls}}" is a hand-picked font size. Use {{role}} (see src/design-system/typography.css), or <Text> / <Heading>.',
       weight:
-        '"{{cls}}" is heavier than the type scale allows. The heaviest weight is font-bold (700), which is also the heaviest the Arabic face has.',
+        '"{{cls}}" is heavier than the type scale allows. The scale has two weights, 400 and 600: use font-semibold.',
       family:
         '"{{cls}}" names a typeface directly. Use the role instead: font-heading, font-body or font-mono (roles switch to the Arabic face automatically).',
       tracking:

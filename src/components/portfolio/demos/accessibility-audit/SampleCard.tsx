@@ -3,7 +3,6 @@ import { Button, Icon, Input } from '@/design-system';
 import type { AuditCopy } from '@/content/portfolio/accessibility/demo';
 import { CHECK_IDS, type CheckId } from './engine';
 import Pin, { type CheckState } from './Pin';
-import { PROJECT_BUTTON, STATE_TEXT } from './tones';
 
 export type Fixes = Record<CheckId, boolean>;
 
@@ -38,28 +37,26 @@ function Row({
   children: React.ReactNode;
 }) {
   return (
-    <div className={`flex gap-3 ${center ? 'items-center' : 'items-start'}`}>
+    <div className={`rule-t flex gap-4 py-4 first:border-t-0 ${center ? 'items-center' : 'items-start'}`}>
       <Pin number={CHECK_IDS.indexOf(id) + 1} state={states[id]} />
       <div className="min-w-0 flex-1">{children}</div>
     </div>
   );
 }
 
+/** Raw palette colours on purpose: the fault is a state told by a green or a red dot. */
+const DOT = { free: 'bg-[var(--color-emerald-500)]', full: 'bg-[var(--color-error)]' };
+
 function StateMark({ state, label, fixed }: { state: 'free' | 'full'; label: string; fixed: boolean }) {
   if (!fixed) {
     return (
       <span data-state-mark={state} className="inline-flex">
-        <span
-          className={`size-2.5 rounded-full ${state === 'free' ? 'bg-[var(--color-success)]' : 'bg-[var(--color-error)]'}`}
-        />
+        <span className={`size-3 rounded-full ${DOT[state]}`} />
       </span>
     );
   }
   return (
-    <span
-      data-state-mark={state}
-      className={`inline-flex items-center gap-1 ${STATE_TEXT[state === 'free' ? 'passed' : 'open']}`}
-    >
+    <span data-state-mark={state} className={`inline-flex items-center gap-1.5 ${state === 'free' ? 'font-semibold' : 'text-quiet'}`}>
       <Icon name={state === 'free' ? 'check' : 'close'} size="xs" />
       {label}
     </span>
@@ -90,7 +87,7 @@ export default function SampleCard({
 }) {
   const guestsId = useId();
   const Heading = fixes.heading ? 'h5' : 'h6';
-  const stepper = fixes.target ? 'size-11!' : 'size-4.5! rounded-sm!';
+  const stepper = fixes.target ? 'size-11!' : 'size-4.5!';
 
   const step = (icon: string, label: string, to: number) => {
     const blocked = to < 1 || to > MAX_GUESTS;
@@ -101,7 +98,7 @@ export default function SampleCard({
         aria-label={label}
         aria-disabled={blocked}
         onClick={() => !blocked && onSample({ guests: to })}
-        className={`${stepper} border-[var(--border-strong)]! text-[var(--foreground)]!`}
+        className={`${stepper} border border-[var(--foreground)]`}
       >
         <Icon name={icon} size="xs" />
       </Button>
@@ -115,15 +112,15 @@ export default function SampleCard({
         event.preventDefault();
         onSample({ booked: true });
       }}
-      className="space-y-5 [&_*]:transition-none!"
+      className="[&_*]:transition-none!"
     >
       <Row id="heading" states={states}>
-        <Heading className="-mt-0.5 type-ui-title text-[var(--foreground)]">{copy.heading}</Heading>
+        <Heading className="-mt-0.5 type-h3">{copy.heading}</Heading>
       </Row>
 
       <Row id="contrast" states={states}>
         <p
-          className="type-ui-body pt-0.5"
+          className="type-body pt-0.5"
           style={{
             color: fixes.contrast
               ? 'var(--muted-foreground)'
@@ -137,7 +134,7 @@ export default function SampleCard({
       <Row id="label" states={states}>
         <div data-field className="space-y-1.5 pt-0.5">
           {/* Broken: the label is on screen, but nothing connects it to the field. */}
-          <label htmlFor={fixes.label ? EMAIL_ID : undefined} className="block type-ui-label text-[var(--foreground)]">
+          <label htmlFor={fixes.label ? EMAIL_ID : undefined} className="block type-body font-semibold">
             {copy.email}
           </label>
           <Input
@@ -153,10 +150,10 @@ export default function SampleCard({
 
       <Row id="target" states={states} center>
         <div role="group" aria-labelledby={guestsId} className="flex flex-wrap items-center gap-x-4 gap-y-2">
-          <span id={guestsId} className="type-ui-label text-[var(--foreground)]">
+          <span id={guestsId} className="type-body font-semibold">
             {copy.guests}
           </span>
-          <output className="min-w-4 text-center type-ui-body font-semibold nums-tabular text-[var(--foreground)]">
+          <output className="min-w-4 text-center type-body font-semibold nums-tabular">
             {sample.guests}
           </output>
           <span className={`flex ${fixes.target ? 'gap-2' : 'gap-0.5'}`}>
@@ -168,12 +165,12 @@ export default function SampleCard({
 
       <Row id="color" states={states}>
         <div className="space-y-2 pt-0.5">
-          <p className="type-ui-label text-[var(--foreground)]">{copy.tonight}</p>
-          <ul className="divide-y divide-[var(--border-subtle)] rounded-lg border border-[var(--border-subtle)]">
+          <p className="type-body font-semibold">{copy.tonight}</p>
+          <ul>
             {TABLES.map((table) => (
               <li
                 key={table.time}
-                className="flex items-center justify-between gap-3 px-3 py-1.5 type-ui-label text-[var(--foreground)]"
+                className="flex items-center justify-between gap-3 py-1 type-body"
               >
                 <span className="nums-tabular" dir="ltr">
                   {table.time}
@@ -193,24 +190,17 @@ export default function SampleCard({
             aria-label={fixes.name ? copy.save : undefined}
             aria-pressed={sample.saved}
             onClick={() => onSample({ saved: !sample.saved })}
-            className={`size-11! rounded-xl! border-[var(--border-strong)]! ${
-              sample.saved
-                ? 'bg-[var(--project-accent)]! text-[var(--project-accent-contrast)]!'
-                : 'text-[var(--foreground)]!'
+            className={`size-12! border-[length:var(--outline-width)] border-[var(--foreground)] ${
+              sample.saved ? 'bg-mark! text-mark-ink!' : ''
             }`}
           >
             <Icon name="bookmark" size="sm" variant={sample.saved ? 'filled' : 'outline'} />
           </Button>
-          <Button
-            type="submit"
-            className={`min-h-11 rounded-xl ${PROJECT_BUTTON}`}
-          >
-            {copy.book}
-          </Button>
+          <Button type="submit">{copy.book}</Button>
         </div>
       </Row>
 
-      <p role="status" className="ps-9 type-ui-body text-[var(--foreground)] empty:-mt-5">
+      <p role="status" className="ps-11 type-body">
         {sample.booked ? copy.booked : ''}
       </p>
     </form>
