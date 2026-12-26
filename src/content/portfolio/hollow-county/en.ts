@@ -40,7 +40,7 @@ const study: CaseStudy = {
           ratio: '16/10',
           items: [
             { src: '/images/portfolio/hollow-county/picker.jpg', alt: 'The opening screen, Three worlds, pick one: cards for Hollow County, Neon Tide and Blockout', caption: 'Pick a game' },
-            { src: '/images/portfolio/hollow-county/fracture-prime.jpg', alt: 'The Fracture menu in Prime Reality: five friends by a stranded station wagon at night, lightning behind them', caption: 'Hollow County: Fracture' },
+            { src: '/images/portfolio/hollow-county/fracture-prime.jpg', alt: 'The Fracture menu in Prime Reality: the five friends by a stranded station wagon at night, lightning behind them', caption: 'Hollow County: Fracture' },
           ],
         },
       ],
@@ -68,7 +68,7 @@ const study: CaseStudy = {
           orientation: 'landscape',
           ratio: '16/10',
           items: [
-            { src: '/images/portfolio/hollow-county/fracture-toon.jpg', alt: 'The Fracture menu in Saturday Morning: the same friends as cartoon characters on slanted bright panels', caption: 'Saturday Morning' },
+            { src: '/images/portfolio/hollow-county/fracture-toon.jpg', alt: 'The Fracture menu in Saturday Morning: the same friends drawn as anime on slanted bright panels', caption: 'Saturday Morning' },
             { src: '/images/portfolio/hollow-county/fracture-ink.jpg', alt: 'The Fracture menu in Comic-Ink: a comic page where a creaking door is written as CREEEAK', caption: 'Comic-Ink' },
           ],
         },
@@ -79,15 +79,53 @@ const study: CaseStudy = {
           ],
         },
         {
-          type: 'prose',
-          paragraphs: [
-            'How people are drawn is a separate choice. Besides the lifelike cast there are anime, comic, vinyl, puppet and paper versions of everyone, each sculpted anew rather than recoloured. A style works in every reality and in all three games.',
-          ],
-        },
-        {
           type: 'note',
           label: 'Where it stands',
           text: 'Case Night, Free Roam and five of twenty planned Case Files can be played. The friends beside you are played by the game. Online co-op is planned and not built.',
+        },
+      ],
+    },
+    {
+      key: 'friends',
+      title: 'Five Friends, Drawn Three Ways',
+      blocks: [
+        {
+          type: 'prose',
+          paragraphs: [
+            'You play Dana, who was driving. Marcus, Jo, Wes and Priya are played by the game: they walk with you, hide when you hide, and talk about what they see.',
+            'All five were rebuilt in December 2026. These pictures are posed with the game’s own models and light.',
+          ],
+        },
+        {
+          type: 'gallery',
+          orientation: 'landscape',
+          ratio: '16/10',
+          items: [
+            { src: '/images/portfolio/hollow-county/friends-prime.jpg', alt: 'Wes, Dana, Marcus and Priya stand around the open back of a station wagon at night while Jo sits on the tailgate, and a thin figure with red eyes waits in the fog behind them', caption: 'Wes, Jo, Dana, Marcus and Priya', wide: true },
+            { src: '/images/portfolio/hollow-county/hero-dana.jpg', alt: 'Dana: long plum hair, gold earrings and an orange shirt', caption: 'Dana, who took the wrong exit' },
+            { src: '/images/portfolio/hollow-county/hero-marcus.jpg', alt: 'Marcus: a swept red-brown quiff, a white T-shirt and a coral jacket', caption: 'Marcus, with the tapes and the jokes' },
+            { src: '/images/portfolio/hollow-county/hero-jo.jpg', alt: 'Jo: long blonde hair, round glasses and a red hoodie', caption: 'Jo, with the camera and the map' },
+            { src: '/images/portfolio/hollow-county/hero-wes.jpg', alt: 'Wes: a tall orange quiff, a beard, black glasses and a mustard hoodie', caption: 'Wes, who keeps the wagon running' },
+            { src: '/images/portfolio/hollow-county/hero-priya.jpg', alt: 'Priya: a cloud of pink curls and a lilac hoodie', caption: 'Priya, who hears the radio first' },
+            { src: '/images/portfolio/hollow-county/lineup-clay.jpg', alt: 'The five friends side by side in the clay style: Dana with folded arms, Marcus with hands in his pockets, Jo with a laptop, Wes with a mug and Priya with a phone', caption: 'All five, in clay' },
+          ],
+        },
+        {
+          type: 'prose',
+          paragraphs: [
+            'Each reality has its own way of drawing people. Prime models them in soft clay, Saturday Morning draws them as anime, and Comic-Ink inks and prints those same drawn people as a comic. That is only the default: any of the three styles works in every reality and in all three games.',
+          ],
+        },
+        {
+          type: 'gallery',
+          orientation: 'landscape',
+          ratio: '16/10',
+          items: [
+            { src: '/images/portfolio/hollow-county/friends-toon.jpg', alt: 'The same scene as an anime series: the five friends by the wagon under a painted violet sky', caption: 'Anime, in Saturday Morning' },
+            { src: '/images/portfolio/hollow-county/friends-ink.jpg', alt: 'The same scene as a printed comic: heavy black shadows, printed dots and a green night sky', caption: 'Comic, in Comic-Ink' },
+            { src: '/images/portfolio/hollow-county/lineup-anime.jpg', alt: 'The five friends side by side in the anime style, slim and long-legged, in loose coats', caption: 'The anime cast' },
+            { src: '/images/portfolio/hollow-county/lineup-comic.jpg', alt: 'The five friends side by side in the comic style, in loud flat colour with black outlines and dots', caption: 'The comic cast' },
+          ],
         },
       ],
     },
@@ -140,7 +178,7 @@ const study: CaseStudy = {
             { value: '64.4k', label: 'Lines of TypeScript', source: 'measured' },
             { value: '439', label: 'Source files', source: 'measured' },
             { value: '48', label: 'Commits', source: 'measured' },
-            { value: '6', label: 'Ways to draw the characters', source: 'measured' },
+            { value: '3', label: 'Ways to draw the characters', source: 'measured' },
           ],
         },
       ],
