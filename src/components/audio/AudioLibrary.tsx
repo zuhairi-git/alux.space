@@ -145,7 +145,7 @@ export default function AudioLibrary() {
               className="rounded-xl shrink-0"
             >
               <span>{ui.all}</span>
-              <span className="font-mono-tabular type-micro opacity-75">{audioLibrary.length}</span>
+              <span className="font-mono-tabular type-micro">{audioLibrary.length}</span>
             </Button>
             {categories.map((cat) => (
               <Button

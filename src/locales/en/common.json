@@ -300,7 +300,7 @@
   },
   "stage": {
     "kicker": "LIVE INTERACTIVE STUDIO STAGE",
-    "heading": "Interact with the live application right inside the case study",
+    "heading": "Try the interactive prototype right inside the case study",
     "sub": "Switch seamlessly between iOS 26 Liquid Glass, Android 16 Material 3 Expressive, or the desktop workspace.",
     "compareOn": "Exit Side-by-Side",
     "compareOff": "Compare iOS vs. Android Side-by-Side",
@@ -316,7 +316,9 @@
     "progress": "Reading progress",
     "chapterOf": "{{current}} of {{total}}",
     "fallbackNotice": "This case study has not been translated yet, so it is shown in English.",
-    "figuresNote": "Figures in this case study are illustrative unless one is marked as measured."
+    "figuresNote": "Figures in this case study are illustrative unless one is marked as measured.",
+    "next": "Next case study",
+    "tryIt": "Try it"
   },
   "metric": {
     "illustrative": "Illustrative",
@@ -410,5 +412,9 @@
     "retry": "Try again",
     "dismiss": "Stay on this page",
     "world": "Preparing {{world}}"
+  },
+  "comingSoon": {
+    "title": "Coming soon",
+    "body": "This page is not ready yet. The finished work is in the portfolio."
   }
 }

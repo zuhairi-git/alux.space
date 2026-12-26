@@ -300,7 +300,7 @@
   },
   "stage": {
     "kicker": "INTERAKTIVER PROTOTYP",
-    "heading": "Teste die Anwendung direkt in der Fallstudie",
+    "heading": "Teste den Prototyp direkt in der Fallstudie",
     "sub": "Wechsle zwischen iOS 26 Liquid Glass, Android 16 Material 3 Expressive und dem Desktop-Arbeitsbereich.",
     "compareOn": "Vergleich schließen",
     "compareOff": "iOS und Android nebeneinander vergleichen",
@@ -316,7 +316,9 @@
     "progress": "Lesefortschritt",
     "chapterOf": "{{current}} von {{total}}",
     "fallbackNotice": "Diese Fallstudie wird bis zur Übersetzung auf Englisch angezeigt.",
-    "figuresNote": "Die Zahlen in dieser Fallstudie dienen als Beispiele, sofern sie nicht als gemessen gekennzeichnet sind."
+    "figuresNote": "Die Zahlen in dieser Fallstudie dienen als Beispiele, sofern sie nicht als gemessen gekennzeichnet sind.",
+    "next": "Nächste Fallstudie",
+    "tryIt": "Selbst ausprobieren"
   },
   "metric": {
     "illustrative": "Beispielwert",
@@ -410,5 +412,9 @@
     "retry": "Erneut versuchen",
     "dismiss": "Auf dieser Seite bleiben",
     "world": "{{world}} wird vorbereitet"
+  },
+  "comingSoon": {
+    "title": "Demnächst",
+    "body": "Diese Seite ist noch nicht fertig. Die abgeschlossenen Arbeiten findest du im Portfolio."
   }
 }

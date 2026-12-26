@@ -300,7 +300,7 @@
   },
   "stage": {
     "kicker": "INTERAKTIV PROTOTYPE",
-    "heading": "Prøv appen direkte i casen",
+    "heading": "Prøv prototypen direkte i casen",
     "sub": "Skift mellem iOS 26 Liquid Glass, Android 16 Material 3 Expressive og arbejdsområdet til desktop.",
     "compareOn": "Luk sammenligning",
     "compareOff": "Sammenlign iOS og Android side om side",
@@ -316,7 +316,9 @@
     "progress": "Læsefremskridt",
     "chapterOf": "{{current}} af {{total}}",
     "fallbackNotice": "Casen vises på engelsk, indtil der er en oversættelse.",
-    "figuresNote": "Tallene i casen er illustrative, medmindre de er markeret som målte."
+    "figuresNote": "Tallene i casen er illustrative, medmindre de er markeret som målte.",
+    "next": "Næste case",
+    "tryIt": "Prøv selv"
   },
   "metric": {
     "illustrative": "Illustrativt",
@@ -410,5 +412,9 @@
     "retry": "Prøv igen",
     "dismiss": "Bliv på siden",
     "world": "Forbereder {{world}}"
+  },
+  "comingSoon": {
+    "title": "Kommer snart",
+    "body": "Denne side er ikke klar endnu. Det færdige arbejde ligger i porteføljen."
   }
 }

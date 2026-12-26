@@ -300,7 +300,7 @@
   },
   "stage": {
     "kicker": "INTERAKTIV PROTOTYP",
-    "heading": "Prova appen direkt i fallstudien",
+    "heading": "Prova prototypen direkt i fallstudien",
     "sub": "Växla mellan iOS 26 Liquid Glass, Android 16 Material 3 Expressive och arbetsytan för dator.",
     "compareOn": "Stäng jämförelse",
     "compareOff": "Jämför iOS och Android sida vid sida",
@@ -316,7 +316,9 @@
     "progress": "Läsförlopp",
     "chapterOf": "{{current}} av {{total}}",
     "fallbackNotice": "Fallstudien visas på engelska tills en översättning finns.",
-    "figuresNote": "Siffrorna i fallstudien är exempel om de inte är markerade som uppmätta."
+    "figuresNote": "Siffrorna i fallstudien är exempel om de inte är markerade som uppmätta.",
+    "next": "Nästa fallstudie",
+    "tryIt": "Prova själv"
   },
   "metric": {
     "illustrative": "Exempel",
@@ -410,5 +412,9 @@
     "retry": "Försök igen",
     "dismiss": "Stanna på sidan",
     "world": "Förbereder {{world}}"
+  },
+  "comingSoon": {
+    "title": "Kommer snart",
+    "body": "Den här sidan är inte klar än. Det färdiga arbetet finns i portfolion."
   }
 }

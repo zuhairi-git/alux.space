@@ -300,7 +300,7 @@
   },
   "stage": {
     "kicker": "PROTOTIPO INTERACTIVO",
-    "heading": "Prueba la aplicación dentro del caso de estudio",
+    "heading": "Prueba el prototipo dentro del caso de estudio",
     "sub": "Cambia entre iOS 26 Liquid Glass, Android 16 Material 3 Expressive y el espacio de escritorio.",
     "compareOn": "Cerrar comparación",
     "compareOff": "Comparar iOS y Android en paralelo",
@@ -316,7 +316,9 @@
     "progress": "Progreso de lectura",
     "chapterOf": "{{current}} de {{total}}",
     "fallbackNotice": "Este caso de estudio se muestra en inglés mientras se prepara su traducción.",
-    "figuresNote": "Las cifras de este caso son ilustrativas salvo cuando se indican como mediciones."
+    "figuresNote": "Las cifras de este caso son ilustrativas salvo cuando se indican como mediciones.",
+    "next": "Siguiente caso de estudio",
+    "tryIt": "Pruébalo"
   },
   "metric": {
     "illustrative": "Ilustrativo",
@@ -410,5 +412,9 @@
     "retry": "Reintentar",
     "dismiss": "Quedarme en esta página",
     "world": "Preparando {{world}}"
+  },
+  "comingSoon": {
+    "title": "Próximamente",
+    "body": "Esta página aún no está lista. El trabajo terminado está en el portafolio."
   }
 }

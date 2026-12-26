@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
-import { i18n, getLocaleConfig, alternateLanguages } from '@/i18n';
-import ComingSoonPageContent from '@/components/coming-soon/ComingSoonContent';
+import { i18n, getLocaleConfig, alternateLanguages, localizePath } from '@/i18n';
+import Navigation from '@/components/Navigation';
+import StatusPage from '@/components/StatusPage';
+import { getTranslation } from '@/utils/translations';
 
 // This function is required for static export with dynamic routes
 export function generateStaticParams() {
@@ -18,6 +20,8 @@ export async function generateMetadata({
   const config = getLocaleConfig(locale);
 
   return {
+    title: getTranslation(locale, 'comingSoon.title'),
+    robots: { index: false },
     alternates: {
       canonical: `${baseUrl}/${config.code}/coming-soon`,
       languages: alternateLanguages(baseUrl, '/coming-soon'),
@@ -26,7 +30,19 @@ export async function generateMetadata({
   };
 }
 
-// This is a server component that wraps the client component
-export default function LocalizedComingSoonPage() {
-  return <ComingSoonPageContent />;
+export default async function ComingSoonPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+
+  return (
+    <StatusPage
+      title={getTranslation(locale, 'comingSoon.title')}
+      body={getTranslation(locale, 'comingSoon.body')}
+      links={[
+        { href: localizePath('/portfolio', locale), label: getTranslation(locale, 'nav.portfolio') },
+        { href: localizePath('/', locale), label: getTranslation(locale, 'nav.home') },
+      ]}
+    >
+      <Navigation />
+    </StatusPage>
+  );
 }

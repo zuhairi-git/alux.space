@@ -300,7 +300,7 @@
   },
   "stage": {
     "kicker": "INTERAKTIIVINEN LIVE-STUDIO",
-    "heading": "Kokeile elävää sovellusta suoraan tällä sivulla",
+    "heading": "Kokeile interaktiivista prototyyppiä suoraan tällä sivulla",
     "sub": "Vaihda iOS 26 Liquid Glassin, Android 16 Material 3 Expressiven tai työpöytäportaalin välillä.",
     "compareOn": "Sulje rinnakkaisvertailu",
     "compareOff": "Vertaa iOS vs. Android rinnakkain",
@@ -316,7 +316,9 @@
     "progress": "Lukemisen edistyminen",
     "chapterOf": "{{current}} / {{total}}",
     "fallbackNotice": "Tätä tapaustutkimusta ei ole vielä käännetty, joten se näytetään englanniksi.",
-    "figuresNote": "Tämän tapaustutkimuksen luvut ovat havainnollistavia, ellei lukua ole merkitty mitatuksi."
+    "figuresNote": "Tämän tapaustutkimuksen luvut ovat havainnollistavia, ellei lukua ole merkitty mitatuksi.",
+    "next": "Seuraava tapaustutkimus",
+    "tryIt": "Kokeile itse"
   },
   "metric": {
     "illustrative": "Havainnollistava",
@@ -410,5 +412,9 @@
     "retry": "Yritä uudelleen",
     "dismiss": "Pysy tällä sivulla",
     "world": "Valmistellaan: {{world}}"
+  },
+  "comingSoon": {
+    "title": "Tulossa pian",
+    "body": "Tämä sivu ei ole vielä valmis. Valmiit työt löydät portfoliosta."
   }
 }

@@ -1,3 +1,4 @@
+import type { MetricSource } from '../content/schema';
 import type { Locale } from '../i18n';
 import sv from '../locales/sv/home';
 import de from '../locales/de/home';
@@ -10,8 +11,8 @@ export interface FlagshipEcosystem {
   title: string;
   thesis: string;
   caseStudyHref: string;
-  coverImage: string;
-  metrics: { value: string; label: string }[];
+  /** A figure states its source; a fact such as "3 OS" has none. */
+  metrics: { value: string; label: string; source?: MetricSource }[];
   highlights: string[];
   platforms: {
     id: string;
@@ -113,7 +114,7 @@ export const HOME_COPY: Record<Locale, HomeLocaleCopy> = {
     portraitCaption: '3 Dual-OS Mobile Ecosystems · Desktop Workbenches · WCAG 2.2 AA',
 
     flagshipKicker: '01 · INTERACTIVE PRODUCT ECOSYSTEMS',
-    flagshipTitle: 'Don’t just read case studies—test the live applications.',
+    flagshipTitle: 'Don’t just read case studies\u2060—test the live applications.',
     flagshipSubtitle:
       'Switch between three flagship ecosystems built with native iOS 26 Liquid Glass, Android 16 Material 3 Expressive, and enterprise desktop workspaces.',
     flagshipReadCase: 'Read Case Study',
@@ -126,11 +127,10 @@ export const HOME_COPY: Record<Locale, HomeLocaleCopy> = {
         thesis:
           'Unified workspace hub combining an AI morning briefing, sprint velocity tracking, workspace governance, and a full desktop admin portal with Copilot audit logs.',
         caseStudyHref: '/portfolio/workflow',
-        coverImage: '/images/portfolio/workflow/cover.jpg',
         metrics: [
-          { value: '92%', label: 'Copilot Adoption' },
+          { value: '92%', label: 'Copilot Adoption', source: 'illustrative' },
           { value: '3 OS', label: 'iOS · Android · Web' },
-          { value: '-38%', label: 'Review Turnaround' },
+          { value: '-38%', label: 'Review Turnaround', source: 'illustrative' },
         ],
         highlights: [
           'Context-grounded Copilot with inline workspace citations & one-tap triage',
@@ -148,18 +148,17 @@ export const HOME_COPY: Record<Locale, HomeLocaleCopy> = {
         kicker: 'INSTITUTIONAL FINTECH · AI RAG ARCHITECTURE',
         title: 'AI-Powered Market Intelligence',
         thesis:
-          'High-density mobile financial research terminal delivering source-cited earnings synthesis, scrubbable multi-timeframe charts, and natural-language volatility alerts.',
+          'High-density mobile financial research terminal delivering source-cited earnings synthesis, scrubbable multi-timeframe charts, and price alerts.',
         caseStudyHref: '/portfolio/market-intelligence',
-        coverImage: '/images/portfolio/market/market-intellegence.jpg',
         metrics: [
-          { value: '100%', label: 'Source-Cited Answers' },
-          { value: '<1.8s', label: 'Briefing Synthesis' },
-          { value: '4.9★', label: 'Analyst Usability' },
+          { value: '100%', label: 'Source-Cited Answers', source: 'illustrative' },
+          { value: '<1.8s', label: 'Briefing Synthesis', source: 'illustrative' },
+          { value: '4.9★', label: 'Analyst Usability', source: 'illustrative' },
         ],
         highlights: [
-          'Every AI summary links directly to SEC 10-K filings & earnings call transcripts',
+          'Every AI summary links directly to filings & earnings call transcripts',
           'Interactive crosshair area & sparkline charts with tabular monospace numerals',
-          'Custom AI alert rules combining price thresholds with filing sentiment triggers',
+          'Custom price alerts by ticker, direction and threshold',
         ],
         platforms: [
           { id: 'ios', label: 'iOS 26 Terminal', badge: 'Liquid Glass', href: '/mobile/market-intelligence/ios', icon: 'ios', external: true },
@@ -171,12 +170,11 @@ export const HOME_COPY: Record<Locale, HomeLocaleCopy> = {
         kicker: 'CONSUMER AI · EXPLAINABLE MATCHING',
         title: 'Career Coach & Local Job Seeker',
         thesis:
-          'Transparent job discovery platform pairing explainable skill-match scoring ("Why 94% match") with an interactive AI career & mock-interview coach.',
+          'Transparent job discovery platform pairing explainable skill-match scoring with an interactive AI career & interview coach.',
         caseStudyHref: '/portfolio/jobseeking',
-        coverImage: '/images/portfolio/jobseeking/cover.jpg',
         metrics: [
-          { value: '94%', label: 'Match Explainability' },
-          { value: '3.2×', label: 'Faster Apply Flow' },
+          { value: '94%', label: 'Match Explainability', source: 'illustrative' },
+          { value: '3.2×', label: 'Faster Apply Flow', source: 'illustrative' },
           { value: '2 OS', label: 'Native Feel' },
         ],
         highlights: [
@@ -195,7 +193,7 @@ export const HOME_COPY: Record<Locale, HomeLocaleCopy> = {
     strategicTitle: 'Deep-dives in product trade-offs, design systems, and agentic UX.',
     strategicSubtitle:
       'Every study pairs executive decision framing with interactive simulators, token inspectors, or reusable UX frameworks.',
-    strategicViewAll: 'View All 11 Case Studies',
+    strategicViewAll: 'View All {{count}} Case Studies',
     strategicItems: [
       {
         slug: '/portfolio/healthcare-prioritization',
@@ -357,11 +355,10 @@ export const HOME_COPY: Record<Locale, HomeLocaleCopy> = {
         thesis:
           'Yhtenäinen työtilakokonaisuus, joka yhdistää tekoälyn aamukatsauksen, sprinttien seurannan ja täyden työpöytäportaalin Copilot-lokeineen.',
         caseStudyHref: '/portfolio/workflow',
-        coverImage: '/images/portfolio/workflow/cover.jpg',
         metrics: [
-          { value: '92%', label: 'Copilot-käyttöaste' },
+          { value: '92%', label: 'Copilot-käyttöaste', source: 'illustrative' },
           { value: '3 OS', label: 'iOS · Android · Web' },
-          { value: '-38%', label: 'Katselmusaika' },
+          { value: '-38%', label: 'Katselmusaika', source: 'illustrative' },
         ],
         highlights: [
           'Lähdeviitteillä varustettu Copilot ja yhden painalluksen tehtäväpriorisointi',
@@ -379,18 +376,17 @@ export const HOME_COPY: Record<Locale, HomeLocaleCopy> = {
         kicker: 'FINTECH · LÄHDEPOHJAINEN TEKOÄLY',
         title: 'Tekoälypohjainen markkinatieto',
         thesis:
-          'Mobiili sijoitus- ja markkinatutkimuspääte lähdeviitteellisillä tulosyhteenvedoilla, vuorovaikutteisilla kaavioilla ja älykkäillä hälytyksillä.',
+          'Mobiili sijoitus- ja markkinatutkimuspääte lähdeviitteellisillä tulosyhteenvedoilla, vuorovaikutteisilla kaavioilla ja kurssihälytyksillä.',
         caseStudyHref: '/portfolio/market-intelligence',
-        coverImage: '/images/portfolio/market/market-intellegence.jpg',
         metrics: [
-          { value: '100%', label: 'Lähdeviitteet' },
-          { value: '<1.8s', label: 'Katsauksen synteesi' },
-          { value: '4.9★', label: 'Analyytikkoarvio' },
+          { value: '100%', label: 'Lähdeviitteet', source: 'illustrative' },
+          { value: '<1.8s', label: 'Katsauksen synteesi', source: 'illustrative' },
+          { value: '4.9★', label: 'Analyytikkoarvio', source: 'illustrative' },
         ],
         highlights: [
           'Jokainen tekoälytiivistelmä kytkeytyy suoraan tilinpäätöksiin ja tulosraportteihin',
           'Tarkat aikajännekaaviot ja tasalevyiset numerot ammattikäyttöön',
-          'Räätälöitävät hälytyssäännöt kurssiliikkeille ja uutissignaaleille',
+          'Omat kurssihälytykset osakkeen, suunnan ja raja-arvon mukaan',
         ],
         platforms: [
           { id: 'ios', label: 'iOS 26 -pääte', badge: 'Liquid Glass', href: '/mobile/market-intelligence/ios', icon: 'ios', external: true },
@@ -404,10 +400,9 @@ export const HOME_COPY: Record<Locale, HomeLocaleCopy> = {
         thesis:
           'Läpinäkyvä työnhakualusta, joka avaa sopivuusprosentin perusteet ja yhdistää sen henkilökohtaiseen tekoälyvalmentajaan.',
         caseStudyHref: '/portfolio/jobseeking',
-        coverImage: '/images/portfolio/jobseeking/cover.jpg',
         metrics: [
-          { value: '94%', label: 'Selitettävä sopivuus' },
-          { value: '3.2×', label: 'Nopeampi haku' },
+          { value: '94%', label: 'Selitettävä sopivuus', source: 'illustrative' },
+          { value: '3.2×', label: 'Nopeampi haku', source: 'illustrative' },
           { value: '2 OS', label: 'Natiivi tuntuma' },
         ],
         highlights: [
@@ -426,7 +421,7 @@ export const HOME_COPY: Record<Locale, HomeLocaleCopy> = {
     strategicTitle: 'Syväsukellukset priorisointiin, suunnittelujärjestelmiin ja agentti-UX:ään.',
     strategicSubtitle:
       'Jokainen tutkimus yhdistää johdon päätöksenteon sekä kokeiltavat simulaattorit ja komponenttityökalut.',
-    strategicViewAll: 'Katso kaikki 11 tapaustutkimusta',
+    strategicViewAll: 'Katso kaikki {{count}} tapaustutkimusta',
     strategicItems: [
       {
         slug: '/portfolio/healthcare-prioritization',
@@ -587,11 +582,10 @@ export const HOME_COPY: Record<Locale, HomeLocaleCopy> = {
         thesis:
           'منظومة عمل موحدة تجمع الملخص الصباحي الذكي، تتبع السبرنت، وبوابة إدارة مكتبية متكاملة مع سجلات حوكمة المساعد الذكي.',
         caseStudyHref: '/portfolio/workflow',
-        coverImage: '/images/portfolio/workflow/cover.jpg',
         metrics: [
-          { value: '92%', label: 'تبنّي المساعد الذكي' },
+          { value: '92%', label: 'تبنّي المساعد الذكي', source: 'illustrative' },
           { value: '3 OS', label: 'iOS · Android · Web' },
-          { value: '-38%', label: 'زمن مراجعة التصميم' },
+          { value: '-38%', label: 'زمن مراجعة التصميم', source: 'illustrative' },
         ],
         highlights: [
           'مساعد ذكي موثق بالمصادر مع فرز فوري للمهام المتأخرة بنقرة واحدة',
@@ -609,18 +603,17 @@ export const HOME_COPY: Record<Locale, HomeLocaleCopy> = {
         kicker: 'التقنية المالية · ذكاء اصطناعي موثق بالمصادر',
         title: 'منصة ذكاء الأسواق المالية',
         thesis:
-          'محطة أبحاث مالية للجوال تقدم ملخصات أرباح موثقة بالمصادر الرسمية، رسوماً بيانية تفاعلية، وتنبيهات فورية بلغة طبيعية.',
+          'محطة أبحاث مالية للجوال تقدم ملخصات أرباح موثقة بالمصادر الرسمية، ورسوماً بيانية تفاعلية، وتنبيهات سعرية.',
         caseStudyHref: '/portfolio/market-intelligence',
-        coverImage: '/images/portfolio/market/market-intellegence.jpg',
         metrics: [
-          { value: '100%', label: 'إجابات موثقة بالمصدر' },
-          { value: '<1.8s', label: 'توليد الملخص المالي' },
-          { value: '4.9★', label: 'تقييم المحللين' },
+          { value: '100%', label: 'إجابات موثقة بالمصدر', source: 'illustrative' },
+          { value: '<1.8s', label: 'توليد الملخص المالي', source: 'illustrative' },
+          { value: '4.9★', label: 'تقييم المحللين', source: 'illustrative' },
         ],
         highlights: [
           'كل استنتاج ذكي مرتبط مباشرة بتقارير الإفصاح ومحاضر مكالمات الأرباح',
           'مخططات سعرية تفاعلية متعددة النطاقات بأرقام أحادية العرض عالية الدقة',
-          'منشئ تنبيهات ذكي يدمج حركة السعر مع تحليل نبرة الإفصاحات المالية',
+          'تنبيهات سعرية مخصصة حسب السهم والاتجاه والحد المطلوب',
         ],
         platforms: [
           { id: 'ios', label: 'محطة iOS 26', badge: 'Liquid Glass', href: '/mobile/market-intelligence/ios', icon: 'ios', external: true },
@@ -632,12 +625,11 @@ export const HOME_COPY: Record<Locale, HomeLocaleCopy> = {
         kicker: 'الذكاء الاستهلاكي · مطابقة قابلة للتفسير',
         title: 'مدرب المسار المهني والبحث عن عمل',
         thesis:
-          'تطبيق شفاف لاكتشاف الوظائف يوضح أسباب نسبة التوافق ("لماذا 94%؟") مع مدرب ذكي للسيرة الذاتية والمقابلات التجريبية.',
+          'تطبيق شفاف لاكتشاف الوظائف يوضح أسباب نسبة التوافق، مع مدرب ذكي للسيرة الذاتية والمقابلات.',
         caseStudyHref: '/portfolio/jobseeking',
-        coverImage: '/images/portfolio/jobseeking/cover.jpg',
         metrics: [
-          { value: '94%', label: 'شفافية المطابقة' },
-          { value: '3.2×', label: 'سرعة التقديم' },
+          { value: '94%', label: 'شفافية المطابقة', source: 'illustrative' },
+          { value: '3.2×', label: 'سرعة التقديم', source: 'illustrative' },
           { value: '2 OS', label: 'تجربة أصيلة' },
         ],
         highlights: [
@@ -656,7 +648,7 @@ export const HOME_COPY: Record<Locale, HomeLocaleCopy> = {
     strategicTitle: 'دراسات معمقة في مفاضلات المنتج وأنظمة التصميم والوكلاء الأذكياء.',
     strategicSubtitle:
       'تجمع كل دراسة بين إطار القرار التنفيذي وأدوات محاكاة تفاعلية أو مختبرات فحص حية.',
-    strategicViewAll: 'استعرض جميع دراسات الحالة (11)',
+    strategicViewAll: 'استعرض جميع دراسات الحالة ({{count}})',
     strategicItems: [
       {
         slug: '/portfolio/healthcare-prioritization',
@@ -816,11 +808,10 @@ export const HOME_COPY: Record<Locale, HomeLocaleCopy> = {
         thesis:
           'یک مرکز کاری یکپارچه شامل خلاصهٔ صبحگاهی هوش مصنوعی، رصد سرعت اسپرینت، حاکمیت فضای کاری و یک پورتال کامل مدیریت دسکتاپ با گزارش‌های ممیزی Copilot.',
         caseStudyHref: '/portfolio/workflow',
-        coverImage: '/images/portfolio/workflow/cover.jpg',
         metrics: [
-          { value: '92%', label: 'پذیرش دستیار هوشمند' },
+          { value: '92%', label: 'پذیرش دستیار هوشمند', source: 'illustrative' },
           { value: '3 OS', label: 'iOS · Android · Web' },
-          { value: '-38%', label: 'زمان بازبینی طراحی' },
+          { value: '-38%', label: 'زمان بازبینی طراحی', source: 'illustrative' },
         ],
         highlights: [
           'دستیار هوشمند منبع‌دار با اولویت‌بندی فوری کارهای عقب‌افتاده تنها با یک ضربه',
@@ -838,18 +829,17 @@ export const HOME_COPY: Record<Locale, HomeLocaleCopy> = {
         kicker: 'فین‌تک · هوش مصنوعی منبع‌دار',
         title: 'پلتفرم هوش بازارهای مالی',
         thesis:
-          'یک ایستگاه پژوهش مالی موبایل با خلاصهٔ سود مستند به منابع رسمی، نمودارهای تعاملی و هشدارهای فوری به زبان طبیعی.',
+          'یک ایستگاه پژوهش مالی موبایل با خلاصهٔ سود مستند به منابع رسمی، نمودارهای تعاملی و هشدارهای قیمت.',
         caseStudyHref: '/portfolio/market-intelligence',
-        coverImage: '/images/portfolio/market/market-intellegence.jpg',
         metrics: [
-          { value: '100%', label: 'پاسخ‌های مستند به منبع' },
-          { value: '<1.8s', label: 'تولید خلاصهٔ مالی' },
-          { value: '4.9★', label: 'امتیاز تحلیلگران' },
+          { value: '100%', label: 'پاسخ‌های مستند به منبع', source: 'illustrative' },
+          { value: '<1.8s', label: 'تولید خلاصهٔ مالی', source: 'illustrative' },
+          { value: '4.9★', label: 'امتیاز تحلیلگران', source: 'illustrative' },
         ],
         highlights: [
           'هر نتیجه‌گیری هوشمند مستقیماً به گزارش‌های افشا و متن تماس‌های سود پیوند دارد',
           'نمودارهای قیمتی تعاملی چندبازه‌ای با اعداد هم‌عرض و دقیق',
-          'سازندهٔ هشدار هوشمند که حرکت قیمت را با تحلیل لحن افشاهای مالی ترکیب می‌کند',
+          'هشدارهای قیمت سفارشی بر اساس نماد، جهت و آستانه',
         ],
         platforms: [
           { id: 'ios', label: 'ایستگاه iOS 26', badge: 'Liquid Glass', href: '/mobile/market-intelligence/ios', icon: 'ios', external: true },
@@ -861,12 +851,11 @@ export const HOME_COPY: Record<Locale, HomeLocaleCopy> = {
         kicker: 'هوش مصرفی · تطبیق توضیح‌پذیر',
         title: 'مربی مسیر شغلی و جویای کار',
         thesis:
-          'یک اپلیکیشن شفاف برای کشف شغل که دلیل درصد تطابق را توضیح می‌دهد («چرا 94%؟») و مربی هوشمند رزومه و مصاحبهٔ آزمایشی را همراه دارد.',
+          'یک اپلیکیشن شفاف برای کشف شغل که دلیل درصد تطابق را توضیح می‌دهد و مربی هوشمند رزومه و مصاحبه را همراه دارد.',
         caseStudyHref: '/portfolio/jobseeking',
-        coverImage: '/images/portfolio/jobseeking/cover.jpg',
         metrics: [
-          { value: '94%', label: 'شفافیت تطابق' },
-          { value: '3.2×', label: 'سرعت ارسال درخواست' },
+          { value: '94%', label: 'شفافیت تطابق', source: 'illustrative' },
+          { value: '3.2×', label: 'سرعت ارسال درخواست', source: 'illustrative' },
           { value: '2 OS', label: 'تجربهٔ بومی' },
         ],
         highlights: [
@@ -885,7 +874,7 @@ export const HOME_COPY: Record<Locale, HomeLocaleCopy> = {
     strategicTitle: 'مطالعه‌های عمیق در مبادلات محصول، سیستم‌های طراحی و عامل‌های هوشمند.',
     strategicSubtitle:
       'هر مطالعه چارچوب تصمیم‌گیری اجرایی را با شبیه‌ساز تعاملی یا آزمایشگاه بازرسی زنده ترکیب می‌کند.',
-    strategicViewAll: 'مشاهدهٔ همهٔ مطالعه‌های موردی (11)',
+    strategicViewAll: 'مشاهدهٔ همهٔ مطالعه‌های موردی ({{count}})',
     strategicItems: [
       {
         slug: '/portfolio/healthcare-prioritization',

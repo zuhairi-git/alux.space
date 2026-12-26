@@ -23,11 +23,11 @@ export default {
       "title": "Plataforma de flujos de trabajo y colaboración",
       "thesis": "Un espacio unificado con informe matinal de IA, seguimiento de velocidad de sprint, gestión de espacios de trabajo y un portal de administración con registros de Copilot.",
       "caseStudyHref": "/portfolio/workflow",
-      "coverImage": "/images/portfolio/workflow/cover.jpg",
       "metrics": [
         {
           "value": "92%",
-          "label": "Adopción de Copilot"
+          "label": "Adopción de Copilot",
+          "source": "illustrative"
         },
         {
           "value": "3 OS",
@@ -35,7 +35,8 @@ export default {
         },
         {
           "value": "-38%",
-          "label": "Tiempo de revisión"
+          "label": "Tiempo de revisión",
+          "source": "illustrative"
         }
       ],
       "highlights": [
@@ -73,27 +74,29 @@ export default {
       "id": "market",
       "kicker": "FINTECH INSTITUCIONAL · IA Y RAG",
       "title": "Inteligencia de mercado con IA",
-      "thesis": "Terminal móvil de análisis financiero con resúmenes de resultados con fuentes, gráficos interactivos por periodos y alertas de volatilidad en lenguaje natural.",
+      "thesis": "Terminal móvil de análisis financiero con resúmenes de resultados con fuentes, gráficos interactivos por periodos y alertas de precio.",
       "caseStudyHref": "/portfolio/market-intelligence",
-      "coverImage": "/images/portfolio/market/market-intellegence.jpg",
       "metrics": [
         {
           "value": "100%",
-          "label": "Respuestas con fuentes"
+          "label": "Respuestas con fuentes",
+          "source": "illustrative"
         },
         {
           "value": "<1.8s",
-          "label": "Tiempo de generación del informe"
+          "label": "Tiempo de generación del informe",
+          "source": "illustrative"
         },
         {
           "value": "4.9★",
-          "label": "Usabilidad para analistas"
+          "label": "Usabilidad para analistas",
+          "source": "illustrative"
         }
       ],
       "highlights": [
-        "Cada resumen de IA enlaza a informes SEC 10-K y transcripciones de presentaciones de resultados",
+        "Cada resumen de IA enlaza a informes financieros y transcripciones de presentaciones de resultados",
         "Gráficos interactivos con retícula, minigráficos y cifras monoespaciadas",
-        "Reglas de alertas con IA que combinan umbrales de precio y tono de los informes"
+        "Alertas de precio propias por valor, dirección y umbral"
       ],
       "platforms": [
         {
@@ -118,17 +121,18 @@ export default {
       "id": "jobseeking",
       "kicker": "IA DE CONSUMO · COMPATIBILIDAD EXPLICABLE",
       "title": "Orientación profesional y búsqueda de empleo local",
-      "thesis": "La plataforma explica por qué tus habilidades encajan con un puesto y ofrece orientación con IA y simulacros de entrevistas.",
+      "thesis": "La plataforma explica por qué tus habilidades encajan con un puesto y ofrece orientación con IA y práctica de entrevistas.",
       "caseStudyHref": "/portfolio/jobseeking",
-      "coverImage": "/images/portfolio/jobseeking/cover.jpg",
       "metrics": [
         {
           "value": "94%",
-          "label": "Compatibilidad explicable"
+          "label": "Compatibilidad explicable",
+          "source": "illustrative"
         },
         {
           "value": "3.2×",
-          "label": "Solicitud más rápida"
+          "label": "Solicitud más rápida",
+          "source": "illustrative"
         },
         {
           "value": "2 OS",
@@ -163,7 +167,7 @@ export default {
   "strategicKicker": "02 · ESTRATEGIA, GOBERNANZA Y UX NATIVA DE IA",
   "strategicTitle": "Análisis de decisiones de producto, sistemas de diseño y UX basada en agentes.",
   "strategicSubtitle": "Los casos combinan marcos de decisión ejecutiva con simuladores, inspectores de tokens o métodos UX reutilizables.",
-  "strategicViewAll": "Ver los 11 casos de estudio",
+  "strategicViewAll": "Ver los {{count}} casos de estudio",
   "strategicItems": [
     {
       "slug": "/portfolio/healthcare-prioritization",

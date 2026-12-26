@@ -93,7 +93,7 @@ export default function ClientBlogPage() {
               className="rounded-xl shrink-0"
             >
               <span>{t('blogPage.allTopics')}</span>
-              <span className="type-ui-data opacity-75">{posts.length}</span>
+              <span className="type-ui-data">{posts.length}</span>
             </Button>
             {topTopics.map(([topic, count]) => (
               <Button
@@ -105,7 +105,7 @@ export default function ClientBlogPage() {
                 className="rounded-xl shrink-0"
               >
                 <span>{topicLabel(topic, locale)}</span>
-                <span className="type-ui-data opacity-75">{count}</span>
+                <span className="type-ui-data">{count}</span>
               </Button>
             ))}
           </div>
@@ -207,7 +207,7 @@ export default function ClientBlogPage() {
                       className="rounded-xl"
                     >
                       <span>{isLeadAudioPlaying ? t('blogPage.pause') : t('blogPage.listen')}</span>
-                      <span className="type-ui-data opacity-75">{narration.duration}</span>
+                      <span className="type-ui-data">{narration.duration}</span>
                     </Button>
                   )}
                 </div>

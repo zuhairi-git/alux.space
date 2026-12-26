@@ -73,7 +73,7 @@ export default async function LocalizedHomePage({
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toJsonLd(profile) }} />
-      <HomePage />
+      <HomePage locale={locale} />
     </>
   );
 }

@@ -2,9 +2,9 @@
 
 import React, { useCallback, useEffect, useId, useRef, useState } from 'react';
 import Image from 'next/image';
-import { Icon } from '@/design-system';
+import Icon from '@/components/ui/Icon';
 import { getLocaleConfig } from '@/i18n';
-import type { HomeLocaleCopy } from '@/data/homeCopy';
+import { LINKEDIN_URL } from '@/data/links';
 import type { PortraitCopy } from '@/data/portraitCopy';
 
 /*
@@ -106,16 +106,25 @@ function InfoTip({
   );
 }
 
+export interface PortraitPerson {
+  role: string;
+  location: string;
+  /** Short claims under the photo, explained by `portrait.proofDetails`. */
+  proof: string[];
+  nowRole: string;
+  nowCompany: string;
+  nowPeriod: string;
+  languages: { code: string; name: string; level: string }[];
+}
+
 export default function PortraitCard({
-  copy,
+  person,
   portrait,
   locale,
-  linkedinUrl,
 }: {
-  copy: HomeLocaleCopy;
+  person: PortraitPerson;
   portrait: PortraitCopy;
   locale: string;
-  linkedinUrl: string;
 }) {
   const [open, setOpen] = useState(false);
   const mediaRef = useRef<HTMLDivElement>(null);
@@ -124,7 +133,6 @@ export default function PortraitCard({
   const panelId = useId();
   const time = useHelsinkiTime(locale);
   const timeLine = time ? portrait.localTime.replace('{{time}}', time) : null;
-  const proofLabels = copy.portraitCaption.split(' · ');
 
   const close = useCallback((restoreFocus: boolean) => {
     setOpen(false);
@@ -211,7 +219,7 @@ export default function PortraitCard({
               Ali Al-Zuhairi
               <Icon name="info" size="xs" className="portrait-card__info" />
             </span>
-            <span className="portrait-card__role">{copy.portraitRole}</span>
+            <span className="portrait-card__role">{person.role}</span>
             <span className="portrait-card__hint" aria-hidden="true">
               {portrait.factsTitle}
             </span>
@@ -223,11 +231,11 @@ export default function PortraitCard({
             detail={
               <span className="inline-flex items-center gap-1.5">
                 <Icon name="schedule" size="xs" />
-                {timeLine ?? copy.portraitLocation}
+                {timeLine ?? person.location}
               </span>
             }
           >
-            {copy.portraitLocation}
+            {person.location}
           </InfoTip>
         </div>
 
@@ -239,9 +247,9 @@ export default function PortraitCard({
               <Icon name="close" size="xs" />
             </button>
           </div>
-          <p className="portrait-card__now">{copy.nowRole}</p>
+          <p className="portrait-card__now">{person.nowRole}</p>
           <p className="portrait-card__meta">
-            {copy.nowCompany} · {copy.nowPeriod}
+            {person.nowCompany} · {person.nowPeriod}
           </p>
           {timeLine && (
             <p className="portrait-card__clock">
@@ -251,14 +259,14 @@ export default function PortraitCard({
           )}
           <div className="portrait-card__langs" aria-label={portrait.languages} role="group">
             <Icon name="translate" size="xs" />
-            {copy.spokenLanguages.map((lang) => (
+            {person.languages.map((lang) => (
               <span key={lang.code} className="portrait-card__lang" title={`${lang.name} · ${lang.level}`}>
                 <strong>{lang.code}</strong> {lang.level}
               </span>
             ))}
           </div>
           <div className="portrait-card__links">
-            <a href={linkedinUrl} target="_blank" rel="noopener noreferrer" className="portrait-card__link">
+            <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className="portrait-card__link">
               LinkedIn
               <Icon name="open_in_new" size="xs" />
             </a>
@@ -272,12 +280,12 @@ export default function PortraitCard({
 
       <div className="portrait-card__proof">
         <Icon name="verified" size="xs" tone="primary" />
-        {proofLabels.map((label, index) => (
+        {person.proof.map((label, index) => (
           <React.Fragment key={label}>
             {index > 0 && <span aria-hidden="true">·</span>}
             {portrait.proofDetails[index] ? (
               <InfoTip
-                align={index === 0 ? 'start' : index === proofLabels.length - 1 ? 'end' : 'center'}
+                align={index === 0 ? 'start' : index === person.proof.length - 1 ? 'end' : 'center'}
                 detail={portrait.proofDetails[index]}
               >
                 {label}

@@ -23,11 +23,11 @@ export default {
       "title": "Plattform för arbetsflöden och samarbete",
       "thesis": "En gemensam arbetsyta med AI-morgonsammanfattning, uppföljning av sprinttempo, styrning av arbetsytor och en administrationsportal med granskningsloggar för Copilot.",
       "caseStudyHref": "/portfolio/workflow",
-      "coverImage": "/images/portfolio/workflow/cover.jpg",
       "metrics": [
         {
           "value": "92%",
-          "label": "Användning av Copilot"
+          "label": "Användning av Copilot",
+          "source": "illustrative"
         },
         {
           "value": "3 OS",
@@ -35,7 +35,8 @@ export default {
         },
         {
           "value": "-38%",
-          "label": "Granskningstid"
+          "label": "Granskningstid",
+          "source": "illustrative"
         }
       ],
       "highlights": [
@@ -73,27 +74,29 @@ export default {
       "id": "market",
       "kicker": "INSTITUTIONELL FINTECH · AI OCH RAG",
       "title": "AI-baserad marknadsanalys",
-      "thesis": "Mobil analysterminal med källbelagda rapportöversikter, interaktiva diagram för flera tidsintervall och volatilitetsaviseringar i naturligt språk.",
+      "thesis": "Mobil analysterminal med källbelagda rapportöversikter, interaktiva diagram för flera tidsintervall och kurslarm.",
       "caseStudyHref": "/portfolio/market-intelligence",
-      "coverImage": "/images/portfolio/market/market-intellegence.jpg",
       "metrics": [
         {
           "value": "100%",
-          "label": "Svar med källor"
+          "label": "Svar med källor",
+          "source": "illustrative"
         },
         {
           "value": "<1.8s",
-          "label": "Tid att skapa en sammanfattning"
+          "label": "Tid att skapa en sammanfattning",
+          "source": "illustrative"
         },
         {
           "value": "4.9★",
-          "label": "Användbarhet för analytiker"
+          "label": "Användbarhet för analytiker",
+          "source": "illustrative"
         }
       ],
       "highlights": [
-        "Varje AI-sammanfattning länkar till SEC 10-K-rapporter och utskrifter från resultatsamtal",
+        "Varje AI-sammanfattning länkar till finansiella rapporter och utskrifter från resultatsamtal",
         "Interaktiva diagram med hårkors, minidiagram och siffror med fast bredd",
-        "Egna AI-regler för aviseringar utifrån prisgränser och tonen i rapporter"
+        "Egna kurslarm efter aktie, riktning och gränsvärde"
       ],
       "platforms": [
         {
@@ -118,17 +121,18 @@ export default {
       "id": "jobseeking",
       "kicker": "AI FÖR KONSUMENTER · FÖRKLARBAR MATCHNING",
       "title": "Karriärcoach och lokal jobbsökning",
-      "thesis": "Plattformen förklarar hur väl din kompetens matchar ett jobb och erbjuder AI-coachning och simulerade intervjuer.",
+      "thesis": "Plattformen förklarar hur väl din kompetens matchar ett jobb och erbjuder AI-coachning och intervjuträning.",
       "caseStudyHref": "/portfolio/jobseeking",
-      "coverImage": "/images/portfolio/jobseeking/cover.jpg",
       "metrics": [
         {
           "value": "94%",
-          "label": "Förklarbar matchning"
+          "label": "Förklarbar matchning",
+          "source": "illustrative"
         },
         {
           "value": "3.2×",
-          "label": "Snabbare ansökan"
+          "label": "Snabbare ansökan",
+          "source": "illustrative"
         },
         {
           "value": "2 OS",
@@ -163,7 +167,7 @@ export default {
   "strategicKicker": "02 · STRATEGI, STYRNING OCH AI-BASERAD UX",
   "strategicTitle": "Fördjupningar i produktavvägningar, designsystem och agentbaserad UX.",
   "strategicSubtitle": "Studierna kombinerar ledningens beslutsunderlag med interaktiva simulatorer, tokenverktyg eller återanvändbara UX-metoder.",
-  "strategicViewAll": "Visa alla 11 fallstudier",
+  "strategicViewAll": "Visa alla {{count}} fallstudier",
   "strategicItems": [
     {
       "slug": "/portfolio/healthcare-prioritization",

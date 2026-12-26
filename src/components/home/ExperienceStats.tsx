@@ -1,9 +1,6 @@
-'use client';
-
 import React from 'react';
 import Icon from '@/components/ui/Icon';
-import { useTranslations } from '@/hooks/useTranslations';
-import { useLanguage } from '@/context/LanguageContext';
+import { getTranslation } from '@/utils/translations';
 
 const MAX_YEARS = 12;
 
@@ -75,17 +72,15 @@ const STATS: Stat[] = [
   },
 ];
 
-export default function ExperienceStats() {
-  const { locale } = useLanguage();
-  const { t } = useTranslations(locale);
-  const yearsWord = t('home.experience.years');
+export default function ExperienceStats({ locale }: { locale: string }) {
+  const yearsWord = getTranslation(locale, 'home.experience.years');
   const currentYear = new Date().getFullYear();
 
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
       {STATS.map((stat) => {
         const hue = HUES[stat.hue];
-        const label = t(stat.labelKey);
+        const label = getTranslation(locale, stat.labelKey);
         const years = currentYear - stat.since;
         const value = `${years}+`;
         return (

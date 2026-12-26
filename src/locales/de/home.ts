@@ -23,11 +23,11 @@ export default {
       "title": "Workflow- und Kollaborationsplattform",
       "thesis": "Ein zentraler Arbeitsbereich mit KI-Morgenbriefing, Sprint-Velocity, Arbeitsplatzverwaltung und Desktop-Administrationsportal mit Copilot-Auditprotokollen.",
       "caseStudyHref": "/portfolio/workflow",
-      "coverImage": "/images/portfolio/workflow/cover.jpg",
       "metrics": [
         {
           "value": "92%",
-          "label": "Copilot-Nutzung"
+          "label": "Copilot-Nutzung",
+          "source": "illustrative"
         },
         {
           "value": "3 OS",
@@ -35,7 +35,8 @@ export default {
         },
         {
           "value": "-38%",
-          "label": "Prüfdauer"
+          "label": "Prüfdauer",
+          "source": "illustrative"
         }
       ],
       "highlights": [
@@ -73,27 +74,29 @@ export default {
       "id": "market",
       "kicker": "FINTECH FÜR INSTITUTIONEN · KI UND RAG",
       "title": "KI-gestützte Marktanalyse",
-      "thesis": "Mobile Finanzanalyse mit quellenbasierten Ergebnisübersichten, interaktiven Diagrammen für mehrere Zeiträume und Volatilitätsmeldungen in natürlicher Sprache.",
+      "thesis": "Mobile Finanzanalyse mit quellenbasierten Ergebnisübersichten, interaktiven Diagrammen für mehrere Zeiträume und Kursalarmen.",
       "caseStudyHref": "/portfolio/market-intelligence",
-      "coverImage": "/images/portfolio/market/market-intellegence.jpg",
       "metrics": [
         {
           "value": "100%",
-          "label": "Antworten mit Quellen"
+          "label": "Antworten mit Quellen",
+          "source": "illustrative"
         },
         {
           "value": "<1.8s",
-          "label": "Zeit für die Zusammenfassung"
+          "label": "Zeit für die Zusammenfassung",
+          "source": "illustrative"
         },
         {
           "value": "4.9★",
-          "label": "Bedienbarkeit für Analysten"
+          "label": "Bedienbarkeit für Analysten",
+          "source": "illustrative"
         }
       ],
       "highlights": [
-        "Jede KI-Zusammenfassung verlinkt auf SEC-10-K-Berichte und Transkripte der Ergebnisgespräche",
+        "Jede KI-Zusammenfassung verlinkt auf Finanzberichte und Transkripte der Ergebnisgespräche",
         "Interaktive Diagramme mit Fadenkreuz, Sparklines und Ziffern mit fester Breite",
-        "Eigene KI-Alarmregeln aus Kursschwellen und der Tonalität von Berichten"
+        "Eigene Kursalarme nach Aktie, Richtung und Schwellenwert"
       ],
       "platforms": [
         {
@@ -118,17 +121,18 @@ export default {
       "id": "jobseeking",
       "kicker": "KI FÜR VERBRAUCHER · NACHVOLLZIEHBARES MATCHING",
       "title": "Karrierecoach und lokale Jobsuche",
-      "thesis": "Die Plattform erklärt, wie gut deine Fähigkeiten zu einer Stelle passen, und bietet KI-Karrierecoaching und simulierte Gespräche.",
+      "thesis": "Die Plattform erklärt, wie gut deine Fähigkeiten zu einer Stelle passen, und bietet KI-Karrierecoaching und Interviewtraining.",
       "caseStudyHref": "/portfolio/jobseeking",
-      "coverImage": "/images/portfolio/jobseeking/cover.jpg",
       "metrics": [
         {
           "value": "94%",
-          "label": "Nachvollziehbares Matching"
+          "label": "Nachvollziehbares Matching",
+          "source": "illustrative"
         },
         {
           "value": "3.2×",
-          "label": "Schnellere Bewerbung"
+          "label": "Schnellere Bewerbung",
+          "source": "illustrative"
         },
         {
           "value": "2 OS",
@@ -163,7 +167,7 @@ export default {
   "strategicKicker": "02 · STRATEGIE, GOVERNANCE UND KI-NATIVE UX",
   "strategicTitle": "Vertiefungen zu Produktentscheidungen, Designsystemen und agentenbasierter UX.",
   "strategicSubtitle": "Die Studien verbinden Entscheidungshilfen für Führungsteams mit Simulatoren, Token-Inspektoren oder wiederverwendbaren UX-Methoden.",
-  "strategicViewAll": "Alle 11 Fallstudien ansehen",
+  "strategicViewAll": "Alle {{count}} Fallstudien ansehen",
   "strategicItems": [
     {
       "slug": "/portfolio/healthcare-prioritization",

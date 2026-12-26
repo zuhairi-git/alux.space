@@ -130,7 +130,8 @@ export default function PromptGallery() {
             return (
               <article
                 key={bp.id}
-                className="surface-panel rounded-3xl max-sm:rounded-2xl p-6 sm:p-8 space-y-5 border-[var(--border-subtle)]"
+                id={bp.id}
+                className="scroll-mt-28 surface-panel rounded-3xl max-sm:rounded-2xl p-6 sm:p-8 space-y-5 border-[var(--border-subtle)]"
               >
                 <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
                   <div className="space-y-1.5">
