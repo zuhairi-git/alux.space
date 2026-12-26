@@ -1,55 +1,55 @@
 'use client';
 
-import AnimatedSection from "@/components/AnimatedSection";
-import CodeSnippet from "@/components/CodeSnippet";
-import TimelineCard from "@/components/TimelineCard";
-import Icon from "@/components/ui/Icon";
+import React from 'react';
+import CodeSnippet from '@/components/CodeSnippet';
+import Badge from '@/components/ui/Badge';
+import Heading from '@/components/ui/Heading';
+import Icon from '@/components/ui/Icon';
+import TimelineCard from '@/components/ui/cards/TimelineCard';
 import { useTheme } from '@/context/ThemeContext';
 
-export default function TimelineCardsSection() {
+const SAMPLE = {
+  iconName: 'rocket_launch',
+  title: 'Product Designer | Product Owner',
+  date: '2023 – Present',
+  location: 'Webropol, Helsinki, Finland',
+  description: 'Product vision, specifying features, prototyping, and handing off design system to developers.',
+};
+
+const CODE = `<TimelineCard
+  theme="light" // Options: 'light', 'dark', 'colorful'
+  iconName="${SAMPLE.iconName}" // Material Symbol name
+  title="${SAMPLE.title}"
+  date="${SAMPLE.date}"
+  location="${SAMPLE.location}"
+  description="${SAMPLE.description}"
+/>`;
+
+export default function TimelineCardsPage() {
   const { theme } = useTheme();
   return (
-    <AnimatedSection id="timeline-cards" className="px-5 sm:px-8 py-16 sm:py-20 md:px-12 lg:px-20 bg-gradient-to-b from-ds-gray-50 to-white dark:from-ds-gray-950/60 dark:to-ds-gray-900" animation="slide-up">
-      <div className="max-w-7xl mx-auto">
-        <div className="mb-10">
-          <div className="inline-flex items-center px-3 py-1.5 mb-4 text-sm font-medium text-primary-700 dark:text-primary-300 bg-primary-50 dark:bg-primary-900/30 rounded-full shadow-sm">
-            <Icon name="rocket_launch" size="sm" className="me-2" /> Timeline Cards
-          </div>
-          <h1 className="font-heading font-bold text-3xl md:text-4xl text-ds-gray-950 dark:text-white mb-4" style={{ textShadow: 'none' }}>Timeline Cards</h1>
-          <p className="font-body text-lg text-ds-gray-700 dark:text-ds-gray-300 max-w-3xl">
-            Cards designed for showing professional experience, career timelines, or event histories. The card adapts to the active theme.
-          </p>
-        </div>
-
-        <div className="mb-12">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-            <TimelineCard
-              theme={theme}
-              iconName="rocket_launch"
-              title="Product Designer | Product Owner"
-              date="2023 – Present"
-              location="Webropol, Helsinki, Finland"
-              description="Product vision, specifying features, prototyping, and handing off design system to developers."
-            />
-          </div>
-        </div>
-
-        <div className="bg-white/90 dark:bg-ds-gray-900/90 backdrop-blur-sm p-6 sm:p-8 rounded-xl shadow-lg border border-ds-gray-200/50 dark:border-ds-gray-800/50">
-          <h3 className="font-heading text-xl font-semibold text-ds-gray-900 dark:text-white mb-4" style={{ textShadow: 'none' }}>Code Example</h3>
-          <CodeSnippet 
-            code={`<TimelineCard
-  theme="light" // Options: 'light', 'dark', 'colorful'
-  iconName="rocket_launch" // Material Symbol name
-  title="Product Designer | Product Owner"
-  date="2023 – Present"
-  location="Webropol, Helsinki, Finland"
-  description="Product vision, specifying features, prototyping, and handing off design system to developers."
-/>`}
-            language="jsx"
-          />
-        </div>
+    <div className="space-y-10">
+      <div>
+        <Badge variant="default" className="mb-4">
+          <Icon name="rocket_launch" size="xs" /> Timeline Cards
+        </Badge>
+        <Heading level={1} size="h3" className="font-bold mb-2">
+          Timeline Cards
+        </Heading>
+        <p className="type-ui-body text-muted-foreground max-w-3xl">
+          Cards designed for showing professional experience, career timelines, or event histories. The card adapts to the
+          active theme.
+        </p>
       </div>
-    </AnimatedSection>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <TimelineCard theme={theme} {...SAMPLE} />
+      </div>
+
+      <div>
+        <h2 className="type-ui-heading mb-4">Code Example</h2>
+        <CodeSnippet code={CODE} language="jsx" />
+      </div>
+    </div>
   );
 }
-
