@@ -17,6 +17,8 @@ import {
 } from "next/font/google";
 import "./globals.css";
 import "./no-glow.css";
+// Font Awesome Duotone Thin, cut to the icons in use by `npm run icons`.
+import "./icons/icons.css";
 import { ThemeProvider } from "@/context/ThemeContext";
 import { LanguageProvider } from "@/context/LanguageContext";
 import { AudioPlayerProvider } from "@/context/AudioPlayerContext";
@@ -35,9 +37,6 @@ import WorldLayer from "@/components/worlds/WorldLayer";
 import { worldBootstrapScript } from "@/worlds/bootstrap";
 import { structuredDataGenerator, toJsonLd } from "../../seo/structured-data";
 import { seoConfig } from "../../seo/config";
-
-// Self-hosted Font Awesome kit (Duotone Thin) — see public/fa-kit-60396e54cd-web
-const fontAwesomeBase = '/fa-kit-60396e54cd-web/css';
 
 // Typefaces. Roles (display / text / mono / arabic) are assigned in
 // src/design-system/tokens.css, which refers to these families by name; the
@@ -192,8 +191,6 @@ export default function RootLayout({
             via useSyncExternalStore — zero-gap, no flicker.
             Note: mobile animations are now ENABLED — only prefers-reduced-motion disables them. */}
         <script dangerouslySetInnerHTML={{ __html: `(function(){try{var d=document.documentElement,w=window,m=w.innerWidth<=768,r=w.matchMedia("(prefers-reduced-motion:reduce)").matches;if(m)d.setAttribute("data-mobile-device","");if(r)d.setAttribute("data-reduce-motion","");w.__ALUX_DISABLE_ANIM=r}catch(e){}})()` }} />
-        <link href={`${fontAwesomeBase}/fontawesome.css`} rel="stylesheet" />
-        <link href={`${fontAwesomeBase}/duotone-thin.min.css`} rel="stylesheet" />
         {/* Additional favicon meta tags for better browser support */}
         <link rel="icon" type="image/x-icon" href="/favicon.ico?v=2" />
         <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png?v=2" />

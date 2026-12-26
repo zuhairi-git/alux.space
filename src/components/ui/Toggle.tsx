@@ -25,10 +25,11 @@ const thumbSize: Record<ToggleSize, string> = {
   md: 'w-4.5 h-4.5',
 };
 
-/* Checked → slide to right end (track-width − thumb-width − 2×padding) */
+/* Checked → slide to the end of the track (track-width − thumb-width − 2×padding).
+   transform is physical, so right-to-left needs its own direction. */
 const thumbTranslate: Record<ToggleSize, string> = {
-  sm: 'translate-x-4',        /* 36 − 14 − 2×3 = 16px */
-  md: 'translate-x-[22px]',   /* 44 − 18 − 2×2 ≈ 22px */
+  sm: 'translate-x-4 rtl:-translate-x-4',               /* 36 − 14 − 2×3 = 16px */
+  md: 'translate-x-[22px] rtl:-translate-x-[22px]',     /* 44 − 18 − 2×2 ≈ 22px */
 };
 
 /* Padding inside the track (space between edge and thumb) */
@@ -68,6 +69,8 @@ export default function Toggle({
         onKeyDown={handleKeyDown}
         className={[
           'ds-toggle relative inline-flex shrink-0 rounded-full',
+          // The track is small; the area that takes a tap is 44px tall.
+          "after:absolute after:-inset-x-1 after:-inset-y-2.5 after:content-['']",
           'transition-colors duration-200 ease-out',
           'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2',
           'cursor-pointer',

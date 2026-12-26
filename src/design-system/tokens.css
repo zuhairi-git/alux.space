@@ -389,8 +389,8 @@
   --scrollbar-thumb-hover: var(--primary-600);
 
   /* Button */
-  --btn-primary-bg:              var(--primary-500);
-  --btn-primary-hover:           var(--primary-600);
+  --btn-primary-bg:              var(--primary-600);   /* white text 6.3:1 ✓ AA */
+  --btn-primary-hover:           var(--primary-700);   /* 7.9:1 */
   --btn-primary-gradient:        var(--btn-primary-bg);
   --btn-primary-gradient-hover:  var(--btn-primary-hover);
 
@@ -539,8 +539,8 @@
   --nav-border:          rgba(255, 255, 255, 0.5);
   --scrollbar-thumb:       var(--primary-500);
   --scrollbar-thumb-hover: var(--primary-600);
-  --btn-primary-bg:              var(--primary-500);
-  --btn-primary-hover:           var(--primary-600);
+  --btn-primary-bg:              var(--primary-600);   /* white text 6.3:1 ✓ AA */
+  --btn-primary-hover:           var(--primary-700);   /* 7.9:1 */
   --btn-primary-gradient:        var(--btn-primary-bg);
   --btn-primary-gradient-hover:  var(--btn-primary-hover);
   --color-success:         #15803d;  /* green-700 — 7.8:1 on white */
@@ -654,8 +654,8 @@
   --nav-border:          rgba(255, 255, 255, 0.1);
   --scrollbar-thumb:       var(--primary-600);
   --scrollbar-thumb-hover: var(--primary-500);
-  --btn-primary-bg:              var(--primary-600);
-  --btn-primary-hover:           var(--primary-500);
+  --btn-primary-bg:              var(--primary-700);   /* white text 5.5:1 ✓ AA */
+  --btn-primary-hover:           color-mix(in srgb, var(--primary-700) 80%, var(--primary-500)); /* 4.6:1 */
   --btn-primary-gradient:        var(--btn-primary-bg);
   --btn-primary-gradient-hover:  var(--btn-primary-hover);
   --color-success:         #4ade80;
@@ -783,10 +783,10 @@
 
   /* Buttons */
   --btn-primary-bg:             var(--color-violet-600);     /* #7c3aed — white text 5.3:1 ✓ AA */
-  --btn-primary-hover:          var(--color-violet-500);     /* #8b5cf6 — lighter hover glow */
+  --btn-primary-hover:          var(--color-violet-700);     /* #6d28d9 — white text 7.1:1 */
   /* Aurora gradient: deep violet → rich rose → sapphire blue */
-  --btn-primary-gradient:       linear-gradient(135deg, var(--color-violet-700) 0%, var(--color-pink-500) 50%, var(--color-blue-600) 100%);
-  --btn-primary-gradient-hover: linear-gradient(135deg, var(--color-violet-800) 0%, var(--color-pink-600) 50%, var(--color-blue-700) 100%);
+  --btn-primary-gradient:       linear-gradient(135deg, var(--color-violet-700) 0%, var(--color-pink-600) 50%, var(--color-blue-600) 100%);
+  --btn-primary-gradient-hover: linear-gradient(135deg, var(--color-violet-800) 0%, var(--color-pink-700) 50%, var(--color-blue-700) 100%);
 
   /* State colors */
   --color-success:         #4ade80;   /* green-400 — 10.7:1 ✓ AAA */

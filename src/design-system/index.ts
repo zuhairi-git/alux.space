@@ -33,12 +33,16 @@ export {
 export type { ComponentEntry, ComponentProp } from './components';
 
 // ── Actions & Inputs ──────────────────────────────────────────────────────
-export { default as Button, ButtonIcon, getButtonClassName }   from '@/components/ui/Button';
+export { default as Button, ButtonIcon }   from '@/components/ui/Button';
+export { getButtonClassName }              from '@/components/ui/button-classes';
 export type { ButtonIconProps, ButtonProps, ButtonSize, ButtonVariant } from '@/components/ui/Button';
 export { default as Input }    from '@/components/ui/Input';
 export { default as Select }   from '@/components/ui/Select';
 export { default as Toggle }   from '@/components/ui/Toggle';
 export type { SelectOption }   from '@/components/ui/Select';
+export { default as Slider }   from '@/components/ui/Slider';
+export { default as Segmented } from '@/components/ui/Segmented';
+export type { SegmentedOption } from '@/components/ui/Segmented';
 
 // ── Overlays ──────────────────────────────────────────────────────────────
 export { default as Modal }    from '@/components/ui/Modal';

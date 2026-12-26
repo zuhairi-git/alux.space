@@ -581,10 +581,10 @@
 }
 .world-switch__caption {
   display: none;
-  font-family: var(--font-mono);
+  font-family: var(--font-kicker);
   font-size: var(--type-micro-size);
   line-height: 1.1;
-  letter-spacing: 0.02em;
+  letter-spacing: var(--type-micro-track);
   color: var(--muted-foreground);
   white-space: nowrap;
 }

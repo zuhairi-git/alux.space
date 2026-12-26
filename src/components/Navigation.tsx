@@ -13,7 +13,7 @@ import { useTranslations } from '@/hooks/useTranslations';
 import { i18n } from '@/i18n';
 import { useAnalyticsTracking } from '../../seo/AnalyticsProvider';
 import { BrandLogo, Button, Icon } from '@/design-system';
-import { triggerCommandMenu } from '@/components/ui/CommandMenu';
+import { triggerCommandMenu } from '@/components/ui/command-menu-event';
 import SearchTrigger from '@/components/ui/SearchTrigger';
 
 interface WorkGroupItem {
@@ -209,7 +209,7 @@ export default function Navigation() {
 
             {/* Omnibar Trigger + Appearance + Locale */}
             <div className="flex items-center gap-2">
-              <SearchTrigger label={t('nav.search')} labelClassName="hidden lg:inline" />
+              <SearchTrigger label={t('nav.search')} labelClassName="max-lg:sr-only" />
               <div className="h-5 w-px bg-[var(--border-subtle)]" />
               <ThemeSwitch />
               <LanguageSwitcher />

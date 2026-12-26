@@ -1,0 +1,113 @@
+/* ============================================================
+   Prototype previews
+   ============================================================
+   .project-preview   ProjectPreview.tsx — the running product as a cover
+   .prototype-shot    one photographed screen, in light or dark
+
+   The preview is a size container: the devices scale with the box
+   they are given, so the same markup works on a card, on Home and in
+   a hero. The phones run off the bottom edge on purpose.
+   ============================================================ */
+
+@layer components {
+  .project-preview {
+    position: relative;
+    overflow: hidden;
+    container-type: size;
+    background-color: var(--surface-2);
+    background-image: linear-gradient(var(--project-tint), var(--project-tint));
+  }
+
+  .prototype-shot {
+    display: block;
+    overflow: hidden;
+    border: var(--shot-bezel, 3px) solid var(--shot-edge);
+    background-color: var(--surface-1);
+    box-shadow: var(--shadow-xl);
+    --shot-edge: color-mix(in oklab, var(--foreground) 78%, var(--background));
+  }
+  :is([data-appearance='dark']) .prototype-shot {
+    --shot-edge: color-mix(in oklab, var(--foreground) 34%, var(--background));
+  }
+  .prototype-shot--ios,
+  .prototype-shot--android {
+    aspect-ratio: 392 / 800;
+    border-radius: 13% / 6.4%;
+  }
+  .prototype-shot--android {
+    border-radius: 9% / 4.4%;
+  }
+  .prototype-shot--web {
+    aspect-ratio: 1280 / 800;
+    border-radius: 0.625rem;
+    --shot-bezel: 1px;
+    --shot-edge: var(--border-strong);
+  }
+
+  .prototype-shot__image {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    object-position: top;
+  }
+  .prototype-shot__image--dark,
+  [data-appearance='dark'] .prototype-shot__image--light {
+    display: none;
+  }
+  [data-appearance='dark'] .prototype-shot__image--dark {
+    display: block;
+  }
+
+  .project-preview .prototype-shot {
+    position: absolute;
+    --shot-bezel: clamp(2px, 0.9cqi, 5px);
+    transition: translate 500ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* Two phones, the second a step lower: centred in a tall box, running
+     off the bottom of a short one. */
+  .project-preview--pair .prototype-shot {
+    --w: min(41cqi, 62cqb);
+    --top: max(9cqb, 44cqb - var(--w) * 1.02);
+    inline-size: var(--w);
+    inset-block-start: var(--top);
+    inset-inline-start: calc(50cqi - var(--w) - 2cqi);
+  }
+  .project-preview--pair .prototype-shot + .prototype-shot {
+    inset-block-start: calc(var(--top) + 12cqb);
+    inset-inline-start: calc(50cqi + 2cqi);
+  }
+
+  /* The desktop app, with the phone in front of its lower corner. */
+  .project-preview--desk .prototype-shot--web {
+    --shot-bezel: 1px;
+    inline-size: max(86cqi, 112cqb);
+    inset-block-start: 11cqb;
+    inset-inline-start: 7cqi;
+  }
+  .project-preview--desk .prototype-shot--web + .prototype-shot {
+    inline-size: min(40cqi, 44cqb);
+    inset-block-end: -7cqb;
+    inset-inline-end: 7cqi;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .group:hover .project-preview .prototype-shot:last-child {
+      translate: 0 -2.5cqb;
+    }
+  }
+
+  /* A tab panel arriving. */
+  @media (prefers-reduced-motion: no-preference) {
+    .panel-in {
+      animation: panel-in 240ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+  }
+  @keyframes panel-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+}

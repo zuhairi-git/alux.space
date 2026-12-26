@@ -59,6 +59,12 @@
   --project-accent-contrast: #0b0d12;
 }
 
+/* The dark house border is emerald, which reads as a second accent beside a
+   project's own. Inside a project it takes the project's colour instead. */
+[data-world='original'].theme-dark [data-project] {
+  --border-strong: color-mix(in oklab, var(--project-accent) 28%, transparent);
+}
+
 /* ── Voices ──────────────────────────────────────────────────
    Three kicker treatments are shared between projects. */
 

@@ -139,6 +139,7 @@
   --mobile-accent-rgb: 255 184 41;
 
   --hx-gold: #ffb829;
+  --hx-gold-ink: #ffb829; /* gold as text */
   --hx-arcane: #5cc8ff;
   --hx-emerald: #3dd9a0;
   --hx-violet: #8b6cf6;
@@ -226,6 +227,7 @@
   --mobile-accent-rgb: 11 79 196;
 
   --hx-gold: #a8792a;
+  --hx-gold-ink: #7f550c; /* gold as text: the metal itself is 3.6:1 on the panels */
   --hx-arcane: #1f72e0;
   --hx-emerald: #138a66;
   --hx-violet: #5b3fc4;
@@ -352,7 +354,7 @@
 
 /* ── 4. Kickers: engraved captions between rules ──────────── */
 :is(:root, .world-scope)[data-world='hextech'] .editorial-kicker {
-  color: var(--hx-gold);
+  color: var(--hx-gold-ink);
 }
 :is(:root, .world-scope)[data-world='hextech'] .editorial-kicker::before {
   content: '';
@@ -487,7 +489,7 @@
   transition: color 300ms var(--world-ease), background-color 300ms var(--world-ease), box-shadow 300ms var(--world-ease);
 }
 :is(:root, .world-scope)[data-world='hextech'] :is(.ds-btn--tertiary, .ds-btn--ghost, .ds-btn--icon):hover {
-  color: var(--hx-gold);
+  color: var(--hx-gold-ink);
   background: color-mix(in srgb, var(--hx-gold) 10%, transparent);
   box-shadow:
     inset 0 0 0 1px color-mix(in srgb, var(--hx-gold) 45%, transparent),
@@ -528,7 +530,7 @@
   padding-inline: 1.4rem 0.6rem;
 }
 :is(:root, .world-scope)[data-world='hextech'] .search-trigger--field .search-trigger__icon {
-  color: var(--hx-gold);
+  color: var(--hx-gold-ink);
 }
 :is(:root, .world-scope)[data-world='hextech'] .search-trigger__kbd {
   border: 1px solid var(--hx-line);

@@ -149,11 +149,11 @@ const Select = forwardRef<HTMLDivElement, SelectProps>(
             onKeyDown={handleKeyDown}
             className={[
               'ds-input ds-select',
-              'w-full h-10 flex items-center justify-between',
-              'px-3.5 type-ui-body rounded-md',
+              'w-full min-h-11 flex items-center justify-between',
+              'px-3.5 py-2 type-ui-body rounded-md text-start',
               'border transition-all duration-150 ease-out',
               'bg-[var(--background)] text-[var(--foreground)]',
-              'focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--primary)]/30 focus-visible:ring-offset-0',
+              'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--primary)]',
               'cursor-pointer',
               hasError
                 ? 'border-[var(--color-error)]'
@@ -165,7 +165,7 @@ const Select = forwardRef<HTMLDivElement, SelectProps>(
               .filter(Boolean)
               .join(' ')}
           >
-            <span className={selectedOption ? '' : 'opacity-50'}>
+            <span className={selectedOption ? '' : 'text-[var(--muted-foreground)]'}>
               {selectedOption?.label ?? placeholder}
             </span>
             <Icon name="expand_more"
@@ -193,9 +193,9 @@ const Select = forwardRef<HTMLDivElement, SelectProps>(
                   role="option"
                   aria-selected={option.value === value}
                   className={[
-                    'px-3 py-2 text-sm cursor-pointer transition-colors',
+                    'flex min-h-11 items-center px-3 py-2 text-sm cursor-pointer transition-colors',
                     index === activeIndex && 'bg-[var(--btn-primary-bg)]/10',
-                    option.value === value && 'text-[var(--btn-primary-bg)] font-medium',
+                    option.value === value && 'text-[var(--primary)] font-medium',
                     option.value !== value && 'text-[var(--foreground)]',
                     'hover:bg-[var(--btn-primary-bg)]/10',
                   ]
@@ -220,7 +220,7 @@ const Select = forwardRef<HTMLDivElement, SelectProps>(
           </p>
         )}
         {!error && helperText && (
-          <p id={`${selectId}-helper`} className="mt-1 text-xs opacity-60">
+          <p id={`${selectId}-helper`} className="mt-1 text-xs text-[var(--muted-foreground)]">
             {helperText}
           </p>
         )}

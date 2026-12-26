@@ -48,7 +48,7 @@ const sizeClasses: Record<BadgeSize, string> = {
 };
 
 const variantClasses: Record<BadgeVariant, string> = {
-  default:  'bg-[var(--btn-primary-bg)]/15 text-[var(--btn-primary-bg)] border border-[var(--btn-primary-bg)]/20',
+  default:  'bg-[var(--btn-primary-bg)]/15 text-[var(--primary)] border border-[var(--btn-primary-bg)]/20',
   success:  'bg-[var(--color-success-bg)] text-[var(--color-success)] border border-[var(--color-success-border)]',
   warning:  'bg-[var(--color-warning-bg)] text-[var(--color-warning)] border border-[var(--color-warning-border)]',
   error:    'bg-[var(--color-error-bg)] text-[var(--color-error)] border border-[var(--color-error-border)]',
@@ -61,7 +61,7 @@ const variantClasses: Record<BadgeVariant, string> = {
 };
 
 const dotColors: Record<BadgeVariant, string> = {
-  default:  'bg-[var(--btn-primary-bg)]',
+  default:  'bg-[var(--primary)]',
   success:  'bg-[var(--color-success)]',
   warning:  'bg-[var(--color-warning)]',
   error:    'bg-[var(--color-error)]',
@@ -83,7 +83,6 @@ export default function Badge({
 }: BadgeProps) {
   return (
     <span
-      role="status"
       className={[
         `ds-badge ds-badge--${variant}`,
         'inline-flex items-center gap-1.5 font-medium rounded-full whitespace-nowrap max-w-full shrink-0 max-xl:whitespace-normal',

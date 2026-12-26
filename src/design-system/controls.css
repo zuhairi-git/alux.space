@@ -3,6 +3,7 @@
    ============================================================
    .back-to-top    BackToTop.tsx — reading-progress ring + core
    .search-trigger SearchTrigger.tsx — opens the command menu
+   .ds-slider      Slider.tsx — a native range input
 
    These sit in the components layer, so Tailwind utilities passed
    through className still win. Each world restyles the same hooks
@@ -182,6 +183,75 @@
   }
   .search-trigger--field .search-trigger__kbd {
     padding: 0.25rem 0.5rem;
+  }
+
+  /* ── Slider ────────────────────────────────────────────── */
+  /* The input is 44px tall so the whole strip is a touch target; the track
+     and thumb are drawn inside it. --slider-share is the filled part. */
+  .ds-slider {
+    --slider-ink: var(--project-accent, var(--primary));
+    --slider-fill-direction: to right;
+    appearance: none;
+    display: block;
+    inline-size: 100%;
+    block-size: 2.75rem;
+    margin: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+  .ds-slider:dir(rtl) {
+    --slider-fill-direction: to left;
+  }
+  .ds-slider:disabled {
+    cursor: not-allowed;
+  }
+  .ds-slider::-webkit-slider-runnable-track {
+    block-size: 6px;
+    border-radius: 999px;
+    background: linear-gradient(
+      var(--slider-fill-direction),
+      var(--slider-ink) var(--slider-share, 0%),
+      color-mix(in oklab, var(--foreground) 18%, transparent) var(--slider-share, 0%)
+    );
+  }
+  .ds-slider::-moz-range-track {
+    block-size: 6px;
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--foreground) 18%, transparent);
+  }
+  .ds-slider::-moz-range-progress {
+    block-size: 6px;
+    border-radius: 999px;
+    background: var(--slider-ink);
+  }
+  .ds-slider::-webkit-slider-thumb {
+    appearance: none;
+    inline-size: 22px;
+    block-size: 22px;
+    margin-block-start: -8px;
+    border: 3px solid var(--slider-ink);
+    border-radius: 999px;
+    background: var(--surface-1);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+  }
+  .ds-slider::-moz-range-thumb {
+    inline-size: 16px;
+    block-size: 16px;
+    border: 3px solid var(--slider-ink);
+    border-radius: 999px;
+    background: var(--surface-1);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+  }
+  .ds-slider:focus-visible {
+    outline: none;
+  }
+  .ds-slider:focus-visible::-webkit-slider-thumb {
+    outline: 2px solid var(--slider-ink);
+    outline-offset: 2px;
+  }
+  .ds-slider:focus-visible::-moz-range-thumb {
+    outline: 2px solid var(--slider-ink);
+    outline-offset: 2px;
   }
 
   @media (prefers-reduced-motion: reduce) {

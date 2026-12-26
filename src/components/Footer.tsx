@@ -154,7 +154,7 @@ export default function Footer() {
             &copy; {currentYear} Ali Al-Zuhairi. {t('footer.copyright')}
           </div>
           <div className="flex flex-wrap items-center gap-4">
-            <span>EN · FI · AR (RTL)</span>
+            <span>{i18n.locales.join(' · ').toUpperCase()}</span>
             <span>Alux Foundations 2.0</span>
           </div>
         </div>

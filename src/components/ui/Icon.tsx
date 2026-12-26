@@ -40,6 +40,7 @@ const materialToFontAwesome: Record<string, string> = {
   apps: 'grid-2',
   arrow_back: 'arrow-left',
   arrow_forward: 'arrow-right',
+  arrow_downward: 'arrow-down',
   arrow_upward: 'arrow-up',
   attach_file: 'paperclip',
   auto_awesome: 'sparkles',

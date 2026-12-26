@@ -2,18 +2,18 @@
 
 import React, { useSyncExternalStore } from 'react';
 import Icon from './Icon';
-import { triggerCommandMenu } from './CommandMenu';
+import { triggerCommandMenu } from './command-menu-event';
 
 type SearchTriggerVariant = 'compact' | 'field';
 
 interface SearchTriggerProps {
   /** `compact` for toolbars, `field` for a full-width omnibar that reads as an input. */
   variant?: SearchTriggerVariant;
-  /** Accessible name, and the visible label of the compact variant. */
+  /** The compact variant's label, and part of the field's accessible name. */
   label: string;
   /** The field variant's visible prompt. */
   placeholder?: string;
-  /** Extra classes for the compact variant's visible label (e.g. `hidden lg:inline`). */
+  /** Extra classes for the compact label. Hide it with `sr-only`, not `hidden`: it names the button. */
   labelClassName?: string;
   className?: string;
   onClick?: () => void;
@@ -59,9 +59,6 @@ export default function SearchTrigger({
     <button
       type="button"
       onClick={onClick ?? triggerCommandMenu}
-      // The field's visible prompt is part of its name (WCAG 2.5.3), so it
-      // only gets an aria-label in the compact form, where the label may hide.
-      aria-label={isField ? undefined : label}
       aria-keyshortcuts="Meta+K Control+K"
       className={`search-trigger search-trigger--${variant} ${className}`.trim()}
     >

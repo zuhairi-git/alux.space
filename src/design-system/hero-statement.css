@@ -84,7 +84,6 @@
     font-variant-numeric: tabular-nums;
     letter-spacing: 0;
     color: var(--primary);
-    opacity: 0.8;
   }
 
   /* ── Headline ─────────────────────────────────────────── */
@@ -195,7 +194,7 @@ html[data-reduce-motion] .hero-statement__mark {
   background-position: 100% 100%, 100% calc(100% - 5px);
 }
 :is(:root, .world-scope)[data-world='hextech'] .hero-statement__end {
-  color: var(--hx-gold);
+  color: var(--hx-gold-ink);
 }
 :is(:root, .world-scope)[data-world='hextech'] .hero-statement__lead {
   border-inline-start: 1px solid var(--hx-ornament);
@@ -251,7 +250,7 @@ html[data-reduce-motion] .hero-statement__mark {
   background: linear-gradient(270deg, var(--hx-ornament), var(--hx-line) 70%, transparent);
 }
 :is(:root, .world-scope)[data-world='hextech'] .hero-statement__index {
-  color: var(--hx-gold);
+  color: var(--hx-gold-ink);
   opacity: 1;
 }
 :is(:root, .world-scope)[data-world='trisolaris'] .hero-statement__rule {
