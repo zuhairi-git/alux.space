@@ -36,9 +36,24 @@ This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-
    ```
    In this repo, local builds automatically run in an isolated `../build-runner` clone so the main workspace `.next` cache does not conflict with an active dev server. CI and isolated build environments still run a direct production build.
 
+5. Check a build before you push. CI runs the same commands:
+   ```bash
+   npm run check:budgets   # JavaScript, CSS and file-size limits
+   npm run check:smoke     # opens every page; accessibility on one page of each kind
+   ```
+   Both read the `out` folder. After an isolated build, pass its path: `npm run check:smoke -- ../build-runner/out`. The smoke test needs a Chrome: Puppeteer's own, or one named in `CHROME_PATH`.
+
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+
+## Icons and images
+
+**Icons.** The site ships only the icons it uses. The full Font Awesome kit stays in `assets/font-awesome` and is never deployed. After using an icon for the first time, run `npm run icons`; the build fails if one is missing.
+
+**Images.** Use `next/image` with a file from `public/`. After the build, `scripts/optimize-images.js` writes a WebP copy at each width in `next.config.js`, and `src/image-loader.ts` points the page at them. In development you see the original file.
+
+**Prototype previews.** The screenshots on the portfolio cards are in `public/images/previews`. To take them again, start the site and run `node scripts/capture-previews.js http://localhost:3000`.
 
 ## Environment Variables
 

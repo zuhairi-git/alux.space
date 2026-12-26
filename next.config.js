@@ -3,7 +3,11 @@
 const nextConfig = {
   output: 'export',
   images: {
-    unoptimized: true,
+    // Resized copies are written after the build by scripts/optimize-images.js.
+    loader: 'custom',
+    loaderFile: './src/image-loader.ts',
+    imageSizes: [96, 192, 384],
+    deviceSizes: [640, 828, 1200, 1920],
     remotePatterns: [
       {
         protocol: 'https',
@@ -14,7 +18,8 @@ const nextConfig = {
         hostname: 'plus.unsplash.com'
       }
     ],
-  }, env: {
+  },
+  env: {
     NEXT_PUBLIC_BASE_URL: process.env.NEXT_PUBLIC_BASE_URL || 'https://alux.space',
     NEXT_PUBLIC_UNSPLASH_ACCESS_KEY: process.env.NEXT_PUBLIC_UNSPLASH_ACCESS_KEY,
   },
@@ -26,6 +31,19 @@ const nextConfig = {
   // Enable ESLint checking during build
   eslint: {
     ignoreDuringBuilds: false,
+  },
+  webpack: (config, { isServer, webpack }) => {
+    if (!isServer) {
+      // pptxgenjs, loaded when a deck is exported, reaches for node:fs and
+      // node:https in branches that never run in a browser.
+      config.plugins.push(
+        new webpack.NormalModuleReplacementPlugin(/^node:(fs|https)$/, (resource) => {
+          resource.request = resource.request.slice('node:'.length);
+        })
+      );
+      config.resolve.fallback = { ...config.resolve.fallback, fs: false, https: false };
+    }
+    return config;
   },
 };
 

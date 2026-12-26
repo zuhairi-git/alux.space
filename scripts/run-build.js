@@ -18,6 +18,8 @@ function run(command) {
 
 if (isBuildRunner || isCI) {
   run('next build');
+  // The resized pictures src/image-loader.ts points at.
+  run('node scripts/optimize-images.js');
   // Must run against the exported HTML — see scripts/inject-html-lang.js for why
   // <html lang/dir> can't be set from the layout under `output: 'export'`.
   run('node scripts/inject-html-lang.js');

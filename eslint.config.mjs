@@ -4,6 +4,7 @@ import { FlatCompat } from "@eslint/eslintrc";
 import noHardcodedColors from "./eslint-rules/no-hardcoded-colors.js";
 import noRawHtmlElements from "./eslint-rules/no-raw-html-elements.js";
 import noArbitraryType from "./eslint-rules/no-arbitrary-type.js";
+import noPhysicalCss from "./eslint-rules/no-physical-css.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -28,6 +29,7 @@ const eslintConfig = [
           "no-hardcoded-colors": noHardcodedColors,
           "no-raw-html-elements": noRawHtmlElements,
           "no-arbitrary-type": noArbitraryType,
+          "no-physical-css": noPhysicalCss,
         },
       },
     },
@@ -37,6 +39,7 @@ const eslintConfig = [
       // Sizes, weights and families are enforced now. Hand-picked tracking and
       // line height are switched on per surface as each adopts the type scale.
       "design-system/no-arbitrary-type": "error",
+      "design-system/no-physical-css": "error",
     },
   },
   {
@@ -49,6 +52,13 @@ const eslintConfig = [
       // which are defined with the prototype apps.
       "design-system/no-arbitrary-type": "off",
     },
+  },
+  {
+    // Two places mean a physical side. The studio draws phone hardware, whose
+    // buttons do not move with the language; the tooltip picks the side where
+    // it measured room in the viewport.
+    files: ["src/app/mobile/AluxDeviceStudio.tsx", "src/components/ui/Tooltip.tsx"],
+    rules: { "design-system/no-physical-css": "off" },
   },
   {
     // The device kit and the apps built on it set type through the platform
