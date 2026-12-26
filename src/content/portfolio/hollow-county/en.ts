@@ -101,7 +101,7 @@ const study: CaseStudy = {
           orientation: 'landscape',
           ratio: '16/10',
           items: [
-            { src: '/images/portfolio/hollow-county/friends-prime.jpg', alt: 'Wes, Dana, Marcus and Priya stand around the open back of a station wagon at night while Jo sits on the tailgate, and a thin figure with red eyes waits in the fog behind them', caption: 'Wes, Jo, Dana, Marcus and Priya', wide: true },
+            { src: '/images/portfolio/hollow-county/friends-prime.jpg', alt: 'Wes, Dana, Marcus and Priya stand around the open back of a station wagon at night while Jo sits on the tailgate, and a thin figure with red eyes waits in the fog behind them', caption: 'Jo, Wes, Dana, Marcus and Priya', wide: true },
             { src: '/images/portfolio/hollow-county/hero-dana.jpg', alt: 'Dana: long plum hair, gold earrings and an orange shirt', caption: 'Dana, who took the wrong exit' },
             { src: '/images/portfolio/hollow-county/hero-marcus.jpg', alt: 'Marcus: a swept red-brown quiff, a white T-shirt and a coral jacket', caption: 'Marcus, with the tapes and the jokes' },
             { src: '/images/portfolio/hollow-county/hero-jo.jpg', alt: 'Jo: long blonde hair, round glasses and a red hoodie', caption: 'Jo, with the camera and the map' },
