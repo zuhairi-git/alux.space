@@ -285,7 +285,7 @@ export default function CommandMenuDialog({ open, onClose }: CommandMenuDialogPr
   return (
     <div
       onClick={closeMenu}
-      className="ds-backdrop fixed inset-0 z-50 flex items-start justify-center bg-black/60 sm:px-6 sm:pt-[8vh]"
+      className="ds-backdrop fixed inset-0 z-50 flex items-start justify-center sm:px-6 sm:pt-[8vh]"
     >
       <FocusTrap active>
         <div
@@ -293,7 +293,7 @@ export default function CommandMenuDialog({ open, onClose }: CommandMenuDialogPr
           aria-modal="true"
           aria-label={t('nav.search')}
           onClick={(e) => e.stopPropagation()}
-          className="surface-menu flex h-dvh w-screen flex-col overflow-hidden rounded-2xl text-[var(--foreground)] max-sm:rounded-none max-sm:border-0! sm:h-auto sm:max-h-[84dvh] sm:w-[min(46rem,calc(100vw-3rem))]"
+          className="surface-menu flex h-dvh w-screen flex-col overflow-hidden text-[var(--foreground)] sm:h-auto sm:max-h-[84dvh] sm:w-[min(46rem,calc(100vw-3rem))]"
         >
           <div className="flex shrink-0 items-center gap-x-4 px-5 sm:px-6">
             <input
@@ -309,19 +309,19 @@ export default function CommandMenuDialog({ open, onClose }: CommandMenuDialogPr
               onChange={(e) => setQuery(e.target.value)}
               onKeyDown={handleInputKeyDown}
               placeholder={t('nav.search')}
-              className="h-16 min-w-0 flex-1 text-ellipsis bg-transparent type-lead placeholder:text-[var(--muted-foreground)] focus-visible:shadow-none! focus-visible:outline-none!"
+              className="h-16 min-w-0 flex-1 text-ellipsis bg-transparent type-h3 placeholder:text-[var(--muted-foreground)] focus-visible:shadow-none! focus-visible:outline-none!"
             />
             <button
               type="button"
               onClick={closeMenu}
-              className="inline-flex min-h-11 shrink-0 cursor-pointer items-center type-ui-body font-semibold"
+              className="inline-flex min-h-11 shrink-0 cursor-pointer items-center type-ui-label"
             >
               <span className="mark-sweep">{t('close')}</span>
             </button>
           </div>
 
           {grouped.length === 0 && (
-            <p role="status" className="px-5 py-8 type-lead rule-t-strong sm:px-6">
+            <p role="status" className="px-5 py-8 type-lead sm:px-6">
               {t('command.empty')}
             </p>
           )}
@@ -334,7 +334,7 @@ export default function CommandMenuDialog({ open, onClose }: CommandMenuDialogPr
             className="min-h-0 flex-1 overflow-y-auto overscroll-contain empty:hidden"
           >
             {grouped.map((section) => (
-              <div key={section.group} role="group" aria-labelledby={`command-group-${section.group}`} className="rule-t-strong">
+              <div key={section.group} role="group" aria-labelledby={`command-group-${section.group}`} className="pb-4">
                 <div
                   id={`command-group-${section.group}`}
                   className="px-5 pb-2 pt-3 type-ui-meta text-[var(--muted-foreground)] sm:px-6"
@@ -376,7 +376,7 @@ export default function CommandMenuDialog({ open, onClose }: CommandMenuDialogPr
             ))}
           </div>
 
-          <div className="hidden shrink-0 gap-x-6 px-6 py-3 type-ui-meta text-[var(--muted-foreground)] rule-t-strong sm:flex">
+          <div className="hidden shrink-0 gap-x-6 px-6 py-3 type-ui-meta text-[var(--muted-foreground)] rule-t sm:flex">
             <span>
               <kbd className="font-[inherit]">↑↓</kbd> {t('command.hintNavigate')}
             </span>

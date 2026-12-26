@@ -17,10 +17,8 @@ interface SkeletonProps {
 }
 
 /*
- * Placeholder blocks. Their look — radius, fill, shimmer — comes from the
- * active world (`.ds-skeleton` in src/design-system/worlds/*.css), so a
- * skeleton in Multiverse is an inked halftone panel and in Trisolaris a
- * scanned hairline frame, with no per-world logic here.
+ * Where something is still to come: a quiet patch of the wall that breathes
+ * (`.ds-skeleton` in src/design-system/worlds/engine.css).
  */
 
 const px = (value: string | number | undefined) => (typeof value === 'number' ? `${value}px` : value);

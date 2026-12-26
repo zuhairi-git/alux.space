@@ -1,6 +1,4 @@
-/* Letters never glow or cast a shadow in the default look. A world whose
-   type does (Multiverse's misprint, Hextech's light) says so in its own
-   stylesheet, with !important and a longer selector. */
+/* Letters never glow or cast a shadow: depth comes from the scene behind them. */
 h1, h2, h3, h4, h5, h6,
 .font-heading {
   text-shadow: none !important;

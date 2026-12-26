@@ -1,45 +1,26 @@
 'use client';
 
-import { useSyncExternalStore } from 'react';
 import { triggerCommandMenu } from './command-menu-event';
 
-const noopSubscribe = () => () => {};
-
-function isApplePlatform() {
-  const nav = navigator as Navigator & { userAgentData?: { platform?: string } };
-  const platform = nav.userAgentData?.platform || nav.platform || nav.userAgent;
-  return /mac|iphone|ipad|ipod/i.test(platform);
-}
-
-/**
- * The word that opens the command menu, with its shortcut where there is a
- * keyboard: Command K on Apple platforms, Ctrl K elsewhere. The server render
- * (and hydration) uses the first, then the client corrects it.
- */
-export default function SearchTrigger({ label }: { label: string }) {
-  const shortcut = useSyncExternalStore(
-    noopSubscribe,
-    () => (isApplePlatform() ? '⌘K' : 'Ctrl K'),
-    () => '⌘K',
-  );
-
+/** Opens the search (CommandMenu.tsx), which also answers to Command K and Ctrl K. An icon in the header, a word elsewhere. */
+export default function SearchTrigger({ label, labelled = false, onOpen }: { label: string; labelled?: boolean; onOpen?: () => void }) {
   return (
     <button
       type="button"
-      onClick={triggerCommandMenu}
+      onClick={() => {
+        onOpen?.();
+        triggerCommandMenu();
+      }}
       aria-keyshortcuts="Meta+K Control+K"
-      className="inline-flex min-h-11 cursor-pointer items-center whitespace-nowrap"
+      aria-label={labelled ? undefined : label}
+      title={labelled ? undefined : label}
+      className="site-tool"
     >
-      {/* One line of text, so the word and its shortcut share a baseline. */}
-      <span>
-        <span className="mark-sweep">{label}</span>
-        {/* The space is on a wrapper: kbd itself always reads left to right. */}
-        <span className="ms-2 inline-block [@media(hover:none)]:hidden">
-          <kbd aria-hidden="true" className="font-[inherit] type-ui-meta text-[var(--muted-foreground)]">
-            {shortcut}
-          </kbd>
-        </span>
-      </span>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="10.5" cy="10.5" r="6" />
+        <path d="m15 15 5 5" />
+      </svg>
+      {labelled && <span>{label}</span>}
     </button>
   );
 }

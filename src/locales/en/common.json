@@ -8,11 +8,7 @@
     "designSystem": "Design System",
     "search": "Search",
     "menu": "Menu",
-    "main": "Main navigation",
-    "liveApps": "Live Prototype Apps",
-    "strategyCases": "Strategy & Systems",
-    "aiSeries": "AI-Native UX Series",
-    "games": "Games & Playful Apps"
+    "main": "Main navigation"
   },
   "close": "Close",
   "command": {
@@ -29,8 +25,8 @@
     "hintSelect": "Open",
     "world": {
       "travel": "Travel to {{world}}",
-      "openExplorer": "Open World Explorer",
-      "openExplorerSubtitle": "Preview every world before you travel",
+      "openExplorer": "Choose a world",
+      "openExplorerSubtitle": "Five doors, one site",
       "appearanceTo": "{{mode}} appearance"
     }
   },
@@ -148,16 +144,12 @@
   },
   "footer": {
     "copyright": "All rights reserved.",
-    "quickLinks": "Ecosystem",
-    "portfolio": "Flagship Work",
     "contact": "Get in Touch",
     "location": "Helsinki, Finland",
     "profession": "Product Owner & Design Leader",
     "aria": {
-      "siteFooter": "Site footer with navigation, flagship case studies, and social links",
-      "socialPlatform": "Social media platform",
-      "quickLinks": "Quick navigation links",
-      "portfolioLinks": "Portfolio and work links"
+      "siteFooter": "Site footer",
+      "quickLinks": "Site links"
     }
   },
   "languageSwitcher": {
@@ -238,30 +230,23 @@
     "label": "World",
     "original": {
       "name": "Original",
-      "tagline": "The ALUX identity",
-      "description": "Clean, editorial and precise: the studio's own design language, in light or dark."
+      "tagline": "A boathouse by the sea"
     },
     "nebula": {
       "name": "Nebula",
-      "tagline": "Celestial atmosphere",
-      "description": "The cosmic aurora: deep night skies, violet light and a soft, ethereal glow."
+      "tagline": "A ship above the clouds"
     },
     "multiverse": {
       "name": "Multiverse",
-      "tagline": "Ink, halftone and motion",
-      "description": "Comic-book energy: inked panels, halftone print, off-register colour and animation on twos."
+      "tagline": "A city printed in ink"
     },
     "hextech": {
       "name": "Hextech",
-      "tagline": "Craft meets arcane engineering",
-      "description": "Brass, sapphire and emerald: engraved surfaces, Art Deco geometry and magical light."
+      "tagline": "A workshop by the canal"
     },
     "trisolaris": {
       "name": "Trisolaris",
-      "tagline": "Physics at the edge of the known",
-      "description": "Monochrome instruments, orbital mechanics and a live three-body simulation you can disturb.",
-      "eraStable": "Stable era",
-      "eraChaotic": "Chaotic era"
+      "tagline": "A station that listens to the sky"
     }
   },
   "appearance": {
@@ -276,28 +261,16 @@
     "unsupportedNote": "Your appearance preference is kept and returns in worlds that support it."
   },
   "worldExplorer": {
-    "open": "Explore worlds",
-    "title": "World Explorer",
-    "subtitle": "One platform, multiple realities. Choose the world you want to experience ALUX in.",
+    "open": "Choose another world",
+    "title": "Choose your world",
+    "subtitle": "The same site stands behind every door, in another light.",
     "current": "You are here",
-    "enter": "Enter {{world}}",
     "preparing": "Preparing {{world}}…",
     "entered": "Now in {{world}}",
-    "close": "Close World Explorer",
+    "close": "Close the wall of doors",
     "worldsLabel": "Worlds",
-    "previewLabel": "Live preview of {{world}}",
-    "previewHeadline": "Turning complex systems into products people trust",
-    "previewCta": "Explore work",
-    "previewCard": "Case study",
-    "previewMeta": "Product strategy · Design systems",
-    "degraded": "Some {{world}} details are still loading and will appear shortly.",
-    "hint": "Use the arrow keys to preview, Enter to travel.",
-    "ambient": "Ambient motion",
-    "ambientDescription": "Pause the moving background effects",
+    "degraded": "Some of {{world}} is still loading and will appear shortly.",
     "inspiredBy": "Inspired by {{title}}",
-    "chooseTitle": "Choose a world",
-    "chooseSubtitle": "Tap a world to change how the whole site looks.",
-    "change": "Change",
     "undo": "Undo",
     "undoLabel": "Undo: go back to {{world}}"
   },
@@ -313,5 +286,10 @@
   "comingSoon": {
     "title": "Coming soon",
     "body": "This page is not ready yet. The finished work is in the portfolio."
+  },
+  "motion": {
+    "label": "Motion",
+    "turnOff": "Turn motion off",
+    "turnOn": "Turn motion on"
   }
 }

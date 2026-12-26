@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
 import Script from "next/script";
 import {
+  Hedvig_Letters_Serif,
+  Schibsted_Grotesk,
+  Markazi_Text,
+  Vazirmatn,
   IBM_Plex_Sans,
-  IBM_Plex_Sans_Arabic,
   IBM_Plex_Mono,
   Bangers,
   Rubik,
@@ -29,29 +32,41 @@ import SkipLinks from "@/components/ui/SkipLinks";
 import { i18n, getLocaleConfig } from '../i18n';
 import { AnalyticsProvider } from "../../seo/AnalyticsProvider";
 import SmoothMotionProvider from "@/components/SmoothMotionProvider";
-import WorldAtmosphere from "@/components/worlds/WorldAtmosphere";
 import WorldLayer from "@/components/worlds/WorldLayer";
 import { worldBootstrapScript } from "@/worlds/bootstrap";
+import { motionScript } from "@/design-system/space/motion-script";
 import { structuredDataGenerator, toJsonLd } from "../../seo/structured-data";
 import { seoConfig } from "../../seo/config";
 
-// Typefaces. One family carries the whole site: IBM Plex Sans, in two weights,
-// with its Arabic and mono companions. Roles are assigned in
-// src/design-system/tokens.css, which refers to these families by name; the
-// `variable` here only exposes each face for debugging and one-off use.
-// `subsets` chooses what is preloaded, not what is available: latin-ext (names
-// and loanwords beyond basic Latin) still loads on demand through unicode-range.
-const textFace = IBM_Plex_Sans({
-  variable: "--face-plex-sans",
-  weight: ['400', '600'],
+// Typefaces. Two families carry the default world: Hedvig Letters Serif for
+// what stands in the scene, Schibsted Grotesk for what you read. Roles are
+// assigned in src/design-system/tokens.css, which refers to the families by
+// name; the `variable` here only exposes each face for debugging and one-off
+// use. `subsets` chooses what is preloaded, not what is available: latin-ext
+// (names and loanwords beyond basic Latin) still loads on demand through
+// unicode-range. Only these two are preloaded: they set the first screen.
+const displayFace = Hedvig_Letters_Serif({
+  variable: "--face-hedvig",
+  weight: '400',
+  subsets: ["latin"],
+  display: 'swap',
+});
+const textFace = Schibsted_Grotesk({
+  variable: "--face-schibsted",
   subsets: ["latin"],
   display: 'swap',
 });
 
-// Arabic and Persian. Not preloaded, so the six Latin languages don't pay for it.
-const arabicFace = IBM_Plex_Sans_Arabic({
-  variable: "--face-plex-arabic",
-  weight: ['400', '600'],
+// Arabic and Persian. Not preloaded, so the six Latin languages don't pay for them.
+const arabicDisplayFace = Markazi_Text({
+  variable: "--face-markazi",
+  weight: '400',
+  subsets: ["arabic"],
+  display: 'swap',
+  preload: false,
+});
+const arabicFace = Vazirmatn({
+  variable: "--face-vazirmatn",
   subsets: ["arabic"],
   display: 'swap',
   preload: false,
@@ -79,7 +94,8 @@ const oxanium = Oxanium({ display: 'swap', preload: false, subsets: ['latin'], v
 const titillium = Titillium_Web({ display: 'swap', preload: false, weight: ['400', '600', '700'], subsets: ['latin'], variable: '--face-titillium' });
 const reemKufi = Reem_Kufi({ display: 'swap', preload: false, subsets: ['arabic'], variable: '--face-reem-kufi' });
 const spaceGrotesk = Space_Grotesk({ display: 'swap', preload: false, subsets: ['latin'], variable: '--face-space-grotesk' });
-const worldFaceVariables = [bangers, rubik, spaceMono, lalezar, oxanium, titillium, reemKufi, spaceGrotesk]
+const plexSans = IBM_Plex_Sans({ display: 'swap', preload: false, weight: ['400', '500', '600'], subsets: ['latin'], variable: '--face-plex-sans' });
+const worldFaceVariables = [bangers, rubik, spaceMono, lalezar, oxanium, titillium, reemKufi, spaceGrotesk, plexSans]
   .map((face) => face.variable)
   .join(' ');
 
@@ -173,11 +189,12 @@ export default function RootLayout({
             BEFORE first paint — no flash of the wrong world. See
             src/worlds/bootstrap.ts. */}
         <script dangerouslySetInnerHTML={{ __html: worldBootstrapScript() }} />
-        {/* Blocking script: detect mobile + reduced-motion BEFORE first paint.
-            Sets window.__ALUX_DISABLE_ANIM which SmoothMotionProvider reads
-            via useSyncExternalStore — zero-gap, no flicker.
-            Note: mobile animations are now ENABLED — only prefers-reduced-motion disables them. */}
-        <script dangerouslySetInnerHTML={{ __html: `(function(){try{var d=document.documentElement,w=window,m=w.innerWidth<=768,r=w.matchMedia("(prefers-reduced-motion:reduce)").matches;if(m)d.setAttribute("data-mobile-device","");if(r)d.setAttribute("data-reduce-motion","");w.__ALUX_DISABLE_ANIM=r}catch(e){}})()` }} />
+        {/* Blocking script: how much may move, as <html data-motion="full|light|still">.
+            Layouts depend on it, so it has to be there before the first paint. */}
+        <script dangerouslySetInnerHTML={{ __html: motionScript }} />
+        {/* The same answer for what reads the older names: window.__ALUX_DISABLE_ANIM
+            (SmoothMotionProvider) and data-reduce-motion (the stylesheets). */}
+        <script dangerouslySetInnerHTML={{ __html: `(function(){try{var d=document.documentElement,w=window,r=d.getAttribute("data-motion")==="still";if(w.innerWidth<=768)d.setAttribute("data-mobile-device","");if(r)d.setAttribute("data-reduce-motion","");w.__ALUX_DISABLE_ANIM=r}catch(e){}})()` }} />
         {/* Additional favicon meta tags for better browser support */}
         <link rel="icon" type="image/x-icon" href="/favicon.ico?v=2" />
         <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png?v=2" />
@@ -189,14 +206,13 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: siteGraph }}
         />
       </head>
-      <body className={`${textFace.variable} ${arabicFace.variable} ${monoFace.variable} ${worldFaceVariables}`}>
+      <body className={`${displayFace.variable} ${textFace.variable} ${arabicDisplayFace.variable} ${arabicFace.variable} ${monoFace.variable} ${worldFaceVariables}`}>
         <ThemeProvider>
           <LanguageProvider>
             <AudioPlayerProvider>
               <AnalyticsProvider>
                 <SmoothMotionProvider>
                   <SkipLinks />
-                  <WorldAtmosphere />
                   {children}
                   <CommandMenu />
                   <GlobalMiniPlayer />

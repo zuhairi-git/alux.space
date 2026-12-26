@@ -2,15 +2,16 @@ import type { ReactNode } from 'react';
 
 interface MarkProps {
   children: ReactNode;
-  /** Draw the stroke once when the phrase appears. For the first marked phrase of a page. */
+  /** The colour comes up once, when the phrase appears. For the first one of a page. */
   animate?: boolean;
   className?: string;
 }
 
 /**
- * A phrase under the highlighter: the one colour of the site. It marks what
- * matters (who, the outcome, the decision, the current item), never decoration.
- * The text stays part of the sentence; screen readers read it as usual.
+ * A phrase that matters (who, the outcome, the decision, the current item), in
+ * the accent colour of the world. Nothing lies behind it, and it is never
+ * decoration: one phrase in a sentence, at most one sentence on a screen. The
+ * text stays part of the sentence; screen readers read it as usual.
  *
  * For a plain string that carries its own marks (`==phrase==`), use `marked()`
  * from `@/utils/marked`.

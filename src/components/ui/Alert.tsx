@@ -65,7 +65,7 @@ export default function Alert({
       role="alert"
       aria-live={variant === 'error' ? 'assertive' : 'polite'}
       className={[
-        'ds-alert flex gap-3 p-4 rounded-[var(--radius-lg)] border',
+        'ds-alert flex gap-3 p-4 border',
         styles.bg,
         styles.border,
         className,

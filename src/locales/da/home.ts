@@ -3,6 +3,28 @@ import type { HomeLocaleCopy } from '../../data/homeCopy';
 export default {
   name: 'Ali Al-Zuhairi',
   statement: 'er ==produktejer og designleder== i Helsinki og omsætter komplekse virksomheds- og AI-systemer til ==produkter, som folk har tillid til.==',
+  door: {
+    place: 'Helsinki',
+    headline: 'Produkter\nfolk\n==stoler på.==',
+    body: 'Produktejer og designleder. Jeg gør komplekse virksomheds- og AI-systemer til rolige, letforståelige produkter.',
+    action: 'Se arbejdet',
+    follow: 'Følg lyset.',
+    scroll: 'Rul for at gå',
+  },
+  work: {
+    eyebrow: 'Udvalgte arbejder',
+    title: 'Bygget til virkelig kompleksitet.',
+    line: 'Hvor et forkert svar koster penge, helbred, tillid eller et job.',
+    entries: {
+      'market-intelligence': 'Analyse, hvor hver påstand har sin kilde.',
+      'healthcare-prioritization': 'Krav, teknisk gæld og omsætning, afvejet.',
+      delegate: 'AI-agenter, du kan bremse og efterprøve.',
+      jobseeking: 'Jobsøgning, der viser, hvorfor et job passer.',
+    },
+  },
+  path: { title: 'Fra Damaskus til Helsinki.' },
+  stops: { label: 'Vejen gennem siden', door: 'Døren', work: 'Arbejdet', path: 'Vejen hertil', room: 'Rummet', shore: 'Den anden bred' },
+
   works: {
     groups: { all: 'Alle', flagship: 'Produkter', strategy: 'Strategi og AI', games: 'Spil' },
     find: 'Søg',
@@ -43,7 +65,6 @@ export default {
       points: ['Etablerede mobile UX-mønstre, løbende brugertest og grundlæggende komponentbiblioteker.'],
     },
   ],
-  journey: '==Fra Damaskus til Helsinki== har jeg arbejdet med menneskecentreret AI og virksomhedsplatforme i krydsfeltet mellem produktstrategi, systemarkitektur og praktisk design.',
   about: [
     'Jeg omsætter omfattende arbejdsgange, myndighedskrav og probabilistiske AI-funktioner til overskuelige systemer.',
     'Jeg arbejder med produktledelse, designsystemer og frontendarkitektur og omsætter strategiske planer til testbar, produktionsklar software.',
@@ -86,6 +107,4 @@ export default {
   openAudioStudioCta: 'Åbn lydstudiet',
   contactTitle: 'Bygger du et ambitiøst AI-produkt eller skalerer du et designsystem?',
   contactLinkedin: 'Kontakt mig på LinkedIn',
-  contactBody: 'Jeg kombinerer produktejerskab, designsystemarkitektur og udvikling på tværs af platforme for at skabe overskuelige, målbare oplevelser på iOS, Android og web.',
-  contactDesignSystem: 'Se Alux-designsystemet',
 } satisfies HomeLocaleCopy;

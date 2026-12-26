@@ -1,0 +1,775 @@
+/* Home. Words stand on a wall, on the sky and beside the water, never on cards. One column of
+   type runs through every stop, from the first line to the last. Sizes come from the type
+   roles in tokens.css; --ds-u is the size of the view, so what stands in a scene grows with
+   the screen and always fits its height. */
+.home {
+  /* The accent, deep enough to be read as small text on open sky. */
+  --home-mark: color-mix(in srgb, var(--sc-accent) 80%, var(--sc-ink));
+  --home-rule: color-mix(in srgb, var(--sc-ink) 34%, transparent);
+  color: var(--sc-ink);
+  overflow-x: clip;
+}
+.home-eyebrow {
+  font: var(--type-kicker-weight) var(--type-kicker-size) / var(--type-kicker-line) var(--font-kicker);
+}
+.home-eyebrow > span {
+  color: var(--sc-accent);
+  margin-inline: 0.2em;
+}
+.home-title {
+  margin-block-start: calc(var(--ds-u) * 0.7);
+  font: var(--type-h1-weight) var(--type-h1-size) / var(--type-h1-line) var(--font-heading);
+  letter-spacing: var(--type-h1-track);
+  text-wrap: balance;
+}
+.home-line {
+  margin-block-start: calc(var(--ds-u) * 0.9);
+  max-width: 36rem;
+  font: var(--type-lead-weight) var(--type-lead-size) / var(--type-lead-line) var(--font-body);
+  letter-spacing: var(--type-lead-track);
+  text-wrap: pretty;
+}
+.home-large {
+  font: var(--type-statement-weight) var(--type-statement-size) / var(--type-statement-line) var(--font-heading);
+  letter-spacing: var(--type-statement-track);
+  text-wrap: balance;
+}
+.stop-field {
+  --side: 90deg;
+  width: var(--ds-page);
+  margin-inline: auto;
+}
+html[dir='rtl'] .stop-field {
+  --side: -90deg;
+}
+/* At night the sky is deeper behind the words, whatever shines there: northern lights, the
+   beam, a city. --near runs from 0 to 1 as the words come close. */
+html:is([data-appearance='dark'], [data-world='nebula']) .stop-field::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: calc(clamp(7rem, 15svh, 10rem) * -1) calc(50% - 50vw) 0;
+  pointer-events: none;
+  opacity: var(--near, 1);
+  background: linear-gradient(var(--side), var(--sc-sky-1), var(--sc-sky-1) 38%, transparent 72%);
+  mask-image: linear-gradient(rgb(0 0 0 / 0.62) 72%, transparent);
+}
+
+/* ── Stop 1: the door ───────────────────────────────────── */
+.home-door {
+  background: var(--sc-wall);
+}
+.home-door > .stop-pin {
+  overflow: clip;
+}
+.door-plane {
+  position: relative;
+  display: grid;
+  align-items: center;
+  min-height: min(100svh, 70rem);
+  padding: calc(var(--header-height) + 1rem) var(--page-gutter) clamp(5rem, 11svh, 6.5rem);
+}
+.door-plane[data-behind] {
+  opacity: 0;
+}
+.door-plane[data-behind],
+.door-plane[data-behind] * {
+  pointer-events: none !important;
+  animation-play-state: paused;
+}
+.door-grid {
+  --door-width: min(114%, max(18rem, (100svh - 11.5rem) * 0.98));
+  --door-out: -8%;
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  align-items: center;
+  column-gap: 1.5rem;
+  width: 100%;
+  max-width: 82rem;
+  margin-inline: auto;
+}
+.door-visual {
+  grid-area: 1 / 2;
+  justify-self: end;
+  width: var(--door-width);
+  margin-inline-end: var(--door-out);
+}
+.door-copy {
+  position: relative;
+  z-index: 2;
+  grid-area: 1 / 1;
+  container-type: inline-size;
+}
+:is(.door-copy, .door-follow, .door-strip) {
+  opacity: var(--written, 1);
+}
+.door-title {
+  margin-block: calc(var(--ds-u) * 1.5) calc(var(--ds-u) * 1.9);
+  /* No line is longer than ten letters, in any language: a tenth of the column, and a bit. */
+  font: var(--type-title-weight) min(var(--type-title-size), 19cqi, 14.2svh) / var(--type-title-line) var(--font-heading);
+  letter-spacing: var(--type-title-track);
+  white-space: nowrap;
+}
+.door-title > span {
+  display: block;
+}
+.door-body {
+  max-width: 27em;
+  margin-block-end: calc(var(--ds-u) * 2.1);
+  font: var(--type-lead-weight) var(--type-lead-size) / var(--type-lead-line) var(--font-body);
+  letter-spacing: var(--type-lead-track);
+  text-wrap: pretty;
+}
+.door-touch {
+  cursor: pointer;
+  pointer-events: auto;
+}
+/* In the light on the floor, straight in front of the door. */
+.door-follow {
+  position: relative;
+  z-index: 2;
+  grid-area: 1 / 2;
+  align-self: end;
+  justify-self: end;
+  width: var(--door-width);
+  margin-inline-end: var(--door-out);
+  text-align: center;
+}
+.door-follow,
+.door-strip {
+  font: var(--type-micro-weight) var(--type-micro-size) / var(--type-micro-line) var(--font-body);
+}
+/* The strip lies on the floor, in front of the door. */
+.door-strip {
+  position: absolute;
+  z-index: 2;
+  inset-block-end: 0;
+  inset-inline: var(--page-gutter);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 1.25rem;
+  max-width: 82rem;
+  min-height: 3.75rem;
+  margin-inline: auto;
+  border-block-start: 1px solid var(--home-rule);
+}
+.door-strip > :last-child {
+  justify-self: end;
+}
+.door-strip a {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 2.75rem;
+  white-space: nowrap;
+}
+.door-strip a svg {
+  width: 0.625rem;
+}
+html:is([data-motion='full'], [data-motion='light']) .door-strip a:hover svg {
+  transform: translateY(3px);
+  transition: transform var(--duration-normal) var(--ease-out);
+}
+
+/* ── Stop 2: the work ───────────────────────────────────── */
+.home-work,
+.home-path {
+  padding-block: clamp(7rem, 15svh, 10rem) clamp(14rem, 36svh, 24rem);
+}
+.home-index,
+.home-marks {
+  width: min(100%, max(44rem, calc(var(--ds-u) * 60)));
+}
+.home-index {
+  margin-block-start: calc(var(--ds-u) * 2);
+}
+.home-index-line {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr) auto;
+  align-items: baseline;
+  column-gap: 0.25rem;
+  padding-block: calc(var(--ds-u) * 1.05) calc(var(--ds-u) * 1.15);
+  border-block-start: 1px solid var(--home-rule);
+  transform-origin: 0 50%;
+  transition: transform var(--duration-normal) var(--ease-out);
+}
+html[dir='rtl'] .home-index-line {
+  transform-origin: 100% 50%;
+}
+.home-number {
+  color: var(--home-mark);
+  font: var(--type-micro-weight) var(--type-micro-size) / 1 var(--font-body);
+}
+.home-index h3 {
+  font: var(--type-h2-weight) calc(var(--ds-u) * 2.85) / 1.12 var(--font-heading);
+  letter-spacing: var(--type-h2-track);
+  text-wrap: balance;
+  transition: color var(--duration-normal);
+}
+.home-index p {
+  grid-area: 2 / 2;
+  margin-block-start: 0.25rem;
+  font: var(--type-body-sm-weight) var(--type-body-sm-size) / var(--type-body-sm-line) var(--font-body);
+}
+.home-index-action {
+  grid-area: 1 / 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding-inline-start: 1.25rem;
+  font: var(--font-medium) var(--type-caption-size) / var(--type-caption-line) var(--font-body);
+  white-space: nowrap;
+}
+.home-all {
+  padding-block-start: calc(var(--ds-u) * 1.2);
+  border-block-start: 1px solid var(--home-rule);
+  font: var(--font-medium) var(--type-body-sm-size) / var(--type-body-sm-line) var(--font-body);
+}
+/* The line you point at comes forward, the others step back. */
+.home-index-line::before {
+  content: '';
+  position: absolute;
+  inset: -1px 0 auto;
+  height: 2px;
+  background: var(--sc-accent);
+  transform: scaleX(0);
+  transform-origin: inherit;
+  transition: transform var(--duration-normal) var(--ease-out);
+}
+.home-index-line:is(:hover, :focus-visible) {
+  :is(h3, .home-index-action) {
+    color: var(--home-mark);
+  }
+  &::before {
+    transform: none;
+  }
+}
+html:is([data-motion='full'], [data-motion='light']) .home-index-line:is(:hover, :focus-visible) {
+  transform: translateX(calc(var(--ds-u) * 0.6)) scale(1.014);
+}
+html:is([data-motion='full'], [data-motion='light'])[dir='rtl'] .home-index-line:is(:hover, :focus-visible) {
+  transform: translateX(calc(var(--ds-u) * -0.6)) scale(1.014);
+}
+.home-index-line:focus-visible {
+  outline-offset: 0.375rem;
+}
+
+/* ── Stop 3: the way here ───────────────────────────────── */
+/* As an ordinary section: a year on a line that ends at its post, one under the other. */
+.home-marks {
+  margin-block-start: calc(var(--ds-u) * 4);
+}
+.home-mark {
+  position: relative;
+  padding-block-end: clamp(3rem, 8svh, 5rem);
+}
+.home-mark-text {
+  padding-block-start: calc(var(--ds-u) * 1.1);
+  padding-inline-end: 4.5rem;
+  border-block-start: 1px solid var(--home-rule);
+}
+.home-year {
+  display: block;
+  font: var(--type-title-weight) calc(var(--ds-u) * 6) / 0.96 var(--font-heading);
+  letter-spacing: var(--type-title-track);
+  font-variant-numeric: lining-nums;
+}
+.home-role {
+  display: block;
+  margin-block-start: calc(var(--ds-u) * 1);
+  font: var(--type-h2-weight) var(--type-h2-size) / var(--type-h2-line) var(--font-heading);
+  letter-spacing: var(--type-h2-track);
+}
+.home-place {
+  margin-block-start: 0.5rem;
+  font: var(--font-medium) var(--type-body-size) / var(--type-body-line) var(--font-body);
+}
+.home-deed {
+  max-width: 28rem;
+  margin-block-start: 0.375rem;
+  font: var(--type-body-weight) var(--type-body-size) / var(--type-body-line) var(--font-body);
+  text-wrap: pretty;
+}
+.home-post {
+  position: absolute;
+  inset-block: -1.25rem 0;
+  inset-inline-end: 0;
+  height: auto;
+  aspect-ratio: 1 / 5;
+  translate: 50% 0;
+  overflow: visible;
+}
+html[dir='rtl'] .home-post {
+  translate: -50% 0;
+}
+.home-path {
+  padding-block-end: clamp(20rem, 48svh, 32rem);
+}
+/* The view tips up, so all the lines stand in the sky. */
+.home-path .stop-scene > .scene {
+  inset: 0 0 auto;
+  height: 118%;
+}
+
+/* ── Narrower than a desk ───────────────────────────────── */
+@media (max-width: 1023px) {
+  .home-index h3 {
+    font-size: calc(var(--ds-u) * 2.4);
+  }
+  .home-index-action {
+    padding-inline-start: 0.75rem;
+  }
+}
+@media (max-width: 767px) {
+  .door-plane {
+    align-items: start;
+    padding-block: calc(var(--header-height) + 1.5rem) 5.5rem;
+  }
+  .door-grid {
+    --door-width: min(100%, 27rem);
+    --door-out: 0;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0.25rem;
+  }
+  .door-copy {
+    grid-area: 1 / 1;
+  }
+  .door-title {
+    margin-block: 0.75rem 1rem;
+    font-size: min(17.5cqi, 9svh);
+    :is(:lang(ar), :lang(fa)) & {
+      font-size: min(21cqi, 10.5svh);
+    }
+  }
+  .door-body {
+    margin-block-end: 1.25rem;
+    font-size: var(--type-body-size);
+    line-height: var(--type-body-line);
+  }
+  .door-visual {
+    grid-area: 2 / 1;
+    justify-self: center;
+  }
+  .door-follow {
+    grid-area: 2 / 1;
+    justify-self: center;
+  }
+  .door-strip {
+    grid-template-columns: 1fr auto;
+  }
+  .door-strip > :last-child {
+    display: none;
+  }
+  .home-title {
+    margin-block-start: 0.375rem;
+    font-size: min(var(--type-h1-size), 9.6vw);
+  }
+  .home-large {
+    font-size: min(var(--type-statement-size), 10.4vw);
+  }
+  .home-path {
+    padding-block-end: 38rem;
+  }
+  html:is([data-appearance='dark'], [data-world='nebula']) .stop-field::before {
+    background: var(--sc-sky-1);
+    mask-image: linear-gradient(rgb(0 0 0 / 0.62) 80%, transparent);
+  }
+  .home-question {
+    padding-block-start: calc(var(--header-height) + 1rem);
+  }
+  .home-question h2 {
+    margin-block-end: 1.25rem;
+    font-size: min(var(--type-statement-size), 9vw);
+  }
+  .home-line {
+    margin-block-start: 0.5rem;
+    font-size: var(--type-body-size);
+    line-height: var(--type-body-line);
+  }
+  .home-index {
+    margin-block-start: 1.125rem;
+  }
+  .home-index h3 {
+    font-size: clamp(1.25rem, 5.6vw, 2.125rem);
+  }
+  .home-index-line {
+    grid-template-columns: 1.5rem minmax(0, 1fr) auto;
+    padding-block: 0.625rem 0.75rem;
+  }
+  /* The arrow says it on a phone; the words stay for those who listen. */
+  .home-index-action {
+    font-size: 0;
+    gap: 0;
+  }
+  .home-index p {
+    grid-column: 2 / 4;
+    font-size: var(--type-caption-size);
+    line-height: var(--type-caption-line);
+  }
+}
+
+/* Without a script nobody looks down at the low door of a phone, so the view comes up to it. */
+@media (scripting: none) and (max-width: 767px) {
+  .home-door > .stop-scene > .scene {
+    translate: 0 26%;
+  }
+  .door-plane {
+    padding-block-start: calc(var(--header-height) + 4.5rem);
+  }
+}
+
+/* ── Pinned: the three stops as one walk ────────────────── */
+@media (min-height: 560px) and (max-height: 1500px) {
+  html:is([data-motion='full'], [data-motion='light']) .home-walk:not([data-unpinned]) {
+    .home-door {
+      z-index: 5;
+      background: none;
+    }
+    .door-plane {
+      height: 100svh;
+      min-height: 0;
+    }
+    .home-work {
+      z-index: 3;
+    }
+    .home-path {
+      z-index: 2;
+    }
+    .home-work,
+    .home-path {
+      padding: 0;
+    }
+    .stop-field::before {
+      inset-block: 0 14svh;
+    }
+    .stop-field {
+      display: flex;
+      flex-direction: column;
+      padding-block-start: calc(var(--header-height) + 2.5svh);
+    }
+    /* The room comes up over the last view instead of pushing it away. */
+    & + .home-room {
+      margin-block-start: -100svh;
+      z-index: 7;
+    }
+
+    /* One year at a time, on the line that runs to its post. */
+    .home-marks {
+      position: relative;
+      flex: 1;
+      width: auto;
+      margin: 0;
+      margin-inline-end: 0.875rem;
+    }
+    .home-mark {
+      position: absolute;
+      inset: 6svh 0;
+      padding: 0;
+    }
+    .home-mark-text {
+      padding-inline-end: 2.25rem;
+    }
+    .home-year {
+      font-size: max(5.5rem, calc(var(--ds-u) * 9));
+    }
+    .home-post {
+      inset-block: -4svh 0;
+    }
+  }
+}
+/* A low screen: the index keeps its four lines in one view, and the line above it is only read out. */
+@media (min-height: 560px) and (max-height: 760px) {
+  html:is([data-motion='full'], [data-motion='light']) .home-walk:not([data-unpinned]) {
+    .home-line {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: 0;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+    .home-index-line {
+      padding-block: 0.5rem 0.5625rem;
+    }
+    .home-all {
+      padding-block-start: 0.5rem;
+    }
+  }
+}
+/* On a phone the door reaches down to the edge of the screen: there is no floor to write on. */
+@media (max-width: 767px) and (min-height: 560px) and (max-height: 1500px) {
+  html:is([data-motion='full'], [data-motion='light']) .home-walk:not([data-unpinned]) .door-strip {
+    display: none;
+  }
+}
+@media (min-width: 1024px) and (min-height: 560px) and (max-height: 1500px) and (min-aspect-ratio: 11/10) {
+  html:is([data-motion='full'], [data-motion='light']) .home-walk:not([data-unpinned]) {
+    .stop-field {
+      padding-block-start: max(6.5rem, 13svh);
+    }
+    .home-marks {
+      margin-inline-end: 47%;
+    }
+    .home-mark {
+      inset-block: 7svh 4svh;
+    }
+    .home-year {
+      font-size: calc(var(--ds-u) * 14.5);
+    }
+    .home-post {
+      inset-block-start: -8svh;
+    }
+  }
+}
+
+/* ── Stop 4: the room ───────────────────────────────────── */
+.home-room {
+  /* The wall begins under the header. */
+  scroll-margin-block-start: calc(var(--header-height) * -1);
+  --shade: color-mix(in srgb, var(--sc-shadow) 40%, transparent);
+  position: relative;
+  isolation: isolate;
+  padding-block: clamp(6.5rem, 15svh, 10rem) clamp(6rem, 16svh, 10rem);
+  background: var(--sc-wall);
+  /* The lower edge of the wall, and the dark it lifts out of. */
+  box-shadow: 0 0 3rem var(--shade);
+}
+.home-room > :not(.home-room-wall) {
+  width: var(--ds-page);
+  margin-inline: auto;
+}
+.home-room-wall {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto;
+  width: 100%;
+  height: max(100svh, 56rem);
+  aspect-ratio: auto;
+  mask-image: linear-gradient(black 72%, transparent);
+}
+.home-room-wall:has(> .drawn) {
+  height: 100%;
+  mask-image: none;
+}
+.home-self {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  align-items: start;
+  column-gap: clamp(2.5rem, 7vw, 7rem);
+}
+.home-self .home-large {
+  margin-block-start: calc(var(--ds-u) * 1);
+}
+.home-about {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem 2.5rem;
+  margin-block-start: calc(var(--ds-u) * 2.6);
+  font: var(--type-body-weight) var(--type-body-size) / var(--type-body-line) var(--font-body);
+}
+.home-about p {
+  text-wrap: pretty;
+}
+.home-label {
+  margin-block-start: calc(var(--ds-u) * 3);
+  font: var(--type-kicker-weight) var(--type-kicker-size) / var(--type-kicker-line) var(--font-kicker);
+}
+.home-tongues {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 3.25rem;
+  margin-block-start: 0.75rem;
+  font: var(--type-body-sm-weight) var(--type-body-sm-size) / var(--type-body-sm-line) var(--font-body);
+  color: var(--sc-ink-soft);
+}
+.home-tongue {
+  display: block;
+  color: var(--sc-ink);
+  font: var(--type-h3-weight) var(--type-h3-size) / 1.3 var(--font-heading);
+}
+/* A photograph in a thin wooden frame. The window is up on the outer side, so its shadow
+   falls down and inward. */
+.home-photo {
+  --fall: -1;
+  position: relative;
+  margin-block-start: calc(var(--ds-u) * 2);
+  padding: clamp(0.875rem, 1.5vw, 1.375rem);
+  background: var(--paper);
+  --paper: color-mix(in srgb, var(--sc-wall-lit) 82%, var(--sc-panel-rim));
+  outline: clamp(6px, 0.6vw, 9px) solid color-mix(in srgb, var(--sc-structure) 82%, var(--sc-accent));
+  box-shadow:
+    calc(var(--fall) * 6px) 10px 10px 8px color-mix(in srgb, var(--sc-shadow) 26%, transparent),
+    calc(var(--fall) * 26px) 44px 60px 4px color-mix(in srgb, var(--sc-shadow) 34%, transparent),
+    inset 0 0 0 1px color-mix(in srgb, var(--sc-shadow) 22%, transparent),
+    inset calc(var(--fall) * -3px) 5px 8px color-mix(in srgb, var(--sc-shadow) 24%, transparent);
+}
+html[dir='rtl'] .home-photo {
+  --fall: 1;
+}
+.home-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Further along the same wall. */
+.home-chapter {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  column-gap: clamp(2rem, 4vw, 4rem);
+  margin-block-start: var(--section-gap) !important;
+}
+.home-heading {
+  max-width: 14em;
+  font: var(--type-h3-weight) var(--type-h3-size) / var(--type-h3-line) var(--font-heading);
+  letter-spacing: var(--type-h3-track);
+  text-wrap: balance;
+}
+.home-skills li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding-block: calc(var(--ds-u) * 1.2);
+  border-block-start: 1px solid var(--home-rule);
+}
+.home-skills li:first-child,
+.home-writing li:first-child {
+  padding-block-start: 0;
+  border: 0;
+}
+.home-skills h4 {
+  font: var(--type-h2-weight) var(--type-h2-size) / var(--type-h2-line) var(--font-heading);
+  letter-spacing: var(--type-h2-track);
+}
+.home-skills p {
+  margin-block-start: 0.5rem;
+  max-width: 40rem;
+  font: var(--type-body-weight) var(--type-body-size) / var(--type-body-line) var(--font-body);
+  color: var(--sc-ink-soft);
+}
+.home-tools dl {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem 2.5rem;
+}
+.home-tools dt {
+  margin-block-end: 0.75rem;
+  font: var(--type-kicker-weight) var(--type-kicker-size) / var(--type-kicker-line) var(--font-kicker);
+}
+.home-tools dd {
+  font: var(--type-body-weight) var(--type-body-size) / 1.75 var(--font-body);
+  color: var(--sc-ink-soft);
+}
+.home-tools dd span {
+  display: block;
+}
+html[dir='rtl'] .home-tools dd span {
+  text-align: right;
+}
+.home-voices li + li {
+  margin-block-start: calc(var(--ds-u) * 4);
+}
+.home-voices blockquote {
+  font: var(--type-h3-weight) calc(var(--ds-u) * 2.2) / 1.28 var(--font-heading);
+  letter-spacing: var(--type-h3-track);
+  text-wrap: pretty;
+}
+.home-voices figcaption {
+  margin-block-start: 1.25rem;
+  font: var(--type-body-sm-weight) var(--type-body-sm-size) / var(--type-body-sm-line) var(--font-body);
+  color: var(--sc-ink-soft);
+}
+.home-voice {
+  display: block;
+  color: var(--sc-ink);
+  font-weight: var(--font-medium);
+}
+.home-writing li {
+  border-block-start: 1px solid var(--home-rule);
+}
+.home-writing li a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  column-gap: 2rem;
+  padding-block: calc(var(--ds-u) * 1.05);
+}
+.home-writing li:first-child a {
+  padding-block-start: 0;
+}
+.home-writing h4 {
+  font: var(--type-h3-weight) var(--type-h3-size) / var(--type-h3-line) var(--font-heading);
+  letter-spacing: var(--type-h3-track);
+  text-wrap: balance;
+  transition: color var(--duration-normal);
+}
+.home-writing li a:is(:hover, :focus-visible) h4 {
+  color: var(--sc-accent);
+}
+.home-writing time {
+  font: var(--type-micro-weight) var(--type-micro-size) / var(--type-micro-line) var(--font-body);
+  color: var(--sc-ink-soft);
+}
+.home-onward {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 2.5rem;
+  padding-block-start: calc(var(--ds-u) * 1.8);
+  border-block-start: 1px solid var(--home-rule);
+  font: var(--font-medium) var(--type-body-sm-size) / var(--type-body-sm-line) var(--font-body);
+}
+
+/* ── Stop 5: the last question ──────────────────────────── */
+.home-closing {
+  scroll-margin-block-start: calc(var(--header-height) * -1);
+}
+.home-question {
+  width: var(--ds-page);
+  margin-inline: auto;
+  padding-block: clamp(6rem, 14svh, 9rem) 2.5rem;
+}
+.home-question h2 {
+  max-width: 15em;
+  margin-block-end: calc(var(--ds-u) * 2.4);
+}
+
+@media (max-width: 1023px) {
+  .home-self,
+  .home-chapter {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .home-self {
+    row-gap: 3rem;
+  }
+  .home-photo {
+    max-width: 32rem;
+    margin-inline: 8px;
+  }
+  .home-chapter {
+    row-gap: 1.75rem;
+  }
+  .home-heading {
+    max-width: none;
+    font-size: calc(var(--type-h3-size) * 1.15);
+  }
+}
+@media (max-width: 767px) {
+  .home-about {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .home-tools dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .home-skills h4 {
+    font-size: calc(var(--type-h2-size) * 0.86);
+  }
+  .home-voices blockquote {
+    font-size: 1.375rem;
+  }
+  .home-writing li a {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0.25rem;
+  }
+}

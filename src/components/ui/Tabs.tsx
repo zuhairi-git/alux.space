@@ -27,7 +27,7 @@ interface TabsProps {
  * is there for search engines and for find-in-page, and a panel keeps its
  * state while another is open. Arrow keys follow the reading direction.
  *
- * The tabs are words on a rule; the open one is semibold and highlighted.
+ * The tabs are words on a hairline; the open one has the accent.
  */
 export default function Tabs({
   tabs,
@@ -91,10 +91,9 @@ export default function Tabs({
               className={[
                 'ds-tab inline-flex items-center gap-2 shrink-0 min-h-12 cursor-pointer',
                 'text-[var(--foreground)]',
-                // The scrolling row would cut an outline drawn outside the tab.
-                'focus-visible:outline-2 focus-visible:-outline-offset-3 focus-visible:outline-[var(--focus-ring)]',
-                pill ? 'type-lead' : 'type-ui-label',
-                active ? 'font-semibold' : '',
+                // The scrolling row would cut a ring drawn outside the tab.
+                'focus-visible:-outline-offset-3!',
+                pill ? 'type-h3' : 'type-ui-label',
               ].join(' ')}
             >
               {tab.icon}
@@ -112,7 +111,7 @@ export default function Tabs({
           aria-labelledby={`${id}-tab-${tab.key}`}
           tabIndex={0}
           hidden={tab.key !== activeKey}
-          className={`${pill ? 'pt-6' : 'pt-4'} focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--focus-ring)]`}
+          className={`${pill ? 'pt-6' : 'pt-4'}`}
         >
           {tab.content}
         </div>

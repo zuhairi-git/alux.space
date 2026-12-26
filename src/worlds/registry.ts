@@ -3,11 +3,15 @@
  *
  * Adding a world:
  *   1. add its id to `WorldId` (types.ts) and a definition below;
- *   2. add src/design-system/worlds/<id>.css (tokens, components, loader,
- *      transition) and import it from src/design-system/worlds/index.css;
- *   3. add `worlds.<id>.*` copy to every src/locales/<code>/common.json;
- *   4. optionally add an ambient effect in src/worlds/effects/<id>.ts.
+ *   2. give it its colours in src/design-system/worlds/scenes.css, and its
+ *      typefaces and manner in src/design-system/worlds/<id>.css;
+ *   3. give it a door (src/scenery/doors.ts), drawings and pictures
+ *      (src/scenery/<id>);
+ *   4. add `worlds.<id>.*` copy to every src/locales/<code>/common.json.
  * Nothing in the application core changes.
+ *
+ * `chrome` is the colour of the browser around the page: the wall of the
+ * world, the same value as --sc-wall in scenes.css.
  */
 
 import type { AppearancePreference, ResolvedAppearance, WorldDefinition, WorldId } from './types';
@@ -28,100 +32,107 @@ const original: WorldDefinition = {
   id: 'original',
   nameKey: 'worlds.original.name',
   taglineKey: 'worlds.original.tagline',
-  descriptionKey: 'worlds.original.description',
   icon: 'gem',
   appearances: ['light', 'dark'],
   defaultAppearance: 'light',
   themeClass: { light: 'light', dark: 'dark' },
-  chrome: { light: '#FCFCFB', dark: '#101010' },
-  fonts: [],
-  atmosphere: false,
-  motion: { duration: 0.4, ease: [0.22, 1, 0.36, 1], intensity: 'standard', scrollReveal: false },
+  chrome: { light: '#eae7df', dark: '#14212a' },
+  fonts: [
+    { spec: '400 1em "Hedvig Letters Serif"', sample: 'Alux' },
+    { spec: '400 1em "Schibsted Grotesk"', sample: 'Alux' },
+    { spec: '400 1em "Markazi Text"', sample: 'علي', lang: 'ar' },
+    { spec: '400 1em "Vazirmatn"', sample: 'علي', lang: 'ar' },
+    { spec: '400 1em "Markazi Text"', sample: 'علی', lang: 'fa' },
+    { spec: '400 1em "Vazirmatn"', sample: 'علی', lang: 'fa' },
+  ],
+  motion: { duration: 0.4, ease: [0.22, 1, 0.36, 1] },
 };
 
-// Nebula is the pre-Worlds "Cosmic Aurora" (`.theme-colorful`) carried over;
-// its headings are set in Space Grotesk. It is a night-sky world, so it only exists in dark. Its
-// atmosphere (a faint starfield and slow nebula clouds) is pure CSS in
-// nebula.css: no effect module, no canvas, no script.
+// Nebula was the colourful theme before there were worlds (`.theme-colorful`).
+// It is a place above the clouds at night, so it only exists in dark.
 const nebula: WorldDefinition = {
   id: 'nebula',
   nameKey: 'worlds.nebula.name',
   taglineKey: 'worlds.nebula.tagline',
-  descriptionKey: 'worlds.nebula.description',
   icon: 'galaxy',
   appearances: ['dark'],
   defaultAppearance: 'dark',
   themeClass: { dark: 'colorful' },
-  chrome: { dark: '#080716' },
-  fonts: [{ spec: '600 1em "Space Grotesk"', sample: 'Alux' }],
-  atmosphere: true,
-  motion: { duration: 0.4, ease: [0.22, 1, 0.36, 1], intensity: 'standard', scrollReveal: true },
+  chrome: { dark: '#17122c' },
+  fonts: [
+    { spec: '300 1em "Space Grotesk"', sample: 'Alux' },
+    { spec: '400 1em "Schibsted Grotesk"', sample: 'Alux' },
+    { spec: '400 1em "Markazi Text"', sample: 'علي', lang: 'ar' },
+    { spec: '400 1em "Vazirmatn"', sample: 'علي', lang: 'ar' },
+    { spec: '400 1em "Markazi Text"', sample: 'علی', lang: 'fa' },
+    { spec: '400 1em "Vazirmatn"', sample: 'علی', lang: 'fa' },
+  ],
+  motion: { duration: 0.4, ease: [0.22, 1, 0.36, 1] },
 };
 
 const multiverse: WorldDefinition = {
   id: 'multiverse',
   nameKey: 'worlds.multiverse.name',
   taglineKey: 'worlds.multiverse.tagline',
-  descriptionKey: 'worlds.multiverse.description',
   icon: 'burst',
   inspiration: 'Spider-Verse',
   appearances: ['light', 'dark'],
   defaultAppearance: 'dark',
   themeClass: { light: 'light', dark: 'dark' },
-  chrome: { light: '#FFF6E0', dark: '#0B0A12' },
+  chrome: { light: '#e2ecec', dark: '#1c1630' },
   fonts: [
     { spec: '400 1em "Bangers"', sample: 'ALUX' },
     { spec: '400 1em "Rubik"', sample: 'Alux' },
-    { spec: '700 1em "Rubik"', sample: 'Alux' },
-    { spec: '700 1em "Space Mono"', sample: 'ALUX' },
+    { spec: '600 1em "Rubik"', sample: 'Alux' },
     { spec: '400 1em "Lalezar"', sample: 'علي', lang: 'ar' },
     { spec: '400 1em "Rubik"', sample: 'علي', lang: 'ar' },
+    { spec: '400 1em "Lalezar"', sample: 'علی', lang: 'fa' },
+    { spec: '400 1em "Rubik"', sample: 'علی', lang: 'fa' },
   ],
-  loadEffect: () => import('./effects/multiverse'),
-  atmosphere: true,
-  motion: { duration: 0.34, ease: [0.34, 1.56, 0.64, 1], intensity: 'expressive', scrollReveal: true },
+  motion: { duration: 0.34, ease: [0.34, 1.56, 0.64, 1] },
 };
 
 const hextech: WorldDefinition = {
   id: 'hextech',
   nameKey: 'worlds.hextech.name',
   taglineKey: 'worlds.hextech.tagline',
-  descriptionKey: 'worlds.hextech.description',
   icon: 'hexagon-nodes-bolt',
   inspiration: 'Arcane',
   appearances: ['light', 'dark'],
   defaultAppearance: 'dark',
   themeClass: { light: 'light', dark: 'dark' },
-  chrome: { light: '#F4EEDF', dark: '#070B14' },
+  chrome: { light: '#dde5da', dark: '#12271f' },
   fonts: [
-    { spec: '600 1em "Oxanium"', sample: 'ALUX' },
+    { spec: '400 1em "Oxanium"', sample: 'ALUX' },
     { spec: '400 1em "Titillium Web"', sample: 'Alux' },
     { spec: '600 1em "Titillium Web"', sample: 'Alux' },
-    { spec: '600 1em "Reem Kufi"', sample: 'علي', lang: 'ar' },
+    { spec: '400 1em "Reem Kufi"', sample: 'علي', lang: 'ar' },
+    { spec: '400 1em "Vazirmatn"', sample: 'علي', lang: 'ar' },
+    { spec: '400 1em "Reem Kufi"', sample: 'علی', lang: 'fa' },
+    { spec: '400 1em "Vazirmatn"', sample: 'علی', lang: 'fa' },
   ],
-  loadEffect: () => import('./effects/hextech'),
-  atmosphere: true,
-  motion: { duration: 0.6, ease: [0.7, 0, 0.2, 1], intensity: 'standard', scrollReveal: true },
+  motion: { duration: 0.6, ease: [0.7, 0, 0.2, 1] },
 };
 
 const trisolaris: WorldDefinition = {
   id: 'trisolaris',
   nameKey: 'worlds.trisolaris.name',
   taglineKey: 'worlds.trisolaris.tagline',
-  descriptionKey: 'worlds.trisolaris.description',
   icon: 'atom',
   inspiration: '3 Body Problem',
   appearances: ['light', 'dark'],
   defaultAppearance: 'dark',
   themeClass: { light: 'light', dark: 'dark' },
-  chrome: { light: '#F5F8FC', dark: '#050B18' },
+  chrome: { light: '#e4e5e1', dark: '#1a1c1e' },
   fonts: [
-    { spec: '600 1em "Space Grotesk"', sample: 'Alux' },
-    { spec: '400 1em "IBM Plex Mono"', sample: 'ALUX 0123' },
+    { spec: '500 1em "Space Grotesk"', sample: 'Alux' },
+    { spec: '400 1em "IBM Plex Sans"', sample: 'Alux' },
+    { spec: '400 1em "Markazi Text"', sample: 'علي', lang: 'ar' },
+    { spec: '400 1em "Vazirmatn"', sample: 'علي', lang: 'ar' },
+    { spec: '400 1em "Markazi Text"', sample: 'علی', lang: 'fa' },
+    { spec: '400 1em "Vazirmatn"', sample: 'علی', lang: 'fa' },
   ],
-  loadEffect: () => import('./effects/trisolaris'),
-  atmosphere: true,
-  motion: { duration: 0.6, ease: [0.2, 0.8, 0.2, 1], intensity: 'calm', scrollReveal: true },
+  motion: { duration: 0.6, ease: [0.2, 0.8, 0.2, 1] },
 };
 
 /** Display order in the World Explorer. */
@@ -165,7 +176,7 @@ export function bootstrapTable() {
   return Object.fromEntries(
     WORLDS.map((w) => [
       w.id,
-      { a: w.appearances, d: w.defaultAppearance, c: w.themeClass, m: w.chrome, x: w.atmosphere ? 1 : 0 },
+      { a: w.appearances, d: w.defaultAppearance, c: w.themeClass, m: w.chrome },
     ]),
   );
 }

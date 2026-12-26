@@ -8,11 +8,7 @@
     "designSystem": "Suunnittelujärjestelmä",
     "search": "Haku",
     "menu": "Valikko",
-    "main": "Päänavigaatio",
-    "liveApps": "Interaktiiviset Sovellukset",
-    "strategyCases": "Strategia & Järjestelmät",
-    "aiSeries": "AI-natiivi UX -sarja",
-    "games": "Pelit ja leikkisät sovellukset"
+    "main": "Päänavigaatio"
   },
   "close": "Sulje",
   "command": {
@@ -29,8 +25,8 @@
     "hintSelect": "Avaa",
     "world": {
       "travel": "Siirry maailmaan {{world}}",
-      "openExplorer": "Avaa maailmanselain",
-      "openExplorerSubtitle": "Esikatsele jokaista maailmaa ennen siirtymistä",
+      "openExplorer": "Valitse maailma",
+      "openExplorerSubtitle": "Viisi ovea, yksi sivusto",
       "appearanceTo": "Ulkoasu: {{mode}}"
     }
   },
@@ -148,16 +144,12 @@
   },
   "footer": {
     "copyright": "Kaikki oikeudet pidätetään.",
-    "quickLinks": "Ekosysteemi",
-    "portfolio": "Avainprojektit",
     "contact": "Yhteystiedot",
     "location": "Helsinki, Suomi",
-    "profession": "Tuoteomistaja & Muotoilujohtaja",
+    "profession": "Tuoteomistaja ja muotoilujohtaja",
     "aria": {
-      "siteFooter": "Sivuston alatunniste navigoinnilla, projekteilla ja sosiaalisen median linkeillä",
-      "socialPlatform": "Sosiaalisen median palvelu",
-      "quickLinks": "Pikanavigointilinkit",
-      "portfolioLinks": "Portfolion projektilinkit"
+      "siteFooter": "Sivuston alatunniste",
+      "quickLinks": "Sivuston linkit"
     }
   },
   "languageSwitcher": {
@@ -238,30 +230,23 @@
     "label": "Maailma",
     "original": {
       "name": "Alkuperäinen",
-      "tagline": "ALUX-identiteetti",
-      "description": "Selkeä, toimituksellinen ja täsmällinen: studion oma muotokieli, vaaleana tai tummana."
+      "tagline": "Venevaja meren rannalla"
     },
     "nebula": {
       "name": "Tähtisumu",
-      "tagline": "Taivaallinen tunnelma",
-      "description": "Kosminen revontuli: syvä yötaivas, violetti valo ja pehmeä, eteerinen hehku."
+      "tagline": "Laiva pilvien yllä"
     },
     "multiverse": {
       "name": "Multiversumi",
-      "tagline": "Mustetta, rasteria ja liikettä",
-      "description": "Sarjakuvan energiaa: musteella piirretyt ruudut, rasteripainatus, kohdistuksesta siirtyneet värit ja joka toisella ruudulla animoitu liike."
+      "tagline": "Musteella painettu kaupunki"
     },
     "hextech": {
       "name": "Hextech",
-      "tagline": "Käsityötä ja arkaanista insinööritaitoa",
-      "description": "Messinkiä, safiiria ja smaragdia: kaiverretut pinnat, art deco -geometria ja maaginen valo."
+      "tagline": "Paja kanavan varrella"
     },
     "trisolaris": {
       "name": "Trisolaris",
-      "tagline": "Fysiikkaa tunnetun rajalla",
-      "description": "Yksiväriset instrumentit, ratamekaniikka ja elävä kolmen kappaleen simulaatio, jota voit häiritä.",
-      "eraStable": "Vakaa aikakausi",
-      "eraChaotic": "Kaoottinen aikakausi"
+      "tagline": "Asema, joka kuuntelee taivasta"
     }
   },
   "appearance": {
@@ -276,28 +261,16 @@
     "unsupportedNote": "Ulkoasuvalintasi säilyy ja palaa käyttöön maailmoissa, jotka tukevat sitä."
   },
   "worldExplorer": {
-    "open": "Tutki maailmoja",
-    "title": "Maailmanselain",
-    "subtitle": "Yksi alusta, monta todellisuutta. Valitse maailma, jossa haluat kokea ALUXin.",
+    "open": "Valitse toinen maailma",
+    "title": "Valitse maailmasi",
+    "subtitle": "Jokaisen oven takana on sama sivusto, eri valossa.",
     "current": "Olet täällä",
-    "enter": "Siirry: {{world}}",
     "preparing": "Valmistellaan: {{world}}…",
     "entered": "Nyt maailmassa {{world}}",
-    "close": "Sulje maailmanselain",
+    "close": "Sulje ovien seinä",
     "worldsLabel": "Maailmat",
-    "previewLabel": "Esikatselu: {{world}}",
-    "previewHeadline": "Monimutkaisista järjestelmistä tuotteiksi, joihin ihmiset luottavat",
-    "previewCta": "Tutustu töihin",
-    "previewCard": "Tapaustutkimus",
-    "previewMeta": "Tuotestrategia · Design-järjestelmät",
-    "degraded": "Osa maailman {{world}} yksityiskohdista latautuu vielä ja näkyy pian.",
-    "hint": "Esikatsele nuolinäppäimillä, siirry Enterillä.",
-    "ambient": "Taustaliike",
-    "ambientDescription": "Pysäytä liikkuvat taustatehosteet",
+    "degraded": "Osa maailmasta {{world}} latautuu vielä ja tulee pian näkyviin.",
     "inspiredBy": "Inspiraationa {{title}}",
-    "chooseTitle": "Valitse maailma",
-    "chooseSubtitle": "Napauta maailmaa, niin koko sivuston ulkoasu vaihtuu.",
-    "change": "Vaihda",
     "undo": "Kumoa",
     "undoLabel": "Kumoa: takaisin maailmaan {{world}}"
   },
@@ -313,5 +286,10 @@
   "comingSoon": {
     "title": "Tulossa pian",
     "body": "Tämä sivu ei ole vielä valmis. Valmiit työt löydät portfoliosta."
+  },
+  "motion": {
+    "label": "Liike",
+    "turnOff": "Pysäytä liike",
+    "turnOn": "Ota liike käyttöön"
   }
 }

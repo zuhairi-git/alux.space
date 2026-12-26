@@ -1,0 +1,383 @@
+/* ============================================================
+   SCENES — the colours of the five worlds, in one table
+   ============================================================
+   Everything on the site is coloured from here: the wall you
+   stand in front of, the door in it, the landscape behind it and
+   the words on it. tokens.css turns these into the names the
+   components use (--background, --foreground, --primary …), and
+   the scenery (src/scenery, src/design-system/space) reads them
+   directly.
+
+   Each world has one source of light, so each block has one
+   --sc-glow and one accent. A world is changed by editing its
+   block, nothing else.
+
+     ink, ink-soft      words on the wall
+     accent, on-accent  the one colour, and words on it
+     sky-1 … sky-4      from the top down to the horizon
+     ground-1, -2       land: far, near
+     water-1, -2        water: at the horizon, at your feet
+     near-1 … near-3    things close to you, against the light
+     haze, far, far-lit the air, and what stands in it
+     wall, wall-lit,    the wall, where light falls on it, where it
+     wall-shade, -edge  does not, its cut edge, and along the floor
+     wall-foot
+     reveal, -shade     the thickness of the wall inside the door
+     glow               the light itself
+     structure, -lit    built things in the landscape
+     shadow             what falls behind them
+     panel-*            glass, signs and other small surfaces
+     night              the ground for a picture that is always dark
+
+   Contrast, checked for every block: ink and ink-soft at least
+   4.5:1 on wall, wall-lit and wall-shade; accent at least 4.5:1 on
+   wall and wall-lit; on-accent at least 6:1 on accent.
+   ============================================================ */
+
+/* Original, light. A boathouse in the Finnish archipelago, past midnight in June. The sun is low on the horizon, just outside the door. */
+:root,
+[data-world='original'] {
+  --sc-ink: #14242c;
+  --sc-ink-soft: #43565e;
+  --sc-accent: #a3301d;
+  --sc-on-accent: #fffaf0;
+  --sc-error: #8c1d2f;
+  --sc-success: #24603f;
+  --sc-sky-1: #a9c3d0;
+  --sc-sky-2: #c6d6da;
+  --sc-sky-3: #e6e3d6;
+  --sc-sky-4: #f7e6c8;
+  --sc-ground-1: #93a7a4;
+  --sc-ground-2: #6f8683;
+  --sc-water-1: #a7bbbf;
+  --sc-water-2: #7f979d;
+  --sc-near-1: #54686a;
+  --sc-near-2: #3d5053;
+  --sc-near-3: #26373c;
+  --sc-haze: #e9e7dc;
+  --sc-far: #8ba0a8;
+  --sc-far-lit: #c9ccc2;
+  --sc-wall: #eae7df;
+  --sc-wall-lit: #f6f3eb;
+  --sc-wall-shade: #d3d1c9;
+  --sc-wall-edge: #e4e1d9;
+  --sc-wall-foot: #bdbbb2;
+  --sc-reveal: #d8d4c9;
+  --sc-reveal-shade: #a9a79f;
+  --sc-glow: #fff1d2;
+  --sc-structure: #5d6a6c;
+  --sc-structure-lit: #c9c4b4;
+  --sc-shadow: #22323a;
+  --sc-panel-rim: #fffaf0;
+  --sc-night: #14212a;
+}
+
+/* Original, dark. The same boathouse in January. Green light in the sky, a lamp in the room. */
+[data-world='original'][data-appearance='dark'] {
+  --sc-ink: #ecf3f0;
+  --sc-ink-soft: #a9bcbc;
+  --sc-accent: #ff8b6e;
+  --sc-on-accent: #1b1210;
+  --sc-error: #ffb0a8;
+  --sc-success: #8fd6ac;
+  --sc-sky-1: #06121c;
+  --sc-sky-2: #0a2230;
+  --sc-sky-3: #12404a;
+  --sc-sky-4: #1e5f5c;
+  --sc-ground-1: #0f2e35;
+  --sc-ground-2: #0c252c;
+  --sc-water-1: #0b2a33;
+  --sc-water-2: #06151d;
+  --sc-near-1: #0c1f27;
+  --sc-near-2: #08171e;
+  --sc-near-3: #050f15;
+  --sc-haze: #17484c;
+  --sc-far: #0e2f38;
+  --sc-far-lit: #2b6f68;
+  --sc-wall: #14212a;
+  --sc-wall-lit: #22333c;
+  --sc-wall-shade: #0b141a;
+  --sc-wall-edge: #101b23;
+  --sc-wall-foot: #070f14;
+  --sc-reveal: #3a3a38;
+  --sc-reveal-shade: #0f1a20;
+  --sc-glow: #ffc27a;
+  --sc-structure: #0d181e;
+  --sc-structure-lit: #4a463c;
+  --sc-shadow: #02080c;
+  --sc-panel-rim: #5b6d70;
+  --sc-night: #050f15;
+}
+
+/* Nebula, dark. An observatory on a ridge above a sea of clouds. One young star lights them from below. Dark only. */
+[data-world='nebula'] {
+  --sc-ink: #f3effc;
+  --sc-ink-soft: #bbb0d6;
+  --sc-accent: #d3b4ff;
+  --sc-on-accent: #1a0f33;
+  --sc-error: #ffa9b4;
+  --sc-success: #a7e0c0;
+  --sc-sky-1: #07051a;
+  --sc-sky-2: #160f3a;
+  --sc-sky-3: #40235f;
+  --sc-sky-4: #8d4576;
+  --sc-ground-1: #4a2c66;
+  --sc-ground-2: #341f55;
+  --sc-water-1: #2a1c52;
+  --sc-water-2: #0e0a27;
+  --sc-near-1: #22163f;
+  --sc-near-2: #170f2f;
+  --sc-near-3: #0d0820;
+  --sc-haze: #6a3a72;
+  --sc-far: #36225a;
+  --sc-far-lit: #a4567f;
+  --sc-wall: #17122c;
+  --sc-wall-lit: #281f47;
+  --sc-wall-shade: #0b0819;
+  --sc-wall-edge: #120e24;
+  --sc-wall-foot: #070512;
+  --sc-reveal: #463a5c;
+  --sc-reveal-shade: #150f2a;
+  --sc-glow: #ffc4b0;
+  --sc-structure: #120c26;
+  --sc-structure-lit: #6b4a78;
+  --sc-shadow: #040210;
+  --sc-panel-rim: #77689a;
+  --sc-night: #070512;
+}
+
+/* Multiverse, light. The roofs of a printed city at noon. Flat colours, a little out of register. */
+[data-world='multiverse'][data-appearance='light'] {
+  --sc-ink: #1a1322;
+  --sc-ink-soft: #514759;
+  --sc-accent: #b80f4c;
+  --sc-on-accent: #fffaf0;
+  --sc-error: #8f1d1d;
+  --sc-success: #1d5f45;
+  --sc-sky-1: #7fc9d6;
+  --sc-sky-2: #a9dbdb;
+  --sc-sky-3: #ffe6b5;
+  --sc-sky-4: #ffc3a1;
+  --sc-ground-1: #e79a86;
+  --sc-ground-2: #b8788a;
+  --sc-water-1: #8fb4c0;
+  --sc-water-2: #5f8796;
+  --sc-near-1: #6d5c7e;
+  --sc-near-2: #4a3d5e;
+  --sc-near-3: #2c2140;
+  --sc-haze: #ffe3c2;
+  --sc-far: #8fb9c6;
+  --sc-far-lit: #ffd49b;
+  --sc-wall: #e2ecec;
+  --sc-wall-lit: #f3f8f6;
+  --sc-wall-shade: #c6d5d6;
+  --sc-wall-edge: #d9e4e5;
+  --sc-wall-foot: #aabcbe;
+  --sc-reveal: #f1c9b4;
+  --sc-reveal-shade: #b98d8d;
+  --sc-glow: #fff0c4;
+  --sc-structure: #4a3d5e;
+  --sc-structure-lit: #f3c4a4;
+  --sc-shadow: #2c2140;
+  --sc-panel-rim: #ffffff;
+  --sc-night: #1c1630;
+}
+
+/* Multiverse, dark. The same roofs after dark, with one great sign lit across the street. */
+[data-world='multiverse'][data-appearance='dark'] {
+  --sc-ink: #fff6e6;
+  --sc-ink-soft: #c9bfd9;
+  --sc-accent: #ff74aa;
+  --sc-on-accent: #1a0713;
+  --sc-error: #ffb39a;
+  --sc-success: #8fe0c0;
+  --sc-sky-1: #110b2c;
+  --sc-sky-2: #2c1658;
+  --sc-sky-3: #8a2a72;
+  --sc-sky-4: #f0705a;
+  --sc-ground-1: #5a2560;
+  --sc-ground-2: #3a1b4e;
+  --sc-water-1: #231a42;
+  --sc-water-2: #0c0918;
+  --sc-near-1: #2a1945;
+  --sc-near-2: #1b1132;
+  --sc-near-3: #0f0920;
+  --sc-haze: #a53a70;
+  --sc-far: #43215f;
+  --sc-far-lit: #d05a6c;
+  --sc-wall: #1c1630;
+  --sc-wall-lit: #30244c;
+  --sc-wall-shade: #0f0b1c;
+  --sc-wall-edge: #17112a;
+  --sc-wall-foot: #0a0714;
+  --sc-reveal: #5b3357;
+  --sc-reveal-shade: #1c1232;
+  --sc-glow: #ffc48a;
+  --sc-structure: #150d28;
+  --sc-structure-lit: #7d3f63;
+  --sc-shadow: #050210;
+  --sc-panel-rim: #8a78a8;
+  --sc-night: #0a0714;
+}
+
+/* Hextech, light. A workshop on a canal, in the morning. The lock gates are open and the brass is warm. */
+[data-world='hextech'][data-appearance='light'] {
+  --sc-ink: #13261f;
+  --sc-ink-soft: #43584d;
+  --sc-accent: #8c3f14;
+  --sc-on-accent: #fff8ec;
+  --sc-error: #8a1c2a;
+  --sc-success: #1f5e3b;
+  --sc-sky-1: #9cc4ba;
+  --sc-sky-2: #c5dccd;
+  --sc-sky-3: #ece7cb;
+  --sc-sky-4: #fbdcab;
+  --sc-ground-1: #8ba491;
+  --sc-ground-2: #66806f;
+  --sc-water-1: #93b3a8;
+  --sc-water-2: #64887d;
+  --sc-near-1: #4d675b;
+  --sc-near-2: #354e43;
+  --sc-near-3: #1f342c;
+  --sc-haze: #eee8cd;
+  --sc-far: #7fa196;
+  --sc-far-lit: #d6cfa9;
+  --sc-wall: #dde5da;
+  --sc-wall-lit: #eef3e9;
+  --sc-wall-shade: #c3cfc2;
+  --sc-wall-edge: #d5ded2;
+  --sc-wall-foot: #a9b8aa;
+  --sc-reveal: #d6cbb0;
+  --sc-reveal-shade: #a09a83;
+  --sc-glow: #ffe9b8;
+  --sc-structure: #4a5f54;
+  --sc-structure-lit: #cbb27e;
+  --sc-shadow: #1f342c;
+  --sc-panel-rim: #fffdf2;
+  --sc-night: #12271f;
+}
+
+/* Hextech, dark. The canal at night. One arc lamp hangs over the water. */
+[data-world='hextech'][data-appearance='dark'] {
+  --sc-ink: #eef2e6;
+  --sc-ink-soft: #afc0b2;
+  --sc-accent: #f3a76d;
+  --sc-on-accent: #1f1006;
+  --sc-error: #ffb1a6;
+  --sc-success: #97d9a8;
+  --sc-sky-1: #04110f;
+  --sc-sky-2: #0b2c2a;
+  --sc-sky-3: #1d5a53;
+  --sc-sky-4: #74a98d;
+  --sc-ground-1: #1b4a43;
+  --sc-ground-2: #123631;
+  --sc-water-1: #113b37;
+  --sc-water-2: #061917;
+  --sc-near-1: #0f2c27;
+  --sc-near-2: #0a1f1b;
+  --sc-near-3: #061411;
+  --sc-haze: #2d6a5f;
+  --sc-far: #174640;
+  --sc-far-lit: #5c957d;
+  --sc-wall: #12271f;
+  --sc-wall-lit: #1f3c31;
+  --sc-wall-shade: #081610;
+  --sc-wall-edge: #0e2019;
+  --sc-wall-foot: #05100b;
+  --sc-reveal: #4a4230;
+  --sc-reveal-shade: #0f1f18;
+  --sc-glow: #ffd9a0;
+  --sc-structure: #0b1c16;
+  --sc-structure-lit: #6e5a36;
+  --sc-shadow: #020a07;
+  --sc-panel-rim: #5f7a68;
+  --sc-night: #05100b;
+}
+
+/* Trisolaris, light. A listening station on a wooded ridge, under an even grey sky. One dish, one sun behind the haze. */
+[data-world='trisolaris'][data-appearance='light'] {
+  --sc-ink: #1b1e1f;
+  --sc-ink-soft: #4d5454;
+  --sc-accent: #2c661b;
+  --sc-on-accent: #fbfdf6;
+  --sc-error: #8f1f1f;
+  --sc-success: #2c5f4a;
+  --sc-sky-1: #b2bdc0;
+  --sc-sky-2: #ced5d2;
+  --sc-sky-3: #e9ebdb;
+  --sc-sky-4: #f8f1cf;
+  --sc-ground-1: #93a08d;
+  --sc-ground-2: #6f7d6c;
+  --sc-water-1: #a3adab;
+  --sc-water-2: #77827f;
+  --sc-near-1: #5a6659;
+  --sc-near-2: #414c42;
+  --sc-near-3: #2a322c;
+  --sc-haze: #e6e8dc;
+  --sc-far: #93a09f;
+  --sc-far-lit: #cfd2bf;
+  --sc-wall: #e4e5e1;
+  --sc-wall-lit: #f3f4f0;
+  --sc-wall-shade: #cbcdc8;
+  --sc-wall-edge: #dcddd9;
+  --sc-wall-foot: #b2b5af;
+  --sc-reveal: #c9ccbd;
+  --sc-reveal-shade: #9a9e92;
+  --sc-glow: #fbf6d2;
+  --sc-structure: #59615c;
+  --sc-structure-lit: #c4c8b4;
+  --sc-shadow: #262c28;
+  --sc-panel-rim: #ffffff;
+  --sc-night: #1a1c1e;
+}
+
+/* Trisolaris, dark. The ridge at night. The receiver has picked something up, and its lamp is green. */
+[data-world='trisolaris'][data-appearance='dark'] {
+  --sc-ink: #eef0ea;
+  --sc-ink-soft: #b2b7b0;
+  --sc-accent: #aee67c;
+  --sc-on-accent: #0f1a08;
+  --sc-error: #ffb3a3;
+  --sc-success: #8fd9b8;
+  --sc-sky-1: #08090c;
+  --sc-sky-2: #171a20;
+  --sc-sky-3: #363d42;
+  --sc-sky-4: #7b8674;
+  --sc-ground-1: #2f3636;
+  --sc-ground-2: #22282a;
+  --sc-water-1: #23282a;
+  --sc-water-2: #0c0e10;
+  --sc-near-1: #1c2122;
+  --sc-near-2: #131718;
+  --sc-near-3: #0b0d0f;
+  --sc-haze: #4a5250;
+  --sc-far: #2a3032;
+  --sc-far-lit: #667062;
+  --sc-wall: #1a1c1e;
+  --sc-wall-lit: #2b2e30;
+  --sc-wall-shade: #0e0f11;
+  --sc-wall-edge: #151719;
+  --sc-wall-foot: #090a0b;
+  --sc-reveal: #3f443f;
+  --sc-reveal-shade: #15181a;
+  --sc-glow: #dff5b8;
+  --sc-structure: #101314;
+  --sc-structure-lit: #59614f;
+  --sc-shadow: #030404;
+  --sc-panel-rim: #6b726c;
+  --sc-night: #090a0b;
+}
+
+/* The same for every world: names the scenery uses for a colour above. */
+:root,
+[data-world] {
+  --sc-ground-3: var(--sc-water-1);
+  --sc-ground-4: var(--sc-water-2);
+
+  --sc-panel:        color-mix(in srgb, var(--sc-wall) 86%, var(--sc-sky-2));
+  --sc-panel-2:      color-mix(in srgb, var(--sc-wall-shade) 78%, var(--sc-sky-2));
+  --sc-panel-edge:   var(--sc-wall-edge);
+  --sc-panel-ink:    var(--sc-ink);
+  --sc-panel-muted:  var(--sc-ink-soft);
+  --sc-panel-accent: var(--sc-accent);
+}

@@ -1,158 +1,33 @@
 /* ============================================================
-   NEBULA — the cosmic experience
+   NEBULA: an observatory above a sea of clouds
    ============================================================
-   Nebula is the pre-Worlds "Cosmic Aurora" theme, promoted to a
-   world and otherwise left exactly as it was: its tokens are the
-   `.theme-colorful` block in tokens.css, its component styling
-   the `.theme-colorful …` rules in globals.css, both applied
-   because <html> keeps the `theme-colorful` class in Nebula.
-   Do not restyle Nebula here. This file adds only what Nebula
-   never had: a heading face of its own, a loading identity, skeleton/progress styling in its
-   own palette, its portal, and a quiet night-sky atmosphere.
-   Motion: the existing cosmic motion and effects.
+   Thin air. Letters are drawn light and set wide open, corners are
+   soft, and nothing hurries. Dark only. Colours: scenes.css.
    ============================================================ */
 
 [data-world='nebula'] {
-  --font-display: 'Space Grotesk', var(--font-text);
-  --font-heading: var(--font-display);
-  --skeleton-base: color-mix(in srgb, var(--primary) 9%, transparent);
-  --skeleton-sheen: linear-gradient(90deg, transparent, color-mix(in srgb, var(--primary) 20%, transparent), color-mix(in srgb, var(--gradient-mid) 16%, transparent), transparent);
-  --skeleton-speed: 2s;
-  --route-progress-fill: linear-gradient(90deg, var(--primary), var(--gradient-mid), var(--gradient-end));
-  --route-progress-glow: 0 0 14px color-mix(in srgb, var(--gradient-mid) 70%, transparent);
-  --veil-bg: color-mix(in srgb, var(--background) 82%, transparent);
-}
+  --font-display: 'Space Grotesk', 'Schibsted Grotesk', system-ui, sans-serif;
 
-/* ── Atmosphere: a quiet night sky ───────────────────────────
-   Pure CSS, painted once into the fixed atmosphere layer (which
-   is `contain: strict`): no canvas, no script, no per-frame paint.
-   ::before  a sparse starfield — five tiled layers of 1–1.5px
-             stars at co-prime tile sizes, so the repeat never
-             reads; thinned behind the content column.
-   ::after   three nebula clouds in the world's violet, rose and
-             sapphire at 6–14% strength, drifting over 60s with a
-             transform/opacity animation the compositor runs on its
-             own. Paused with reduced motion or ambient motion off. */
-:root[data-world='nebula'] .world-atmosphere::before {
-  background-image:
-    radial-gradient(1px 1px at 23px 41px, rgba(255, 255, 255, 0.7), transparent 70%),
-    radial-gradient(1px 1px at 151px 97px, rgba(255, 255, 255, 0.5), transparent 70%),
-    radial-gradient(1.5px 1.5px at 89px 173px, rgba(196, 181, 253, 0.75), transparent 70%),
-    radial-gradient(1px 1px at 211px 229px, rgba(255, 255, 255, 0.45), transparent 70%),
-    radial-gradient(1.5px 1.5px at 263px 37px, rgba(147, 197, 253, 0.6), transparent 70%);
-  background-size: 293px 271px, 229px 313px, 347px 331px, 409px 373px, 331px 257px;
-  opacity: 0.6;
-  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 45%, rgba(0, 0, 0, 0.35) 0%, #000 100%);
-  mask-image: radial-gradient(ellipse 70% 60% at 50% 45%, rgba(0, 0, 0, 0.35) 0%, #000 100%);
-}
-:root[data-world='nebula'] .world-atmosphere::after {
-  inset: -12%;
-  background:
-    radial-gradient(ellipse 42% 34% at 16% 20%, color-mix(in srgb, var(--primary) 14%, transparent), transparent 70%),
-    radial-gradient(ellipse 38% 30% at 86% 34%, color-mix(in srgb, var(--gradient-mid) 8%, transparent), transparent 70%),
-    radial-gradient(ellipse 48% 38% at 66% 90%, color-mix(in srgb, var(--gradient-end) 11%, transparent), transparent 72%),
-    radial-gradient(ellipse 30% 24% at 28% 78%, color-mix(in srgb, var(--primary) 6%, transparent), transparent 70%);
-  will-change: transform, opacity;
-  animation: nb-drift 60s ease-in-out infinite alternate;
-}
-@keyframes nb-drift {
-  from { transform: translate3d(-1.5%, -1%, 0) scale(1); opacity: 0.75; }
-  to { transform: translate3d(1.5%, 1.2%, 0) scale(1.05); opacity: 1; }
-}
-@media (prefers-reduced-motion: reduce) {
-  :root[data-world='nebula'] .world-atmosphere::after {
-    animation: none;
-  }
-}
-html[data-reduce-motion][data-world='nebula'] .world-atmosphere::after {
-  animation: none;
-}
+  --type-title-size:     clamp(3.25rem, 8.4 * var(--ds-u), 9rem);
+  --type-title-track:    -0.055em;
+  --type-title-weight:   300;
+  --type-statement-track:  -0.045em;
+  --type-statement-weight: 300;
+  --type-display-size:   clamp(2.75rem, 6.6 * var(--ds-u), 7rem);
+  --type-display-track:  -0.052em;
+  --type-display-weight: 300;
+  --type-h1-size:        clamp(2.375rem, 4.8 * var(--ds-u), 5rem);
+  --type-h1-track:       -0.048em;
+  --type-h1-weight:      300;
+  --type-h2-size:        clamp(1.8125rem, 3 * var(--ds-u), 3rem);
+  --type-h2-track:       -0.04em;
+  --type-h2-weight:      300;
+  --type-h3-size:        clamp(1.375rem, 1.85 * var(--ds-u), 1.8125rem);
+  --type-h3-track:       -0.028em;
+  --type-h4-track:       -0.02em;
+  --type-metric-weight:  300;
 
-/* ── Loader: a celestial formation — orbiting light around the
-      mark, a twinkling field of stars ────────────────────────── */
-[data-loader='nebula'] .wl-star {
-  fill: var(--foreground);
-  animation: wl-nebula-twinkle 2.4s ease-in-out infinite;
-  animation-delay: calc(var(--i) * -0.37s);
-}
-[data-loader='nebula'] .wl-ring {
-  fill: none;
-  stroke: var(--primary);
-  stroke-opacity: 0.28;
-  stroke-width: 1;
-}
-[data-loader='nebula'] .wl-glyph {
-  fill: var(--primary);
-  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--primary) 80%, transparent));
-}
-[data-loader='nebula'] .wl-orbiter {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: currentColor;
-  box-shadow: 0 0 10px 2px currentColor;
-  offset-path: path('M 14.32 80.34 A 50 19 -24 1 1 105.68 39.66 A 50 19 -24 1 1 14.32 80.34');
-  offset-rotate: 0deg;
-  animation: wl-orbit 2.6s linear infinite;
-}
-[data-loader='nebula'] .wl-orbiter--a { color: var(--primary); }
-[data-loader='nebula'] .wl-orbiter--b {
-  color: var(--gradient-mid);
-  width: 5px;
-  height: 5px;
-  offset-path: path('M 24.38 37.74 A 42 15 32 1 1 95.62 82.26 A 42 15 32 1 1 24.38 37.74');
-  animation-duration: 3.3s;
-  animation-direction: reverse;
-}
-[data-loader='nebula'] .wl-orbiter--c {
-  color: var(--gradient-end);
-  width: 4px;
-  height: 4px;
-  animation-delay: -1.3s;
-}
-@keyframes wl-orbit {
-  from { offset-distance: 0%; }
-  to { offset-distance: 100%; }
-}
-@keyframes wl-nebula-twinkle {
-  0%, 100% { opacity: 0.15; }
-  50% { opacity: 0.9; }
-}
+  --btn-radius: 10px;
 
-/* ── Portal: a celestial gateway opening from the point of travel ─ */
-html[data-vt='world'][data-vt-to='nebula']::view-transition-new(root) {
-  animation: vt-nebula-portal 920ms cubic-bezier(0.65, 0, 0.25, 1) both;
-}
-html[data-vt='world'][data-vt-from='nebula']::view-transition-old(root) {
-  animation: vt-nebula-dissolve 920ms ease-in both;
-}
-@keyframes vt-nebula-portal {
-  from { clip-path: circle(0px at var(--vt-x) var(--vt-y)); filter: brightness(1.7) saturate(1.4); }
-  65% { filter: brightness(1.12) saturate(1.1); }
-  to { clip-path: circle(var(--vt-r) at var(--vt-x) var(--vt-y)); filter: none; }
-}
-@keyframes vt-nebula-dissolve {
-  to { opacity: 0.45; transform: scale(1.04); filter: blur(5px) brightness(1.25); }
-}
-
-/* ── Inline glyph loader (buttons): a slow celestial pulse ─── */
-:root[data-world='nebula'] .alux-brand-loader {
-  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--primary) 70%, transparent));
-}
-
-/* ── Explorer preview motif: starfield and aurora ──────────── */
-:is(:root[data-world='nebula'] .world-motif:not(.world-scope *), .world-scope[data-world='nebula'] > .world-motif) {
-  background-image:
-    radial-gradient(1px 1px at 12% 22%, var(--foreground), transparent 60%),
-    radial-gradient(1px 1px at 34% 68%, var(--foreground), transparent 60%),
-    radial-gradient(1.5px 1.5px at 58% 14%, var(--foreground), transparent 60%),
-    radial-gradient(1px 1px at 82% 44%, var(--foreground), transparent 60%),
-    radial-gradient(1px 1px at 72% 86%, var(--foreground), transparent 60%),
-    radial-gradient(1.5px 1.5px at 22% 88%, var(--foreground), transparent 60%),
-    radial-gradient(ellipse 60% 45% at 80% 20%, color-mix(in srgb, var(--primary) 38%, transparent), transparent 70%),
-    radial-gradient(ellipse 50% 40% at 20% 85%, color-mix(in srgb, var(--gradient-mid) 26%, transparent), transparent 70%);
-  animation: motif-nebula-drift 14s ease-in-out infinite alternate;
-}
-@keyframes motif-nebula-drift {
-  to { background-position: 2% -2%, -1% 1%, 1% 2%, -2% 0, 0 -1%, 1% 1%, -6% 4%, 5% -3%; }
+  --world-duration: 520ms;
 }

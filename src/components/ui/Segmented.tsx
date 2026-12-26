@@ -25,7 +25,7 @@ interface SegmentedProps<T extends string> {
  * Segmented — one choice from a short set, all of it visible.
  *
  * A radio group with one tab stop: arrow keys move and select, Tab leaves.
- * The options are plain words; the selected one is semibold and highlighted.
+ * The options are plain words; the chosen one has the accent and a line under it.
  */
 export default function Segmented<T extends string>({
   label,
@@ -80,11 +80,9 @@ export default function Segmented<T extends string>({
             disabled={disabled}
             onClick={() => onChange(option.value)}
             onKeyDown={(event) => onKeyDown(event, index)}
-            className={`inline-flex min-h-11 min-w-11 cursor-pointer items-center gap-1.5 rounded-md text-start ${
+            className={`inline-flex min-h-11 min-w-11 cursor-pointer items-center gap-1.5 text-start ${
               size === 'lg' ? 'type-lead' : 'type-ui-label'
-            } text-[var(--foreground)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)] disabled:cursor-not-allowed disabled:opacity-50 ${
-              selected ? 'font-semibold' : ''
-            }`}
+            } text-[var(--foreground)] disabled:cursor-not-allowed disabled:opacity-50`}
           >
             {option.icon && <Icon name={option.icon} size="xs" />}
             <span className="mark-sweep">{option.label}</span>

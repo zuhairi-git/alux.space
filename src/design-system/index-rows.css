@@ -1,12 +1,15 @@
 /* ============================================================
-   INDEX ROWS — the ruled rows of Home and of the portfolio page
+   INDEX ROWS: the list of works, and any other list of large names
    ============================================================
+   A name in display type, a few quiet facts, a hairline. The open
+   row takes the accent in its name; its pictures stand below it.
+
    .index          a full-width block; its rows follow its width
    .index-grid     the five columns every row sits on
    .index-row      the summary of a work: name, picture, kind, facts, sign
    .index-pics     what an open row shows: pictures, or
    .index-lines    the key lines of a study, set large
-   Markup: src/components/portfolio/work-index, src/components/home.
+   Markup: src/components/portfolio/work-index, src/components/prompt.
    ============================================================ */
 
 .index {
@@ -31,8 +34,8 @@
 
 .index-row {
   inline-size: 100%;
-  min-block-size: 78px;
-  padding: 10px var(--page-gutter) 12px;
+  min-block-size: 92px;
+  padding: 18px var(--page-gutter) 20px;
   list-style: none;
   cursor: pointer;
 }
@@ -41,10 +44,6 @@
 }
 .index-row:focus-visible {
   outline-offset: -5px !important;
-}
-/* Yellow lies on yellow in an open row, so the ring there is always ink. */
-[open] > .index-row:focus-visible {
-  outline-color: var(--mark-ink) !important;
 }
 
 .index-kind {
@@ -82,17 +81,16 @@
   block-size: 26px;
   fill: none;
   stroke: currentColor;
-  stroke-width: 2.5;
+  stroke-width: 1.25;
 }
 [open] > .index-row .index-sign__plus {
   opacity: 0;
 }
 
-/* The strip of picture in a closed row: the full height of the row. */
+/* The strip of picture in a closed row, like a view through a gap. */
 .index-slit {
   position: relative;
   align-self: stretch;
-  margin-block: -10px -12px;
   overflow: hidden;
 }
 [open] > .index-row > .index-slit {
@@ -109,9 +107,8 @@
 .index-pics {
   --shot: min(41cqi, 46rem);
   display: flex;
-  gap: 1px;
-  border-block: 1px solid var(--foreground);
-  background: var(--foreground);
+  gap: clamp(8px, 1cqi, 16px);
+  padding-inline: var(--page-gutter);
 }
 .index-pics--cover {
   --shot: min(36cqi, 40rem);
@@ -131,18 +128,19 @@
   flex: 1.35 1 0;
   min-inline-size: 0;
   margin: 0;
-  padding: clamp(24px, 2.8cqi, 40px) var(--page-gutter);
-  background: var(--background);
-  font-size: clamp(32px, 4.1cqi, 64px);
-  line-height: 1.08;
+  padding-block: clamp(8px, 1cqi, 16px) clamp(24px, 2.8cqi, 40px);
+  padding-inline-end: clamp(16px, 2cqi, 32px);
+  font-family: var(--font-heading);
+  font-size: clamp(30px, 3.5cqi, 54px);
+  line-height: var(--type-statement-line);
   letter-spacing: var(--type-statement-track);
+  font-weight: var(--type-statement-weight);
   text-wrap: balance;
 }
 
 .index-lines {
   margin: 0;
-  padding: clamp(20px, 2.4cqi, 34px) var(--page-gutter) 8px;
-  border-block-start: 1px solid var(--foreground);
+  padding: clamp(8px, 1cqi, 16px) var(--page-gutter) 8px;
   list-style: none;
 }
 .index-line {
@@ -153,9 +151,11 @@
   padding-block-end: 10px;
 }
 .index-line__title {
-  font-size: clamp(38px, 5.6cqi, 88px);
-  line-height: 1.04;
-  letter-spacing: var(--type-statement-track);
+  font-family: var(--font-heading);
+  font-size: clamp(34px, 4.6cqi, 74px);
+  line-height: var(--type-h1-line);
+  letter-spacing: var(--type-h1-track);
+  font-weight: var(--type-h1-weight);
   text-wrap: balance;
   overflow-wrap: anywhere;
 }
@@ -185,11 +185,13 @@
   gap: 12px;
   flex: 0 1 340px;
   min-inline-size: min(260px, 100%);
-  border-block-end: var(--outline-width) solid var(--foreground);
+  background:
+    linear-gradient(var(--primary), var(--primary)) var(--line-x) 100% / 0 2px no-repeat,
+    linear-gradient(var(--border-control), var(--border-control)) 0 100% / 100% 1px no-repeat;
+  transition: background-size 420ms var(--ease-out);
 }
 .index-find:focus-within {
-  outline: 3px solid var(--focus-ring);
-  outline-offset: 6px;
+  background-size: 100% 2px, 100% 1px;
 }
 .index-find > input {
   flex: 1;
@@ -224,7 +226,7 @@
     grid-template-columns: minmax(0, 1fr) clamp(84px, 14cqi, 120px) 26px;
     grid-auto-flow: dense;
     column-gap: 16px;
-    row-gap: 4px;
+    row-gap: 10px;
   }
   .index-row > .index-facts {
     display: none;
@@ -304,67 +306,4 @@
   .index-row > :is(.index-name, .index-kind) {
     grid-column: 1 / 3;
   }
-}
-
-/* ── The rest of Home ─────────────────────────────────────── */
-
-.home-statement {
-  padding-block: clamp(20px, 2.6vw, 40px) clamp(32px, 3.6vw, 56px);
-  font-size: clamp(38px, 6.4vw, 116px);
-  letter-spacing: -0.045em;
-  text-wrap: balance;
-}
-/* Arabic letters are read at a lower size: there it keeps the scale's own. */
-:is(:lang(ar), :lang(fa)) .home-statement {
-  font-size: var(--type-statement-size);
-}
-
-/* A role: what, where, when. */
-.index-role {
-  align-items: baseline;
-  row-gap: 8px;
-}
-.index-role > :is(:first-child, :last-child) {
-  grid-column: span 2;
-}
-@container index (max-width: 900px) {
-  .index-role > * {
-    grid-column: 1 / -1 !important;
-  }
-  .index-role__place > span {
-    display: inline;
-  }
-  .index-role__place > span + span::before {
-    content: ' · ';
-  }
-}
-
-/* The portrait, cropped to the face. It is as tall as the text beside it. */
-.home-portrait {
-  position: relative;
-  align-self: stretch;
-  inline-size: 100%;
-  aspect-ratio: 12 / 11;
-  overflow: hidden;
-  /* A photograph is not mirrored, so neither is its crop. */
-  direction: ltr;
-}
-.home-portrait > img {
-  position: absolute;
-  inset-block-start: -17.5%;
-  inset-inline-start: -14%;
-  inline-size: 122%;
-  max-inline-size: none;
-  block-size: 133%;
-  object-fit: cover;
-}
-
-.home-quote {
-  max-inline-size: 34em;
-  font-size: clamp(24px, 2.6vw, 38px);
-  line-height: 1.3;
-  letter-spacing: -0.02em;
-}
-:is(:lang(ar), :lang(fa)) .home-quote:not([lang='en'] *) {
-  line-height: 1.6;
 }

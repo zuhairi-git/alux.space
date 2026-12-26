@@ -13,8 +13,8 @@ import { LiveRegion } from './ui/LiveRegion';
  * The languages, each by its own name ("Suomi", "العربية"), because that is
  * what a speaker scanning for their language looks for.
  *
- *   LanguageSwitcher  the header's word, which opens a menu.
- *   LanguageList      all of them in a line, the current one highlighted.
+ *   LanguageSwitcher  the word in the header, which opens a menu.
+ *   LanguageList      all of them in a line, the current one in the accent.
  */
 export default function LanguageSwitcher() {
   const { locale, setLocale } = useLanguage();
@@ -93,16 +93,16 @@ export default function LanguageSwitcher() {
           aria-haspopup="menu"
           aria-expanded={open}
           aria-label={`${t('languageSwitcher.title')}: ${getLocaleConfig(locale).label}`}
-          className="inline-flex min-h-11 cursor-pointer items-center"
+          className="site-link"
         >
-          <span className="mark-sweep">{getLocaleConfig(locale).label}</span>
+          {getLocaleConfig(locale).label}
         </button>
 
         {open && (
           <div
             role="menu"
             aria-label={t('languageSwitcher.title')}
-            className="surface-menu absolute end-0 top-full z-50 w-52"
+            className="surface-menu absolute end-0 top-full z-50 w-48 py-2"
           >
             {i18n.locales.map((code, index) => {
               const config = getLocaleConfig(code);
@@ -122,7 +122,7 @@ export default function LanguageSwitcher() {
                   onPointerEnter={() => prefetch(code)}
                   onFocus={() => prefetch(code)}
                   onKeyDown={(event) => onMenuKeyDown(event, index)}
-                  className="mark-fill flex min-h-11 w-full cursor-pointer items-center px-4 text-start type-ui-body rule-t first:border-t-0 focus-visible:-outline-offset-3! focus-visible:outline-current!"
+                  className="mark-fill flex min-h-11 w-full cursor-pointer items-center px-5 text-start focus-visible:-outline-offset-3!"
                 >
                   <span className="mark-sweep">{config.label}</span>
                 </button>
@@ -171,7 +171,7 @@ export function LanguageList({ className = '', onChoose }: { className?: string;
                 event.preventDefault();
                 setLocale(code);
               }}
-              className={`inline-flex min-h-11 items-center ${current ? 'font-semibold' : ''}`}
+              className="inline-flex min-h-11 items-center"
             >
               <span className="mark-sweep">{config.label}</span>
             </Link>

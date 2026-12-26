@@ -30,7 +30,7 @@ export default function Divider({
         aria-orientation="horizontal"
         className={`flex items-center gap-4 ${className}`}
       >
-        <span className="type-ui-label font-semibold text-[var(--foreground)]">{label}</span>
+        <span className="type-ui-label text-[var(--foreground)]">{label}</span>
         <div className="flex-1 h-px bg-[var(--border-strong)]" />
       </div>
     );

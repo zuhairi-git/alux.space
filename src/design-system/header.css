@@ -1,0 +1,348 @@
+/* ============================================================
+   HEADER: words on the scene
+   ============================================================
+   The header has no ground of its own. While you stand at the top
+   of a page its words are simply part of the picture. When the
+   page moves, the air above thickens behind it (.site-air), in the
+   colour of the wall or of the sky you are under, so whatever
+   passes there fades out before it reaches the words.
+
+   .site-header        Navigation.tsx
+   .site-air           the soft fade behind it
+   .site-header-space  keeps its place on pages without a scene
+   .site-menu          the menu of narrow screens: a whole wall
+   .when-*             icons that show what a switch will do; the
+                       attributes on <html> are there before the
+                       first paint, so they are right at once
+   ============================================================ */
+
+/* A page that opens with a scene lies under the header. */
+body:has(.walk, [data-under-header]) .site-header-space {
+  display: none;
+}
+.site-header-space {
+  block-size: var(--header-height);
+}
+.site-top {
+  position: absolute;
+  inset-block-start: 0;
+  inline-size: 1px;
+  block-size: 1.25rem;
+}
+
+.site-air {
+  position: fixed;
+  z-index: 38;
+  inset: 0 0 auto;
+  block-size: calc(var(--header-height) + 2.5rem);
+  pointer-events: none;
+}
+.site-air::before,
+.site-air::after {
+  --air: var(--sc-wall);
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 420ms linear;
+  background: var(--air);
+  mask-image: linear-gradient(
+    black 42%,
+    color-mix(in srgb, black 86%, transparent) 56%,
+    color-mix(in srgb, black 50%, transparent) 72%,
+    color-mix(in srgb, black 16%, transparent) 88%,
+    transparent
+  );
+}
+.site-air::after {
+  --air: color-mix(in srgb, var(--sc-sky-1) 80%, var(--sc-wall));
+}
+/* From the wall into the open and back, one stays until the other is there:
+   between two half-thick airs you would read the page through both. */
+.site-air[data-moved]::before,
+.site-air[data-moved]::after {
+  transition-delay: 380ms;
+}
+/* Out of doors: the page has a walk, and you are not in front of a wall. */
+:root:not(:has(.walk)) .site-air[data-moved]::before,
+:root[data-at-wall] .site-air[data-moved]::before,
+:root:has(.walk):not([data-at-wall]) .site-air[data-moved]::after {
+  opacity: 1;
+  transition-delay: 0s;
+}
+
+/* ── The line of words ───────────────────────────────────── */
+.site-header {
+  position: fixed;
+  z-index: 40;
+  inset: 0 0 auto;
+  color: var(--foreground);
+}
+.site-header__bar {
+  display: flex;
+  align-items: center;
+  block-size: var(--header-height);
+  padding-inline: var(--page-gutter);
+  outline: none;
+}
+.site-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-block-size: 2.75rem;
+  font-family: var(--font-display);
+  font-size: 1.625rem;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+/* A door left ajar; it opens when you point at the name. */
+.site-brand__door {
+  inline-size: 0.95rem;
+  block-size: 1.3rem;
+  overflow: visible;
+  color: var(--primary);
+}
+[dir='rtl'] .site-brand__door {
+  scale: -1 1;
+}
+.site-brand__leaf {
+  transform: scaleX(0.52);
+  transition: transform 620ms var(--ease-out);
+}
+.site-brand:hover .site-brand__leaf {
+  transform: scaleX(0.16);
+}
+
+.site-links {
+  display: none;
+  align-items: center;
+  margin-inline-start: clamp(1.5rem, 3.4vw, 3.25rem);
+}
+.site-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+  padding-inline: clamp(0.55rem, 0.95vw, 0.95rem);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+}
+/* A thin line under the page you are on, and under the one you point at. */
+.site-link::after {
+  content: '';
+  position: absolute;
+  inset-inline: clamp(0.55rem, 0.95vw, 0.95rem);
+  inset-block-end: 0.55rem;
+  block-size: 1.5px;
+  background: var(--primary);
+  transform: scaleX(0);
+  transform-origin: var(--line-x) 50%;
+  transition: transform 420ms var(--ease-out);
+}
+.site-link:is([aria-current], [aria-expanded='true'])::after {
+  transform: none;
+}
+@media (hover: hover) {
+  .site-link:hover::after {
+    transform: none;
+  }
+  .site-tool:hover {
+    color: var(--primary);
+  }
+}
+/* The name of the world you are in, where there is room for it. */
+.site-link__value {
+  margin-inline-start: 0.45em;
+  color: var(--primary);
+}
+@media (min-width: 1024px) and (max-width: 1199.98px) {
+  .site-header .site-link__value {
+    display: none;
+  }
+}
+.site-tools {
+  display: flex;
+  align-items: center;
+  margin-inline: auto calc(-1 * clamp(0.55rem, 0.95vw, 0.75rem));
+}
+.site-tool {
+  position: relative;
+  display: inline-grid;
+  grid-auto-flow: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  min-inline-size: 2.5rem;
+  min-block-size: 2.75rem;
+  cursor: pointer;
+  transition: color 180ms linear;
+}
+.site-tool svg {
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.site-header :focus-visible {
+  outline-offset: -2px;
+}
+.site-header .site-brand:focus-visible {
+  outline-offset: 3px;
+}
+:root[data-appearance='dark'] .when-light,
+:root:not([data-appearance='dark']) .when-dark,
+:root:not([data-motion='full'], [data-motion='light']) .when-moving,
+:root:is([data-motion='full'], [data-motion='light']) .when-still {
+  display: none;
+}
+
+/* Two lines that cross when the menu is open. */
+.site-menu-toggle {
+  display: grid;
+  place-content: center;
+  gap: 0.45rem;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  margin-inline-start: 0.25rem;
+  cursor: pointer;
+}
+.site-menu-toggle span {
+  inline-size: 1.5rem;
+  block-size: 1.5px;
+  background: currentColor;
+  transition: transform 420ms var(--ease-out);
+}
+.site-menu-toggle[aria-expanded='true'] span:first-child {
+  transform: translateY(0.27rem) rotate(45deg);
+}
+.site-menu-toggle[aria-expanded='true'] span:last-child {
+  transform: translateY(-0.27rem) rotate(-45deg);
+}
+
+@media (min-width: 1024px) {
+  .site-links {
+    display: flex;
+  }
+  .site-menu-toggle {
+    display: none;
+  }
+}
+@media (max-width: 1023.98px) {
+  /* The menu has them, each with its name. */
+  .site-tools > [data-wide] {
+    display: none;
+  }
+}
+
+/* ── The menu of narrow screens: names on a whole wall ───── */
+.site-menu {
+  position: fixed;
+  z-index: 39;
+  inset: 0;
+  background: radial-gradient(120% 60% at 78% 6%, var(--sc-wall-lit), var(--sc-wall) 52%, var(--sc-wall-shade));
+  color: var(--foreground);
+}
+[dir='rtl'] .site-menu {
+  background: radial-gradient(120% 60% at 22% 6%, var(--sc-wall-lit), var(--sc-wall) 52%, var(--sc-wall-shade));
+}
+.site-menu__scroll {
+  position: absolute;
+  inset: var(--header-height) 0 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: 0.5rem var(--page-gutter) max(1.5rem, env(safe-area-inset-bottom));
+}
+.site-menu__links a {
+  display: flex;
+  align-items: center;
+  min-block-size: clamp(3.25rem, 7.8svh, 4.75rem);
+  border-block-end: 1px solid var(--border-subtle);
+  font-family: var(--font-display);
+  font-size: clamp(1.875rem, min(9.4vw, 4.9svh), 3rem);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+}
+.site-menu__links a[aria-current] {
+  color: var(--primary);
+}
+.site-menu__foot {
+  display: grid;
+  gap: 0.75rem;
+}
+.site-menu__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 1.5rem;
+}
+.site-menu .site-tool {
+  justify-content: start;
+  min-inline-size: 0;
+  font-weight: 500;
+}
+@media (orientation: landscape) and (max-height: 560px) {
+  .site-menu__links ul {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 2.5rem;
+  }
+}
+:root:is([data-motion='full'], [data-motion='light']) .site-menu {
+  animation: site-wall-in 240ms ease-out;
+}
+:root:is([data-motion='full'], [data-motion='light']) .site-menu__links li {
+  animation: site-word-in 620ms var(--ease-out) calc(var(--index) * 36ms) backwards;
+}
+@keyframes site-wall-in {
+  from { opacity: 0; }
+}
+@keyframes site-word-in {
+  from { opacity: 0; transform: translateY(1.5rem); }
+}
+
+/* Arabic and Persian: the script is never spaced or squeezed. */
+:is(:lang(ar), :lang(fa)) :is(.site-brand, .site-menu__links a) {
+  letter-spacing: 0;
+}
+:is(:lang(ar), :lang(fa)) .site-menu__links a {
+  font-size: clamp(2.125rem, min(10.4vw, 5.4svh), 3.25rem);
+}
+
+/* Without a script there is no menu to open and nothing to switch, so the
+   links are simply there. */
+:root:not([data-motion]) {
+  .site-header {
+    position: absolute;
+  }
+  .site-header__bar {
+    block-size: auto;
+    min-block-size: var(--header-height);
+    flex-wrap: wrap;
+  }
+  .site-links {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .site-tools {
+    display: none;
+  }
+  @media (max-width: 1023.98px) {
+    .site-links {
+      margin-inline-start: -0.55rem;
+    }
+    .site-header-space {
+      block-size: calc(var(--header-height) + 5.75rem);
+    }
+  }
+}

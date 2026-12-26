@@ -8,7 +8,7 @@ interface InputProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, '
   error?: string;
   leftIcon?: React.ReactNode;
   rightIcon?: React.ReactNode;
-  /** `box` for forms; `line` is a single rule under the text, for a search beside a list. */
+  /** Every field is a line on the wall. `line` leaves out the small inset that lines words up in a form. */
   variant?: 'box' | 'line';
 }
 
@@ -27,7 +27,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
         {label && (
           <label
             htmlFor={inputId}
-            className="type-ui-label font-semibold text-[var(--foreground)]"
+            className="type-ui-label text-[var(--foreground)]"
           >
             {label}
           </label>
@@ -35,7 +35,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
 
         <div className="relative">
           {leftIcon && (
-            <span className="absolute start-3 top-1/2 -translate-y-1/2 text-[var(--muted-foreground)] pointer-events-none">
+            <span className="absolute start-0 top-1/2 -translate-y-1/2 text-[var(--muted-foreground)] pointer-events-none">
               {leftIcon}
             </span>
           )}
@@ -50,15 +50,10 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
               'ds-input',
               // Never under 16px on small screens: iOS zooms the page when a focused field is smaller.
               'w-full h-12 type-body md:type-ui-body text-[var(--foreground)]',
-              variant === 'line'
-                ? 'px-0 bg-transparent border-b-[length:var(--outline-width)]'
-                : 'px-3.5 bg-[var(--background)] border-[length:var(--outline-width)] rounded-md',
-              'placeholder:text-[var(--muted-foreground)]',
-              'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)]',
-              error ? 'border-[var(--color-error)]' : 'border-[var(--border-strong)]',
+              variant === 'line' ? 'px-0' : 'px-0.5',
               disabled && 'opacity-50 cursor-not-allowed',
-              leftIcon ? 'ps-10' : '',
-              rightIcon ? 'pe-10' : '',
+              leftIcon ? 'ps-8' : '',
+              rightIcon ? 'pe-8' : '',
             ]
               .filter(Boolean)
               .join(' ')}
@@ -66,14 +61,14 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
           />
 
           {rightIcon && (
-            <span className="absolute end-3 top-1/2 -translate-y-1/2 text-[var(--muted-foreground)] pointer-events-none">
+            <span className="absolute end-0 top-1/2 -translate-y-1/2 text-[var(--muted-foreground)] pointer-events-none">
               {rightIcon}
             </span>
           )}
         </div>
 
         {error && (
-          <p id={errorId} className="type-ui-meta font-semibold text-[var(--color-error)]" role="alert">
+          <p id={errorId} className="type-ui-meta text-[var(--color-error)]" role="alert">
             {error}
           </p>
         )}

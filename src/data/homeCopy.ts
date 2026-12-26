@@ -6,23 +6,38 @@ import da from '../locales/da/home';
 
 /**
  * The words of Home and of the index of works, per language. Read on the
- * server only. `==phrase==` is highlighted (see src/utils/marked.tsx).
+ * server only. `==phrase==` takes the accent colour (see src/utils/marked.tsx).
  */
 export interface HomeLocaleCopy {
-  /** The opening sentence: the name, then what Ali does. */
   name: string;
+  /** What Ali does, after the name. Only the specimen page (/design/typography) shows it. */
   statement: string;
+
+  /** In front of the door. */
+  door: {
+    /** Where Ali lives. It follows the name. */
+    place: string;
+    /** Two lines, divided by a line break. The promise is marked. */
+    headline: string;
+    body: string;
+    action: string;
+    /** Small, under the door. */
+    follow: string;
+    scroll: string;
+  };
+  /** The index on the sky: one short line for each work, by its slug. */
+  work: { eyebrow: string; title: string; line: string; entries: Record<HomeWork, string> };
+  path: { title: string };
+  /** What the path marker calls the stops of the page, and itself. */
+  stops: { label: string; door: string; work: string; path: string; room: string; shore: string };
 
   works: WorksCopy;
 
-  /** The sentence that opens the career section. */
+  /** The large sentence in the room. */
   complexity: string;
   careerHeading: string;
   /** Newest first: the first entry is the current role. */
   career: { role: string; company: string; period: string; points: string[] }[];
-
-  /** The sentence beside the portrait. Home shows it in all eight languages. */
-  journey: string;
   about: string[];
 
   capabilitiesHeading: string;
@@ -41,11 +56,13 @@ export interface HomeLocaleCopy {
   /** The closing question, answered by the LinkedIn link. */
   contactTitle: string;
   contactLinkedin: string;
-  contactBody: string;
-  contactDesignSystem: string;
 }
 
-/** The index of works, on Home and on the portfolio page. */
+/** The works that Home shows, in this order. */
+export const HOME_WORKS = ['market-intelligence', 'healthcare-prioritization', 'delegate', 'jobseeking'] as const;
+export type HomeWork = (typeof HOME_WORKS)[number];
+
+/** The index of works on the portfolio page. Home borrows two of its links. */
 export interface WorksCopy {
   /** The filters. */
   groups: { all: string; flagship: string; strategy: string; games: string };
@@ -66,12 +83,34 @@ export const HOME_COPY: Record<Locale, HomeLocaleCopy> = {
   en: {
     name: 'Ali Al-Zuhairi',
     statement: 'is a ==product owner and design leader== in Helsinki, turning complex enterprise & AI systems into ==products people trust.==',
+    door: {
+      place: 'Helsinki',
+      headline: 'Products\npeople\n==trust.==',
+      body: 'Product owner and design leader. I turn complex enterprise and AI systems into calm, legible products.',
+      action: 'See the work',
+      follow: 'Follow the light.',
+      scroll: 'Scroll to walk',
+    },
+    work: {
+      eyebrow: 'Selected work',
+      title: 'Built for real complexity.',
+      line: 'Where a wrong answer costs money, health, trust or a job.',
+      entries: {
+        'market-intelligence': 'Research where every claim has its source.',
+        'healthcare-prioritization': 'Rules, tech debt and revenue on one scale.',
+        delegate: 'AI agents you can slow down, stop and check.',
+        jobseeking: 'Local job search that says why a job fits.',
+      },
+    },
+    path: { title: 'From Damascus to Helsinki.' },
+    stops: { label: 'The path through this page', door: 'The door', work: 'The work', path: 'The way here', room: 'The room', shore: 'The far shore' },
+
     works: {
       groups: { all: 'All', flagship: 'Products', strategy: 'Strategy and AI', games: 'Games' },
       find: 'Find',
       findHint: 'a name or a subject',
-      viewAll: 'View All {{count}} Case Studies',
-      readCase: 'Read Case Study',
+      viewAll: 'All {{count}} case studies',
+      readCase: 'Read case study',
       inBrowser: 'In the browser',
       platforms: { web: 'Web', desktop: 'Desktop', mobile: 'Mobile' },
       prototypes: { web: 'Desktop Portal', ios: 'iOS 26 App', android: 'Android 16 App' },
@@ -81,7 +120,7 @@ export const HOME_COPY: Record<Locale, HomeLocaleCopy> = {
       },
     },
     complexity: 'Great enterprise software rarely fails for lack of features; it fails when ==complexity outgrows human comprehension.==',
-    careerHeading: 'Career Trajectory',
+    careerHeading: 'Career',
     career: [
       {
         role: 'Product Owner & Senior Designer',
@@ -106,12 +145,11 @@ export const HOME_COPY: Record<Locale, HomeLocaleCopy> = {
         points: ['Established mobile UX patterns, usability testing loops, and foundational component libraries.'],
       },
     ],
-    journey: '==From Damascus to Helsinki,== my career is anchored where product strategy, systems architecture, and tactile craft meet.',
     about: [
       'My work focuses on turning dense workflows, compliance constraints, and probabilistic AI capabilities into calm, legible systems.',
       'Because I operate fluently across product management, design systems, and frontend architecture, I bridge executive roadmaps directly into testable, production-grade software.',
     ],
-    capabilitiesHeading: 'Core Capabilities',
+    capabilitiesHeading: 'Core capabilities',
     capabilities: [
       { title: 'Product Strategy & Ownership', desc: 'Outcome roadmaps, RICE/compliance trade-offs & stakeholder alignment.' },
       { title: 'AI-Native UX Architecture', desc: 'Grounded citations, agentic autonomy tiers, copilot ergonomics & evals.' },
@@ -121,13 +159,13 @@ export const HOME_COPY: Record<Locale, HomeLocaleCopy> = {
         desc: 'Next.js, React, TypeScript & Tailwind prototypes indistinguishable from production.',
       },
     ],
-    stackHeading: 'Ecosystem & Tooling',
+    stackHeading: 'Tools',
     stackGroups: [
       { label: 'Product & Discovery', items: ['Jira', 'Confluence', 'Linear', 'Maze', 'Dovetail', 'Amplitude'] },
       { label: 'Design & Systems', items: ['Figma', 'Tokens Studio', 'FigJam', 'Storybook', 'WCAG 2.2 / axe'] },
       { label: 'Engineering & AI', items: ['Next.js 15', 'React 19', 'TypeScript', 'Tailwind v4', 'Claude / OpenAI / Gemini'] },
     ],
-    spokenHeading: 'Working Languages',
+    spokenHeading: 'Working languages',
     spokenLanguages: [
       { code: 'en', name: 'English', level: 'Executive & Daily' },
       { code: 'fi', name: 'Suomi', level: 'Basic' },
@@ -135,18 +173,38 @@ export const HOME_COPY: Record<Locale, HomeLocaleCopy> = {
     ],
     editorialTitle: 'Articles and podcast episodes on human judgment in the AI era.',
     allArticlesCta: 'Browse all articles',
-    playAudioCta: 'Play Episode Now',
-    pauseAudioCta: 'Pause Playback',
-    openAudioStudioCta: 'Open Audio Studio',
+    playAudioCta: 'Play the episode',
+    pauseAudioCta: 'Pause',
+    openAudioStudioCta: 'Open the audio studio',
     contactTitle: 'Building an ambitious AI product or scaling a design system?',
     contactLinkedin: 'Connect on LinkedIn',
-    contactBody: 'I bridge product ownership, design systems architecture, and multi-platform engineering—shipping calm, measurable digital experiences across iOS, Android, and the web.',
-    contactDesignSystem: 'Inspect Alux Design System',
   },
 
   fi: {
     name: 'Ali Al-Zuhairi',
     statement: 'on Helsingissä toimiva ==tuoteomistaja ja muotoilujohtaja==, joka muuttaa monimutkaiset yritys- ja tekoäly\u00ADjärjestelmät ==tuotteiksi, joihin luotetaan.==',
+    door: {
+      place: 'Helsinki',
+      headline: 'Tuotteita,\njoihin\n==luotetaan.==',
+      body: 'Tuoteomistaja ja muotoilujohtaja. Teen monimutkaisista yritys- ja tekoälyjärjestelmistä rauhallisia, selkeitä tuotteita.',
+      action: 'Katso työt',
+      follow: 'Seuraa valoa.',
+      scroll: 'Vieritä ja kävele',
+    },
+    work: {
+      eyebrow: 'Valittuja töitä',
+      title: 'Tehty aitoon monimutkaisuuteen.',
+      line: 'Kun väärä vastaus maksaa rahaa, terveyttä tai työpaikan.',
+      entries: {
+        'market-intelligence': 'Analyysi, jossa joka väitteellä on lähde.',
+        'healthcare-prioritization': 'Säädökset, tekninen velka ja tuotot vaa’alla.',
+        delegate: 'Agentteja, joita voi hidastaa ja pysäyttää.',
+        jobseeking: 'Työnhakua, joka kertoo, miksi työ sopii.',
+      },
+    },
+    path: { title: 'Damaskoksesta Helsinkiin.' },
+    stops: { label: 'Reitti tämän sivun läpi', door: 'Ovi', work: 'Työt', path: 'Matka tänne', room: 'Huone', shore: 'Vastaranta' },
+
     works: {
       groups: { all: 'Kaikki', flagship: 'Tuotteet', strategy: 'Strategia ja tekoäly', games: 'Pelit' },
       find: 'Etsi',
@@ -187,7 +245,6 @@ export const HOME_COPY: Record<Locale, HomeLocaleCopy> = {
         points: ['Mobiilikäyttöliittymämallien, käytettävyystestauksen ja komponenttikirjastojen perusta.'],
       },
     ],
-    journey: '==Urani Damaskoksesta Helsinkiin== rakentuu tuotestrategian, järjestelmä\u00ADarkkitehtuurin ja viimeistellyn käyttökokemuksen risteyskohtaan.',
     about: [
       'Työni ydin on muuttaa tiukat vaatimukset ja tekoälyn mahdollisuudet rauhallisiksi ja ymmärrettäviksi tuotteiksi.',
       'Koska toimin sujuvasti tuotehallinnan, suunnittelujärjestelmien ja frontend-kehityksen välillä, vien strategiset tiekartat suoraan testattaviksi tuotteiksi.',
@@ -218,13 +275,33 @@ export const HOME_COPY: Record<Locale, HomeLocaleCopy> = {
     openAudioStudioCta: 'Avaa äänistudio',
     contactTitle: 'Rakennatko kunnian\u00ADhimoista tekoälytuotetta tai skaalautuvaa suunnittelu\u00ADjärjestelmää?',
     contactLinkedin: 'Verkostoidu LinkedInissä',
-    contactBody: 'Yhdistän tuoteomistajuuden, suunnittelujärjestelmien arkkitehtuurin ja monialustakehityksen rakentaen selkeitä ja mitattavia digitaalisia tuotteita iOS-, Android- ja web-ympäristöihin.',
-    contactDesignSystem: 'Tutustu Alux Design Systemiin',
   },
 
   ar: {
     name: 'علي الزهيري',
     statement: '==مالك منتج وقائد تصميم== في هلسنكي، يحوّل أنظمة المؤسسات والذكاء الاصطناعي المعقدة إلى ==منتجات يثق بها الناس.==',
+    door: {
+      place: 'هلسنكي',
+      headline: 'منتجات\nتستحق\n==الثقة.==',
+      body: 'مالك منتج وقائد تصميم. أحوّل أنظمة المؤسسات والذكاء الاصطناعي المعقدة إلى منتجات هادئة وواضحة.',
+      action: 'شاهد الأعمال',
+      follow: 'اتبع الضوء.',
+      scroll: 'مرّر لتمشي',
+    },
+    work: {
+      eyebrow: 'أعمال مختارة',
+      title: 'صُمّمت لتعقيد حقيقي.',
+      line: 'حيث تكلّف الإجابة الخاطئة مالاً أو صحةً أو ثقةً أو وظيفة.',
+      entries: {
+        'market-intelligence': 'أبحاث مالية يرتبط فيها كل استنتاج بمصدره.',
+        'healthcare-prioritization': 'الامتثال والدين التقني والإيرادات، في ميزان واحد.',
+        delegate: 'وكلاء أذكياء يمكنك إبطاؤهم وإيقافهم ومراجعتهم.',
+        jobseeking: 'بحث محلي عن عمل يشرح لماذا تناسبك الوظيفة.',
+      },
+    },
+    path: { title: 'من دمشق إلى هلسنكي.' },
+    stops: { label: 'المسار عبر هذه الصفحة', door: 'الباب', work: 'الأعمال', path: 'الطريق إلى هنا', room: 'الغرفة', shore: 'الضفة الأخرى' },
+
     works: {
       groups: { all: 'الكل', flagship: 'المنتجات', strategy: 'الاستراتيجية والذكاء الاصطناعي', games: 'الألعاب' },
       find: 'ابحث',
@@ -265,7 +342,6 @@ export const HOME_COPY: Record<Locale, HomeLocaleCopy> = {
         points: ['تأسيس أنماط تجربة الجوال وحلقات اختبار قابلية الاستخدام ومكتبات المكونات.'],
       },
     ],
-    journey: '==من دمشق إلى هلسنكي،== تركزت مسيرتي المهنية عند التقاء استراتيجية المنتج وهندسة الأنظمة وجودة التجربة الرقمية.',
     about: [
       'يرتكز عملي على تحويل التدفقات الكثيفة وقدرات الذكاء الاصطناعي إلى منتجات هادئة وواضحة.',
       'وبفضل عملي المتكامل عبر إدارة المنتج وأنظمة التصميم وهندسة الواجهات، أحوّل خرائط الطريق التنفيذية مباشرة إلى نماذج ومنتجات عالية الموثوقية.',
@@ -299,13 +375,33 @@ export const HOME_COPY: Record<Locale, HomeLocaleCopy> = {
     openAudioStudioCta: 'افتح الاستوديو الصوتي',
     contactTitle: 'هل تبني منتج ذكاء اصطناعي طموحاً أو تطوّر نظام تصميم مؤسسي؟',
     contactLinkedin: 'تواصل عبر LinkedIn',
-    contactBody: 'أجمع بين ملكية المنتج، هندسة أنظمة التصميم، والبرمجة التفاعلية متعددة المنصات لبناء تجارب رقمية هادئة وقابلة للقياس عبر iOS وAndroid والويب.',
-    contactDesignSystem: 'استكشف نظام تصميم Alux',
   },
 
   fa: {
     name: 'علی الزهیری',
     statement: '==مالک محصول و رهبر طراحی== در هلسینکی است و سیستم‌های پیچیدهٔ سازمانی و هوش مصنوعی را به ==محصولاتی که مردم به آن‌ها اعتماد می‌کنند== تبدیل می‌کند.',
+    door: {
+      place: 'هلسینکی',
+      headline: 'محصولاتی\nشایستهٔ\n==اعتماد.==',
+      body: 'مالک محصول و رهبر طراحی. سیستم‌های پیچیدهٔ سازمانی و هوش مصنوعی را به محصولاتی آرام و روشن تبدیل می‌کنم.',
+      action: 'دیدن کارها',
+      follow: 'نور را دنبال کن.',
+      scroll: 'اسکرول کن تا راه بیفتی',
+    },
+    work: {
+      eyebrow: 'کارهای برگزیده',
+      title: 'ساخته‌شده برای پیچیدگی واقعی.',
+      line: 'جایی که پاسخ اشتباه به بهای پول، سلامت یا شغل تمام می‌شود.',
+      entries: {
+        'market-intelligence': 'پژوهشی که هر ادعای آن منبع دارد.',
+        'healthcare-prioritization': 'انطباق، بدهی فنی و درآمد، کنار هم.',
+        delegate: 'عامل‌هایی که می‌توانی متوقف و بازبینی کنی.',
+        jobseeking: 'جست‌وجوی کاری که می‌گوید چرا یک شغل مناسب است.',
+      },
+    },
+    path: { title: 'از دمشق تا هلسینکی.' },
+    stops: { label: 'مسیر این صفحه', door: 'در', work: 'کارها', path: 'راه تا اینجا', room: 'اتاق', shore: 'ساحل روبه‌رو' },
+
     works: {
       groups: { all: 'همه', flagship: 'محصولات', strategy: 'راهبرد و هوش مصنوعی', games: 'بازی‌ها' },
       find: 'جست‌وجو',
@@ -346,7 +442,6 @@ export const HOME_COPY: Record<Locale, HomeLocaleCopy> = {
         points: ['پایه‌گذاری الگوهای تجربهٔ موبایل، چرخه‌های آزمون قابلیت استفاده و کتابخانه‌های مؤلفه.'],
       },
     ],
-    journey: '==از دمشق تا هلسینکی،== مسیر حرفه‌ای من در نقطهٔ تلاقی راهبرد محصول، معماری سیستم‌ها و کار دقیق دست‌ساز قرار دارد.',
     about: [
       'کار من تبدیل جریان‌های سنگین و قابلیت‌های هوش مصنوعی به محصولاتی آرام و روشن است.',
       'از آنجا که مدیریت محصول، سیستم‌های طراحی و مهندسی رابط کاربری را یکجا انجام می‌دهم، نقشه‌های راه اجرایی را مستقیماً به نمونه‌ها و محصولات بسیار قابل‌اتکا تبدیل می‌کنم.',
@@ -377,8 +472,6 @@ export const HOME_COPY: Record<Locale, HomeLocaleCopy> = {
     openAudioStudioCta: 'باز کردن استودیوی صوتی',
     contactTitle: 'در حال ساخت یک محصول جاه‌طلبانهٔ هوش مصنوعی یا توسعهٔ یک سیستم طراحی سازمانی هستید؟',
     contactLinkedin: 'ارتباط از طریق LinkedIn',
-    contactBody: 'من مالکیت محصول، معماری سیستم‌های طراحی و مهندسی چندپلتفرمی را به هم پیوند می‌دهم و تجربه‌های دیجیتال آرام و قابل‌اندازه‌گیری را بر روی iOS، Android و وب تحویل می‌دهم.',
-    contactDesignSystem: 'کاوش سیستم طراحی Alux',
   },
 
   sv,

@@ -8,8 +8,8 @@
  *   - migrates the pre-Worlds `theme` key once (colorful → Nebula,
  *     light/dark → Original + that appearance);
  *   - resolves `system` against prefers-color-scheme and the world's support;
- *   - applies the ambient-motion pause (`data-ambient="paused"`);
- *   - writes `data-world`, `data-appearance`, `data-atmosphere`, the legacy
+ *   - applies the pause of all motion (`data-ambient="paused"`);
+ *   - writes `data-world`, `data-appearance`, the legacy
  *     `theme-*` class, `color-scheme` and <meta name="theme-color">;
  *   - leaves the result on `window.__ALUX_WORLD` for the runtime store.
  *
@@ -26,7 +26,7 @@ if(!T[w]){var l=null;try{l=s.getItem(K.legacyTheme)}catch(e){}if(l==='colorful')
 if(!T[w])w=${JSON.stringify(DEFAULT_WORLD)};if(a!=='light'&&a!=='dark'&&a!=='system')a=${JSON.stringify(DEFAULT_APPEARANCE)};
 var sys=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light',want=a==='system'?sys:a,e=T[w],r=e.a.indexOf(want)>-1?want:e.d;
 D.classList.remove('theme-light','theme-dark','theme-colorful');D.classList.add('theme-'+e.c[r]);
-D.setAttribute('data-world',w);D.setAttribute('data-appearance',r);if(e.x)D.setAttribute('data-atmosphere','on');else D.removeAttribute('data-atmosphere');D.style.colorScheme=r;
+D.setAttribute('data-world',w);D.setAttribute('data-appearance',r);D.style.colorScheme=r;
 var m=document.querySelector('meta[name="theme-color"]');if(!m){m=document.createElement('meta');m.setAttribute('name','theme-color');document.head.appendChild(m)}m.setAttribute('content',e.m[r]);
 var am=null;try{am=s.getItem(K.ambient)}catch(e){}if(am==='paused')D.setAttribute('data-ambient','paused');
 window.__ALUX_WORLD={world:w,appearance:a,resolved:r};}catch(err){D.classList.add('theme-light');D.setAttribute('data-world','original');D.setAttribute('data-appearance','light')}})()`;

@@ -5,8 +5,8 @@ export type CardElevation = 'flat' | 'raised' | 'floating';
 interface CardProps {
   /**
    * `flat` is one element, for a card that lays out its own children. `raised`
-   * and `floating` wrap the content in a second one. In the default world all
-   * three are the same ruled block.
+   * and `floating` wrap the content in a second one. On the site all three are
+   * the same: content under a hairline.
    */
   elevation?: CardElevation;
   /** className applied to the outermost element. */
@@ -18,7 +18,7 @@ interface CardProps {
 
 const join = (...classes: (string | undefined)[]) => classes.filter(Boolean).join(' ');
 
-/** Card — a rule above and the content under it, with no box around them. */
+/** Card: a hairline and the content under it, with no box around them. */
 export default function Card({ elevation = 'raised', className, contentClassName, children }: CardProps) {
   if (elevation === 'flat') {
     return <div className={join('theme-card-flex', className)}>{children}</div>;

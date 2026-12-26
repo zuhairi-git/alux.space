@@ -23,7 +23,7 @@ const WORD_BUTTON =
 
 /**
  * The audio that is playing, in a bar along the bottom of every page: what it
- * is, how far it is (the highlighter runs along the top edge) and the controls.
+ * is, how far it is (the line along the top edge) and the controls.
  */
 export default function GlobalMiniPlayer() {
   const pathname = usePathname();
@@ -50,7 +50,7 @@ export default function GlobalMiniPlayer() {
   return (
     <aside
       aria-label={t('audioDock.nowPlaying')}
-      className="mini-player fixed inset-x-0 bottom-0 z-40 bg-[var(--background)] pb-[env(safe-area-inset-bottom)] text-[var(--foreground)] rule-t-strong"
+      className="mini-player fixed inset-x-0 bottom-0 z-40 bg-[var(--background)] pb-[env(safe-area-inset-bottom)] text-[var(--foreground)]"
     >
       {/* Time runs left to right in every language. */}
       <div
@@ -70,10 +70,12 @@ export default function GlobalMiniPlayer() {
           if (e.key === 'ArrowRight') skipBy(5);
           if (e.key === 'ArrowLeft') skipBy(-5);
         }}
-        className="h-3 cursor-pointer rule-b focus-visible:-outline-offset-3!"
+        className="group flex h-3 cursor-pointer items-start focus-visible:-outline-offset-3!"
         dir="ltr"
       >
-        <div className="h-full bg-mark" style={{ width: `${share * 100}%` }} />
+        <div className="relative h-px w-full bg-[var(--border-strong)]">
+          <div className="absolute top-0 h-0.5 bg-primary" style={{ width: `${share * 100}%` }} />
+        </div>
       </div>
 
       <div className="flex h-[calc(var(--player-height)-1rem)] items-center gap-x-3 px-page">
@@ -86,7 +88,7 @@ export default function GlobalMiniPlayer() {
           <Icon name={isPlaying ? 'pause' : 'play_arrow'} size="sm" variant="filled" />
         </button>
         <div className="min-w-0 flex-1">
-          <p className="truncate type-ui-body font-semibold">{currentTrack.title}</p>
+          <p className="truncate type-ui-label">{currentTrack.title}</p>
           <p className="type-ui-meta nums-tabular text-[var(--muted-foreground)]" dir="ltr">
             <span className="block rtl:text-end">
               {formatClock(currentTime)} / {duration > 0 ? formatClock(duration) : (currentTrack.durationLabel ?? '--:--')}

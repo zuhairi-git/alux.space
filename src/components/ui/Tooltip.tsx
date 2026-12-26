@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import React, { useId, useRef, useState, useEffect } from 'react';
 
@@ -126,7 +126,7 @@ const Tooltip: React.FC<TooltipProps> = ({ text, children, className = '', id })
           id={tooltipId}
           role="tooltip"
           aria-hidden={!isVisible}
-          className={`absolute ${getPositionClasses()} px-3 py-2 bg-[var(--foreground)] text-[var(--background)] type-ui-meta rounded-md pointer-events-none transition-opacity duration-150 z-50 w-max max-w-xs ${
+          className={`absolute ${getPositionClasses()} surface-menu px-4 py-2.5 type-ui-meta pointer-events-none transition-opacity duration-150 z-50 w-max max-w-xs ${
             isVisible ? 'opacity-100 visible' : 'opacity-0 invisible'
           }`}
           style={{
@@ -135,32 +135,10 @@ const Tooltip: React.FC<TooltipProps> = ({ text, children, className = '', id })
           }}
         >
           {text}
-          {/* Add arrow indicator */}
-          <div 
-            className={`absolute w-2 h-2 bg-[var(--foreground)] transform rotate-45 ${getArrowPositionClasses(position)}`}
-            aria-hidden="true"
-          />
         </div>
       )}
     </div>
   );
-};
-
-// Helper function for arrow positioning
-const getArrowPositionClasses = (position: string) => {
-  switch (position) {
-    case 'top':
-      return 'bottom-[-4px] left-1/2 -translate-x-1/2';
-    case 'bottom':
-      return 'top-[-4px] left-1/2 -translate-x-1/2';
-    // Physical to match getPositionClasses — see the note there.
-    case 'left':
-      return 'right-[-4px] top-1/2 -translate-y-1/2';
-    case 'right':
-      return 'left-[-4px] top-1/2 -translate-y-1/2';
-    default:
-      return 'bottom-[-4px] left-1/2 -translate-x-1/2';
-  }
 };
 
 export default Tooltip;

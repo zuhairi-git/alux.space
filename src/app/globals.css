@@ -8,13 +8,13 @@
 @import "../design-system/loader.css";
 @import "../design-system/index-rows.css";
 @import "../design-system/worlds/index.css";
+@import "../design-system/header.css";
+@import "../design-system/footer.css";
 
 /* -------------------------------------------------------
-   All design tokens (colors, typography, spacing, motion,
-   z-index, shadows, radius) are defined in:
-     src/design-system/tokens.css
-   Do NOT add raw hex / rgba values here — update the
-   tokens file instead.
+   Colours are in src/design-system/worlds/scenes.css, every
+   other token in src/design-system/tokens.css. No raw values
+   here.
    ------------------------------------------------------- */
 
 /* -------------------------------------------------------
@@ -28,27 +28,18 @@
    ------------------------------------------------------- */
 
 /* ── Surfaces ─────────────────────────────────────────────────
-   Panels as the other worlds and the app prototypes draw them. In the
-   default world the first two are a ruled block and the menus an ink
-   outline on paper (worlds/original.css). */
+   Panels as the app prototypes draw them. On the site they have no box
+   (src/design-system/controls.css); .surface-menu is there as well. */
 .surface-panel {
   background-color: var(--surface-1);
-  border: 1px solid var(--border-subtle, var(--card-border));
-  box-shadow: inset 0 1px 0 0 var(--specular-top, transparent), var(--surface-shadow-sm);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--surface-shadow-sm);
 }
 
 .surface-elevated {
   background-color: var(--surface-2);
-  border: 1px solid var(--border-subtle, var(--card-border));
-  box-shadow: inset 0 1px 0 0 var(--specular-top, transparent), var(--surface-shadow-md);
-}
-
-/* Menus that open over the page: an opaque surface. Translucency
-   behind a list of links lets the page's own text show through the menu. */
-.surface-menu {
-  background-color: var(--surface-1);
-  border: 1px solid var(--border-strong, var(--card-border));
-  box-shadow: inset 0 1px 0 0 var(--specular-top, transparent), var(--surface-shadow-lg);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--surface-shadow-md);
 }
 
 .font-mono-tabular {
@@ -60,8 +51,12 @@
   transform: scaleX(-1);
 }
 
-body {
+/* The page is a wall. Light falls on the first screen of it. */
+html {
   background: var(--background);
+}
+body {
+  background: var(--wall-light) 0 0 / 100% min(100svh, 70rem) no-repeat, var(--background);
   color: var(--foreground);
   font-family: var(--font-body);
   font-size: var(--type-body-size);
@@ -69,6 +64,12 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
+}
+
+/* A page that paints its own ground (bg-background on its outermost element)
+   paints the same wall, so the light on it is left alone. */
+body .min-h-screen.bg-background {
+  background-color: transparent;
 }
 
 /* Base heading element styles — sit in @layer base so Tailwind utilities still win */
@@ -112,9 +113,9 @@ body {
 }
 
 /* ── Cards ────────────────────────────────────────────────────
-   Card.tsx and SurfaceCard.tsx. This is the boxed card of the other
-   worlds and of the app prototypes; in the default world a card is a
-   ruled block (worlds/original.css). */
+   Card.tsx and SurfaceCard.tsx. This is the boxed card of the app
+   prototypes; on the site a card is its content under a hairline
+   (src/design-system/controls.css). */
 .theme-card {
   position: relative;
   border-radius: var(--card-radius);
@@ -181,7 +182,7 @@ body {
   scrollbar-width: none;
 }
 
-/* A hairline scrollbar in the colours of the look. */
+/* A hairline scrollbar in the colours of the wall. */
 * {
   scrollbar-width: thin;
   scrollbar-color: var(--scrollbar-thumb) transparent;
@@ -209,28 +210,28 @@ body {
    Anti-flicker & smooth animation utilities
    ===================================================== */
 
-/*
- * When the OS prefers reduced motion OR the blocking script in
- * layout.tsx detected a mobile device, ensure content is always
- * immediately visible — no hidden initial states from framer-motion.
- *
- * This CSS acts as a safety net for the brief window between the
- * browser painting the SSR HTML and React hydrating. Once
- * SmoothMotionProvider runs (with reducedMotion="always"),
- * framer-motion itself stops applying initial states.
- */
+/* Without movement: the visitor's own choice (the switch in the header), or
+   the device's while nothing was chosen. <html data-motion> has the answer;
+   without JavaScript there is no attribute and the device decides. */
+html[data-motion='still'] *,
+html[data-motion='still'] *::before,
+html[data-motion='still'] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
 @media (prefers-reduced-motion: reduce) {
-  * {
+  html:not([data-motion]) * {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
 }
 
-/* Reduced-motion safety net: override inline opacity:0 that SSR might emit */
-html[data-reduce-motion] [style*="opacity"] {
+/* What framer-motion hid in the exported page must show before it wakes up. The
+   scenes set their own opacity, layer by layer. */
+html[data-reduce-motion] [style*="opacity"]:not(.scene *, .walk *, .picture *) {
   opacity: 1 !important;
-  /* transform: none !important; Removed because it breaks Framer Motion layouts like the Hero stack */
 }
 
 /* GPU-hint for elements that will animate (desktop only) */

@@ -3,6 +3,28 @@ import type { HomeLocaleCopy } from '../../data/homeCopy';
 export default {
   name: 'Ali Al-Zuhairi',
   statement: 'ist ==Product Owner und Design Lead== in Helsinki und gestaltet aus komplexen Unternehmens- und KI-Systemen ==Produkte, denen Menschen vertrauen.==',
+  door: {
+    place: 'Helsinki',
+    headline: 'Produkte,\ndenen man\n==vertraut.==',
+    body: 'Product Owner und Design Lead. Aus komplexen Unternehmens- und KI-Systemen mache ich ruhige, verständliche Produkte.',
+    action: 'Arbeiten ansehen',
+    follow: 'Folge dem Licht.',
+    scroll: 'Scrollen und losgehen',
+  },
+  work: {
+    eyebrow: 'Ausgewählte Arbeiten',
+    title: 'Gebaut für echte Komplexität.',
+    line: 'Wo eine falsche Antwort Geld, Gesundheit oder den Job kostet.',
+    entries: {
+      'market-intelligence': 'Analysen, in denen jede Aussage belegt ist.',
+      'healthcare-prioritization': 'Vorgaben, Altlasten und Umsatz abgewogen.',
+      delegate: 'KI-Agenten, die man bremsen und prüfen kann.',
+      jobseeking: 'Jobsuche, die sagt, warum eine Stelle passt.',
+    },
+  },
+  path: { title: 'Von Damaskus nach Helsinki.' },
+  stops: { label: 'Der Weg durch diese Seite', door: 'Die Tür', work: 'Die Arbeiten', path: 'Der Weg hierher', room: 'Der Raum', shore: 'Das andere Ufer' },
+
   works: {
     groups: { all: 'Alle', flagship: 'Produkte', strategy: 'Strategie und KI', games: 'Spiele' },
     find: 'Suchen',
@@ -43,7 +65,6 @@ export default {
       points: ['Etablierte mobile UX-Muster, regelmäßige Usability-Tests und grundlegende Komponentenbibliotheken.'],
     },
   ],
-  journey: '==Von Damaskus bis Helsinki== habe ich menschenzentrierte KI und Unternehmens\u00ADplattformen gestaltet und dabei Produktstrategie, Systemarchitektur und konkretes Designhandwerk verbunden.',
   about: [
     'Ich mache umfangreiche Workflows, regulatorische Anforderungen und probabilistische KI-Funktionen verständlich.',
     'Ich arbeite mit Produktmanagement, Designsystemen und Frontend-Architektur und übersetze strategische Roadmaps in testbare, produktionsreife Software.',
@@ -80,6 +101,4 @@ export default {
   openAudioStudioCta: 'Audiostudio öffnen',
   contactTitle: 'Baust du ein anspruchs\u00ADvolles KI-Produkt oder skalierst du ein Designsystem?',
   contactLinkedin: 'Auf LinkedIn vernetzen',
-  contactBody: 'Ich verbinde Product Ownership, Designsystemarchitektur und plattformübergreifende Entwicklung für klare, messbare digitale Erlebnisse auf iOS, Android und im Web.',
-  contactDesignSystem: 'Alux-Designsystem ansehen',
 } satisfies HomeLocaleCopy;

@@ -52,7 +52,7 @@ export default function Slider({
         </label>
         <output
           htmlFor={id}
-          className={`${large ? 'type-lead font-semibold nums-tabular' : 'type-ui-data'} text-[var(--foreground)]`}
+          className={`${large ? 'type-lead nums-tabular' : 'type-ui-data'} text-[var(--foreground)]`}
           dir="ltr"
         >
           {valueText ?? value}

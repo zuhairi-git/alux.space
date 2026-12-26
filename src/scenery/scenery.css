@@ -1,0 +1,49 @@
+/* What the scenery needs besides the scene colours of the worlds
+   (src/design-system/worlds/scenes.css). Nothing here is a colour of its own: each is made
+   from the colours of the world, so a world is still changed in one place. */
+:root,
+[data-world] {
+  /* The thread you follow: the door, a coat, the band of the lighthouse. */
+  --sc-red: var(--sc-accent);
+  --sc-red-shade: color-mix(in srgb, var(--sc-accent) 74%, var(--sc-shadow));
+  --sc-red-lit: color-mix(in srgb, var(--sc-accent) 86%, var(--sc-glow));
+
+  /* The way out over the water. */
+  --sc-deck-near: color-mix(in srgb, var(--sc-structure-lit) 82%, var(--sc-structure));
+  --sc-deck: color-mix(in srgb, var(--sc-structure-lit) 84%, var(--sc-wall-lit));
+  --sc-deck-far: color-mix(in srgb, var(--sc-structure-lit) 52%, var(--sc-sky-4));
+
+  /* The shaded side of the lighthouse. */
+  --sc-tower-shade: color-mix(in srgb, var(--sc-wall-shade) 62%, var(--sc-structure));
+
+  /* Light in the night sky. */
+  --sc-aurora: color-mix(in srgb, var(--sc-accent) 40%, var(--sc-sky-4));
+  --sc-aurora-2: var(--sc-sky-4);
+
+  /* How strong a lamp looks. Hardly at all in daylight. */
+  --sc-lamp: 0.42;
+}
+[data-appearance='dark'],
+[data-world='nebula'] {
+  --sc-lamp: 1;
+  --sc-deck-near: color-mix(in srgb, var(--sc-structure-lit) 62%, var(--sc-structure));
+  --sc-deck: color-mix(in srgb, var(--sc-structure-lit) 92%, var(--sc-glow));
+  --sc-tower-shade: color-mix(in srgb, var(--sc-wall-lit) 60%, var(--sc-structure));
+  --sc-red-shade: color-mix(in srgb, var(--sc-accent) 34%, var(--sc-shadow));
+  --sc-red: color-mix(in srgb, var(--sc-accent) 58%, var(--sc-shadow));
+  --sc-red-lit: color-mix(in srgb, var(--sc-accent) 84%, var(--sc-glow));
+}
+/* An accent bright enough for words at night is too bright for paint: the same hue, darker. */
+@supports (color: oklch(from red l c h)) {
+  [data-appearance='dark'],
+  [data-world='nebula'] {
+    --sc-red: oklch(from var(--sc-accent) 0.44 calc(c * 0.96) h);
+    --sc-red-shade: oklch(from var(--sc-accent) 0.27 calc(c * 0.62) h);
+    --sc-red-lit: oklch(from var(--sc-accent) 0.6 c h);
+  }
+}
+[data-world='original'][data-appearance='dark'] {
+  /* Northern lights: the green of the palette, over the green of the sky. */
+  --sc-aurora: color-mix(in srgb, var(--sc-success) 82%, var(--sc-sky-4));
+  --sc-aurora-2: color-mix(in srgb, var(--sc-sky-4) 70%, var(--sc-success));
+}

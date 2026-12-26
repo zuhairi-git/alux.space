@@ -1,25 +1,27 @@
 /* ============================================================
-   Design System Tokens — Single Source of Truth
+   Design System Tokens
    ============================================================
-   All raw values live here. Components and Tailwind reference
-   these CSS custom properties exclusively.
-
-     1.  Color palette (raw values)
-     2.  Semantic colors: light and dark, then Nebula
+     1.  Raw colours for the app prototypes
+     2.  Colours by role
      3.  Typography
-     4.  Spacing
-     5.  Shape: rules, radius, shadow
+     4.  Spacing and the measures of a scene
+     5.  Shape: hairlines, radius, shadow
      6.  Button sizing
      7.  Motion
      8.  Z-index
      9.  Icons
 
-   The values are the default world's, "Original". The other
-   worlds build on worlds/base.css and their own files.
+   The colours themselves are in worlds/scenes.css: one table with
+   a block for each world and light. This file gives them their
+   roles. A world's own file (worlds/<id>.css) holds its typefaces
+   and its manner, never a colour.
    ============================================================ */
 
 /* -------------------------------------------------------
-   1. COLOR PALETTE — raw values (not theme-dependent)
+   1. RAW COLOURS for the app prototypes (worlds/base.css)
+   -------------------------------------------------------
+   A phone app or a portal shown on the site is a picture of
+   another product. The site itself uses none of these.
    ------------------------------------------------------- */
 :root {
   /* Emeralds */
@@ -33,14 +35,14 @@
   --color-blue-600: #2563eb;
   --color-blue-700: #1e40af;
 
-  /* Violets — single-source primary color family */
+  /* Violets */
   --color-violet-100: #ede9fe;
   --color-violet-200: #ddd6fe;
   --color-violet-300: #c4b5fd;
   --color-violet-400: #a78bfa;
   --color-violet-500: #8b5cf6;
-  --color-violet-600: #7c3aed;  /* light-theme interactive — 5.3:1 on white ✓ AA */
-  --color-violet-700: #6d28d9;  /* light-theme hover    — 7.4:1 on white ✓ AA */
+  --color-violet-600: #7c3aed;
+  --color-violet-700: #6d28d9;
   --color-violet-800: #5b21b6;
 
   /* Indigos */
@@ -72,226 +74,149 @@
 }
 
 /* -------------------------------------------------------
-   2. SEMANTIC COLORS — "Index", the default look
+   2. COLOURS BY ROLE
    -------------------------------------------------------
-   Near-white paper, black ink, one neutral fill and a yellow
-   highlighter. The highlighter is the only colour, and it means
-   something: this is the part that matters (who, the outcome, the
-   open row, the decision, the current item).
-
-   Light and dark set the few values below; everything else is
-   derived from them. The other worlds start from
-   worlds/base.css, which gives them a palette, radii, shadows
-   and a type scale of their own.
+   A page is a wall with words on it. One accent, and it means
+   something: this is the way in, this is where you are, this is
+   the part that matters. Things are separated by space and by
+   hairlines, never by boxes.
    ------------------------------------------------------- */
 :root,
-.theme-light {
-  --background:        #FCFCFB;   /* paper */
-  --foreground:        #101010;   /* ink: 18.5:1 on paper */
-  --muted-foreground:  #5A5A57;   /* quiet text: 6.7:1 on paper */
-  --fill:              #E7E7E3;   /* neutral fill: quiet bars, code, empty media */
+[data-world] {
+  --background:        var(--sc-wall);
+  --foreground:        var(--sc-ink);
+  --muted-foreground:  var(--sc-ink-soft);
+  --text-subtle:       var(--sc-ink-soft);
+  /* The bed of a bar, code, a place where a picture is still to come. */
+  --fill:              color-mix(in srgb, var(--sc-ink) 8%, var(--sc-wall));
 
-  --focus-ring:        var(--foreground);
+  /* The accent. */
+  --primary:           var(--sc-accent);
+  --primary-300:       var(--sc-accent);
+  --primary-400:       var(--sc-accent);
+  --primary-500:       var(--sc-accent);
+  --primary-600:       var(--sc-accent);
+  --primary-700:       color-mix(in srgb, var(--sc-accent) 84%, var(--sc-ink));
+  --primary-glow:      transparent;
+  --accent-text:       var(--sc-accent);
+  --accent-text-2:     var(--sc-accent);
+  --text-on-primary:   var(--sc-on-accent);
 
-  --color-error:         #B3261E;  /* 6.4:1 on paper */
+  /* A small thing filled with the accent (a pin, a chosen day), and what is
+     written on it. A phrase that matters is only coloured: <Mark>, .mark. */
+  --mark:              var(--sc-accent);
+  --mark-ink:          var(--sc-on-accent);
 
-  /* How the highlighter sits behind a line of text: how much of the line it
-     covers, where, and how it mixes. On dark paper it covers the letters
-     completely, because the ink on it would vanish outside it. */
-  --mark-cover:  74%;
-  --mark-offset: 60%;
-  --mark-blend:  multiply;
-}
+  --focus-ring:        var(--sc-accent);
 
-.theme-dark {
-  --background:        #101010;
-  --foreground:        #F4F4F0;   /* 17.2:1 */
-  --muted-foreground:  #ABABA5;   /* 8.2:1 */
-  --fill:              #2A2A28;
+  /* One surface: the wall. */
+  --surface-canvas:    var(--background);
+  --surface-0:         var(--background);
+  --surface-1:         var(--background);
+  --surface-2:         var(--background);
+  --surface-floating:  var(--background);
+  --surface-border:    var(--border-subtle);
+  /* Hairlines. A line that a control depends on is --border-control. */
+  --border-subtle:     color-mix(in srgb, var(--sc-ink) 16%, transparent);
+  --border-strong:     color-mix(in srgb, var(--sc-ink) 34%, transparent);
+  --border-control:    color-mix(in srgb, var(--sc-ink) 62%, var(--sc-wall));
+  --specular-top:      transparent;
 
-  --focus-ring:        var(--mark);
-
-  --color-error:         #FF9C92;  /* 9.4:1 */
-
-  --mark-cover:  79%;
-  --mark-offset: 84%;
-  --mark-blend:  normal;
-}
-
-:root,
-.theme-light,
-.theme-dark {
-  /* The highlighter. Text on it is always ink, in both themes; no word is
-     ever set in yellow (it fails on paper). */
-  --mark:      #FFE83D;
-  --mark-ink:  #101010;           /* 15.3:1 on the highlighter */
-
-  /* "Primary" is ink. Its tints are the neutral fill, never a colour. */
-  --primary-300: var(--foreground);
-  --primary-400: var(--foreground);
-  --primary-500: var(--foreground);
-  --primary-600: var(--foreground);
-  --primary-700: var(--foreground);
-  --primary:        var(--foreground);
-  --primary-glow:   transparent;
-  --accent-text:    var(--foreground);
-  --accent-text-2:  var(--foreground);
-  --text-subtle:    var(--muted-foreground);
-
-  /* One surface: the paper. Things are separated by rules, not by boxes. */
-  --surface-canvas:   var(--background);
-  --surface-1:        var(--background);
-  --surface-2:        var(--background);
-  --surface-floating: var(--background);
-  --border-subtle:    var(--foreground);
-  --border-strong:    var(--foreground);
-  --specular-top:     transparent;
-
-  --card-from-bg:       var(--background);
-  --card-to-bg:         var(--background);
-  --card-border:        var(--foreground);
-  --card-border-hover:  var(--foreground);
-  --scrollbar-thumb:       var(--foreground);
+  --card-from-bg:       transparent;
+  --card-to-bg:         transparent;
+  --card-border:        var(--border-subtle);
+  --card-border-hover:  var(--border-strong);
+  --scrollbar-thumb:       var(--border-strong);
   --scrollbar-thumb-hover: var(--muted-foreground);
 
-  /* No gradients: every stop is ink. */
-  --gradient-start:  var(--foreground);
-  --gradient-mid:    var(--foreground);
-  --gradient-end:    var(--foreground);
+  --gradient-start:  var(--sc-accent);
+  --gradient-mid:    var(--sc-accent);
+  --gradient-end:    var(--sc-accent);
 
-  /* Buttons: solid ink; under the pointer, highlighted. */
-  --text-on-primary:             var(--background);
-  --btn-primary-bg:              var(--foreground);
-  --btn-primary-hover:           var(--foreground);
-  --btn-primary-gradient:        var(--foreground);
-  --btn-primary-gradient-hover:  var(--mark);
-  --btn-primary-hover-text:      var(--mark-ink);
+  /* The one solid button. */
+  --btn-primary-bg:              var(--sc-accent);
+  --btn-primary-hover:           color-mix(in srgb, var(--sc-accent) 86%, var(--sc-ink));
+  --btn-primary-gradient:        var(--btn-primary-bg);
+  --btn-primary-gradient-hover:  var(--btn-primary-hover);
+  --btn-primary-hover-text:      var(--sc-on-accent);
   --btn-overlay-bg:              var(--background);
-  --btn-overlay-border:          var(--background);
+  --btn-overlay-border:          transparent;
   --btn-overlay-text:            var(--foreground);
 
-  /* Status is said in words. Only an error keeps a colour. */
-  --color-success:         var(--foreground);
+  /* Status is said in words; the colour only helps. */
+  --color-success:         var(--sc-success);
   --color-success-bg:      transparent;
-  --color-success-border:  var(--foreground);
+  --color-success-border:  var(--border-strong);
   --color-warning:         var(--foreground);
   --color-warning-bg:      transparent;
-  --color-warning-border:  var(--foreground);
+  --color-warning-border:  var(--border-strong);
   --color-info:            var(--foreground);
   --color-info-bg:         transparent;
-  --color-info-border:     var(--foreground);
+  --color-info-border:     var(--border-strong);
+  --color-error:           var(--sc-error);
   --color-error-bg:        transparent;
-  --color-error-border:    var(--color-error);
+  --color-error-border:    var(--sc-error);
 
-  /* Labels that sit on a picture: a patch of paper. */
+  /* A label that lies on a picture. */
   --badge-overlay-bg:      var(--background);
-  --badge-overlay-border:  var(--background);
+  --badge-overlay-border:  transparent;
   --badge-overlay-text:    var(--foreground);
-  --badge-accent-bg:       var(--mark);
-  --badge-accent-border:   var(--mark);
-  --badge-accent-text:     var(--mark-ink);
+  --badge-accent-bg:       transparent;
+  --badge-accent-border:   transparent;
+  --badge-accent-text:     var(--sc-accent);
 
-  /* Text on photographs and on a page's own dark ground. */
-  --text-on-dark:        var(--color-white);
-}
+  /* Words on photographs and on a page's own dark ground. */
+  --text-on-dark:          var(--color-white);
 
-/* The side the highlighter's stroke starts from. */
-:root {
-  --mark-x: 0%;
+  /* The light on a wall. It comes from above, on the side the door stands. */
+  --wall-light: radial-gradient(90% 100% at 72% 0%, var(--sc-wall-lit), transparent 72%);
 }
 [dir='rtl'] {
-  --mark-x: 100%;
-}
-
-/* Nebula (`.theme-colorful`). Radii, shadows and type come from
-   worlds/base.css, like every world but the default one. */
-.theme-colorful {
-  /* ── Cosmic Aurora (Alux Foundations 2.0) ──────────────────────────
-     Primary: vibrant violet (#a78bfa)
-     Canvas: deep nocturnal indigo (#080716)
-     Surfaces: quiet slate-violet elevation so aurora gradients shine only on focal moments.
-     ──────────────────────────────────────────────────────────────────── */
-  --background:          #080716;
-  --foreground:          #F2F0FF;
-  --surface-canvas:      #080716;
-  --surface-1:           #100E24;
-  --surface-2:           #171432;
-  --surface-floating:    rgba(19, 16, 42, 0.94);
-  --border-subtle:       rgba(167, 139, 250, 0.14);
-  --border-strong:       rgba(196, 181, 253, 0.34);
-  --specular-top:        rgba(196, 181, 253, 0.14);
-  /* ── Palette primary overrides → violet/aurora family ──────────────── */
-  --primary-300: var(--color-violet-300);      /* #c4b5fd */
-  --primary-400: var(--color-violet-400);      /* #a78bfa — interactive 7.6:1 on midnight ✓ AAA */
-  --primary-500: var(--color-violet-500);      /* #8b5cf6 */
-  --primary-600: var(--color-violet-600);      /* #7c3aed */
-  --primary-700: var(--color-violet-700);      /* #6d28d9 */
-  --primary:          var(--primary-400);      /* #a78bfa — 7.6:1 on midnight ✓ AAA */
-  --gradient-start:   var(--primary-700);              /* #6d28d9 — deep violet */
-  --gradient-mid:        var(--color-pink-500);              /* #ec4899 — rich rose */
-  --gradient-end:        var(--color-blue-600);              /* #2563eb — sapphire blue */
-  --primary-glow:        rgba(139, 92, 246, 0.35);  /* violet-500 */
-
-  /* Card surfaces */
-  --card-from-bg:        rgba(14, 12, 36, 0.82);             /* dark slate-violet */
-  --card-to-bg:          rgba(8, 8, 28, 0.85);               /* near-background */
-  --card-border:         rgba(167, 139, 250, 0.18);
-  --card-border-hover:   rgba(244, 114, 182, 0.50);          /* pink hover glow */
-  /* Accent text */
-  --accent-text:           var(--primary-300);               /* #c4b5fd — 9.6:1 ✓ AAA */
-  --accent-text-2:         var(--color-pink-400);            /* #f472b6 — 6.6:1 ✓ AA */
-  /* Scrollbar */
-  --scrollbar-thumb:       var(--primary-500);
-  --scrollbar-thumb-hover: var(--primary-600);
-
-  /* Buttons */
-  --btn-primary-bg:             var(--color-violet-600);     /* #7c3aed — white text 5.3:1 ✓ AA */
-  --btn-primary-hover:          var(--color-violet-700);     /* #6d28d9 — white text 7.1:1 */
-  /* Aurora gradient: deep violet → rich rose → sapphire blue */
-  --btn-primary-gradient:       linear-gradient(135deg, var(--color-violet-700) 0%, var(--color-pink-600) 50%, var(--color-blue-600) 100%);
-  --btn-primary-gradient-hover: linear-gradient(135deg, var(--color-violet-800) 0%, var(--color-pink-700) 50%, var(--color-blue-700) 100%);
-
-  /* State colors */
-  --color-success:         #4ade80;   /* green-400 — 10.7:1 ✓ AAA */
-  --color-success-bg:      rgba(74, 222, 128, 0.14);
-  --color-success-border:  rgba(74, 222, 128, 0.28);
-  --color-warning:         #fbbf24;   /* amber-400 — 12.6:1 ✓ AAA */
-  --color-warning-bg:      rgba(251, 191, 36, 0.14);
-  --color-warning-border:  rgba(251, 191, 36, 0.28);
-  --color-error:           #f87171;   /* red-400 — 6.3:1 ✓ AA */
-  --color-error-bg:        rgba(248, 113, 113, 0.14);
-  --color-error-border:    rgba(248, 113, 113, 0.28);
-  --color-info:            #38bdf8;   /* sky-400 — 9.0:1 ✓ AAA */
-  --color-info-bg:         rgba(56, 189, 248, 0.14);
-  --color-info-border:     rgba(56, 189, 248, 0.28);
-
-  --muted-foreground:      #9B97C0;                          /* blue-purple muted — 6.3:1 on bg ✓ AA */
-  --text-subtle:           #6A668F;                         /* muted aurora lavender — 3.8:1 on midnight bg — decorative only */
-  --badge-overlay-bg:      rgba(9, 9, 28, 0.92);
-  --badge-overlay-border:  rgba(167, 139, 250, 0.22);
-  --badge-accent-bg:        rgba(167, 139, 250, 0.18);
-  --badge-accent-border:    rgba(196, 181, 253, 0.40);
-  --badge-accent-text:      var(--text-on-primary);
+  --wall-light: radial-gradient(90% 100% at 28% 0%, var(--sc-wall-lit), transparent 72%);
 }
 
 /* -------------------------------------------------------
    3. TYPOGRAPHY
+   -------------------------------------------------------
+   Words stand in a place, so they are set large and few. Display
+   type has one weight; nothing large is ever bold. What matters in
+   a line takes the accent colour, never italics or a background.
+
    Three rules hold everywhere:
      - a size never travels without its line height, tracking and weight
        (use the type-* utilities in typography.css, or <Text>/<Heading>);
      - 14px is the smallest text on the site;
      - Arabic and Persian have their own values (bottom of this block).
    ------------------------------------------------------- */
+
+/* One unit for everything that stands in a scene. It follows the window in
+   both directions, so a heading keeps its place beside the door. The limits
+   are in rem: text still grows with the browser's own text size and zoom. */
+:root {
+  --ds-u: clamp(0.625rem, min(1.9vw, 1.36svh), 1rem);
+}
+@media (min-width: 1024px) {
+  :root {
+    --ds-u: clamp(0.625rem, min(1vw, 1.6svh), 1rem);
+  }
+}
+
 :root,
-[data-world='original'] {
+[data-world] {
   /* ── Families, by role ─────────────────────────────────────────────────
-     The names match what next/font registers in src/app/layout.tsx; the
+     The names match what next/font registers in src/app/layout.tsx; a
      "Fallback" face is next/font's metric-adjusted system fallback. The
      Arabic face follows, so an Arabic word in a Latin page is set in it. */
-  --font-text:     'IBM Plex Sans', 'IBM Plex Sans Fallback', 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif;
-  --font-display:  var(--font-text);
-  --font-arabic:   'IBM Plex Sans Arabic', 'IBM Plex Sans', system-ui, sans-serif;
-  --font-mono:     'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+  --font-text:            'Schibsted Grotesk', 'Schibsted Grotesk Fallback', 'Vazirmatn', system-ui, -apple-system, sans-serif;
+  --font-display:         'Hedvig Letters Serif', 'Hedvig Letters Serif Fallback', 'Markazi Text', Georgia, serif;
+  --font-arabic:          'Vazirmatn', 'Schibsted Grotesk', system-ui, sans-serif;
+  --font-arabic-display:  'Markazi Text', 'Vazirmatn', 'Hedvig Letters Serif', serif;
+  --font-mono:            'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Numbers in a column. The tabular figures of Schibsted Grotesk come with
+     points, commas and colons as wide as a figure (5 : 12), so here they stay
+     as they are; a world whose text face does it well asks for them. */
+  --numerals: lining-nums;
 
   /* Role to family, switched as a set for Arabic below. */
   --font-heading:  var(--font-display);
@@ -300,152 +225,151 @@
   --font-kicker:   var(--font-text);
   --font-sans:     var(--font-text);
 
-  /* ── A. Editorial scale ────────────────────────────────────────────────
-     Fluid between 390px and 1440px. rem + vw (not bare vw) so the text
-     still responds to browser zoom. Two weights only: 400 and 600. */
+  /* ── A. Editorial scale ───────────────────────────────────────────────
+     In pixels at 390 × 844 and at 1440 × 900. */
 
-  /* The title of a page. One that fills the page (utils/title-size.ts) goes on up to the maximum. */
-  --type-title-size:     clamp(4rem, -0.175rem + 12vw, 10.625rem);  /* 64 to 170 */
-  --type-title-max:      16.5rem;  /* 264 */
-  --type-title-line:     0.94;
-  --type-title-track:    -0.05em;
-  --type-title-weight:   600;
+  /* The title of a place. One that fills the page (utils/title-size.ts) goes on up to the maximum. */
+  --type-title-size:     clamp(3.5rem, 9.2 * var(--ds-u), 10rem);      /* 56, 132 */
+  --type-title-max:      13rem;
+  --type-title-line:     0.98;
+  --type-title-track:    -0.035em;
+  --type-title-weight:   400;
 
-  /* A sentence as large as a title, with marked phrases. */
-  --type-statement-size:   clamp(2.375rem, 1.214rem + 4.762vw, 5.5rem); /* 38 to 88 */
-  --type-statement-line:   1.06;
-  --type-statement-track:  -0.04em;
+  /* A sentence as large as a title. */
+  --type-statement-size:   clamp(2.25rem, 4.9 * var(--ds-u), 5.25rem); /* 36, 71 */
+  --type-statement-line:   1.08;
+  --type-statement-track:  -0.028em;
   --type-statement-weight: 400;
 
   /* The title of any other page. */
-  --type-display-size:   clamp(3.25rem, 0.96rem + 6.857vw, 7.125rem);  /* 52 to 114 */
+  --type-display-size:   clamp(3rem, 7.2 * var(--ds-u), 7.75rem);      /* 48, 104 */
   --type-display-line:   1;
-  --type-display-track:  -0.045em;
-  --type-display-weight: 600;
+  --type-display-track:  -0.033em;
+  --type-display-weight: 400;
 
   /* A chapter. */
-  --type-h1-size:        clamp(2.25rem, 1.183rem + 4.38vw, 5.125rem);   /* 36 to 82 */
-  --type-h1-line:        1.02;
-  --type-h1-track:       -0.045em;
-  --type-h1-weight:      600;
+  --type-h1-size:        clamp(2.5rem, 5.2 * var(--ds-u), 5.5rem);     /* 40, 75 */
+  --type-h1-line:        1.04;
+  --type-h1-track:       -0.03em;
+  --type-h1-weight:      400;
 
-  /* A section, and the title of a row. */
-  --type-h2-size:        clamp(1.875rem, 1.364rem + 2.095vw, 3.25rem);  /* 30 to 52 */
-  --type-h2-line:        1.06;
-  --type-h2-track:       -0.035em;
-  --type-h2-weight:      600;
+  /* A section, and the name of a thing in a list. */
+  --type-h2-size:        clamp(1.9375rem, 3.3 * var(--ds-u), 3.375rem); /* 31, 48 */
+  --type-h2-line:        1.1;
+  --type-h2-track:       -0.024em;
+  --type-h2-weight:      400;
 
-  --type-h3-size:        clamp(1.375rem, 1.236rem + 0.571vw, 1.75rem);  /* 22 to 28 */
-  --type-h3-line:        1.16;
-  --type-h3-track:       -0.025em;
-  --type-h3-weight:      600;
+  --type-h3-size:        clamp(1.5rem, 2.05 * var(--ds-u), 2rem);      /* 24, 30 */
+  --type-h3-line:        1.18;
+  --type-h3-track:       -0.016em;
+  --type-h3-weight:      400;
 
-  --type-h4-size:        1.25rem;                                       /* 20 */
-  --type-h4-line:        1.25;
-  --type-h4-track:       -0.015em;
-  --type-h4-weight:      600;
+  --type-h4-size:        1.3125rem;                                    /* 21 */
+  --type-h4-line:        1.28;
+  --type-h4-track:       -0.01em;
+  --type-h4-weight:      400;
 
-  --type-lead-size:      clamp(1.25rem, 1.111rem + 0.571vw, 1.625rem);  /* 20 to 26 */
-  --type-lead-line:      1.35;
-  --type-lead-track:     -0.018em;
+  --type-lead-size:      clamp(1.1875rem, 1.45 * var(--ds-u), 1.5rem); /* 19, 21 */
+  --type-lead-line:      1.45;
+  --type-lead-track:     -0.008em;
   --type-lead-weight:    400;
 
-  --type-reading-size:   clamp(1.125rem, 1.079rem + 0.19vw, 1.25rem);   /* 18 to 20 */
-  --type-reading-line:   1.6;
+  --type-reading-size:   clamp(1.125rem, 1.35 * var(--ds-u), 1.25rem); /* 18, 19 */
+  --type-reading-line:   1.65;
   --type-reading-track:  0em;
   --type-reading-weight: 400;
 
-  --type-body-size:      1.125rem;                                      /* 18 */
-  --type-body-line:      1.5;
+  --type-body-size:      1.0625rem;                                    /* 17 */
+  --type-body-line:      1.55;
   --type-body-track:     0em;
   --type-body-weight:    400;
 
-  --type-body-sm-size:   1.0625rem;                                     /* 17, quiet facts */
-  --type-body-sm-line:   1.4;
+  --type-body-sm-size:   1rem;                                         /* 16, quiet facts */
+  --type-body-sm-line:   1.5;
   --type-body-sm-track:  0em;
   --type-body-sm-weight: 400;
 
-  --type-caption-size:   1rem;                                          /* 16 */
-  --type-caption-line:   1.4;
+  --type-caption-size:   0.9375rem;                                    /* 15 */
+  --type-caption-line:   1.45;
   --type-caption-track:  0em;
   --type-caption-weight: 400;
 
-  --type-micro-size:     0.9375rem;                                     /* 15 */
-  --type-micro-line:     1.35;
+  --type-micro-size:     0.875rem;                                     /* 14 */
+  --type-micro-line:     1.4;
   --type-micro-track:    0em;
   --type-micro-weight:   400;
 
   /* A label beside a heading: plain words, never capitals. */
-  --type-kicker-size:    1.0625rem;                                     /* 17 */
-  --type-kicker-line:    1.35;
+  --type-kicker-size:    1rem;                                         /* 16 */
+  --type-kicker-line:    1.4;
   --type-kicker-track:   0em;
-  --type-kicker-weight:  400;
+  --type-kicker-weight:  500;
   --type-kicker-case:    none;
 
-  --type-metric-size:    clamp(2.25rem, 1.69rem + 2.286vw, 3.75rem);    /* 36 to 60 */
+  --type-metric-size:    clamp(2.5rem, 4.2 * var(--ds-u), 4.5rem);     /* 40, 60 */
   --type-metric-line:    1;
-  --type-metric-track:   -0.04em;
-  --type-metric-weight:  600;
+  --type-metric-track:   -0.03em;
+  --type-metric-weight:  400;
 
   /* ── B. Interface scale: tools, forms, workbenches ─────────────────────
      Fixed. Product UI does not reflow its type with the viewport. */
-  --type-ui-title-size:     1.5rem;     /* 24 */
+  --type-ui-title-size:     1.625rem;   /* 26, in the display face */
   --type-ui-title-line:     1.2;
-  --type-ui-title-track:    -0.02em;
-  --type-ui-title-weight:   600;
+  --type-ui-title-track:    -0.018em;
+  --type-ui-title-weight:   400;
 
-  --type-ui-heading-size:   1.1875rem;  /* 19 */
-  --type-ui-heading-line:   1.3;
-  --type-ui-heading-track:  -0.01em;
+  --type-ui-heading-size:   1.125rem;   /* 18 */
+  --type-ui-heading-line:   1.35;
+  --type-ui-heading-track:  -0.008em;
   --type-ui-heading-weight: 600;
 
-  --type-ui-body-size:      1.0625rem;  /* 17 */
-  --type-ui-body-line:      1.4;
+  --type-ui-body-size:      1rem;       /* 16 */
+  --type-ui-body-line:      1.5;
   --type-ui-body-track:     0em;
   --type-ui-body-weight:    400;
 
-  --type-ui-label-size:     1.0625rem;  /* 17 */
+  --type-ui-label-size:     1rem;       /* 16 */
   --type-ui-label-line:     1.35;
   --type-ui-label-track:    0em;
-  --type-ui-label-weight:   400;
+  --type-ui-label-weight:   500;
 
-  --type-ui-meta-size:      0.9375rem;  /* 15 */
-  --type-ui-meta-line:      1.4;
+  --type-ui-meta-size:      0.875rem;   /* 14 */
+  --type-ui-meta-line:      1.45;
   --type-ui-meta-track:     0em;
   --type-ui-meta-weight:    400;
 
-  --type-ui-data-size:      0.9375rem;  /* 15, mono, tabular */
-  --type-ui-data-line:      1.4;
+  --type-ui-data-size:      0.875rem;   /* 14, mono, tabular */
+  --type-ui-data-line:      1.5;
   --type-ui-data-track:     0em;
   --type-ui-data-weight:    400;
 
   --type-ui-metric-size:    2.25rem;    /* 36, tabular */
   --type-ui-metric-line:    1.05;
-  --type-ui-metric-track:   -0.035em;
-  --type-ui-metric-weight:  600;
+  --type-ui-metric-track:   -0.025em;
+  --type-ui-metric-weight:  400;
 
   /* Tailwind's own names, where a class sets type without a role: the floor
      is 14px and nothing is tracked. */
   --text-xs: 0.875rem;
   --tracking-wider: 0em;
-  --font-weight-medium: 400;
+  --font-weight-medium: 500;
   --font-weight-bold: 600;
   --font-weight-black: 600;
 }
 
 /* ── Measure (line length) ─────────────────────────────────────────────
-   `ch` is the width of "0", which in Plex Sans is about 1.2 average letters:
-   reading 60 to 70 characters, lead 45 to 55, card 35 to 45. */
+   `ch` is the width of "0", which in Schibsted Grotesk is about 1.25 average
+   letters: reading 60 to 70 characters, lead 45 to 55, card 35 to 45. */
 :root {
   --measure-reading: 54ch;
-  --measure-lead:    44ch;
+  --measure-lead:    42ch;
   --measure-card:    34ch;
 
   /* Fixed steps for the few places that set a value directly. */
   --leading-relaxed: 1.6;
 
   --font-normal:    400;
-  --font-medium:    400;
+  --font-medium:    500;
   --font-semibold:  600;
   --font-bold:      600;
 }
@@ -453,52 +377,57 @@
 /* ── Arabic and Persian ──────────────────────────────────────────────────
    - No tracking, ever: letter-spacing pulls joined letterforms apart.
    - No uppercase: the script has no case.
-   - Looser leading for the taller ascenders, descenders and diacritics:
-     at least 1.35 on large type.
-   - The two largest sizes step down: the script is wider and taller at the
-     same size.
+   - Looser leading for the taller ascenders, descenders and diacritics.
+   - Markazi Text is drawn small on its body, so the display sizes go up
+     and their lines can stay fairly close.
    The second selector gives an Arabic passage inside an English or Finnish
    page (a quotation, the specimen page) the same values. */
-:root:is(:lang(ar), :lang(fa)),
+:is(:root, [data-world]):is(:lang(ar), :lang(fa)),
 [lang='ar'],
 [lang='fa'] {
-  --font-heading:  var(--font-arabic);
+  --font-heading:  var(--font-arabic-display);
   --font-body:     var(--font-arabic);
   --font-reading:  var(--font-arabic);
   --font-kicker:   var(--font-arabic);
   --font-sans:     var(--font-arabic);
 
-  --type-title-size:      clamp(3.5rem, 0.225rem + 9.333vw, 8.625rem);  /* 56 to 138 */
-  --type-title-track:     0em;  --type-title-line:     1.35;
-  --type-statement-size:  clamp(2.125rem, 1.196rem + 3.81vw, 4.625rem); /* 34 to 74 */
-  --type-statement-track: 0em;  --type-statement-line: 1.4;
-  --type-display-track:   0em;  --type-display-line:   1.35;
-  --type-h1-track:        0em;  --type-h1-line:        1.35;
-  --type-h2-track:        0em;  --type-h2-line:        1.35;
-  --type-h3-track:        0em;  --type-h3-line:        1.45;
-  --type-h4-track:        0em;  --type-h4-line:        1.5;
-  --type-lead-track:      0em;  --type-lead-line:      1.65;
-  --type-reading-line:    1.85;
-  --type-body-line:       1.75;
-  --type-body-sm-line:    1.7;
-  --type-caption-line:    1.6;
-  --type-micro-track:     0em;  --type-micro-line:     1.5;
-  --type-kicker-track:    0em;  --type-kicker-line:    1.5;
+  --type-title-size:      clamp(4rem, 9.8 * var(--ds-u), 10.5rem);
+  --type-title-track:     0em;  --type-title-line:     1.04;
+  --type-statement-size:  clamp(2.625rem, 5.5 * var(--ds-u), 6rem);
+  --type-statement-track: 0em;  --type-statement-line: 1.16;
+  --type-display-size:    clamp(3.5rem, 8 * var(--ds-u), 8.5rem);
+  --type-display-track:   0em;  --type-display-line:   1.08;
+  --type-h1-size:         clamp(2.875rem, 6 * var(--ds-u), 6.25rem);
+  --type-h1-track:        0em;  --type-h1-line:        1.12;
+  --type-h2-size:         clamp(2.25rem, 3.8 * var(--ds-u), 3.875rem);
+  --type-h2-track:        0em;  --type-h2-line:        1.2;
+  --type-h3-size:         clamp(1.75rem, 2.4 * var(--ds-u), 2.375rem);
+  --type-h3-track:        0em;  --type-h3-line:        1.3;
+  --type-h4-size:         1.5rem;
+  --type-h4-track:        0em;  --type-h4-line:        1.4;
+  --type-lead-track:      0em;  --type-lead-line:      1.75;
+  --type-reading-line:    1.95;
+  --type-body-line:       1.8;
+  --type-body-sm-line:    1.75;
+  --type-caption-line:    1.65;
+  --type-micro-track:     0em;  --type-micro-line:     1.55;
+  --type-kicker-track:    0em;  --type-kicker-line:    1.6;
   --type-kicker-case:     none;
   --type-metric-track:    0em;
 
-  --type-ui-title-track:   0em;  --type-ui-title-line:   1.5;
+  --type-ui-title-size:    1.875rem;
+  --type-ui-title-track:   0em;  --type-ui-title-line:   1.35;
   --type-ui-heading-track: 0em;  --type-ui-heading-line: 1.6;
-  --type-ui-body-line:     1.6;
-  --type-ui-label-line:    1.5;
-  --type-ui-meta-line:     1.5;  --type-ui-meta-track: 0em;
+  --type-ui-body-line:     1.7;
+  --type-ui-label-line:    1.6;
+  --type-ui-meta-line:     1.6;  --type-ui-meta-track: 0em;
   --type-ui-metric-track:  0em;
 
   --measure-reading: 50ch;
 }
 
 /* -------------------------------------------------------
-   4. SPACING SCALE
+   4. SPACING, AND THE MEASURES OF A SCENE
    ------------------------------------------------------- */
 :root {
   --space-1:  0.25rem;   /* 4px */
@@ -515,17 +444,40 @@
   --space-24: 6rem;      /* 96px */
 
   /* The page's side margin. Rules and pictures run edge to edge; text keeps
-     this distance from the edge (utility: px-page). */
-  --page-gutter: clamp(1.25rem, 0.858rem + 1.6vw, 2.5rem);  /* 20 to 40 */
+     this distance from the edge (utility: px-page). On a very wide window it
+     grows, so what stands in the page is never wider than 88rem. */
+  --page-gutter: max(clamp(1.375rem, 0.5rem + 3.4vw, 4.5rem), 50vw - 44rem);   /* 22, 57, … */
   /* The space between two sections of a page. */
-  --section-gap: clamp(4rem, 2.6rem + 5.8vw, 6.5rem);       /* 64 to 104 */
-  /* The bar at the top of the page. It stays there and takes its own space,
-     so a page needs no padding for it; anything sticky goes below it. */
-  --header-height: 3.5rem;                                  /* 56 */
+  --section-gap: clamp(5rem, 9 * var(--ds-u), 9.5rem);      /* 80 to 152 */
+  /* The header lies over the page and takes no room of its own on a page that
+     opens with a scene. Elsewhere it leaves this much; sticky things go below it. */
+  --header-height: 4rem;                                    /* 64 */
+
+  /* The width of what stands in a scene, on the same margins. */
+  --ds-page: calc(100% - 2 * var(--page-gutter));
+  /* The closing shot: how tall it is, how much of that the footer covers, and
+     how far the water goes on below the picture. On a narrow screen the words
+     are a tall column, so there is more water. */
+  --ds-foot:  28.5rem;
+  --ds-under: 14.5rem;
+  --ds-end:   max(63rem, 100svh + 10rem);
+}
+/* Home ends with a question on the sky of that shot, so there is more sky. */
+@media (max-width: 767.98px) {
+  :root:has(.home-closing) {
+    --ds-end: max(74rem, 100svh + 21rem);
+  }
+}
+@media (min-width: 768px) {
+  :root {
+    --ds-end:   max(45rem, min(100svh, 94rem), min(30 * var(--ds-u) + 32vw, 94rem));
+    --ds-foot:  calc(var(--ds-end) * 0.37);
+    --ds-under: 0px;
+  }
 }
 @media (min-width: 1024px) {
   :root {
-    --header-height: 4rem;                                  /* 64 */
+    --header-height: 4.5rem;                                /* 72 */
   }
 }
 html {
@@ -533,32 +485,32 @@ html {
 }
 
 /* -------------------------------------------------------
-   5. SHAPE — rules, radius
+   5. SHAPE
    -------------------------------------------------------
-   Things are separated by ink lines: thin between rows, thick at the
-   start of a group. Nothing has a rounded corner, a shadow or a glass
-   effect; the names stay because the other worlds give them values
-   (worlds/base.css and each world's own file).
+   A hairline where two things need one. No boxes, no glass and no
+   shadows: depth comes from the scene. A button has the corner of
+   a planed plank.
    ------------------------------------------------------- */
 :root,
-[data-world='original'] {
+[data-world] {
   --rule-width:         1px;
-  --rule-width-strong:  3px;
-  --outline-width:      2px;   /* buttons, fields, sliders */
+  --rule-width-strong:  1px;
+  --outline-width:      1px;   /* fields, sliders */
 
-  --radius-xs:   0;
-  --radius-sm:   0;
-  --radius-md:   0;
-  --radius-lg:   0;
-  --radius-xl:   0;
-  --radius-2xl:  0;
-  --radius-3xl:  0;
-  --radius-4xl:  0;
-  --radius-full: 0;
+  --radius-xs:   2px;
+  --radius-sm:   2px;
+  --radius-md:   2px;
+  --radius-lg:   2px;
+  --radius-xl:   2px;
+  --radius-2xl:  2px;
+  --radius-3xl:  2px;
+  --radius-4xl:  2px;
+  --radius-full: 9999px;
   --card-radius: 0;
-  --btn-radius-sm: 0;
-  --btn-radius-md: 0;
-  --btn-radius-lg: 0;
+  --btn-radius:    2px;
+  --btn-radius-sm: var(--btn-radius);
+  --btn-radius-md: var(--btn-radius);
+  --btn-radius-lg: var(--btn-radius);
 
   /* `0 0 #0000`, not `none`: these sit in lists with focus rings, and
      `none` inside a list would cancel the whole list. */
@@ -577,10 +529,6 @@ html {
   --blur-md: 0px;
   --blur-xl: 0px;
 }
-:root {
-  --surface-0:       var(--background);
-  --surface-border:  var(--border-subtle);
-}
 
 /* -------------------------------------------------------
    6. BUTTON SIZING
@@ -595,9 +543,9 @@ html {
   --btn-icon-box-size-md: var(--btn-height-md);
   --btn-icon-box-size-lg: var(--btn-height-lg);
 
-  --btn-padding-inline-sm: var(--space-4);
-  --btn-padding-inline-md: 1.25rem;
-  --btn-padding-inline-lg: var(--space-6);
+  --btn-padding-inline-sm: 1.125rem;
+  --btn-padding-inline-md: var(--space-6);
+  --btn-padding-inline-lg: 1.875rem;
 
   --btn-gap-sm: 0.375rem;
   --btn-gap-md: 0.5rem;
@@ -605,7 +553,7 @@ html {
 
   --btn-font-size-sm: var(--type-ui-body-size);
   --btn-font-size-md: var(--type-ui-body-size);
-  --btn-font-size-lg: var(--type-h4-size);
+  --btn-font-size-lg: 1.125rem;
 
   --btn-content-icon-size-sm: var(--icon-size-sm);
   --btn-content-icon-size-md: var(--icon-size-sm);
@@ -624,6 +572,8 @@ html {
   --duration-normal:   300ms;
   --duration-slow:     500ms;
   --duration-glacial:  1000ms;
+  /* Something arrives: a line is drawn, a wall opens. */
+  --duration-arrive:   700ms;
 
   --ease-out:          cubic-bezier(0.22, 1, 0.36, 1);
   --ease-standard:     cubic-bezier(0.4, 0, 0.2, 1);
@@ -639,7 +589,7 @@ html {
 }
 
 /* -------------------------------------------------------
-   9. FONT AWESOME (icon font — self-hosted Duotone Thin kit)
+   9. ICONS (Font Awesome Duotone Thin, self-hosted)
    ------------------------------------------------------- */
 :root {
   --icon-font-family: 'Font Awesome 7 Duotone';

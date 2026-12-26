@@ -8,11 +8,7 @@
     "designSystem": "Designsystem",
     "search": "Søg",
     "menu": "Menu",
-    "main": "Hovednavigation",
-    "liveApps": "Interaktive prototyper",
-    "strategyCases": "Strategi og systemer",
-    "aiSeries": "Serie om AI-baseret UX",
-    "games": "Spil og legende apps"
+    "main": "Hovednavigation"
   },
   "close": "Luk",
   "command": {
@@ -29,8 +25,8 @@
     "hintSelect": "Åbn",
     "world": {
       "travel": "Rejs til {{world}}",
-      "openExplorer": "Åbn verdensudforskeren",
-      "openExplorerSubtitle": "Forhåndsvis hver verden, før du rejser",
+      "openExplorer": "Vælg en verden",
+      "openExplorerSubtitle": "Fem døre, ét websted",
       "appearanceTo": "Udseende: {{mode}}"
     }
   },
@@ -148,16 +144,12 @@
   },
   "footer": {
     "copyright": "Alle rettigheder forbeholdes.",
-    "quickLinks": "Udforsk webstedet",
-    "portfolio": "Hovedprojekter",
     "contact": "Kontakt",
     "location": "Helsinki, Finland",
     "profession": "Produktejer og designleder",
     "aria": {
-      "siteFooter": "Sidefod med navigation, cases og sociale links",
-      "socialPlatform": "Social platform",
-      "quickLinks": "Hurtige links",
-      "portfolioLinks": "Links til portefølje og projekter"
+      "siteFooter": "Sidefod",
+      "quickLinks": "Webstedets links"
     }
   },
   "languageSwitcher": {
@@ -238,30 +230,23 @@
     "label": "Verden",
     "original": {
       "name": "Original",
-      "tagline": "ALUX-identiteten",
-      "description": "Ren, redaktionel og præcis: studiets eget designsprog, i lyst eller mørkt."
+      "tagline": "Et bådehus ved havet"
     },
     "nebula": {
       "name": "Stjernetåge",
-      "tagline": "Himmelsk atmosfære",
-      "description": "Det kosmiske nordlys: dyb nattehimmel, violet lys og et blødt, æterisk skær."
+      "tagline": "Et skib over skyerne"
     },
     "multiverse": {
       "name": "Multivers",
-      "tagline": "Blæk, raster og bevægelse",
-      "description": "Tegneserieenergi: optegnede felter, rastertryk, forskudte farver og animation på toere."
+      "tagline": "En by trykt med blæk"
     },
     "hextech": {
       "name": "Hextech",
-      "tagline": "Håndværk møder arkan ingeniørkunst",
-      "description": "Messing, safir og smaragd: graverede overflader, art deco-geometri og magisk lys."
+      "tagline": "Et værksted ved kanalen"
     },
     "trisolaris": {
       "name": "Trisolaris",
-      "tagline": "Fysik ved grænsen til det kendte",
-      "description": "Monokrome instrumenter, banemekanik og en levende trelegemesimulering, som du kan forstyrre.",
-      "eraStable": "Stabil æra",
-      "eraChaotic": "Kaotisk æra"
+      "tagline": "En station, der lytter til himlen"
     }
   },
   "appearance": {
@@ -276,28 +261,16 @@
     "unsupportedNote": "Dit valg af udseende gemmes og vender tilbage i verdener, der understøtter det."
   },
   "worldExplorer": {
-    "open": "Udforsk verdener",
-    "title": "Verdensudforsker",
-    "subtitle": "Én platform, flere virkeligheder. Vælg den verden, du vil opleve ALUX i.",
+    "open": "Vælg en anden verden",
+    "title": "Vælg din verden",
+    "subtitle": "Bag hver dør står det samme websted, i et andet lys.",
     "current": "Du er her",
-    "enter": "Gå ind i {{world}}",
     "preparing": "Forbereder {{world}}…",
     "entered": "Nu i {{world}}",
-    "close": "Luk verdensudforskeren",
+    "close": "Luk væggen med døre",
     "worldsLabel": "Verdener",
-    "previewLabel": "Live-forhåndsvisning af {{world}}",
-    "previewHeadline": "Fra komplekse systemer til produkter, som folk stoler på",
-    "previewCta": "Udforsk arbejder",
-    "previewCard": "Casestudie",
-    "previewMeta": "Produktstrategi · Designsystemer",
-    "degraded": "Nogle detaljer i {{world}} indlæses stadig og vises snart.",
-    "hint": "Forhåndsvis med piletasterne, rejs med Enter.",
-    "ambient": "Baggrundsbevægelse",
-    "ambientDescription": "Sæt de bevægelige baggrundseffekter på pause",
+    "degraded": "Noget af {{world}} indlæses stadig og vises snart.",
     "inspiredBy": "Inspireret af {{title}}",
-    "chooseTitle": "Vælg en verden",
-    "chooseSubtitle": "Tryk på en verden for at ændre hele sidens udseende.",
-    "change": "Skift",
     "undo": "Fortryd",
     "undoLabel": "Fortryd: tilbage til {{world}}"
   },
@@ -313,5 +286,10 @@
   "comingSoon": {
     "title": "Kommer snart",
     "body": "Denne side er ikke klar endnu. Det færdige arbejde ligger i porteføljen."
+  },
+  "motion": {
+    "label": "Bevægelse",
+    "turnOff": "Slå bevægelse fra",
+    "turnOn": "Slå bevægelse til"
   }
 }

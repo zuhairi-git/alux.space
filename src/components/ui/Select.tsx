@@ -126,7 +126,7 @@ const Select = forwardRef<HTMLDivElement, SelectProps>(
         {label && (
           <label
             htmlFor={selectId}
-            className="mb-1.5 block type-ui-label font-semibold text-[var(--foreground)]"
+            className="block type-ui-label text-[var(--foreground)]"
           >
             {label}
           </label>
@@ -150,12 +150,7 @@ const Select = forwardRef<HTMLDivElement, SelectProps>(
             className={[
               'ds-input ds-select',
               'w-full min-h-12 flex items-center justify-between gap-3',
-              'px-3.5 py-2 type-ui-body rounded-md text-start',
-              'border-[length:var(--outline-width)]',
-              'bg-[var(--background)] text-[var(--foreground)]',
-              'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)]',
-              'cursor-pointer',
-              hasError ? 'border-[var(--color-error)]' : 'border-[var(--border-strong)]',
+              'py-2 type-ui-body text-start cursor-pointer',
               disabled && 'opacity-50 cursor-not-allowed',
             ]
               .filter(Boolean)
@@ -175,10 +170,8 @@ const Select = forwardRef<HTMLDivElement, SelectProps>(
               role="listbox"
               aria-label={ariaLabel || label || 'Options'}
               className={[
-                'absolute z-[var(--z-dropdown)] w-full mt-1',
-                'max-h-60 overflow-auto rounded-[var(--radius-lg)]',
-                'border-[length:var(--outline-width)] border-[var(--border-strong)]',
-                'bg-[var(--background)] shadow-lg',
+                'surface-menu absolute z-[var(--z-dropdown)] mt-1 min-w-full',
+                'max-h-72 overflow-auto py-2',
               ].join(' ')}
             >
               {enabledOptions.map((option, index) => (
@@ -188,14 +181,10 @@ const Select = forwardRef<HTMLDivElement, SelectProps>(
                   role="option"
                   aria-selected={option.value === value}
                   className={[
-                    'flex min-h-11 items-center px-3.5 py-2 type-ui-body cursor-pointer',
-                    // The chosen option is highlighted; the one under the pointer or the arrow keys is filled.
-                    option.value === value
-                      ? 'bg-[var(--mark)] font-semibold text-[var(--mark-ink)]'
-                      : index === activeIndex
-                        ? 'bg-[var(--fill)] text-[var(--foreground)]'
-                        : 'text-[var(--foreground)]',
-                    option.value === value && index === activeIndex && 'underline decoration-2 underline-offset-4',
+                    'flex min-h-11 items-center px-4 py-2 type-ui-body cursor-pointer',
+                    // The chosen option has the accent; a hairline is under the one you are at.
+                    option.value === value ? 'text-[var(--primary)]' : 'text-[var(--foreground)]',
+                    index === activeIndex && 'underline decoration-1 underline-offset-[0.35em]',
                   ]
                     .filter(Boolean)
                     .join(' ')}
@@ -213,7 +202,7 @@ const Select = forwardRef<HTMLDivElement, SelectProps>(
         </div>
 
         {error && (
-          <p id={`${selectId}-error`} role="alert" className="mt-1.5 type-ui-meta font-semibold text-[var(--color-error)]">
+          <p id={`${selectId}-error`} role="alert" className="mt-1.5 type-ui-meta text-[var(--color-error)]">
             {error}
           </p>
         )}

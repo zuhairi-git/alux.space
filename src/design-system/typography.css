@@ -14,8 +14,8 @@
    (src/components/ui), and directly where a component already
    owns its element.
 
-   Also here: the highlighter (.mark, .mark-sweep, .mark-fill), the
-   text link (link) and the rules between rows (rule-t …, ruled-list).
+   Also here: emphasis (.mark, .mark-sweep, .mark-fill), the text
+   link (link) and the hairlines between rows (rule-t …, ruled-list).
 
    Scales:
      A. Editorial  — type-title, type-statement, type-display …
@@ -35,7 +35,7 @@
   font-weight: var(--type-title-weight);
 }
 
-/* A whole sentence set large, with its key phrases marked. */
+/* A whole sentence set large, with its key phrase in the accent colour. */
 @utility type-statement {
   font-family: var(--font-heading);
   font-size: var(--type-statement-size);
@@ -153,7 +153,7 @@
   line-height: var(--type-metric-line);
   letter-spacing: var(--type-metric-track);
   font-weight: var(--type-metric-weight);
-  font-variant-numeric: tabular-nums lining-nums;
+  font-variant-numeric: var(--numerals);
 }
 
 /* ── B. Interface ─────────────────────────────────────────── */
@@ -214,32 +214,32 @@
   line-height: var(--type-ui-metric-line);
   letter-spacing: var(--type-ui-metric-track);
   font-weight: var(--type-ui-metric-weight);
-  font-variant-numeric: tabular-nums lining-nums;
+  font-variant-numeric: var(--numerals);
 }
 
 /* ── Rules and page margins ───────────────────────────────── */
-/* Ink lines separate things: thin between rows, thick where a group starts. */
+/* Hairlines: faint between the rows of a list, clearer where a group starts. */
 
 @utility rule-t {
-  border-block-start: var(--rule-width) solid var(--border-strong);
+  border-block-start: var(--rule-width) solid var(--border-subtle);
 }
 @utility rule-t-strong {
   border-block-start: var(--rule-width-strong) solid var(--border-strong);
 }
 @utility rule-b {
-  border-block-end: var(--rule-width) solid var(--border-strong);
+  border-block-end: var(--rule-width) solid var(--border-subtle);
 }
 @utility rule-b-strong {
   border-block-end: var(--rule-width-strong) solid var(--border-strong);
 }
 
-/* A list whose rows are ruled: thick above the first, thin between. */
+/* A list whose rows are ruled: a stronger line above the first, quiet ones between. */
 @utility ruled-list {
   & > * {
-    border-block-start: var(--rule-width) solid var(--border-strong);
+    border-block-start: var(--rule-width) solid var(--border-subtle);
   }
   & > :first-child {
-    border-block-start-width: var(--rule-width-strong);
+    border-block-start: var(--rule-width-strong) solid var(--border-strong);
   }
 }
 
@@ -256,103 +256,85 @@
 }
 
 /* ── Links ────────────────────────────────────────────────── */
-/* A link is ink, semibold and underlined; the highlighter runs under it when
-   it is pointed at. */
+/* A link in running text: the words as they are, a hairline of the accent
+   under them. Pointed at, the words take the colour too. */
 @utility link {
   color: inherit;
-  font-weight: 600;
-  text-decoration: underline 2px;
-  text-underline-offset: 0.16em;
-  background: linear-gradient(var(--mark), var(--mark)) var(--mark-x) 0 / 0 100% no-repeat;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
-  transition: background-size 250ms var(--ease-out), color 150ms linear;
+  font-weight: inherit;
+  text-decoration: underline 1px;
+  text-decoration-color: var(--primary);
+  text-underline-offset: 0.24em;
+  transition: color 180ms linear, text-decoration-thickness 180ms linear;
   &:hover {
-    color: var(--mark-ink);
-    background-size: 100% 100%;
+    color: var(--primary);
+    text-decoration-thickness: 2px;
   }
 }
 
-/* ── The highlighter ──────────────────────────────────────────
-   .mark        a marked phrase. <mark> looks the same; in JSX use
-                <Mark> (src/components/ui/Mark.tsx), and marked() from
-                src/utils/marked.tsx for a string with ==phrases==.
-   .mark-in     add to .mark: the stroke is drawn once, on arrival.
-   .mark-sweep  a phrase that is marked while it is pointed at (or the
-                link, button, summary or .group around it is), and stays
-                marked while that element is the current, open, pressed
-                or selected one.
-   .mark-fill   a whole row or cell that is filled in those same states,
-                or when it carries data-marked="true" (a <summary>: while
-                its <details> is open).
-   Text on the highlighter is always --mark-ink, in light and dark.
+/* ── Emphasis ─────────────────────────────────────────────────
+   What matters in a line takes the accent colour. Nothing lies
+   behind it.
+
+   .mark        a phrase that matters. <mark> looks the same; in JSX
+                use <Mark> (src/components/ui/Mark.tsx), and marked()
+                from src/utils/marked.tsx for a string with ==phrases==.
+   .mark-in     add to .mark: the colour comes up once, on arrival.
+   .mark-sweep  the words of a link or a choice. A hairline runs out
+                under them while they (or the link, button, summary or
+                .group around them) are pointed at; the current, open,
+                pressed or selected one keeps it and takes the colour.
+   .mark-fill   a whole row that is a choice. In those same states, or
+                with data-marked="true" (a <summary>: while its
+                <details> is open), its words take the colour. Quiet
+                facts in it stay quiet.
    ──────────────────────────────────────────────────────────── */
 
 @layer components {
   .mark,
-  .mark-sweep,
   mark {
-    background: linear-gradient(var(--mark), var(--mark)) var(--mark-x) var(--mark-offset) / 100% var(--mark-cover) no-repeat;
-    padding-inline: 0.07em;
-    margin-inline: -0.07em;
-    -webkit-box-decoration-break: clone;
-    box-decoration-break: clone;
+    background: none;
+    color: var(--primary);
   }
-  .mark,
-  mark {
-    color: var(--mark-ink);
-    mix-blend-mode: var(--mark-blend);
-  }
-  .mark-in {
-    animation: mark-in 500ms 100ms var(--ease-out) backwards;
-  }
-
-  .mark-sweep {
-    background-size: 0 var(--mark-cover);
-    transition: background-size 250ms var(--ease-out), color 150ms linear;
-  }
-  .mark-sweep:is(:hover, [aria-current]:not([aria-current='false'])),
-  :is(a, button, summary, label, .group):is(:hover, :focus-visible) .mark-sweep,
-  :is([aria-current]:not([aria-current='false']), [aria-expanded='true'], [aria-pressed='true'], [aria-selected='true'], [aria-checked='true'], [open] > summary) .mark-sweep,
-  .mark-sweep:is([aria-pressed='true'], [aria-selected='true'], [aria-checked='true']) {
-    color: var(--mark-ink);
-    background-size: 100% var(--mark-cover);
-  }
-
-  .mark-fill {
-    background: linear-gradient(var(--mark), var(--mark)) var(--mark-x) 0 / 0 100% no-repeat;
-    transition: background-size 350ms var(--ease-out), color 150ms linear;
-  }
-  .mark-fill:is([aria-current]:not([aria-current='false']), [aria-expanded='true'], [aria-pressed='true'], [aria-selected='true'], [aria-checked='true'], [data-marked='true'], [open] > summary) {
-    /* The tokens too, for text inside that is coloured by a utility class. */
-    --foreground: var(--mark-ink);
-    --muted-foreground: var(--mark-ink);
-    color: var(--mark-ink);
-    background-size: 100% 100%;
-  }
-  /* Quiet text inside a filled row or a marked phrase is ink as well. */
-  .mark-fill:is([aria-current]:not([aria-current='false']), [aria-expanded='true'], [aria-pressed='true'], [aria-selected='true'], [aria-checked='true'], [data-marked='true'], [open] > summary) *,
   .mark * {
     color: inherit;
   }
-  /* On dark paper the letters of the next line would be white on the highlighter. */
-  .theme-dark .type-title:has(.mark):not(:lang(ar), :lang(fa)) {
-    --type-title-line: 1;
+  .mark-in {
+    animation: mark-in 900ms 200ms linear backwards;
   }
-  /* Arabic and Persian on dark paper: the stroke covers a letter from the
-     hamza above an alef to the dots below a yeh, taller than a line of the
-     large sizes, so those lines stand a little further apart. */
-  .theme-dark:where([data-world='original']) :is(.mark, .mark-sweep, mark):is(:lang(ar), :lang(fa)) {
-    --mark-cover: 91%;
-    --mark-offset: 100%;
-    padding-block-end: 0.055em;
+
+  .mark-sweep {
+    padding-block-end: 0.12em;
+    background: linear-gradient(currentColor, currentColor) var(--line-x) 100% / 0 1px no-repeat;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    transition: background-size 380ms var(--ease-out), color 180ms linear;
   }
-  .theme-dark:where([data-world='original']) :has(> .mark):is(:lang(ar), :lang(fa)) {
-    --type-title-line: 1.42;
-    --type-statement-line: 1.42;
-    --type-display-line: 1.42;
-    --type-h1-line: 1.42;
-    --type-h2-line: 1.42;
+  .mark-sweep[aria-current]:not([aria-current='false']),
+  :is(a, button, summary, label, .group):focus-visible .mark-sweep,
+  :is([aria-current]:not([aria-current='false']), [aria-expanded='true'], [aria-pressed='true'], [aria-selected='true'], [aria-checked='true'], [open] > summary) .mark-sweep,
+  .mark-sweep:is([aria-pressed='true'], [aria-selected='true'], [aria-checked='true']) {
+    background-size: 100% 1px;
+  }
+  /* Only where something can point: on glass a tap would leave the line behind. */
+  @media (hover: hover) {
+    .mark-sweep:hover,
+    :is(a, button, summary, label, .group):hover .mark-sweep {
+      background-size: 100% 1px;
+    }
+  }
+  .mark-sweep[aria-current]:not([aria-current='false']),
+  :is([aria-current]:not([aria-current='false']), [aria-pressed='true'], [aria-selected='true'], [aria-checked='true'], [open] > summary) .mark-sweep,
+  .mark-sweep:is([aria-pressed='true'], [aria-selected='true'], [aria-checked='true']) {
+    color: var(--primary);
+  }
+
+  .mark-fill {
+    /* A ring around the row, or in it, is the accent as well. */
+    --mark-ink: var(--primary);
+    transition: color 180ms linear;
+  }
+  .mark-fill:is([aria-current]:not([aria-current='false']), [aria-expanded='true'], [aria-pressed='true'], [aria-selected='true'], [aria-checked='true'], [data-marked='true'], [open] > summary) {
+    color: var(--primary);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -360,9 +342,15 @@
     .mark-sweep, .mark-fill { transition: none; }
   }
 }
+:root {
+  --line-x: 0%;
+}
+[dir='rtl'] {
+  --line-x: 100%;
+}
 
 @keyframes mark-in {
-  from { background-size: 0 var(--mark-cover); }
+  from { color: var(--foreground); }
 }
 
 /* ── Helpers ──────────────────────────────────────────────── */
@@ -370,7 +358,7 @@
 /* Anything that updates, aligns or is compared: KPIs, tables,
    timestamps, reading time, audio position. */
 @utility nums-tabular {
-  font-variant-numeric: tabular-nums lining-nums;
+  font-variant-numeric: var(--numerals);
 }
 
 @utility measure-reading {
@@ -391,6 +379,8 @@
   html {
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
+    /* No browser may draw a bold or an italic that the family does not have. */
+    font-synthesis: none;
   }
 
   /* Headings break into lines of even length; prose avoids orphans. */
@@ -423,10 +413,6 @@
     letter-spacing: 0 !important;
   }
 
-  :is(:lang(ar), :lang(fa)) * {
-    font-synthesis: none;
-  }
-
   /* An Arabic passage inside a page in another language picks up the Arabic
      tokens (tokens.css), so re-apply the two properties body set from them,
      and drop the tracking of the Latin text around it. */
@@ -442,6 +428,12 @@
   :is(:lang(ar), :lang(fa)) cite {
     font-style: normal;
     font-weight: 600;
+  }
+  /* Display type has one weight and no italic: an <em> or <strong> in it is coloured. */
+  :is(h1, h2, h3, .type-title, .type-statement, .type-display, .type-h1, .type-h2, .type-h3) :is(em, i, strong, b) {
+    font-style: normal;
+    font-weight: inherit;
+    color: var(--primary);
   }
 
   /* Code, data and Latin fragments inside Arabic (anything marked dir="ltr")
@@ -536,30 +528,34 @@
   }
 
   .alux-prose :where(li)::marker {
-    color: var(--muted-foreground);
+    color: var(--primary);
   }
 
   .alux-prose :where(a) {
-    color: var(--primary);
-    font-weight: 600;
-    text-decoration: underline 2px;
-    text-underline-offset: 0.16em;
+    color: inherit;
+    text-decoration: underline 1px;
+    text-decoration-color: var(--primary);
+    text-underline-offset: 0.24em;
+    transition: color 180ms linear;
   }
 
   .alux-prose :where(a:hover) {
-    color: var(--mark-ink);
-    background: var(--mark);
+    color: var(--primary);
+    text-decoration-thickness: 2px;
   }
 
   .alux-prose :where(strong, b) {
     font-weight: 600;
   }
 
+  /* A quotation is set large. Nothing stands beside it. */
   .alux-prose :where(blockquote) {
-    border-block-start: var(--rule-width-strong) solid var(--border-strong);
-    padding-block-start: 0.8em;
-    font-size: var(--type-lead-size);
-    line-height: var(--type-lead-line);
+    margin-block: 1.6em;
+    font-family: var(--font-heading);
+    font-size: var(--type-h3-size);
+    line-height: 1.32;
+    letter-spacing: var(--type-h3-track);
+    text-wrap: balance;
     color: var(--foreground);
   }
 
@@ -591,7 +587,7 @@
     font-family: var(--font-body);
     font-size: var(--type-body-sm-size);
     line-height: var(--type-body-sm-line);
-    font-variant-numeric: tabular-nums lining-nums;
+    font-variant-numeric: var(--numerals);
   }
 
   /* Interface-density prose: help text, panel copy. */

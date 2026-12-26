@@ -1,44 +1,57 @@
 import React from 'react';
 import Navigation from '@/components/Navigation';
-import WorkIndex from '@/components/portfolio/work-index/WorkIndex';
-import { HOME_COPY } from '@/data/homeCopy';
-import type { Locale } from '@/i18n';
-import { marked } from '@/utils/marked';
-import { getTranslation } from '@/utils/translations';
-import Career from './Career';
+import { getProject, projectPath, publishedProjects } from '@/content/portfolio';
+import { localize } from '@/content/schema';
+import { HOME_COPY, HOME_WORKS, type HomeLocaleCopy } from '@/data/homeCopy';
+import PathMarker from '@/design-system/space/PathMarker';
+import { isRtl, localizePath, type Locale } from '@/i18n';
 import Closing from './Closing';
-import Portrait from './Portrait';
-import Skills from './Skills';
-import Testimonials from './Testimonials';
-import Writing from './Writing';
+import HomeWalk, { type WalkWords } from './HomeWalk';
+import Room from './Room';
+
+/** Everything the walk says, in one language: only this goes to the browser. */
+function wordsOf(copy: HomeLocaleCopy, locale: string): WalkWords {
+  return {
+    name: copy.name,
+    door: copy.door,
+    work: copy.work,
+    entries: HOME_WORKS.flatMap((slug) => {
+      const project = getProject(slug);
+      return project ? [{ slug, title: localize(project.title, locale), line: copy.work.entries[slug], href: localizePath(projectPath(project), locale) }] : [];
+    }),
+    action: copy.works.readCase,
+    all: { label: copy.works.viewAll.replace('{{count}}', String(publishedProjects.length)), href: localizePath('/portfolio', locale) },
+    path: {
+      eyebrow: copy.careerHeading,
+      title: copy.path.title,
+      // The oldest first: that is the way here.
+      marks: copy.career
+        .map(({ role, company, period, points }) => ({ year: period.match(/\d{4}/)?.[0] ?? period, role, place: company, line: points[0] }))
+        .reverse(),
+    },
+    stops: copy.stops,
+  };
+}
 
 /**
- * Home: who Ali is in one sentence, then every work, then the person behind
- * them. Rendered on the server; only the navigation, the index's filters, the
- * portrait's languages and the audio button run in the browser.
+ * Home is one way from a room to the water: through the red door, up to the work on the sky,
+ * along the jetty past the years, into the room where Ali is, and out to the far shore. The
+ * footer (root layout) stands in the same closing shot as the last question.
+ *
+ * Rendered on the server; the walk itself, the pictures and the play button run in the browser.
  */
 export default function HomePage({ locale }: { locale: string }) {
   const copy = HOME_COPY[locale as Locale] ?? HOME_COPY.en;
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <>
       <Navigation />
-      <main id="main-content">
-        <h1 className="home-statement px-page type-statement">
-          <span className="font-semibold">{copy.name}</span> {marked(copy.statement, { animate: true })}
-        </h1>
-
-        <section id="flagship-ecosystems" aria-label={getTranslation(locale, 'portfolioPage.title')}>
-          <WorkIndex locale={locale} />
-        </section>
-
-        <Career copy={copy} />
-        <Portrait copy={copy} locale={locale} />
-        <Skills copy={copy} locale={locale} />
-        <Writing copy={copy} locale={locale} />
-        <Testimonials locale={locale} />
+      <main id="main-content" className="home">
+        <HomeWalk words={wordsOf(copy, locale)} direction={isRtl(locale) ? -1 : 1} />
+        <Room copy={copy} locale={locale} />
         <Closing copy={copy} locale={locale} />
       </main>
-    </div>
+      <PathMarker label={copy.stops.label} />
+    </>
   );
 }

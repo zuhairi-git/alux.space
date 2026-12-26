@@ -2,7 +2,7 @@
  * Loading & Transition Engine.
  *
  * One coordinator for the three things that change the whole screen:
- *   - world travel     (cinematic, world-specific portal)
+ *   - world travel     (you go through a door)
  *   - language change  (a short veil in the active world's style)
  *   - route change     (a thin progress line, only when navigation is slow)
  *
@@ -18,6 +18,7 @@
  */
 
 import { flushSync } from 'react-dom';
+import { getMotionLevel } from '@/design-system/space/motion';
 import { prepareWorld } from './assets';
 import { getWorld, resolveAppearance } from './registry';
 import { getWorldSnapshot, legacyThemeClass, setWorldState } from './store';
@@ -63,11 +64,7 @@ function update<K extends keyof TransitionState>(key: K, patch: Partial<Transiti
 }
 
 export function prefersReducedMotion(): boolean {
-  if (typeof window === 'undefined') return false;
-  return (
-    document.documentElement.hasAttribute('data-reduce-motion') ||
-    !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
-  );
+  return typeof window !== 'undefined' && getMotionLevel() === 'still';
 }
 
 const nextFrame = () => new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
@@ -91,7 +88,7 @@ type DocumentWithViewTransition = Document & {
 /**
  * Travel to another world:
  *   1. keep the current world on screen and interactive;
- *   2. load the destination's fonts and effect module (indicator only if slow);
+ *   2. load the destination's fonts and pictures (indicator only if slow);
  *   3. capture the current frame (View Transitions API);
  *   4. apply the destination's tokens under the captured frame;
  *   5. reveal it with the exit animation of the world being left and the

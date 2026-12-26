@@ -1,8 +1,8 @@
 /**
  * ALUX Worlds — type contracts for the World Engine.
  *
- * A *world* is a complete design language (type, colour, geometry, surfaces,
- * motion, loaders, atmosphere). An *appearance* is the light/dark axis. The two
+ * A *world* is a place with its own door, light, colours, typefaces and way of
+ * moving. An *appearance* is the light/dark axis. The two
  * are independent: a world declares which appearances it supports and which it
  * prefers, and the engine resolves the user's appearance preference against it.
  *
@@ -42,42 +42,18 @@ export interface WorldMotion {
   duration: number;
   /** Cubic-bezier control points — for Framer Motion. */
   ease: readonly [number, number, number, number];
-  /** How much movement the world allows itself; effects scale with it. */
-  intensity: 'calm' | 'standard' | 'expressive';
-  /** Cards and text fade and rise as they scroll into view. */
-  scrollReveal: boolean;
 }
-
-/** Context handed to an ambient effect when it mounts or updates. */
-export interface WorldEffectContext {
-  appearance: ResolvedAppearance;
-  reducedMotion: boolean;
-  /** Small screens, few cores, Save-Data: draw less. */
-  lowPower: boolean;
-  /** Localised strings the effect may render (it never hardcodes copy). */
-  t: (key: string) => string;
-}
-
-export interface WorldEffectHandle {
-  update?: (ctx: WorldEffectContext) => void;
-  dispose: () => void;
-}
-
-/** An ambient effect: mounts into a fixed, aria-hidden host behind the page. */
-export type WorldEffect = (host: HTMLElement, ctx: WorldEffectContext) => WorldEffectHandle;
 
 export interface WorldDefinition {
   id: WorldId;
   /** i18n keys under `worlds.<id>.*`. Never hardcode a world's copy. */
   nameKey: string;
   taglineKey: string;
-  descriptionKey: string;
   /** Icon name (src/components/ui/Icon.tsx) used in compact UI. */
   icon: string;
   /**
    * The film or series the world is an original interpretation of, shown as
-   * "Inspired by …" — a title, so it is not translated. Worlds without one
-   * show their `worlds.<id>.caption` instead.
+   * "Inspired by …": a title, so it is not translated.
    */
   inspiration?: string;
   /** Appearances the world is designed for. */
@@ -88,11 +64,7 @@ export interface WorldDefinition {
   themeClass: Partial<Record<ResolvedAppearance, LegacyThemeClass>>;
   /** Browser chrome colour (<meta name="theme-color">) per appearance. */
   chrome: Partial<Record<ResolvedAppearance, string>>;
-  /** Fonts to have ready before reveal. Empty for worlds using the base faces. */
+  /** Fonts to have ready before the world is shown. */
   fonts: readonly WorldFont[];
-  /** Ambient environment, loaded only when this world is active. */
-  loadEffect?: () => Promise<{ default: WorldEffect }>;
-  /** Whether the page canvas should let the atmosphere show through. */
-  atmosphere: boolean;
   motion: WorldMotion;
 }

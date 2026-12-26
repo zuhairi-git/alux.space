@@ -1,22 +1,19 @@
 /* ============================================================
    ALUX PROJECT IDENTITY
    ============================================================
-   In the default world every case study is set in ink on paper, like
-   the rest of the site: there is no accent per project. A product's
-   own colour belongs to its prototype and stays inside the frame.
-
-   The other worlds, and the prototypes themselves (data-prototype),
-   still give each project an accent.
+   On the site a case study has the accent of the world, like every
+   other page. A product's own colour belongs to its prototype and
+   stays inside the frame (data-prototype).
 
    A case-study root sets data-project="<slug>" (see
    src/components/portfolio/ProjectScope.tsx). Everything inside can
    then read:
 
-     --project-accent            ink, or the project colour
-     --project-accent-contrast   text placed on the accent
+     --project-accent            the accent, or in a prototype its own
+     --project-accent-contrast   text placed on it
 
-   Every accent below was checked at 4.5:1 or better against the
-   background and both surface levels of its theme.
+   Every colour below was checked at 4.5:1 or better against the
+   grounds of worlds/base.css.
    ============================================================ */
 
 :root {
@@ -34,8 +31,7 @@
 }
 
 /* ── Accents ─────────────────────────────────────────────────
-   One line per theme: light, then dark (Obsidian), then colorful
-   (Cosmic). */
+   One line per ground: light, dark, and Nebula's. */
 
 /* Workflow Platform: cobalt */
 [data-project='workflow']                   { --project-accent: #1d4ed8; }
@@ -142,10 +138,10 @@
 .theme-dark [data-project='warverse']     { --project-accent: #9fb8cf; }
 .theme-colorful [data-project='warverse'] { --project-accent: #bcd0e2; }
 
-/* ── The default world ───────────────────────────────────────
-   Ink, paper and the neutral fill, whatever the project. */
-:root[data-world='original'],
-[data-world='original'] [data-project]:not([data-prototype]) {
-  --project-accent:          var(--foreground);
-  --project-accent-contrast: var(--background);
+/* ── On the site ─────────────────────────────────────────────
+   One accent, whatever the project. */
+[data-world],
+[data-world] [data-project]:not([data-prototype], [data-prototype] *) {
+  --project-accent:          var(--primary);
+  --project-accent-contrast: var(--text-on-primary);
 }

@@ -1,177 +1,305 @@
 /* ============================================================
-   WORLD EXPLORER
+   THE WALL OF DOORS (WorldExplorer.tsx)
    ============================================================
-   The Explorer itself wears the active world (it is a surface-
-   menu in the current world). Its preview and colour strips are
-   `.world-scope` elements that wear the previewed world: they
-   carry data-world / data-appearance / theme-* themselves, so
-   every token and component rule resolves to that world.
-   Everything that is plain layout is in WorldExplorer.tsx.
+   One long wall in the world you are in. The doors stand on its
+   floor at their real sizes to each other, each with the light of
+   its own world around it and on the boards in front. On a narrow
+   screen the same doors are small and stand beside their names.
+
+   .world-scope is any other place that shows a world inside
+   another one (the design system): the element carries data-world,
+   data-appearance and theme-* itself, so everything in it has the
+   colours of that world.
    ============================================================ */
 
 .world-scope {
   position: relative;
-  color: var(--foreground);
-  background: var(--background);
-  font-family: var(--font-body);
-  overflow: hidden;
   isolation: isolate;
+  overflow: hidden;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body);
 }
-/* A world's preview art. World stylesheets target it as
-   `:is(:root[data-world=x] .world-motif:not(.world-scope *),
-   .world-scope[data-world=x] > .world-motif)`, so a motif inside a
-   scoped preview shows its own world, never the page's. */
-.world-motif {
+
+/* ── The wall ────────────────────────────────────────────── */
+.world-wall {
+  position: fixed;
+  z-index: 90;
+  inset: 0;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  background: radial-gradient(90% 100% at 60% 0%, var(--sc-wall-lit), var(--sc-wall) 60%, var(--sc-wall-shade)) fixed;
+  color: var(--foreground);
+}
+:root:is([data-motion='full'], [data-motion='light']) .world-wall {
+  animation: site-wall-in 260ms ease-out;
+}
+.world-wall__inner {
+  isolation: isolate;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  inline-size: var(--ds-page);
+  min-block-size: 100%;
+  margin-inline: auto;
+}
+.world-wall__head {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 2rem;
+  padding-block-start: clamp(0.85rem, 5svh, 3.75rem);
+}
+.world-wall__head p {
+  margin-block-start: 0.6rem;
+  max-inline-size: 30em;
+  color: var(--muted-foreground);
+}
+.world-wall__close {
+  flex: none;
+  min-inline-size: 2.75rem;
+  margin-inline-end: -0.75rem;
+}
+.world-wall__doors {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0 clamp(1rem, 2vw, 2rem);
+  align-self: end;
+  container-type: inline-size;
+  padding-block-start: 2rem;
+}
+
+/* ── A door ──────────────────────────────────────────────── */
+.world-door {
+  /* One unit of the wall the door is cut in. */
+  --unit: min(calc((20cqi - 2rem) / 540), calc((100svh - 30rem) / 700));
+  display: flex;
+  flex-direction: column;
+  inline-size: 100%;
+  block-size: 100%;
+  text-align: start;
+  cursor: pointer;
+  transition: opacity 420ms var(--ease-out);
+}
+.world-wall__doors li {
+  display: flex;
+}
+/* A door with the light of its world: around it, and on the floor before it.
+   --w and --h are its size in units of the wall it is cut in, --unit one unit.
+   The light lies on the wall behind every door beside it, so whatever holds
+   these is `isolation: isolate` itself. The fall of the light is a mask:
+   color-mix() with a var() is lost on a rule for two pseudo-elements at
+   once (Tailwind's fallback writes an empty selector). */
+.lit-door {
+  --beam: color-mix(in srgb, var(--sc-glow) 46%, var(--sc-sky-4));
+  position: relative;
+  display: block;
+  flex: none;
+  inline-size: calc(var(--w) * var(--unit));
+  block-size: calc(var(--h) * var(--unit));
+}
+.lit-door > .opening {
+  --depth: 6px;
   position: absolute;
   inset: 0;
+}
+.lit-door::before,
+.lit-door::after {
+  content: '';
+  position: absolute;
   z-index: -1;
-  pointer-events: none;
+  opacity: var(--lit, 0.8);
+  transition: opacity 620ms var(--ease-out);
+  background: var(--beam);
+  mask-image: radial-gradient(
+    closest-side,
+    color-mix(in srgb, black 90%, transparent) 22%,
+    color-mix(in srgb, black 60%, transparent) 42%,
+    color-mix(in srgb, black 30%, transparent) 60%,
+    color-mix(in srgb, black 9%, transparent) 80%,
+    transparent
+  );
+}
+.lit-door::before {
+  inset: -46% -84% -30%;
+  clip-path: inset(0 0 calc(30% / 1.76));
+}
+/* On the floor it lies like a long, thin pool. */
+.lit-door::after {
+  inset: auto -48% -17%;
+  block-size: 34%;
+  clip-path: inset(50% 0 0);
+}
+/* At night a lamp says more than daylight, so there is less of it. */
+:root[data-appearance='dark'] .lit-door {
+  --lit: 0.42;
+}
+.lit-door .opening-view {
+  transition: transform 1400ms var(--ease-out);
+}
+.world-door .lit-door {
+  margin-block-start: auto;
+}
+.world-door:is(:hover, :focus-visible, [data-chosen]) .lit-door::before,
+.world-door:is(:hover, :focus-visible, [data-chosen]) .lit-door::after {
+  opacity: calc(var(--lit, 0.8) + 0.2);
+}
+:root:is([data-motion='full'], [data-motion='light']) .world-door:is(:hover, :focus-visible, [data-chosen]) .opening-view {
+  transform: scale(1.07);
+}
+.world-wall__doors[data-chosen] .world-door:not([data-chosen]) {
+  opacity: 0.45;
 }
 
-/* ── Panel ───────────────────────────────────────────────── */
-.world-explorer {
-  position: fixed;
-  inset: 0;
-  z-index: 90;
-  display: grid;
-  place-items: center;
-  padding: var(--space-4);
-  overscroll-behavior: contain;
-}
-.world-explorer__panel {
+.world-door__words {
   position: relative;
-  inline-size: min(100%, 72rem);
-  max-block-size: 94dvh;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-}
-/* Compact is switched on by WorldExplorer (COMPACT_QUERY), not by a media
-   query here, so markup and layout can never disagree. */
-.world-explorer__panel[data-compact] {
-  inline-size: min(100%, 36rem);
-}
-@media (max-width: 639.98px) {
-  .world-explorer {
-    place-items: end stretch;
-    padding: 0;
-  }
-  .world-explorer__panel[data-compact] {
-    inline-size: 100%;
-    border-inline: 0;
-    border-block-end: 0;
-    border-end-start-radius: 0;
-    border-end-end-radius: 0;
-    padding-block-end: env(safe-area-inset-bottom, 0px);
-  }
-}
-
-/* ── A world's colours: background, primary, accent ──────── */
-.world-swatch {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  flex-shrink: 0;
-  inline-size: 4.5rem;
-  block-size: 2.25rem;
-  outline: 1px solid var(--foreground);
-  outline-offset: -1px;
+  align-content: start;
+  flex: none;
+  min-block-size: 8.5rem;
+  margin-block-start: 0;
+  padding-block-start: 1.15rem;
 }
-.world-swatch > :first-child {
-  grid-column: 2;
+/* The floor: one line under all the doors. The accent runs along it. */
+.world-door__words::before,
+.world-door__words::after {
+  content: '';
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0 calc(-1 * clamp(1rem, 2vw, 2rem));
+  block-size: 1px;
+  background: var(--border-strong);
+}
+li:last-child .world-door__words::before {
+  inset-inline-end: 0;
+}
+.world-door__words::after {
+  inset-inline-end: 0;
+  block-size: 2px;
   background: var(--primary);
+  transform: scaleX(0);
+  transform-origin: var(--line-x) 50%;
+  transition: transform 520ms var(--ease-out);
 }
-.world-swatch > :last-child {
-  background: var(--gradient-mid);
+.world-door:is(:hover, :focus-visible, [aria-current], [data-chosen]) .world-door__words::after {
+  transform: none;
 }
-.world-swatch[data-world='original'] > :last-child {
-  background: var(--mark);
+.world-door:focus-visible {
+  outline-offset: 0.5rem;
 }
-
-/* ── Live preview page ──────────────────────────────────── */
-.world-preview {
-  block-size: 100%;
+.world-door__name {
+  font-family: var(--font-heading);
+  font-size: var(--type-h3-size);
+  font-weight: var(--type-h3-weight);
+  line-height: var(--type-h3-line);
+  letter-spacing: var(--type-h3-track);
 }
-.wp-page {
-  position: relative;
-  display: grid;
-  gap: var(--space-5);
-  padding: var(--space-4) var(--space-6) var(--space-6);
+.world-door__line {
+  margin-block-start: 0.3rem;
+  font-size: var(--type-ui-body-size);
+  line-height: 1.4;
+  text-wrap: balance;
 }
-.wp-nav {
+.world-door__source,
+.world-door__here {
+  margin-block-start: 0.3rem;
+  font-size: var(--type-ui-meta-size);
+  line-height: 1.4;
+  color: var(--muted-foreground);
+}
+.world-door__here {
+  color: var(--primary);
+}
+.world-wall__foot {
   display: flex;
   flex-wrap: wrap;
-  gap: 0 var(--space-5);
-  font-size: max(0.875rem, var(--type-ui-label-size));
-}
-.wp-nav__name {
-  margin-inline-end: auto;
-  font-weight: 600;
-}
-.wp-nav__item--active {
-  text-decoration: underline 2px;
-  text-underline-offset: 0.35em;
-}
-.wp-headline {
-  font-family: var(--font-heading);
-  font-size: clamp(1.75rem, 1rem + 1.7vw, 2.5rem);
-  line-height: var(--type-h1-line);
-  letter-spacing: var(--type-h1-track);
-  font-weight: var(--type-display-weight);
-  color: var(--foreground);
-}
-.wp-actions {
-  display: flex;
   align-items: center;
-  gap: var(--space-5);
+  gap: 0.25rem 2.5rem;
+  padding-block: 0.75rem max(1rem, env(safe-area-inset-bottom));
 }
-.wp-btn {
-  position: relative;
-  overflow: hidden;
-  display: inline-flex;
-  align-items: center;
-  min-block-size: 2.75rem;
-  padding-inline: 1.25rem;
-  border-radius: var(--btn-radius-md);
-  background: var(--btn-primary-gradient);
-  color: var(--text-on-primary);
-  font-size: max(0.875rem, var(--type-ui-label-size));
-  font-weight: 600;
-  white-space: nowrap;
-}
-.wp-card {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0 var(--space-4);
-  padding: var(--space-3) var(--space-4);
-}
-.wp-card__label {
-  font-family: var(--font-heading);
-  font-size: var(--type-h4-size);
-  font-weight: 600;
-}
-.wp-meta {
-  font-size: max(0.875rem, var(--type-ui-meta-size));
+.world-wall__foot p {
   color: var(--muted-foreground);
 }
 
-/* The preview is a still snapshot of the world: no entrance motion,
-   no looping art, and the loader shows its finished, still mark. */
-.world-preview,
-.world-preview::before,
-.world-preview::after,
-.world-preview *,
-.world-preview *::before,
-.world-preview *::after {
-  animation: none !important;
+/* ── Narrow screens: small doors beside their names ──────── */
+@media (max-width: 899.98px) {
+  .world-wall__inner {
+    grid-template-rows: auto auto 1fr;
+  }
+  .world-wall__doors {
+    align-self: start;
+    grid-template-columns: 1fr;
+    padding-block-start: clamp(0.75rem, 2.4svh, 1.75rem);
+  }
+  .world-door {
+    --unit: min(4.4rem / 560, 8.6svh / 740);
+    flex-direction: row;
+    align-items: end;
+    gap: 1.25rem;
+    padding-block: clamp(0.6rem, 1.5svh, 1rem);
+    border-block-end: 1px solid var(--border-subtle);
+  }
+  .world-door .lit-door {
+    margin-block: 0;
+    margin-inline-end: calc(560 * var(--unit) - var(--w) * var(--unit));
+  }
+  .world-door .opening {
+    --depth: 3px;
+  }
+  .world-door__words {
+    flex: 1;
+    min-block-size: 0;
+    padding-block: 0;
+    align-self: center;
+  }
+  .world-door__words::before,
+  .world-door__words::after,
+  .world-door__source {
+    display: none;
+  }
+  .world-door__line {
+    margin-block-start: 0.1rem;
+  }
+  .world-door[aria-current] .world-door__name {
+    color: var(--primary);
+  }
+  .world-door:focus-visible {
+    outline-offset: 0;
+  }
+  .world-wall__foot {
+    align-content: end;
+  }
 }
-.world-preview .alux-mark__sheen-layer {
-  display: none;
+/* A phone on its side: the wall is lower than the doors, so it scrolls. */
+@media (min-width: 900px) and (max-height: 640px) {
+  .world-door {
+    --unit: min(calc((20cqi - 2rem) / 540), 11rem / 700);
+  }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .world-motif,
-  .world-motif::before {
-    animation: none !important;
+/* ── A page with nothing to show (StatusPage.tsx) ────────── */
+/* The wall, a few words, and a door that is open. */
+.status-page {
+  isolation: isolate;
+  display: grid;
+  align-content: center;
+  gap: 3rem;
+  min-block-size: calc(100svh - var(--header-height));
+  padding: 2rem var(--page-gutter) 5rem;
+  /* The light of the door reaches past the edge; the page does not. */
+  overflow-x: clip;
+}
+.status-page > .lit-door {
+  --unit: min(34vw, 11rem) / 520;
+  order: -1;
+}
+@media (min-width: 768px) {
+  .status-page {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    padding-inline-end: calc(var(--page-gutter) + 5vw);
+  }
+  .status-page > .lit-door {
+    --unit: min(26vw / 520, 64svh / 660);
+    order: 0;
   }
 }

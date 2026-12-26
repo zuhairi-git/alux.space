@@ -3,6 +3,28 @@ import type { HomeLocaleCopy } from '../../data/homeCopy';
 export default {
   name: 'Ali Al-Zuhairi',
   statement: 'es ==responsable de producto y líder de diseño== en Helsinki y transforma sistemas empresariales y de IA complejos en ==productos en los que las personas confían.==',
+  door: {
+    place: 'Helsinki',
+    headline: 'Productos\ndignos de\n==confianza.==',
+    body: 'Responsable de producto y líder de diseño. Convierto sistemas empresariales y de IA complejos en productos serenos y claros.',
+    action: 'Ver los trabajos',
+    follow: 'Sigue la luz.',
+    scroll: 'Desplázate para caminar',
+  },
+  work: {
+    eyebrow: 'Trabajos seleccionados',
+    title: 'Hechos para la complejidad real.',
+    line: 'Donde un error cuesta dinero, salud, confianza o un empleo.',
+    entries: {
+      'market-intelligence': 'Análisis donde cada dato enlaza a su fuente.',
+      'healthcare-prioritization': 'Normas, deuda técnica e ingresos, sopesados.',
+      delegate: 'Agentes de IA que puedes frenar y revisar.',
+      jobseeking: 'Búsqueda que explica por qué encajas.',
+    },
+  },
+  path: { title: 'De Damasco a Helsinki.' },
+  stops: { label: 'El camino por esta página', door: 'La puerta', work: 'Los trabajos', path: 'El camino hasta aquí', room: 'La habitación', shore: 'La otra orilla' },
+
   works: {
     groups: { all: 'Todos', flagship: 'Productos', strategy: 'Estrategia e IA', games: 'Juegos' },
     find: 'Buscar',
@@ -43,7 +65,6 @@ export default {
       points: ['Establecí patrones de UX móvil, ciclos de pruebas de usabilidad y bibliotecas de componentes.'],
     },
   ],
-  journey: '==De Damasco a Helsinki== he trabajado en IA centrada en las personas y plataformas empresariales, combinando estrategia de producto, arquitectura de sistemas y práctica de diseño.',
   about: [
     'Transformo flujos complejos, requisitos normativos y capacidades probabilísticas de IA en sistemas comprensibles.',
     'Trabajo con gestión de producto, sistemas de diseño y arquitectura frontend para convertir planes estratégicos en software verificable y listo para producción.',
@@ -86,6 +107,4 @@ export default {
   openAudioStudioCta: 'Abrir el estudio de audio',
   contactTitle: '¿Estás creando un producto ambicioso de IA o ampliando un sistema de diseño?',
   contactLinkedin: 'Conectar en LinkedIn',
-  contactBody: 'Combino gestión de producto, arquitectura de sistemas de diseño e ingeniería multiplataforma para crear experiencias claras y medibles en iOS, Android y la web.',
-  contactDesignSystem: 'Explorar el sistema de diseño Alux',
 } satisfies HomeLocaleCopy;

@@ -4,8 +4,8 @@ import { useLanguage } from '@/context/LanguageContext';
 import { useTranslations } from '@/hooks/useTranslations';
 
 /**
- * Says that the current language is machine-translated: a quiet line under the
- * header, in plain sight on every page of that language.
+ * Says that the current language is machine-translated, as a quiet line of its
+ * own. The footer says the same in its small print, on every page.
  *
  * Which languages get it comes from `machineTranslated` in src/i18n.ts, so a
  * new language declares its own status instead of being hard-coded here.

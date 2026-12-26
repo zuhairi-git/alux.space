@@ -8,11 +8,7 @@
     "designSystem": "Designsystem",
     "search": "Suche",
     "menu": "Menü",
-    "main": "Hauptnavigation",
-    "liveApps": "Interaktive Prototypen",
-    "strategyCases": "Strategie und Systeme",
-    "aiSeries": "Reihe zu KI-nativer UX",
-    "games": "Spiele und verspielte Apps"
+    "main": "Hauptnavigation"
   },
   "close": "Schließen",
   "command": {
@@ -29,8 +25,8 @@
     "hintSelect": "Öffnen",
     "world": {
       "travel": "Reise nach {{world}}",
-      "openExplorer": "Welten-Explorer öffnen",
-      "openExplorerSubtitle": "Jede Welt vor der Reise ansehen",
+      "openExplorer": "Welt wählen",
+      "openExplorerSubtitle": "Fünf Türen, eine Website",
       "appearanceTo": "Darstellung: {{mode}}"
     }
   },
@@ -148,16 +144,12 @@
   },
   "footer": {
     "copyright": "Alle Rechte vorbehalten.",
-    "quickLinks": "Website erkunden",
-    "portfolio": "Ausgewählte Projekte",
     "contact": "Kontakt",
     "location": "Helsinki, Finnland",
     "profession": "Product Owner und Design Lead",
     "aria": {
-      "siteFooter": "Fußzeile mit Navigation, Fallstudien und Social-Media-Links",
-      "socialPlatform": "Soziale Plattform",
-      "quickLinks": "Schnellnavigation",
-      "portfolioLinks": "Links zu Portfolio und Projekten"
+      "siteFooter": "Fußzeile",
+      "quickLinks": "Links der Website"
     }
   },
   "languageSwitcher": {
@@ -238,30 +230,23 @@
     "label": "Welt",
     "original": {
       "name": "Original",
-      "tagline": "Die ALUX-Identität",
-      "description": "Klar, redaktionell und präzise: die eigene Designsprache des Studios, hell oder dunkel."
+      "tagline": "Ein Bootshaus am Meer"
     },
     "nebula": {
       "name": "Nebula",
-      "tagline": "Himmlische Atmosphäre",
-      "description": "Die kosmische Aurora: tiefer Nachthimmel, violettes Licht und ein sanftes, ätherisches Leuchten."
+      "tagline": "Ein Schiff über den Wolken"
     },
     "multiverse": {
       "name": "Multiversum",
-      "tagline": "Tusche, Raster und Bewegung",
-      "description": "Comic-Energie: getuschte Panels, Rasterdruck, versetzte Farben und Animation auf Zweien."
+      "tagline": "Eine Stadt, mit Tinte gedruckt"
     },
     "hextech": {
       "name": "Hextech",
-      "tagline": "Handwerk trifft arkane Ingenieurskunst",
-      "description": "Messing, Saphir und Smaragd: gravierte Oberflächen, Art-déco-Geometrie und magisches Licht."
+      "tagline": "Eine Werkstatt am Kanal"
     },
     "trisolaris": {
       "name": "Trisolaris",
-      "tagline": "Physik am Rand des Bekannten",
-      "description": "Monochrome Instrumente, Bahnmechanik und eine lebendige Dreikörpersimulation, die du stören kannst.",
-      "eraStable": "Stabile Ära",
-      "eraChaotic": "Chaotische Ära"
+      "tagline": "Eine Station, die in den Himmel lauscht"
     }
   },
   "appearance": {
@@ -276,28 +261,16 @@
     "unsupportedNote": "Deine Darstellungswahl bleibt erhalten und kehrt in Welten zurück, die sie unterstützen."
   },
   "worldExplorer": {
-    "open": "Welten erkunden",
-    "title": "Welten-Explorer",
-    "subtitle": "Eine Plattform, viele Realitäten. Wähle die Welt, in der du ALUX erleben möchtest.",
+    "open": "Eine andere Welt wählen",
+    "title": "Wähle deine Welt",
+    "subtitle": "Hinter jeder Tür steht dieselbe Website, in anderem Licht.",
     "current": "Du bist hier",
-    "enter": "{{world}} betreten",
     "preparing": "{{world}} wird vorbereitet…",
     "entered": "Jetzt in {{world}}",
-    "close": "Welten-Explorer schließen",
+    "close": "Wand mit den Türen schließen",
     "worldsLabel": "Welten",
-    "previewLabel": "Live-Vorschau von {{world}}",
-    "previewHeadline": "Komplexe Systeme in Produkte verwandeln, denen Menschen vertrauen",
-    "previewCta": "Arbeiten ansehen",
-    "previewCard": "Fallstudie",
-    "previewMeta": "Produktstrategie · Designsysteme",
-    "degraded": "Einige Details von {{world}} laden noch und erscheinen gleich.",
-    "hint": "Mit den Pfeiltasten Vorschau, mit Enter reisen.",
-    "ambient": "Umgebungsbewegung",
-    "ambientDescription": "Bewegte Hintergrundeffekte anhalten",
+    "degraded": "Ein Teil von {{world}} lädt noch und erscheint gleich.",
     "inspiredBy": "Inspiriert von {{title}}",
-    "chooseTitle": "Wähle eine Welt",
-    "chooseSubtitle": "Tippe auf eine Welt, um das Aussehen der ganzen Website zu ändern.",
-    "change": "Ändern",
     "undo": "Rückgängig",
     "undoLabel": "Rückgängig: zurück zu {{world}}"
   },
@@ -313,5 +286,10 @@
   "comingSoon": {
     "title": "Demnächst",
     "body": "Diese Seite ist noch nicht fertig. Die abgeschlossenen Arbeiten findest du im Portfolio."
+  },
+  "motion": {
+    "label": "Bewegung",
+    "turnOff": "Bewegung ausschalten",
+    "turnOn": "Bewegung einschalten"
   }
 }

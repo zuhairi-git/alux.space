@@ -14,13 +14,12 @@ interface ChapterDividerProps {
 }
 
 /**
- * ChapterDivider — the break between the sections of an article: a thick
- * rule, the heading under it, and a quiet link back to the top at the far end
- * of the same line.
+ * ChapterDivider: the break between the sections of an article. Room, the
+ * heading, and a quiet link back to the top at the far end of the same line.
  */
 export default function ChapterDivider({ title, id, backToTop, topHref = '#main-content', size = 'md' }: ChapterDividerProps) {
   return (
-    <div className="chapter-divider rule-t-strong flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2 pt-4">
+    <div className="chapter-divider flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2 pt-4">
       <h2 id={id} tabIndex={id ? -1 : undefined} className={`${size === 'lg' ? 'type-h1' : 'type-h2'} scroll-mt-24 text-[var(--foreground)]`}>
         {title}
       </h2>

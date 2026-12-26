@@ -4,12 +4,12 @@ import Mark from '@/components/ui/Mark';
 const MARKED = /==(.+?)==/g;
 
 /**
- * Turns `==phrase==` in a plain string into a highlighted phrase:
+ * Sets `==phrase==` in a plain string in the accent colour:
  *
  *   marked('I turned ==11 roadmaps into one==.')
  *
  * A string without marks comes back as it is, so it is safe around any copy.
- * Translations mark their own phrase. `animate` draws the strokes on arrival.
+ * Translations mark their own phrase. `animate` lets the colour come up on arrival.
  */
 export function marked(text: string, options: { animate?: boolean } = {}): ReactNode {
   if (!text.includes('==')) return text;

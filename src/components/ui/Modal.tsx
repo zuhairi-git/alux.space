@@ -114,7 +114,7 @@ export default function Modal({
     >
       {/* Backdrop */}
       <div
-        className="ds-backdrop absolute inset-0 bg-black/60"
+        className="ds-backdrop absolute inset-0"
         onClick={onClose}
         aria-hidden="true"
       />
@@ -128,14 +128,12 @@ export default function Modal({
         className={[
           'ds-dialog relative w-full',
           sizeClasses[size],
-          'rounded-[var(--radius-2xl)] shadow-xl',
-          'bg-[var(--background)] border border-[var(--card-border)]',
           className,
         ].join(' ')}
       >
         {/* Header */}
         {title && (
-          <div className="flex items-center justify-between gap-4 px-6 py-3 rule-b">
+          <div className="flex items-center justify-between gap-4 px-6 pt-4 pb-1">
             <h2 id={titleId} className="type-ui-title text-[var(--foreground)]">
               {title}
             </h2>

@@ -8,11 +8,7 @@
     "designSystem": "Sistema de diseño",
     "search": "Buscar",
     "menu": "Menú",
-    "main": "Navegación principal",
-    "liveApps": "Prototipos interactivos",
-    "strategyCases": "Estrategia y sistemas",
-    "aiSeries": "Serie sobre UX nativa de IA",
-    "games": "Juegos y apps lúdicas"
+    "main": "Navegación principal"
   },
   "close": "Cerrar",
   "command": {
@@ -29,8 +25,8 @@
     "hintSelect": "Abrir",
     "world": {
       "travel": "Viajar a {{world}}",
-      "openExplorer": "Abrir el explorador de mundos",
-      "openExplorerSubtitle": "Previsualiza cada mundo antes de viajar",
+      "openExplorer": "Elegir un mundo",
+      "openExplorerSubtitle": "Cinco puertas, un sitio",
       "appearanceTo": "Apariencia: {{mode}}"
     }
   },
@@ -148,16 +144,12 @@
   },
   "footer": {
     "copyright": "Todos los derechos reservados.",
-    "quickLinks": "Explorar el sitio",
-    "portfolio": "Proyectos principales",
     "contact": "Contacto",
     "location": "Helsinki, Finlandia",
     "profession": "Responsable de producto y líder de diseño",
     "aria": {
-      "siteFooter": "Pie de página con navegación, casos de estudio y redes sociales",
-      "socialPlatform": "Red social",
-      "quickLinks": "Enlaces rápidos",
-      "portfolioLinks": "Enlaces al portafolio y a los proyectos"
+      "siteFooter": "Pie de página",
+      "quickLinks": "Enlaces del sitio"
     }
   },
   "languageSwitcher": {
@@ -238,30 +230,23 @@
     "label": "Mundo",
     "original": {
       "name": "Original",
-      "tagline": "La identidad ALUX",
-      "description": "Limpio, editorial y preciso: el lenguaje de diseño propio del estudio, en claro u oscuro."
+      "tagline": "Una casa de botes junto al mar"
     },
     "nebula": {
       "name": "Nebulosa",
-      "tagline": "Atmósfera celeste",
-      "description": "La aurora cósmica: cielos nocturnos profundos, luz violeta y un brillo suave y etéreo."
+      "tagline": "Un barco sobre las nubes"
     },
     "multiverse": {
       "name": "Multiverso",
-      "tagline": "Tinta, trama y movimiento",
-      "description": "Energía de cómic: viñetas entintadas, trama de semitono, color desregistrado y animación a dos fotogramas."
+      "tagline": "Una ciudad impresa en tinta"
     },
     "hextech": {
       "name": "Hextech",
-      "tagline": "Artesanía e ingeniería arcana",
-      "description": "Latón, zafiro y esmeralda: superficies grabadas, geometría art déco y luz mágica."
+      "tagline": "Un taller junto al canal"
     },
     "trisolaris": {
       "name": "Trisolaris",
-      "tagline": "Física al borde de lo conocido",
-      "description": "Instrumentos monocromos, mecánica orbital y una simulación viva de tres cuerpos que puedes perturbar.",
-      "eraStable": "Era estable",
-      "eraChaotic": "Era caótica"
+      "tagline": "Una estación que escucha el cielo"
     }
   },
   "appearance": {
@@ -276,28 +261,16 @@
     "unsupportedNote": "Tu preferencia de apariencia se conserva y vuelve en los mundos que la admiten."
   },
   "worldExplorer": {
-    "open": "Explorar mundos",
-    "title": "Explorador de mundos",
-    "subtitle": "Una plataforma, múltiples realidades. Elige el mundo en el que quieres vivir ALUX.",
+    "open": "Elegir otro mundo",
+    "title": "Elige tu mundo",
+    "subtitle": "Detrás de cada puerta está el mismo sitio, con otra luz.",
     "current": "Estás aquí",
-    "enter": "Entrar en {{world}}",
     "preparing": "Preparando {{world}}…",
     "entered": "Ahora en {{world}}",
-    "close": "Cerrar el explorador de mundos",
+    "close": "Cerrar la pared de puertas",
     "worldsLabel": "Mundos",
-    "previewLabel": "Vista previa en vivo de {{world}}",
-    "previewHeadline": "Convertir sistemas complejos en productos en los que la gente confía",
-    "previewCta": "Ver trabajos",
-    "previewCard": "Caso de estudio",
-    "previewMeta": "Estrategia de producto · Sistemas de diseño",
-    "degraded": "Algunos detalles de {{world}} aún se están cargando y aparecerán en breve.",
-    "hint": "Usa las flechas para previsualizar y Enter para viajar.",
-    "ambient": "Movimiento ambiental",
-    "ambientDescription": "Pausar los efectos de fondo en movimiento",
+    "degraded": "Parte de {{world}} aún se está cargando y aparecerá en breve.",
     "inspiredBy": "Inspirado en {{title}}",
-    "chooseTitle": "Elige un mundo",
-    "chooseSubtitle": "Toca un mundo para cambiar el aspecto de todo el sitio.",
-    "change": "Cambiar",
     "undo": "Deshacer",
     "undoLabel": "Deshacer: volver a {{world}}"
   },
@@ -313,5 +286,10 @@
   "comingSoon": {
     "title": "Próximamente",
     "body": "Esta página aún no está lista. El trabajo terminado está en el portafolio."
+  },
+  "motion": {
+    "label": "Movimiento",
+    "turnOff": "Desactivar el movimiento",
+    "turnOn": "Activar el movimiento"
   }
 }

@@ -8,11 +8,7 @@
     "designSystem": "Designsystem",
     "search": "Sök",
     "menu": "Meny",
-    "main": "Huvudnavigering",
-    "liveApps": "Interaktiva prototyper",
-    "strategyCases": "Strategi och system",
-    "aiSeries": "Serie om AI-baserad UX",
-    "games": "Spel och lekfulla appar"
+    "main": "Huvudnavigering"
   },
   "close": "Stäng",
   "command": {
@@ -29,8 +25,8 @@
     "hintSelect": "Öppna",
     "world": {
       "travel": "Res till {{world}}",
-      "openExplorer": "Öppna världsutforskaren",
-      "openExplorerSubtitle": "Förhandsgranska varje värld innan du reser",
+      "openExplorer": "Välj en värld",
+      "openExplorerSubtitle": "Fem dörrar, en webbplats",
       "appearanceTo": "Utseende: {{mode}}"
     }
   },
@@ -148,16 +144,12 @@
   },
   "footer": {
     "copyright": "Alla rättigheter förbehållna.",
-    "quickLinks": "Utforska webbplatsen",
-    "portfolio": "Huvudprojekt",
     "contact": "Kontakta mig",
     "location": "Helsingfors, Finland",
     "profession": "Produktägare och designledare",
     "aria": {
-      "siteFooter": "Sidfot med navigering, fallstudier och sociala länkar",
-      "socialPlatform": "Social plattform",
-      "quickLinks": "Snabblänkar",
-      "portfolioLinks": "Länkar till portfolio och projekt"
+      "siteFooter": "Sidfot",
+      "quickLinks": "Webbplatsens länkar"
     }
   },
   "languageSwitcher": {
@@ -238,30 +230,23 @@
     "label": "Värld",
     "original": {
       "name": "Original",
-      "tagline": "ALUX-identiteten",
-      "description": "Ren, redaktionell och exakt: studions eget formspråk, i ljust eller mörkt."
+      "tagline": "Ett båthus vid havet"
     },
     "nebula": {
       "name": "Nebulosa",
-      "tagline": "Himmelsk atmosfär",
-      "description": "Det kosmiska norrskenet: djup natthimmel, violett ljus och ett mjukt, eteriskt sken."
+      "tagline": "Ett skepp ovanför molnen"
     },
     "multiverse": {
       "name": "Multiversum",
-      "tagline": "Bläck, raster och rörelse",
-      "description": "Serietidningsenergi: tuschade rutor, rastertryck, förskjutna färger och animation på tvåor."
+      "tagline": "En stad tryckt i bläck"
     },
     "hextech": {
       "name": "Hextech",
-      "tagline": "Hantverk möter arkan ingenjörskonst",
-      "description": "Mässing, safir och smaragd: graverade ytor, art déco-geometri och magiskt ljus."
+      "tagline": "En verkstad vid kanalen"
     },
     "trisolaris": {
       "name": "Trisolaris",
-      "tagline": "Fysik vid gränsen till det kända",
-      "description": "Monokroma instrument, banmekanik och en levande trekropparssimulering som du kan störa.",
-      "eraStable": "Stabil era",
-      "eraChaotic": "Kaotisk era"
+      "tagline": "En station som lyssnar på himlen"
     }
   },
   "appearance": {
@@ -276,28 +261,16 @@
     "unsupportedNote": "Ditt val av utseende sparas och återkommer i världar som stöder det."
   },
   "worldExplorer": {
-    "open": "Utforska världar",
-    "title": "Världsutforskaren",
-    "subtitle": "En plattform, flera verkligheter. Välj världen där du vill uppleva ALUX.",
+    "open": "Välj en annan värld",
+    "title": "Välj din värld",
+    "subtitle": "Bakom varje dörr finns samma webbplats, i ett annat ljus.",
     "current": "Du är här",
-    "enter": "Gå in i {{world}}",
     "preparing": "Förbereder {{world}}…",
     "entered": "Nu i {{world}}",
-    "close": "Stäng världsutforskaren",
+    "close": "Stäng väggen med dörrar",
     "worldsLabel": "Världar",
-    "previewLabel": "Liveförhandsvisning av {{world}}",
-    "previewHeadline": "Från komplexa system till produkter som människor litar på",
-    "previewCta": "Utforska arbeten",
-    "previewCard": "Fallstudie",
-    "previewMeta": "Produktstrategi · Designsystem",
-    "degraded": "Vissa detaljer i {{world}} laddas fortfarande och visas snart.",
-    "hint": "Förhandsgranska med piltangenterna, res med Enter.",
-    "ambient": "Bakgrundsrörelse",
-    "ambientDescription": "Pausa de rörliga bakgrundseffekterna",
+    "degraded": "En del av {{world}} laddas fortfarande och visas snart.",
     "inspiredBy": "Inspirerad av {{title}}",
-    "chooseTitle": "Välj en värld",
-    "chooseSubtitle": "Tryck på en värld för att ändra hela webbplatsens utseende.",
-    "change": "Byt",
     "undo": "Ångra",
     "undoLabel": "Ångra: tillbaka till {{world}}"
   },
@@ -313,5 +286,10 @@
   "comingSoon": {
     "title": "Kommer snart",
     "body": "Den här sidan är inte klar än. Det färdiga arbetet finns i portfolion."
+  },
+  "motion": {
+    "label": "Rörelse",
+    "turnOff": "Stäng av rörelse",
+    "turnOn": "Slå på rörelse"
   }
 }

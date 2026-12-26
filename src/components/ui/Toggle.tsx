@@ -72,16 +72,12 @@ export default function Toggle({
         onClick={handleClick}
         onKeyDown={handleKeyDown}
         className={[
-          'ds-toggle relative inline-flex shrink-0 rounded-full',
+          'ds-toggle relative inline-flex shrink-0',
           // The track is small; the area that takes a tap is 44px tall.
           "after:absolute after:-inset-x-1 after:-inset-y-2.5 after:content-['']",
           'transition-colors duration-200 ease-out',
-          'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)]',
           'cursor-pointer',
           trackSize[size],
-          checked
-            ? 'bg-primary'
-            : 'bg-foreground/25',
           disabled && 'opacity-50 cursor-not-allowed',
         ]
           .filter(Boolean)
@@ -90,7 +86,7 @@ export default function Toggle({
         <span
           aria-hidden="true"
           className={[
-            'absolute rounded-full bg-white shadow-sm',
+            'ds-toggle__bead absolute',
             'transition-transform duration-200 ease-out',
             thumbOffset[size],
             thumbSize[size],

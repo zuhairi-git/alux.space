@@ -1,125 +1,46 @@
 /* ============================================================
-   ALUX WORLDS — engine layer
+   ALUX WORLDS: what all five share
    ============================================================
-   Shared mechanics every world builds on. World stylesheets
-   (original / nebula / multiverse / hextech / trisolaris .css)
-   override the tokens declared here and add their own art.
+   A world is a wall with a door in it and a landscape behind the
+   door. Where each part of it lives:
+     scenes.css       every colour, in one table
+     <world>.css      its typefaces, its manner, the shape of its corners
+     src/scenery      its door, its pictures, its drawings
+   This file is the machinery between them: travelling from one to
+   another, waiting, changing the language.
 
-   Selector conventions
-     Tokens      [data-world='x']                         (html or any .world-scope)
-                 [data-world='x'][data-appearance='dark'] (appearance-specific)
-     Components  :is(:root, .world-scope)[data-world='x'] .hook
-                 — beats the .theme-* rules in globals.css and the
-                 Tailwind utility layer, and also styles the live
-                 previews in the World Explorer, which scope a world
-                 to a single element.
-     Never style layout (display, size, spacing) from a world;
-     only type, colour, surface, geometry, motion and decoration.
-
-   Hooks: .ds-btn(--variant) .ds-input .ds-badge .ds-dialog
-          .ds-backdrop .ds-tab .ds-toggle .ds-skeleton
-          .surface-* .theme-card* .alux-prose
+   Selectors
+     [data-world='x']                          <html>, or any element that shows
+     [data-world='x'][data-appearance='dark']  another world (.world-scope)
    ============================================================ */
 
-@property --mv-print {
-  syntax: '<percentage>';
-  inherits: false;
-  initial-value: 0%;
-}
-
-@property --hx-size {
-  syntax: '<length>';
-  inherits: false;
-  initial-value: 0px;
-}
-
-/* ── 1. Engine tokens (defaults = Original) ───────────────── */
 :root,
 [data-world] {
   --world-duration: 400ms;
   --world-ease: cubic-bezier(0.22, 1, 0.36, 1);
-
-  /* Ambient effect colours, read by the canvas effects. */
-  --fx-1: var(--primary);
-  --fx-2: var(--gradient-mid);
-  --fx-3: var(--gradient-end);
-  --fx-ink: var(--foreground);
-
-  /* Loading */
-  --skeleton-base: var(--fill);
-  --skeleton-sheen: linear-gradient(90deg, transparent, color-mix(in srgb, var(--foreground) 9%, transparent), transparent);
-  --skeleton-radius: var(--radius-sm);
-  --skeleton-block-radius: var(--radius-lg);
-  --skeleton-border: none;
-  --skeleton-speed: 1.6s;
-  --route-progress-size: 4px;
-  --route-progress-fill: var(--mark);
-  --route-progress-glow: none;
-  --veil-bg: var(--background);
 }
 
-/* ── 2. Page canvas ───────────────────────────────────────── */
-/* Worlds with an atmosphere paint the background on <html> so the
-   fixed atmosphere layer (z-index -1) shows between it and the page.
-   Page roots are `min-h-screen bg-background`; they go transparent. */
-html[data-atmosphere] {
-  background: var(--background);
-}
-html[data-atmosphere] body {
-  background: transparent;
-}
-html[data-atmosphere] :is(.min-h-screen, .min-h-dvh):is(.bg-background, .bg-\[var\(--background\)\]) {
-  background-color: transparent;
-}
-
-/* ── 3. Atmosphere host ──────────────────────────────────── */
-.world-atmosphere {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  overflow: hidden;
-  contain: strict;
-}
-.world-atmosphere::before,
-.world-atmosphere::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-.world-atmosphere__canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  animation: world-atmosphere-in 1400ms var(--world-ease) both;
-}
-@keyframes world-atmosphere-in {
-  from { opacity: 0; }
-}
-
-/* ── 4. World portal (View Transitions) ──────────────────── */
-/* The engine sets data-vt ('world' | 'appearance' | 'reduced'),
-   data-vt-from / data-vt-to and --vt-x / --vt-y / --vt-r (the
-   portal origin and the radius that covers the viewport). Each
-   world defines the exit of the world being left (old) and the
-   entrance of the world being entered (new). */
+/* ── 1. Travelling (View Transitions) ─────────────────────── */
+/* The engine sets data-vt ('world' | 'appearance' | 'reduced'), data-vt-to
+   and --vt-x / --vt-y / --vt-r (the point you walk toward and the radius that
+   covers the window). You step toward the wall, and the new world opens in the
+   shape of its own door. */
 html[data-vt]::view-transition-old(root),
 html[data-vt]::view-transition-new(root) {
   mix-blend-mode: normal;
 }
 html[data-vt='world']::view-transition-old(root) {
-  animation: vt-recede 620ms var(--ease-standard) both;
+  transform-origin: var(--vt-x) var(--vt-y);
+  animation: vt-step 1000ms cubic-bezier(0.5, 0, 0.2, 1) both;
 }
 html[data-vt='world']::view-transition-new(root) {
-  animation: vt-arrive 620ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: vt-door 1000ms cubic-bezier(0.6, 0, 0.2, 1) both;
 }
 html[data-vt='appearance']::view-transition-old(root) {
-  animation: vt-fade-out 280ms var(--ease-standard) both;
+  animation: vt-fade-out 520ms var(--ease-standard) both;
 }
 html[data-vt='appearance']::view-transition-new(root) {
-  animation: vt-fade-in 280ms var(--ease-standard) both;
+  animation: vt-fade-in 520ms var(--ease-standard) both;
 }
 html[data-vt='reduced']::view-transition-old(root) {
   animation: vt-fade-out 160ms linear both;
@@ -129,15 +50,36 @@ html[data-vt='reduced']::view-transition-new(root) {
 }
 @keyframes vt-fade-in { from { opacity: 0; } }
 @keyframes vt-fade-out { to { opacity: 0; } }
-@keyframes vt-recede {
-  to { opacity: 0; transform: scale(0.985); }
+@keyframes vt-step {
+  to { transform: scale(1.12); }
 }
-@keyframes vt-arrive {
-  from { opacity: 0; transform: scale(1.012); }
+@keyframes vt-door {
+  from { clip-path: var(--vt-shut); }
+  to { clip-path: var(--vt-open); }
+}
+html[data-vt-to='original'] {
+  --vt-shut: polygon(calc(var(--vt-x) + -0.01 * var(--vt-r)) calc(var(--vt-y) + 0.012 * var(--vt-r)), calc(var(--vt-x) + -0.01 * var(--vt-r)) calc(var(--vt-y) + -0.008 * var(--vt-r)), calc(var(--vt-x) + -0.005 * var(--vt-r)) calc(var(--vt-y) + -0.012 * var(--vt-r)), calc(var(--vt-x) + 0 * var(--vt-r)) calc(var(--vt-y) + -0.013 * var(--vt-r)), calc(var(--vt-x) + 0.005 * var(--vt-r)) calc(var(--vt-y) + -0.012 * var(--vt-r)), calc(var(--vt-x) + 0.01 * var(--vt-r)) calc(var(--vt-y) + -0.008 * var(--vt-r)), calc(var(--vt-x) + 0.01 * var(--vt-r)) calc(var(--vt-y) + 0.012 * var(--vt-r)));
+  --vt-open: polygon(calc(var(--vt-x) + -1.5 * var(--vt-r)) calc(var(--vt-y) + 1.86 * var(--vt-r)), calc(var(--vt-x) + -1.5 * var(--vt-r)) calc(var(--vt-y) + -1.26 * var(--vt-r)), calc(var(--vt-x) + -0.78 * var(--vt-r)) calc(var(--vt-y) + -1.74 * var(--vt-r)), calc(var(--vt-x) + 0 * var(--vt-r)) calc(var(--vt-y) + -1.89 * var(--vt-r)), calc(var(--vt-x) + 0.78 * var(--vt-r)) calc(var(--vt-y) + -1.74 * var(--vt-r)), calc(var(--vt-x) + 1.5 * var(--vt-r)) calc(var(--vt-y) + -1.26 * var(--vt-r)), calc(var(--vt-x) + 1.5 * var(--vt-r)) calc(var(--vt-y) + 1.86 * var(--vt-r)));
+}
+html[data-vt-to='nebula'] {
+  --vt-shut: polygon(calc(var(--vt-x) + -0.01 * var(--vt-r)) calc(var(--vt-y) + 0.012 * var(--vt-r)), calc(var(--vt-x) + -0.01 * var(--vt-r)) calc(var(--vt-y) + 0.002 * var(--vt-r)), calc(var(--vt-x) + -0.007 * var(--vt-r)) calc(var(--vt-y) + -0.008 * var(--vt-r)), calc(var(--vt-x) + -0 * var(--vt-r)) calc(var(--vt-y) + -0.014 * var(--vt-r)), calc(var(--vt-x) + 0.006 * var(--vt-r)) calc(var(--vt-y) + -0.012 * var(--vt-r)), calc(var(--vt-x) + 0.01 * var(--vt-r)) calc(var(--vt-y) + -0.004 * var(--vt-r)), calc(var(--vt-x) + 0.01 * var(--vt-r)) calc(var(--vt-y) + 0.012 * var(--vt-r)));
+  --vt-open: polygon(calc(var(--vt-x) + -1.55 * var(--vt-r)) calc(var(--vt-y) + 1.922 * var(--vt-r)), calc(var(--vt-x) + -1.55 * var(--vt-r)) calc(var(--vt-y) + 0.31 * var(--vt-r)), calc(var(--vt-x) + -1.116 * var(--vt-r)) calc(var(--vt-y) + -1.302 * var(--vt-r)), calc(var(--vt-x) + -0.062 * var(--vt-r)) calc(var(--vt-y) + -2.17 * var(--vt-r)), calc(var(--vt-x) + 0.992 * var(--vt-r)) calc(var(--vt-y) + -1.922 * var(--vt-r)), calc(var(--vt-x) + 1.488 * var(--vt-r)) calc(var(--vt-y) + -0.62 * var(--vt-r)), calc(var(--vt-x) + 1.55 * var(--vt-r)) calc(var(--vt-y) + 1.922 * var(--vt-r)));
+}
+html[data-vt-to='multiverse'] {
+  --vt-shut: polygon(calc(var(--vt-x) + -0.011 * var(--vt-r)) calc(var(--vt-y) + 0.013 * var(--vt-r)), calc(var(--vt-x) + -0.01 * var(--vt-r)) calc(var(--vt-y) + 0.002 * var(--vt-r)), calc(var(--vt-x) + -0.009 * var(--vt-r)) calc(var(--vt-y) + -0.012 * var(--vt-r)), calc(var(--vt-x) + 0 * var(--vt-r)) calc(var(--vt-y) + -0.013 * var(--vt-r)), calc(var(--vt-x) + 0.011 * var(--vt-r)) calc(var(--vt-y) + -0.014 * var(--vt-r)), calc(var(--vt-x) + 0.01 * var(--vt-r)) calc(var(--vt-y) + 0 * var(--vt-r)), calc(var(--vt-x) + 0.009 * var(--vt-r)) calc(var(--vt-y) + 0.013 * var(--vt-r)));
+  --vt-open: polygon(calc(var(--vt-x) + -1.68 * var(--vt-r)) calc(var(--vt-y) + 1.98 * var(--vt-r)), calc(var(--vt-x) + -1.56 * var(--vt-r)) calc(var(--vt-y) + 0.3 * var(--vt-r)), calc(var(--vt-x) + -1.38 * var(--vt-r)) calc(var(--vt-y) + -1.8 * var(--vt-r)), calc(var(--vt-x) + 0 * var(--vt-r)) calc(var(--vt-y) + -1.92 * var(--vt-r)), calc(var(--vt-x) + 1.62 * var(--vt-r)) calc(var(--vt-y) + -2.04 * var(--vt-r)), calc(var(--vt-x) + 1.5 * var(--vt-r)) calc(var(--vt-y) + 0 * var(--vt-r)), calc(var(--vt-x) + 1.38 * var(--vt-r)) calc(var(--vt-y) + 1.98 * var(--vt-r)));
+}
+html[data-vt-to='hextech'] {
+  --vt-shut: polygon(calc(var(--vt-x) + -0.01 * var(--vt-r)) calc(var(--vt-y) + 0.012 * var(--vt-r)), calc(var(--vt-x) + -0.01 * var(--vt-r)) calc(var(--vt-y) + -0.007 * var(--vt-r)), calc(var(--vt-x) + -0.005 * var(--vt-r)) calc(var(--vt-y) + -0.013 * var(--vt-r)), calc(var(--vt-x) + 0 * var(--vt-r)) calc(var(--vt-y) + -0.013 * var(--vt-r)), calc(var(--vt-x) + 0.005 * var(--vt-r)) calc(var(--vt-y) + -0.013 * var(--vt-r)), calc(var(--vt-x) + 0.01 * var(--vt-r)) calc(var(--vt-y) + -0.007 * var(--vt-r)), calc(var(--vt-x) + 0.01 * var(--vt-r)) calc(var(--vt-y) + 0.012 * var(--vt-r)));
+  --vt-open: polygon(calc(var(--vt-x) + -1.56 * var(--vt-r)) calc(var(--vt-y) + 1.86 * var(--vt-r)), calc(var(--vt-x) + -1.56 * var(--vt-r)) calc(var(--vt-y) + -1.02 * var(--vt-r)), calc(var(--vt-x) + -0.78 * var(--vt-r)) calc(var(--vt-y) + -1.92 * var(--vt-r)), calc(var(--vt-x) + 0 * var(--vt-r)) calc(var(--vt-y) + -1.92 * var(--vt-r)), calc(var(--vt-x) + 0.78 * var(--vt-r)) calc(var(--vt-y) + -1.92 * var(--vt-r)), calc(var(--vt-x) + 1.56 * var(--vt-r)) calc(var(--vt-y) + -1.02 * var(--vt-r)), calc(var(--vt-x) + 1.56 * var(--vt-r)) calc(var(--vt-y) + 1.86 * var(--vt-r)));
+}
+html[data-vt-to='trisolaris'] {
+  --vt-shut: polygon(calc(var(--vt-x) + -0.007 * var(--vt-r)) calc(var(--vt-y) + 0.014 * var(--vt-r)), calc(var(--vt-x) + -0.007 * var(--vt-r)) calc(var(--vt-y) + 0 * var(--vt-r)), calc(var(--vt-x) + -0.007 * var(--vt-r)) calc(var(--vt-y) + -0.014 * var(--vt-r)), calc(var(--vt-x) + 0 * var(--vt-r)) calc(var(--vt-y) + -0.014 * var(--vt-r)), calc(var(--vt-x) + 0.007 * var(--vt-r)) calc(var(--vt-y) + -0.014 * var(--vt-r)), calc(var(--vt-x) + 0.007 * var(--vt-r)) calc(var(--vt-y) + 0 * var(--vt-r)), calc(var(--vt-x) + 0.007 * var(--vt-r)) calc(var(--vt-y) + 0.014 * var(--vt-r)));
+  --vt-open: polygon(calc(var(--vt-x) + -1.224 * var(--vt-r)) calc(var(--vt-y) + 2.38 * var(--vt-r)), calc(var(--vt-x) + -1.224 * var(--vt-r)) calc(var(--vt-y) + 0 * var(--vt-r)), calc(var(--vt-x) + -1.224 * var(--vt-r)) calc(var(--vt-y) + -2.38 * var(--vt-r)), calc(var(--vt-x) + 0 * var(--vt-r)) calc(var(--vt-y) + -2.38 * var(--vt-r)), calc(var(--vt-x) + 1.224 * var(--vt-r)) calc(var(--vt-y) + -2.38 * var(--vt-r)), calc(var(--vt-x) + 1.224 * var(--vt-r)) calc(var(--vt-y) + 0 * var(--vt-r)), calc(var(--vt-x) + 1.224 * var(--vt-r)) calc(var(--vt-y) + 2.38 * var(--vt-r)));
 }
 
-/* Fallback portal for browsers without View Transitions: a veil
-   painted in the destination world's own tokens. */
+/* For browsers without View Transitions: a wall in the colour of the
+   destination covers the change, then lifts. */
 .world-portal-veil {
   position: fixed;
   inset: 0;
@@ -147,12 +89,12 @@ html[data-vt='reduced']::view-transition-new(root) {
   opacity: 0;
 }
 
-/* ── 5. Route progress ───────────────────────────────────── */
+/* ── 2. A page on its way ─────────────────────────────────── */
 .route-progress {
   position: fixed;
   inset-inline: 0;
   inset-block-start: 0;
-  block-size: var(--route-progress-size);
+  block-size: 2px;
   z-index: 70;
   overflow: hidden;
   pointer-events: none;
@@ -166,8 +108,7 @@ html[data-vt='reduced']::view-transition-new(root) {
   position: absolute;
   inset-block: 0;
   inline-size: 38%;
-  background: var(--route-progress-fill);
-  box-shadow: var(--route-progress-glow);
+  background: var(--primary);
   animation: route-progress-sweep 1.15s var(--ease-standard) infinite;
 }
 [dir='rtl'] .route-progress__bar {
@@ -182,15 +123,16 @@ html[data-vt='reduced']::view-transition-new(root) {
   to { transform: translateX(-280%); }
 }
 
-/* ── 6. Language veil ─────────────────────────────────────── */
+/* ── 3. Another language ──────────────────────────────────── */
+/* For a moment you stand before the bare wall, with the name of the language on it. */
 .language-veil {
   position: fixed;
   inset: 0;
   z-index: 80;
   display: grid;
   place-items: center;
-  padding: var(--space-6);
-  background: var(--veil-bg);
+  padding: var(--page-gutter);
+  background: var(--wall-light), var(--background);
   animation: veil-in 180ms var(--ease-out) both;
 }
 .language-veil[data-phase='revealing'] {
@@ -207,9 +149,10 @@ html[data-vt='reduced']::view-transition-new(root) {
 }
 .language-veil__language {
   font-family: var(--font-heading);
-  font-size: var(--type-h2-size);
-  line-height: var(--type-h2-line);
-  font-weight: var(--type-h2-weight);
+  font-size: var(--type-h1-size);
+  line-height: var(--type-h1-line);
+  letter-spacing: var(--type-h1-track);
+  font-weight: var(--type-h1-weight);
   color: var(--foreground);
   animation: veil-word-in 420ms var(--world-ease) both;
 }
@@ -222,8 +165,7 @@ html[data-vt='reduced']::view-transition-new(root) {
   from { opacity: 0; transform: translateY(6px); }
 }
 
-/* ── 7. Page loader (route-level suspense) ───────────────── */
-/* Shown only if a navigation suspends for more than ~200ms. */
+/* Shown only if a navigation takes longer than about 200ms. */
 .page-loader {
   min-block-size: 70dvh;
   display: grid;
@@ -232,7 +174,8 @@ html[data-vt='reduced']::view-transition-new(root) {
 }
 @keyframes page-loader-in { from { opacity: 0; } }
 
-/* ── 8. Travel status (world preparing outside the Explorer) ─ */
+/* ── 4. A note at the foot of the window ──────────────────── */
+/* A world being prepared, or the way back after a switch. */
 .world-travel-status {
   position: fixed;
   inset-inline: 0;
@@ -240,107 +183,73 @@ html[data-vt='reduced']::view-transition-new(root) {
   z-index: 75;
   display: flex;
   justify-content: center;
+  padding-inline: var(--page-gutter);
   pointer-events: none;
 }
-.world-travel-status__pill {
+.world-travel-status__note {
   pointer-events: auto;
   display: inline-flex;
   align-items: center;
-  gap: var(--space-3);
-  padding: var(--space-2) var(--space-4) var(--space-2) var(--space-2);
-  border-radius: var(--radius-full);
+  gap: var(--space-4);
+  padding: var(--space-2) var(--space-5);
+  border-radius: var(--btn-radius);
   animation: veil-in 200ms var(--ease-out) both;
 }
-.world-travel-status__pill--undo {
-  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
-}
-[dir='rtl'] .world-travel-status__pill--undo {
-  padding: var(--space-2) var(--space-4) var(--space-2) var(--space-2);
-}
 
-/* ── 9. Skeleton base ────────────────────────────────────── */
+/* ── 5. Where something is still to come ──────────────────── */
 .ds-skeleton {
-  position: relative;
-  overflow: hidden;
-  background: var(--skeleton-base);
-  border: var(--skeleton-border);
-  border-radius: var(--skeleton-radius);
-}
-.ds-skeleton--block {
-  border-radius: var(--skeleton-block-radius);
+  background: var(--fill);
+  animation: skeleton-breathe 1.8s ease-in-out infinite;
 }
 .ds-skeleton--circle {
-  border-radius: var(--radius-full);
+  border-radius: 9999px;
 }
-.ds-skeleton::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: var(--skeleton-sheen);
-  transform: translateX(-100%);
-  animation: skeleton-sheen var(--skeleton-speed) ease-in-out infinite;
-}
-[dir='rtl'] .ds-skeleton::after {
-  animation-direction: reverse;
-}
-@keyframes skeleton-sheen {
-  to { transform: translateX(100%); }
+@keyframes skeleton-breathe {
+  50% { opacity: 0.45; }
 }
 
-/* ── 10. World loader base ───────────────────────────────── */
-/* Loaders are authored on a 120px stage and scaled per size, so
-   orbits and paths stay exact. Physical left/top on purpose: a
-   loader has no reading direction. */
+/* ── 6. Loader: the light in the doorway ──────────────────── */
+/* The door of the world, and its light, which rises and sinks behind it.
+   src/components/worlds/WorldLoader.tsx draws the door from src/scenery. */
 .world-loader {
   display: inline-grid;
   justify-items: center;
-  color: var(--primary);
+  color: var(--foreground);
   vertical-align: middle;
 }
-.world-loader__frame {
-  position: relative;
-  inline-size: var(--world-loader-size);
+.world-loader__door {
+  display: block;
+  inline-size: auto;
   block-size: var(--world-loader-size);
-}
-.world-loader__stage {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 120px;
-  height: 120px;
-  transform: scale(var(--wl-scale));
-  transform-origin: 0 0;
-}
-.world-loader__stage > * {
-  position: absolute;
-  left: 0;
-  top: 0;
-}
-.wl-svg {
-  width: 120px;
-  height: 120px;
   overflow: visible;
 }
-.world-loader--sm { --world-loader-size: 24px; --wl-scale: 0.2; }
-.world-loader--md { --world-loader-size: 64px; --wl-scale: 0.5334; }
-.world-loader--lg { --world-loader-size: 120px; --wl-scale: 1; }
-.wl-glyph {
-  fill: currentColor;
+.world-loader--sm { --world-loader-size: 24px; }
+.world-loader--md { --world-loader-size: 72px; }
+.world-loader--lg { --world-loader-size: 132px; }
+.world-loader__sky { stop-color: var(--sc-sky-1); }
+.world-loader__low { stop-color: var(--sc-sky-4); }
+.world-loader__water { fill: var(--sc-water-1); }
+.world-loader__light { fill: var(--sc-glow); }
+.world-loader__frame { fill: none; stroke: currentColor; stroke-width: var(--loader-line, 12); }
+.world-loader--sm { --loader-line: 34; }
+.world-loader__light {
+  animation: loader-light 2.6s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
+}
+@keyframes loader-light {
+  from { transform: translateY(150px); }
+  to { transform: translateY(-190px); }
 }
 .world-loader__label {
   margin-block-start: var(--space-4);
   font-family: var(--font-kicker);
-  font-size: var(--type-kicker-size);
-  letter-spacing: var(--type-kicker-track);
-  text-transform: var(--type-kicker-case);
+  font-size: var(--type-ui-body-size);
   color: var(--muted-foreground);
 }
 
-/* ── 11. Reduced motion ──────────────────────────────────── */
+/* ── 7. Without movement ──────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
-  .ds-skeleton::after,
+  .ds-skeleton,
   .route-progress__bar,
-  .world-atmosphere *,
   .world-loader * {
     animation: none !important;
   }
@@ -349,22 +258,8 @@ html[data-vt='reduced']::view-transition-new(root) {
     opacity: 0.6;
   }
 }
-html[data-reduce-motion] .world-loader *,
-html[data-reduce-motion] .world-atmosphere * {
+/* A visitor who turned motion off still sees that something is loading:
+   loaders report progress, they are not decoration. */
+html[data-reduce-motion] .world-loader * {
   animation: none !important;
-}
-/* The user paused ambient motion from the World Explorer (WCAG 2.2.2).
-   Loaders keep moving: they report progress, they are not decoration. */
-html[data-ambient='paused'] :is(.world-atmosphere, .world-atmosphere *, .world-motif, .world-motif *),
-html[data-ambient='paused'] :is(.world-atmosphere, .world-motif)::before,
-html[data-ambient='paused'] :is(.world-atmosphere, .world-motif)::after {
-  animation: none !important;
-}
-/* Readers who ask for more contrast, or use forced colours, get a
-   plain page: the atmosphere is decoration and only adds noise
-   behind text. */
-@media (prefers-contrast: more), (forced-colors: active) {
-  .world-atmosphere {
-    display: none;
-  }
 }
