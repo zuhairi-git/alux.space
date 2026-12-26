@@ -19,7 +19,7 @@ interface SlideFrameProps {
 
 /**
  * One slide. The first is marked as current in the HTML, so it shows before
- * any script runs; after that the player moves the mark (useDeckSlide.ts),
+ * any script runs; after that the player moves the mark (use-deck-slide.ts),
  * which is why a difference on this element is expected while hydrating.
  */
 export function SlideFrame({ number, total, name, titleId, tone = 'plain', children }: SlideFrameProps) {

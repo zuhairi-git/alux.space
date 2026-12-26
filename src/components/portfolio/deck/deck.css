@@ -112,14 +112,27 @@
   color: inherit;
 }
 
-/* A world can draw the kicker as a box of its own, so only the accent it
-   reads is changed, and the box is no wider than its text. */
+/* A world can draw the kicker as a box of its own, or colour it from a token
+   of its own. So only the tokens it reads are changed, and the box is no wider
+   than its text. */
 .deck-slide .editorial-kicker {
   align-self: start;
 }
 
 .deck-slide[data-tone='accent'] .editorial-kicker {
   --project-accent: var(--project-accent-contrast);
+  --primary: var(--project-accent-contrast);
+  --hx-gold-ink: var(--project-accent-contrast);
+}
+
+/* The accent loses contrast on a tinted ground, so text there is set darker
+   (lighter in dark themes). Worked out on .deck, from the project's accent. */
+.deck {
+  --deck-accent-ink: color-mix(in oklab, var(--project-accent) 80%, var(--foreground));
+}
+
+.deck-tinted {
+  --project-accent: var(--deck-accent-ink);
 }
 
 /* A world can letter h3 like body text. These are set at the size of an h2. */

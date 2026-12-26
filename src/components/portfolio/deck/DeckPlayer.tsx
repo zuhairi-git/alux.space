@@ -60,7 +60,7 @@ export default function DeckPlayer({ labels, titles, language, slidesLang, slide
         dir={slidesDir}
         onClick={(event) => {
           const link = (event.target as HTMLElement).closest<HTMLElement>('[data-slide-to]');
-          if (!link) return;
+          if (!link || event.ctrlKey || event.metaKey || event.shiftKey) return;
           event.preventDefault();
           show(Number(link.dataset.slideTo));
         }}

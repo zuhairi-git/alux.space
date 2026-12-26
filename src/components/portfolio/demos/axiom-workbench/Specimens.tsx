@@ -74,6 +74,8 @@ function InputSpecimen({ copy }: SpecimenProps) {
         label={copy.input.label}
         placeholder={copy.input.placeholder}
         value={name}
+        // A token starts with two dashes, which right-to-left text would put behind its name.
+        dir={name ? 'ltr' : undefined}
         onChange={(event) => setName(event.target.value)}
         autoComplete="off"
         autoCapitalize="none"

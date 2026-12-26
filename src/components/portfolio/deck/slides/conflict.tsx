@@ -20,7 +20,7 @@ export function Sides({ slide, titleId, part }: InPart<SidesSlide>) {
         {slide.sides.map((side, index) => (
           <div
             key={side.name}
-            className={`flex flex-col gap-4 @4xl/deck:gap-[1.8cqi] p-[var(--deck-pad)] @4xl/deck:py-[2.6cqi] ${
+            className={`deck-tinted flex flex-col gap-4 @4xl/deck:gap-[1.8cqi] p-[var(--deck-pad)] @4xl/deck:py-[2.6cqi] ${
               index === 0
                 ? 'bg-[var(--surface-2)]'
                 : 'bg-[var(--project-tint)] border-t @4xl/deck:border-t-0 @4xl/deck:border-s border-[var(--project-rule)]'
@@ -102,7 +102,7 @@ export function Actions({ slide, titleId, part }: InPart<ActionsSlide>) {
         {slide.lanes.map((lane, index) => (
           <li
             key={lane.owner}
-            className="grid grid-cols-[auto_1fr] @4xl/deck:grid-cols-[4cqi_14cqi_1fr_auto] items-center gap-x-4 gap-y-1 @4xl/deck:gap-x-[1.6cqi] rounded-s-[var(--radius-lg)] @max-4xl/deck:rounded-e-[var(--radius-lg)] bg-[var(--project-tint)] p-5 @4xl/deck:px-[2cqi] @4xl/deck:py-[1.6cqi]"
+            className="deck-tinted grid grid-cols-[auto_1fr] @4xl/deck:grid-cols-[4cqi_14cqi_1fr_auto] items-center gap-x-4 gap-y-1 @4xl/deck:gap-x-[1.6cqi] rounded-s-[var(--radius-lg)] @max-4xl/deck:rounded-e-[var(--radius-lg)] bg-[var(--project-tint)] p-5 @4xl/deck:px-[2cqi] @4xl/deck:py-[1.6cqi]"
           >
             <span className="text-[var(--project-accent)]">
               <ActionNumber>{index + 1}</ActionNumber>

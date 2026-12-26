@@ -1,3 +1,8 @@
+const { finishExportAfterBuild } = require('./scripts/finish-export');
+
+// Resized pictures, page language, font preloads and SEO files: part of every build.
+finishExportAfterBuild();
+
 /** @type {import('next').NextConfig} */
 
 const nextConfig = {

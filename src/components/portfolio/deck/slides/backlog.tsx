@@ -58,7 +58,7 @@ export function Ranking({ slide, titleId, part }: InPart<RankingSlide>) {
       </SlideHeading>
       {/* What is fixed first takes half the slide; the rest queue beside it. */}
       <ol className="flex-1 grid gap-x-[3cqi] @4xl/deck:grid-cols-[11fr_14fr] @4xl/deck:grid-rows-[repeat(3,auto)]">
-        <li className="flex flex-col gap-3 @4xl/deck:gap-[0.9cqi] rounded-[var(--radius-lg)] bg-[var(--project-tint)] p-5 @4xl/deck:p-[1.9cqi] mb-2 @4xl/deck:mb-0 @4xl/deck:row-span-3">
+        <li className="deck-tinted flex flex-col gap-3 @4xl/deck:gap-[0.9cqi] rounded-[var(--radius-lg)] bg-[var(--project-tint)] p-5 @4xl/deck:p-[1.9cqi] mb-2 @4xl/deck:mb-0 @4xl/deck:row-span-3">
           <p className="flex items-baseline justify-between text-[var(--project-accent)]">
             <span aria-hidden="true" className="type-display leading-none!">
               1
