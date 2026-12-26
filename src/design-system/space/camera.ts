@@ -17,14 +17,19 @@ export type Camera = {
 /** The point everything recedes to, as fractions of the screen. space.css uses the same. */
 export const VANISH = { x: 0.5, y: 0.58 } as const;
 
-/**
- * How far beside the middle of the screen something far away on the board of the scene is, as
- * a fraction of its width. The sizes are those of .scene-layer in space.css.
- */
-export function beside(x: number, width: number, height: number) {
+/** The board of the scene on a screen: how large one of its units is, and what stands in the middle. The sizes are those of .scene-layer in space.css. */
+export function boardOn(width: number, height: number) {
   const upright = width <= height;
-  const unit = upright ? 0.00057 * height : Math.max(0.001 * height, 0.00056 * width);
-  return ((x - (upright ? (width < 700 ? 1088 : 928) : 800)) * unit) / width;
+  return {
+    unit: upright ? 0.00057 * height : Math.max(0.001 * height, 0.00056 * width),
+    middle: upright ? (width < 700 ? 1088 : 928) : 800,
+  };
+}
+
+/** How far beside the middle of the screen something far away on the board of the scene is, as a fraction of its width. */
+export function beside(x: number, width: number, height: number) {
+  const { unit, middle } = boardOn(width, height);
+  return ((x - middle) * unit) / width;
 }
 
 export type LayerDepth = {

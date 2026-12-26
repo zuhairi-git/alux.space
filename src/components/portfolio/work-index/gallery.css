@@ -10,14 +10,11 @@
    .stretch       a stretch of wall on 12 columns (hang.ts), on a
                   phone 6
    .work          one work: .work-piece in .work-frame, .work-text
-   .work-list     the same works as a list of names
    ============================================================ */
 
 .gallery-page {
   /* Which way things turn, and the way shadows fall. */
   --along: 1;
-  /* Between two boards of the wall. Every world builds its walls in its own way. */
-  --seam: max(4.8vw, 3.75rem);
   --opening: min(27vw, 27rem, 58svh);
   --rail: clamp(5px, 0.5vw, 8px);
   --wood: color-mix(in srgb, var(--sc-structure) 82%, var(--sc-accent));
@@ -29,38 +26,6 @@
 }
 html[dir='rtl'] .gallery-page {
   --along: -1;
-}
-html[data-world='nebula'] .gallery-page {
-  --seam: 200vw;
-}
-html[data-world='multiverse'] .gallery-page {
-  --seam: max(16vw, 11rem);
-}
-html[data-world='hextech'] .gallery-page {
-  --seam: max(9.6vw, 7rem);
-}
-html[data-world='trisolaris'] .gallery-page {
-  --seam: max(24vw, 16rem);
-}
-/* The seams run all the way down. Where a lamp shines or words stand they are hardly there. */
-.gallery-page::before {
-  content: '';
-  position: absolute;
-  z-index: -3;
-  inset: 0;
-  pointer-events: none;
-  background: repeating-linear-gradient(
-    90deg,
-    color-mix(in srgb, var(--sc-shadow) 30%, transparent) 0 1px,
-    color-mix(in srgb, var(--sc-wall-lit) 80%, transparent) 1px 2.5px,
-    transparent 2.5px var(--seam)
-  );
-  opacity: 0.42;
-  mask-image: linear-gradient(black calc(100% - 24rem), transparent);
-}
-/* Not behind a list: together with its lines they would make a grid. */
-.gallery-page:has(.work-list)::before {
-  mask-image: linear-gradient(black 26rem, transparent 42rem);
 }
 
 /* ── The first view ───────────────────────────────────────── */
@@ -510,90 +475,6 @@ html:is([data-appearance='dark'], [data-world='nebula']) .gallery-rest::after {
   opacity: 0.13;
 }
 
-/* ── The list ─────────────────────────────────────────────── */
-.work-list {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  column-gap: clamp(3rem, 7vw, 7rem);
-  inline-size: var(--ds-page);
-  margin-inline: auto;
-  padding-block-start: calc(var(--ds-u) * 4.5);
-}
-.work-list section + section {
-  margin-block-start: calc(var(--ds-u) * 3.4);
-}
-.work-list h2 {
-  margin-block-end: 0.75rem;
-  color: var(--muted-foreground);
-  font: var(--type-kicker-weight) var(--type-kicker-size) / var(--type-kicker-line) var(--font-body);
-  letter-spacing: 0;
-}
-.work-list li + li {
-  border-block-start: 1px solid var(--border-subtle);
-}
-.work-list li > a {
-  display: grid;
-  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr) 3rem;
-  align-items: baseline;
-  column-gap: 1.5rem;
-  min-block-size: 3rem;
-  padding-block: 0.55rem;
-  color: var(--muted-foreground);
-  font-size: var(--type-body-sm-size);
-  line-height: 1.35;
-}
-.work-list li > a > :last-child {
-  text-align: end;
-}
-.work-list-name {
-  color: var(--foreground);
-  font: var(--type-h4-weight) 1.4375rem / 1.25 var(--font-heading);
-  letter-spacing: var(--type-h4-track);
-  transition: color 160ms;
-}
-.work-list li > a:is(:hover, :focus-visible) > .work-list-name {
-  color: var(--primary);
-}
-.work-list-view {
-  display: none;
-}
-@media (min-width: 1024px) {
-  .work-list {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 24rem);
-  }
-  .work-list-view {
-    display: block;
-  }
-  .work-list-view {
-    /* Below the opening. */
-    padding-block-start: calc(var(--ds-u) * 5);
-  }
-  .work-list-view > div {
-    position: sticky;
-    inset-block-start: calc(var(--header-height) + 4svh);
-    padding: 0 var(--rail) 6rem;
-  }
-  .work-list-view > [data-shape='tall'] > .work-piece {
-    inline-size: 66%;
-  }
-  .work-list-view p {
-    margin-block-start: 1.5rem;
-  }
-  .work-list-view .work-door {
-    --unit: 15rem / 520;
-    margin: 1rem 2rem 3rem;
-  }
-}
-html:is([data-motion='full'], [data-motion='light']) .work-list-view > div {
-  animation: work-list-view 320ms var(--ease-out);
-}
-@keyframes work-list-view {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-}
-
 @media (min-width: 768px) and (max-width: 1023px) {
   .gallery-head > h1 {
     font-size: min(10.4vw, var(--most));
@@ -646,9 +527,6 @@ html:is([data-motion='full'], [data-motion='light']) .work-list-view > div {
   .gallery-find {
     flex: 1 1 11rem;
   }
-  .gallery-tools > :last-child {
-    column-gap: 1.125rem;
-  }
   .stretch {
     grid-template-columns: repeat(6, minmax(0, 1fr));
     grid-template-rows: none !important;
@@ -679,12 +557,6 @@ html:is([data-motion='full'], [data-motion='light']) .work-list-view > div {
   }
   .gallery-rest > .opening {
     block-size: 42vw;
-  }
-  .work-list li > a {
-    grid-template-columns: minmax(0, 1fr) auto;
-  }
-  .work-list li > a > .work-list-name {
-    grid-column: 1 / -1;
   }
 }
 

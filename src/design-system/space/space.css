@@ -646,11 +646,14 @@ html[dir='rtl'] .opening .scene {
   position: relative;
   z-index: 1;
 }
-/* The wall of the last room lifts like a curtain, and the shot behind it stands still, words
-   and all. PathMarker brings you to them when the keyboard finds them behind the curtain. */
+/* The last view before it lifts like a curtain, and the shot behind it stands still, words
+   and all. A pinned walk dissolves into it instead (DISSOLVE in home/plans.ts). PathMarker brings you to them when the keyboard finds them behind the curtain. */
 @media (max-height: 1500px) {
+  html:is([data-motion='full'], [data-motion='light']):has(.home-closing) {
+    --behind: 100svh;
+  }
   html:is([data-motion='full'], [data-motion='light']):has(.home-closing) .closing-view {
-    --still: 100svh;
+    --still: var(--behind);
     background: none;
   }
   html:is([data-motion='full'], [data-motion='light']):has(.home-closing) .closing-view > * {
@@ -658,23 +661,31 @@ html[dir='rtl'] .opening .scene {
     top: 0;
   }
   html:is([data-motion='full'], [data-motion='light']) .home-closing {
-    margin-block-start: -100svh;
-    scroll-margin-block-start: calc(-100svh - var(--header-height));
+    margin-block-start: calc((var(--behind) + var(--over, 0svh)) * -1);
+    scroll-margin-block-start: calc(var(--behind) * -1 - var(--header-height));
   }
   /* Room to stand still in. It has to be a box: nothing sticks inside its parent's padding. */
   html:is([data-motion='full'], [data-motion='light']) .home-closing::before {
     content: '';
     display: block;
-    height: 100svh;
+    height: var(--behind);
   }
   html:is([data-motion='full'], [data-motion='light']) .home-closing > * {
     position: sticky;
     bottom: calc(100svh - var(--sky));
   }
-  html:is([data-motion='full'], [data-motion='light']):has(.home-closing) .home-room {
-    position: relative;
+  html:is([data-motion='full'], [data-motion='light']):has(.home-closing) .walk {
     z-index: 2;
-    min-height: 100svh;
+  }
+}
+/* When it has dissolved nothing is left to lift: the page goes on under it. */
+@media (min-height: 560px) and (max-height: 1500px) {
+  html:is([data-motion='full'], [data-motion='light']):has(.home-closing):has(.walk:not([data-unpinned])) {
+    --behind: 60svh;
+    --over: 100svh;
+    .walk {
+      pointer-events: none;
+    }
   }
 }
 

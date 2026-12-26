@@ -5,7 +5,7 @@ import type { HomeLocaleCopy } from '@/data/homeCopy';
 import { LINKEDIN_URL } from '@/data/links';
 
 /**
- * Stop 5. The last question, on the sky of the closing shot. The picture itself belongs to
+ * The last stop: one question, on the sky of the closing shot. The picture itself belongs to
  * the footer, which stands on the water below (see "The closing shot" in space.css).
  */
 export default function Closing({ copy, locale }: { copy: HomeLocaleCopy; locale: string }) {

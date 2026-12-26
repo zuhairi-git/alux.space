@@ -157,7 +157,8 @@ function useLandings(root: RefObject<HTMLElement | null>, plan: WalkPlan, unit: 
       const now = (window.scrollY - top()) / unit();
       const stops = Object.values(plan.stops);
       if (now < 0 || now > plan.length || stops.some(({ read, until }) => now > read - 6 && now < until + 6)) return;
-      if (distance > 0) go(Math.min(...stops.map(({ read }) => read).filter((read) => read > now)));
+      // After the last stop the walk itself is what ends next.
+      if (distance > 0) go(Math.min(plan.length, ...stops.map(({ read }) => read).filter((read) => read > now)));
       else go(Math.max(...stops.map(({ until }) => until).filter((until) => until < now)));
     };
     const jump = () => {

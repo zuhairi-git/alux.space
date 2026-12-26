@@ -13,6 +13,10 @@
   --font-mono:    'Space Mono', 'IBM Plex Mono', ui-monospace, monospace;
   --font-arabic:         'Rubik', 'Vazirmatn', system-ui, sans-serif;
   --font-arabic-display: 'Lalezar', 'Rubik', system-ui, sans-serif;
+  /* Capitals shout when they go on for a whole sentence. */
+  --font-statement:      var(--font-text);
+  --type-said-weight:    700;
+  --type-said-track:     -0.02em;
 
   /* Lettering stands on wide feet: it needs air between the letters. */
   --type-title-line:      0.94;

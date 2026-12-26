@@ -220,6 +220,7 @@
 
   /* Role to family, switched as a set for Arabic below. */
   --font-heading:  var(--font-display);
+  --font-statement: var(--font-heading); /* whole sentences set large */
   --font-body:     var(--font-text);
   --font-reading:  var(--font-text);
   --font-kicker:   var(--font-text);

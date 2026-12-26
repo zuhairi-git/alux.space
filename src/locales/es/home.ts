@@ -23,7 +23,7 @@ export default {
     },
   },
   path: { title: 'De Damasco a Helsinki.' },
-  stops: { label: 'El camino por esta página', door: 'La puerta', work: 'Los trabajos', path: 'El camino hasta aquí', room: 'La habitación', shore: 'La otra orilla' },
+  stops: { label: 'El camino por esta página', door: 'La puerta', work: 'Los trabajos', path: 'El camino hasta aquí', shore: 'La otra orilla' },
 
   works: {
     groups: { all: 'Todos', flagship: 'Productos', strategy: 'Estrategia e IA', games: 'Juegos' },
@@ -65,10 +65,7 @@ export default {
       points: ['Establecí patrones de UX móvil, ciclos de pruebas de usabilidad y bibliotecas de componentes.'],
     },
   ],
-  about: [
-    'Transformo flujos complejos, requisitos normativos y capacidades probabilísticas de IA en sistemas comprensibles.',
-    'Trabajo con gestión de producto, sistemas de diseño y arquitectura frontend para convertir planes estratégicos en software verificable y listo para producción.',
-  ],
+  about: 'Trabajo con gestión de producto, sistemas de diseño y arquitectura frontend para convertir planes estratégicos en software verificable y listo para producción.',
   capabilitiesHeading: 'Competencias clave',
   capabilities: [
     {
@@ -89,17 +86,6 @@ export default {
     },
   ],
   stackHeading: 'Herramientas y tecnología',
-  stackGroups: [
-    { label: 'Producto e investigación', items: ['Jira', 'Confluence', 'Linear', 'Maze', 'Dovetail', 'Amplitude'] },
-    { label: 'Diseño y sistemas', items: ['Figma', 'Tokens Studio', 'FigJam', 'Storybook', 'WCAG 2.2 / axe'] },
-    { label: 'Ingeniería e IA', items: ['Next.js 15', 'React 19', 'TypeScript', 'Tailwind v4', 'Claude / OpenAI / Gemini'] },
-  ],
-  spokenHeading: 'Idiomas de trabajo',
-  spokenLanguages: [
-    { code: 'en', name: 'English', level: 'Dirección y trabajo diario' },
-    { code: 'fi', name: 'Suomi', level: 'Nivel básico' },
-    { code: 'ar', name: 'العربية', level: 'Lengua materna' },
-  ],
   editorialTitle: 'Artículos y episodios de pódcast sobre el juicio humano en la era de la IA.',
   allArticlesCta: 'Ver todos los artículos',
   playAudioCta: 'Reproducir episodio',

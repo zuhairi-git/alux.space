@@ -103,9 +103,6 @@ export default function WorkIndex({ locale }: { locale: string }) {
     <Gallery
       works={works}
       words={{
-        view: words.view,
-        pictures: words.pictures,
-        list: words.list,
         more: words.more,
         featured: home.work.eyebrow,
         groups: copy.groups,

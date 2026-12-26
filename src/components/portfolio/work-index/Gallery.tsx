@@ -8,12 +8,10 @@ import Opening from '@/design-system/space/Opening';
 import { fold } from './find';
 import type { Hanging } from './hang';
 import Wall from './Wall';
-import WorkList from './WorkList';
 
 const GROUPS = ['flagship', 'strategy', 'games'] as const;
 export type Group = (typeof GROUPS)[number];
 type Filter = 'all' | Group;
-type View = 'pictures' | 'list';
 
 export interface Work extends Hanging {
   slug: string;
@@ -37,9 +35,6 @@ export interface Work extends Hanging {
 }
 
 export interface GalleryCopy {
-  view: string;
-  pictures: string;
-  list: string;
   more: string;
   featured: string;
   groups: Record<Filter, string>;
@@ -66,13 +61,12 @@ const readFilter = (value: string | null): Filter => (value === 'ai-ux' ? 'strat
  * Finds, hangs and opens the works. Without this script the page is the whole
  * wall, and every label opens: it is a <details>.
  *
- * What you chose is in the address, so it can be shared: ?tier, ?q, ?view=list
- * and, for an open label, #name-of-the-work.
+ * What you chose is in the address, so it can be shared: ?tier, ?q and,
+ * for an open label, #name-of-the-work.
  */
 export default function Gallery({ works, words }: { works: Work[]; words: GalleryCopy }) {
   const [filter, setFilter] = useState<Filter>('all');
   const [query, setQuery] = useState('');
-  const [view, setView] = useState<View>('pictures');
   const [open, setOpen] = useState<string | null>(null);
   const [restored, setRestored] = useState(false);
   const filters = useRef<HTMLDivElement>(null);
@@ -81,15 +75,11 @@ export default function Gallery({ works, words }: { works: Work[]; words: Galler
     const params = new URLSearchParams(window.location.search);
     setFilter(readFilter(params.get('tier')));
     setQuery(params.get('q') ?? '');
-    if (params.get('view') === 'list') setView('list');
 
     const goTo = () => {
       const slug = decodeURIComponent(window.location.hash.slice(1));
       if (!works.some((work) => work.slug === slug)) return;
-      flushSync(() => {
-        setView('pictures');
-        setOpen(slug);
-      });
+      flushSync(() => setOpen(slug));
       if (!document.getElementById(slug)) flushSync(() => (setFilter('all'), setQuery('')));
       document.getElementById(slug)?.scrollIntoView();
     };
@@ -108,9 +98,8 @@ export default function Gallery({ works, words }: { works: Work[]; words: Galler
     const set = (name: string, value: string) => (value ? url.searchParams.set(name, value) : url.searchParams.delete(name));
     set('tier', filter === 'all' ? '' : filter);
     set('q', query.trim());
-    set('view', view === 'list' ? view : '');
     window.history.replaceState(window.history.state, '', `${url.pathname}${url.search}${url.hash}`);
-  }, [restored, filter, query, view]);
+  }, [restored, filter, query]);
 
   /** Opens or closes a label and keeps it where it was, whatever closed above it. */
   const toggle = (event: React.MouseEvent<HTMLElement>, slug: string) => {
@@ -131,12 +120,12 @@ export default function Gallery({ works, words }: { works: Work[]; words: Galler
 
   const whole: Stretch[] = [
     { id: 'featured', title: words.featured, quiet: true, works: shown.filter(({ featured }) => featured) },
-    ...GROUPS.map((group) => ({ id: group, title: words.groups[group], works: shown.filter((work) => work.group === group && (view === 'list' || !work.featured)) })),
+    ...GROUPS.map((group) => ({ id: group, title: words.groups[group], works: shown.filter((work) => work.group === group && !work.featured) })),
   ];
   const stretches: Stretch[] = typed
     ? [{ id: 'found', title: words.groups[filter], quiet: true, works: shown }]
     : filter === 'all'
-      ? whole.filter(({ id }) => view === 'pictures' || id !== 'featured')
+      ? whole
       : [{ id: filter, title: words.groups[filter], works: shown }];
 
   return (
@@ -167,32 +156,18 @@ export default function Gallery({ works, words }: { works: Work[]; words: Galler
           }}
           className="gallery-find"
         />
-        <Segmented
-          label={words.view}
-          size="lg"
-          value={view}
-          onChange={setView}
-          options={[
-            { value: 'pictures', label: words.pictures },
-            { value: 'list', label: words.list },
-          ]}
-        />
       </div>
 
       {shown.length > 0 &&
-        (view === 'list' ? (
-          <WorkList stretches={stretches} query={typed} />
-        ) : (
-          stretches.map((stretch) => (
-            <React.Fragment key={stretch.id}>
-              {stretch.id === 'games' && filter === 'all' && (
-                <div className="gallery-rest">
-                  <Opening />
-                </div>
-              )}
-              {stretch.works.length > 0 && <Wall stretch={stretch} words={words} query={typed} open={open} setOpen={setOpen} toggle={toggle} />}
-            </React.Fragment>
-          ))
+        stretches.map((stretch) => (
+          <React.Fragment key={stretch.id}>
+            {stretch.id === 'games' && filter === 'all' && (
+              <div className="gallery-rest">
+                <Opening />
+              </div>
+            )}
+            {stretch.works.length > 0 && <Wall stretch={stretch} words={words} query={typed} open={open} setOpen={setOpen} toggle={toggle} />}
+          </React.Fragment>
         ))}
 
       <div role="status" className={shown.length ? 'sr-only' : 'gallery-empty'}>

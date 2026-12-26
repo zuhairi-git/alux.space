@@ -29,23 +29,21 @@ export interface HomeLocaleCopy {
   work: { eyebrow: string; title: string; line: string; entries: Record<HomeWork, string> };
   path: { title: string };
   /** What the path marker calls the stops of the page, and itself. */
-  stops: { label: string; door: string; work: string; path: string; room: string; shore: string };
+  stops: { label: string; door: string; work: string; path: string; shore: string };
 
   works: WorksCopy;
 
-  /** The large sentence in the room. */
+  /** The large sentence beside Ali's portrait, and one that says how. */
   complexity: string;
   careerHeading: string;
   /** Newest first: the first entry is the current role. */
   career: { role: string; company: string; period: string; points: string[] }[];
-  about: string[];
+  about: string;
 
   capabilitiesHeading: string;
+  /** In the same order in every language: HOME_TOOLS goes with them. */
   capabilities: { title: string; desc: string }[];
   stackHeading: string;
-  stackGroups: { label: string; items: string[] }[];
-  spokenHeading: string;
-  spokenLanguages: { code: string; name: string; level: string }[];
 
   editorialTitle: string;
   allArticlesCta: string;
@@ -57,6 +55,14 @@ export interface HomeLocaleCopy {
   contactTitle: string;
   contactLinkedin: string;
 }
+
+/** What Ali works with, for each capability in turn. The last one names its tools itself. */
+export const HOME_TOOLS: readonly (readonly string[])[] = [
+  ['Jira', 'Confluence', 'Linear', 'Maze', 'Dovetail', 'Amplitude'],
+  ['Claude', 'OpenAI', 'Gemini'],
+  ['Figma', 'Tokens Studio', 'FigJam', 'Storybook', 'axe'],
+  [],
+];
 
 /** The works that Home shows, in this order. */
 export const HOME_WORKS = ['market-intelligence', 'healthcare-prioritization', 'delegate', 'jobseeking'] as const;
@@ -103,7 +109,7 @@ export const HOME_COPY: Record<Locale, HomeLocaleCopy> = {
       },
     },
     path: { title: 'From Damascus to Helsinki.' },
-    stops: { label: 'The path through this page', door: 'The door', work: 'The work', path: 'The way here', room: 'The room', shore: 'The far shore' },
+    stops: { label: 'The path through this page', door: 'The door', work: 'The work', path: 'The way here', shore: 'The far shore' },
 
     works: {
       groups: { all: 'All', flagship: 'Products', strategy: 'Strategy and AI', games: 'Games' },
@@ -145,10 +151,7 @@ export const HOME_COPY: Record<Locale, HomeLocaleCopy> = {
         points: ['Established mobile UX patterns, usability testing loops, and foundational component libraries.'],
       },
     ],
-    about: [
-      'My work focuses on turning dense workflows, compliance constraints, and probabilistic AI capabilities into calm, legible systems.',
-      'Because I operate fluently across product management, design systems, and frontend architecture, I bridge executive roadmaps directly into testable, production-grade software.',
-    ],
+    about: 'Because I operate fluently across product management, design systems, and frontend architecture, I bridge executive roadmaps directly into testable, production-grade software.',
     capabilitiesHeading: 'Core capabilities',
     capabilities: [
       { title: 'Product Strategy & Ownership', desc: 'Outcome roadmaps, RICE/compliance trade-offs & stakeholder alignment.' },
@@ -160,17 +163,6 @@ export const HOME_COPY: Record<Locale, HomeLocaleCopy> = {
       },
     ],
     stackHeading: 'Tools',
-    stackGroups: [
-      { label: 'Product & Discovery', items: ['Jira', 'Confluence', 'Linear', 'Maze', 'Dovetail', 'Amplitude'] },
-      { label: 'Design & Systems', items: ['Figma', 'Tokens Studio', 'FigJam', 'Storybook', 'WCAG 2.2 / axe'] },
-      { label: 'Engineering & AI', items: ['Next.js 15', 'React 19', 'TypeScript', 'Tailwind v4', 'Claude / OpenAI / Gemini'] },
-    ],
-    spokenHeading: 'Working languages',
-    spokenLanguages: [
-      { code: 'en', name: 'English', level: 'Executive & Daily' },
-      { code: 'fi', name: 'Suomi', level: 'Basic' },
-      { code: 'ar', name: 'العربية', level: 'Native Fluency' },
-    ],
     editorialTitle: 'Articles and podcast episodes on human judgment in the AI era.',
     allArticlesCta: 'Browse all articles',
     playAudioCta: 'Play the episode',
@@ -203,7 +195,7 @@ export const HOME_COPY: Record<Locale, HomeLocaleCopy> = {
       },
     },
     path: { title: 'Damaskoksesta Helsinkiin.' },
-    stops: { label: 'Reitti tämän sivun läpi', door: 'Ovi', work: 'Työt', path: 'Matka tänne', room: 'Huone', shore: 'Vastaranta' },
+    stops: { label: 'Reitti tämän sivun läpi', door: 'Ovi', work: 'Työt', path: 'Matka tänne', shore: 'Vastaranta' },
 
     works: {
       groups: { all: 'Kaikki', flagship: 'Tuotteet', strategy: 'Strategia ja tekoäly', games: 'Pelit' },
@@ -245,10 +237,7 @@ export const HOME_COPY: Record<Locale, HomeLocaleCopy> = {
         points: ['Mobiilikäyttöliittymämallien, käytettävyystestauksen ja komponenttikirjastojen perusta.'],
       },
     ],
-    about: [
-      'Työni ydin on muuttaa tiukat vaatimukset ja tekoälyn mahdollisuudet rauhallisiksi ja ymmärrettäviksi tuotteiksi.',
-      'Koska toimin sujuvasti tuotehallinnan, suunnittelujärjestelmien ja frontend-kehityksen välillä, vien strategiset tiekartat suoraan testattaviksi tuotteiksi.',
-    ],
+    about: 'Koska toimin sujuvasti tuotehallinnan, suunnittelujärjestelmien ja frontend-kehityksen välillä, vien strategiset tiekartat suoraan testattaviksi tuotteiksi.',
     capabilitiesHeading: 'Ydinosaaminen',
     capabilities: [
       { title: 'Tuotestrategia & Omistajuus', desc: 'Vaikuttavuustiekartat, priorisointimallit ja sidosryhmäjohtaminen.' },
@@ -257,17 +246,6 @@ export const HOME_COPY: Record<Locale, HomeLocaleCopy> = {
       { title: 'Koodipohjainen Prototypointi', desc: 'Next.js-, React- ja TypeScript-prototyypit tuotantolaatuisella viimeistelyllä.' },
     ],
     stackHeading: 'Työkalut & Teknologiat',
-    stackGroups: [
-      { label: 'Tuote & Tutkimus', items: ['Jira', 'Confluence', 'Linear', 'Maze', 'Dovetail', 'Amplitude'] },
-      { label: 'Muotoilu & Järjestelmät', items: ['Figma', 'Tokens Studio', 'FigJam', 'Storybook', 'WCAG 2.2 / axe'] },
-      { label: 'Kehitys & Tekoäly', items: ['Next.js 15', 'React 19', 'TypeScript', 'Tailwind v4', 'Claude / OpenAI / Gemini'] },
-    ],
-    spokenHeading: 'Työkielet',
-    spokenLanguages: [
-      { code: 'en', name: 'English', level: 'Johtamis- ja työkieli' },
-      { code: 'fi', name: 'Suomi', level: 'Perustaso' },
-      { code: 'ar', name: 'العربية', level: 'Äidinkieli' },
-    ],
     editorialTitle: 'Artikkeleita ja podcast-jaksoja ihmisen harkintakyvystä tekoälyn aikakaudella.',
     allArticlesCta: 'Selaa kaikkia artikkeleita',
     playAudioCta: 'Toista jakso nyt',
@@ -300,7 +278,7 @@ export const HOME_COPY: Record<Locale, HomeLocaleCopy> = {
       },
     },
     path: { title: 'من دمشق إلى هلسنكي.' },
-    stops: { label: 'المسار عبر هذه الصفحة', door: 'الباب', work: 'الأعمال', path: 'الطريق إلى هنا', room: 'الغرفة', shore: 'الضفة الأخرى' },
+    stops: { label: 'المسار عبر هذه الصفحة', door: 'الباب', work: 'الأعمال', path: 'الطريق إلى هنا', shore: 'الضفة الأخرى' },
 
     works: {
       groups: { all: 'الكل', flagship: 'المنتجات', strategy: 'الاستراتيجية والذكاء الاصطناعي', games: 'الألعاب' },
@@ -342,10 +320,7 @@ export const HOME_COPY: Record<Locale, HomeLocaleCopy> = {
         points: ['تأسيس أنماط تجربة الجوال وحلقات اختبار قابلية الاستخدام ومكتبات المكونات.'],
       },
     ],
-    about: [
-      'يرتكز عملي على تحويل التدفقات الكثيفة وقدرات الذكاء الاصطناعي إلى منتجات هادئة وواضحة.',
-      'وبفضل عملي المتكامل عبر إدارة المنتج وأنظمة التصميم وهندسة الواجهات، أحوّل خرائط الطريق التنفيذية مباشرة إلى نماذج ومنتجات عالية الموثوقية.',
-    ],
+    about: 'بفضل عملي المتكامل عبر إدارة المنتج وأنظمة التصميم وهندسة الواجهات، أحوّل خرائط الطريق التنفيذية مباشرة إلى نماذج ومنتجات عالية الموثوقية.',
     capabilitiesHeading: 'الركائز الأساسية',
     capabilities: [
       { title: 'استراتيجية وملكية المنتج', desc: 'خرائط طريق مبنية على النتائج، مفاضلات الامتثال، ومواءمة الفرق.' },
@@ -354,20 +329,6 @@ export const HOME_COPY: Record<Locale, HomeLocaleCopy> = {
       { title: 'النمذجة البرمجية المتقدمة', desc: 'بناء تطبيقات تفاعلية بـ Next.js وReact وTypeScript بمستوى الإنتاج.' },
     ],
     stackHeading: 'الأدوات والتقنيات',
-    stackGroups: [
-      { label: 'المنتج والاكتشاف', items: ['Jira', 'Confluence', 'Linear', 'Maze', 'Dovetail', 'Amplitude'] },
-      { label: 'التصميم والأنظمة', items: ['Figma', 'Tokens Studio', 'FigJam', 'Storybook', 'WCAG 2.2 / axe'] },
-      {
-        label: 'الهندسة والذكاء الاصطناعي',
-        items: ['Next.js 15', 'React 19', 'TypeScript', 'Tailwind v4', 'Claude / OpenAI / Gemini'],
-      },
-    ],
-    spokenHeading: 'لغات العمل',
-    spokenLanguages: [
-      { code: 'ar', name: 'العربية', level: 'اللغة الأم' },
-      { code: 'en', name: 'English', level: 'إتقان تنفيذي يومي' },
-      { code: 'fi', name: 'Suomi', level: 'مستوى أساسي' },
-    ],
     editorialTitle: 'مقالات وحلقات بودكاست حول الحكم البشري في عصر الذكاء الاصطناعي.',
     allArticlesCta: 'تصفح جميع المقالات',
     playAudioCta: 'شغّل الحلقة الآن',
@@ -400,7 +361,7 @@ export const HOME_COPY: Record<Locale, HomeLocaleCopy> = {
       },
     },
     path: { title: 'از دمشق تا هلسینکی.' },
-    stops: { label: 'مسیر این صفحه', door: 'در', work: 'کارها', path: 'راه تا اینجا', room: 'اتاق', shore: 'ساحل روبه‌رو' },
+    stops: { label: 'مسیر این صفحه', door: 'در', work: 'کارها', path: 'راه تا اینجا', shore: 'ساحل روبه‌رو' },
 
     works: {
       groups: { all: 'همه', flagship: 'محصولات', strategy: 'راهبرد و هوش مصنوعی', games: 'بازی‌ها' },
@@ -442,10 +403,7 @@ export const HOME_COPY: Record<Locale, HomeLocaleCopy> = {
         points: ['پایه‌گذاری الگوهای تجربهٔ موبایل، چرخه‌های آزمون قابلیت استفاده و کتابخانه‌های مؤلفه.'],
       },
     ],
-    about: [
-      'کار من تبدیل جریان‌های سنگین و قابلیت‌های هوش مصنوعی به محصولاتی آرام و روشن است.',
-      'از آنجا که مدیریت محصول، سیستم‌های طراحی و مهندسی رابط کاربری را یکجا انجام می‌دهم، نقشه‌های راه اجرایی را مستقیماً به نمونه‌ها و محصولات بسیار قابل‌اتکا تبدیل می‌کنم.',
-    ],
+    about: 'از آنجا که مدیریت محصول، سیستم‌های طراحی و مهندسی رابط کاربری را یکجا انجام می‌دهم، نقشه‌های راه اجرایی را مستقیماً به نمونه‌ها و محصولات بسیار قابل‌اتکا تبدیل می‌کنم.',
     capabilitiesHeading: 'ستون‌های اصلی',
     capabilities: [
       { title: 'راهبرد و مالکیت محصول', desc: 'نقشه‌های راه نتیجه‌محور، مبادلات انطباق و همسوسازی تیم‌ها.' },
@@ -454,17 +412,6 @@ export const HOME_COPY: Record<Locale, HomeLocaleCopy> = {
       { title: 'نمونه‌سازی پیشرفتهٔ برنامه‌نویسی', desc: 'ساخت اپلیکیشن‌های تعاملی با Next.js، React و TypeScript در سطح تولید.' },
     ],
     stackHeading: 'ابزارها و فناوری‌ها',
-    stackGroups: [
-      { label: 'محصول و کشف', items: ['Jira', 'Confluence', 'Linear', 'Maze', 'Dovetail', 'Amplitude'] },
-      { label: 'طراحی و سیستم‌ها', items: ['Figma', 'Tokens Studio', 'FigJam', 'Storybook', 'WCAG 2.2 / axe'] },
-      { label: 'مهندسی و هوش مصنوعی', items: ['Next.js 15', 'React 19', 'TypeScript', 'Tailwind v4', 'Claude / OpenAI / Gemini'] },
-    ],
-    spokenHeading: 'زبان‌های کاری',
-    spokenLanguages: [
-      { code: 'ar', name: 'العربية', level: 'زبان مادری' },
-      { code: 'en', name: 'English', level: 'تسلط حرفه‌ای روزمره' },
-      { code: 'fi', name: 'Suomi', level: 'سطح مقدماتی' },
-    ],
     editorialTitle: 'مقاله‌ها و قسمت‌های پادکست دربارهٔ قضاوت انسانی در عصر هوش مصنوعی.',
     allArticlesCta: 'مرور همهٔ مقالات',
     playAudioCta: 'پخش همین حالا',

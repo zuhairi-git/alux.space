@@ -23,7 +23,7 @@ export default {
     },
   },
   path: { title: 'Från Damaskus till Helsingfors.' },
-  stops: { label: 'Vägen genom sidan', door: 'Dörren', work: 'Arbetena', path: 'Vägen hit', room: 'Rummet', shore: 'Andra stranden' },
+  stops: { label: 'Vägen genom sidan', door: 'Dörren', work: 'Arbetena', path: 'Vägen hit', shore: 'Andra stranden' },
 
   works: {
     groups: { all: 'Alla', flagship: 'Produkter', strategy: 'Strategi och AI', games: 'Spel' },
@@ -65,10 +65,7 @@ export default {
       points: ['Etablerade mobila UX-mönster, återkommande användningstester och grundläggande komponentbibliotek.'],
     },
   ],
-  about: [
-    'Jag gör omfattande arbetsflöden, regelkrav och AI-funktioner till begripliga system.',
-    'Jag arbetar med produktledning, designsystem och frontendarkitektur och omsätter strategiska planer i testbar programvara som är redo för produktion.',
-  ],
+  about: 'Jag arbetar med produktledning, designsystem och frontendarkitektur och omsätter strategiska planer i testbar programvara som är redo för produktion.',
   capabilitiesHeading: 'Kärnkompetenser',
   capabilities: [
     {
@@ -89,17 +86,6 @@ export default {
     },
   ],
   stackHeading: 'Verktyg och teknik',
-  stackGroups: [
-    { label: 'Produkt och research', items: ['Jira', 'Confluence', 'Linear', 'Maze', 'Dovetail', 'Amplitude'] },
-    { label: 'Design och system', items: ['Figma', 'Tokens Studio', 'FigJam', 'Storybook', 'WCAG 2.2 / axe'] },
-    { label: 'Utveckling och AI', items: ['Next.js 15', 'React 19', 'TypeScript', 'Tailwind v4', 'Claude / OpenAI / Gemini'] },
-  ],
-  spokenHeading: 'Arbetsspråk',
-  spokenLanguages: [
-    { code: 'en', name: 'English', level: 'Ledning och dagligt arbete' },
-    { code: 'fi', name: 'Suomi', level: 'Grundläggande nivå' },
-    { code: 'ar', name: 'العربية', level: 'Modersmål' },
-  ],
   editorialTitle: 'Artiklar och poddavsnitt om mänskligt omdöme i AI-eran.',
   allArticlesCta: 'Se alla artiklar',
   playAudioCta: 'Spela avsnittet',

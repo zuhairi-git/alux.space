@@ -6,10 +6,6 @@ import type { Locale } from '@/i18n';
  * Home shows bring theirs from there (src/data/homeCopy.ts).
  */
 export interface GalleryWords {
-  /** Names the choice between the next two. */
-  view: string;
-  pictures: string;
-  list: string;
   /** Opens the label below a picture. Read out before the name of the work. */
   more: string;
   lines: Record<string, string>;
@@ -17,9 +13,6 @@ export interface GalleryWords {
 
 export const GALLERY_WORDS: Record<Locale, GalleryWords> = {
   en: {
-    view: 'View',
-    pictures: 'Pictures',
-    list: 'List',
     more: 'More about',
     lines: {
       workflow: 'A team’s day in one place, on phone and desktop.',
@@ -42,9 +35,6 @@ export const GALLERY_WORDS: Record<Locale, GalleryWords> = {
     },
   },
   fi: {
-    view: 'Näkymä',
-    pictures: 'Kuvat',
-    list: 'Luettelo',
     more: 'Lisää työstä',
     lines: {
       workflow: 'Tiimin päivä yhdessä paikassa, puhelimessa ja työpöydällä.',
@@ -67,9 +57,6 @@ export const GALLERY_WORDS: Record<Locale, GalleryWords> = {
     },
   },
   ar: {
-    view: 'طريقة العرض',
-    pictures: 'صور',
-    list: 'قائمة',
     more: 'المزيد عن',
     lines: {
       workflow: 'يوم الفريق في مكان واحد، على الهاتف وسطح المكتب.',
@@ -92,9 +79,6 @@ export const GALLERY_WORDS: Record<Locale, GalleryWords> = {
     },
   },
   fa: {
-    view: 'نما',
-    pictures: 'تصویرها',
-    list: 'فهرست',
     more: 'بیشتر دربارهٔ',
     lines: {
       workflow: 'روز کاری تیم در یک جا، روی موبایل و دسکتاپ.',
@@ -117,9 +101,6 @@ export const GALLERY_WORDS: Record<Locale, GalleryWords> = {
     },
   },
   sv: {
-    view: 'Visning',
-    pictures: 'Bilder',
-    list: 'Lista',
     more: 'Mer om',
     lines: {
       workflow: 'Teamets dag på ett ställe, i mobilen och på datorn.',
@@ -142,9 +123,6 @@ export const GALLERY_WORDS: Record<Locale, GalleryWords> = {
     },
   },
   de: {
-    view: 'Ansicht',
-    pictures: 'Bilder',
-    list: 'Liste',
     more: 'Mehr über',
     lines: {
       workflow: 'Der Tag eines Teams an einem Ort, am Handy und am Rechner.',
@@ -167,9 +145,6 @@ export const GALLERY_WORDS: Record<Locale, GalleryWords> = {
     },
   },
   es: {
-    view: 'Vista',
-    pictures: 'Imágenes',
-    list: 'Lista',
     more: 'Más sobre',
     lines: {
       workflow: 'El día de un equipo en un solo lugar, en móvil y escritorio.',
@@ -192,9 +167,6 @@ export const GALLERY_WORDS: Record<Locale, GalleryWords> = {
     },
   },
   da: {
-    view: 'Visning',
-    pictures: 'Billeder',
-    list: 'Liste',
     more: 'Mere om',
     lines: {
       workflow: 'Teamets dag ét sted, på mobil og computer.',

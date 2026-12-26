@@ -23,7 +23,7 @@ export default {
     },
   },
   path: { title: 'Fra Damaskus til Helsinki.' },
-  stops: { label: 'Vejen gennem siden', door: 'Døren', work: 'Arbejdet', path: 'Vejen hertil', room: 'Rummet', shore: 'Den anden bred' },
+  stops: { label: 'Vejen gennem siden', door: 'Døren', work: 'Arbejdet', path: 'Vejen hertil', shore: 'Den anden bred' },
 
   works: {
     groups: { all: 'Alle', flagship: 'Produkter', strategy: 'Strategi og AI', games: 'Spil' },
@@ -65,10 +65,7 @@ export default {
       points: ['Etablerede mobile UX-mønstre, løbende brugertest og grundlæggende komponentbiblioteker.'],
     },
   ],
-  about: [
-    'Jeg omsætter omfattende arbejdsgange, myndighedskrav og probabilistiske AI-funktioner til overskuelige systemer.',
-    'Jeg arbejder med produktledelse, designsystemer og frontendarkitektur og omsætter strategiske planer til testbar, produktionsklar software.',
-  ],
+  about: 'Jeg arbejder med produktledelse, designsystemer og frontendarkitektur og omsætter strategiske planer til testbar, produktionsklar software.',
   capabilitiesHeading: 'Kernekompetencer',
   capabilities: [
     {
@@ -89,17 +86,6 @@ export default {
     },
   ],
   stackHeading: 'Værktøjer og teknologi',
-  stackGroups: [
-    { label: 'Produkt og research', items: ['Jira', 'Confluence', 'Linear', 'Maze', 'Dovetail', 'Amplitude'] },
-    { label: 'Design og systemer', items: ['Figma', 'Tokens Studio', 'FigJam', 'Storybook', 'WCAG 2.2 / axe'] },
-    { label: 'Udvikling og AI', items: ['Next.js 15', 'React 19', 'TypeScript', 'Tailwind v4', 'Claude / OpenAI / Gemini'] },
-  ],
-  spokenHeading: 'Arbejdssprog',
-  spokenLanguages: [
-    { code: 'en', name: 'English', level: 'Ledelse og dagligt arbejde' },
-    { code: 'fi', name: 'Suomi', level: 'Grundlæggende niveau' },
-    { code: 'ar', name: 'العربية', level: 'Modersmål' },
-  ],
   editorialTitle: 'Artikler og podcastafsnit om menneskelig dømmekraft i AI-æraen.',
   allArticlesCta: 'Se alle artikler',
   playAudioCta: 'Afspil episoden',

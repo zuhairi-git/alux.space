@@ -23,7 +23,7 @@ export default {
     },
   },
   path: { title: 'Von Damaskus nach Helsinki.' },
-  stops: { label: 'Der Weg durch diese Seite', door: 'Die Tür', work: 'Die Arbeiten', path: 'Der Weg hierher', room: 'Der Raum', shore: 'Das andere Ufer' },
+  stops: { label: 'Der Weg durch diese Seite', door: 'Die Tür', work: 'Die Arbeiten', path: 'Der Weg hierher', shore: 'Das andere Ufer' },
 
   works: {
     groups: { all: 'Alle', flagship: 'Produkte', strategy: 'Strategie und KI', games: 'Spiele' },
@@ -65,10 +65,7 @@ export default {
       points: ['Etablierte mobile UX-Muster, regelmäßige Usability-Tests und grundlegende Komponentenbibliotheken.'],
     },
   ],
-  about: [
-    'Ich mache umfangreiche Workflows, regulatorische Anforderungen und probabilistische KI-Funktionen verständlich.',
-    'Ich arbeite mit Produktmanagement, Designsystemen und Frontend-Architektur und übersetze strategische Roadmaps in testbare, produktionsreife Software.',
-  ],
+  about: 'Ich arbeite mit Produktmanagement, Designsystemen und Frontend-Architektur und übersetze strategische Roadmaps in testbare, produktionsreife Software.',
   capabilitiesHeading: 'Kernkompetenzen',
   capabilities: [
     {
@@ -83,17 +80,6 @@ export default {
     { title: 'Detailgetreue Prototypen in Code', desc: 'Produktionsnahe Prototypen in Next.js, React, TypeScript und Tailwind.' },
   ],
   stackHeading: 'Werkzeuge und Technik',
-  stackGroups: [
-    { label: 'Produkt und Research', items: ['Jira', 'Confluence', 'Linear', 'Maze', 'Dovetail', 'Amplitude'] },
-    { label: 'Design und Systeme', items: ['Figma', 'Tokens Studio', 'FigJam', 'Storybook', 'WCAG 2.2 / axe'] },
-    { label: 'Entwicklung und KI', items: ['Next.js 15', 'React 19', 'TypeScript', 'Tailwind v4', 'Claude / OpenAI / Gemini'] },
-  ],
-  spokenHeading: 'Arbeitssprachen',
-  spokenLanguages: [
-    { code: 'en', name: 'English', level: 'Führung und Arbeitsalltag' },
-    { code: 'fi', name: 'Suomi', level: 'Grundkenntnisse' },
-    { code: 'ar', name: 'العربية', level: 'Muttersprache' },
-  ],
   editorialTitle: 'Artikel und Podcast-Folgen über menschliches Urteils\u00ADvermögen im KI-Zeitalter.',
   allArticlesCta: 'Alle Artikel ansehen',
   playAudioCta: 'Folge abspielen',

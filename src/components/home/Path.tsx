@@ -8,14 +8,18 @@ import { along, clearPlace } from '@/design-system/space/place';
 import Scene from '@/design-system/space/Scene';
 import { Stop, useWalk, useWalkStep } from '@/design-system/space/walk';
 import { doors } from '@/scenery/doors';
-import { approach, hold } from './approach';
-import { LOOK, reads } from './plans';
+import { approach, hold, plant } from './approach';
+import { cameraAt, LOOK, plans, reads } from './plans';
 
 export type Waymark = { year: string; role: string; place: string; line: string };
 
+/** How far below the horizon the foot of a post is when you read its words, in heights of the screen. */
+const FOOT = { wide: 0.32, compact: 0.12 } as const;
+const NO_DOOR = { x: 0, tilt: 0, pan: 0 };
+
 /**
- * Stop 3. The way here: a year on a lantern post beside the jetty, met one at a time, the
- * oldest first.
+ * Stop 3. The way here: a year and a lantern post on the jetty, met one at a time, the oldest
+ * first.
  */
 export default function Path({ eyebrow, title, marks, marker }: { eyebrow: string; title: string; marks: readonly Waymark[]; marker: string }) {
   const { world } = useWorld();
@@ -26,33 +30,42 @@ export default function Path({ eyebrow, title, marks, marker }: { eyebrow: strin
 
   useWalkStep((position, at, direction) => {
     const pin = field.current;
-    const texts = posts.current.map((post) => post?.firstElementChild as HTMLElement | null);
+    const texts = posts.current.map((item) => item?.firstElementChild as HTMLElement | null);
+    const lamps = posts.current.map((item) => item?.lastElementChild as HTMLElement | null);
     if (position === null || at === 'flow' || !pin || !heading.current) {
-      clearPlace(heading.current, ...posts.current, ...texts);
+      clearPlace(heading.current, ...texts, ...lamps);
       pin?.style.removeProperty('--near');
       return;
     }
-    const read = reads[at];
+    const read = reads[at].path;
+    const { until } = plans[at].stops.path;
     const enter = read[0] - 45;
-    const near = ease(enter + 10, enter + 38, position).toFixed(3);
-    heading.current.style.opacity = near;
-    pin.style.setProperty('--near', near);
+    const near = Math.min(ease(enter + 10, enter + 38, position), 1 - ease(until, until + 24, position));
+    approach(heading.current, pin, { scale: 1 + ease(until, until + 34, position) * 0.12, opacity: near, look: LOOK.path[at], direction });
+    pin.style.setProperty('--near', near.toFixed(3));
+    const camera = cameraAt(position, at, NO_DOOR);
     const step = (position - read[0]) / (read[1] - read[0]);
-    posts.current.forEach((post, index) => {
-      const ahead = Math.max(hold(index - step), index === read.length - 1 ? 0 : -9);
+    posts.current.forEach((_, index) => {
+      const ahead = hold(index - step);
       const { scale, opacity, order } = along(ahead, 0.86);
-      // On a phone the words need the whole width, so only one post stands there at a time.
-      const alone = at === 'compact' ? 1 - ease(0.2, 0.62, ahead) : 1;
-      approach(post, pin, {
+      const arrived = ease(enter - 4, enter + 20, position);
+      approach(texts[index], pin, {
         scale,
-        opacity: Math.min(opacity, alone, ease(enter - 4, enter + 20, position)),
+        opacity: Math.min(arrived, 1 - ease(0.1, 0.62, ahead), 1 - ease(0.02, 0.3, -ahead)),
         look: LOOK.path[at],
         across: doors[world].way[at],
         direction,
       });
-      if (post) post.style.zIndex = String(order);
-      // The posts further along only show the way: their words come with them.
-      if (texts[index]) texts[index].style.opacity = Math.min(1 - ease(0.1, 0.62, ahead), 1 - ease(0.02, 0.3, -ahead)).toFixed(3);
+      // The posts further along show the way before their words come.
+      plant(lamps[index], pin.parentElement!, {
+        scale,
+        foot: FOOT[at],
+        opacity: Math.min(opacity, arrived),
+        camera,
+        jetty: doors[world].jetty,
+        direction,
+      });
+      if (lamps[index]) lamps[index].style.zIndex = String(order);
     });
   });
 
@@ -78,7 +91,7 @@ export default function Path({ eyebrow, title, marks, marker }: { eyebrow: strin
             <li
               key={year}
               className="home-mark"
-              data-read={mode === 'flow' ? undefined : reads[mode][index]}
+              data-read={mode === 'flow' ? undefined : reads[mode].path[index]}
               ref={(element) => {
                 posts.current[index] = element;
               }}

@@ -267,18 +267,13 @@ html:is([data-motion='full'], [data-motion='light'])[dir='rtl'] .home-index-line
 }
 
 /* ── Stop 3: the way here ───────────────────────────────── */
-/* As an ordinary section: a year on a line that ends at its post, one under the other. */
+/* As an ordinary section: the years one under the other. */
 .home-marks {
   margin-block-start: calc(var(--ds-u) * 4);
 }
 .home-mark {
   position: relative;
   padding-block-end: clamp(3rem, 8svh, 5rem);
-}
-.home-mark-text {
-  padding-block-start: calc(var(--ds-u) * 1.1);
-  padding-inline-end: 4.5rem;
-  border-block-start: 1px solid var(--home-rule);
 }
 .home-year {
   display: block;
@@ -302,17 +297,9 @@ html:is([data-motion='full'], [data-motion='light'])[dir='rtl'] .home-index-line
   font: var(--type-body-weight) var(--type-body-size) / var(--type-body-line) var(--font-body);
   text-wrap: pretty;
 }
+/* Posts stand on the jetty, and it is only beside the years while you walk along it. */
 .home-post {
-  position: absolute;
-  inset-block: -1.25rem 0;
-  inset-inline-end: 0;
-  height: auto;
-  aspect-ratio: 1 / 5;
-  translate: 50% 0;
-  overflow: visible;
-}
-html[dir='rtl'] .home-post {
-  translate: -50% 0;
+  display: none;
 }
 .home-path {
   padding-block-end: clamp(20rem, 48svh, 32rem);
@@ -451,7 +438,8 @@ html[dir='rtl'] .home-post {
       z-index: 2;
     }
     .home-work,
-    .home-path {
+    .home-path,
+    .home-passing {
       padding: 0;
     }
     .stop-field::before {
@@ -462,40 +450,59 @@ html[dir='rtl'] .home-post {
       flex-direction: column;
       padding-block-start: calc(var(--header-height) + 2.5svh);
     }
-    /* The room comes up over the last view instead of pushing it away. */
-    & + .home-room {
-      margin-block-start: -100svh;
-      z-index: 7;
+
+    /* One thing at a time. */
+    .home-things {
+      position: relative;
+      flex: 1;
+      margin: 0;
+    }
+    .home-thing {
+      position: absolute;
+      inset-block-start: 3svh;
+      inset-inline: 0;
+      margin: 0;
+    }
+    .home-about .stop-field {
+      min-height: 0;
+      padding-block-end: 0;
     }
 
-    /* One year at a time, on the line that runs to its post. */
+    /* One year at a time. Its post stands on the jetty: approach.ts puts it there. */
     .home-marks {
-      position: relative;
       flex: 1;
       width: auto;
       margin: 0;
-      margin-inline-end: 0.875rem;
     }
     .home-mark {
-      position: absolute;
-      inset: 6svh 0;
+      position: static;
       padding: 0;
     }
     .home-mark-text {
-      padding-inline-end: 2.25rem;
+      position: absolute;
+      z-index: 200;
+      inset-inline: 0;
+      margin-block-start: 4svh;
     }
     .home-year {
       font-size: max(5.5rem, calc(var(--ds-u) * 9));
     }
     .home-post {
-      inset-block: -4svh 0;
+      display: block;
+      position: absolute;
+      inset: auto auto 0 50%;
+      height: 33svh;
+      aspect-ratio: 1 / 5;
+      overflow: visible;
+      translate: -50% 0;
+      transform-origin: 50% 100%;
     }
   }
 }
 /* A low screen: the index keeps its four lines in one view, and the line above it is only read out. */
-@media (min-height: 560px) and (max-height: 760px) {
+@media (min-height: 560px) and (max-height: 820px) {
   html:is([data-motion='full'], [data-motion='light']) .home-walk:not([data-unpinned]) {
-    .home-line {
+    .home-work .home-line {
       position: absolute;
       width: 1px;
       height: 1px;
@@ -522,174 +529,88 @@ html[dir='rtl'] .home-post {
     .stop-field {
       padding-block-start: max(6.5rem, 13svh);
     }
-    .home-marks {
-      margin-inline-end: 47%;
+    .home-mark-text {
+      inset-inline-end: 50%;
+      margin-block-start: 5svh;
     }
-    .home-mark {
-      inset-block: 7svh 4svh;
+    .home-thing {
+      inset-block-start: 6svh;
+    }
+    .home-post {
+      height: 66svh;
     }
     .home-year {
       font-size: calc(var(--ds-u) * 14.5);
     }
-    .home-post {
-      inset-block-start: -8svh;
-    }
   }
 }
 
-/* ── Stop 4: the room ───────────────────────────────────── */
-.home-room {
-  /* The wall begins under the header. */
-  scroll-margin-block-start: calc(var(--header-height) * -1);
-  --shade: color-mix(in srgb, var(--sc-shadow) 40%, transparent);
-  position: relative;
-  isolation: isolate;
-  padding-block: clamp(6.5rem, 15svh, 10rem) clamp(6rem, 16svh, 10rem);
-  background: var(--sc-wall);
-  /* The lower edge of the wall, and the dark it lifts out of. */
-  box-shadow: 0 0 3rem var(--shade);
+/* ── Stops 4 to 7: Ali, what he does, what others say, what he writes ── */
+/* Each thing stands on the open sky on its own: no lines, no columns, one size of words that
+   carries and one that explains. */
+.home-passing {
+  --words: min(100%, max(38rem, calc(var(--ds-u) * 72)));
 }
-.home-room > :not(.home-room-wall) {
-  width: var(--ds-page);
-  margin-inline: auto;
+.home-passing .stop-field {
+  --reach: 46%;
 }
-.home-room-wall {
-  position: absolute;
-  z-index: -1;
-  inset: 0 0 auto;
-  width: 100%;
-  height: max(100svh, 56rem);
-  aspect-ratio: auto;
-  mask-image: linear-gradient(black 72%, transparent);
+.home-thing + .home-thing {
+  margin-block-start: calc(var(--ds-u) * 7);
 }
-.home-room-wall:has(> .drawn) {
-  height: 100%;
-  mask-image: none;
+.home-thing {
+  max-width: var(--words);
 }
-.home-self {
-  display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  align-items: start;
-  column-gap: clamp(2.5rem, 7vw, 7rem);
+.stop-heading + .home-things {
+  margin-block-start: calc(var(--ds-u) * 2.4);
 }
-.home-self .home-large {
-  margin-block-start: calc(var(--ds-u) * 1);
+/* A whole sentence. In a world whose lettering is all capitals it is set in the text face. */
+.home-said {
+  font: var(--type-said-weight, var(--type-h1-weight)) calc(var(--ds-u) * 4.1) / 1.14 var(--font-statement);
+  letter-spacing: var(--type-said-track, var(--type-h1-track));
+  text-wrap: balance;
+  :is(:lang(ar), :lang(fa)) & {
+    line-height: 1.42;
+  }
 }
-.home-about {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.25rem 2.5rem;
-  margin-block-start: calc(var(--ds-u) * 2.6);
-  font: var(--type-body-weight) var(--type-body-size) / var(--type-body-line) var(--font-body);
+.home-eyebrow + .home-said {
+  margin-block-start: calc(var(--ds-u) * 1.4);
 }
-.home-about p {
-  text-wrap: pretty;
+.home-passing .home-line {
+  margin-block-start: calc(var(--ds-u) * 1.9);
 }
-.home-label {
-  margin-block-start: calc(var(--ds-u) * 3);
-  font: var(--type-kicker-weight) var(--type-kicker-size) / var(--type-kicker-line) var(--font-kicker);
+.home-skill {
+  font: var(--type-title-weight) calc(var(--ds-u) * 8.2) / var(--type-title-line) var(--font-heading);
+  letter-spacing: var(--type-title-track);
+  text-wrap: balance;
 }
-.home-tongues {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem 3.25rem;
-  margin-block-start: 0.75rem;
+.home-with {
+  display: block;
+  margin-block-start: calc(var(--ds-u) * 1.1);
   font: var(--type-body-sm-weight) var(--type-body-sm-size) / var(--type-body-sm-line) var(--font-body);
   color: var(--sc-ink-soft);
 }
-.home-tongue {
-  display: block;
-  color: var(--sc-ink);
-  font: var(--type-h3-weight) var(--type-h3-size) / 1.3 var(--font-heading);
-}
-/* A photograph in a thin wooden frame. The window is up on the outer side, so its shadow
-   falls down and inward. */
-.home-photo {
-  --fall: -1;
-  position: relative;
-  margin-block-start: calc(var(--ds-u) * 2);
-  padding: clamp(0.875rem, 1.5vw, 1.375rem);
-  background: var(--paper);
-  --paper: color-mix(in srgb, var(--sc-wall-lit) 82%, var(--sc-panel-rim));
-  outline: clamp(6px, 0.6vw, 9px) solid color-mix(in srgb, var(--sc-structure) 82%, var(--sc-accent));
-  box-shadow:
-    calc(var(--fall) * 6px) 10px 10px 8px color-mix(in srgb, var(--sc-shadow) 26%, transparent),
-    calc(var(--fall) * 26px) 44px 60px 4px color-mix(in srgb, var(--sc-shadow) 34%, transparent),
-    inset 0 0 0 1px color-mix(in srgb, var(--sc-shadow) 22%, transparent),
-    inset calc(var(--fall) * -3px) 5px 8px color-mix(in srgb, var(--sc-shadow) 24%, transparent);
-}
-html[dir='rtl'] .home-photo {
-  --fall: 1;
-}
-.home-photo img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-/* Further along the same wall. */
-.home-chapter {
-  display: grid;
-  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
-  column-gap: clamp(2rem, 4vw, 4rem);
-  margin-block-start: var(--section-gap) !important;
-}
-.home-heading {
-  max-width: 14em;
-  font: var(--type-h3-weight) var(--type-h3-size) / var(--type-h3-line) var(--font-heading);
-  letter-spacing: var(--type-h3-track);
+.home-heart {
+  font: var(--type-title-weight) calc(var(--ds-u) * 6) / 1.04 var(--font-heading);
+  letter-spacing: var(--type-title-track);
   text-wrap: balance;
+  :is(:lang(ar), :lang(fa)) & {
+    line-height: 1.3;
+  }
 }
-.home-skills li {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  padding-block: calc(var(--ds-u) * 1.2);
-  border-block-start: 1px solid var(--home-rule);
+.home-heart::before {
+  content: open-quote;
 }
-.home-skills li:first-child,
-.home-writing li:first-child {
-  padding-block-start: 0;
-  border: 0;
+.home-heart::after {
+  content: close-quote;
 }
-.home-skills h4 {
-  font: var(--type-h2-weight) var(--type-h2-size) / var(--type-h2-line) var(--font-heading);
-  letter-spacing: var(--type-h2-track);
-}
-.home-skills p {
-  margin-block-start: 0.5rem;
-  max-width: 40rem;
+.home-quote {
+  max-width: 41rem;
+  margin-block-start: calc(var(--ds-u) * 2.2);
   font: var(--type-body-weight) var(--type-body-size) / var(--type-body-line) var(--font-body);
-  color: var(--sc-ink-soft);
-}
-.home-tools dl {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 2rem 2.5rem;
-}
-.home-tools dt {
-  margin-block-end: 0.75rem;
-  font: var(--type-kicker-weight) var(--type-kicker-size) / var(--type-kicker-line) var(--font-kicker);
-}
-.home-tools dd {
-  font: var(--type-body-weight) var(--type-body-size) / 1.75 var(--font-body);
-  color: var(--sc-ink-soft);
-}
-.home-tools dd span {
-  display: block;
-}
-html[dir='rtl'] .home-tools dd span {
-  text-align: right;
-}
-.home-voices li + li {
-  margin-block-start: calc(var(--ds-u) * 4);
-}
-.home-voices blockquote {
-  font: var(--type-h3-weight) calc(var(--ds-u) * 2.2) / 1.28 var(--font-heading);
-  letter-spacing: var(--type-h3-track);
   text-wrap: pretty;
 }
 .home-voices figcaption {
-  margin-block-start: 1.25rem;
+  margin-block-start: calc(var(--ds-u) * 1.4);
   font: var(--type-body-sm-weight) var(--type-body-sm-size) / var(--type-body-sm-line) var(--font-body);
   color: var(--sc-ink-soft);
 }
@@ -698,43 +619,75 @@ html[dir='rtl'] .home-tools dd span {
   color: var(--sc-ink);
   font-weight: var(--font-medium);
 }
-.home-writing li {
-  border-block-start: 1px solid var(--home-rule);
-}
-.home-writing li a {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: baseline;
-  column-gap: 2rem;
-  padding-block: calc(var(--ds-u) * 1.05);
-}
-.home-writing li:first-child a {
-  padding-block-start: 0;
-}
-.home-writing h4 {
-  font: var(--type-h3-weight) var(--type-h3-size) / var(--type-h3-line) var(--font-heading);
-  letter-spacing: var(--type-h3-track);
-  text-wrap: balance;
-  transition: color var(--duration-normal);
-}
-.home-writing li a:is(:hover, :focus-visible) h4 {
-  color: var(--sc-accent);
-}
-.home-writing time {
-  font: var(--type-micro-weight) var(--type-micro-size) / var(--type-micro-line) var(--font-body);
-  color: var(--sc-ink-soft);
+.home-writing .home-said {
+  font-size: calc(var(--ds-u) * 5.4);
+  line-height: 1.08;
+  a {
+    transition: color var(--duration-normal);
+  }
+  a:is(:hover, :focus-visible) {
+    color: var(--sc-accent);
+  }
+  :is(:lang(ar), :lang(fa)) & {
+    line-height: 1.36;
+  }
 }
 .home-onward {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 0.75rem 2.5rem;
-  padding-block-start: calc(var(--ds-u) * 1.8);
-  border-block-start: 1px solid var(--home-rule);
+  margin-block-start: calc(var(--ds-u) * 2.6);
   font: var(--font-medium) var(--type-body-sm-size) / var(--type-body-sm-line) var(--font-body);
 }
 
-/* ── Stop 5: the last question ──────────────────────────── */
+/* Ali stands close to you. The photograph ends where the screen ends: his shoulder at the side,
+   his chest below. */
+.home-beside {
+  position: absolute;
+  z-index: 0;
+  inset-block-end: 0;
+  inset-inline-end: 0;
+  width: min(92svh, 58vw);
+  transform-origin: 70% 100%;
+  pointer-events: none;
+}
+.home-portrait {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-block-end: -13%;
+}
+/* On the other side of the page his shoulder would be cut off in the open: it fades instead. */
+html[dir='rtl'] .home-portrait {
+  mask-image: linear-gradient(to left, transparent, black 34%);
+}
+.home-about .stop-field {
+  --reach: 60%;
+  z-index: 1;
+}
+.home-about .home-thing {
+  max-width: max(20rem, 47%);
+}
+@media (min-width: 768px) {
+  .home-about .home-said {
+    font-size: calc(var(--ds-u) * 3.8);
+  }
+}
+
+/* Not pinned: ordinary sections, each with its own still view. */
+.home-passing {
+  padding-block: clamp(7rem, 15svh, 10rem) clamp(16rem, 42svh, 28rem);
+}
+.home-about {
+  overflow: clip;
+  padding-block-end: 0;
+}
+.home-about .stop-field {
+  min-height: min(100svh, 52rem);
+}
+
+/* ── The last stop: a question  ──────────────────────────── */
 .home-closing {
   scroll-margin-block-start: calc(var(--header-height) * -1);
 }
@@ -779,41 +732,34 @@ html:is([data-appearance='dark'], [data-world='nebula']) .home-question h2::befo
   }
 }
 
-@media (max-width: 1023px) {
-  .home-self,
-  .home-chapter {
-    grid-template-columns: minmax(0, 1fr);
+/* ── Narrower than a desk ───────────────────────────────── */
+@media (max-width: 767px) {
+  .home-said,
+  .home-writing .home-said {
+    font-size: min(8.2vw, 4.6svh);
   }
-  .home-self {
-    row-gap: 3rem;
+  .home-skill {
+    font-size: min(12.4vw, 7svh);
   }
-  .home-photo {
-    max-width: 32rem;
-    margin-inline: 8px;
+  .home-heart {
+    font-size: min(9.4vw, 5.2svh);
   }
-  .home-chapter {
-    row-gap: 1.75rem;
-  }
-  .home-heading {
-    max-width: none;
-    font-size: calc(var(--type-h3-size) * 1.15);
+  .home-quote {
+    font-size: var(--type-body-sm-size);
+    line-height: var(--type-body-sm-line);
   }
 }
-@media (max-width: 767px) {
-  .home-about {
-    grid-template-columns: minmax(0, 1fr);
+/* An upright screen: Ali stands below the words, not beside them. */
+@media (max-aspect-ratio: 11/10) {
+  .home-beside {
+    width: min(112vw, 56svh);
+    inset-inline-end: max(-8vw, -4rem);
   }
-  .home-tools dl {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .home-about .stop-field {
+    min-height: 0;
+    padding-block-end: min(88vw, 46svh);
   }
-  .home-skills h4 {
-    font-size: calc(var(--type-h2-size) * 0.86);
-  }
-  .home-voices blockquote {
-    font-size: 1.375rem;
-  }
-  .home-writing li a {
-    grid-template-columns: minmax(0, 1fr);
-    row-gap: 0.25rem;
+  .home-about .home-thing {
+    max-width: none;
   }
 }

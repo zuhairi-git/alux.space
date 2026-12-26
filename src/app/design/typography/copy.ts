@@ -106,7 +106,7 @@ export function collectStressCopy(): Record<Locale, StressCopy> {
 
     const sectionTitles: CopyItem[] = [
       ...(
-        ['editorialTitle', 'contactTitle', 'capabilitiesHeading', 'stackHeading', 'spokenHeading', 'careerHeading'] as const
+        ['editorialTitle', 'contactTitle', 'capabilitiesHeading', 'stackHeading', 'careerHeading'] as const
       ).map((key) => ({ text: stripMarks(home[key]), source: `Home: ${key}` })),
       ...SECTION_KEYS.flatMap((key) => {
         const text = lookup(catalog, key);
