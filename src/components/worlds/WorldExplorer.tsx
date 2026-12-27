@@ -2,6 +2,7 @@
 
 import React, { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react';
 import { createPortal } from 'react-dom';
+import { useOtherDesign } from '@/components/DesignSwitch';
 import Segmented from '@/components/ui/Segmented';
 import Toggle from '@/components/ui/Toggle';
 import { useLanguage } from '@/context/LanguageContext';
@@ -38,7 +39,6 @@ const SIZES: Record<WorldId, { width: number; height: number }> = {
   original: { width: 500, height: 638 },
   nebula: { width: 524, height: 682 },
   multiverse: { width: 566, height: 706 },
-  hextech: { width: 554, height: 640 },
   trisolaris: { width: 576, height: 576 },
 };
 
@@ -64,6 +64,7 @@ export default function WorldExplorer() {
   const { t } = useTranslations(locale);
   const prefersDark = useSyncExternalStore(subscribeScheme, systemDark, () => false);
   const moving = useMotionLevel() !== 'still';
+  const { available: otherDesign, showPrevious } = useOtherDesign();
 
   const [focused, setFocused] = useState<WorldId>(world);
   const wall = useRef<HTMLDivElement>(null);
@@ -153,6 +154,16 @@ export default function WorldExplorer() {
               {t('worldExplorer.subtitle')}
             </p>
           </div>
+          {otherDesign && (
+            <div className="world-wall__design">
+              <Segmented
+                label={t('designSwitch.label')}
+                options={(['classic', 'new'] as const).map((design) => ({ value: design, label: t(`designSwitch.${design}`) }))}
+                value="new"
+                onChange={(design) => design === 'classic' && showPrevious()}
+              />
+            </div>
+          )}
           {/* eslint-disable-next-line design-system/no-raw-html-elements -- two lines that cross, as in the header */}
           <button type="button" className="site-tool world-wall__close" onClick={closeExplorer} aria-label={t('worldExplorer.close')}>
             <svg viewBox="0 0 24 24" aria-hidden="true">

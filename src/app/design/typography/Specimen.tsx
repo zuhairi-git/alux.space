@@ -18,7 +18,7 @@ import { Options, WORLD_NAMES } from './shared';
  * the values the browser actually computed printed beside each sample. Two
  * views: one world in detail, and all worlds side by side with the checks
  * they have to pass. The view, world, appearance and language are kept
- * in the URL (?view=compare&world=hextech&appearance=dark&lang=de), so any
+ * in the URL (?view=compare&world=trisolaris&appearance=dark&lang=de), so any
  * state can be linked to and captured by scripts/visual-snapshots.js.
  */
 

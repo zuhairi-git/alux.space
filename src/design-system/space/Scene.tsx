@@ -15,7 +15,7 @@ export type SceneHandle = { look: (camera: Camera) => void };
 
 const STILL: Camera = { x: 0, y: 0, z: 0 };
 /** The part of its story each world shows best in one view. */
-const MOMENT: Record<WorldId, number> = { original: 0.3, nebula: 0.5, multiverse: 0.02, hextech: 0.02, trisolaris: 0.02 };
+const MOMENT: Record<WorldId, number> = { original: 0.3, nebula: 0.5, multiverse: 0.02, trisolaris: 0.02 };
 
 const useBrowserLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
 

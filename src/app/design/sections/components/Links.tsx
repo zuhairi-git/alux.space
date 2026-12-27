@@ -26,7 +26,7 @@ export default function LinksSection() {
             </Link>
             , and the places they come from under{' '}
             <Link href="/design/worlds" className="link">
-              Five worlds
+              Four worlds
             </Link>
             .
           </p>

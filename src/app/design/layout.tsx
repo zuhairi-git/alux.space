@@ -8,7 +8,7 @@ import DesignShell from './DesignShell';
  */
 export const metadata: Metadata = {
   title: 'Design system',
-  description: 'How alux.space is made: five worlds, one light in each, and the parts every page is built from.',
+  description: 'How alux.space is made: four worlds, one light in each, and the parts every page is built from.',
   robots: { index: false, follow: false },
 };
 

@@ -5,7 +5,7 @@ import { createSuns } from './suns';
  * Draws the worlds. Each world is a shader (src/scenery/shaders): code that works out every
  * point of the view, so there are no pictures to download and it is sharp at any size.
  *
- * One hidden canvas does all the drawing and hands each view its result. So five openings side
+ * One hidden canvas does all the drawing and hands each view its result. So four openings side
  * by side cost one graphics context, and a view is an ordinary canvas that can be anywhere.
  * What a view shows is a `Look`; the colours come from the world's tokens in scenes.css.
  */
@@ -43,7 +43,6 @@ const shaders: Record<WorldId, () => Promise<string>> = {
   original: () => import('./shaders/original').then((file) => file.original),
   nebula: () => import('./shaders/nebula').then((file) => file.nebula),
   multiverse: () => import('./shaders/multiverse').then((file) => file.multiverse),
-  hextech: () => import('./shaders/hextech').then((file) => file.hextech),
   trisolaris: () => import('./shaders/trisolaris').then((file) => file.trisolaris),
 };
 
@@ -151,7 +150,9 @@ function palette(world: WorldId, appearance: ResolvedAppearance) {
     new Float32Array(
       tokens.flatMap((token) => {
         const hex = style.getPropertyValue(`--sc-${token}`).trim();
-        return [1, 3, 5].map((from) => (parseInt(hex.slice(from, from + 2), 16) || 0) / 255);
+        // The build shortens #ffffff to #fff.
+        const full = hex.length === 4 ? hex.replace(/[^#]/g, '$&$&') : hex;
+        return [1, 3, 5].map((from) => (parseInt(full.slice(from, from + 2), 16) || 0) / 255);
       }),
     ),
   ]);

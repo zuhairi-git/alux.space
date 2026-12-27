@@ -92,28 +92,6 @@ const multiverse: WorldDefinition = {
   motion: { duration: 0.34, ease: [0.34, 1.56, 0.64, 1] },
 };
 
-const hextech: WorldDefinition = {
-  id: 'hextech',
-  nameKey: 'worlds.hextech.name',
-  taglineKey: 'worlds.hextech.tagline',
-  icon: 'hexagon-nodes-bolt',
-  inspiration: 'Arcane',
-  appearances: ['light', 'dark'],
-  defaultAppearance: 'dark',
-  themeClass: { light: 'light', dark: 'dark' },
-  chrome: { light: '#f3ecdd', dark: '#0c1322' },
-  fonts: [
-    { spec: '400 1em "Oxanium"', sample: 'ALUX' },
-    { spec: '400 1em "Titillium Web"', sample: 'Alux' },
-    { spec: '600 1em "Titillium Web"', sample: 'Alux' },
-    { spec: '400 1em "Reem Kufi"', sample: 'علي', lang: 'ar' },
-    { spec: '400 1em "Vazirmatn"', sample: 'علي', lang: 'ar' },
-    { spec: '400 1em "Reem Kufi"', sample: 'علی', lang: 'fa' },
-    { spec: '400 1em "Vazirmatn"', sample: 'علی', lang: 'fa' },
-  ],
-  motion: { duration: 0.6, ease: [0.7, 0, 0.2, 1] },
-};
-
 const trisolaris: WorldDefinition = {
   id: 'trisolaris',
   nameKey: 'worlds.trisolaris.name',
@@ -136,7 +114,7 @@ const trisolaris: WorldDefinition = {
 };
 
 /** Display order in the World Explorer. */
-export const WORLDS: readonly WorldDefinition[] = [original, nebula, multiverse, hextech, trisolaris];
+export const WORLDS: readonly WorldDefinition[] = [original, nebula, multiverse, trisolaris];
 
 const byId = Object.fromEntries(WORLDS.map((w) => [w.id, w])) as Record<WorldId, WorldDefinition>;
 

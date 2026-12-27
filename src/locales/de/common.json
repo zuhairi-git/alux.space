@@ -27,7 +27,7 @@
     "world": {
       "travel": "Reise nach {{world}}",
       "openExplorer": "Welt wählen",
-      "openExplorerSubtitle": "Fünf Türen, eine Website",
+      "openExplorerSubtitle": "Vier Türen, eine Website",
       "appearanceTo": "Darstellung: {{mode}}"
     }
   },
@@ -241,14 +241,17 @@
       "name": "Multiversum",
       "tagline": "Tusche, Raster und Bewegung"
     },
-    "hextech": {
-      "name": "Hextech",
-      "tagline": "Handwerk trifft arkane Ingenieurskunst"
-    },
     "trisolaris": {
       "name": "Trisolaris",
       "tagline": "Physik am Rand des Bekannten"
     }
+  },
+  "designSwitch": {
+    "label": "Design",
+    "classic": "Früher",
+    "new": "Neu",
+    "previous": "Früheres Design",
+    "toPrevious": "Zum früheren Design wechseln"
   },
   "appearance": {
     "label": "Darstellung",
@@ -264,7 +267,7 @@
   "worldExplorer": {
     "open": "Eine andere Welt wählen",
     "title": "Wähle deine Welt",
-    "subtitle": "Dieselbe Website in fünf Welten. Wähle, welche dir gefällt.",
+    "subtitle": "Dieselbe Website in vier Welten. Wähle, welche dir gefällt.",
     "current": "Du bist hier",
     "preparing": "{{world}} wird vorbereitet…",
     "entered": "Jetzt in {{world}}",

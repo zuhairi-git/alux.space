@@ -27,7 +27,7 @@
     "world": {
       "travel": "Travel to {{world}}",
       "openExplorer": "Choose a world",
-      "openExplorerSubtitle": "Five doors, one site",
+      "openExplorerSubtitle": "Four doors, one site",
       "appearanceTo": "{{mode}} appearance"
     }
   },
@@ -241,14 +241,17 @@
       "name": "Multiverse",
       "tagline": "Ink, halftone and motion"
     },
-    "hextech": {
-      "name": "Hextech",
-      "tagline": "Craft meets arcane engineering"
-    },
     "trisolaris": {
       "name": "Trisolaris",
       "tagline": "Physics at the edge of the known"
     }
+  },
+  "designSwitch": {
+    "label": "Design",
+    "classic": "Previous",
+    "new": "New",
+    "previous": "Previous design",
+    "toPrevious": "Switch to the previous design"
   },
   "appearance": {
     "label": "Appearance",
@@ -264,7 +267,7 @@
   "worldExplorer": {
     "open": "Choose another world",
     "title": "Choose your world",
-    "subtitle": "The same site, in five worlds. Pick the one you like.",
+    "subtitle": "The same site, in four worlds. Pick the one you like.",
     "current": "You are here",
     "preparing": "Preparing {{world}}…",
     "entered": "Now in {{world}}",

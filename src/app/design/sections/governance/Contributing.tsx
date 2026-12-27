@@ -41,7 +41,7 @@ const GUIDES = [
       'It works in English and in Arabic, where the page runs from right to left.',
       'It works with the keyboard alone, and the focus is always visible.',
       'With motion switched off, everything is there and in order.',
-      'It can be read in all five worlds.',
+      'It can be read in all four worlds.',
     ],
   },
 ];

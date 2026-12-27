@@ -27,7 +27,7 @@
     "world": {
       "travel": "سفر به {{world}}",
       "openExplorer": "انتخاب جهان",
-      "openExplorerSubtitle": "پنج در، یک سایت",
+      "openExplorerSubtitle": "چهار در، یک سایت",
       "appearanceTo": "ظاهر {{mode}}"
     }
   },
@@ -241,14 +241,17 @@
       "name": "چندجهانی",
       "tagline": "جوهر، نیم‌تون و حرکت"
     },
-    "hextech": {
-      "name": "هکس‌تک",
-      "tagline": "هنر در پیوند با مهندسی رازآلود"
-    },
     "trisolaris": {
       "name": "تری‌سولاریس",
       "tagline": "فیزیک در مرز دانسته‌ها"
     }
+  },
+  "designSwitch": {
+    "label": "طراحی",
+    "classic": "قبلی",
+    "new": "جدید",
+    "previous": "طراحی قبلی",
+    "toPrevious": "تغییر به طراحی قبلی"
   },
   "appearance": {
     "label": "ظاهر",
@@ -264,7 +267,7 @@
   "worldExplorer": {
     "open": "انتخاب جهانی دیگر",
     "title": "جهان خود را انتخاب کنید",
-    "subtitle": "همان وب‌سایت، در پنج جهان. هر کدام را می‌پسندید انتخاب کنید.",
+    "subtitle": "همان وب‌سایت، در چهار جهان. هر کدام را می‌پسندید انتخاب کنید.",
     "current": "شما اینجایید",
     "preparing": "در حال آماده‌سازی {{world}}…",
     "entered": "اکنون در {{world}}",

@@ -149,7 +149,7 @@ function TravelStatus({ t }: { t: (key: string, p?: Record<string, string>) => s
 
 const UNDO_MS = 8000;
 
-/** "Now in Hextech · Undo". Stays while it is hovered or focused. */
+/** "Now in Nebula · Undo". Stays while it is hovered or focused. */
 function UndoTravel({ t }: { t: (key: string, p?: Record<string, string>) => string }) {
   const { undo, dismissUndo, travelTo, explorerOpen } = useWorld();
   const [held, setHeld] = useState(false);

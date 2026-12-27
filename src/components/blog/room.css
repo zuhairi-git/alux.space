@@ -31,10 +31,6 @@ html[data-world='multiverse'] .read-room {
 html[data-world='multiverse'][dir='rtl'] .read-room {
   --window-cut: polygon(0 0, 98.4% 3.4%, 100% 100%, 1.4% 97%);
 }
-html[data-world='hextech'] .read-room {
-  --window-radius: 0;
-  --window-cut: polygon(0 9%, 6% 0, 94% 0, 100% 9%, 100% 100%, 0 100%);
-}
 html[data-world='trisolaris'] .read-room {
   --window-radius: 0;
 }

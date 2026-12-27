@@ -27,7 +27,7 @@
     "world": {
       "travel": "Rejs til {{world}}",
       "openExplorer": "Vælg en verden",
-      "openExplorerSubtitle": "Fem døre, ét websted",
+      "openExplorerSubtitle": "Fire døre, ét websted",
       "appearanceTo": "Udseende: {{mode}}"
     }
   },
@@ -241,14 +241,17 @@
       "name": "Multivers",
       "tagline": "Blæk, raster og bevægelse"
     },
-    "hextech": {
-      "name": "Hextech",
-      "tagline": "Håndværk møder arkan ingeniørkunst"
-    },
     "trisolaris": {
       "name": "Trisolaris",
       "tagline": "Fysik ved grænsen til det kendte"
     }
+  },
+  "designSwitch": {
+    "label": "Design",
+    "classic": "Tidligere",
+    "new": "Nyt",
+    "previous": "Tidligere design",
+    "toPrevious": "Skift til det tidligere design"
   },
   "appearance": {
     "label": "Udseende",
@@ -264,7 +267,7 @@
   "worldExplorer": {
     "open": "Vælg en anden verden",
     "title": "Vælg din verden",
-    "subtitle": "Det samme websted i fem verdener. Vælg den, du bedst kan lide.",
+    "subtitle": "Det samme websted i fire verdener. Vælg den, du bedst kan lide.",
     "current": "Du er her",
     "preparing": "Forbereder {{world}}…",
     "entered": "Nu i {{world}}",

@@ -10,7 +10,6 @@ components are shared; only presentation changes.
 | Original | — (the ALUX identity) | light, dark (system) | IBM Plex Sans | clean, purposeful |
 | Nebula | — (the pre-Worlds Cosmic theme) | dark | as before | existing cosmic motion |
 | Multiverse | Spider-Verse | light, dark (dark) | Bangers / Rubik / Space Mono | expressive, stepped "on twos" |
-| Hextech | Arcane | light, dark (dark) | Oxanium / Titillium Web | cinematic, magical |
 | Trisolaris | 3 Body Problem (via CenterUX's three-body theme) | light, dark (dark) | Space Grotesk / IBM Plex Sans / IBM Plex Mono | orbital, calculated |
 
 All art is original: no characters, logos or scenes from the inspirations.

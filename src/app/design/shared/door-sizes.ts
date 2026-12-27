@@ -6,7 +6,6 @@ const SIZES: Record<WorldId, [width: number, height: number]> = {
   original: [500, 638],
   nebula: [524, 682],
   multiverse: [566, 706],
-  hextech: [554, 640],
   trisolaris: [576, 576],
 };
 

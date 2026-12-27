@@ -69,10 +69,6 @@ html[data-vt-to='multiverse'] {
   --vt-shut: polygon(calc(var(--vt-x) + -0.0136 * var(--vt-r)) calc(var(--vt-y) + 0.0167 * var(--vt-r)), calc(var(--vt-x) + -0.0111 * var(--vt-r)) calc(var(--vt-y) + -0.0152 * var(--vt-r)), calc(var(--vt-x) + 0.0136 * var(--vt-r)) calc(var(--vt-y) + -0.0172 * var(--vt-r)), calc(var(--vt-x) + 0.0112 * var(--vt-r)) calc(var(--vt-y) + 0.0167 * var(--vt-r)));
   --vt-open: polygon(calc(var(--vt-x) + -1.132 * var(--vt-r)) calc(var(--vt-y) + 1.392 * var(--vt-r)), calc(var(--vt-x) + -0.924 * var(--vt-r)) calc(var(--vt-y) + -1.264 * var(--vt-r)), calc(var(--vt-x) + 1.132 * var(--vt-r)) calc(var(--vt-y) + -1.432 * var(--vt-r)), calc(var(--vt-x) + 0.932 * var(--vt-r)) calc(var(--vt-y) + 1.392 * var(--vt-r)));
 }
-html[data-vt-to='hextech'] {
-  --vt-shut: polygon(calc(var(--vt-x) + 0 * var(--vt-r)) calc(var(--vt-y) + -0.0143 * var(--vt-r)), calc(var(--vt-x) + 0.0124 * var(--vt-r)) calc(var(--vt-y) + -0.0071 * var(--vt-r)), calc(var(--vt-x) + 0.0124 * var(--vt-r)) calc(var(--vt-y) + 0.0071 * var(--vt-r)), calc(var(--vt-x) + 0 * var(--vt-r)) calc(var(--vt-y) + 0.0143 * var(--vt-r)), calc(var(--vt-x) + -0.0124 * var(--vt-r)) calc(var(--vt-y) + 0.0071 * var(--vt-r)), calc(var(--vt-x) + -0.0124 * var(--vt-r)) calc(var(--vt-y) + -0.0071 * var(--vt-r)));
-  --vt-open: polygon(calc(var(--vt-x) + 0 * var(--vt-r)) calc(var(--vt-y) + -1.19 * var(--vt-r)), calc(var(--vt-x) + 1.03 * var(--vt-r)) calc(var(--vt-y) + -0.595 * var(--vt-r)), calc(var(--vt-x) + 1.03 * var(--vt-r)) calc(var(--vt-y) + 0.595 * var(--vt-r)), calc(var(--vt-x) + 0 * var(--vt-r)) calc(var(--vt-y) + 1.19 * var(--vt-r)), calc(var(--vt-x) + -1.03 * var(--vt-r)) calc(var(--vt-y) + 0.595 * var(--vt-r)), calc(var(--vt-x) + -1.03 * var(--vt-r)) calc(var(--vt-y) + -0.595 * var(--vt-r)));
-}
 html[data-vt-to='trisolaris'] {
   --vt-shut: circle(calc(0.012 * var(--vt-r)) at var(--vt-x) var(--vt-y));
   --vt-open: circle(calc(1.02 * var(--vt-r)) at var(--vt-x) var(--vt-y));
@@ -369,55 +365,6 @@ html[data-vt-to='trisolaris'] {
 }
 @keyframes mv-ghost-c { from { translate: -3px 1px; } to { translate: -1px -1px; } }
 @keyframes mv-ghost-m { from { translate: 3px -1px; } to { translate: 1px 2px; } }
-
-/* Hextech: hexagons that turn against each other and charge the core. */
-[data-loader='hextech'] .wl-hx-rays line {
-  stroke: var(--sc-trim-1);
-  stroke-width: 2;
-  opacity: 0.18;
-  animation: hx-ray 1.8s ease-in-out infinite;
-  animation-delay: calc(var(--i) * 0.15s);
-}
-[data-loader='hextech'] .wl-hx-outer {
-  fill: none;
-  stroke: var(--sc-trim-1);
-  stroke-width: 2.5;
-  transform-origin: 60px 60px;
-  animation: wl-spin 10s linear infinite;
-}
-[data-loader='hextech'] .wl-hx-inner {
-  fill: none;
-  stroke: var(--sc-trim-3);
-  stroke-width: 2;
-  stroke-dasharray: 26 24;
-  transform-origin: 60px 60px;
-  animation: hx-dash 2.2s linear infinite, hx-counter 7s linear infinite;
-}
-[data-loader='hextech'] .wl-hx-core {
-  fill: color-mix(in srgb, var(--sc-trim-3) 20%, transparent);
-  stroke: color-mix(in srgb, var(--sc-trim-3) 60%, transparent);
-  stroke-width: 1;
-  transform-origin: 60px 60px;
-  animation: hx-core 2.2s ease-in-out infinite;
-}
-[data-loader='hextech'] .wl-glyph {
-  fill: var(--sc-ink);
-  filter: drop-shadow(0 0 5px var(--sc-trim-3));
-}
-@keyframes hx-ray {
-  0%, 100% { opacity: 0.18; }
-  30% { opacity: 1; }
-}
-@keyframes hx-dash {
-  to { stroke-dashoffset: -100; }
-}
-@keyframes hx-counter {
-  to { transform: rotate(-360deg); }
-}
-@keyframes hx-core {
-  0%, 100% { transform: scale(0.9); opacity: 0.7; }
-  50% { transform: scale(1.08); opacity: 1; }
-}
 
 /* Trisolaris: three suns on the figure eight, a real solution of the three-body problem. */
 [data-loader='trisolaris'] .wl-ts-orbit {

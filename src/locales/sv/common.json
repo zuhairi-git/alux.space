@@ -27,7 +27,7 @@
     "world": {
       "travel": "Res till {{world}}",
       "openExplorer": "Välj en värld",
-      "openExplorerSubtitle": "Fem dörrar, en webbplats",
+      "openExplorerSubtitle": "Fyra dörrar, en webbplats",
       "appearanceTo": "Utseende: {{mode}}"
     }
   },
@@ -241,14 +241,17 @@
       "name": "Multiversum",
       "tagline": "Bläck, raster och rörelse"
     },
-    "hextech": {
-      "name": "Hextech",
-      "tagline": "Hantverk möter arkan ingenjörskonst"
-    },
     "trisolaris": {
       "name": "Trisolaris",
       "tagline": "Fysik vid gränsen till det kända"
     }
+  },
+  "designSwitch": {
+    "label": "Design",
+    "classic": "Tidigare",
+    "new": "Ny",
+    "previous": "Tidigare design",
+    "toPrevious": "Byt till den tidigare designen"
   },
   "appearance": {
     "label": "Utseende",
@@ -264,7 +267,7 @@
   "worldExplorer": {
     "open": "Välj en annan värld",
     "title": "Välj din värld",
-    "subtitle": "Samma webbplats i fem världar. Välj den du gillar.",
+    "subtitle": "Samma webbplats i fyra världar. Välj den du gillar.",
     "current": "Du är här",
     "preparing": "Förbereder {{world}}…",
     "entered": "Nu i {{world}}",

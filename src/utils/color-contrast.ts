@@ -160,7 +160,7 @@ function fills(style: CSSStyleDeclaration) {
 
 /**
  * The colours a control's label can sit on: each stop of its fill, or of the
- * plate a ::before draws over it (Hextech), painted over what is behind it.
+ * plate a ::before draws over it, painted over what is behind it.
  */
 export function surfacesUnder(el: Element): Rgba[] {
   let base = backgroundBehind(el.parentElement);

@@ -48,12 +48,6 @@
   .ds-btn--overlay:hover {
     color: var(--primary);
   }
-  /* Cut corners would cut the ring off as well, so there it lies inside. */
-  [data-world='hextech'] :is(.ds-btn--primary, .ds-btn--overlay):focus-visible {
-    outline-offset: -5px;
-    outline-color: currentColor;
-  }
-
   /* Everything else is a quiet link: words on a hairline. The accent runs
      along the line when you point at it. */
   :is(.ds-btn--secondary, .ds-btn--tertiary) {

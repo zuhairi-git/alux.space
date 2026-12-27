@@ -1350,9 +1350,6 @@ html[data-world='nebula'] .case-window {
 html[data-world='multiverse'] .case-window {
   --window-cut: polygon(0.8% 5%, 100% 0, 99.2% 95%, 0 100%);
 }
-html[data-world='hextech'] .case-window {
-  --window-cut: polygon(0 16%, 3.4% 0, 96.6% 0, 100% 16%, 100% 100%, 0 100%);
-}
 @media (min-width: 768px) {
   .case-window .read-window {
     aspect-ratio: 3 / 1;

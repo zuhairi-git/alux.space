@@ -4,6 +4,7 @@ import React, { useEffect, useRef, type RefObject } from 'react';
 import MotionSwitch from '@/components/ui/MotionSwitch';
 import { useLanguage } from '@/context/LanguageContext';
 import { useTranslations } from '@/hooks/useTranslations';
+import DesignSwitch from './DesignSwitch';
 import { LanguageList } from './LanguageSwitcher';
 import { AppearanceSwitch, WorldSwitch } from './ThemeSwitch';
 
@@ -92,6 +93,7 @@ export default function NavigationMenu({
             <WorldSwitch className="px-0!" onOpen={onOpenWorlds} />
             <MotionSwitch labelled />
             <AppearanceSwitch labelled />
+            <DesignSwitch labelled />
           </div>
         </div>
       </div>

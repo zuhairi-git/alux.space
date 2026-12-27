@@ -27,7 +27,7 @@
     "world": {
       "travel": "Viajar a {{world}}",
       "openExplorer": "Elegir un mundo",
-      "openExplorerSubtitle": "Cinco puertas, un sitio",
+      "openExplorerSubtitle": "Cuatro puertas, un sitio",
       "appearanceTo": "Apariencia: {{mode}}"
     }
   },
@@ -241,14 +241,17 @@
       "name": "Multiverso",
       "tagline": "Tinta, trama y movimiento"
     },
-    "hextech": {
-      "name": "Hextech",
-      "tagline": "Artesanía e ingeniería arcana"
-    },
     "trisolaris": {
       "name": "Trisolaris",
       "tagline": "Física al borde de lo conocido"
     }
+  },
+  "designSwitch": {
+    "label": "Diseño",
+    "classic": "Anterior",
+    "new": "Nuevo",
+    "previous": "Diseño anterior",
+    "toPrevious": "Cambiar al diseño anterior"
   },
   "appearance": {
     "label": "Apariencia",
@@ -264,7 +267,7 @@
   "worldExplorer": {
     "open": "Elegir otro mundo",
     "title": "Elige tu mundo",
-    "subtitle": "El mismo sitio, en cinco mundos. Elige el que más te guste.",
+    "subtitle": "El mismo sitio, en cuatro mundos. Elige el que más te guste.",
     "current": "Estás aquí",
     "preparing": "Preparando {{world}}…",
     "entered": "Ahora en {{world}}",

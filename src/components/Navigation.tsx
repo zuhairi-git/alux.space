@@ -11,6 +11,7 @@ import { useWorld } from '@/context/WorldContext';
 import { useTranslations } from '@/hooks/useTranslations';
 import { localizePath } from '@/i18n';
 import { useAnalyticsTracking } from '../../seo/AnalyticsProvider';
+import DesignSwitch from './DesignSwitch';
 import LanguageSwitcher from './LanguageSwitcher';
 import NavigationMenu from './NavigationMenu';
 import { AppearanceSwitch, WorldSwitch } from './ThemeSwitch';
@@ -113,6 +114,9 @@ export default function Navigation() {
             <SearchTrigger label={t('nav.search')} />
             <div data-wide="">
               <MotionSwitch />
+            </div>
+            <div data-wide="">
+              <DesignSwitch />
             </div>
             <AppearanceSwitch />
             {/* eslint-disable-next-line design-system/no-raw-html-elements -- two lines that cross, not a button shape */}

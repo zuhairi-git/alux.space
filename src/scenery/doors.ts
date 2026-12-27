@@ -30,8 +30,6 @@ export const doors: Readonly<Record<WorldId, Door>> = {
   nebula: { path: 'M400 92C566 92 662 238 662 430S562 774 400 774S138 622 138 430S234 92 400 92Z', centre: [400, 433], ...shared },
   /* A comic panel, cut out askew. */
   multiverse: { path: 'M122 768L174 104L688 62L638 768Z', centre: [405, 420], ...shared },
-  /* A hexagon. */
-  hextech: { path: 'M400 110L677 270V590L400 750L123 590V270Z', centre: [400, 430], ...shared },
   /* A circle that everything turns around. */
   trisolaris: { path: 'M400 162A288 288 0 0 1 400 738A288 288 0 0 1 400 162Z', centre: [400, 450], ...shared },
 };

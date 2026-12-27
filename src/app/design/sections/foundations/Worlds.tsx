@@ -24,7 +24,6 @@ const LIGHT: Record<WorldId, Partial<Record<ResolvedAppearance, string>>> = {
     light: 'Flat colours on cream paper, a little out of register.',
     dark: 'The same page after dark, in magenta, cyan and yellow.',
   },
-  hextech: { light: 'Morning in the forge. The brass is warm.', dark: 'Night in the forge. The core is lit, and it lights the brass.' },
   trisolaris: {
     light: 'Haze over still water, and three suns that are never where you expect them.',
     dark: 'Night. The three suns light the water.',
@@ -135,7 +134,7 @@ export default function WorldsSection() {
 
 const { world, resolvedAppearance, travelTo, setAppearance } = useWorld();
 
-travelTo('hextech', { origin: button, undoable: true });   // the new world opens from the button
+travelTo('trisolaris', { origin: button, undoable: true });   // the new world opens from the button
 setAppearance('dark');                                     // 'light', 'dark' or 'system'`}
         />
       </Part>

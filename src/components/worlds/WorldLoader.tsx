@@ -88,36 +88,6 @@ function MultiverseLoader() {
   );
 }
 
-const hexagon = (r: number) =>
-  Array.from({ length: 6 }, (_, i) => {
-    const a = (Math.PI / 3) * i - Math.PI / 2;
-    return `${(60 + r * Math.cos(a)).toFixed(2)},${(60 + r * Math.sin(a)).toFixed(2)}`;
-  }).join(' ');
-
-function HextechLoader() {
-  return (
-    <svg className="wl-svg" viewBox="0 0 120 120" aria-hidden="true">
-      <g className="wl-hx-rays">
-        {Array.from({ length: 12 }, (_, i) => (
-          <line
-            key={i}
-            x1="60"
-            y1="4"
-            x2="60"
-            y2={i % 2 ? 11 : 15}
-            transform={`rotate(${i * 30} 60 60)`}
-            style={{ '--i': i } as React.CSSProperties}
-          />
-        ))}
-      </g>
-      <polygon className="wl-hx-outer" points={hexagon(46)} />
-      <polygon className="wl-hx-inner" points={hexagon(34)} pathLength={100} />
-      <circle className="wl-hx-core" cx="60" cy="60" r="20" />
-      <Shards size={30} className="wl-glyph" />
-    </svg>
-  );
-}
-
 const FIGURE_EIGHT = 'M60,60 C80,36 106,36 106,60 C106,84 80,84 60,60 C40,36 14,36 14,60 C14,84 40,84 60,60';
 
 function TrisolarisLoader() {
@@ -138,7 +108,6 @@ const LOADERS: Record<WorldId, () => React.JSX.Element> = {
   original: OriginalLoader,
   nebula: NebulaLoader,
   multiverse: MultiverseLoader,
-  hextech: HextechLoader,
   trisolaris: TrisolarisLoader,
 };
 

@@ -55,7 +55,6 @@ html:not([data-world]) [data-wall='original'],
 html[data-world='original'] [data-wall='original'],
 html[data-world='nebula'] [data-wall='nebula'],
 html[data-world='multiverse'] [data-wall='multiverse'],
-html[data-world='hextech'] [data-wall='hextech'],
 html[data-world='trisolaris'] [data-wall='trisolaris'] {
   display: block;
 }
@@ -155,9 +154,6 @@ html[dir='rtl'] .opening .scene {
 }
 .opening[data-door='multiverse'] {
   --opening-clip: polygon(0 100%, 9.2% 5.9%, 100% 0, 91.2% 100%);
-}
-.opening[data-door='hextech'] {
-  --opening-clip: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
 }
 .opening[data-door='trisolaris'] {
   --opening-radius: 50%;

@@ -107,7 +107,7 @@ import Picture from '@/design-system/space/Picture';
 // --unit is one unit of the wall; its parent is isolation: isolate, so the light stays behind the words
 <span className="lit-door" style={{ '--w': 500, '--h': 638 }} aria-hidden="true">
   <Opening />                 // the current world
-  <Opening world="hextech" /> // or another one, inside data-world="hextech"
+  <Opening world="trisolaris" /> // or another one, inside data-world="trisolaris"
 </span>
 
 <Picture name="end" className="my-view" />`}

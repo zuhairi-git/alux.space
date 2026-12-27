@@ -11,9 +11,6 @@ import {
   Rubik,
   Space_Mono,
   Lalezar,
-  Oxanium,
-  Titillium_Web,
-  Reem_Kufi,
   Space_Grotesk,
 } from "next/font/google";
 import "./globals.css";
@@ -90,12 +87,9 @@ const bangers = Bangers({ display: 'swap', preload: false, weight: '400', subset
 const rubik = Rubik({ display: 'swap', preload: false, subsets: ['latin', 'arabic'], variable: '--face-rubik' });
 const spaceMono = Space_Mono({ display: 'swap', preload: false, weight: ['400', '700'], subsets: ['latin'], variable: '--face-space-mono' });
 const lalezar = Lalezar({ display: 'swap', preload: false, weight: '400', subsets: ['arabic'], variable: '--face-lalezar' });
-const oxanium = Oxanium({ display: 'swap', preload: false, subsets: ['latin'], variable: '--face-oxanium' });
-const titillium = Titillium_Web({ display: 'swap', preload: false, weight: ['400', '600', '700'], subsets: ['latin'], variable: '--face-titillium' });
-const reemKufi = Reem_Kufi({ display: 'swap', preload: false, subsets: ['arabic'], variable: '--face-reem-kufi' });
 const spaceGrotesk = Space_Grotesk({ display: 'swap', preload: false, subsets: ['latin'], variable: '--face-space-grotesk' });
 const plexSans = IBM_Plex_Sans({ display: 'swap', preload: false, weight: ['400', '500', '600'], subsets: ['latin'], variable: '--face-plex-sans' });
-const worldFaceVariables = [bangers, rubik, spaceMono, lalezar, oxanium, titillium, reemKufi, spaceGrotesk, plexSans]
+const worldFaceVariables = [bangers, rubik, spaceMono, lalezar, spaceGrotesk, plexSans]
   .map((face) => face.variable)
   .join(' ');
 

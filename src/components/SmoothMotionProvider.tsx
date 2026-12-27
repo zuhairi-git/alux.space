@@ -17,7 +17,7 @@ const serverFalse = () => false;
  * Global Framer Motion defaults. Duration and easing come from the active
  * world's motion identity (src/worlds/registry.ts), so every reveal on the
  * site moves at Original's measured pace, Multiverse's springy snap,
- * Hextech's cinematic glide or Trisolaris's slow, deliberate drift.
+ * Trisolaris's slow, deliberate drift.
  */
 export default function SmoothMotionProvider({
   children,

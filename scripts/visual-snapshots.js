@@ -16,9 +16,9 @@
  *   --base <url>        site to capture            (default http://localhost:3000)
  *   --threshold <pct>   allowed change per page    (default 0.5)
  *   --only <text>       capture only pages whose id contains <text>
- *                       (an id is route-locale.world, e.g. home-ar.hextech-dark)
+ *                       (an id is route-locale.world, e.g. home-ar.trisolaris-dark)
  *   --worlds <list>     worlds to capture, as comma-separated world-appearance
- *                       pairs (hextech-dark,multiverse-light) or `all`
+ *                       pairs (trisolaris-dark,multiverse-light) or `all`
  *                       (default original-light)
  *   --locales <list>    languages for every route, comma-separated or `all`
  *                       (default: each route's own list below)
@@ -67,8 +67,6 @@ const WORLDS = [
   'nebula-dark',
   'multiverse-light',
   'multiverse-dark',
-  'hextech-light',
-  'hextech-dark',
   'trisolaris-light',
   'trisolaris-dark',
 ];

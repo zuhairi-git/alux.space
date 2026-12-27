@@ -16,13 +16,13 @@ const APPEARANCES: { value: AppearancePreference; label: string }[] = [
   { value: 'system', label: 'As on this device' },
 ];
 
-/** Five doors on one floor. Choose one, and the whole site is in its world. */
+/** Four doors on one floor. Choose one, and the whole site is in its world. */
 export default function FiveDoors() {
   const { world, appearance, resolvedAppearance, setAppearance, travelTo } = useWorld();
   return (
     <>
       <p className="type-reading measure-reading">
-        The same pages stand in five places. A world brings its own door, colours, typefaces and light. The words, the
+        The same pages stand in four places. A world brings its own door, colours, typefaces and light. The words, the
         layout and the controls stay where they are. Choose a door, and the whole site goes with you.
       </p>
       <Segmented className="guide-doors__light" label="Light" options={APPEARANCES} value={appearance} onChange={setAppearance} />

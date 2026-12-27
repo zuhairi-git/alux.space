@@ -11,7 +11,7 @@
  * needs to know to switch, preload and announce a world.
  */
 
-export type WorldId = 'original' | 'nebula' | 'multiverse' | 'hextech' | 'trisolaris';
+export type WorldId = 'original' | 'nebula' | 'multiverse' | 'trisolaris';
 
 /** What the user asked for. `system` follows prefers-color-scheme. */
 export type AppearancePreference = 'system' | 'light' | 'dark';

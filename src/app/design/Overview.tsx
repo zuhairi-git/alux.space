@@ -27,7 +27,7 @@ function Names({ title, entries }: (typeof groups)[number]) {
   );
 }
 
-/** The first page: the idea, the five worlds, and the way to everything else. */
+/** The first page: the idea, the four worlds, and the way to everything else. */
 export default function Overview() {
   return (
     <>
@@ -40,7 +40,7 @@ export default function Overview() {
             opening to the world outside. This is how it is made.
           </p>
           <p className="guide-hero__ways type-lead">
-            <ArrowLink href="/design/worlds">The five worlds</ArrowLink>
+            <ArrowLink href="/design/worlds">The four worlds</ArrowLink>
             <ArrowLink href="#contents">All sections</ArrowLink>
           </p>
         </div>
@@ -53,7 +53,7 @@ export default function Overview() {
       </section>
 
       <section className="guide-part guide-doors">
-        <h2 className="type-h1">Five worlds, one house</h2>
+        <h2 className="type-h1">Four worlds, one house</h2>
         <FiveDoors />
       </section>
 

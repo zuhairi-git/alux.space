@@ -69,27 +69,6 @@ const frames: Record<WorldId, (ink: Ink) => React.ReactNode> = {
       <path d={doors.multiverse.path} stroke="var(--sc-structure)" strokeWidth="14" />
     </>
   ),
-  /* A band of brass, six bolts, and the light of the core along the edge. */
-  hextech: ({ id, ink }) => (
-    <>
-      <defs>
-        <linearGradient id={id('h')} x1="110" x2="690" y1="110" y2="750" gradientUnits="userSpaceOnUse">
-          <stop stopColor="color-mix(in srgb, var(--sc-trim-1) 62%, white)" />
-          <stop offset=".3" stopColor="var(--sc-trim-1)" />
-          <stop offset=".62" stopColor="var(--sc-trim-2)" />
-          <stop offset="1" stopColor="var(--sc-trim-1)" />
-        </linearGradient>
-      </defs>
-      <path d={doors.hextech.path} stroke="var(--sc-shadow)" strokeWidth="92" opacity=".22" transform="translate(6 9)" />
-      <path d={doors.hextech.path} stroke={ink('h')} strokeWidth="82" strokeLinejoin="miter" />
-      <path d={doors.hextech.path} stroke="var(--sc-structure)" strokeWidth="32" strokeLinejoin="miter" opacity=".8" />
-      <path d={doors.hextech.path} stroke={ink('h')} strokeWidth="26" strokeLinejoin="miter" />
-      <path d={doors.hextech.path} stroke="var(--sc-trim-3)" strokeWidth="9" strokeLinejoin="miter" />
-      {[[400, 81], [702, 256], [702, 604], [400, 779], [98, 604], [98, 256]].map(([x, y]) => (
-        <circle key={`${x} ${y}`} cx={x} cy={y} r="9" fill="var(--sc-structure)" stroke="var(--sc-trim-1)" strokeWidth="3" />
-      ))}
-    </>
-  ),
   /* The ring of an instrument, and the three bodies it has given up on. */
   trisolaris: () => (
     <>

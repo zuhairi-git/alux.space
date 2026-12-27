@@ -24,6 +24,14 @@ const nextConfig = {
       }
     ],
   },
+  turbopack: {
+    resolveAlias: {
+      // On Windows, Next 15.3 hands Turbopack loaderFile with a backslash in it,
+      // which does not resolve, so `next dev` falls back to the default loader.
+      'next/dist/shared/lib/image-loader': './src/image-loader.ts',
+      'next/dist/esm/shared/lib/image-loader': './src/image-loader.ts',
+    },
+  },
   env: {
     NEXT_PUBLIC_BASE_URL: process.env.NEXT_PUBLIC_BASE_URL || 'https://alux.space',
     NEXT_PUBLIC_UNSPLASH_ACCESS_KEY: process.env.NEXT_PUBLIC_UNSPLASH_ACCESS_KEY,

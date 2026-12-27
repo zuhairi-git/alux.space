@@ -1,5 +1,5 @@
 /* ============================================================
-   SCENES — the colours of the five worlds, in one table
+   SCENES — the colours of the four worlds, in one table
    ============================================================
    Everything on the site is coloured from here: the wall you
    stand in front of, the opening in it, the scene behind it and
@@ -234,86 +234,6 @@
   --sc-trim-1: #ff3d8b;
   --sc-trim-2: #22e0f0;
   --sc-trim-3: #ffd93d;
-}
-
-/* Hextech, light. Craft meets arcane engineering: brass on parchment, and four sapphires that find their setting. */
-[data-world='hextech'][data-appearance='light'] {
-  --sc-ink: #16203a;
-  --sc-ink-soft: #4a5470;
-  --sc-accent: #0b4fc4;
-  --sc-on-accent: #ffffff;
-  --sc-error: #a3231c;
-  --sc-success: #0f6b4e;
-  --sc-sky-1: #dccfb6;
-  --sc-sky-2: #e9ddc6;
-  --sc-sky-3: #f1e6cf;
-  --sc-sky-4: #f3e5c8;
-  --sc-ground-1: #e2c88f;
-  --sc-ground-2: #c9a55c;
-  --sc-water-1: #ecd6a4;
-  --sc-water-2: #dcc088;
-  --sc-near-1: #8a6a2c;
-  --sc-near-2: #5e4718;
-  --sc-near-3: #33270f;
-  --sc-haze: #f0e2c4;
-  --sc-far: #d9b870;
-  --sc-far-lit: #f6dfa6;
-  --sc-wall: #f3ecdd;
-  --sc-wall-lit: #fcf8ee;
-  --sc-wall-shade: #e2d7c0;
-  --sc-wall-edge: #ece3d0;
-  --sc-wall-foot: #cbbb98;
-  --sc-reveal: #e8cf98;
-  --sc-reveal-shade: #b48f47;
-  --sc-glow: #fff1cc;
-  --sc-structure: #5b3f17;
-  --sc-structure-lit: #c98f2c;
-  --sc-shadow: #2a1e0c;
-  --sc-panel-rim: #ffffff;
-  --sc-night: #0b1222;
-  --sc-trim-1: #a8792a;
-  --sc-trim-2: #8a5d0e;
-  --sc-trim-3: #2f86f0;
-}
-
-/* Hextech, dark. The forge at night. The core is lit, and it lights the brass. */
-[data-world='hextech'][data-appearance='dark'] {
-  --sc-ink: #f2e8d0;
-  --sc-ink-soft: #bdb69f;
-  --sc-accent: #ffb829;
-  --sc-on-accent: #1b1002;
-  --sc-error: #ffb0a0;
-  --sc-success: #6fe0b4;
-  --sc-sky-1: #050a16;
-  --sc-sky-2: #081124;
-  --sc-sky-3: #0c1b38;
-  --sc-sky-4: #0f2446;
-  --sc-ground-1: #3a2a14;
-  --sc-ground-2: #1f1a14;
-  --sc-water-1: #2a2116;
-  --sc-water-2: #070b14;
-  --sc-near-1: #1a2036;
-  --sc-near-2: #101728;
-  --sc-near-3: #080c16;
-  --sc-haze: #16305a;
-  --sc-far: #14294c;
-  --sc-far-lit: #3a7cc4;
-  --sc-wall: #0c1322;
-  --sc-wall-lit: #182340;
-  --sc-wall-shade: #070b14;
-  --sc-wall-edge: #0a0f1b;
-  --sc-wall-foot: #04070d;
-  --sc-reveal: #4a3818;
-  --sc-reveal-shade: #15182a;
-  --sc-glow: #5cc8ff;
-  --sc-structure: #0a0e1a;
-  --sc-structure-lit: #b9791d;
-  --sc-shadow: #010205;
-  --sc-panel-rim: #7a6a42;
-  --sc-night: #070b14;
-  --sc-trim-1: #ffb829;
-  --sc-trim-2: #b9791d;
-  --sc-trim-3: #5cc8ff;
 }
 
 /* Trisolaris, light. Physics at the edge of the known: three suns that never repeat their path, and one form that holds still. */

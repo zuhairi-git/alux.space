@@ -15,7 +15,7 @@ export interface DesignEntry {
 }
 
 const foundations = [
-  { id: 'worlds', label: 'Five worlds', summary: 'The same house in five places. Each has its own door, colours, typefaces and light.' },
+  { id: 'worlds', label: 'Four worlds', summary: 'The same house in four places. Each has its own door, colours, typefaces and light.' },
   { id: 'colors', label: 'Colour', summary: 'Colours belong to a scene: a sky, a wall, one light. One of them is the accent.' },
   { id: 'type', label: 'Type', summary: 'A serif for titles, a plain sans for everything else, and two faces of their own for Arabic and Persian.' },
   { id: 'type-specimen', label: 'Type specimen', summary: 'Every type role in every world and language, measured in the browser.', href: '/design/typography' },

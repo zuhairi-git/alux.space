@@ -31,7 +31,7 @@ const CONTEXTS = [
 ];
 
 const FILES = [
-  { name: 'worlds/scenes.css', text: 'Every colour of the five worlds, in light and in dark. The only file with raw colours.' },
+  { name: 'worlds/scenes.css', text: 'Every colour of the four worlds, in light and in dark. The only file with raw colours.' },
   { name: 'worlds/', text: 'base.css turns the scene into the names the site uses. Each world has a file for its typefaces and motion.' },
   { name: 'tokens.css', text: 'Type sizes, spaces, lines, durations and layers.' },
   { name: 'typography.css', text: 'The type roles and links as classes.' },

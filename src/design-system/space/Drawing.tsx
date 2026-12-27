@@ -12,7 +12,7 @@ const useBrowserLayoutEffect = typeof window === 'undefined' ? useEffect : useLa
 export type DrawingHandle = { redraw: () => void };
 
 /** How often each world is drawn, in milliseconds. The comic moves twelve times a second, as if by hand; the painting twice as often. */
-const PACE: Record<WorldId, number> = { original: 33, nebula: 33, multiverse: 83, hextech: 41, trisolaris: 33 };
+const PACE: Record<WorldId, number> = { original: 33, nebula: 33, multiverse: 83, trisolaris: 33 };
 /** The most points of a view. */
 const POINTS = { large: 1_700_000, small: 420_000 } as const;
 

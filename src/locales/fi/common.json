@@ -27,7 +27,7 @@
     "world": {
       "travel": "Siirry maailmaan {{world}}",
       "openExplorer": "Valitse maailma",
-      "openExplorerSubtitle": "Viisi ovea, yksi sivusto",
+      "openExplorerSubtitle": "Neljä ovea, yksi sivusto",
       "appearanceTo": "Ulkoasu: {{mode}}"
     }
   },
@@ -241,14 +241,17 @@
       "name": "Multiversumi",
       "tagline": "Mustetta, rasteria ja liikettä"
     },
-    "hextech": {
-      "name": "Hextech",
-      "tagline": "Käsityötä ja arkaanista insinööritaitoa"
-    },
     "trisolaris": {
       "name": "Trisolaris",
       "tagline": "Fysiikkaa tunnetun rajalla"
     }
+  },
+  "designSwitch": {
+    "label": "Ulkoasu",
+    "classic": "Aiempi",
+    "new": "Uusi",
+    "previous": "Aiempi ulkoasu",
+    "toPrevious": "Vaihda aiempaan ulkoasuun"
   },
   "appearance": {
     "label": "Ulkoasu",
@@ -264,7 +267,7 @@
   "worldExplorer": {
     "open": "Valitse toinen maailma",
     "title": "Valitse maailmasi",
-    "subtitle": "Sama sivusto viidessä maailmassa. Valitse mieleisesi.",
+    "subtitle": "Sama sivusto neljässä maailmassa. Valitse mieleisesi.",
     "current": "Olet täällä",
     "preparing": "Valmistellaan: {{world}}…",
     "entered": "Nyt maailmassa {{world}}",
