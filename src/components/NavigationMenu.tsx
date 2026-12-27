@@ -9,8 +9,8 @@ import { LanguageList } from './LanguageSwitcher';
 import { AppearanceSwitch, WorldSwitch } from './ThemeSwitch';
 
 const FOCUSABLE = 'a[href], button:not([disabled])';
-/** Where the words of the header fit on one line. */
-const WIDE_QUERY = '(min-width: 1024px)';
+/** Where the words of the header fit on one line, as in header.css. */
+const WIDE_QUERY = '(min-width: 64rem)';
 
 /** Everything beside the path from an element up to the page, apart from what stays in reach. */
 function besides(element: HTMLElement, keep: HTMLElement): HTMLElement[] {

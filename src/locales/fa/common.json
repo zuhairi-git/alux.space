@@ -27,7 +27,7 @@
     "world": {
       "travel": "سفر به {{world}}",
       "openExplorer": "انتخاب جهان",
-      "openExplorerSubtitle": "چهار در، یک سایت",
+      "openExplorerSubtitle": "چهار جهان، یک سایت",
       "appearanceTo": "ظاهر {{mode}}"
     }
   },

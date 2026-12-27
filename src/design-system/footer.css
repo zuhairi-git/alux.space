@@ -26,7 +26,7 @@
   letter-spacing: -0.035em;
   white-space: nowrap;
 }
-@media (min-width: 768px) and (max-width: 1023.98px) {
+@media (min-width: 48rem) and (max-width: 63.99rem) {
   .site-foot__name {
     font-size: 2.75rem;
   }
@@ -42,6 +42,14 @@
   display: grid;
   /* Two halves, and more for the second if a word needs it. */
   grid-template-columns: minmax(0, 1fr) minmax(50%, auto);
+}
+@media (max-width: 15rem) {
+  .site-foot__links ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .site-foot__links a {
+    overflow-wrap: anywhere;
+  }
 }
 .site-foot__links a {
   display: inline-flex;
@@ -68,7 +76,7 @@
   color: inherit;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 48rem) {
   .site-foot {
     grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) auto;
   }

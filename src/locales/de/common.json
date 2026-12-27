@@ -27,7 +27,7 @@
     "world": {
       "travel": "Reise nach {{world}}",
       "openExplorer": "Welt wählen",
-      "openExplorerSubtitle": "Vier Türen, eine Website",
+      "openExplorerSubtitle": "Vier Welten, eine Website",
       "appearanceTo": "Darstellung: {{mode}}"
     }
   },

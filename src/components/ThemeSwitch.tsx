@@ -67,9 +67,10 @@ export function WorldSwitch({ className = '', onOpen }: { className?: string; on
       onFocus={preloadExplorer}
       aria-haspopup="dialog"
       aria-expanded={explorerOpen}
-      aria-label={`${t('worlds.label')}: ${name}. ${t('worldExplorer.open')}`}
+      // The words on it come first, so that speech control finds it by them.
+      aria-label={`${t('worlds.label')} ${name}. ${t('worldExplorer.open')}`}
     >
-      {t('worlds.label')}
+      {t('worlds.label')}{' '}
       <span className="site-link__value">{name}</span>
     </button>
   );

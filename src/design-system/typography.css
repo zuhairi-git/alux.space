@@ -337,6 +337,21 @@
     color: var(--primary);
   }
 
+  @media (forced-colors: active) {
+    /* The browser's own colour for a mark is black, also where the page is black. */
+    .mark,
+    mark {
+      color: CanvasText;
+    }
+    /* The line is a background, which forced colours take away. */
+    .mark-sweep[aria-current]:not([aria-current='false']),
+    :is([aria-current]:not([aria-current='false']), [aria-pressed='true'], [aria-selected='true'], [aria-checked='true'], [open] > summary) .mark-sweep,
+    .mark-sweep:is([aria-pressed='true'], [aria-selected='true'], [aria-checked='true']) {
+      text-decoration: underline 2px;
+      text-underline-offset: 0.3em;
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .mark-in { animation: none; }
     .mark-sweep, .mark-fill { transition: none; }

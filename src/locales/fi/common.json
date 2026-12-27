@@ -27,7 +27,7 @@
     "world": {
       "travel": "Siirry maailmaan {{world}}",
       "openExplorer": "Valitse maailma",
-      "openExplorerSubtitle": "Neljä ovea, yksi sivusto",
+      "openExplorerSubtitle": "Neljä maailmaa, yksi sivusto",
       "appearanceTo": "Ulkoasu: {{mode}}"
     }
   },
@@ -48,7 +48,7 @@
       "accessibility": "Inklusiivinen suunnittelujärjestelmä",
       "healthcare": "Terveydenhuollon priorisointi",
       "collaboration": "Työnkulkualusta",
-      "jobseeking": "Uravalmentaja & Työnhaku",
+      "jobseeking": "Uravalmentaja ja työnhaku",
       "marketIntelligence": "Tekoälypohjainen markkinatieto",
       "gameStrategy": "Pelinkehitysstrategia",
       "promptforge": "PromptForge Studio",
@@ -76,7 +76,7 @@
       "quote": "Suunnittelua siellä, missä strateginen tuotejohtajuus kohtaa rauhallisen ja luotettavan tekoälyn."
     },
     "testimonials": {
-      "title": "Kollegoiden & Johdon Suositukset"
+      "title": "Kollegoiden ja johdon suositukset"
     }
   },
   "blogPage": {
@@ -247,7 +247,7 @@
     }
   },
   "designSwitch": {
-    "label": "Ulkoasu",
+    "label": "Sivuston versio",
     "classic": "Aiempi ulkoasu",
     "new": "Uusi ulkoasu",
     "previous": "Aiempi ulkoasu",

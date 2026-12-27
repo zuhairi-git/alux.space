@@ -11,7 +11,7 @@ const project: Project = {
   translated: ['en', 'fi', 'ar'],
   title: {
     en: 'Career Coach & Job Seeker',
-    fi: 'Uravalmentaja & Työnhaku',
+    fi: 'Uravalmentaja ja työnhaku',
     ar: 'مدرب المسار المهني والبحث عن عمل',
     sv: "Karriärcoach och jobbsökning",
     de: "Karrierecoach und Jobsuche",

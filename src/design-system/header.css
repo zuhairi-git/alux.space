@@ -12,6 +12,9 @@
    .when-*             icons that show what a switch will do; the
                        attributes on <html> are there before the
                        first paint, so they are right at once
+
+   The widths are in rem: with larger letters the words need the
+   menu sooner.
    ============================================================ */
 
 .site-header-space {
@@ -115,6 +118,11 @@
 .site-link:is([aria-current], [aria-expanded='true'])::after {
   transform: none;
 }
+@media (forced-colors: active) {
+  .site-link::after {
+    background: Highlight;
+  }
+}
 @media (hover: hover) {
   .site-link:hover::after {
     transform: none;
@@ -128,7 +136,7 @@
   margin-inline-start: 0.45em;
   color: var(--primary);
 }
-@media (min-width: 1024px) and (max-width: 1199.98px) {
+@media (min-width: 64rem) and (max-width: 74.99rem) {
   .site-header .site-link__value {
     display: none;
   }
@@ -194,8 +202,13 @@
 .site-menu-toggle[aria-expanded='true'] span:last-child {
   transform: translateY(-0.27rem) rotate(-45deg);
 }
+@media (forced-colors: active) {
+  .site-menu-toggle span {
+    background: ButtonText;
+  }
+}
 
-@media (min-width: 1024px) {
+@media (min-width: 64rem) {
   .site-links {
     display: flex;
   }
@@ -204,7 +217,7 @@
   }
 }
 /* Finnish and Spanish have the longest words: closer together, all of them fit. */
-@media (min-width: 1024px) and (max-width: 1279.98px) {
+@media (min-width: 64rem) and (max-width: 79.99rem) {
   :is(:lang(fi), :lang(es)) .site-links {
     margin-inline-start: 1.25rem;
   }
@@ -216,9 +229,16 @@
     inset-inline: 0.45rem;
   }
 }
-@media (max-width: 1023.98px) {
+@media (max-width: 63.99rem) {
   /* The menu has them, each with its name. */
   .site-tools > [data-wide] {
+    display: none;
+  }
+}
+
+/* With very large letters on a phone the sign alone is the logo, so the menu stays in reach. */
+@media (max-width: 15rem) {
+  .site-brand > .alux-wordmark {
     display: none;
   }
 }
@@ -308,7 +328,10 @@
    links are simply there. */
 :root:not([data-motion]) {
   .site-header {
-    position: absolute;
+    position: relative;
+  }
+  .site-header-space {
+    display: none;
   }
   .site-header__bar {
     block-size: auto;
@@ -322,12 +345,20 @@
   .site-tools {
     display: none;
   }
-  @media (max-width: 1023.98px) {
+  @media (max-width: 63.99rem) {
     .site-links {
+      flex-basis: 100%;
       margin-inline-start: -0.55rem;
     }
-    .site-header-space {
-      block-size: calc(var(--header-height) + 5.75rem);
-    }
+  }
+}
+
+/* On paper the logo stands once, at the top, and there is nothing to press. */
+@media print {
+  .site-header {
+    position: absolute;
+  }
+  :is(.site-air, .site-tools) {
+    display: none;
   }
 }

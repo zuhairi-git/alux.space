@@ -85,8 +85,8 @@ export default function ChapterRail({ chapters }: ChapterRailProps) {
       <details ref={menu} className="case-bar" hidden={index < 0}>
         <summary>
           <span>{chapters[Math.max(index, 0)]?.title}</span>
-          <span lang={locale}>
-            {t('caseStudy.chapterOf', { current: Math.max(index, 0) + 1, total: chapters.length })}
+          <span>
+            <bdi lang={locale}>{t('caseStudy.chapterOf', { current: Math.max(index, 0) + 1, total: chapters.length })}</bdi>
             <Icon name="expand_more" size="xs" />
           </span>
         </summary>

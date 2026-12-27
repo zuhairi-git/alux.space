@@ -73,7 +73,10 @@ export default function InteractivePrototypeStage({
 
   if (!current) return null;
 
-  const openLink = (href: string, label: string) => (
+  // Words of the page in a study that can be in another language, with their own direction.
+  const own = (key: string) => <bdi lang={locale}>{t(key)}</bdi>;
+
+  const openLink = (href: string, label: React.ReactNode) => (
     <ArrowLink href={href} className="type-body">
       {label}
     </ArrowLink>
@@ -101,8 +104,8 @@ export default function InteractivePrototypeStage({
     // of different widths, so its layout follows its own width.
     <div className="case-stage">
       <div className="case-beside">
-        <h3 className="case-subhead">{title || t('stage.heading')}</h3>
-        <p className="case-reading">{subtitle || t('stage.sub')}</p>
+        <h3 className="case-subhead">{title || own('stage.heading')}</h3>
+        <p className="case-reading">{subtitle || own('stage.sub')}</p>
       </div>
 
       <Segmented
@@ -110,7 +113,7 @@ export default function InteractivePrototypeStage({
         label={t('stage.choose')}
         options={[
           ...variants.map(({ id, label }) => ({ value: id, label })),
-          ...(embed && iosVariant && androidVariant ? [{ value: COMPARE, label: t('stage.compareOff') }] : []),
+          ...(embed && iosVariant && androidVariant ? [{ value: COMPARE, label: `\u2068${t('stage.compareOff')}\u2069` }] : []),
         ]}
         value={comparing ? COMPARE : current.id}
         onChange={setSelectedId}
@@ -125,8 +128,8 @@ export default function InteractivePrototypeStage({
           </div>
           {name(current)}
           <div>
-            {openLink(current.href, t('stage.openPrototype'))}
-            <p className="case-small">{t('stage.posterHint')}</p>
+            {openLink(current.href, own('stage.openPrototype'))}
+            <p className="case-small">{own('stage.posterHint')}</p>
           </div>
           {notes}
         </div>
@@ -137,7 +140,7 @@ export default function InteractivePrototypeStage({
             <div key={variant.id}>
               <div dir={isRtl ? 'rtl' : 'ltr'}>
                 {name(variant)}
-                {openLink(variant.href, t('stage.openStudio'))}
+                {openLink(variant.href, own('stage.openStudio'))}
               </div>
               <DeviceFrame variant={variant} />
             </div>
@@ -147,7 +150,7 @@ export default function InteractivePrototypeStage({
         <div className="case-stage-wide">
           <div>
             {name(current)}
-            {openLink(current.href, t('stage.openStudio'))}
+            {openLink(current.href, own('stage.openStudio'))}
           </div>
           <DeviceFrame variant={current} />
         </div>
@@ -157,7 +160,7 @@ export default function InteractivePrototypeStage({
           <div>
             {name(current)}
             {notes}
-            {openLink(current.href, t('stage.openStudio'))}
+            {openLink(current.href, own('stage.openStudio'))}
           </div>
         </div>
       )}

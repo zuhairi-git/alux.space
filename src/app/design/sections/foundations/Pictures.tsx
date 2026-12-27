@@ -10,7 +10,7 @@ export default function PicturesSection() {
         <Image {...SAMPLE_PICTURE} alt={SAMPLE_PICTURE.alt} className="block w-full" />
         <Note>
           <p>
-            The picture a page opens with is large and plain: a rectangle with square corners, and nothing around it. It
+            The picture a page opens with is large and plain: a rectangle with nothing around it, and corners as round as the visitor chose. It
             stands under the title or beside it.
           </p>
         </Note>

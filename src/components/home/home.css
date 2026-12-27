@@ -17,8 +17,7 @@
   scroll-margin-block-start: clamp(-6rem, -6 * var(--ds-u), -2.5rem);
 }
 /* In a large text size a word can be longer than the page. It breaks and is not cut off. */
-.home-offer,
-.home-section {
+.home :is(.home-offer, .home-section) p {
   overflow-wrap: break-word;
 }
 /* A marked phrase begins where its line begins. */
@@ -85,6 +84,12 @@
 .home-who {
   font: var(--type-kicker-weight) var(--type-kicker-size) / var(--type-kicker-line) var(--font-kicker);
 }
+/* Forced colours put a plate behind each line of words, and that of the headline lay over this one. */
+@media (forced-colors: active) {
+  .home-who {
+    position: relative;
+  }
+}
 .home-who > span {
   margin-inline: 0.2em;
   color: var(--sc-accent);
@@ -149,8 +154,8 @@ html[data-world='multiverse'] .home-headline {
   }
 }
 
-/* Without a script there is no thread to pull: the page does not ask for it, nor keep its room. */
-@media (scripting: none) {
+/* Without a script, and on paper, there is no thread to pull: the page does not ask for it, nor keep its room. */
+@media (scripting: none), print {
   .home-intro :is(.idea-hint, .idea-stage) {
     display: none;
   }
@@ -373,7 +378,8 @@ html:not([dir='rtl']) .home-portrait {
 @media (min-width: 1200px) {
   .home-skills {
     display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    /* The heading is one long word in some languages: its column is never narrower than that. */
+    grid-template-columns: minmax(min-content, 5fr) minmax(0, 7fr);
     column-gap: var(--home-gap);
   }
   .home-skills > ul {

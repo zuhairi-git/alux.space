@@ -77,7 +77,7 @@ export default function Alert({
       {/* Content */}
       <div className="flex-1 min-w-0">
         {title && (
-          <h4 className={`type-ui-heading mb-1 ${styles.text}`}>{title}</h4>
+          <p className={`type-ui-heading mb-1 ${styles.text}`}>{title}</p>
         )}
         <div className="type-ui-body text-[var(--foreground)]">{children}</div>
       </div>

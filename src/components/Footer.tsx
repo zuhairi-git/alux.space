@@ -37,7 +37,7 @@ export default function Footer() {
   // Back-to-top steps aside while the footer, with its own way up, is on the screen.
   useEffect(() => {
     if (hidden || !root.current) return;
-    const observer = new IntersectionObserver(([entry]) => setSeen(entry.isIntersecting));
+    const observer = new IntersectionObserver((entries) => setSeen(entries[entries.length - 1].isIntersecting));
     observer.observe(root.current);
     return () => observer.disconnect();
   }, [hidden]);

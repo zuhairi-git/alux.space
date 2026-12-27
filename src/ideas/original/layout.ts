@@ -9,8 +9,8 @@ export type Layout = Sizes & {
   thread: Thread;
   /** The height of the line, of the first row of names, and of the closing sentence. */
   base: number; namesTop: number; doneTop: number;
-  /** The names stand in two rows when one is too narrow for them. */
-  rows: 1 | 2;
+  /** The names stand in more rows when one is too narrow for them. */
+  rows: 1 | 2 | 3;
   weight: number; gap: number;
 };
 
@@ -26,7 +26,8 @@ export function makeLayout(sizes: Sizes): Layout {
   const end = width - HANDLE - 6;
   const after = small ? 38 : 90;
   const pitch = (end - start - after) / names.length;
-  const rows = names.some((name, i) => i > 0 && (name + names[i - 1]) / 2 + 12 > pitch) ? 2 : 1;
+  const fits = (rows: number) => names.every((name, i) => i < rows || (name + names[i - rows]) / 2 + 12 <= pitch * rows);
+  const rows = fits(1) ? 1 : fits(2) ? 2 : 3;
   const under = HANDLE + 14 + rows * nameHeight + (small ? 16 : 28) + doneHeight;
 
   // The knot has as much thread as the loops, so a stage that is not high enough gets smaller loops.

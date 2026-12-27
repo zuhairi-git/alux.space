@@ -55,8 +55,10 @@ without motion.
 | :--- | :--- | :--- |
 | World | `travelToWorld` | the current world stays live while fonts and idea load; the new one then grows from the picture that was chosen (View Transitions, a plain fade where there are none); the newest request wins |
 | Language | `beginLanguageTransition` | the page is fetched at once, changed under a plain veil, and shown after it has painted; retry or stay when it stalls |
-| Page | `src/app/loading.tsx` | the loader of the world, only after 200ms |
 | Route | `RouteProgress` in `WorldLayer` | a thin line, only when it takes longer than 160ms |
+
+There is no `loading.tsx` on purpose: it wraps the whole page, so a finished page gave way to
+the loader whenever its own script came later than the shared one.
 
 Loaders never show an invented percentage. `AluxMark` is at the centre of all
 of them.

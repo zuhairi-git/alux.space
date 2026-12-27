@@ -24,10 +24,11 @@ interface ButtonClassNameOptions {
 }
 
 // Sizes are anchored to a height; the smallest is 44px.
+// On a phone a long label may take a second line, so there it is a least height.
 const sizeClasses: Record<ButtonSize, string> = {
-  sm: 'h-[var(--btn-height-sm)] text-[length:var(--btn-font-size-sm)] gap-[var(--btn-gap-sm)] rounded-[var(--btn-radius-sm)] [--button-icon-size:var(--btn-content-icon-size-sm)]',
-  md: 'h-[var(--btn-height-md)] text-[length:var(--btn-font-size-md)] gap-[var(--btn-gap-md)] rounded-[var(--btn-radius-md)] [--button-icon-size:var(--btn-content-icon-size-md)]',
-  lg: 'h-[var(--btn-height-lg)] text-[length:var(--btn-font-size-lg)] gap-[var(--btn-gap-lg)] rounded-[var(--btn-radius-lg)] [--button-icon-size:var(--btn-content-icon-size-lg)]',
+  sm: 'h-[var(--btn-height-sm)] max-sm:h-auto text-[length:var(--btn-font-size-sm)] gap-[var(--btn-gap-sm)] rounded-[var(--btn-radius-sm)] [--button-icon-size:var(--btn-content-icon-size-sm)]',
+  md: 'h-[var(--btn-height-md)] max-sm:h-auto text-[length:var(--btn-font-size-md)] gap-[var(--btn-gap-md)] rounded-[var(--btn-radius-md)] [--button-icon-size:var(--btn-content-icon-size-md)]',
+  lg: 'h-[var(--btn-height-lg)] max-sm:h-auto max-sm:min-h-[var(--btn-height-lg)] text-[length:var(--btn-font-size-lg)] gap-[var(--btn-gap-lg)] rounded-[var(--btn-radius-lg)] [--button-icon-size:var(--btn-content-icon-size-lg)]',
 };
 
 const paddingClasses: Record<ButtonSize, string> = {

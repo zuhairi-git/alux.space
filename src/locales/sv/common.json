@@ -27,7 +27,7 @@
     "world": {
       "travel": "Res till {{world}}",
       "openExplorer": "Välj en värld",
-      "openExplorerSubtitle": "Fyra dörrar, en webbplats",
+      "openExplorerSubtitle": "Fyra världar, en webbplats",
       "appearanceTo": "Utseende: {{mode}}"
     }
   },

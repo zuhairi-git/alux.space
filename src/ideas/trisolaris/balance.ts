@@ -56,7 +56,9 @@ export function createBalance(direction: 1 | -1) {
       Object.assign(product, place(product), { vx: product.vx * scale, vy: product.vy * scale });
       marks = marks.map((mark) => ({ ...mark, ...place(mark) }));
     }
-    goals.forEach((goal, n) => Object.assign(goal, clearPlace(goal, othersOf(n), room(), box) ?? within(goal, box)));
+    // All three on the stage first, so that each is moved clear of where the others really stand.
+    goals.forEach((goal) => Object.assign(goal, within(goal, box)));
+    goals.forEach((goal, n) => Object.assign(goal, clearPlace(goal, othersOf(n), room(), box) ?? bestPlace(n, goals, fair, room(), box)));
     goals.forEach((goal, n) => Object.assign(bodies[n], goal));
   };
 

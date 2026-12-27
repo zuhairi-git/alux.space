@@ -64,7 +64,7 @@ const study: CaseStudy = {
           labels: {
             traits: 'Suosikkigenret',
             needs: 'Motivaatio',
-            goals: 'Kulutuskäyttäytyminen',
+            goals: 'Kulutus\u00adkäyttäytyminen',
             painPoints: 'Kipupisteet',
           },
           items: [

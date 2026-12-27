@@ -1,7 +1,7 @@
 'use client';
 
 import { useSyncExternalStore } from 'react';
-import { CORNERS_STORAGE_KEY } from './corners-script';
+import { CORNERS_STORAGE_KEY, DEFAULT_CORNERS } from './corners-script';
 
 const listeners = new Set<() => void>();
 
@@ -20,12 +20,15 @@ export function setCorners(value: number) {
   publish(next);
 }
 
-const getCorners = () => Math.round((Number(document.documentElement.style.getPropertyValue('--corners')) || 0) * 100);
+const getCorners = () => {
+  const chosen = document.documentElement.style.getPropertyValue('--corners');
+  return chosen ? Math.round(Number(chosen) * 100) : DEFAULT_CORNERS;
+};
 
 function subscribe(listener: () => void) {
   // Another tab changed it.
   const onStorage = ({ key, newValue }: StorageEvent) => {
-    if (key === CORNERS_STORAGE_KEY) publish(Math.min(100, Math.max(0, Number(newValue) || 0)));
+    if (key === CORNERS_STORAGE_KEY) publish(newValue === null ? DEFAULT_CORNERS : Math.min(100, Math.max(0, Number(newValue) || 0)));
   };
   listeners.add(listener);
   window.addEventListener('storage', onStorage);
@@ -35,4 +38,4 @@ function subscribe(listener: () => void) {
   };
 }
 
-export const useCorners = () => useSyncExternalStore(subscribe, getCorners, () => 0);
+export const useCorners = () => useSyncExternalStore(subscribe, getCorners, () => DEFAULT_CORNERS);

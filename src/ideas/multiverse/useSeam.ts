@@ -115,8 +115,8 @@ export function useSeam(look: string, sample: Sample, direction: 1 | -1) {
       if (t > 0) show(START + 0.14 * Math.sin(Math.PI * between(t, 0, 1)) ** 2);
       hint.current = t < 1 ? requestAnimationFrame(step) : -1;
     };
-    const seen = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return;
+    const seen = new IntersectionObserver((entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
       seen.disconnect();
       if (hint.current === 0) hint.current = requestAnimationFrame(step);
     }, { threshold: 0.6 });

@@ -289,7 +289,7 @@
   color: var(--sc-ink-soft);
   font-variant-numeric: var(--numerals) tabular-nums;
 }
-.case-bar[open] summary svg {
+.case-bar[open] summary .icon-glyph {
   rotate: 180deg;
 }
 .case-bar nav {
@@ -394,6 +394,7 @@
 }
 
 /* ── Text ───────────────────────────────────────────────── */
+/* `anywhere`, not `break-word`: only that lets a grid be narrower than a long Finnish compound. */
 .case-prose {
   display: grid;
   gap: 1.5rem;
@@ -403,13 +404,13 @@
   font: var(--type-reading-weight) var(--type-reading-size) / var(--type-reading-line) var(--font-reading);
   letter-spacing: var(--type-reading-track);
   text-wrap: pretty;
-  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
 }
 .case-body {
   max-width: 39rem;
   font: var(--type-body-weight) var(--type-body-size) / var(--type-body-line) var(--font-body);
   text-wrap: pretty;
-  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
 }
 .case-small,
 .case-meta,
@@ -434,7 +435,7 @@
   font: var(--type-h2-weight) var(--type-h2-size) / 1.16 var(--font-heading);
   letter-spacing: var(--type-h2-track);
   text-wrap: pretty;
-  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
 }
 .case-lead {
   max-width: 23em;
@@ -464,14 +465,14 @@
   font: var(--type-h3-weight) var(--type-h3-size) / var(--type-h3-line) var(--font-heading);
   letter-spacing: var(--type-h3-track);
   text-wrap: balance;
-  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
   hyphens: manual;
 }
 .case-subhead {
   font: var(--type-h3-weight) calc((var(--type-h2-size) + var(--type-h3-size)) / 2) / var(--type-h3-line) var(--font-heading);
   letter-spacing: var(--type-h2-track);
   text-wrap: balance;
-  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
 }
 .case-subhead--alone {
   font-size: var(--type-h2-size);
@@ -582,6 +583,7 @@
   font: var(--type-statement-weight) var(--type-statement-size) / var(--type-statement-line) var(--font-heading);
   letter-spacing: var(--type-statement-track);
   text-wrap: balance;
+  overflow-wrap: anywhere;
 }
 .case-quote[data-long] blockquote {
   max-width: 20em;
@@ -644,7 +646,7 @@
   margin-block-start: 0.875rem;
   max-width: 17rem;
   font: var(--type-body-weight) var(--type-body-size) / 1.4 var(--font-body);
-  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
   text-wrap: balance;
 }
 .case-source {

@@ -38,7 +38,7 @@ export function useStage(canvas: RefObject<HTMLCanvasElement | null>, draw: Draw
     const tick = (now: number) => {
       frame = 0;
       if (!near || !width || !height || document.hidden) return;
-      const step = last ? Math.min((now - last) / 1000, 0.05) : 0.016;
+      const step = last ? Math.min(Math.max((now - last) / 1000, 0.001), 0.05) : 0.016;
       time += step;
       ctx.clearRect(0, 0, width, height);
       const more = latest.current({ ctx, width, height, time, step, still: level === 'still', colours });
@@ -50,18 +50,31 @@ export function useStage(canvas: RefObject<HTMLCanvasElement | null>, draw: Draw
     };
     ask.current = wake;
 
-    const size = new ResizeObserver(() => {
-      width = element.clientWidth;
-      height = element.clientHeight;
-      const dense = Math.min(window.devicePixelRatio || 1, 2);
+    let dense = 0;
+    const fit = () => {
+      const now = Math.min(window.devicePixelRatio || 1, 2);
+      if (width === element.clientWidth && height === element.clientHeight && dense === now) return;
+      [width, height, dense] = [element.clientWidth, element.clientHeight, now];
       element.width = Math.round(width * dense);
       element.height = Math.round(height * dense);
       ctx.setTransform(dense, 0, 0, dense, 0, 0);
-      wake();
-    });
+      // A new size empties the canvas, so it is drawn at once: the next frame would come after an empty one.
+      cancelAnimationFrame(frame);
+      tick(performance.now());
+    };
+    const size = new ResizeObserver(fit);
     size.observe(element);
-    const seen = new IntersectionObserver(([entry]) => {
-      near = entry.isIntersecting;
+    // Another screen can be sharper while the canvas keeps its size.
+    let screen: MediaQueryList;
+    const onScreen = () => {
+      screen = window.matchMedia(`(resolution: ${window.devicePixelRatio || 1}dppx)`);
+      screen.addEventListener('change', onScreen, { once: true });
+      fit();
+    };
+    onScreen();
+    const seen = new IntersectionObserver((entries) => {
+      // After a quick look away and back there are two at once: the last one is true.
+      near = entries[entries.length - 1].isIntersecting;
       if (near) wake();
     }, { rootMargin: '10%' });
     seen.observe(element);
@@ -78,6 +91,7 @@ export function useStage(canvas: RefObject<HTMLCanvasElement | null>, draw: Draw
       ask.current = () => {};
       cancelAnimationFrame(frame);
       size.disconnect();
+      screen.removeEventListener('change', onScreen);
       seen.disconnect();
       look.disconnect();
       document.removeEventListener('visibilitychange', wake);

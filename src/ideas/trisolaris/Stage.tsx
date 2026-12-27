@@ -18,7 +18,7 @@ export default function Stage({ words, direction }: StageProps<'trisolaris'>) {
   const [balance] = useState(() => createBalance(direction));
   const [state, setState] = useState(balance.state);
   const [held, setHeld] = useState<number | null>(null);
-  const grab = useRef({ x: 0, y: 0 });
+  const grab = useRef({ pointer: 0, x: 0, y: 0 });
   const pause = useRef(0);
 
   const wake = useStage(canvas, (frame) => {
@@ -56,22 +56,29 @@ export default function Stage({ words, direction }: StageProps<'trisolaris'>) {
     pause.current = 0;
     wake();
   };
+  /** Where a pointer is on the stage, also when the page has scrolled under it. */
+  const pointOf = (event: PointerEvent) => {
+    const { left, top } = canvas.current!.getBoundingClientRect();
+    return { x: event.clientX - left, y: event.clientY - top };
+  };
   const down = (event: PointerEvent<HTMLButtonElement>, n: number) => {
     if (event.button || held !== null) return;
     if (pause.current) letGo();
     event.currentTarget.setPointerCapture(event.pointerId);
-    grab.current = { x: balance.bodies[n].x - event.clientX, y: balance.bodies[n].y - event.clientY };
+    const at = pointOf(event);
+    grab.current = { pointer: event.pointerId, x: balance.bodies[n].x - at.x, y: balance.bodies[n].y - at.y };
     balance.hold(n);
     setHeld(n);
     wake();
   };
   const move = (event: PointerEvent<HTMLButtonElement>, n: number) => {
-    if (held !== n || !event.currentTarget.hasPointerCapture(event.pointerId)) return;
-    balance.moveTo({ x: event.clientX + grab.current.x, y: event.clientY + grab.current.y });
+    if (held !== n || event.pointerId !== grab.current.pointer) return;
+    const at = pointOf(event);
+    balance.moveTo({ x: at.x + grab.current.x, y: at.y + grab.current.y });
     wake();
   };
-  const up = (n: number) => {
-    if (held !== n) return;
+  const up = (event: PointerEvent, n: number) => {
+    if (held !== n || event.pointerId !== grab.current.pointer) return;
     setHeld(null);
     letGo();
   };
@@ -105,9 +112,9 @@ export default function Stage({ words, direction }: StageProps<'trisolaris'>) {
             aria-label={words.move.replace('{{name}}', words[name])}
             onPointerDown={(event) => down(event, n)}
             onPointerMove={(event) => move(event, n)}
-            onPointerUp={() => up(n)}
-            onPointerCancel={() => up(n)}
-            onLostPointerCapture={() => up(n)}
+            onPointerUp={(event) => up(event, n)}
+            onPointerCancel={(event) => up(event, n)}
+            onLostPointerCapture={(event) => up(event, n)}
             onKeyDown={(event) => key(event, n)}
             onFocus={(event) => {
               if (event.currentTarget.matches(':focus-visible')) balance.point(n);

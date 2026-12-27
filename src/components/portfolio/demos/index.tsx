@@ -32,8 +32,7 @@ const DEMOS: Record<DemoId, React.ComponentType<DemoProps>> = {
 };
 
 /**
- * The demo waits for its chunk on its own. Without this the whole page waits with it: the study
- * that was already on the screen gives way to the loader (src/app/loading.tsx) and comes back.
+ * The demo waits for its chunk on its own. Without this the whole page waits with it.
  */
 export default function DemoSlot({ id, locale }: { id: DemoId; locale: string }) {
   const Demo = DEMOS[id];

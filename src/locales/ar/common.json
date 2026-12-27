@@ -27,7 +27,7 @@
     "world": {
       "travel": "الانتقال إلى {{world}}",
       "openExplorer": "اختيار عالم",
-      "openExplorerSubtitle": "أربعة أبواب وموقع واحد",
+      "openExplorerSubtitle": "أربعة عوالم وموقع واحد",
       "appearanceTo": "المظهر: {{mode}}"
     }
   },

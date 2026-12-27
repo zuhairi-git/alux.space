@@ -27,7 +27,7 @@
     "world": {
       "travel": "Rejs til {{world}}",
       "openExplorer": "Vælg en verden",
-      "openExplorerSubtitle": "Fire døre, ét websted",
+      "openExplorerSubtitle": "Fire verdener, ét websted",
       "appearanceTo": "Udseende: {{mode}}"
     }
   },

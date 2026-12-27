@@ -13,7 +13,10 @@
  * `*.p.woff2`. Those are Hedvig Letters Serif and Schibsted Grotesk; every other
  * face is set to `preload: false` in src/app/layout.tsx and is not touched.
  *
- * Runs after `next build`, from scripts/run-build.js.
+ * Arabic and Persian pages also get the two faces they are read in. next/font cannot preload by
+ * language, and the page is laid out again when these arrive late: everything below the title moved.
+ *
+ * Runs after `next build`, from scripts/finish-export.js.
  */
 const fs = require('fs');
 const path = require('path');
@@ -34,6 +37,47 @@ function htmlFiles(dir) {
   return files;
 }
 
+/** The files with the Arabic letters of the two default faces, read from the stylesheets. */
+function arabicFonts() {
+  const folder = path.join(OUT, '_next', 'static', 'css');
+  const files = new Set();
+  for (const name of fs.existsSync(folder) ? fs.readdirSync(folder) : []) {
+    if (!name.endsWith('.css')) continue;
+    for (const [face] of fs.readFileSync(path.join(folder, name), 'utf8').matchAll(/@font-face\s*\{[^}]*\}/g)) {
+      if (!/font-family:\s*["']?(Vazirmatn|Markazi Text)["']?;/.test(face) || !/unicode-range:\s*u\+06/i.test(face)) continue;
+      const file = face.match(/\/media\/([^)"']+\.woff2)/);
+      if (file) files.add(file[1]);
+    }
+  }
+  return [...files].sort();
+}
+
+const linkTo = (file) =>
+  `<link rel="preload" href="/_next/static/media/${file}" as="font" crossorigin="" type="font/woff2"/>`;
+
+/** Before the first stylesheet, so the fonts are requested as early as the CSS. */
+function addLinks(html, links) {
+  const anchor = html.indexOf('<link rel="stylesheet"');
+  return anchor === -1 ? html : html.slice(0, anchor) + links + html.slice(anchor);
+}
+
+function preloadArabic() {
+  const fonts = arabicFonts();
+  const pages = ['ar', 'fa'].flatMap((locale) => {
+    const folder = path.join(OUT, locale);
+    return fs.existsSync(folder) ? htmlFiles(folder) : [];
+  });
+  let updated = 0;
+  for (const file of pages) {
+    const html = fs.readFileSync(file, 'utf8');
+    const links = fonts.filter((font) => !html.includes(`/media/${font}" as="font"`)).map(linkTo).join('');
+    if (!links) continue;
+    fs.writeFileSync(file, addLinks(html, links), 'utf8');
+    updated += 1;
+  }
+  console.log(`[inject-font-preloads] Arabic faces on ${updated}/${pages.length} Arabic and Persian pages (${fonts.length} fonts)`);
+}
+
 function main() {
   if (!fs.existsSync(OUT)) {
     console.error('[inject-font-preloads] out/ not found — run `next build` first.');
@@ -48,12 +92,7 @@ function main() {
     return;
   }
 
-  const links = fonts
-    .map(
-      (file) =>
-        `<link rel="preload" href="/_next/static/media/${file}" as="font" crossorigin="" type="font/woff2"/>`
-    )
-    .join('');
+  const links = fonts.map(linkTo).join('');
 
   let updated = 0;
   let already = 0;
@@ -65,10 +104,9 @@ function main() {
       already += 1;
       continue;
     }
-    // Before the first stylesheet, so the fonts are requested as early as the CSS.
-    const anchor = html.indexOf('<link rel="stylesheet"');
-    if (anchor === -1) continue;
-    fs.writeFileSync(file, html.slice(0, anchor) + links + html.slice(anchor), 'utf8');
+    const linked = addLinks(html, links);
+    if (linked === html) continue;
+    fs.writeFileSync(file, linked, 'utf8');
     updated += 1;
   }
 
@@ -78,3 +116,4 @@ function main() {
 }
 
 main();
+preloadArabic();

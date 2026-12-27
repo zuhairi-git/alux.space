@@ -256,3 +256,15 @@
     margin-block-start: 0;
   }
 }
+/* The colours are what the screen is about, so it keeps them. The choices follow the visitor's colours. */
+@media (forced-colors: active) {
+  .seam-frame {
+    forced-color-adjust: none;
+  }
+  .seam-looks button[aria-pressed='true'] {
+    border-color: Highlight;
+    background: Highlight;
+    color: HighlightText;
+    forced-color-adjust: none;
+  }
+}

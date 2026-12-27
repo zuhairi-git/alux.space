@@ -466,9 +466,9 @@ html {
    A hairline where two things need one. No boxes and no
    glass.
    ------------------------------------------------------- */
-/* 0 is boxy, 1 is rounded: the visitor chooses (src/worlds/corners-script.ts). */
+/* 0 is boxy, 1 is rounded, which is the default; the visitor chooses (src/worlds/corners-script.ts). */
 :root {
-  --corners: 0;
+  --corners: 1;
 }
 :root,
 [data-world] {

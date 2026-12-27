@@ -49,13 +49,13 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 ## Design
 
-Light paper, near-black ink, thin rules and one yellow highlighter, set in IBM Plex. The values are CSS custom properties in `src/design-system/tokens.css`. The live reference, with every component, is on `/design`.
+Plain colour, large type and one accent, without pictures behind the words. Hedvig Letters Serif is for what is large, Schibsted Grotesk for what you read. The values are CSS custom properties in `src/design-system/tokens.css`. The live reference, with every component, is on `/design`.
 
 - [Conventions](src/design-system/CONVENTIONS.md): the rules of the look and the code.
 - [Contributing](src/design-system/CONTRIBUTING.md): how to change a token or add a component.
 - [Components](src/components/README.md): what to use before writing a new one.
 
-A visitor can also open the site in one of four other worlds. They share the components and change the tokens (`src/design-system/worlds`).
+A visitor chooses between four worlds: Original, Nebula, Multiverse and Trisolaris. They share the components and change the tokens (`src/design-system/worlds`), and each has one idea to play with on Home (`src/ideas`).
 
 ## Icons and images
 

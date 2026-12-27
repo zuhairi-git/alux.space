@@ -78,6 +78,7 @@ export default function Avatar({
             s.statusDot,
             statusColors[status],
           ].join(' ')}
+          role="img"
           aria-label={status}
         />
       )}

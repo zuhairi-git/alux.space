@@ -25,6 +25,7 @@
   .ds-btn {
     position: relative;
     font-weight: 600;
+    text-align: center;
     background: transparent;
     color: var(--foreground);
     transition: background-color 180ms linear, color 180ms linear, opacity 180ms linear;
@@ -92,13 +93,13 @@
   }
 
   /* A long label wraps inside the button instead of pushing the page
-     sideways; the button keeps its size until it needs a second line. */
+     sideways; the button keeps its size until it needs a second line
+     (its height is free there: button-classes.ts). */
   @media (max-width: 639.98px) {
     .ds-btn:not(.ds-btn--icon) {
       max-inline-size: 100%;
-      block-size: auto;
       min-block-size: var(--btn-height-md);
-      padding-block: 0.25rem;
+      padding-block: 0.5rem;
       overflow-wrap: anywhere;
     }
     .ds-btn:is(.ds-btn--secondary, .ds-btn--tertiary) {
@@ -113,6 +114,8 @@
     align-items: center;
     gap: 0.7em;
     min-block-size: 2.75rem;
+    /* Room for the line, also when the words take two. */
+    padding-block: 0.35rem;
     font-weight: 500;
     color: inherit;
     text-decoration: none;
@@ -157,10 +160,10 @@
   }
   /* Mirrored, so its step goes the other way as well. */
   .quiet-link__arrow--back,
-  [dir='rtl'] .quiet-link__arrow {
+  :dir(rtl) > .quiet-link__arrow {
     scale: -1 1;
   }
-  [dir='rtl'] .quiet-link__arrow--back {
+  :dir(rtl) > .quiet-link__arrow--back {
     scale: 1 1;
   }
 
@@ -393,6 +396,39 @@
     .quiet-link__arrow,
     .back-to-top {
       transition-duration: 0s;
+    }
+  }
+
+  /* ── 10. In the visitor's own colours ──────────────────── */
+  /* Forced colours take away every background and shadow, and here those are the control. */
+  @media (forced-colors: active) {
+    :is(.ds-btn--primary, .ds-btn--overlay) {
+      border: 1px solid ButtonText;
+    }
+    :is(.ds-btn--secondary, .ds-btn--tertiary)::after {
+      background: Highlight;
+    }
+    .ds-input {
+      border-block-end: 1px solid CanvasText;
+    }
+    .ds-toggle {
+      background: Canvas;
+      box-shadow: inset 0 0 0 1px CanvasText;
+      forced-color-adjust: none;
+    }
+    .ds-toggle__bead {
+      background: CanvasText;
+    }
+    .ds-toggle[aria-checked='true'] {
+      background: Highlight;
+    }
+    .ds-toggle[aria-checked='true'] .ds-toggle__bead {
+      background: HighlightText;
+    }
+    .ds-slider {
+      --slider-ink: Highlight;
+      --border-control: CanvasText;
+      forced-color-adjust: none;
     }
   }
 }

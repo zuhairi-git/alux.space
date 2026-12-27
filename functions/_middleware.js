@@ -5,12 +5,15 @@
  * older deployment of the same Pages project, which Cloudflare keeps. The
  * cookie `alux-design` says which one a visitor sees.
  *
- * Settings of the Pages project (Settings > Variables):
- *   CLASSIC_ORIGIN  the address of the old deployment, https://<id>.alux-space.pages.dev.
+ * Nothing has to be set in Cloudflare. Two variables of the Pages project
+ * (Settings > Variables) can overrule what is written here:
+ *   CLASSIC_ORIGIN  another old deployment, https://<id>.alux-space.pages.dev.
  *                   Use the one with the id, never alux-space.pages.dev itself:
- *                   that is always the latest. Without it only the new design is shown.
- *   DEFAULT_DESIGN  `classic` (when not set) or `new`: for visitors who have not chosen.
+ *                   that is always the latest.
+ *   DEFAULT_DESIGN  `new` (when not set) or `classic`: for visitors who have not chosen.
  */
+/** The last deployment of the previous design (commit aac4414). Do not delete it in Cloudflare. */
+const CLASSIC_DEPLOYMENT = 'https://32792d1d.alux-space.pages.dev';
 const COOKIE = 'alux-design';
 const DESIGNS = ['classic', 'new'];
 const SWITCH_SCRIPT = '/design-switch.js';
@@ -68,11 +71,11 @@ async function amend(response, isScript) {
 
 export async function onRequest({ request, env, next }) {
   const url = new URL(request.url);
-  const origin = env.CLASSIC_ORIGIN ? new URL(env.CLASSIC_ORIGIN).origin : null;
+  const origin = new URL(env.CLASSIC_ORIGIN || CLASSIC_DEPLOYMENT).origin;
   const readable = request.method === 'GET' || request.method === 'HEAD';
-  if (!origin || origin === url.origin || !readable || url.pathname === SWITCH_SCRIPT) return next();
+  if (origin === url.origin || !readable || url.pathname === SWITCH_SCRIPT) return next();
 
-  const fallback = env.DEFAULT_DESIGN === 'new' ? 'new' : 'classic';
+  const fallback = env.DEFAULT_DESIGN === 'classic' ? 'classic' : 'new';
   const chosen = chosenBy(request) || fallback;
 
   const serve = {

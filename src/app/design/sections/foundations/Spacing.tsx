@@ -17,7 +17,7 @@ const SHAPES = [
   { token: '--btn-height-sm', use: 'The smallest button. Everything you can press is at least this high on a touch screen.' },
   { token: '--btn-height-md', use: 'The usual button and every field.' },
   { token: '--btn-height-lg', use: 'The one button of a page.' },
-  { token: '--radius-md', use: 'Corners are cut, not round. Only a bead, a dot and a ring are full circles.' },
+  { token: '--radius-md', use: 'Corners are round, and grow or shrink with the slider in the world chooser.' },
   { token: '--rule-width', use: 'Every line on the page.' },
 ];
 

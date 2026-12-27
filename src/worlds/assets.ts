@@ -55,7 +55,7 @@ export interface PrepareResult {
 /** Everything a world needs before it is revealed. */
 export function prepareWorld(id: WorldId, { timeoutMs = 4000, lang = documentLang() } = {}): Promise<PrepareResult> {
   const work = Promise.all([loadWorldFonts(id, lang), loadIdea(id)]).then(
-    () => ({ complete: true }),
+    ([, idea]) => ({ complete: idea }),
     () => ({ complete: false }),
   );
   const timeout = new Promise<PrepareResult>((resolve) => {

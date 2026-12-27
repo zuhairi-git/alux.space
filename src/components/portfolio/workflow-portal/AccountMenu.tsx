@@ -6,7 +6,7 @@ import ThemeSwitch from '@/components/ThemeSwitch';
 import { Button, Icon } from '@/design-system';
 import { useLanguage } from '@/context/LanguageContext';
 import { localizePath } from '@/i18n';
-import { CURRENT_USER } from './data';
+import { CURRENT_USER, initialsOf } from './data';
 import { PersonAvatar } from './parts';
 
 /**
@@ -54,7 +54,7 @@ export function AccountMenu({ embedded }: { embedded: boolean }) {
         type="button"
         variant="icon"
         size="sm"
-        aria-label={`Account: ${CURRENT_USER.name}`}
+        aria-label={`Account ${initialsOf(CURRENT_USER.name)}, ${CURRENT_USER.name}`}
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setOpen((current) => !current)}

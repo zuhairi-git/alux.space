@@ -139,14 +139,6 @@ html[data-vt='reduced']::view-transition-new(root) {
   from { opacity: 0; transform: translateY(6px); }
 }
 
-/* Shown only if a navigation takes longer than about 200ms. */
-.page-loader {
-  min-block-size: 70dvh;
-  display: grid;
-  place-items: center;
-  animation: page-loader-in 320ms var(--ease-out) 200ms both;
-}
-@keyframes page-loader-in { from { opacity: 0; } }
 
 /* ── 4. A note at the foot of the window ──────────────────── */
 /* A world being prepared, or the way back after a switch. */

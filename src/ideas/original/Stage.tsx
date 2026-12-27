@@ -27,7 +27,7 @@ export default function Stage({ words, direction }: StageProps<'original'>) {
   const pull = useRef(newPull());
   const shape = useRef(newShape());
   const layout = useRef<Layout | null>(null);
-  const grab = useRef({ from: 0, at: 0, moved: false, last: 0 });
+  const grab = useRef({ pointer: 0, from: 0, at: 0, moved: false, last: 0 });
   /** What a screen reader is told. It changes when a place is reached or chosen, not on the way. */
   const [told, setTold] = useState({ percent: 0, out: '' });
   const [straight, setStraight] = useState(false);
@@ -91,7 +91,7 @@ export default function Stage({ words, direction }: StageProps<'original'>) {
       const half = widths[i] / 2;
       const middle = clamp(middleOf(shape.current, loop) + hand, half, width - half);
       name.toggleAttribute('data-out', isFree(shape.current, loop, widths[i]));
-      name.style.transform = `translate(${(middle - half) * direction}px, ${namesTop + (rows === 2 ? (i % 2) * nameHeight : 0)}px)`;
+      name.style.transform = `translate(${(middle - half) * direction}px, ${namesTop + (i % rows) * nameHeight}px)`;
     });
   };
 
@@ -102,14 +102,15 @@ export default function Stage({ words, direction }: StageProps<'original'>) {
     wake();
   };
   const hold = (event: PointerEvent<HTMLDivElement>) => {
-    if (event.button !== 0 || !layout.current) return;
+    // One finger pulls: a second one does not take the thread over.
+    if (event.button !== 0 || pull.current.held || !layout.current) return;
     event.currentTarget.setPointerCapture(event.pointerId);
-    grab.current = { from: event.clientX, at: pull.current.at, moved: false, last: event.timeStamp };
+    grab.current = { pointer: event.pointerId, from: event.clientX, at: pull.current.at, moved: false, last: event.timeStamp };
     pull.current.held = true;
     pull.current.speed = 0;
   };
   const drag = (event: PointerEvent<HTMLDivElement>) => {
-    if (!pull.current.held || !layout.current) return;
+    if (!pull.current.held || event.pointerId !== grab.current.pointer || !layout.current) return;
     const by = (event.clientX - grab.current.from) * direction;
     // A small tremble of the finger is still a tap.
     if (Math.abs(by) > 5) grab.current.moved = true;
@@ -118,12 +119,14 @@ export default function Stage({ words, direction }: StageProps<'original'>) {
     wake();
   };
   const release = (event: PointerEvent<HTMLDivElement>) => {
-    if (!pull.current.held) return;
+    if (!pull.current.held || event.pointerId !== grab.current.pointer) return;
     pull.current.held = false;
     const { at, speed } = pull.current;
     if (!grab.current.moved) {
       // A tap does the whole way: not everyone can drag.
       if (event.type === 'pointerup') go(at > STRAIGHT ? 0 : 1, WAY);
+      // Taken away by the browser: it goes on to where it was going.
+      else wake();
       return;
     }
     // A hand that stopped before it let go throws nothing.
@@ -166,6 +169,7 @@ export default function Stage({ words, direction }: StageProps<'original'>) {
         onPointerMove={drag}
         onPointerUp={release}
         onPointerCancel={release}
+        onLostPointerCapture={release}
         onKeyDown={press}
       >
         <svg className="knot-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

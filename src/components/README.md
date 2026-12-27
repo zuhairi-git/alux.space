@@ -6,14 +6,14 @@ writing a new one.
 
 ## The default look
 
-Paper, ink, thin rules and a yellow highlighter. The rules that a component has
-to keep:
+Plain colour, large type and one accent. The rules that a component has to keep:
 
 - **Colour comes from tokens.** `--background`, `--foreground`,
-  `--muted-foreground`, `--fill`, and `--mark` with `--mark-ink`. Nothing else.
-- **The highlighter means something**: who, the outcome, the open row, the
+  `--muted-foreground`, `--fill` and the accent `--primary`. Nothing else.
+- **The accent means something**: who, the outcome, the open row, the
   decision, the current item. Use `<Mark>`, `marked('… ==phrase== …')`,
-  `.mark-sweep` for hover and current states, `.mark-fill` for a filled row.
+  `.mark-sweep` for hover and current states, `.mark-fill` for a row that is a
+  choice.
 - **Rules, not boxes.** `rule-t`, `rule-t-strong`, `ruled-list`. `Card` and the
   `surface-panel` class draw a ruled block, without padding at the sides.
 - **Type by role**: `type-title`, `type-statement`, `type-display`, `type-h1` to

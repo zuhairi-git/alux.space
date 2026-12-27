@@ -56,7 +56,7 @@ export default function Navigation() {
 
   useEffect(() => {
     if (!top.current) return;
-    const observer = new IntersectionObserver(([entry]) => setMoved(!entry.isIntersecting));
+    const observer = new IntersectionObserver((entries) => setMoved(!entries[entries.length - 1].isIntersecting));
     observer.observe(top.current);
     return () => observer.disconnect();
   }, []);

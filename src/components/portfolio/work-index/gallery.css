@@ -236,6 +236,7 @@
   color: var(--muted-foreground);
   font-size: var(--type-caption-size);
   line-height: var(--type-caption-line);
+  overflow-wrap: anywhere;
   list-style: none;
   cursor: var(--cursor-point);
   transition: color 200ms;

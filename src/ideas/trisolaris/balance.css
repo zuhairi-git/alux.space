@@ -80,6 +80,12 @@
   text-align: center;
   text-wrap: balance;
 }
+/* Three lines on the narrowest. */
+@media (max-width: 22.49rem) {
+  .balance-state {
+    min-height: 4.5rem;
+  }
+}
 @media (min-width: 48rem) {
   .balance {
     --body: 3.5rem;
@@ -93,4 +99,16 @@
 }
 html[data-motion='still'] :is(.balance-disc, .balance-name) {
   transition: none;
+}
+/* The browser gives the page two colours: the drawing takes them over, and the three keep their own. */
+@media (forced-colors: active) {
+  .balance-field {
+    --sc-ink: CanvasText;
+    --sc-ink-soft: CanvasText;
+    --sc-wall: Canvas;
+  }
+  .balance-disc {
+    border: 2px solid CanvasText;
+    forced-color-adjust: none;
+  }
 }

@@ -75,7 +75,7 @@ export interface WorldContextValue {
 const WorldContext = createContext<WorldContextValue | undefined>(undefined);
 
 type DocumentWithViewTransition = Document & {
-  startViewTransition?: (update: () => void) => { finished: Promise<void> };
+  startViewTransition?: (update: () => void) => { ready: Promise<void>; finished: Promise<void> };
 };
 
 export function WorldProvider({ children }: { children: React.ReactNode }) {
@@ -133,9 +133,11 @@ export function WorldProvider({ children }: { children: React.ReactNode }) {
     // Appearance is synchronous CSS; a short cross-fade is the whole transition.
     if (typeof doc.startViewTransition === 'function' && !prefersReducedMotion()) {
       document.documentElement.dataset.vt = 'appearance';
-      doc
-        .startViewTransition(apply)
-        .finished.catch(() => undefined)
+      const transition = doc.startViewTransition(apply);
+      // A newer transition skips this one, which rejects `ready`.
+      transition.ready.catch(() => undefined);
+      transition.finished
+        .catch(() => undefined)
         .finally(() => {
           if (document.documentElement.dataset.vt === 'appearance') delete document.documentElement.dataset.vt;
         });
