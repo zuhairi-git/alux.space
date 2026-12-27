@@ -25,16 +25,19 @@ const post: Post = {
   copy: {
     en: {
       title: 'Sharpened by the Machine: How Challenging AI Makes Us More Human',
+      mark: 'More Human',
       description:
         'Learn how to use AI as an intellectual adversary to strengthen critical thinking and preserve human intelligence. Discover strategies for challenging AI, avoiding cognitive dependency, and evolving human capabilities in the age of artificial intelligence.',
     },
     fi: {
       title: 'Koneen teroittama: Kuinka tekoälyn haastaminen tekee meistä inhimillisempiä',
+      mark: 'inhimillisempiä',
       description:
         'Opi käyttämään tekoälyä älyllisenä vastustajana kriittisen ajattelun vahvistamiseksi. Tutustu strategioihin tekoälyn haastavuuteen, kognitiivisen riippuvuuden välttämiseen ja inhimillisten kykyjen kehittämiseen tekoälyn aikakaudella.',
     },
     ar: {
       title: 'كيف يصقل الذكاء الاصطناعي تفكيرنا حين نتحدّاه',
+      mark: 'حين نتحدّاه',
       description: 'كيف تستخدم الذكاء الاصطناعي خصماً فكرياً لصقل التفكير النقدي وتجنّب الاعتماد الذهني عليه وتنمية القدرات البشرية في عصره.',
     },
   },

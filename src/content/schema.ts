@@ -35,6 +35,8 @@ export function localesOf(value: Localized<unknown>): Locale[] {
 
 export interface PostCopy {
   title: string;
+  /** The words of the title to highlight on the article page, exactly as they stand in it. */
+  mark?: string;
   description: string;
 }
 
@@ -116,6 +118,11 @@ export interface Project {
   /** The kind of work, shown as the card badge. */
   discipline: Localized;
   summary: Localized;
+  /**
+   * Title and description for search results and link previews. Without it the
+   * page uses `<title> Case Study | Portfolio` and the summary.
+   */
+  seo?: Localized<{ title: string; description: string }>;
   /** Figures. Each one states its source. */
   metrics: Metric[];
   /** Short non-numeric chips: platforms, deliverables. */
@@ -168,18 +175,21 @@ export interface PromptBlueprint {
  * One file per language: src/content/portfolio/<slug>/<locale>.ts.
  */
 export interface CaseStudy {
+  /** The name of the study, with its key word ==highlighted==. */
   title: string;
   /** One line under the title. */
   subtitle: string;
-  /** The product's store icon, as a path under /public, shown in the hero in place of the generated cover. */
+  /** The product's store icon, as a path under /public, shown in the hero. */
   appIcon?: string;
-  /** Disciplines or roles, shown as small tags in the hero. */
+  /** Disciplines or roles, listed under the subtitle. */
   roles: string[];
   /** The fact strip under the hero: type of project, timeline, tools. */
   facts: { icon: string; label: string; value: string }[];
   actions: {
-    /** Label of the button that jumps to the prototype chapter. */
+    /** Label of the link to the prototype chapter. */
     prototype?: string;
+    /** Label of the link to the study's slide deck, at `<study>/deck`. */
+    deck?: string;
     /** Label of the link to the design system. */
     designSystem?: string;
     /** Link to the product's store listing, once it is live. */
@@ -201,27 +211,126 @@ export interface Persona {
   role: string;
   /** Portrait, as a path under /public. */
   photo: string;
-  traits: string[];
-  needs: string[];
-  goals: string[];
-  painPoints: string[];
+  /** Their situation in their own words, or one line that sums it up. */
+  quote?: string;
+  /** Short facts such as age, city or experience. */
+  facts?: { label: string; value: string }[];
+  traits?: string[];
+  needs?: string[];
+  goals?: string[];
+  painPoints?: string[];
 }
 
+/** One side of a before-and-after comparison. */
+export interface CompareSide {
+  label: string;
+  title?: string;
+  text?: string;
+  points?: string[];
+}
+
+export interface StandoffSide {
+  name: string;
+  position: string;
+  reason: string;
+}
+
+/**
+ * Text fields may use three marks: ==highlighted==, **strong** and `code`.
+ * Everything else is plain text; the layout belongs to the block.
+ *
+ * The highlighter says "this is the point". A study marks its title, one
+ * phrase of its lead and its outcome, and little else.
+ */
 export type StudyBlock =
-  /** Running text. The first prose block of a study may be marked as its lead. */
+  /**
+   * Running text. `lead` sets the first paragraph large: for the opening of a
+   * study, or the sentence a chapter comes down to.
+   */
   | { type: 'prose'; paragraphs: string[]; lead?: boolean }
   /** A sub-heading inside a chapter. */
   | { type: 'heading'; text: string }
   | { type: 'list'; items: string[] }
-  /** Short items with an icon: requirements, recommendations, deliverables. */
-  | { type: 'features'; items: { icon: string; title: string; text?: string }[] }
-  /** Small labelled chips: focus areas, platforms. */
+  /**
+   * Short named items: requirements, recommendations, deliverables. Each is a
+   * row, its name at the start and its text beside it; with `columns: 3` they
+   * stand side by side instead. `meta` is a small label under the name;
+   * `points` is a short list under the text. `large` sets the texts of the
+   * rows large, for a few short sentences that are the point themselves.
+   */
+  | {
+      type: 'features';
+      columns?: 1 | 2 | 3;
+      large?: boolean;
+      items: { icon: string; title: string; meta?: string; text?: string; points?: string[] }[];
+    }
+  /**
+   * An ordered sequence: a journey, a process, a roadmap. `meta` is the time
+   * or phase, `points` what happens in it.
+   */
+  | { type: 'steps'; items: { title: string; meta?: string; text?: string; points?: string[] }[] }
+  /** Two states side by side. The second is the one that was reached, and is highlighted. */
+  | { type: 'compare'; before: CompareSide; after: CompareSide }
+  /** Two people or teams who wanted opposite things: what each held, set large, and why. */
+  | { type: 'standoff'; caption: string; sides: [StandoffSide, StandoffSide] }
+  /** Decisions as they were taken: what was open, what was chosen and why. */
+  | {
+      type: 'decisions';
+      labels: { context: string; options?: string; decision: string; consequence?: string };
+      items: {
+        title: string;
+        /** "Accepted", "Deferred", "Rejected", in the language of the study. */
+        status?: string;
+        context: string;
+        options?: string[];
+        decision: string;
+        consequence?: string;
+      }[];
+    }
+  /**
+   * A small table. `caption` names it for everyone, not only for screen
+   * readers. `marked` highlights the row that decides; `struck` strikes out
+   * the name of one that was turned down.
+   */
+  | {
+      type: 'matrix';
+      caption: string;
+      columns: string[];
+      rows: { header: string; cells: string[]; marked?: boolean; struck?: boolean }[];
+      note?: string;
+    }
+  /** The parts of a system, from the outside in: apps, services, data. */
+  | { type: 'layers'; items: { title: string; text?: string; nodes: string[] }[] }
+  /**
+   * Parts of a whole, as one bar and a list. Values are weights; they need not
+   * add up to 100. The first part is the one the figure is about, and is
+   * highlighted.
+   */
+  | {
+      type: 'shares';
+      label: string;
+      source: MetricSource;
+      items: { label: string; value: number; text?: string }[];
+    }
+  /** Links to work outside the study: a repository, a tool, an article. */
+  | {
+      type: 'links';
+      items: { icon: string; title: string; text?: string; href: string; external?: boolean }[];
+    }
+  | { type: 'quote'; text: string; cite?: string }
+  | { type: 'code'; language: string; code: string; caption?: string }
+  /** A line of short labels: focus areas, platforms. */
   | { type: 'chips'; items: { icon: string; label: string }[] }
-  /** A labelled statement set apart from the text: a test scenario, a constraint. */
+  /**
+   * A labelled statement set apart from the text: a test scenario, a
+   * constraint. After a prose block it stands in the margin beside it, and if
+   * the prose ends in a highlighted phrase, the stroke runs on to the note.
+   */
   | { type: 'note'; label: string; text: string }
   | {
       type: 'personas';
-      labels: { traits: string; needs: string; goals: string; painPoints: string };
+      /** Headings for the lists the personas have. */
+      labels: { traits?: string; needs?: string; goals?: string; painPoints?: string };
       items: Persona[];
     }
   /** Figures. Each one states where it comes from. */
@@ -250,4 +359,26 @@ export type StudyBlock =
       labels: Record<string, string>;
       badges: Record<string, string>;
       notes: Record<string, string[]>;
-    };
+    }
+  /**
+   * A working demo, by its id in src/components/portfolio/demos. `title` is
+   * its heading; `intro` says what to try.
+   */
+  | { type: 'demo'; id: DemoId; title: string; intro?: string };
+
+/**
+ * Demos that run inside a case study. Each id has a component in
+ * src/components/portfolio/demos/index.tsx.
+ */
+export const DEMO_IDS = [
+  'healthcare-simulator',
+  'accessibility-audit',
+  'game-economy',
+  'promptforge-canvas',
+  'axiom-workbench',
+  'delegate-control-center',
+  'intelligence-before-after',
+  'prompt-conversation',
+] as const;
+
+export type DemoId = (typeof DEMO_IDS)[number];

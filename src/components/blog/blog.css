@@ -1,0 +1,207 @@
+/* The articles: the wall they hang on (ClientBlogPage) and the room you read one in
+   (blog/[slug]). The wall, the window and the frames themselves are in room.css. */
+
+.article-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.125rem 1.5rem;
+  font: var(--type-body-sm-weight) var(--type-body-sm-size) / var(--type-body-sm-line) var(--font-body);
+  color: var(--muted-foreground);
+}
+
+/* ── The newest article ─────────────────────────────────── */
+.blog-window {
+  display: block;
+  inline-size: 100%;
+  /* The window ends above the floor, however low the screen is. */
+  max-inline-size: max(24rem, calc((76svh - 11rem) * 1.5));
+  margin-inline-start: auto;
+}
+.blog-lead {
+  grid-column: 2;
+}
+.blog-lead h2 a {
+  display: grid;
+  gap: 0.35rem;
+}
+.blog-lead-name {
+  font: var(--type-h2-weight) calc(var(--type-h2-size) * 1.16) / var(--type-h2-line) var(--font-heading);
+  letter-spacing: var(--type-h2-track);
+  text-wrap: balance;
+  transition: color 180ms linear;
+}
+.blog-lead > p {
+  margin-block-start: 0.75rem;
+}
+/* On the floor the soft ink is too close to the boards. */
+.blog-lead .article-facts {
+  color: inherit;
+}
+.blog-lead-ways {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 2.25rem;
+  margin-block-start: 0.5rem;
+}
+@media (hover: hover) {
+  .blog-lead h2 a:hover .blog-lead-name,
+  .blog-room:has(.blog-window:hover) .blog-lead-name {
+    color: var(--primary);
+  }
+}
+
+/* ── The others ─────────────────────────────────────────── */
+.blog-list {
+  padding-inline: var(--page-gutter);
+  padding-block-end: var(--section-gap);
+}
+.wall-article {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 21rem);
+  align-items: center;
+  column-gap: clamp(1.5rem, 4vw, 4rem);
+  padding-block: clamp(1.5rem, 3.6svh, 2.5rem);
+}
+.wall-article-words {
+  container-type: inline-size;
+}
+.wall-article-name {
+  --size: calc(var(--type-h1-size) * 0.86);
+  font: var(--type-h1-weight) var(--size) / var(--type-h1-line) var(--font-heading);
+  letter-spacing: var(--type-h1-track);
+}
+.wall-article-name a {
+  outline: none;
+  transition: color 180ms linear;
+}
+/* The whole of it leads there. */
+.wall-article-name a::after {
+  content: '';
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+}
+.wall-article-name a:focus-visible::after {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 4px;
+}
+.wall-article-claim {
+  display: block;
+  margin-block-start: 0.6rem;
+  font: var(--type-lead-weight) var(--type-lead-size) / var(--type-lead-line) var(--font-body);
+  letter-spacing: var(--type-lead-track);
+}
+.wall-article .article-facts {
+  margin-block-start: 0.5rem;
+}
+.wall-article-picture {
+  z-index: 1;
+  inline-size: var(--broad, 13rem);
+  margin-inline-start: var(--along, auto);
+}
+/* Nobody hangs pictures in a column. */
+.blog-list > :nth-child(4n + 1) .wall-article-picture {
+  --broad: 14.5rem;
+  --along: 5.5rem;
+  --ratio: 1;
+}
+.blog-list > :nth-child(4n + 2) .wall-article-picture {
+  --broad: 17rem;
+  --along: 0rem;
+}
+.blog-list > :nth-child(4n + 3) .wall-article-picture {
+  --broad: 12rem;
+  --along: 8rem;
+}
+.blog-list > :nth-child(4n) .wall-article-picture {
+  --broad: 15.5rem;
+  --along: 2rem;
+  --ratio: 5 / 4;
+}
+html:is([data-motion='full'], [data-motion='light']) .wall-article-picture {
+  transition: transform 620ms var(--ease-out);
+}
+html:is([data-motion='full'], [data-motion='light']) .wall-article-picture::before {
+  transition: opacity 620ms var(--ease-out);
+}
+.wall-article:has(a:focus-visible) {
+  .wall-article-name a {
+    color: var(--primary);
+  }
+  .wall-article-picture {
+    z-index: 2;
+    transform: scale(1.16);
+  }
+  .wall-article-picture::before {
+    opacity: 1;
+  }
+}
+@media (hover: hover) {
+  .wall-article:hover {
+    .wall-article-name a {
+      color: var(--primary);
+    }
+    .wall-article-picture {
+      z-index: 2;
+      transform: scale(1.16);
+    }
+    .wall-article-picture::before {
+      opacity: 1;
+    }
+  }
+}
+
+/* Two of them side by side, at the end of an article. */
+.wall-article--large {
+  --type-h1-size: calc(var(--type-h2-size) * 1.12);
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  row-gap: clamp(1.5rem, 3svh, 2.25rem);
+  padding-block: 0;
+}
+.wall-article--large > .wall-article-picture {
+  order: -1;
+  inline-size: auto;
+  margin-inline: var(--bar);
+}
+
+/* ── A phone ────────────────────────────────────────────── */
+@media (max-width: 1023.98px) {
+  .blog-lead {
+    grid-column: 1;
+  }
+  .blog-window {
+    max-inline-size: none;
+  }
+  .wall-article:not(.wall-article--large) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 13rem);
+  }
+  .blog-list > :nth-child(n) .wall-article-picture {
+    --broad: 100%;
+    --along: 0rem;
+  }
+  .blog-list > :nth-child(even) .wall-article-picture {
+    --broad: 78%;
+    --along: 12%;
+  }
+}
+@media (max-width: 639.98px) {
+  .wall-article:not(.wall-article--large) {
+    grid-template-columns: minmax(0, 1fr) 6.25rem;
+    align-items: start;
+    column-gap: 1.25rem;
+  }
+  .wall-article-name {
+    --size: var(--type-h2-size);
+  }
+  .wall-article-claim {
+    font-size: var(--type-body-size);
+    line-height: var(--type-body-line);
+  }
+  .wall-article:not(.wall-article--large) .wall-article-picture {
+    --bar: 3px;
+    margin-block-start: 0.6rem;
+  }
+}

@@ -59,4 +59,4 @@ Suunnittelijoina ja tuoteomistajina työmme vaatii sekä analyyttistä ajattelua
 
 Työn tulevaisuus ei ole kovemmassa yrittämisessä - se on älykkäämmin työskentelyssä. Ymmärtämällä ja kunnioittamalla luonnollisia rytmiämme voimme saavuttaa enemmän ja samalla säilyttää hyvinvointimme ja luovan etumme.
 
-> Rytmisi saattaa erota hieman muiden rytmeistä. Avain on havainnoida omia mallejasi ja sopeuttaa tämä kehys henkilökohtaiseen tuottavuussykliisi.
+> Rytmisi saattaa erota hieman muiden rytmeistä. Avain on ==havainnoida omia mallejasi== ja sopeuttaa tämä kehys henkilökohtaiseen tuottavuussykliisi.

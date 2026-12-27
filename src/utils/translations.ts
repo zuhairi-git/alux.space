@@ -121,20 +121,3 @@ export function formatDate(
     return new Intl.DateTimeFormat('en-US', options).format(dateObj);
   }
 }
-
-/**
- * Locale-aware number formatting, so counts and stats match the numbering
- * system the date formatter uses instead of always rendering as en-US.
- */
-export function formatNumber(
-  locale: string,
-  value: number,
-  options?: Intl.NumberFormatOptions
-): string {
-  try {
-    return new Intl.NumberFormat(getLocaleConfig(locale).dateLocale, options).format(value);
-  } catch (error) {
-    console.error('Error formatting number:', error);
-    return new Intl.NumberFormat('en-US', options).format(value);
-  }
-}

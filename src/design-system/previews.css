@@ -1,0 +1,49 @@
+/* ============================================================
+   Prototype previews
+   ============================================================
+   .prototype-shot    one photographed screen, in light or dark
+   (ProjectPreview.tsx, used by the prototype stage of a case study)
+   ============================================================ */
+
+@layer components {
+  .prototype-shot {
+    display: block;
+    overflow: hidden;
+    border: var(--shot-bezel, 3px) solid var(--shot-edge);
+    background-color: var(--surface-1);
+    box-shadow: var(--shadow-xl);
+    --shot-edge: color-mix(in oklab, var(--foreground) 78%, var(--background));
+  }
+  :is([data-appearance='dark']) .prototype-shot {
+    --shot-edge: color-mix(in oklab, var(--foreground) 34%, var(--background));
+  }
+  .prototype-shot--ios,
+  .prototype-shot--android {
+    aspect-ratio: 392 / 800;
+    border-radius: 13% / 6.4%;
+  }
+  .prototype-shot--android {
+    border-radius: 9% / 4.4%;
+  }
+  .prototype-shot--web {
+    aspect-ratio: 1280 / 800;
+    border-radius: var(--radius-lg);
+    --shot-bezel: 1px;
+    --shot-edge: var(--border-strong);
+  }
+
+  .prototype-shot__image {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    object-position: top;
+  }
+  .prototype-shot__image--dark,
+  [data-appearance='dark'] .prototype-shot__image--light {
+    display: none;
+  }
+  [data-appearance='dark'] .prototype-shot__image--dark {
+    display: block;
+  }
+}

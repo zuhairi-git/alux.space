@@ -62,7 +62,7 @@ src/
 │   └── audioLibrary.ts            # Audio metadata and utility functions
 ├── components/
 │   └── audio/
-│       ├── AudioCard.tsx          # Theme-aware audio card component
+│       ├── AudioRow.tsx           # One episode: play it from the list, or open its page
 │       ├── AudioLibrary.tsx       # Main library page component
 │       └── AudioPage.tsx          # Individual audio page component
 ├── app/

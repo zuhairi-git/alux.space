@@ -157,6 +157,7 @@ export function DeviceApp({ app, os, palette, children }: DeviceAppProps) {
       <MotionConfig reducedMotion="user">
         <div
           className="device"
+          data-prototype=""
           data-app={app}
           data-os={os}
           data-scheme={scheme}

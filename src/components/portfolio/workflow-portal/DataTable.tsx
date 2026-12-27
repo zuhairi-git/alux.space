@@ -111,11 +111,11 @@ export function DataTable<T>({
         <table className="w-full border-collapse">
           <caption className="sr-only">{caption}</caption>
           <thead>
-            <tr className="border-b border-[var(--border-strong)] text-left rtl:text-right">
+            <tr className="border-b border-[var(--border-strong)] text-start">
               <th scope="col" className="w-12 py-1.5 ps-2">
                 <Checkbox checked={allState} onChange={selection.toggleAll} label={`Select all ${caption.toLowerCase()}`} />
               </th>
-              <th scope="col" aria-sort={nameSortKey ? ariaSort(sort, nameSortKey) : undefined} className="px-3 py-1.5">
+              <th scope="col" aria-sort={nameSortKey ? ariaSort(sort, nameSortKey) : undefined} className="px-3 py-1.5 text-start">
                 {nameSortKey ? (
                   <SortButton label={nameHeader} active={sort.key === nameSortKey} dir={sort.dir} onClick={() => onSort(nameSortKey)} />
                 ) : (
@@ -127,7 +127,7 @@ export function DataTable<T>({
                   key={column.key}
                   scope="col"
                   aria-sort={column.sortable ? ariaSort(sort, column.key) : undefined}
-                  className={cx('whitespace-nowrap px-3 py-1.5', column.numeric && 'lanes-num', column.className)}
+                  className={cx('whitespace-nowrap px-3 py-1.5', column.numeric ? 'lanes-num' : 'text-start', column.className)}
                 >
                   {column.sortable ? (
                     <SortButton
@@ -162,7 +162,7 @@ export function DataTable<T>({
                   <td className="py-1.5 ps-2">
                     <Checkbox checked={picked} onChange={() => selection.toggle(id)} label={`Select ${name}`} />
                   </td>
-                  <th scope="row" className="px-3 py-2 text-left font-normal rtl:text-right">
+                  <th scope="row" className="px-3 py-2 text-start font-normal">
                     <span className={cx('flex items-center gap-3', longName)}>
                       {leading?.(row)}
                       <span className="flex min-w-0 flex-col items-start">
@@ -233,7 +233,7 @@ export function DataTable<T>({
                     data-row-open
                     aria-haspopup="dialog"
                     onClick={() => onOpen(row)}
-                    className="h-auto! min-h-11 min-w-0 flex-1 justify-start! gap-3! rounded-xl! px-2! py-1.5 text-left text-[var(--foreground)]! rtl:text-right"
+                    className="h-auto! min-h-11 min-w-0 flex-1 justify-start! gap-3! rounded-xl! px-2! py-1.5 text-start text-[var(--foreground)]!"
                   >
                     {leading?.(row)}
                     <span className="flex min-w-0 flex-1 flex-col">

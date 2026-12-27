@@ -36,6 +36,20 @@ const project: Project = {
     es: "Un sistema de diseño con IA para nombrar tokens semánticos, auditar el contraste y corregir problemas de WCAG.",
     da: "Et designsystem med AI til navngivning af semantiske tokens, kontrastkontrol og rettelse af WCAG-problemer.",
   },
+  seo: {
+    en: {
+      title: 'Axiom Case Study | Portfolio',
+      description: 'A design system where AI is part of the foundation, not an afterthought.',
+    },
+    fi: {
+      title: 'Axiom-tapaustutkimus | Portfolio',
+      description: 'Suunnittelujärjestelmä, jossa tekoäly on osa perustaa eikä jälkikäteen lisätty.',
+    },
+    ar: {
+      title: 'دراسة حالة Axiom',
+      description: 'نظام تصميم يشكّل فيه الذكاء الاصطناعي جزءًا من الأساس، لا إضافة لاحقة.',
+    },
+  },
   metrics: [
     {
       text: { en: '40+ Core Primitives' },

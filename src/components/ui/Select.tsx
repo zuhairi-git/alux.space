@@ -126,7 +126,7 @@ const Select = forwardRef<HTMLDivElement, SelectProps>(
         {label && (
           <label
             htmlFor={selectId}
-            className="block text-sm font-medium text-[var(--foreground)] mb-1.5 opacity-80"
+            className="block type-ui-label text-[var(--foreground)]"
           >
             {label}
           </label>
@@ -149,27 +149,18 @@ const Select = forwardRef<HTMLDivElement, SelectProps>(
             onKeyDown={handleKeyDown}
             className={[
               'ds-input ds-select',
-              'w-full h-10 flex items-center justify-between',
-              'px-3.5 type-ui-body rounded-md',
-              'border transition-all duration-150 ease-out',
-              'bg-[var(--background)] text-[var(--foreground)]',
-              'focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--primary)]/30 focus-visible:ring-offset-0',
-              'cursor-pointer',
-              hasError
-                ? 'border-[var(--color-error)]'
-                : open
-                  ? 'border-[var(--primary)]'
-                  : 'border-[var(--card-border)] hover:border-[var(--primary)]/50',
+              'w-full min-h-12 flex items-center justify-between gap-3',
+              'py-2 type-ui-body text-start cursor-pointer',
               disabled && 'opacity-50 cursor-not-allowed',
             ]
               .filter(Boolean)
               .join(' ')}
           >
-            <span className={selectedOption ? '' : 'opacity-50'}>
+            <span className={selectedOption ? '' : 'text-[var(--muted-foreground)]'}>
               {selectedOption?.label ?? placeholder}
             </span>
             <Icon name="expand_more"
-              className={`text-[length:var(--icon-size-md)] opacity-50 transition-transform duration-200 ${open ? 'rotate-180' : ''}`} />
+              className={`text-[length:var(--icon-size-md)] transition-transform duration-200 ${open ? 'rotate-180' : ''}`} />
           </button>
 
           {open && (
@@ -179,11 +170,8 @@ const Select = forwardRef<HTMLDivElement, SelectProps>(
               role="listbox"
               aria-label={ariaLabel || label || 'Options'}
               className={[
-                'absolute z-[var(--z-dropdown)] w-full mt-1',
-                'max-h-60 overflow-auto rounded-[var(--radius-lg)]',
-                'border border-[var(--card-border)]',
-                'bg-[var(--background)] shadow-lg',
-                'py-1',
+                'surface-menu absolute z-[var(--z-dropdown)] mt-1 min-w-full',
+                'max-h-72 overflow-auto py-2',
               ].join(' ')}
             >
               {enabledOptions.map((option, index) => (
@@ -193,11 +181,10 @@ const Select = forwardRef<HTMLDivElement, SelectProps>(
                   role="option"
                   aria-selected={option.value === value}
                   className={[
-                    'px-3 py-2 text-sm cursor-pointer transition-colors',
-                    index === activeIndex && 'bg-[var(--btn-primary-bg)]/10',
-                    option.value === value && 'text-[var(--btn-primary-bg)] font-medium',
-                    option.value !== value && 'text-[var(--foreground)]',
-                    'hover:bg-[var(--btn-primary-bg)]/10',
+                    'flex min-h-11 items-center px-4 py-2 type-ui-body cursor-pointer',
+                    // The chosen option has the accent; a hairline is under the one you are at.
+                    option.value === value ? 'text-[var(--primary)]' : 'text-[var(--foreground)]',
+                    index === activeIndex && 'underline decoration-1 underline-offset-[0.35em]',
                   ]
                     .filter(Boolean)
                     .join(' ')}
@@ -215,12 +202,12 @@ const Select = forwardRef<HTMLDivElement, SelectProps>(
         </div>
 
         {error && (
-          <p id={`${selectId}-error`} role="alert" className="mt-1 text-xs text-[var(--color-error)]">
+          <p id={`${selectId}-error`} role="alert" className="mt-1.5 type-ui-meta text-[var(--color-error)]">
             {error}
           </p>
         )}
         {!error && helperText && (
-          <p id={`${selectId}-helper`} className="mt-1 text-xs opacity-60">
+          <p id={`${selectId}-helper`} className="mt-1.5 type-ui-meta text-[var(--muted-foreground)]">
             {helperText}
           </p>
         )}

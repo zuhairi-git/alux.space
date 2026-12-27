@@ -5,11 +5,14 @@ import Text, { TEXT_VARIANTS, type TextVariant } from '@/components/ui/Text';
 import Prose from '@/components/ui/Prose';
 import type { Locale } from '@/i18n';
 import type { ResolvedAppearance, WorldId } from '@/worlds/types';
+import WorldScope from '../shared/WorldScope';
+import { marked } from '@/utils/marked';
 import type { StressCopy } from './copy';
 import {
   charsPerLine,
-  floorFor,
+  TEXT_FLOOR,
   intendedFamily,
+  isArabicScript,
   loadFontsFor,
   missingGlyphs,
   renderedFamily,
@@ -18,7 +21,7 @@ import {
   type FamilyInfo,
 } from './measure';
 import { COVERAGE, EDITORIAL, FAMILY_SAMPLES, INTERFACE, PROSE, type RoleSample } from './samples';
-import { LangScope, SectionTitle, Verdict, WORLD_NAMES, WorldScope, useFontsVersion } from './shared';
+import { LangScope, SectionTitle, Verdict, WORLD_NAMES, useFontsVersion } from './shared';
 import Stress from './Stress';
 
 interface Props {
@@ -27,48 +30,48 @@ interface Props {
   locale: Locale;
   stress: StressCopy;
   siteWorld: WorldId;
+  /** Another world, or another light, than the page around it. */
+  elsewhere: boolean;
 }
 
 /** One world, in depth: its faces, both scales, prose, stress tests, numerals. */
-export default function Detail({ world, appearance, locale, stress, siteWorld }: Props) {
+export default function Detail({ world, appearance, locale, stress, siteWorld, elsewhere }: Props) {
   const scope = { world, appearance, locale };
   return (
-    <WorldScope world={world} appearance={appearance} className="space-y-20 rounded-3xl p-5 md:p-8">
+    <WorldScope world={world} appearance={appearance} className="guide-room space-y-24" data-elsewhere={elsewhere || undefined}>
       <section>
-        <SectionTitle kicker="Families" title={`${WORLD_NAMES[world]}: the faces in use`}>
-          Read from the computed styles of this world, in the language chosen above. Components ask for a role (heading,
-          text, kicker, mono), never a typeface by name.
+        <SectionTitle title={`The faces of ${WORLD_NAMES[world]}`}>
+          Read from the browser, in the language chosen above. A component asks for a role (heading, text, kicker or
+          mono), never for a typeface by name.
         </SectionTitle>
-        <div className="grid gap-4 md:grid-cols-2">
-          <FamilyCard {...scope} role="Heading" variant="h2" use="Titles and headings" />
+        <div className="grid gap-x-8 gap-y-10 md:grid-cols-2">
+          <FamilyCard {...scope} role="Heading" variant="h3" use="Titles and headings" />
           <FamilyCard {...scope} role="Text" variant="body" use="Body, interface and reading" />
-          <FamilyCard {...scope} role="Kicker" variant="kicker" use="The label above a title" />
+          <FamilyCard {...scope} role="Kicker" variant="kicker" use="A few words beside a title" />
           <FamilyCard {...scope} role="Mono" variant="ui-data" use="Code, ids and data" mono />
         </div>
       </section>
 
       <section>
-        <SectionTitle kicker="Scale A" title="Editorial">
-          Home, blog, case-study narrative and the portfolio hub. The larger sizes are fluid between a 375px and a
-          1440px window; resize to see the figures move. A warning means the face cannot give the weight the role asks
-          for, or the text is under the floor.
+        <SectionTitle title="Pages and articles">
+          The larger sizes grow with the window, from 390 to 1440 pixels. A warning means that the face does not have the
+          weight the role asks for, or that the text is smaller than 14 pixels.
         </SectionTitle>
         <RoleRows rows={EDITORIAL} {...scope} />
       </section>
 
       <section>
-        <SectionTitle kicker="Scale B" title="Interface">
-          Product surfaces: the workflow portal, workbenches and studio chrome. Fixed sizes, because an application
-          does not reflow its type with the window.
+        <SectionTitle title="Tools and forms">
+          Fixed sizes, because a tool does not change its type with the window.
         </SectionTitle>
         <RoleRows rows={INTERFACE} {...scope} />
       </section>
 
       <section>
-        <SectionTitle kicker="Reading" title="Prose and measure">
-          Long-form text goes inside Prose, which sets the reading size, caps the line length and spaces the blocks. The
-          count below is measured from the rendered lines (last line of each paragraph left out). Target for Latin
-          scripts: 60 to 72 characters.
+        <SectionTitle title="Long text">
+          Articles go inside Prose, which sets the reading size, ends the lines and spaces the blocks. The count under the
+          text is measured from the lines on the screen, without the last line of each paragraph. The target for the Latin
+          languages is 60 to 72 characters.
         </SectionTitle>
         <ProseSample {...scope} siteWorld={siteWorld} />
       </section>
@@ -76,18 +79,18 @@ export default function Detail({ world, appearance, locale, stress, siteWorld }:
       <Stress {...scope} copy={stress} siteWorld={siteWorld} />
 
       <section>
-        <SectionTitle kicker="Numerals" title="Numbers that line up">
-          Anything that updates, sits in a column or is compared uses fixed-width digits. Add nums-tabular, or use a
-          role that includes it (type-metric, type-ui-data, type-ui-metric).
+        <SectionTitle title="Numbers that line up">
+          Numbers that change, stand in a column or are compared use digits of one width. Add nums-tabular, or use a role
+          that includes it: type-metric, type-ui-data or type-ui-metric.
         </SectionTitle>
-        <div dir="ltr" lang="en" className="grid gap-4 md:grid-cols-2">
+        <div dir="ltr" lang="en" className="grid gap-x-8 gap-y-10 md:grid-cols-2">
           {[
-            ['Proportional (default)', ''],
-            ['Tabular (nums-tabular)', 'nums-tabular'],
+            ['Without', ''],
+            ['With nums-tabular', 'nums-tabular'],
           ].map(([label, cls]) => (
-            <div key={label} className="surface-panel rounded-2xl p-5">
-              <div className="type-ui-meta mb-3 text-[var(--muted-foreground)]">{label}</div>
-              <div className={`type-ui-heading ${cls} space-y-1 text-end`}>
+            <div key={label}>
+              <h3 className="type-h4 mb-3">{label}</h3>
+              <div className={`type-h3 ${cls} text-end`}>
                 <div>1,111.11</div>
                 <div>9,870.40</div>
                 <div>24,001.07</div>
@@ -98,21 +101,20 @@ export default function Detail({ world, appearance, locale, stress, siteWorld }:
       </section>
 
       <section>
-        <SectionTitle kicker="Composition" title="Adjusting a role">
-          A role is a starting point. A single-property utility placed beside it still wins, so weight, colour or family
-          can be changed without leaving the scale. Size, line height and tracking stay with the role.
+        <SectionTitle title="Changing one thing">
+          A class for one property, placed beside a role, wins over it. So the weight, colour or family can change without
+          leaving the scale. Size, line height and tracking stay with the role.
         </SectionTitle>
-        <div dir="ltr" lang="en" className="surface-panel space-y-4 rounded-2xl p-5" data-testid="type-overrides">
+        <div dir="ltr" lang="en" className="ruled-list" data-testid="type-overrides">
           {[
             ['type-micro', 'type-micro', 'Illustrative figure', undefined],
             ['type-micro font-bold', 'type-micro font-bold', 'Illustrative figure', 'weight'],
             ['type-micro font-mono', 'type-micro font-mono', 'REQ-20418', 'family'],
             ['type-body-sm leading-none', 'type-body-sm leading-none', 'Tight single line', 'leading'],
-            ['type-micro uppercase tracking-wider', 'type-micro uppercase tracking-wider', 'Status', 'tracking'],
-            ['type-body md:type-lead', 'type-body md:type-lead', 'Grows at the medium tier', 'variant'],
+            ['type-body md:type-lead', 'type-body md:type-lead', 'Larger from 768 pixels up', 'variant'],
           ].map(([label, cls, sample, probe]) => (
-            <div key={label} className="flex flex-wrap items-baseline gap-x-6 gap-y-2">
-              <span className="type-ui-data w-64 text-[var(--muted-foreground)]">{label}</span>
+            <div key={label} className="flex flex-wrap items-baseline gap-x-6 gap-y-1 py-3">
+              <span className="type-ui-data w-64">{label}</span>
               <span className={cls} data-probe={probe}>
                 {sample}
               </span>
@@ -145,8 +147,8 @@ function FamilyCard({
     rendered: string | null;
     missing: string[];
   } | null>(null);
-  const sample = mono ? FAMILY_SAMPLES.mono : locale === 'ar' ? FAMILY_SAMPLES.arabic : FAMILY_SAMPLES.latin;
-  const letters = mono ? 'Il1O0' : locale === 'ar' ? 'أبجد' : 'RagQy';
+  const sample = mono ? FAMILY_SAMPLES.mono : isArabicScript(locale) ? FAMILY_SAMPLES.arabic : FAMILY_SAMPLES.latin;
+  const letters = mono ? 'Il1O0' : isArabicScript(locale) ? 'أبجد' : 'RagQy';
   const needed = mono ? '{}[]<>=|_~^' : COVERAGE[locale];
 
   useEffect(() => {
@@ -167,18 +169,18 @@ function FamilyCard({
   const fallback = info && info.intended && info.rendered !== info.intended.name;
 
   return (
-    <div ref={ref} className="surface-panel space-y-3 rounded-2xl p-5">
+    <div ref={ref} className="space-y-4">
       <div dir="ltr" lang="en">
-        <div className="type-ui-heading">{role}</div>
-        <div className="type-ui-meta text-[var(--muted-foreground)]">{use}</div>
+        <h3 className="type-h4">{role}</h3>
+        <p className="type-ui-body text-quiet">{use}</p>
       </div>
       <LangScope world={world} appearance={appearance} locale={mono ? 'en' : locale}>
-        <div className={`${TEXT_VARIANTS[variant].cls} ${variant === 'kicker' ? 'editorial-kicker' : ''}`} data-family-probe>
+        <div className={`${TEXT_VARIANTS[variant].cls} wrap-anywhere`} data-family-probe>
           {sample}
         </div>
       </LangScope>
-      <dl dir="ltr" lang="en" className="type-ui-meta grid grid-cols-[7rem_minmax(0,1fr)] gap-x-3 gap-y-1">
-        <dt className="text-[var(--muted-foreground)]">Face</dt>
+      <dl dir="ltr" lang="en" className="type-ui-body grid grid-cols-[6rem_minmax(0,1fr)] gap-x-3 gap-y-1">
+        <dt className="text-quiet">Face</dt>
         <dd>
           {!info ? (
             '…'
@@ -190,9 +192,9 @@ function FamilyCard({
             info.intended?.name ?? info.rendered ?? 'system font'
           )}
         </dd>
-        <dt className="text-[var(--muted-foreground)]">Weights</dt>
+        <dt className="text-quiet">Weights</dt>
         <dd>{info?.intended ? weightsLabel(info.intended.weights) : '…'}</dd>
-        <dt className="text-[var(--muted-foreground)]">Coverage</dt>
+        <dt className="text-quiet">Coverage</dt>
         <dd>
           {!info ? (
             '…'
@@ -204,8 +206,8 @@ function FamilyCard({
             <Verdict pass>every letter this language needs</Verdict>
           )}
         </dd>
-        <dt className="text-[var(--muted-foreground)]">Stack</dt>
-        <dd className="break-words text-[var(--muted-foreground)]">{info?.stack ?? '…'}</dd>
+        <dt className="text-quiet">Stack</dt>
+        <dd className="wrap-anywhere">{info?.stack ?? '…'}</dd>
       </dl>
     </div>
   );
@@ -215,7 +217,7 @@ function FamilyCard({
 
 function RoleRows({ rows, world, appearance, locale }: ScopeProps & { rows: RoleSample[] }) {
   return (
-    <LangScope world={world} appearance={appearance} locale={locale}>
+    <LangScope world={world} appearance={appearance} locale={locale} className="ruled-list">
       {rows.map((row) => (
         <RoleRow key={row.variant} row={row} world={world} appearance={appearance} locale={locale} />
       ))}
@@ -250,8 +252,7 @@ function useRoleReport(ref: React.RefObject<HTMLElement | null>, deps: unknown[]
       const notes: string[] = [];
       const weight = weightNote(cs, family);
       if (weight) notes.push(weight);
-      const floor = floorFor(el);
-      if (size < floor - 0.05) notes.push(`${Math.round(size * 10) / 10}px is under the ${floor}px floor`);
+      if (size < TEXT_FLOOR - 0.05) notes.push(`${Math.round(size * 10) / 10}px is smaller than ${TEXT_FLOOR}px`);
       setReport({ figures: parts.join(' · '), face: family?.name ?? 'system font', notes });
     };
     read();
@@ -267,22 +268,22 @@ function RoleRow({ row, world, appearance, locale }: ScopeProps & { row: RoleSam
   const ref = useRef<HTMLDivElement>(null);
   const report = useRoleReport(ref, [world, appearance, locale, row.variant]);
   return (
-    <div className="grid grid-cols-1 gap-x-8 gap-y-2 border-t border-[var(--border-subtle)] py-5 md:grid-cols-[15rem_minmax(0,1fr)]">
-      <div dir="ltr" lang="en" className="space-y-1">
-        <div className="type-ui-data text-[var(--foreground)]">{TEXT_VARIANTS[row.variant].cls}</div>
-        <div className="type-ui-meta nums-tabular text-[var(--muted-foreground)]">
+    <div className="pt-3 pb-8">
+      <div dir="ltr" lang="en" className="type-ui-body mb-3 flex flex-wrap items-baseline gap-x-6 gap-y-1">
+        <span className="type-ui-data">{TEXT_VARIANTS[row.variant].cls}</span>
+        <span>{row.use}</span>
+        <span className="nums-tabular text-quiet lg:ms-auto">
           {report.figures} · {report.face}
-        </div>
+        </span>
         {report.notes.map((note) => (
-          <div key={note} className="type-ui-meta">
+          <div key={note} className="w-full">
             <Verdict pass={false}>{note}</Verdict>
           </div>
         ))}
-        <div className="type-ui-meta text-[var(--muted-foreground)]">{row.use}</div>
       </div>
       <div ref={ref} className="min-w-0">
-        <Text variant={row.variant} as="div">
-          {row.sample[locale]}
+        <Text variant={row.variant} as="div" className="wrap-anywhere">
+          {marked(row.sample[locale])}
         </Text>
       </div>
     </div>
@@ -307,11 +308,11 @@ function ProseSample({ world, appearance, locale, siteWorld }: ScopeProps & { si
     return () => window.removeEventListener('resize', read);
   }, [world, appearance, locale, fonts]);
 
-  const latin = locale !== 'ar';
+  const latin = !isArabicScript(locale);
   const inRange = measure ? measure.average >= 60 && measure.average <= 72 : null;
 
   return (
-    <div className="surface-panel space-y-4 rounded-3xl p-6 md:p-10">
+    <div className="space-y-8">
       <div ref={ref}>
         <LangScope world={world} appearance={appearance} locale={locale}>
           <Prose>
@@ -337,7 +338,7 @@ function ProseSample({ world, appearance, locale, siteWorld }: ScopeProps & { si
           </Prose>
         </LangScope>
       </div>
-      <p dir="ltr" lang="en" className="type-ui-meta border-t border-[var(--border-subtle)] pt-3">
+      <p dir="ltr" lang="en" className="type-ui-body">
         {!measure ? (
           'Measuring…'
         ) : (
@@ -347,7 +348,7 @@ function ProseSample({ world, appearance, locale, siteWorld }: ScopeProps & { si
           </Verdict>
         )}
         {world !== siteWorld && (
-          <span className="text-[var(--muted-foreground)]">
+          <span className="text-quiet">
             {' '}
             Link and quote styling in prose follows the site&apos;s world ({WORLD_NAMES[siteWorld]}).
           </span>

@@ -1,7 +1,7 @@
 import type { CaseStudy } from '../../schema';
 
 const study: CaseStudy = {
-  title: 'Flappy Paper',
+  title: 'Flappy ==Paper==',
   subtitle: 'A paper-craft flyer: one tap, seven worlds, one codebase',
   appIcon: '/images/portfolio/flappy-paper/icon.png',
   roles: ['Game Design', 'Art Direction', 'Kotlin Multiplatform', 'Testing', 'Store Release'],
@@ -26,7 +26,7 @@ const study: CaseStudy = {
           type: 'prose',
           lead: true,
           paragraphs: [
-            'A paper plane, a tap to lift it, and a world that is folded, cut and layered like a craft table. The mechanic is as small as a game can be, so everything else has to carry the experience: the worlds, the hazards, the light and the weather.',
+            'A paper plane, a tap to lift it, and a world that is ==folded, cut and layered like a craft table.== The mechanic is as small as a game can be, so everything else has to carry the experience: the worlds, the hazards, the light and the weather.',
             'Seven worlds, eight characters, all scenery and hazards drawn as vector code. There are no image or audio files in the game. It runs from one Kotlin Multiplatform codebase on Android, desktop and in the browser.',
           ],
         },
@@ -165,7 +165,7 @@ const study: CaseStudy = {
         {
           type: 'list',
           items: [
-            'When the mechanic is one tap, fairness is the design: telegraphs, extra lives and honest hitboxes do more than difficulty ramps.',
+            '==When the mechanic is one tap, fairness is the design==: telegraphs, extra lives and honest hitboxes do more than difficulty ramps.',
             'Writing art rules down (scenery is cosmetic, edge is collision) let seven worlds grow without breaking the game.',
             'Four art styles can share one set of rules only if the rules never know how they are drawn.',
             'Testing visuals as rendered images catches what unit tests cannot.',

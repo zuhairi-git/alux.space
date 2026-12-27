@@ -1,24 +1,23 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import Text from '@/components/ui/Text';
-import Heading from '@/components/ui/Heading';
 import { useWorld } from '@/context/WorldContext';
 import { LOCALE_CONFIG, i18n, type Locale } from '@/i18n';
 import { WORLDS, getWorld, isWorldId } from '@/worlds/registry';
 import type { ResolvedAppearance, WorldId } from '@/worlds/types';
+import PageTitle from '../shared/PageTitle';
 import type { StressCopy } from './copy';
 import Detail from './Detail';
 import Compare, { LeakNotice } from './Compare';
-import { Segmented, WORLD_NAMES } from './shared';
+import { Options, WORLD_NAMES } from './shared';
 
 /**
  * Typography specimen.
  *
- * Every type role on the site, in every world and all seven languages, with
+ * Every type role on the site, in every world and all eight languages, with
  * the values the browser actually computed printed beside each sample. Two
  * views: one world in detail, and all worlds side by side with the checks
- * from TYPOGRAPHY_PLAN.md. The view, world, appearance and language are kept
+ * they have to pass. The view, world, appearance and language are kept
  * in the URL (?view=compare&world=hextech&appearance=dark&lang=de), so any
  * state can be linked to and captured by scripts/visual-snapshots.js.
  */
@@ -39,6 +38,12 @@ const SCRIPT_NOTES: Record<Locale, string> = {
   es: 'Latin, Ñ ¿ ¡',
   da: 'Latin, Æ Ø Å',
 };
+
+const FACTS = [
+  ['A size never travels alone', 'A role sets the family, size, line height, tracking and weight together.'],
+  ['Nothing under 14 pixels', 'Two exceptions: the other worlds keep labels of 12 pixels, and the app prototypes follow iOS and Android.'],
+  ['Arabic and Persian have their own values', 'No tracking, no capitals, and more room between the lines.'],
+];
 
 interface Picked {
   view: View;
@@ -99,37 +104,24 @@ export default function Specimen({ stress }: { stress: Record<Locale, StressCopy
   const sameAsSite = world === site.world;
 
   return (
-    <div className="space-y-12 pb-24">
-      <header className="space-y-4">
-        <Text variant="kicker" tone="primary">
-          Foundations
-        </Text>
-        <Heading level={1}>Typography</Heading>
-        <Text variant="lead" tone="muted" measure="lead">
-          Every type role on the site, in every world and all seven languages. The figures beside each sample are read
-          from the browser, so they are the values in effect at this window width.
-        </Text>
-        <ul className="grid gap-3 pt-2 md:grid-cols-2 xl:grid-cols-4">
-          {[
-            ['A size never travels alone', 'Each role sets family, size, line height, tracking and weight together.'],
-            ['12px is the floor', 'Nothing on the site is set smaller; 13px in Arabic. Device prototypes follow their platform scale.'],
-            ['Arabic has its own values', 'No tracking, no capitals, looser lines and slightly larger small sizes.'],
-            ['Design first, accessible always', 'A world keeps its faces; where they strain, the fix keeps the intent (TYPOGRAPHY_PLAN.md).'],
-          ].map(([title, body]) => (
-            <li key={title} className="surface-panel rounded-2xl p-5">
-              <Heading level={2} size="ui-heading">
-                {title}
-              </Heading>
-              <Text variant="body-sm" tone="muted" className="mt-1">
-                {body}
-              </Text>
-            </li>
-          ))}
-        </ul>
-      </header>
+    <div>
+      <PageTitle
+        id="type-specimen"
+        title="Type specimen"
+        summary="Every type role, in every world and all eight languages. The figures beside the samples are read from the browser at this window width."
+      />
 
-      <div className="sticky top-0 z-20 -mx-2 space-y-3 rounded-2xl bg-[var(--background)]/90 px-2 py-3 backdrop-blur">
-        <Segmented<View>
+      <ul className="mb-14 grid gap-x-8 gap-y-8 sm:grid-cols-3">
+        {FACTS.map(([title, body]) => (
+          <li key={title}>
+            <h2 className="type-h4">{title}</h2>
+            <p className="type-body mt-1">{body}</p>
+          </li>
+        ))}
+      </ul>
+
+      <div className="guide-options mb-14">
+        <Options<View>
           label="View"
           value={picked.view}
           onChange={(view) => update({ view })}
@@ -140,13 +132,13 @@ export default function Specimen({ stress }: { stress: Record<Locale, StressCopy
         />
         {picked.view === 'detail' && (
           <>
-            <Segmented<WorldId>
+            <Options<WorldId>
               label="World"
               value={world}
               onChange={(id) => update({ world: id })}
               options={WORLDS.map((w) => ({ id: w.id, label: WORLD_NAMES[w.id] }))}
             />
-            <Segmented<ResolvedAppearance>
+            <Options<ResolvedAppearance>
               label="Appearance"
               value={appearance}
               onChange={(id) => update({ appearance: id })}
@@ -158,22 +150,20 @@ export default function Specimen({ stress }: { stress: Record<Locale, StressCopy
             />
           </>
         )}
-        <Segmented<Locale>
+        <Options<Locale>
           label="Language"
           value={locale}
           onChange={(id) => update({ locale: id })}
           options={LOCALES.map((id) => ({ id, label: LOCALE_CONFIG[id].label, lang: LOCALE_CONFIG[id].htmlLang }))}
         />
-        <Text variant="ui-meta" tone="muted" as="p" aria-live="polite">
+        <p aria-live="polite" className="type-ui-body pt-1">
           {SCRIPT_NOTES[locale]}.{' '}
-          {picked.view === 'detail' && !sameAsSite
-            ? `Previewed in place: rules that style the whole page (focus rings, links in prose, text selection) show ${WORLD_NAMES[site.world]}, the site's world, not ${WORLD_NAMES[world]}.`
-            : picked.view === 'detail'
-              ? `Same world as the site: every rule applies as it does on a page.`
-              : `Each preview is scoped to its world. Measured with the site in ${WORLD_NAMES[site.world]}.`}
-          {locale === 'ar' &&
-            ' Arabic samples sit inside this English page, so the rule that removes tracking from Arabic does not reach them, and in a scoped world a few Arabic line heights take the world’s Latin values (Phase 0 findings F3 and F4); Arabic pages are not affected by either.'}
-        </Text>
+          {picked.view === 'compare'
+            ? `Every preview shows its own world. Measured with the site in ${WORLD_NAMES[site.world]}.`
+            : sameAsSite
+              ? 'The same world as the site, so every rule applies as it does on a page.'
+              : `Rules that style the whole page, such as links in prose and text selection, are still those of ${WORLD_NAMES[site.world]}, the site's world.`}
+        </p>
       </div>
 
       {picked.view === 'detail' && !sameAsSite && site.world !== 'original' && <LeakNotice siteWorld={site.world} />}
@@ -185,6 +175,7 @@ export default function Specimen({ stress }: { stress: Record<Locale, StressCopy
           locale={locale}
           stress={stress[locale]}
           siteWorld={site.world}
+          elsewhere={!sameAsSite || appearance !== site.resolvedAppearance}
         />
       ) : (
         <Compare locale={locale} stress={stress[locale]} siteWorld={site.world} />

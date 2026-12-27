@@ -48,7 +48,6 @@ const SKIP_FILES = new Set([
 const MOJIBAKE_ALLOWLIST = new Set([
   '.github/copilot-instructions.md',
   'scripts/validate-text-integrity.js',
-  'src/components/portfolio/AccessibilityClient.tsx',
 ]);
 
 const MOJIBAKE_PATTERNS = [

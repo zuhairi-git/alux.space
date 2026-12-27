@@ -8,7 +8,7 @@ const AudioLibraryClient: React.FC = () => {
   return (
     <div className="min-h-screen">
       <Navigation />
-      <main id="main-content">
+      <main id="main-content" className="read-room">
         <AudioLibrary />
       </main>
     </div>

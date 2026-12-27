@@ -25,11 +25,11 @@
  *
  * A world is chosen the way a returning visitor's is: the site's own
  * localStorage keys are written before the page loads, so the pre-paint
- * bootstrap (src/worlds/bootstrap.ts) applies it. Ambient motion is paused in
- * every world so atmospheres hold still.
+ * bootstrap (src/worlds/bootstrap.ts) applies it. Motion is switched off, so
+ * every page stands in its still layout and nothing in a scene moves.
  *
  * The full matrix is large: --worlds all --locales all is 9 world-appearance
- * pairs × 7 languages × 9 routes × 2 widths. Capture the slice a change touches.
+ * pairs × 8 languages × 11 routes × 2 widths. Capture the slice a change touches.
  *
  * The comparison runs inside the headless browser, so there is nothing to
  * install beyond puppeteer, which is already a dev dependency. .snapshots/ is
@@ -48,6 +48,8 @@ const ROUTES = [
   { name: 'blog', path: '/{locale}/blog/', locales: ['en'] },
   { name: 'post', path: '/{locale}/blog/sharpened-by-machine/', locales: ['en', 'ar'] },
   { name: 'audio', path: '/{locale}/audio/', locales: ['en'] },
+  { name: 'design', path: '/design/', locales: ['en'] },
+  { name: 'design-buttons', path: '/design/buttons/', locales: ['en'] },
   // The typography specimen keeps its state in the URL
   // (src/app/design/typography/Specimen.tsx): one world in detail, which
   // follows the world set below, and every world side by side.
@@ -71,8 +73,8 @@ const WORLDS = [
   'trisolaris-dark',
 ];
 
-// The keys the site reads before first paint (STORAGE_KEYS in src/worlds/registry.ts).
-const STORAGE = { world: 'alux.world', appearance: 'alux.appearance', ambient: 'alux.ambient' };
+// The keys the site reads before first paint (src/worlds/registry.ts, src/design-system/space/motion-script.ts).
+const STORAGE = { world: 'alux.world', appearance: 'alux.appearance', motion: 'alux.motion' };
 
 /** Parses a comma-separated option against the values it may take; `all` means every one. */
 function listOption(flag, allowed) {

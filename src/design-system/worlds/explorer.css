@@ -1,849 +1,305 @@
 /* ============================================================
-   WORLD EXPLORER and world switch
+   THE WALL OF DOORS (WorldExplorer.tsx)
    ============================================================
-   The Explorer itself wears the active world (it is a surface-
-   menu in the current world). Its stage and tiles are
-   `.world-scope` elements that wear the previewed world: they
-   carry data-world / data-appearance / theme-* themselves, so
-   every token and component rule resolves to that world.
+   One long wall in the world you are in. The doors stand on its
+   floor at their real sizes to each other, each with the light of
+   its own world around it and on the boards in front. On a narrow
+   screen the same doors are small and stand beside their names.
+
+   .world-scope is any other place that shows a world inside
+   another one (the design system): the element carries data-world,
+   data-appearance and theme-* itself, so everything in it has the
+   colours of that world.
    ============================================================ */
 
 .world-scope {
   position: relative;
-  color: var(--foreground);
-  background: var(--background);
-  font-family: var(--font-body);
-  overflow: hidden;
   isolation: isolate;
-}
-/* A world's preview art. World stylesheets target it as
-   `:is(:root[data-world=x] .world-motif:not(.world-scope *),
-   .world-scope[data-world=x] > .world-motif)`, so a motif inside a
-   scoped preview shows its own world, never the page's. */
-.world-motif {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-}
-
-/* ── Overlay and panel ───────────────────────────────────── */
-.world-explorer {
-  position: fixed;
-  inset: 0;
-  z-index: 90;
-  display: grid;
-  place-items: center;
-  padding: var(--space-4);
-  overscroll-behavior: contain;
-}
-.world-explorer__backdrop {
-  position: absolute;
-  inset: 0;
-  background: color-mix(in srgb, var(--background) 62%, transparent);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
-  animation: veil-in 220ms var(--ease-out) both;
-}
-.world-explorer__panel {
-  position: relative;
-  inline-size: min(100%, 68rem);
-  max-block-size: min(94dvh, 52rem);
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  padding: var(--space-6);
-  border-radius: var(--radius-3xl);
-  display: grid;
-  /* A shrinkable column: an auto one grows to its widest child and
-     makes the panel scroll sideways on narrow screens. */
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-5);
-  animation: explorer-in 420ms var(--world-ease) both;
-}
-@keyframes explorer-in {
-  from { opacity: 0; transform: translateY(12px) scale(0.985); }
-}
-.world-explorer__header {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: var(--space-4);
-}
-.world-explorer__title {
-  margin-block-start: var(--space-2);
-  font-family: var(--font-heading);
-  font-size: var(--type-h2-size);
-  line-height: var(--type-h2-line);
-  letter-spacing: var(--type-h2-track);
-  font-weight: var(--type-h2-weight);
-  overflow-wrap: anywhere;
-}
-.world-explorer__header > :first-child {
-  min-inline-size: 0;
-}
-.world-explorer__subtitle {
-  margin-block-start: var(--space-2);
-  max-inline-size: 46ch;
-  font-size: var(--type-ui-body-size);
-  line-height: var(--type-ui-body-line);
-  color: var(--muted-foreground);
-}
-
-.world-explorer__body {
-  display: grid;
-  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
-  gap: var(--space-6);
-  align-items: stretch;
-}
-.world-explorer__stage {
-  border-radius: var(--radius-xl);
   overflow: hidden;
-  box-shadow: 0 0 0 1px var(--border-subtle), 0 24px 60px -36px rgba(0, 0, 0, 0.55);
-  animation: stage-in 520ms var(--world-ease) both;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body);
 }
-@keyframes stage-in {
-  from { opacity: 0; transform: scale(0.98); filter: blur(4px); }
-}
-.world-explorer__details {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-  justify-content: center;
-}
-.world-explorer__name-scope {
-  background: transparent;
-  overflow: visible;
-}
-.world-explorer__name {
-  font-family: var(--font-heading);
-  font-size: var(--type-h1-size);
-  line-height: var(--type-h1-line);
-  letter-spacing: var(--type-h1-track);
-  font-weight: var(--type-h1-weight);
-  color: var(--primary);
-  animation: name-in 480ms var(--world-ease) both;
-}
-@keyframes name-in {
-  from { opacity: 0; transform: translateY(8px); }
-}
-.world-explorer__tagline {
-  font-family: var(--font-heading);
-  font-size: var(--type-h4-size);
-  line-height: var(--type-h4-line);
-  font-weight: var(--type-h4-weight);
-}
-.world-explorer__description {
-  font-size: var(--type-body-sm-size);
-  line-height: var(--type-body-sm-line);
-  color: var(--muted-foreground);
-}
-.world-explorer__supports {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-2);
-  font-size: var(--type-ui-meta-size);
-  color: var(--muted-foreground);
-}
-.world-explorer__supports-label {
-  margin-inline-end: var(--space-1);
-}
-.world-explorer__chip {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-1);
-  padding: 0.15rem 0.55rem;
-  border-radius: var(--radius-full);
-  border: 1px solid var(--border-subtle);
+
+/* ── The wall ────────────────────────────────────────────── */
+.world-wall {
+  position: fixed;
+  z-index: 90;
+  inset: 0;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  background: radial-gradient(90% 100% at 60% 0%, var(--sc-wall-lit), var(--sc-wall) 60%, var(--sc-wall-shade)) fixed;
   color: var(--foreground);
 }
-.world-explorer__enter {
-  margin-block-start: var(--space-2);
-  align-self: flex-start;
+:root:is([data-motion='full'], [data-motion='light']) .world-wall {
+  animation: site-wall-in 260ms ease-out;
 }
-
-/* ── Tiles ──────────────────────────────────────────────── */
-/* A plain, static row at the top of the Explorer: a palette
-   swatch (scoped to its world, so it shows that world's real
-   background, primary and accent), the name and a one-line
-   tagline. No entrance motion, no hover lift, no looping art. */
-.world-explorer__tiles {
+.world-wall__inner {
+  isolation: isolate;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  inline-size: var(--ds-page);
+  min-block-size: 100%;
+  margin-inline: auto;
+}
+.world-wall__head {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 2rem;
+  padding-block-start: clamp(0.85rem, 5svh, 3.75rem);
+}
+.world-wall__head p {
+  margin-block-start: 0.6rem;
+  max-inline-size: 30em;
+  color: var(--muted-foreground);
+}
+.world-wall__close {
+  flex: none;
+  min-inline-size: 2.75rem;
+  margin-inline-end: -0.75rem;
+}
+.world-wall__doors {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: var(--space-2);
-}
-.world-tile {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  min-block-size: 3.75rem;
-  padding: var(--space-2) var(--space-3) var(--space-2) var(--space-2);
-  text-align: start;
-  background: color-mix(in srgb, var(--foreground) 3%, transparent);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
-  color: var(--foreground);
-  cursor: pointer;
-  transition: border-color 150ms ease, background-color 150ms ease;
-}
-.world-tile:hover {
-  border-color: color-mix(in srgb, var(--primary) 45%, transparent);
-  background: color-mix(in srgb, var(--primary) 6%, transparent);
-}
-.world-tile[data-selected] {
-  border-color: var(--primary);
-  background: color-mix(in srgb, var(--primary) 10%, transparent);
-  box-shadow: inset 0 0 0 1px var(--primary);
-}
-.world-tile[data-preparing] {
-  border-style: dashed;
-}
-.world-tile:focus-visible {
-  outline: 2px solid var(--primary);
-  outline-offset: 2px;
-}
-/* The world's palette as two overlapping discs — primary and accent —
-   on no background of its own (the tile is the background). */
-.world-tile__swatch {
-  position: relative;
-  flex-shrink: 0;
-  inline-size: 2.5rem;
-  block-size: 2.5rem;
-  background: none;
-}
-.world-tile__swatch::before,
-.world-tile__swatch-ink {
-  content: '';
-  position: absolute;
-  border-radius: 50%;
-}
-.world-tile__swatch::before {
-  inset-block-end: 8%;
-  inset-inline-start: 4%;
-  inline-size: 62%;
-  block-size: 62%;
-  background: var(--primary);
-}
-.world-tile__swatch-ink {
-  inset-block-start: 8%;
-  inset-inline-end: 4%;
-  inline-size: 46%;
-  block-size: 46%;
-  background: var(--gradient-mid);
-}
-.world-tile__text {
-  display: flex;
-  flex-direction: column;
-  gap: 0.1rem;
-  min-inline-size: 0;
-}
-.world-tile__name {
-  font-size: var(--type-ui-body-size);
-  line-height: 1.2;
-  font-weight: 600;
-  color: var(--foreground);
-}
-.world-tile__tagline {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  overflow: hidden;
-  font-size: var(--type-ui-meta-size);
-  line-height: var(--type-ui-meta-line);
-  color: var(--muted-foreground);
-}
-.world-tile__film {
-  font-weight: 700;
-  color: var(--foreground);
-}
-/* The world you are in: a small check badge on the tile. */
-.world-tile[data-current] {
-  padding-inline-end: 1.85rem;
-}
-.world-tile__current {
-  position: absolute;
-  inset-block-start: 0.35rem;
-  inset-inline-end: 0.35rem;
-  display: grid;
-  place-items: center;
-  inline-size: 1.15rem;
-  block-size: 1.15rem;
-  border-radius: 50%;
-  background: var(--primary);
-  color: var(--text-on-primary);
+  gap: 0 clamp(1rem, 2vw, 2rem);
+  align-self: end;
+  container-type: inline-size;
+  padding-block-start: 2rem;
 }
 
-/* ── Footer: appearance ─────────────────────────────────── */
-.world-explorer__footer {
+/* ── A door ──────────────────────────────────────────────── */
+.world-door {
+  /* One unit of the wall the door is cut in. */
+  --unit: min(calc((20cqi - 2rem) / 580), calc((100svh - 30rem) / 720));
+  display: flex;
+  flex-direction: column;
+  inline-size: 100%;
+  block-size: 100%;
+  text-align: start;
+  cursor: pointer;
+  transition: opacity 420ms var(--ease-out);
+}
+.world-wall__doors li {
+  display: flex;
+}
+/* A door with the light of its world: around it, and on the floor before it.
+   --w and --h are its size in units of the wall it is cut in, --unit one unit.
+   The light lies on the wall behind every door beside it, so whatever holds
+   these is `isolation: isolate` itself. The fall of the light is a mask:
+   color-mix() with a var() is lost on a rule for two pseudo-elements at
+   once (Tailwind's fallback writes an empty selector). */
+.lit-door {
+  --beam: color-mix(in srgb, var(--sc-glow) 46%, var(--sc-sky-4));
+  position: relative;
+  display: block;
+  flex: none;
+  inline-size: calc(var(--w) * var(--unit));
+  block-size: calc(var(--h) * var(--unit));
+}
+.lit-door > .opening {
+  --depth: 6px;
+  position: absolute;
+  inset: 0;
+}
+.lit-door::before,
+.lit-door::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  opacity: var(--lit, 0.8);
+  transition: opacity 620ms var(--ease-out);
+  background: var(--beam);
+  mask-image: radial-gradient(
+    closest-side,
+    color-mix(in srgb, black 90%, transparent) 22%,
+    color-mix(in srgb, black 60%, transparent) 42%,
+    color-mix(in srgb, black 30%, transparent) 60%,
+    color-mix(in srgb, black 9%, transparent) 80%,
+    transparent
+  );
+}
+.lit-door::before {
+  inset: -46% -84% -30%;
+  clip-path: inset(0 0 calc(30% / 1.76));
+}
+/* On the floor it lies like a long, thin pool. */
+.lit-door::after {
+  inset: auto -48% -17%;
+  block-size: 34%;
+  clip-path: inset(50% 0 0);
+}
+/* At night a lamp says more than daylight, so there is less of it. */
+:root[data-appearance='dark'] .lit-door {
+  --lit: 0.42;
+}
+.lit-door .opening-view {
+  transition: transform 1400ms var(--ease-out);
+}
+.world-door .lit-door {
+  margin-block-start: auto;
+}
+.world-door:is(:hover, :focus-visible, [data-chosen]) .lit-door::before,
+.world-door:is(:hover, :focus-visible, [data-chosen]) .lit-door::after {
+  opacity: calc(var(--lit, 0.8) + 0.2);
+}
+:root:is([data-motion='full'], [data-motion='light']) .world-door:is(:hover, :focus-visible, [data-chosen]) .opening-view {
+  transform: scale(1.07);
+}
+.world-wall__doors[data-chosen] .world-door:not([data-chosen]) {
+  opacity: 0.45;
+}
+
+.world-door__words {
+  position: relative;
+  display: grid;
+  align-content: start;
+  flex: none;
+  min-block-size: 8.5rem;
+  margin-block-start: 0;
+  padding-block-start: 1.15rem;
+}
+/* The floor: one line under all the doors. The accent runs along it. */
+.world-door__words::before,
+.world-door__words::after {
+  content: '';
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0 calc(-1 * clamp(1rem, 2vw, 2rem));
+  block-size: 1px;
+  background: var(--border-strong);
+}
+li:last-child .world-door__words::before {
+  inset-inline-end: 0;
+}
+.world-door__words::after {
+  inset-inline-end: 0;
+  block-size: 2px;
+  background: var(--primary);
+  transform: scaleX(0);
+  transform-origin: var(--line-x) 50%;
+  transition: transform 520ms var(--ease-out);
+}
+.world-door:is(:hover, :focus-visible, [aria-current], [data-chosen]) .world-door__words::after {
+  transform: none;
+}
+.world-door:focus-visible {
+  outline-offset: 0.5rem;
+}
+.world-door__name {
+  font-family: var(--font-heading);
+  font-size: var(--type-h3-size);
+  font-weight: var(--type-h3-weight);
+  line-height: var(--type-h3-line);
+  letter-spacing: var(--type-h3-track);
+}
+.world-door__line {
+  margin-block-start: 0.3rem;
+  font-size: var(--type-ui-body-size);
+  line-height: 1.4;
+  text-wrap: balance;
+}
+.world-door__source,
+.world-door__here {
+  margin-block-start: 0.3rem;
+  font-size: var(--type-ui-meta-size);
+  line-height: 1.4;
+  color: var(--muted-foreground);
+}
+.world-door__here {
+  color: var(--primary);
+}
+.world-wall__foot {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3) var(--space-6);
-  padding-block-start: var(--space-4);
-  border-block-start: 1px solid var(--border-subtle);
+  gap: 0.25rem 2.5rem;
+  padding-block: 0.75rem max(1rem, env(safe-area-inset-bottom));
 }
-.world-explorer__appearance {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-1);
-  padding: 0.25rem;
-  border-radius: var(--radius-full);
-  border: 1px solid var(--border-subtle);
-  background: var(--surface-2);
-}
-.world-explorer__appearance-label {
-  padding-inline: var(--space-3) var(--space-2);
-  font-size: var(--type-ui-meta-size);
-  color: var(--muted-foreground);
-}
-.world-explorer__segment {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  min-block-size: 2.25rem;
-  padding-inline: var(--space-3);
-  border: 0;
-  border-radius: var(--radius-full);
-  background: transparent;
-  color: var(--muted-foreground);
-  font-size: var(--type-ui-label-size);
-  font-weight: 500;
-  cursor: pointer;
-  transition: background 200ms var(--ease-standard), color 200ms var(--ease-standard);
-}
-.world-explorer__segment:hover {
-  color: var(--foreground);
-}
-.world-explorer__segment[data-selected] {
-  background: var(--surface-1);
-  color: var(--foreground);
-  box-shadow: 0 0 0 1px var(--border-strong);
-}
-.world-explorer__note {
-  flex: 1 1 18rem;
-  font-size: var(--type-ui-meta-size);
-  line-height: var(--type-ui-meta-line);
-  color: var(--muted-foreground);
-  text-align: end;
-}
-
-/* Ambient motion switch (WCAG 2.2.2: pause looping decoration). */
-.world-explorer__ambient {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  min-block-size: 2.5rem;
-  padding-inline: var(--space-2);
-  border: 0;
-  background: transparent;
-  color: var(--foreground);
-  font-size: var(--type-ui-label-size);
-  font-weight: 500;
-  cursor: pointer;
-  border-radius: var(--radius-full);
-}
-.world-explorer__ambient-track {
-  position: relative;
-  inline-size: 2.25rem;
-  block-size: 1.25rem;
-  border-radius: var(--radius-full);
-  background: color-mix(in srgb, var(--foreground) 18%, transparent);
-  transition: background 200ms var(--ease-standard);
-}
-.world-explorer__ambient-thumb {
-  position: absolute;
-  inset-block-start: 0.125rem;
-  inset-inline-start: 0.125rem;
-  inline-size: 1rem;
-  block-size: 1rem;
-  border-radius: 50%;
-  background: var(--surface-1);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
-  transition: transform 200ms var(--ease-standard);
-}
-.world-explorer__ambient[aria-checked='true'] .world-explorer__ambient-track {
-  background: var(--primary);
-}
-.world-explorer__ambient[aria-checked='true'] .world-explorer__ambient-thumb {
-  transform: translateX(1rem);
-}
-[dir='rtl'] .world-explorer__ambient[aria-checked='true'] .world-explorer__ambient-thumb {
-  transform: translateX(-1rem);
-}
-
-/* ── Live preview page ──────────────────────────────────── */
-.world-preview {
-  block-size: 100%;
-  min-block-size: 17rem;
-}
-.wp-page {
-  position: relative;
-  display: grid;
-  gap: var(--space-4);
-  padding: var(--space-4);
-}
-.wp-nav {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  padding: 0.45rem 0.65rem;
-  border-radius: var(--radius-xl);
-}
-.wp-nav__mark {
-  inline-size: 1.1rem;
-  block-size: 1.1rem;
-  color: var(--primary);
-}
-.wp-nav__item {
-  inline-size: 2.4rem;
-  block-size: 0.4rem;
-  border-radius: var(--radius-full);
-  background: color-mix(in srgb, var(--foreground) 22%, transparent);
-}
-.wp-nav__item--active {
-  background: var(--primary);
-}
-.wp-nav__spacer {
-  flex: 1;
-}
-.wp-nav__dot {
-  inline-size: 0.9rem;
-  block-size: 0.9rem;
-  border-radius: 50%;
-  background: color-mix(in srgb, var(--foreground) 22%, transparent);
-}
-.wp-hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-  gap: var(--space-4);
-  align-items: center;
-}
-.wp-copy {
-  display: grid;
-  gap: var(--space-2);
-  justify-items: start;
-}
-.wp-kicker {
-  font-size: 0.6875rem;
-}
-.wp-headline {
-  font-family: var(--font-heading);
-  font-size: clamp(1.25rem, 0.9rem + 1.3vw, 1.85rem);
-  line-height: var(--type-display-line);
-  letter-spacing: var(--type-display-track);
-  font-weight: var(--type-display-weight);
-  color: var(--foreground);
-}
-.wp-meta {
-  font-size: 0.75rem;
-  color: var(--muted-foreground);
-}
-.wp-actions {
-  display: flex;
-  gap: var(--space-2);
-  margin-block-start: var(--space-1);
-}
-.wp-btn,
-.wp-btn-alt {
-  position: relative;
-  overflow: hidden;
-  display: inline-flex;
-  align-items: center;
-  min-block-size: 2rem;
-  padding-inline: 0.85rem;
-  border-radius: var(--btn-radius-md);
-  font-size: 0.75rem;
-  font-weight: 600;
-  white-space: nowrap;
-}
-.wp-btn {
-  background: var(--btn-primary-gradient);
-  color: var(--text-on-primary);
-}
-.wp-btn-alt {
-  border: 1px solid var(--card-border);
-  color: var(--primary);
-}
-.wp-card-wrap {
-  position: relative;
-}
-.wp-card {
-  position: relative;
-  display: grid;
-  gap: 0.45rem;
-  padding: 0.75rem;
-}
-.wp-card__media {
-  display: block;
-  aspect-ratio: 16 / 9;
-  border-radius: var(--radius-md);
-  background: var(--gradient-cosmic);
-}
-.wp-card__label {
-  font-family: var(--font-heading);
-  font-size: 0.8rem;
-  font-weight: var(--type-h3-weight);
-}
-.wp-line {
-  display: block;
-  block-size: 0.35rem;
-  border-radius: var(--radius-full);
-  background: color-mix(in srgb, var(--foreground) 16%, transparent);
-}
-.wp-line--short {
-  inline-size: 60%;
-}
-.wp-loader {
-  position: absolute;
-  inset-block-end: -1.25rem;
-  inset-inline-end: -0.75rem;
-}
-
-/* ── World switch (navigation) ──────────────────────────── */
-/* One capsule, two equal-height controls (appearance, world),
-   a hairline between them; icons and text optically centred. */
-.world-switch {
-  display: inline-flex;
-  align-items: center;
-  gap: 2px;
-  block-size: 2.5rem;
-  padding: 3px;
-  border-radius: var(--radius-full);
-  border: 1px solid var(--card-border);
-  background: var(--card-from-bg);
-}
-.world-switch__slot {
-  display: flex;
-  align-items: center;
-}
-.world-switch :is(.world-switch__toggle, .world-switch__world) {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  block-size: 2rem;
-  border: 0;
-  border-radius: var(--radius-full);
-  background: transparent;
-  color: var(--muted-foreground);
-  line-height: 1;
-  cursor: pointer;
-  transition: background 200ms var(--ease-standard), color 200ms var(--ease-standard);
-}
-.world-switch .world-switch__toggle {
-  inline-size: 2rem;
-}
-.world-switch .world-switch__toggle .icon-glyph,
-.world-switch .world-switch__toggle i {
-  display: inline-flex;
-  font-size: var(--icon-size-md);
-}
-.world-switch .world-switch__world {
-  gap: 0.5rem;
-  min-inline-size: 2rem;
-  padding-inline: 0.25rem;
-}
-.world-switch :is(.world-switch__toggle, .world-switch__world):hover {
-  background: color-mix(in srgb, var(--foreground) 7%, transparent);
-  color: var(--foreground);
-}
-.world-switch .world-switch__toggle[aria-disabled='true'] {
-  opacity: 0.45;
-  cursor: not-allowed;
-}
-.world-switch .world-switch__toggle[aria-disabled='true']:hover {
-  background: transparent;
-}
-.world-switch button:is(.world-switch__toggle, .world-switch__world):focus-visible {
-  outline: 2px solid var(--primary);
-  outline-offset: -2px;
-  box-shadow: none;
-}
-.world-switch__divider {
-  inline-size: 1px;
-  block-size: 1.25rem;
-  background: var(--border-subtle);
-  flex-shrink: 0;
-}
-.world-switch__text {
-  display: none;
-  gap: 2px;
-  text-align: start;
-}
-.world-switch__name {
-  font-family: var(--font-body);
-  font-size: var(--type-ui-label-size);
-  line-height: 1.1;
-  font-weight: 600;
-  color: var(--foreground);
-  white-space: nowrap;
-}
-.world-switch__caption {
-  display: none;
-  font-family: var(--font-mono);
-  font-size: var(--type-micro-size);
-  line-height: 1.1;
-  letter-spacing: 0.02em;
-  color: var(--muted-foreground);
-  white-space: nowrap;
-}
-/* The name sits beside the orb wherever the header has room for it: the
-   orb alone does not say what it does. Narrower screens use the labelled
-   World row in the menu instead. */
-@media (min-width: 1100px) {
-  .world-switch .world-switch__world {
-    padding-inline: 0.25rem 0.85rem;
-  }
-  .world-switch__text {
-    display: grid;
-  }
-}
-@media (min-width: 1280px) {
-  .world-switch__caption {
-    display: block;
-  }
-}
-@media (max-width: 767.98px) {
-  .world-switch {
-    block-size: 3.25rem;
-  }
-  .world-switch :is(.world-switch__toggle, .world-switch__world) {
-    block-size: 2.75rem;
-  }
-  .world-switch .world-switch__toggle,
-  .world-switch .world-switch__world {
-    min-inline-size: 2.75rem;
-  }
-}
-.world-orb {
-  position: relative;
-  display: inline-block;
-  inline-size: 1.5rem;
-  block-size: 1.5rem;
-  border-radius: 50%;
-  overflow: hidden;
-  flex-shrink: 0;
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--foreground) 25%, transparent);
-}
-.world-orb .world-motif {
-  z-index: 0;
-}
-.world-orb__core {
-  position: absolute;
-  inset: 28%;
-  border-radius: 50%;
-  background: var(--primary);
-  box-shadow: 0 0 8px var(--primary);
-}
-
-/* Film caption in the details. */
-.world-explorer__inspiration {
-  display: block;
-  font-family: var(--font-mono);
-  font-size: var(--type-ui-meta-size);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+.world-wall__foot p {
   color: var(--muted-foreground);
 }
 
-/* ── World row (mobile menu) ─────────────────────────────── */
-.world-menu-row {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  inline-size: 100%;
-  min-block-size: 3.75rem;
-  padding: var(--space-2) var(--space-3);
-  border-radius: var(--radius-lg);
-  color: var(--foreground);
-  text-align: start;
-  cursor: pointer;
-}
-.world-menu-row .world-orb {
-  inline-size: 2.25rem;
-  block-size: 2.25rem;
-}
-.world-menu-row__text {
-  display: grid;
-  flex: 1;
-  min-inline-size: 0;
-}
-.world-menu-row__label {
-  font-size: var(--type-ui-meta-size);
-  line-height: var(--type-ui-meta-line);
-  color: var(--muted-foreground);
-}
-.world-menu-row__name {
-  font-size: var(--type-ui-body-size);
-  line-height: 1.3;
-  font-weight: 600;
-}
-.world-menu-row__action {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-1);
-  font-size: var(--type-ui-label-size);
-  font-weight: 600;
-  color: var(--primary);
-}
-
-/* ── Compact Explorer: a one-tap list ────────────────────── */
-/* Switched on by WorldExplorer (COMPACT_QUERY), not by a media
-   query here, so markup and layout can never disagree. */
-.world-explorer__panel[data-compact] {
-  inline-size: min(100%, 36rem);
-  gap: var(--space-4);
-}
-.world-explorer__panel[data-compact] .world-explorer__title {
-  margin-block-start: 0;
-  font-size: var(--type-h3-size);
-  line-height: var(--type-h3-line);
-}
-.world-explorer__panel[data-compact] .world-explorer__subtitle {
-  margin-block-start: var(--space-1);
-}
-.world-explorer__panel[data-compact] .world-explorer__note {
-  text-align: start;
-}
-.world-list {
-  display: grid;
-  gap: var(--space-2);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.world-row {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  inline-size: 100%;
-  min-block-size: 4rem;
-  padding: var(--space-2) var(--space-3) var(--space-2) var(--space-2);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
-  background: color-mix(in srgb, var(--foreground) 3%, transparent);
-  color: var(--foreground);
-  text-align: start;
-  cursor: pointer;
-  transition: border-color 150ms ease, background-color 150ms ease;
-}
-[dir='rtl'] .world-row {
-  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-3);
-}
-@media (hover: hover) {
-  .world-row:hover {
-    border-color: color-mix(in srgb, var(--primary) 45%, transparent);
+/* ── Narrow screens: small doors beside their names ──────── */
+@media (max-width: 899.98px) {
+  .world-wall__inner {
+    grid-template-rows: auto auto 1fr;
   }
-}
-.world-row:active,
-.world-row[data-preparing] {
-  border-color: var(--primary);
-  background: color-mix(in srgb, var(--primary) 12%, transparent);
-}
-.world-row[aria-current] {
-  border-color: var(--primary);
-}
-.world-row:focus-visible {
-  outline: 2px solid var(--primary);
-  outline-offset: 2px;
-}
-.world-row .world-tile__text {
-  flex: 1;
-}
-/* A small window onto the world: its background, primary and accent. */
-.world-row__swatch {
-  flex-shrink: 0;
-  inline-size: 4.5rem;
-  block-size: 3rem;
-  border-radius: var(--radius-md);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--foreground) 18%, transparent);
-}
-.world-row__swatch::before {
-  content: '';
-  position: absolute;
-  inset-block-end: 18%;
-  inset-inline-start: 20%;
-  inline-size: 1.6rem;
-  block-size: 1.6rem;
-  border-radius: 50%;
-  background: var(--primary);
-}
-.world-row__swatch .world-tile__swatch-ink {
-  inset-block-start: 18%;
-  inset-inline-end: 22%;
-  inline-size: 1.15rem;
-  block-size: 1.15rem;
-}
-.world-row__current {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-1);
-  flex-shrink: 0;
-  max-inline-size: 40%;
-  font-size: var(--type-ui-meta-size);
-  font-weight: 600;
-  color: var(--primary);
-}
-
-/* ── Responsive ─────────────────────────────────────────── */
-/* Phones: the Explorer is a bottom sheet. */
-@media (max-width: 639.98px) {
-  .world-explorer {
-    place-items: end stretch;
-    padding: 0;
+  .world-wall__doors {
+    align-self: start;
+    grid-template-columns: 1fr;
+    padding-block-start: clamp(0.75rem, 2.4svh, 1.75rem);
   }
-  .world-explorer__panel,
-  .world-explorer__panel[data-compact] {
-    inline-size: 100%;
-    max-block-size: 92dvh;
-    border-end-start-radius: 0;
-    border-end-end-radius: 0;
-    padding: var(--space-5) var(--space-4) calc(var(--space-5) + env(safe-area-inset-bottom, 0px));
-    animation-name: explorer-sheet-in;
+  .world-door {
+    --unit: min(4.4rem / 560, 8.6svh / 740);
+    flex-direction: row;
+    align-items: end;
+    gap: 1.25rem;
+    padding-block: clamp(0.6rem, 1.5svh, 1rem);
+    border-block-end: 1px solid var(--border-subtle);
   }
-  @keyframes explorer-sheet-in {
-    from { transform: translateY(24px); opacity: 0; }
+  .world-door .lit-door {
+    margin-block: 0;
+    margin-inline-end: calc(560 * var(--unit) - var(--w) * var(--unit));
   }
-  /* Three equal segments across the sheet. The visible label is
-     decorative (the group carries the name) and would not fit. */
-  .world-explorer__appearance {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    inline-size: 100%;
+  .world-door .opening {
+    --depth: 3px;
   }
-  .world-explorer__appearance-label {
+  .world-door__words {
+    flex: 1;
+    min-block-size: 0;
+    padding-block: 0;
+    align-self: center;
+  }
+  .world-door__words::before,
+  .world-door__words::after,
+  .world-door__source {
     display: none;
   }
-  .world-explorer__segment {
-    justify-content: center;
-    min-block-size: 2.75rem;
-    padding-inline: var(--space-1);
+  .world-door__line {
+    margin-block-start: 0.1rem;
+  }
+  .world-door[aria-current] .world-door__name {
+    color: var(--primary);
+  }
+  .world-door:focus-visible {
+    outline-offset: 0;
+  }
+  .world-wall__foot {
+    align-content: end;
+  }
+}
+/* A phone on its side: the wall is lower than the doors, so it scrolls. */
+@media (min-width: 900px) and (max-height: 640px) {
+  .world-door {
+    --unit: min(calc((20cqi - 2rem) / 540), 11rem / 700);
   }
 }
 
-/* The preview is a still snapshot of the world: no entrance motion,
-   no looping art, and the loader shows its finished, still mark. */
-.world-explorer__stage,
-.world-preview,
-.world-preview::before,
-.world-preview::after,
-.world-preview *,
-.world-preview *::before,
-.world-preview *::after {
-  animation: none !important;
+/* ── A page with nothing to show (StatusPage.tsx) ────────── */
+/* The wall, a few words, and a door that is open. */
+.status-page {
+  isolation: isolate;
+  display: grid;
+  align-content: center;
+  gap: 3rem;
+  min-block-size: calc(100svh - var(--header-height));
+  padding: 2rem var(--page-gutter) 5rem;
+  /* The light of the door reaches past the edge; the page does not. */
+  overflow-x: clip;
 }
-.world-preview .alux-mark__sheen-layer {
-  display: none;
+.status-page > .lit-door {
+  --unit: min(34vw, 11rem) / 520;
+  order: -1;
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .world-explorer__panel,
-  .world-explorer__stage,
-  .world-explorer__name,
-  .world-tile,
-  .world-motif,
-  .world-motif::before {
-    animation: none !important;
+@media (min-width: 768px) {
+  .status-page {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    padding-inline-end: calc(var(--page-gutter) + 5vw);
+  }
+  .status-page > .lit-door {
+    --unit: min(26vw / 520, 64svh / 660);
+    order: 0;
   }
 }

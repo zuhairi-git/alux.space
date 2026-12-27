@@ -17,14 +17,15 @@ export function SourceTag({ source, className = '' }: { source: MetricSource; cl
   if (source === 'measured') return null;
 
   return (
-    <span
-      title={t(`metric.${source}Hint`)}
-      className={`inline-flex items-center type-micro px-1.5 rounded border border-current/30 opacity-80 ${className}`}
-    >
+    <span title={t(`metric.${source}Hint`)} className={`case-source ${className}`}>
       {t(`metric.${source}`)}
     </span>
   );
 }
+
+/** A bare figure ("−40%", "42% → 11%") always reads left to right. One with an
+    Arabic word in it ("187.7 مليار") follows the sentence order of the page. */
+const HAS_ARABIC = /\p{Script=Arabic}/u;
 
 interface MetricBlockProps {
   value: string;
@@ -33,21 +34,15 @@ interface MetricBlockProps {
   className?: string;
 }
 
-/**
- * MetricBlock — one figure in a case study: the number in the project accent,
- * what it counts, and where it comes from.
- */
+/** One figure in a case study: the number, what it counts, and where it comes from. */
 export default function MetricBlock({ value, label, source, className = '' }: MetricBlockProps) {
   return (
-    <div
-      data-source={source}
-      className={`surface-panel rounded-2xl p-5 flex flex-col gap-2 ${className}`}
-    >
-      <span className="type-metric nums-tabular text-[var(--project-accent)]" dir="ltr">
+    <div data-source={source} className={`case-figure ${className}`}>
+      <span className="case-figure-value" dir={HAS_ARABIC.test(value) ? undefined : 'ltr'}>
         {value}
       </span>
-      <span className="type-body-sm wrap-anywhere text-[var(--foreground)]">{label}</span>
-      <SourceTag source={source} className="self-start text-[var(--muted-foreground)]" />
+      <span className="case-figure-label">{label}</span>
+      <SourceTag source={source} />
     </div>
   );
 }

@@ -16,15 +16,15 @@ interface ProgressProps {
 }
 
 const linearHeight: Record<ProgressSize, string> = {
-  sm: 'h-1',
-  md: 'h-2',
-  lg: 'h-3',
+  sm: 'h-px',
+  md: 'h-0.5',
+  lg: 'h-1',
 };
 
 const circularSizes: Record<ProgressSize, { size: number; stroke: number }> = {
-  sm: { size: 32, stroke: 3 },
-  md: { size: 48, stroke: 4 },
-  lg: { size: 64, stroke: 5 },
+  sm: { size: 32, stroke: 2 },
+  md: { size: 48, stroke: 2 },
+  lg: { size: 64, stroke: 3 },
 };
 
 export default function Progress({
@@ -60,7 +60,7 @@ export default function Progress({
             cy={svgSize / 2}
             r={radius}
             fill="none"
-            stroke="var(--card-border)"
+            stroke="var(--border-strong)"
             strokeWidth={stroke}
           />
           {/* Progress circle */}
@@ -71,14 +71,13 @@ export default function Progress({
             fill="none"
             stroke="var(--primary)"
             strokeWidth={stroke}
-            strokeLinecap="round"
             strokeDasharray={circumference}
             strokeDashoffset={offset}
             className="transition-all duration-500 ease-out"
           />
         </svg>
         {showValue && (
-          <span className="absolute type-ui-meta font-semibold text-[var(--foreground)]">
+          <span className="absolute type-ui-meta text-[var(--foreground)]">
             {Math.round(percentage)}%
           </span>
         )}
@@ -91,9 +90,9 @@ export default function Progress({
     <div className={className}>
       {(label || showValue) && (
         <div className="flex items-center justify-between mb-1.5">
-          {label && <span className="text-sm font-medium text-[var(--foreground)] opacity-80">{label}</span>}
+          {label && <span className="type-ui-label text-[var(--foreground)]">{label}</span>}
           {showValue && (
-            <span className="text-xs font-medium text-[var(--foreground)] opacity-60">
+            <span className="type-ui-meta nums-tabular text-[var(--foreground)]">
               {Math.round(percentage)}%
             </span>
           )}
@@ -105,10 +104,10 @@ export default function Progress({
         aria-valuemin={0}
         aria-valuemax={max}
         aria-label={label || `${Math.round(percentage)}% complete`}
-        className={`w-full bg-[var(--card-border)] rounded-full overflow-hidden ${linearHeight[size]}`}
+        className={`w-full bg-[var(--border-strong)] ${linearHeight[size]}`}
       >
         <div
-          className="h-full bg-[var(--primary)] rounded-full transition-all duration-500 ease-out"
+          className="h-full bg-[var(--primary)] transition-all duration-500 ease-out"
           style={{ width: `${percentage}%` }}
         />
       </div>

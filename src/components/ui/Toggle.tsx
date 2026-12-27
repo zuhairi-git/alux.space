@@ -8,6 +8,8 @@ interface ToggleProps {
   checked: boolean;
   onChange: (checked: boolean) => void;
   label?: string;
+  /** Id of a text that says more than the label. */
+  'aria-describedby'?: string;
   disabled?: boolean;
   size?: ToggleSize;
   className?: string;
@@ -25,10 +27,11 @@ const thumbSize: Record<ToggleSize, string> = {
   md: 'w-4.5 h-4.5',
 };
 
-/* Checked → slide to right end (track-width − thumb-width − 2×padding) */
+/* Checked → slide to the end of the track (track-width − thumb-width − 2×padding).
+   transform is physical, so right-to-left needs its own direction. */
 const thumbTranslate: Record<ToggleSize, string> = {
-  sm: 'translate-x-4',        /* 36 − 14 − 2×3 = 16px */
-  md: 'translate-x-[22px]',   /* 44 − 18 − 2×2 ≈ 22px */
+  sm: 'translate-x-4 rtl:-translate-x-4',               /* 36 − 14 − 2×3 = 16px */
+  md: 'translate-x-[22px] rtl:-translate-x-[22px]',     /* 44 − 18 − 2×2 ≈ 22px */
 };
 
 /* Padding inside the track (space between edge and thumb) */
@@ -41,6 +44,7 @@ export default function Toggle({
   checked,
   onChange,
   label,
+  'aria-describedby': describedBy,
   disabled = false,
   size = 'md',
   className = '',
@@ -63,18 +67,17 @@ export default function Toggle({
         role="switch"
         aria-checked={checked}
         aria-label={label || 'Toggle'}
+        aria-describedby={describedBy}
         disabled={disabled}
         onClick={handleClick}
         onKeyDown={handleKeyDown}
         className={[
-          'ds-toggle relative inline-flex shrink-0 rounded-full',
+          'ds-toggle relative inline-flex shrink-0',
+          // The track is small; the area that takes a tap is 44px tall.
+          "after:absolute after:-inset-x-1 after:-inset-y-2.5 after:content-['']",
           'transition-colors duration-200 ease-out',
-          'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2',
           'cursor-pointer',
           trackSize[size],
-          checked
-            ? 'bg-primary'
-            : 'bg-foreground/25',
           disabled && 'opacity-50 cursor-not-allowed',
         ]
           .filter(Boolean)
@@ -83,7 +86,7 @@ export default function Toggle({
         <span
           aria-hidden="true"
           className={[
-            'absolute rounded-full bg-white shadow-sm',
+            'ds-toggle__bead absolute',
             'transition-transform duration-200 ease-out',
             thumbOffset[size],
             thumbSize[size],
@@ -93,7 +96,7 @@ export default function Toggle({
       </button>
       {label && (
         <span
-          className={`text-sm text-foreground ${disabled ? 'opacity-50' : 'opacity-80'}`}
+          className={`type-ui-label text-foreground ${disabled ? 'opacity-50' : ''}`}
           onClick={handleClick}
           role="presentation"
         >

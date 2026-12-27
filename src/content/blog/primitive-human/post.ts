@@ -18,11 +18,13 @@ const post: Post = {
   copy: {
     en: {
       title: 'Embracing the Era of AI: Humanity\'s Journey to Unparalleled Sophistication',
+      mark: 'Unparalleled Sophistication',
       description:
         'Explore the fascinating journey of human evolution and how our primitive instincts still influence modern behavior and decision-making.',
     },
     ar: {
       title: 'في عصر الذكاء الاصطناعي: رحلة البشرية نحو تطور غير مسبوق',
+      mark: 'تطور غير مسبوق',
       description: 'تأمل في رحلة تطور الإنسان وأثر غرائزه القديمة في سلوكه وقراراته اليوم.',
     },
   },

@@ -7,8 +7,8 @@ const project: Project = {
   state: 'published',
   cover: '/images/portfolio/healthcare/healthcare.jpg',
   icon: 'verified',
-  keywords: ['healthcare', 'prioritization', 'buddy', 'compliance', 'simulator', 'deck'],
-  translated: ['en', 'fi'],
+  keywords: ['healthcare', 'prioritization', 'compliance', 'simulator', 'deck'],
+  translated: ['en', 'fi', 'ar'],
   title: {
     en: 'Healthcare Product Prioritization',
     fi: 'Terveydenhuollon tuotepriorisointi',
@@ -35,6 +35,20 @@ const project: Project = {
     de: "Abwägung zwischen klinischen Vorgaben, technischen Schulden und wiederkehrenden Umsätzen in Gesundheits-SaaS, mit interaktivem Simulator und Präsentationsexport.",
     es: "Equilibrio entre cumplimiento clínico, deuda técnica e ingresos recurrentes en SaaS sanitario, con simulador interactivo y exportación de presentaciones ejecutivas.",
     da: "Afvejning mellem kliniske krav, teknisk gæld og tilbagevendende omsætning i sundheds-SaaS, med interaktiv simulator og eksport af præsentationer til ledelsen.",
+  },
+  seo: {
+    en: {
+      title: 'Healthcare Product Prioritization Case Study | Portfolio',
+      description: 'A case study on resolving conflicts between QA and Engineering leadership while maintaining delivery momentum in a regulated healthcare environment.',
+    },
+    fi: {
+      title: 'Terveydenhuollon tuotepriorisointi: tapaustutkimus | Portfolio',
+      description: 'Tapaustutkimus konfliktien ratkaisemisesta QA:n ja teknisen johdon välillä säilyttäen samalla toimitusvarmuuden säännellyssä terveydenhuoltoympäristössä.',
+    },
+    ar: {
+      title: 'دراسة حالة ترتيب أولويات منتج صحي',
+      description: 'دراسة حالة عن حل الخلاف بين ضمان الجودة وقيادة الهندسة مع الحفاظ على وتيرة التسليم في بيئة رعاية صحية خاضعة للتنظيم.',
+    },
   },
   metrics: [],
   highlights: ['Interactive Simulator', 'PDF/PPTX Deck'],

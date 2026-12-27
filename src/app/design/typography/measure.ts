@@ -8,6 +8,6 @@
  * they need a document.
  */
 
-export * from './measure-colour';
+export * from '@/utils/color-contrast';
 export * from './measure-faces';
 export * from './measure-text';

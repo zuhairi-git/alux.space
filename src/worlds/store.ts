@@ -125,8 +125,6 @@ export function applyWorldToDocument(state: WorldSnapshot = getWorldSnapshot()) 
   }
   if (root.dataset.world !== state.world) root.dataset.world = state.world;
   if (root.dataset.appearance !== state.resolved) root.dataset.appearance = state.resolved;
-  if (definition.atmosphere) root.dataset.atmosphere = 'on';
-  else delete root.dataset.atmosphere;
   root.style.colorScheme = state.resolved;
 
   const chrome = definition.chrome[state.resolved];
@@ -159,9 +157,9 @@ export function setWorldState(next: Partial<Pick<WorldSnapshot, 'world' | 'appea
 }
 
 /* ── Ambient motion ───────────────────────────────────────────────────── */
-/* Looping decorative motion (atmospheres, preview motifs) can be paused
-   from the World Explorer: WCAG 2.2.2 asks for an on-page way to stop
-   motion that runs longer than five seconds, beyond the OS preference. */
+/* WCAG 2.2.2 asks for a way on the page to stop motion that runs longer than
+   five seconds, beyond the setting of the device. This is the stored choice;
+   src/design-system/space/motion.ts turns it into <html data-motion>. */
 
 export type AmbientMode = 'on' | 'paused';
 const ambientListeners = new Set<() => void>();

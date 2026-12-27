@@ -42,36 +42,3 @@ export interface AudioLibraryConfig {
   coverImage: string;
   copyright: string;
 }
-
-export interface AudioCategory {
-  id: string;
-  name: string;
-  description: string;
-  icon: string;
-  color: string;
-  count: number;
-}
-
-export interface AudioSearchFilters {
-  category?: string;
-  tags?: string[];
-  language?: string;
-  featured?: boolean;
-  dateRange?: {
-    start: Date;
-    end: Date;
-  };
-}
-
-export interface AudioPlayerState {
-  currentAudio: AudioMetadata | null;
-  isPlaying: boolean;
-  currentTime: number;
-  duration: number;
-  volume: number;
-  playbackRate: number;
-  queue: AudioMetadata[];
-  currentIndex: number;
-  isShuffled: boolean;
-  isLooping: boolean;
-}

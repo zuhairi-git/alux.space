@@ -18,8 +18,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
-      # Puppeteer is a dev dependency no build step uses; skip its browser download.
+      # The smoke test uses the Chrome that the runner image already has.
       PUPPETEER_SKIP_DOWNLOAD: 'true'
+      CHROME_PATH: /usr/bin/google-chrome
       NEXT_TELEMETRY_DISABLED: '1'
     steps:
       - uses: actions/checkout@v4
@@ -41,6 +42,9 @@ jobs:
       - name: Content
         run: npm run lint:content
 
+      - name: Icons
+        run: npm run lint:icons
+
       - name: ESLint
         run: npm run lint
 
@@ -51,3 +55,10 @@ jobs:
       # injection and the SEO build checks directly (see scripts/run-build.js).
       - name: Build static export
         run: npm run build
+
+      - name: Size budgets
+        run: npm run check:budgets
+
+      # Opens every page of the export; axe runs on one page of each kind.
+      - name: Smoke test
+        run: npm run check:smoke

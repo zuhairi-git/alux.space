@@ -1,10 +1,21 @@
+import Navigation from '@/components/Navigation';
+import StatusPage from '@/components/StatusPage';
+
+export const metadata = { title: 'Page not found' };
+
+// One 404.html serves every language, so it is in English. The home page link
+// redirects to the visitor's own language.
 export default function NotFound() {
   return (
-    <div className="min-h-screen flex items-center justify-center">
-      <div className="text-center">
-        <h1 className="text-4xl font-bold mb-4">404</h1>
-        <p className="text-lg opacity-60">Page not found</p>
-      </div>
-    </div>
+    <StatusPage
+      title="Page not found"
+      body="The address may have changed, or the page may have been removed."
+      links={[
+        { href: '/en/portfolio/', label: 'See the portfolio' },
+        { href: '/', label: 'Go to the home page' },
+      ]}
+    >
+      <Navigation />
+    </StatusPage>
   );
 }

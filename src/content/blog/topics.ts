@@ -1,10 +1,24 @@
 /**
- * Display names for post tags. A tag without an entry is shown as written.
+ * Display names for the tags of posts and the categories of the audio library.
+ * One without an entry is shown as written.
  */
 import type { Localized } from '../schema';
 import { localize } from '../schema';
 
 export const topicLabels: Record<string, Localized> = {
+  // The categories of the audio library
+  'AI & Technology': {
+    en: 'AI & Technology', fi: 'Tekoäly ja teknologia', ar: 'الذكاء الاصطناعي والتقنية', fa: 'هوش مصنوعی و فناوری',
+    sv: 'AI och teknik', de: 'KI und Technologie', es: 'IA y tecnología', da: 'AI og teknologi',
+  },
+  'Podcast': {
+    en: 'Podcast', fi: 'Podcast', ar: 'بودكاست', fa: 'پادکست',
+    sv: 'Podd', de: 'Podcast', es: 'Pódcast', da: 'Podcast',
+  },
+  'Deep Dive': {
+    en: 'Deep Dive', fi: 'Syväsukellus', ar: 'نظرة معمّقة', fa: 'بررسی عمیق',
+    sv: 'Djupdykning', de: 'Vertiefung', es: 'A fondo', da: 'I dybden',
+  },
   'Artificial Intelligence': {
     en: 'Artificial Intelligence', fi: 'Tekoäly', ar: 'الذكاء الاصطناعي',
     sv: 'Artificiell intelligens', de: 'Künstliche Intelligenz', es: 'Inteligencia artificial', da: 'Kunstig intelligens',

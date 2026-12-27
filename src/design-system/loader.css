@@ -1,8 +1,9 @@
 /* ============================================================
    ALUX loader — the animated mark (AluxMark.tsx)
    ============================================================
-   One loading identity everywhere: BrandLoader (buttons, regions,
-   redirects, splash) and the centre of every world loader.
+   The mark while something works: BrandLoader (buttons, regions,
+   redirects, splash). A world on its way shows its door instead
+   (worlds/engine.css, WorldLoader.tsx).
 
    1. Assemble  the outer wings swing in from the sides, the two
                 blades rise into place, staggered (~0.8s, once).
@@ -10,14 +11,13 @@
    3. Sheen     …then a sweep of light crosses the finished mark.
    2 and 3 loop until loading ends.
 
-   Worlds tune it through custom properties (timing, sheen colour)
-   in their own stylesheets. Reduced motion: a still, complete mark.
+   Reduced motion: a still, complete mark.
    ============================================================ */
 
 :root {
-  /* Sheen colour and strength; worlds override in their token blocks. */
-  --alux-sheen: var(--color-white);
-  --alux-sheen-strength: 0.6;
+  /* The light that crosses the mark is the light of the world. */
+  --alux-sheen: var(--sc-glow, var(--mark));
+  --alux-sheen-strength: 0.9;
 }
 .alux-mark {
   display: block;
@@ -92,7 +92,7 @@
   color: var(--primary);
   vertical-align: middle;
 }
-.alux-loader--inline { --alux-loader-size: var(--button-icon-size, 1em); }
+.alux-loader--inline { --alux-loader-size: var(--button-icon-size, 1em); color: inherit; }
 .alux-loader--sm { --alux-loader-size: 1.5rem; }
 .alux-loader--md { --alux-loader-size: 2.5rem; }
 .alux-loader--lg { --alux-loader-size: 4rem; }
@@ -128,9 +128,8 @@
 }
 .alux-splash__note a {
   color: var(--primary);
-  font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  text-decoration: underline 1px;
+  text-underline-offset: 0.24em;
 }
 @keyframes alux-note-in {
   from { opacity: 0; transform: translateY(6px); }

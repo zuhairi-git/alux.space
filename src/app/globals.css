@@ -1,21 +1,20 @@
-@import "tailwindcss";
+@import "tailwindcss" source("..");
 @config "../../tailwind.config.js";
 @import "../design-system/tokens.css";
 @import "../design-system/typography.css";
 @import "../design-system/projects.css";
 @import "../design-system/controls.css";
+@import "../design-system/previews.css";
 @import "../design-system/loader.css";
-@import "../design-system/portrait-card.css";
-@import "../design-system/hero-statement.css";
+@import "../design-system/index-rows.css";
 @import "../design-system/worlds/index.css";
-
+@import "../design-system/header.css";
+@import "../design-system/footer.css";
 
 /* -------------------------------------------------------
-   All design tokens (colors, typography, spacing, motion,
-   z-index, shadows, radius) are defined in:
-     src/design-system/tokens.css
-   Do NOT add raw hex / rgba values here — update the
-   tokens file instead.
+   Colours are in src/design-system/worlds/scenes.css, every
+   other token in src/design-system/tokens.css. No raw values
+   here.
    ------------------------------------------------------- */
 
 /* -------------------------------------------------------
@@ -28,153 +27,19 @@
    branching in components.
    ------------------------------------------------------- */
 
-/* Alux Foundations 2.0 — 4-Tier Surface & Editorial Utilities */
+/* ── Surfaces ─────────────────────────────────────────────────
+   Panels as the app prototypes draw them. On the site they have no box
+   (src/design-system/controls.css); .surface-menu is there as well. */
 .surface-panel {
   background-color: var(--surface-1);
-  border: 1px solid var(--border-subtle, var(--card-border));
-  box-shadow: inset 0 1px 0 0 var(--specular-top, transparent), var(--surface-shadow-sm);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--surface-shadow-sm);
 }
 
 .surface-elevated {
   background-color: var(--surface-2);
-  border: 1px solid var(--border-subtle, var(--card-border));
-  box-shadow: inset 0 1px 0 0 var(--specular-top, transparent), var(--surface-shadow-md);
-}
-
-/* Menus that open over the page: the floating surface, opaque. Translucency
-   behind a list of links lets the page's own text show through the menu. */
-.surface-menu {
-  background-color: var(--surface-1);
-  border: 1px solid var(--border-strong, var(--card-border));
-  box-shadow: inset 0 1px 0 0 var(--specular-top, transparent), var(--surface-shadow-lg);
-}
-
-/* The break between the sections of an article (ChapterDivider). */
-.chapter-divider {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  margin-block: 4.5rem 2rem;
-  padding-block-start: 0.5rem;
-}
-.chapter-divider__wash {
-  position: absolute;
-  inset-inline: 0;
-  inset-block-start: 0;
-  block-size: 6rem;
-  border-start-start-radius: 2rem;
-  border-start-end-radius: 2rem;
-  pointer-events: none;
-  opacity: 0.8;
-  background-image: linear-gradient(to bottom, color-mix(in srgb, var(--primary) 18%, transparent) 0%, color-mix(in srgb, var(--primary-glow, var(--primary)) 16%, transparent) 38%, transparent 100%);
-}
-.chapter-divider > :not(.chapter-divider__wash) { position: relative; }
-.chapter-divider__rule {
-  display: flex;
-  align-items: center;
-  inline-size: 100%;
-  max-inline-size: 36rem;
-  margin-block-end: 2rem;
-}
-.chapter-divider__line {
-  flex: 1 1 0;
-  block-size: 1px;
-  background-image: linear-gradient(to right, transparent 0%, color-mix(in srgb, var(--primary) 42%, transparent) 52%, color-mix(in srgb, var(--primary-600, var(--primary)) 72%, transparent) 100%);
-}
-.chapter-divider__line--end { transform: scaleX(-1); }
-.chapter-divider__dots {
-  display: flex;
-  gap: 0.5rem;
-  padding-inline: 0.75rem;
-}
-.chapter-divider__dots > span {
-  inline-size: 6px;
-  block-size: 6px;
-  border-radius: 999px;
-  opacity: 0.7;
-  animation: chapter-divider-breathe 2s ease-in-out infinite alternate;
-}
-.chapter-divider__dots > span:nth-child(1) { background: var(--primary-300, var(--primary)); }
-.chapter-divider__dots > span:nth-child(2) { background: var(--primary); animation-delay: 0.3s; }
-.chapter-divider__dots > span:nth-child(3) { background: var(--primary-700, var(--primary)); animation-delay: 0.6s; }
-@keyframes chapter-divider-breathe {
-  from { transform: scale(1); opacity: 0.55; }
-  to { transform: scale(1.18); opacity: 0.85; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .chapter-divider__dots > span { animation: none; }
-}
-.chapter-divider__tile {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  inline-size: 5rem;
-  block-size: 5rem;
-  margin-block-end: 1rem;
-  border-radius: var(--icon-surface-radius-xl, 1.5rem);
-  color: var(--primary);
-  background-image: linear-gradient(180deg, color-mix(in srgb, var(--primary) 14%, var(--surface-1)) 0%, color-mix(in srgb, var(--surface-1) 94%, transparent) 100%);
-  border: 1px solid color-mix(in srgb, var(--primary) 22%, var(--card-border));
-  box-shadow: 0 20px 40px -28px color-mix(in srgb, var(--primary) 60%, transparent);
-}
-.chapter-divider__tile > span { opacity: 0.9; line-height: 1; }
-.chapter-divider__title {
-  margin: 0;
-  color: var(--foreground);
-  text-wrap: balance;
-  scroll-margin-block-start: 6rem;
-}
-.chapter-divider__title:focus { outline: none; }
-.chapter-divider__accent {
-  display: block;
-  inline-size: 56%;
-  max-inline-size: 20rem;
-  block-size: 2px;
-  margin-block: 0.5rem 1.25rem;
-  border-radius: 999px;
-  background-image: linear-gradient(90deg, color-mix(in srgb, var(--primary-400, var(--primary)) 48%, transparent) 0%, var(--primary) 48%, color-mix(in srgb, var(--primary-700, var(--primary)) 58%, transparent) 100%);
-}
-.chapter-divider__top {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
-  min-block-size: 2.75rem;
-  padding-inline: 0.5rem;
-  color: var(--muted-foreground);
-  text-decoration: none;
-  transition: color 0.3s ease;
-}
-.chapter-divider__top:hover { color: var(--primary); }
-/* What follows a divider starts close to it, as text does after a heading. */
-.alux-prose > .chapter-divider + * { margin-block-start: 0.5rem; }
-
-/* The prefixed blur line goes first. The CSS build keeps only the last of the
-   pair, and Chrome and Firefox read only the unprefixed one; the other way
-   round, the bar loses its blur and the page shows through it. */
-.surface-floating {
-  background-color: var(--surface-floating);
-  -webkit-backdrop-filter: blur(20px) saturate(160%);
-  backdrop-filter: blur(20px) saturate(160%);
-  border: 1px solid var(--border-subtle, var(--card-border));
-  box-shadow: inset 0 1px 0 0 var(--specular-top, transparent), var(--surface-shadow-lg);
-}
-/* Without blur the bar is solid, so nothing behind it shows through. */
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .surface-floating { background-color: var(--surface-1); }
-}
-
-/* Same values as the type-kicker utility, plus the accent colour.
-   The tokens handle Arabic (no caps, no tracking, Arabic face). */
-.editorial-kicker {
-  font-family: var(--font-kicker);
-  font-size: var(--type-kicker-size);
-  line-height: var(--type-kicker-line);
-  font-weight: var(--type-kicker-weight);
-  letter-spacing: var(--type-kicker-track);
-  text-transform: var(--type-kicker-case);
-  color: var(--primary);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--surface-shadow-md);
 }
 
 .font-mono-tabular {
@@ -186,8 +51,14 @@
   transform: scaleX(-1);
 }
 
-body {
+/* The page is a wall. Light falls on the first screen of it. */
+html {
+  /* Full-width backgrounds are 100vw, which counts the scrollbar too. */
+  overflow-x: clip;
   background: var(--background);
+}
+body {
+  background: var(--wall-light) 0 0 / 100% min(100svh, 70rem) no-repeat, var(--background);
   color: var(--foreground);
   font-family: var(--font-body);
   font-size: var(--type-body-size);
@@ -195,6 +66,12 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
+}
+
+/* A page that paints its own ground (bg-background on its outermost element)
+   paints the same wall, so the light on it is left alone. */
+body .min-h-screen.bg-background {
+  background-color: transparent;
 }
 
 /* Base heading element styles — sit in @layer base so Tailwind utilities still win */
@@ -237,67 +114,31 @@ body {
   direction: ltr;
 }
 
-/* Remove all .rtl-flex-row-reverse, .font-arabic, and RTL/Arabic-specific classes */
-
-/* Card component styling */
+/* ── Cards ────────────────────────────────────────────────────
+   Card.tsx and SurfaceCard.tsx. This is the boxed card of the app
+   prototypes; on the site a card is its content under a hairline
+   (src/design-system/controls.css). */
 .theme-card {
   position: relative;
   border-radius: var(--card-radius);
-  padding: 2px;
-  transform-style: preserve-3d;
 }
 
-.theme-card-glow {
-  position: absolute;
-  inset: -1px;
-  border-radius: var(--card-radius);
-  filter: blur(1.25rem);
-  transition: all 0.4s ease;
-  opacity: 0.5;
-  background: linear-gradient(to right, var(--card-shadow-color), var(--card-shadow-color));
-}
-
-.theme-card-glow-primary {
-  --card-shadow-color: rgba(168, 85, 247, 0.2);
-}
-
-.theme-card-glow-secondary {
-  --card-shadow-color: var(--primary-glow);
-}
-
-.theme-card-glow-tertiary {
-  --card-shadow-color: rgba(124, 58, 237, 0.2);
-}
-
-.theme-card-glow-muted {
-  --card-shadow-color: rgba(156, 163, 175, 0.2);
-}
-
-.theme-card-content {
+.theme-card-content,
+.theme-card-flex {
   position: relative;
-  backdrop-filter: blur(0.25rem);
-  transition: all 0.4s ease;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
   overflow: hidden;
   background: linear-gradient(to bottom right, var(--card-from-bg), var(--card-to-bg));
   border: 1px solid var(--card-border);
   border-radius: var(--card-radius);
-  z-index: 1;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
+  backdrop-filter: blur(var(--blur-xs));
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
-.theme-card-flex {
-  position: relative;
-  border-radius: var(--card-radius);
-  backdrop-filter: blur(0.25rem);
-  transition: all 0.4s ease;
-  overflow: hidden;
-  background: linear-gradient(to bottom right, var(--card-from-bg), var(--card-to-bg));
-  border: 1px solid color-mix(in srgb, var(--card-border) 70%, transparent);
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
+.theme-card-content {
+  height: 100%;
 }
 
 .theme-card-content:hover,
@@ -305,320 +146,16 @@ body {
   border-color: var(--card-border-hover);
 }
 
-/* Light theme specific card styling */
-.theme-light .theme-card-content {
-  border-radius: var(--card-radius);
-  box-shadow: 0 2px 8px -2px rgba(0, 0, 0, 0.04), 0 1px 3px -1px rgba(0, 0, 0, 0.02);
-}
-
-.theme-light .theme-card-content:hover {
-  box-shadow: 0 8px 20px -4px rgba(0, 0, 0, 0.08), 0 4px 8px -4px rgba(0, 0, 0, 0.04);
-}
-
-/* Dark theme specific card styling */
-.theme-dark .theme-card-content {
-  border-radius: var(--card-radius);
-}
-
-.theme-light .theme-card-flex,
-.theme-dark .theme-card-flex {
-  border-radius: var(--card-radius);
-}
-
-.theme-light .theme-card,
-.theme-dark .theme-card {
-  border-radius: var(--card-radius);
-}
-
-.theme-light .theme-card-glow {
-  opacity: 0.3;
-}
-
-.theme-light .theme-card-glow:hover {
-  opacity: 0.5;
-}
-
-.theme-light .theme-card-glow-primary {
-  --card-shadow-color: rgba(168, 85, 247, 0.1);
-}
-
-.theme-light .theme-card-glow-secondary {
-  --card-shadow-color: rgba(59, 130, 246, 0.1);
-}
-
-.theme-light .theme-card-glow-tertiary {
-  --card-shadow-color: rgba(124, 58, 237, 0.1);
-}
-
-/* Ensure images stay contained within cards */
-.theme-card img {
-  transition: transform 0.3s;
-  transform-origin: center center;
-}
-
-.theme-card .overflow-hidden {
-  z-index: 10;
-}
-
-/* Blog cards equal height fix */
-.grid>.flex>.theme-card {
-  height: 100%;
-  width: 100%;
-}
-
-/* Theme support for blog post section */
-.bg-theme-light {
-  background-color: var(--color-gray-50);
-}
-
-/* Blog filter select styling */
+/* The list of a native select is drawn by the browser, so it needs plain colours. */
 .theme-dark select option,
 .theme-colorful select option {
-  background-color: var(--color-select-dark);
+  background-color: var(--background);
   color: var(--foreground);
 }
 
 .theme-light select option {
   background-color: var(--color-white);
-  color: var(--color-gray-800);
-}
-
-.bg-theme-dark {
-  background-color: var(--color-gray-950);
-}
-
-.theme-light .bg-theme-dark {
-  display: none;
-}
-
-.theme-dark .bg-theme-light,
-.theme-colorful .bg-theme-light {
-  display: none;
-}
-
-/* Ensure theme-colorful uses dark background like theme-dark */
-.theme-colorful .bg-theme-dark {
-  display: block;
-}
-
-/* Blog post content in light theme */
-.theme-light .prose {
-  color: var(--color-gray-700);
-}
-
-.theme-light .prose h2,
-.theme-light .prose h3,
-.theme-light .prose h4 {
-  color: var(--color-gray-800);
-}
-
-.theme-light .prose a {
-  color: var(--primary);
-}
-
-.theme-light .prose img {
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-}
-
-/* Colorful theme specific card styling */
-.theme-colorful .theme-card {
-  position: relative;
-  border-radius: var(--card-radius);
-  padding: 2px;
-  transform-style: preserve-3d;
-}
-
-.theme-colorful .theme-card-content {
-  position: relative;
-  border-radius: var(--card-radius);
-  backdrop-filter: blur(0.75rem);
-  transition: all 0.4s ease;
-  overflow: hidden;
-  background: linear-gradient(135deg, var(--card-from-bg), var(--card-to-bg));
-  border: 1px solid color-mix(in srgb, var(--card-border) 60%, transparent);
-  z-index: 1;
-}
-
-.theme-colorful .theme-card-flex {
-  position: relative;
-  border-radius: var(--card-radius);
-  backdrop-filter: blur(0.75rem);
-  transition: all 0.4s ease;
-  overflow: hidden;
-  background: linear-gradient(135deg, var(--card-from-bg), var(--card-to-bg));
-  border: 1px solid color-mix(in srgb, var(--card-border) 60%, transparent);
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-}
-
-.theme-colorful .theme-card-content:hover {
-  border-color: var(--card-border-hover);
-  box-shadow: 0 8px 20px -4px rgba(0, 0, 0, 0.15), 0 4px 8px -4px rgba(0, 0, 0, 0.08);
-}
-
-.theme-colorful .theme-card-glow {
-  display: none;
-  /* Hide the glow effect completely */
-}
-
-/* Remove the hover glow state for colorful theme */
-.theme-colorful .theme-card:hover .theme-card-glow {
-  display: none;
-}
-
-.theme-colorful .theme-card-glow-primary,
-.theme-colorful .theme-card-glow-secondary,
-.theme-colorful .theme-card-glow-tertiary,
-.theme-colorful .theme-card-glow-muted {
-  display: none;
-}
-
-/* Headings in colorful theme - no glow */
-.theme-colorful h1,
-.theme-colorful h2,
-.theme-colorful h3 {
-  text-shadow: none;
-}
-
-.theme-colorful .bg-gradient-to-r {
-  background-size: 200% 200%;
-  /* animation: gradientShift 5s ease infinite; */
-}
-
-/* @keyframes gradientShift {
-  0% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
-  }
-} */
-
-/* Color theme text visibility - no glow */
-.theme-colorful .text-transparent.bg-clip-text {
-  filter: none;
-}
-
-.theme-colorful .nav-item {
-  text-shadow: none;
-}
-
-/* Improve blog card visibility in colorful theme */
-.theme-colorful .theme-card {
-  transform: translateZ(0);
-  will-change: transform;
-}
-
-/* Ensure navigation name visibility */
-.theme-colorful .text-transparent {
-  -webkit-text-stroke: 0.2px rgba(255, 255, 255, 0.1);
-}
-
-/* Enhanced interactive effects - no glow */
-.glow-text {
-  text-shadow: none;
-}
-
-.magic-hover {
-  position: relative;
-}
-
-.magic-hover::after {
-  content: '';
-  position: absolute;
-  bottom: -2px;
-  left: 0;
-  width: 100%;
-  height: 2px;
-  background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.7), transparent);
-  transform: scaleX(0);
-  transform-origin: center;
-  transition: transform 0.3s ease;
-}
-
-.magic-hover:hover::after {
-  transform: scaleX(1);
-}
-
-/* Animated background gradients - REMOVED */
-
-/* Floating animation - REMOVED */
-
-/* Custom cursor styles */
-.cursor-gradient {
-  cursor: none;
-}
-
-/* Twinkling stars effect - REMOVED */
-
-/* 3D perspective card effects */
-.card-3d {
-  transform-style: preserve-3d;
-  transition: transform 0.3s ease;
-}
-
-.card-3d:hover {
-  transform: rotateX(5deg) rotateY(5deg);
-}
-
-/* Cosmic shimmer effect - REMOVED */
-
-/* Timeline Card specific styles */
-.perspective-1000 h3 {
-  text-shadow: none !important;
-}
-
-/* Timeline card animations - REMOVED */
-
-.perspective-1000 {
-  perspective: 1000px;
-}
-
-/* Custom Thin Scrollbar Styles for Podcast Player */
-.podcast-scrollbar {
-  scrollbar-width: thin;
-  /* For Firefox */
-}
-
-.podcast-scrollbar::-webkit-scrollbar {
-  width: 1px;
-  /* Ultra thin scrollbar */
-}
-
-.podcast-scrollbar::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-/* Theme-specific scrollbar styling */
-.scrollbar-light::-webkit-scrollbar-thumb {
-  background-color: var(--color-blue-500);
-  border-radius: 10px;
-}
-
-.scrollbar-light::-webkit-scrollbar-thumb:hover {
-  background-color: var(--color-blue-700);
-}
-
-.scrollbar-dark::-webkit-scrollbar-thumb {
-  background-color: var(--color-blue-600);
-  border-radius: 10px;
-}
-
-.scrollbar-dark::-webkit-scrollbar-thumb:hover {
-  background-color: var(--color-blue-400);
-}
-
-.scrollbar-colorful::-webkit-scrollbar-thumb {
-  background: var(--primary-dark);
-  border-radius: 10px;
-}
-
-.scrollbar-colorful::-webkit-scrollbar-thumb:hover {
-  background: var(--primary);
+  color: var(--foreground);
 }
 
 /* Hide scrollbars inside mobile prototype frames */
@@ -647,1041 +184,56 @@ body {
   scrollbar-width: none;
 }
 
-/* Global Thin Scrollbar Styling */
+/* A hairline scrollbar in the colours of the wall. */
 * {
-  /* Firefox */
   scrollbar-width: thin;
   scrollbar-color: var(--scrollbar-thumb) transparent;
 }
-
-/* WebKit browsers (Chrome, Safari, Edge) */
 ::-webkit-scrollbar {
   width: 1px;
   height: 1px;
 }
-
 ::-webkit-scrollbar-track {
   background: transparent;
 }
-
-/* Theme-specific scrollbar colors */
 ::-webkit-scrollbar-thumb {
   background: var(--scrollbar-thumb);
-  border-radius: 10px;
 }
-
 ::-webkit-scrollbar-thumb:hover {
   background: var(--scrollbar-thumb-hover);
 }
 
-/* Firefox specific customization - using color-scheme */
-@supports (scrollbar-color: var(--scrollbar-thumb) transparent) {
-  * {
-    scrollbar-color: var(--scrollbar-thumb) transparent;
-  }
-
-  /* Firefox theme-specific scrollbar colors */
-  .theme-light * {
-    scrollbar-color: var(--scrollbar-thumb) transparent;
-  }
-
-  .theme-light *:hover {
-    scrollbar-color: var(--scrollbar-thumb-hover) transparent;
-  }
-
-  .theme-dark * {
-    scrollbar-color: var(--scrollbar-thumb) transparent;
-  }
-
-  .theme-dark *:hover {
-    scrollbar-color: var(--scrollbar-thumb-hover) transparent;
-  }
-
-  /* Firefox-specific styling for colorful theme */
-  .theme-colorful * {
-    scrollbar-color: var(--scrollbar-thumb) transparent;
-  }
-
-  .theme-colorful *:hover {
-    scrollbar-color: var(--scrollbar-thumb-hover) transparent;
-  }
-}
-
-/* Edge and IE specific scrollbar styling (uses -ms- prefix) */
-@supports (-ms-overflow-style: none) {
-  * {
-    -ms-overflow-style: auto;
-  }
-
-  *::-ms-scrollbar {
-    width: 1px;
-    height: 1px;
-  }
-
-  *::-ms-scrollbar-thumb {
-    background: var(--scrollbar-thumb);
-  }
-
-  *::-ms-scrollbar-track {
-    background: transparent;
-  }
-}
-
-/* Additional Safari specific customization */
-@supports (-webkit-overflow-scrolling: touch) {
-  ::-webkit-scrollbar {
-    width: 1px !important;
-    height: 1px !important;
-  }
-
-  .safari-scrollbar-fix {
-    -webkit-overflow-scrolling: touch;
-  }
-}
-
-/* Coming Soon Page Styles */
-.coming-soon-page {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  position: relative;
-  overflow: hidden;
-  padding: 2rem;
-}
-
-.theme-light .coming-soon-page {
-  background: radial-gradient(circle at 50% 50%, rgba(219, 234, 254, 1), rgba(255, 255, 255, 0.9));
-}
-
-.theme-dark .coming-soon-page {
-  background: radial-gradient(circle at 50% 50%, rgba(30, 58, 138, 0.3), rgba(10, 10, 10, 0.95));
-}
-
-.theme-colorful .coming-soon-page {
-  background: radial-gradient(circle at 50% 50%, rgba(255, 140, 66, 0.15), rgba(6, 4, 12, 0.96));
-}
-
-.theme-switcher-container {
-  position: absolute;
-  top: 2rem;
-  right: 2rem;
-  z-index: 10;
-}
-
-.content-container {
-  max-width: 800px;
-  width: 100%;
-  text-align: center;
-  z-index: 5;
-  padding: 2rem;
-}
-
-.logo {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 3rem;
-  font-weight: 900;
-  margin-bottom: 2rem;
-  color: var(--primary);
-}
-
-.logo-text {
-  letter-spacing: 0.1em;
-}
-
-.logo-dot {
-  width: 0.75rem;
-  height: 0.75rem;
-  margin-left: 0.25rem;
-  border-radius: 50%;
-  background: linear-gradient(135deg,
-      var(--gradient-start),
-      var(--gradient-mid),
-      var(--gradient-end));
-  animation: pulse 2s infinite;
-}
-
-@keyframes pulse {
-  0% {
-    transform: scale(1);
-  }
-
-  50% {
-    transform: scale(1.3);
-  }
-
-  100% {
-    transform: scale(1);
-  }
-}
-
-.title {
-  font-size: 3.5rem;
-  font-weight: 800;
-  margin-bottom: 1.5rem;
-  background: linear-gradient(135deg,
-      var(--gradient-start),
-      var(--gradient-mid),
-      var(--gradient-end));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  line-height: 1.2;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.icon-rocket {
-  font-size: 4rem;
-  margin-bottom: 0.5rem;
-  background: linear-gradient(135deg,
-      var(--gradient-start),
-      var(--gradient-mid));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: rocket-float 3s ease-in-out infinite;
-}
-
-@keyframes rocket-float {
-
-  0%,
-  100% {
-    transform: translateY(0) rotate(0deg);
-  }
-
-  50% {
-    transform: translateY(-15px) rotate(3deg);
-  }
-}
-
-.subtitle {
-  font-size: 1.5rem;
-  max-width: 700px;
-  margin: 0 auto 3rem;
-  opacity: 0.9;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.75rem;
-  line-height: 1.6;
-  font-weight: 500;
-  letter-spacing: -0.01em;
-  text-align: center;
-}
-
-/* Enhanced subtitle variants */
-.subtitle-hero {
-  font-size: clamp(1.25rem, 4vw, 2rem);
-  max-width: 800px;
-  margin: 0 auto 4rem;
-  opacity: 0.95;
-  line-height: 1.5;
-  font-weight: 500;
-  letter-spacing: -0.02em;
-  text-align: center;
-  background: linear-gradient(135deg, var(--primary-500) 0%, var(--primary-300) 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
-}
-
-.icon-inline {
-  color: var(--primary);
-  font-size: 1.5rem;
-}
-
-.countdown-container {
-  display: flex;
-  justify-content: center;
-  gap: 2rem;
-  margin-bottom: 3rem;
-}
-
-.countdown-item {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  min-width: 80px;
-}
-
-.countdown-value {
-  font-size: 3rem;
-  font-weight: 700;
-  background: linear-gradient(135deg,
-      var(--gradient-start),
-      var(--gradient-mid));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  line-height: 1;
-  margin-bottom: 0.5rem;
-}
-
-.countdown-label {
-  font-size: 0.875rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  opacity: 0.8;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.25rem;
-}
-
-.countdown-icon {
-  font-size: 1rem;
-  color: var(--primary);
-}
-
-.countdown-label {
-  font-size: 0.875rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  opacity: 0.8;
-}
-
-.notify-container {
-  max-width: 500px;
-  margin: 0 auto;
-}
-
-.notify-form {
-  display: flex;
-  gap: 0.5rem;
-  width: 100%;
-}
-
-.notify-input-container {
-  flex: 1;
-  position: relative;
-  display: flex;
-  align-items: center;
-}
-
-.input-icon {
-  position: absolute;
-  left: 1rem;
-  color: var(--primary);
-  font-size: 1.25rem;
-}
-
-.notify-input {
-  flex: 1;
-  padding: 1rem 1.5rem 1rem 3rem;
-  border-radius: 9999px;
-  border: 1px solid var(--card-border);
-  background: transparent;
-  color: var(--foreground);
-  font-size: 1rem;
-  transition: all 0.3s ease;
-  width: 100%;
-}
-
-.theme-light .notify-input {
-  background: rgba(255, 255, 255, 0.7);
-}
-
-.theme-dark .notify-input {
-  background: rgba(0, 0, 0, 0.3);
-}
-
-.theme-colorful .notify-input {
-  background: rgba(20, 10, 50, 0.5);
-}
-
-.notify-input:focus {
-  outline: none;
-  border-color: var(--primary);
-  box-shadow: 0 0 0 2px var(--primary-glow);
-}
-
-.notify-button {
-  padding: 1rem 2rem;
-  border-radius: 9999px;
-  border: none;
-  background: linear-gradient(135deg,
-      var(--gradient-start),
-      var(--gradient-mid));
-  color: var(--text-on-dark);
-  font-weight: 600;
-  font-size: 1rem;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.notify-button:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 20px -10px var(--primary-glow);
-}
-
-.notify-success {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 2rem;
-}
-
-.success-icon {
-  color: var(--primary);
-  font-size: 3rem;
-  margin-bottom: 1rem;
-}
-
-.background-elements {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  z-index: 1;
-}
-
-.animated-shape {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(60px);
-  opacity: 0.5;
-  z-index: 1;
-}
-
-.theme-light .animated-shape {
-  opacity: 0.3;
-}
-
-.shape-1 {
-  width: 300px;
-  height: 300px;
-  top: 10%;
-  left: 10%;
-  background: var(--gradient-start);
-  animation: float 20s ease-in-out infinite;
-}
-
-.shape-2 {
-  width: 400px;
-  height: 400px;
-  bottom: -150px;
-  right: -100px;
-  background: var(--gradient-mid);
-  animation: float 25s ease-in-out infinite reverse;
-}
-
-.shape-3 {
-  width: 200px;
-  height: 200px;
-  top: 50%;
-  right: 15%;
-  background: var(--primary);
-  animation: float 30s ease-in-out infinite;
-}
-
-.shape-4 {
-  width: 150px;
-  height: 150px;
-  bottom: 20%;
-  left: 20%;
-  background: var(--gradient-end);
-  animation: float 22s ease-in-out infinite reverse;
-}
-
-.shape-5 {
-  width: 250px;
-  height: 250px;
-  top: -100px;
-  right: 30%;
-  background: var(--gradient-mid);
-  animation: float 28s ease-in-out infinite;
-}
-
-@keyframes float {
-  0% {
-    transform: translate(0, 0) rotate(0deg);
-  }
-
-  25% {
-    transform: translate(50px, -30px) rotate(90deg);
-  }
-
-  50% {
-    transform: translate(20px, 50px) rotate(180deg);
-  }
-
-  75% {
-    transform: translate(-30px, 20px) rotate(270deg);
-  }
-
-  100% {
-    transform: translate(0, 0) rotate(360deg);
-  }
-}
-
-/* Enhanced subtitle animations */
-@keyframes subtitleGlow {
-
-  0%,
-  100% {
-    filter: drop-shadow(0 2px 8px rgba(59, 130, 246, 0.15));
-  }
-
-  50% {
-    filter: drop-shadow(0 4px 16px rgba(59, 130, 246, 0.25));
-  }
-}
-
-@keyframes gradientShift {
-  0% {
-    background-position: 0% 50%;
-  }
-
-  50% {
-    background-position: 100% 50%;
-  }
-
-  100% {
-    background-position: 0% 50%;
-  }
-}
-
-.subtitle-animated {
-  animation: subtitleGlow 4s ease-in-out infinite;
-}
-
-.subtitle-gradient-animated {
-  background-size: 200% 200%;
-  animation: gradientShift 6s ease-in-out infinite;
-}
-
-/* Mobile Responsiveness */
-@media (max-width: 768px) {
-  .title {
-    font-size: 2.5rem;
-  }
-
-  .subtitle {
-    font-size: 1.25rem;
-    max-width: 90%;
-    margin: 0 auto 2rem;
-    padding: 0 1rem;
-  }
-
-  .subtitle-hero {
-    font-size: clamp(1.125rem, 5vw, 1.5rem);
-    max-width: 95%;
-    margin: 0 auto 3rem;
-    padding: 0 1rem;
-    line-height: 1.4;
-  }
-
-  .countdown-container {
-    gap: 1rem;
-  }
-
-  .countdown-item {
-    min-width: 60px;
-  }
-
-  .countdown-value {
-    font-size: 2rem;
-  }
-
-  .notify-form {
-    flex-direction: column;
-  }
-
-  .notify-input,
-  .notify-button {
-    width: 100%;
-  }
-
-  .back-button {
-    top: 1rem;
-    left: 1rem;
-  }
-
-  .theme-switcher-container {
-    top: 1rem;
-    right: 1rem;
-  }
-}
-
-/* Add support for smaller devices */
-@media (max-width: 480px) {
-  .title {
-    font-size: 2rem;
-  }
-
-  .countdown-container {
-    flex-wrap: wrap;
-    gap: 1.5rem;
-  }
-
-  .countdown-item {
-    min-width: 70px;
-    width: calc(50% - 1.5rem);
-  }
-}
-
-/* Social Media Section */
-.social-media-container {
-  margin-top: 2rem;
-  text-align: center;
-}
-
-.social-text {
-  font-size: 1rem;
-  margin-bottom: 1rem;
-  opacity: 0.8;
-}
-
-.social-icons {
-  display: flex;
-  justify-content: center;
-  gap: 1.5rem;
-}
-
-.social-icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  border-radius: 50%;
-  background: linear-gradient(135deg,
-      var(--gradient-start),
-      var(--gradient-mid));
-  color: var(--text-on-dark);
-  transition: all 0.3s ease;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-}
-
-.social-icon .icon-glyph {
-  font-size: 1.25rem;
-}
-
-/* Back Button Styles */
-.back-button {
-  position: absolute;
-  top: 2rem;
-  left: 2rem;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  color: var(--foreground);
-  font-weight: 500;
-  opacity: 0.8;
-  transition: all 0.3s ease;
-  z-index: 10;
-}
-
-.back-button:hover {
-  opacity: 1;
-  color: var(--primary);
-}
-
-.back-button .icon-glyph {
-  font-size: 1.25rem;
-}
-
-/* Typing effect styles */
-.typing-text {
-  display: inline-block;
-}
-
-.cursor {
-  display: inline-block;
-  width: 2px;
-  margin-left: 2px;
-  animation: blink 1s step-end infinite;
-  color: var(--primary);
-  font-weight: 100;
-}
-
-@keyframes blink {
-
-  from,
-  to {
-    opacity: 1;
-  }
-
-  50% {
-    opacity: 0;
-  }
-}
-
-/* Z-index management and stacking context utilities */
-.dropdown-container {
-  position: relative;
-  /* Ensure dropdown containers don't create isolating stacking contexts */
-  isolation: auto;
-}
-
-.dropdown-menu {
-  position: absolute;
-  /* Ensure dropdown menus appear above other content */
-  isolation: isolate;
-}
-
-/* Z-index hierarchy */
-.z-navigation {
-  z-index: 60;
-}
-
-.z-navigation-dropdown {
-  z-index: 70;
-}
-
-.z-page-dropdown {
-  z-index: 80;
-}
-
-.z-modal {
-  z-index: 90;
-}
-
-.z-tooltip {
-  z-index: 100;
-}
-
-/* Ensure proper stacking context for theme cards */
-.theme-card-content {
-  /* Prevent theme cards from creating isolating stacking contexts */
-  transform: none;
-  will-change: auto;
-}
-
-/* Override any problematic transform styles that create stacking contexts */
+/* Beats overflow-hidden where a chart lets its labels run past its frame. */
 .overflow-visible {
   overflow: visible !important;
-}
-
-/* Dropdown positioning utilities */
-.dropdown-top-full {
-  top: calc(100% + 0.5rem);
-}
-
-.dropdown-shadow {
-  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1),
-    0 10px 10px -5px rgba(0, 0, 0, 0.04),
-    0 0 0 1px rgba(0, 0, 0, 0.05);
-}
-
-/* Screen-aware dropdown utilities */
-.dropdown-screen-aware {
-  /* Ensure dropdown respects viewport boundaries */
-  max-width: calc(100vw - 2rem);
-  max-height: calc(100vh - 2rem);
-}
-
-@media (max-width: 768px) {
-  .dropdown-mobile-responsive {
-    /* On mobile, ensure dropdown has proper spacing */
-    min-width: 160px;
-    max-width: calc(100vw - 2rem);
-  }
-
-  .dropdown-mobile-centered {
-    /* Center dropdown on very small screens when needed */
-    left: 50% !important;
-    right: auto !important;
-    transform: translateX(-50%);
-  }
-
-  .dropdown-mobile-full-width {
-    /* Full width dropdown for very small screens */
-    left: 1rem !important;
-    right: 1rem !important;
-    width: auto !important;
-    transform: none !important;
-  }
-}
-
-@media (max-width: 480px) {
-  .dropdown-mobile-responsive {
-    max-width: calc(100vw - 1rem);
-  }
-}
-
-/* Ensure backface visibility for proper rendering */
-.dropdown-menu {
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-}
-
-/* Mobile-Specific Podcast Player Icon Visibility */
-@media (max-width: 768px) {
-
-  /* Ensure all SVG icons in podcast player are visible on mobile */
-  .podcast-player svg,
-  [data-podcast-player] svg,
-  [aria-label*="podcast" i] svg,
-  [aria-label*="audio" i] svg {
-    opacity: 1 !important;
-    visibility: visible !important;
-    filter: contrast(1.2) brightness(1.1) drop-shadow(0 1px 2px rgba(0, 0, 0, 0.3)) !important;
-  }
-
-  /* Enhanced visibility for play/pause buttons on mobile */
-  .podcast-player button svg,
-  [data-podcast-player] button svg {
-    min-width: 20px !important;
-    min-height: 20px !important;
-    stroke-width: 0.5 !important;
-    stroke: rgba(255, 255, 255, 0.8) !important;
-  }
-
-  /* Ensure control buttons have proper z-index and are clickable */
-  .podcast-player button,
-  [data-podcast-player] button {
-    position: relative !important;
-    z-index: 10 !important;
-    touch-action: manipulation !important;
-    -webkit-tap-highlight-color: rgba(139, 92, 246, 0.3) !important;
-  }
-
-  /* Force visibility of podcast player container */
-  .podcast-player,
-  [data-podcast-player] {
-    opacity: 1 !important;
-    visibility: visible !important;
-    position: relative !important;
-    z-index: 100 !important;
-  }
-}
-
-/* Podcast Player Icon Contrast Enhancement */
-.podcast-icon-enhance {
-  filter: contrast(1.3) brightness(1.1) drop-shadow(0 2px 4px rgba(0, 0, 0, 0.4)) !important;
-}
-
-@media (max-width: 768px) {
-  .podcast-icon-enhance {
-    filter: contrast(1.4) brightness(1.2) drop-shadow(0 2px 6px rgba(0, 0, 0, 0.5)) !important;
-    stroke: rgba(255, 255, 255, 0.9) !important;
-    stroke-width: 0.5 !important;
-  }
-}
-
-/* Podcast Player Alignment Fixes */
-.podcast-player button {
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-}
-
-.podcast-player button svg {
-  display: block !important;
-  margin: auto !important;
-}
-
-/* Progress bar handle alignment fix */
-.podcast-player [role="slider"] {
-  position: relative !important;
-}
-
-/* Ensure progress bar handle is perfectly centered */
-.podcast-player [role="slider"]>div[style*="left:"] {
-  transform: translate(-50%, -50%) !important;
-  top: 50% !important;
-}
-
-/* Play/Pause button icon centering */
-.podcast-player button[aria-label*="Play" i] svg,
-.podcast-player button[aria-label*="Pause" i] svg,
-.podcast-player button[aria-label*="Toista" i] svg,
-.podcast-player button[aria-label*="Pysäytä" i] svg {
-  display: block !important;
-  margin: 0 auto !important;
-}
-
-/* Control button alignment for mobile */
-@media (max-width: 768px) {
-  .podcast-player button {
-    min-width: 48px !important;
-    min-height: 48px !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-  }
-
-  .podcast-player button svg {
-    position: relative !important;
-    top: 0 !important;
-    left: 0 !important;
-    transform: none !important;
-  }
-}
-
-/* Secondary control buttons alignment */
-.podcast-player button:not([aria-label*="Play" i]):not([aria-label*="Pause" i]):not([aria-label*="Toista" i]):not([aria-label*="Pysäytä" i]) {
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-}
-
-/* High-Performance Background Animations */
-@keyframes matrix-fall {
-  0% {
-    transform: translateY(-100%);
-    opacity: 0;
-  }
-
-  10% {
-    opacity: 1;
-  }
-
-  90% {
-    opacity: 1;
-  }
-
-  100% {
-    transform: translateY(100vh);
-    opacity: 0;
-  }
-}
-
-@keyframes pulse-glow {
-
-  0%,
-  100% {
-    opacity: 0.3;
-    transform: scale(0.95);
-  }
-
-  50% {
-    opacity: 0.6;
-    transform: scale(1);
-  }
-}
-
-@keyframes rotate-slow {
-  from {
-    transform: rotate(0deg);
-  }
-
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes gentle-drift {
-
-  0%,
-  100% {
-    transform: rotate(0deg) scale(1);
-  }
-
-  25% {
-    transform: rotate(3deg) scale(1.02);
-  }
-
-  50% {
-    transform: rotate(0deg) scale(1);
-  }
-
-  75% {
-    transform: rotate(-3deg) scale(0.98);
-  }
-}
-
-@keyframes slide-diagonal {
-  0% {
-    transform: translate(-100%, -100%);
-  }
-
-  100% {
-    transform: translate(100%, 100%);
-  }
-}
-
-@keyframes dash {
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
-.animate-matrix {
-  animation: matrix-fall 12s linear infinite;
-  will-change: transform;
-}
-
-.animate-pulse-glow {
-  animation: pulse-glow 3s ease-in-out infinite;
-  will-change: transform, opacity;
-}
-
-.animate-rotate-slow {
-  animation: rotate-slow 30s linear infinite;
-  will-change: transform;
-}
-
-.animate-gentle-drift {
-  animation: gentle-drift 20s ease-in-out infinite;
-  will-change: transform;
-}
-
-/* Mobile Prototype Scrollbar Styling */
-.mobile-scrollbar {
-  scrollbar-width: thin;
-  scrollbar-color: var(--color-gray-400) transparent;
-}
-
-.mobile-scrollbar::-webkit-scrollbar {
-  width: 2px;
-  height: 2px;
-}
-
-.mobile-scrollbar::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-.mobile-scrollbar::-webkit-scrollbar-thumb {
-  background: var(--color-gray-400);
-  border-radius: 10px;
-}
-
-.mobile-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: var(--color-gray-500);
-}
-
-.animate-slide-diagonal {
-  animation: slide-diagonal 20s linear infinite;
-  will-change: transform;
 }
 
 /* =====================================================
    Anti-flicker & smooth animation utilities
    ===================================================== */
 
-/*
- * When the OS prefers reduced motion OR the blocking script in
- * layout.tsx detected a mobile device, ensure content is always
- * immediately visible — no hidden initial states from framer-motion.
- *
- * This CSS acts as a safety net for the brief window between the
- * browser painting the SSR HTML and React hydrating. Once
- * SmoothMotionProvider runs (with reducedMotion="always"),
- * framer-motion itself stops applying initial states.
- */
+/* Without movement: the visitor's own choice (the switch in the header), or
+   the device's while nothing was chosen. <html data-motion> has the answer;
+   without JavaScript there is no attribute and the device decides. */
+html[data-motion='still'] *,
+html[data-motion='still'] *::before,
+html[data-motion='still'] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
 @media (prefers-reduced-motion: reduce) {
-  * {
+  html:not([data-motion]) * {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
 }
 
-/* Reduced-motion safety net: override inline opacity:0 that SSR might emit */
-html[data-reduce-motion] [style*="opacity"] {
+/* What framer-motion hid in the exported page must show before it wakes up. The
+   scenes set their own opacity, layer by layer. */
+html[data-reduce-motion] [style*="opacity"]:not(.scene *, .walk *, .picture *) {
   opacity: 1 !important;
-  /* transform: none !important; Removed because it breaks Framer Motion layouts like the Hero stack */
 }
 
 /* GPU-hint for elements that will animate (desktop only) */
@@ -1690,30 +242,6 @@ html[data-reduce-motion] [style*="opacity"] {
     -webkit-backface-visibility: hidden;
     backface-visibility: hidden;
   }
-}
-
-.animation-delay-2000 {
-  animation-delay: 2s;
-}
-
-.animation-delay-4000 {
-  animation-delay: 4s;
-}
-
-.animation-delay-1000 {
-  animation-delay: 1s;
-}
-
-.animation-delay-3000 {
-  animation-delay: 3s;
-}
-
-.animation-delay-5000 {
-  animation-delay: 5s;
-}
-
-.animation-delay-6000 {
-  animation-delay: 6s;
 }
 /* -------------------------------------------------------
    RTL support
@@ -1751,22 +279,6 @@ html[data-reduce-motion] [style*="opacity"] {
   transform: none;
 }
 
-/* Escape hatches for the rare case where content must keep a fixed direction
-   (code samples, phone numbers, URLs) or must mirror manually. */
-.force-ltr {
-  direction: ltr;
-  unicode-bidi: isolate;
-}
-
-.force-rtl {
-  direction: rtl;
-  unicode-bidi: isolate;
-}
-
-[dir="rtl"] .rtl-flip {
-  transform: scaleX(-1);
-}
-
 /* Code and preformatted text stay left-to-right inside RTL prose — reversing a
    snippet makes it unreadable. */
 [dir="rtl"] pre,
@@ -1776,12 +288,4 @@ html[data-reduce-motion] [style*="opacity"] {
   direction: ltr;
   unicode-bidi: isolate;
   text-align: left;
-}
-
-/* Progress/scroll indicators are anchored with physical `left` by several
-   components; anchor them to the inline start instead. */
-[dir="rtl"] .progress-bar-track,
-[dir="rtl"] .progress-bar-fill {
-  left: auto;
-  right: 0;
 }

@@ -6,19 +6,18 @@
  * heavy is loaded here, only for the world being entered:
  *   - its web fonts (declared with preload: false in layout.tsx, so the browser
  *     downloads nothing until asked);
- *   - its ambient effect module (a separate JS chunk).
+ *   - the code that draws its scenes (src/scenery).
  *
  * Readiness is real: the world transition waits on these promises, never on a
- * timer. A slow or failed asset degrades (fallback face, no atmosphere) rather
+ * timer. A slow or failed asset degrades (fallback face, a plain sky) rather
  * than blocking the switch, and is retried the next time.
  */
 
+import { loadScenery } from '@/scenery';
 import { getWorld } from './registry';
-import type { WorldEffect, WorldId } from './types';
+import type { WorldId } from './types';
 
-const effectCache = new Map<WorldId, Promise<WorldEffect | null>>();
 const fontCache = new Map<string, Promise<boolean>>();
-const prepared = new Set<string>();
 
 function documentLang(): string {
   if (typeof document === 'undefined') return 'en';
@@ -48,23 +47,6 @@ export function loadWorldFonts(id: WorldId, lang = documentLang()): Promise<void
   return Promise.all(fonts.map((font) => loadFont(font.spec, font.sample))).then(() => undefined);
 }
 
-export function loadWorldEffect(id: WorldId): Promise<WorldEffect | null> {
-  const cached = effectCache.get(id);
-  if (cached) return cached;
-  const loader = getWorld(id).loadEffect;
-  const promise = loader
-    ? loader()
-        .then((mod) => mod.default)
-        .catch(() => {
-          // A failed chunk (offline, deploy in progress) is retried next time.
-          effectCache.delete(id);
-          return null;
-        })
-    : Promise.resolve(null);
-  effectCache.set(id, promise);
-  return promise;
-}
-
 export interface PrepareResult {
   /** False when something timed out or failed; the world still works. */
   complete: boolean;
@@ -72,19 +54,14 @@ export interface PrepareResult {
 
 /** Everything a world needs before it is revealed. */
 export function prepareWorld(id: WorldId, { timeoutMs = 4000, lang = documentLang() } = {}): Promise<PrepareResult> {
-  const key = `${id}|${lang}`;
-  const work = Promise.all([loadWorldFonts(id, lang), loadWorldEffect(id)]).then(() => {
-    prepared.add(key);
-    return { complete: true };
-  });
+  const work = Promise.all([loadWorldFonts(id, lang), loadScenery(id)]).then(
+    () => ({ complete: true }),
+    () => ({ complete: false }),
+  );
   const timeout = new Promise<PrepareResult>((resolve) => {
     window.setTimeout(() => resolve({ complete: false }), timeoutMs);
   });
   return Promise.race([work, timeout]);
-}
-
-export function isWorldPrepared(id: WorldId, lang = documentLang()): boolean {
-  return prepared.has(`${id}|${lang}`) || (getWorld(id).fonts.length === 0 && !getWorld(id).loadEffect);
 }
 
 /** Warm a likely destination (hover / focus in the World Explorer). */

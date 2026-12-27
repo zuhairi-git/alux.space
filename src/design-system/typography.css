@@ -14,14 +14,37 @@
    (src/components/ui), and directly where a component already
    owns its element.
 
-   Scales (REDESIGN_STRATEGY.md §3.3):
-     A. Editorial  — type-display … type-kicker, type-metric
+   Also here: emphasis (.mark, .mark-sweep, .mark-fill), the text
+   link (link) and the hairlines between rows (rule-t …, ruled-list).
+
+   Scales:
+     A. Editorial  — type-title, type-statement, type-display …
+                     type-kicker, type-metric
      B. Interface  — type-ui-*
      C. Device     — defined with the prototype apps, not here
    ============================================================ */
 
 /* ── A. Editorial ─────────────────────────────────────────── */
 
+/* The title of a page. */
+@utility type-title {
+  font-family: var(--font-heading);
+  font-size: var(--type-title-size);
+  line-height: var(--type-title-line);
+  letter-spacing: var(--type-title-track);
+  font-weight: var(--type-title-weight);
+}
+
+/* A whole sentence set large, with its key phrase in the accent colour. */
+@utility type-statement {
+  font-family: var(--font-heading);
+  font-size: var(--type-statement-size);
+  line-height: var(--type-statement-line);
+  letter-spacing: var(--type-statement-track);
+  font-weight: var(--type-statement-weight);
+}
+
+/* The title of any other page. */
 @utility type-display {
   font-family: var(--font-heading);
   font-size: var(--type-display-size);
@@ -103,7 +126,7 @@
   font-weight: var(--type-caption-weight);
 }
 
-/* The smallest text on the site: 12px. */
+/* The smallest text on the site: 15px (never below 14px). */
 @utility type-micro {
   font-family: var(--font-body);
   font-size: var(--type-micro-size);
@@ -112,8 +135,8 @@
   font-weight: var(--type-micro-weight);
 }
 
-/* The one place uppercase and mono are used for labelling.
-   At most one per section. In Arabic it drops case, tracking and mono. */
+/* A few plain words that place what follows, in sentence case. Set them
+   beside or after a heading, not above it. */
 @utility type-kicker {
   font-family: var(--font-kicker);
   font-size: var(--type-kicker-size);
@@ -130,7 +153,7 @@
   line-height: var(--type-metric-line);
   letter-spacing: var(--type-metric-track);
   font-weight: var(--type-metric-weight);
-  font-variant-numeric: tabular-nums lining-nums;
+  font-variant-numeric: var(--numerals);
 }
 
 /* ── B. Interface ─────────────────────────────────────────── */
@@ -191,7 +214,143 @@
   line-height: var(--type-ui-metric-line);
   letter-spacing: var(--type-ui-metric-track);
   font-weight: var(--type-ui-metric-weight);
-  font-variant-numeric: tabular-nums lining-nums;
+  font-variant-numeric: var(--numerals);
+}
+
+/* ── Rules and page margins ───────────────────────────────── */
+/* Hairlines: faint between the rows of a list, clearer where a group starts. */
+
+@utility rule-t {
+  border-block-start: var(--rule-width) solid var(--border-subtle);
+}
+@utility rule-t-strong {
+  border-block-start: var(--rule-width-strong) solid var(--border-strong);
+}
+@utility rule-b {
+  border-block-end: var(--rule-width) solid var(--border-subtle);
+}
+@utility rule-b-strong {
+  border-block-end: var(--rule-width-strong) solid var(--border-strong);
+}
+
+/* A list whose rows are ruled: a stronger line above the first, quiet ones between. */
+@utility ruled-list {
+  & > * {
+    border-block-start: var(--rule-width) solid var(--border-subtle);
+  }
+  & > :first-child {
+    border-block-start: var(--rule-width-strong) solid var(--border-strong);
+  }
+}
+
+/* The page's side margin, and the way out of it for a rule, a picture or a
+   filled row that runs from edge to edge. */
+@utility px-page {
+  padding-inline: var(--page-gutter);
+}
+@utility -mx-page {
+  margin-inline: calc(var(--page-gutter) * -1);
+}
+@utility pt-section {
+  padding-block-start: var(--section-gap);
+}
+
+/* ── Links ────────────────────────────────────────────────── */
+/* A link in running text: the words as they are, a hairline of the accent
+   under them. Pointed at, the words take the colour too. */
+@utility link {
+  color: inherit;
+  font-weight: inherit;
+  text-decoration: underline 1px;
+  text-decoration-color: var(--primary);
+  text-underline-offset: 0.24em;
+  transition: color 180ms linear, text-decoration-thickness 180ms linear;
+  &:hover {
+    color: var(--primary);
+    text-decoration-thickness: 2px;
+  }
+}
+
+/* ── Emphasis ─────────────────────────────────────────────────
+   What matters in a line takes the accent colour. Nothing lies
+   behind it.
+
+   .mark        a phrase that matters. <mark> looks the same; in JSX
+                use <Mark> (src/components/ui/Mark.tsx), and marked()
+                from src/utils/marked.tsx for a string with ==phrases==.
+   .mark-in     add to .mark: the colour comes up once, on arrival.
+   .mark-sweep  the words of a link or a choice. A hairline runs out
+                under them while they (or the link, button, summary or
+                .group around them) are pointed at; the current, open,
+                pressed or selected one keeps it and takes the colour.
+   .mark-fill   a whole row that is a choice. In those same states, or
+                with data-marked="true" (a <summary>: while its
+                <details> is open), its words take the colour. Quiet
+                facts in it stay quiet.
+   ──────────────────────────────────────────────────────────── */
+
+@layer components {
+  .mark,
+  mark {
+    background: none;
+    color: var(--primary);
+  }
+  .mark * {
+    color: inherit;
+  }
+  .mark-in {
+    animation: mark-in 900ms 200ms linear backwards;
+  }
+
+  .mark-sweep {
+    padding-block-end: 0.12em;
+    background: linear-gradient(currentColor, currentColor) var(--line-x) 100% / 0 1px no-repeat;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    transition: background-size 380ms var(--ease-out), color 180ms linear;
+  }
+  .mark-sweep[aria-current]:not([aria-current='false']),
+  :is(a, button, summary, label, .group):focus-visible .mark-sweep,
+  :is([aria-current]:not([aria-current='false']), [aria-expanded='true'], [aria-pressed='true'], [aria-selected='true'], [aria-checked='true'], [open] > summary) .mark-sweep,
+  .mark-sweep:is([aria-pressed='true'], [aria-selected='true'], [aria-checked='true']) {
+    background-size: 100% 1px;
+  }
+  /* Only where something can point: on glass a tap would leave the line behind. */
+  @media (hover: hover) {
+    .mark-sweep:hover,
+    :is(a, button, summary, label, .group):hover .mark-sweep {
+      background-size: 100% 1px;
+    }
+  }
+  .mark-sweep[aria-current]:not([aria-current='false']),
+  :is([aria-current]:not([aria-current='false']), [aria-pressed='true'], [aria-selected='true'], [aria-checked='true'], [open] > summary) .mark-sweep,
+  .mark-sweep:is([aria-pressed='true'], [aria-selected='true'], [aria-checked='true']) {
+    color: var(--primary);
+  }
+
+  .mark-fill {
+    /* A ring around the row, or in it, is the accent as well. */
+    --mark-ink: var(--primary);
+    transition: color 180ms linear;
+  }
+  .mark-fill:is([aria-current]:not([aria-current='false']), [aria-expanded='true'], [aria-pressed='true'], [aria-selected='true'], [aria-checked='true'], [data-marked='true'], [open] > summary) {
+    color: var(--primary);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mark-in { animation: none; }
+    .mark-sweep, .mark-fill { transition: none; }
+  }
+}
+:root {
+  --line-x: 0%;
+}
+[dir='rtl'] {
+  --line-x: 100%;
+}
+
+@keyframes mark-in {
+  from { color: var(--foreground); }
 }
 
 /* ── Helpers ──────────────────────────────────────────────── */
@@ -199,7 +358,7 @@
 /* Anything that updates, aligns or is compared: KPIs, tables,
    timestamps, reading time, audio position. */
 @utility nums-tabular {
-  font-variant-numeric: tabular-nums lining-nums;
+  font-variant-numeric: var(--numerals);
 }
 
 @utility measure-reading {
@@ -218,15 +377,10 @@
 
 @layer base {
   html {
-    /* Inter character variants: open 4, 6 and 9 (cv02–cv04), which stay
-       distinct at small sizes, and the single-storey a (cv11). Fonts
-       without these features ignore the setting. */
-    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
-    /* Lets variable fonts with an optical-size axis (Inter) pick the
-       right drawing for each size. */
-    font-optical-sizing: auto;
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
+    /* No browser may draw a bold or an italic that the family does not have. */
+    font-synthesis: none;
   }
 
   /* Headings break into lines of even length; prose avoids orphans. */
@@ -259,16 +413,14 @@
     letter-spacing: 0 !important;
   }
 
-  :is(:lang(ar), :lang(fa)) * {
-    font-synthesis: none;
-  }
-
   /* An Arabic passage inside a page in another language picks up the Arabic
-     tokens (tokens.css), so re-apply the two properties body set from them. */
+     tokens (tokens.css), so re-apply the two properties body set from them,
+     and drop the tracking of the Latin text around it. */
   [lang='ar'],
   [lang='fa'] {
     font-family: var(--font-body);
     line-height: var(--type-body-line);
+    letter-spacing: 0;
   }
 
   :is(:lang(ar), :lang(fa)) em,
@@ -277,6 +429,12 @@
     font-style: normal;
     font-weight: 600;
   }
+  /* Display type has one weight and no italic: an <em> or <strong> in it is coloured. */
+  :is(h1, h2, h3, .type-title, .type-statement, .type-display, .type-h1, .type-h2, .type-h3) :is(em, i, strong, b) {
+    font-style: normal;
+    font-weight: inherit;
+    color: var(--primary);
+  }
 
   /* Code, data and Latin fragments inside Arabic (anything marked dir="ltr")
      are excluded above, so they keep their own tracking. */
@@ -284,7 +442,6 @@
   code, pre, kbd, samp {
     font-family: var(--font-mono);
     font-variant-numeric: tabular-nums slashed-zero;
-    font-feature-settings: normal;
   }
 }
 
@@ -345,6 +502,15 @@
     margin-block-start: 0.6em;
   }
 
+  /* Between sections the space goes above the rule, and the heading sits under it. */
+  .alux-prose .chapter-divider {
+    margin-block-start: clamp(3.5rem, 6vw, 5.5rem);
+
+    & > * {
+      margin-block-start: 0;
+    }
+  }
+
   .alux-prose :where(ul, ol) {
     padding-inline-start: 1.4em;
   }
@@ -362,29 +528,34 @@
   }
 
   .alux-prose :where(li)::marker {
-    color: var(--muted-foreground);
+    color: var(--primary);
   }
 
   .alux-prose :where(a) {
-    color: var(--primary);
-    text-decoration-line: underline;
-    text-decoration-thickness: 0.06em;
-    text-underline-offset: 0.18em;
+    color: inherit;
+    text-decoration: underline 1px;
+    text-decoration-color: var(--primary);
+    text-underline-offset: 0.24em;
+    transition: color 180ms linear;
   }
 
   .alux-prose :where(a:hover) {
-    text-decoration-thickness: 0.12em;
+    color: var(--primary);
+    text-decoration-thickness: 2px;
   }
 
   .alux-prose :where(strong, b) {
     font-weight: 600;
   }
 
+  /* A quotation is set large. Nothing stands beside it. */
   .alux-prose :where(blockquote) {
-    border-inline-start: 2px solid var(--primary);
-    padding-inline-start: 1.1em;
-    font-size: var(--type-lead-size);
-    line-height: var(--type-lead-line);
+    margin-block: 1.6em;
+    font-family: var(--font-heading);
+    font-size: var(--type-h3-size);
+    line-height: 1.32;
+    letter-spacing: var(--type-h3-track);
+    text-wrap: balance;
     color: var(--foreground);
   }
 
@@ -407,7 +578,7 @@
   }
 
   .alux-prose :where(hr) {
-    border-color: var(--border-subtle);
+    border-color: var(--border-strong);
     margin-block: 2.5em;
   }
 
@@ -416,7 +587,7 @@
     font-family: var(--font-body);
     font-size: var(--type-body-sm-size);
     line-height: var(--type-body-sm-line);
-    font-variant-numeric: tabular-nums lining-nums;
+    font-variant-numeric: var(--numerals);
   }
 
   /* Interface-density prose: help text, panel copy. */

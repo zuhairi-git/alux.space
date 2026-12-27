@@ -1,12 +1,11 @@
-/* ALUX Worlds — imported once from src/app/globals.css, after the
-   base tokens. Order matters: the engine sets defaults that each
-   world overrides; the Explorer comes last.
-
-   These stylesheets are tokens and component rules only (a few KB
-   gzipped) and must be present before first paint to avoid a flash
-   of the wrong world. Everything heavy — fonts, ambient effects —
-   is loaded per world by src/worlds/assets.ts. */
+/* ALUX Worlds: imported once from src/app/globals.css, after the base
+   tokens. scenes.css has every colour; a world's own file its typefaces
+   and manner. They are tokens and a few rules, small enough to be there
+   before the first paint. Fonts and pictures load per world
+   (src/worlds/assets.ts, src/scenery). */
+@import './scenes.css';
 @import './engine.css';
+@import './base.css';
 @import './original.css';
 @import './nebula.css';
 @import './multiverse.css';

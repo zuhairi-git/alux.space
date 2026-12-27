@@ -7,14 +7,17 @@
  *
  *   Blog       every post directory is registered and its slug matches;
  *              dates are real; each language in `copy` has a Markdown body and
- *              each body is listed in `copy`; cover, audio and related case
- *              studies resolve; at most one post is featured; every body
- *              uses only the article format (src/content/blog/markdown.ts)
+ *              each body is listed in `copy`; a marked phrase is in its title;
+ *              cover, audio and related case studies resolve; at most one post
+ *              is featured; every body uses only the article format
+ *              (src/content/blog/markdown.ts)
  *   Portfolio  slugs are unique and have a route; covers exist; every figure
  *              states its source; prototypes point at real routes
- *   Studies    a study exists in exactly the languages its project lists;
- *              every language has the same chapters; the prototype stage
- *              names real prototypes; persona photos exist
+ *   Studies    every project has a study, in exactly the languages it lists;
+ *              every language has the same chapters made of the same blocks;
+ *              figures state a source; the stage names real prototypes and
+ *              each demo is shown once; links, photos and images exist; every
+ *              marked phrase is closed; no placeholder text
  *   Audio      slugs are unique; audio files and covers exist; recordings are
  *              compressed (.m4a) and together stay under the payload budget
  *   Prompts    ids are unique; template variables and declared variables agree
@@ -200,6 +203,9 @@ function checkBlog(locales, audioSlugs, projectSlugs) {
         continue;
       }
       requireText(text || {}, ['title', 'description'], `${where}: copy.${locale}`);
+      if (text?.mark !== undefined && !(isText(text.mark) && String(text.title).includes(text.mark))) {
+        errors.push(`${where}: copy.${locale}: "mark" is not a part of the title`);
+      }
       const body = path.join(directory, `${locale}.md`);
       if (!fs.existsSync(body)) {
         errors.push(`${where}: copy lists "${locale}" but ${rel(body)} does not exist`);
@@ -339,12 +345,104 @@ function checkPortfolio(locales) {
 
 /* ── Case studies ────────────────────────────────────────────────────────── */
 
-function checkStudies() {
+/** Every string in a value, at any depth. */
+function stringsIn(value) {
+  if (typeof value === 'string') return [value];
+  if (value && typeof value === 'object') return Object.values(value).flatMap(stringsIn);
+  return [];
+}
+
+/** Rules that depend on the kind of block. Its shape is checked by TypeScript. */
+function checkBlock(block, at, { prototypeIds, demoIds, routes }) {
+  const needsSource = (source, what) => {
+    if (!METRIC_SOURCES.includes(source)) {
+      errors.push(`${at}: ${what} needs a source (${METRIC_SOURCES.join(', ')})`);
+    }
+  };
+
+  for (const text of stringsIn(block)) {
+    if (!text.trim()) errors.push(`${at}: a ${block.type} block has an empty text`);
+    if (/\bTODO\b|[Ll]orem ipsum/.test(text)) errors.push(`${at}: placeholder text "${text.slice(0, 40)}"`);
+  }
+  if (Array.isArray(block.items) && block.items.length === 0) {
+    errors.push(`${at}: a ${block.type} block has no items`);
+  }
+
+  switch (block.type) {
+    case 'metrics':
+      for (const metric of block.items) needsSource(metric.source, `figure "${metric.label}"`);
+      break;
+    case 'shares':
+      needsSource(block.source, `the shares "${block.label}"`);
+      for (const item of block.items) {
+        if (!(item.value > 0)) errors.push(`${at}: share "${item.label}" must be more than 0`);
+      }
+      break;
+    case 'personas':
+      for (const persona of block.items) {
+        requirePublicFile(persona.photo, `${at}: persona ${persona.name}`);
+        // A list without a heading would not be shown at all.
+        for (const list of ['needs', 'goals', 'painPoints']) {
+          if (persona[list] && persona[list].length && !block.labels[list]) {
+            errors.push(`${at}: persona ${persona.name} has "${list}" but labels.${list} is missing`);
+          }
+        }
+      }
+      break;
+    case 'matrix':
+      for (const row of block.rows) {
+        if (row.cells.length !== block.columns.length - 1) {
+          errors.push(
+            `${at}: row "${row.header}" of "${block.caption}" has ${row.cells.length} cells for ${block.columns.length - 1} columns`
+          );
+        }
+      }
+      break;
+    case 'gallery':
+      for (const item of block.items) {
+        requirePublicFile(item.src, `${at}: gallery image`);
+        if (!isText(item.alt)) errors.push(`${at}: gallery image "${item.src}" needs alt text`);
+      }
+      break;
+    case 'links':
+      for (const item of block.items) {
+        if (item.external) {
+          if (!/^https:\/\//.test(item.href)) errors.push(`${at}: external link "${item.href}" must start with https://`);
+        } else if (!routes(item.href)) {
+          errors.push(`${at}: link "${item.href}" has no page`);
+        }
+      }
+      break;
+    case 'stage':
+      for (const id of [...Object.keys(block.labels), ...Object.keys(block.notes), ...Object.keys(block.badges)]) {
+        if (!prototypeIds.includes(id)) {
+          errors.push(`${at}: stage refers to prototype "${id}", which the project does not have`);
+        }
+      }
+      break;
+    case 'demo':
+      if (!demoIds.includes(block.id)) errors.push(`${at}: unknown demo "${block.id}"`);
+      break;
+    default:
+  }
+}
+
+function checkStudies(locales) {
   const collection = load('portfolio/studies.ts');
   const portfolio = load('portfolio/index.ts');
-  if (!collection || !portfolio) return;
+  const schema = load('schema.ts');
+  if (!collection || !portfolio || !schema) return;
+
+  /** True when an internal link leads to a page. */
+  const routes = (href) => {
+    const segments = href.split(/[?#]/)[0].split('/').filter(Boolean);
+    const inLocale = locales.includes(segments[0]);
+    const base = inLocale ? path.join(APP, '[locale]', ...segments.slice(1)) : path.join(APP, ...segments);
+    return fs.existsSync(path.join(base, 'page.tsx'));
+  };
 
   const entries = Object.entries(collection.caseStudies);
+  const shownDemos = [];
   for (const [slug, languages] of entries) {
     const where = `study/${slug}`;
     const project = portfolio.projects.find((candidate) => candidate.slug === slug);
@@ -361,55 +459,63 @@ function checkStudies() {
       );
     }
 
-    const prototypeIds = (project.prototypes || []).map((prototype) => prototype.id);
+    const context = {
+      prototypeIds: (project.prototypes || []).map((prototype) => prototype.id),
+      demoIds: [...schema.DEMO_IDS],
+      routes,
+    };
     const english = languages.en;
-    const englishKeys = english ? english.chapters.map((chapter) => chapter.key).join() : '';
+    // A translation has the same chapters, made of the same blocks.
+    const outline = (study) =>
+      study.chapters.map((chapter) => `${chapter.key}(${chapter.blocks.map((block) => block.type).join(' ')})`);
+    const englishOutline = english ? outline(english) : [];
 
     for (const [locale, study] of Object.entries(languages)) {
       const at = `${where}/${locale}`;
       requireText(study, ['title', 'subtitle'], at);
+      if (study.chapters.length === 0) errors.push(`${at}: has no chapters`);
       if (study.appIcon !== undefined) requirePublicFile(study.appIcon, `${at}: appIcon`);
-      const keys = study.chapters.map((chapter) => chapter.key);
-      requireUnique(keys, `${at}: chapter key`);
-      if (keys.join() !== englishKeys) {
-        errors.push(`${at}: chapters [${keys.join(', ')}] differ from English [${englishKeys}]`);
+      requireUnique(study.chapters.map((chapter) => chapter.key), `${at}: chapter key`);
+      for (const text of stringsIn(study)) {
+        // Outside code, `==` opens and closes a marked phrase.
+        const signs = text.replace(/`[^`]*`/g, '').match(/(?<!=)==(?!=)/g);
+        if (signs && signs.length % 2) errors.push(`${at}: "==" without its pair in "${text.slice(0, 60)}"`);
+      }
+
+      const own = outline(study);
+      if (own.map((c) => c.split('(')[0]).join() !== englishOutline.map((c) => c.split('(')[0]).join()) {
+        errors.push(`${at}: chapters differ from English: [${own.join(', ')}] and [${englishOutline.join(', ')}]`);
+      } else {
+        own.forEach((chapter, index) => {
+          if (chapter !== englishOutline[index]) {
+            errors.push(`${at}: blocks differ from English: ${chapter} and ${englishOutline[index]}`);
+          }
+        });
       }
 
       for (const chapter of study.chapters) {
         requireText(chapter, ['key', 'title'], `${at}: chapter`);
         for (const block of chapter.blocks) {
-          if (block.type === 'metrics') {
-            for (const metric of block.items) {
-              if (!METRIC_SOURCES.includes(metric.source)) {
-                errors.push(`${at}: figure "${metric.label}" needs a source (${METRIC_SOURCES.join(', ')})`);
-              }
-            }
-          }
-          if (block.type === 'personas') {
-            for (const persona of block.items) {
-              requirePublicFile(persona.photo, `${at}: persona ${persona.name}`);
-            }
-          }
-          if (block.type === 'gallery') {
-            for (const item of block.items) {
-              requirePublicFile(item.src, `${at}: gallery image`);
-              if (!isText(item.alt)) errors.push(`${at}: gallery image "${item.src}" needs alt text`);
-            }
-          }
-          if (block.type === 'stage') {
-            for (const id of [...Object.keys(block.labels), ...Object.keys(block.notes), ...Object.keys(block.badges)]) {
-              if (!prototypeIds.includes(id)) {
-                errors.push(`${at}: stage refers to prototype "${id}", which the project does not have`);
-              }
-            }
-          }
+          checkBlock(block, `${at}#${chapter.key}`, context);
+          if (block.type === 'demo' && locale === 'en') shownDemos.push(block.id);
         }
       }
     }
   }
 
-  const total = load('portfolio/index.ts').projects.length;
-  console.log(`[validate-content] case studies as content: ${entries.length} of ${total}`);
+  requireUnique(shownDemos, 'case studies: demo');
+  for (const id of schema.DEMO_IDS) {
+    if (!shownDemos.includes(id)) errors.push(`case studies: demo "${id}" is not shown in any study`);
+  }
+
+  for (const project of portfolio.projects) {
+    if (!collection.caseStudies[project.slug]) {
+      errors.push(`portfolio/${project.slug}: has no study in src/content/portfolio/studies.ts`);
+    }
+  }
+  console.log(
+    `[validate-content] case studies as content: ${entries.length} of ${portfolio.projects.length}, ${shownDemos.length} demos`
+  );
 }
 
 /* ── Audio ───────────────────────────────────────────────────────────────── */
@@ -514,7 +620,7 @@ function main() {
   const locales = readLocales();
   const audioSlugs = checkAudio();
   const projectSlugs = checkPortfolio(locales);
-  checkStudies();
+  checkStudies(locales);
   checkBlog(locales, audioSlugs, projectSlugs);
   checkPrompts();
 

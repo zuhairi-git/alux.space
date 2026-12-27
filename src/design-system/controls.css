@@ -1,202 +1,463 @@
 /* ============================================================
-   Shared floating controls — default (Original) look
+   CONTROLS: what you press, choose and fill in
    ============================================================
-   .back-to-top    BackToTop.tsx — reading-progress ring + core
-   .search-trigger SearchTrigger.tsx — opens the command menu
+   One solid button, one quiet link, one line to write on. The same
+   in every world; a world gives them its colours, its typeface and
+   the corner of its button.
 
-   These sit in the components layer, so Tailwind utilities passed
-   through className still win. Each world restyles the same hooks
-   from src/design-system/worlds/<id>.css (unlayered, so they win).
+   .ds-btn         Button.tsx, button-classes.ts
+   .quiet-link     ArrowLink.tsx: words, a hairline, an arrow
+   .ds-input       Input.tsx, Select.tsx: a line on the wall
+   .ds-toggle      Toggle.tsx
+   .ds-slider      Slider.tsx, a native range input
+   .surface-*      a board in front of the wall (menus, dialogs)
+   .back-to-top    BackToTop.tsx
+   .mini-player    GlobalMiniPlayer.tsx: makes room for its bar
+
+   These sit in the components layer, so a utility passed through
+   className still wins. Inside an app prototype ([data-prototype])
+   the same components keep the boxes a product has; that is the
+   last section.
    ============================================================ */
 
 @layer components {
-  /* ── Buttons on phones ─────────────────────────────────── */
+  /* ── 1. Buttons ────────────────────────────────────────── */
+  .ds-btn {
+    position: relative;
+    font-weight: 600;
+    background: transparent;
+    color: var(--foreground);
+    transition: background-color 180ms linear, color 180ms linear, opacity 180ms linear;
+  }
+  /* The one main action: a solid bar in the accent colour. */
+  .ds-btn--primary {
+    background: var(--btn-primary-gradient);
+    color: var(--text-on-primary);
+    clip-path: var(--btn-cut, none);
+  }
+  .ds-btn--primary:hover {
+    background: var(--btn-primary-gradient-hover);
+    color: var(--btn-primary-hover-text);
+  }
+  /* On a picture: a piece of the wall with words on it. */
+  .ds-btn--overlay {
+    background: var(--btn-overlay-bg);
+    color: var(--btn-overlay-text);
+    clip-path: var(--btn-cut, none);
+  }
+  .ds-btn--overlay:hover {
+    color: var(--primary);
+  }
+  /* Cut corners would cut the ring off as well, so there it lies inside. */
+  [data-world='hextech'] :is(.ds-btn--primary, .ds-btn--overlay):focus-visible {
+    outline-offset: -5px;
+    outline-color: currentColor;
+  }
+
+  /* Everything else is a quiet link: words on a hairline. The accent runs
+     along the line when you point at it. */
+  :is(.ds-btn--secondary, .ds-btn--tertiary) {
+    padding-inline: 0;
+    font-weight: 500;
+  }
+  :is(.ds-btn--secondary, .ds-btn--tertiary)::before,
+  :is(.ds-btn--secondary, .ds-btn--tertiary)::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: max(0.35rem, calc(50% - 1.05em));
+    block-size: 1px;
+    background: var(--border-control);
+  }
+  .ds-btn--tertiary::before {
+    opacity: 0;
+  }
+  :is(.ds-btn--secondary, .ds-btn--tertiary)::after {
+    block-size: 2px;
+    background: var(--primary);
+    transform: scaleX(0);
+    transform-origin: var(--line-x) 50%;
+    transition: transform 380ms var(--ease-out);
+  }
+  :is(.ds-btn--secondary, .ds-btn--tertiary):is(:focus-visible, [aria-pressed='true'], [aria-selected='true'], [aria-checked='true'], [aria-expanded='true'])::after,
+  :is(.ds-btn--secondary, .ds-btn--tertiary)[aria-current]:not([aria-current='false'])::after {
+    transform: none;
+  }
+  /* Only where something can point: on glass a tap would leave the line behind. */
+  @media (hover: hover) {
+    :is(.ds-btn--secondary, .ds-btn--tertiary):hover::after {
+      transform: none;
+    }
+    .ds-btn--icon:hover {
+      color: var(--primary);
+    }
+  }
+  .ds-btn:not(.ds-btn--primary):is([aria-pressed='true'], [aria-selected='true'], [aria-checked='true']),
+  .ds-btn:not(.ds-btn--primary)[aria-current]:not([aria-current='false']) {
+    color: var(--primary);
+  }
+
   /* A long label wraps inside the button instead of pushing the page
-     sideways; the button keeps its size until it needs a second line.
-     Matters most in worlds with wide display faces and in the longer
-     languages. */
+     sideways; the button keeps its size until it needs a second line. */
   @media (max-width: 639.98px) {
     .ds-btn:not(.ds-btn--icon) {
       max-inline-size: 100%;
-      min-block-size: min-content;
+      block-size: auto;
+      min-block-size: var(--btn-height-md);
       padding-block: 0.25rem;
       overflow-wrap: anywhere;
     }
-  }
-
-  /* ── Back to top ───────────────────────────────────────── */
-  .back-to-top {
-    --btt-progress: 0;
-    --btt-size: 3.5rem;
-    position: fixed;
-    z-index: 50;
-    inset-block-end: 6rem;
-    inset-inline-end: 1rem;
-    inline-size: var(--btt-size);
-    block-size: var(--btt-size);
-    display: grid;
-    place-items: center;
-    padding: 0;
-    border: 0;
-    background: none;
-    color: var(--text-on-dark);
-    cursor: pointer;
-    -webkit-tap-highlight-color: transparent;
-    transition:
-      opacity 220ms var(--world-ease),
-      transform 260ms var(--world-ease),
-      visibility 0s linear 0s;
-  }
-  @media (min-width: 1024px) {
-    .back-to-top {
-      inset-block-end: 2rem;
-      inset-inline-end: 2rem;
+    .ds-btn:is(.ds-btn--secondary, .ds-btn--tertiary) {
+      text-align: start;
     }
   }
-  .back-to-top[data-visible='false'] {
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(12px) scale(0.85);
-    transition:
-      opacity 200ms var(--world-ease),
-      transform 200ms var(--world-ease),
-      visibility 0s linear 200ms;
-  }
-  .back-to-top:focus-visible {
-    outline: 2px solid var(--primary);
-    outline-offset: 2px;
-    border-radius: 999px;
-  }
 
-  .back-to-top__ring {
-    position: absolute;
-    inset: 0;
-    inline-size: 100%;
-    block-size: 100%;
-    overflow: visible;
-    pointer-events: none;
-  }
-  .back-to-top__ring path {
-    fill: none;
-    stroke-width: 3;
-  }
-  .back-to-top__track {
-    stroke: color-mix(in srgb, var(--foreground) 16%, transparent);
-  }
-  .back-to-top__progress {
-    stroke: var(--primary);
-    stroke-linecap: round;
-    stroke-dasharray: 1 1;
-    stroke-dashoffset: calc(1 - var(--btt-progress));
-    transition: stroke-dashoffset 120ms linear;
-  }
-
-  .back-to-top__core {
-    position: relative;
-    isolation: isolate;
-    display: grid;
-    place-items: center;
-    inline-size: calc(100% - 14px);
-    block-size: calc(100% - 14px);
-    border-radius: 999px;
-    background: linear-gradient(135deg, var(--gradient-start), var(--gradient-mid));
-    color: var(--text-on-dark);
-    box-shadow: 0 10px 24px -12px var(--primary-glow), 0 2px 6px -2px rgba(0, 0, 0, 0.25);
-    transition: transform 200ms var(--world-ease), box-shadow 200ms var(--world-ease), filter 200ms var(--world-ease);
-  }
-  .back-to-top:hover .back-to-top__core {
-    transform: scale(1.06);
-  }
-  .back-to-top:active .back-to-top__core {
-    transform: scale(0.94);
-  }
-
-  /* ── Search trigger ────────────────────────────────────── */
-  .search-trigger {
+  /* ── 2. The quiet link ─────────────────────────────────── */
+  .quiet-link {
     position: relative;
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
-    min-block-size: var(--btn-height-sm);
-    padding-inline: 0.75rem;
-    border: 1px solid var(--border-subtle);
-    border-radius: 0.75rem;
-    background: color-mix(in srgb, var(--surface-2) 70%, transparent);
-    color: var(--muted-foreground);
-    font: inherit;
-    font-size: var(--btn-font-size-sm, 0.875rem);
-    line-height: 1.2;
-    cursor: pointer;
-    transition: color 150ms ease, border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease;
+    gap: 0.7em;
+    min-block-size: 2.75rem;
+    font-weight: 500;
+    color: inherit;
+    text-decoration: none;
   }
-  .search-trigger:hover {
-    color: var(--foreground);
-    border-color: color-mix(in srgb, var(--primary) 45%, transparent);
+  .quiet-link::before,
+  .quiet-link::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 0.35rem;
+    block-size: 1px;
+    background: currentColor;
+    opacity: 0.45;
   }
-  .search-trigger:focus-visible {
-    outline: 2px solid var(--primary);
-    outline-offset: 2px;
+  .quiet-link::after {
+    block-size: 2px;
+    background: var(--primary);
+    opacity: 1;
+    transform: scaleX(0);
+    transform-origin: var(--line-x) 50%;
+    transition: transform 380ms var(--ease-out);
   }
-  .search-trigger__icon {
-    flex-shrink: 0;
+  .quiet-link:focus-visible::after {
+    transform: none;
   }
-  .search-trigger__label {
-    white-space: nowrap;
+  @media (hover: hover) {
+    .quiet-link:hover::after {
+      transform: none;
+    }
+    .quiet-link:hover .quiet-link__arrow {
+      transform: translateX(0.3em);
+    }
   }
-  .search-trigger__kbd {
-    flex-shrink: 0;
-    padding: 0.125rem 0.375rem;
-    border: 1px solid var(--border-subtle);
-    border-radius: 0.375rem;
-    background: var(--surface-1);
-    color: var(--muted-foreground);
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    line-height: 1.3;
-    white-space: nowrap;
-    font-variant-numeric: tabular-nums;
+  .quiet-link__arrow {
+    flex: none;
+    inline-size: 1.45em;
+    block-size: 0.7em;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.25;
+    transition: transform 380ms var(--ease-out);
+  }
+  /* Mirrored, so its step goes the other way as well. */
+  .quiet-link__arrow--back,
+  [dir='rtl'] .quiet-link__arrow {
+    scale: -1 1;
+  }
+  [dir='rtl'] .quiet-link__arrow--back {
+    scale: 1 1;
   }
 
-  /* The omnibar: reads as an input, sized to the hero's measure. */
-  .search-trigger--field {
-    inline-size: 100%;
-    max-inline-size: 36rem;
-    min-block-size: 3.25rem;
-    padding-inline: 1.1rem 0.6rem;
-    gap: 0.75rem;
-    border-radius: 1rem;
-    background: var(--surface-1);
-    font-size: var(--btn-font-size-md, 0.9375rem);
-    text-align: start;
-    box-shadow: inset 0 1px 0 0 var(--specular-top), 0 12px 30px -24px rgba(0, 0, 0, 0.45);
+  /* ── 3. Fields: a line on the wall ─────────────────────── */
+  .ds-input {
+    border: 0;
+    border-radius: 0;
+    background:
+      linear-gradient(var(--primary), var(--primary)) var(--line-x) 100% / 0 2px no-repeat,
+      linear-gradient(var(--border-control), var(--border-control)) 0 100% / 100% 1px no-repeat;
+    color: var(--foreground);
+    transition: background-size 420ms var(--ease-out);
   }
-  .search-trigger--field .search-trigger__icon {
+  .ds-input::placeholder {
+    color: var(--muted-foreground);
+    opacity: 1;
+  }
+  /* The line that runs in is the focus ring of a field. */
+  .ds-input:is(:focus, :focus-visible, [aria-expanded='true']) {
+    outline: 2px solid transparent;
+    background-size: 100% 2px, 100% 1px;
+  }
+  .ds-input[aria-invalid='true'] {
+    background:
+      linear-gradient(var(--color-error), var(--color-error)) 0 100% / 100% 2px no-repeat;
+  }
+
+  /* ── 4. A board in front of the wall ───────────────────── */
+  /* Menus, lists and dialogs. No outline: light falls on the board, and it
+     throws one soft shadow. */
+  .surface-menu,
+  .ds-dialog {
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: var(--sc-wall-lit);
+    color: var(--foreground);
+    box-shadow: 0 28px 70px -24px color-mix(in srgb, var(--sc-shadow) 46%, transparent);
+  }
+  .ds-backdrop {
+    background: color-mix(in srgb, var(--sc-night) 58%, transparent);
+  }
+
+  /* ── 5. Switch ─────────────────────────────────────────── */
+  /* A line with a bead on it. */
+  .ds-toggle {
+    border-radius: 9999px;
+    background: color-mix(in srgb, var(--foreground) 14%, transparent);
+    box-shadow: inset 0 0 0 1px var(--border-control);
+  }
+  .ds-toggle[aria-checked='true'] {
+    background: var(--primary);
+    box-shadow: none;
+  }
+  .ds-toggle__bead {
+    border-radius: 9999px;
+    background: var(--foreground);
+  }
+  .ds-toggle[aria-checked='true'] .ds-toggle__bead {
+    background: var(--text-on-primary);
+  }
+
+  /* ── 6. Slider ─────────────────────────────────────────── */
+  /* The input is 44px tall so the whole strip can be touched; the line and
+     the bead are drawn inside it. --slider-share is the filled part. */
+  .ds-slider {
+    --slider-ink: var(--project-accent, var(--primary));
+    --slider-fill-direction: to right;
+    appearance: none;
+    display: block;
+    inline-size: 100%;
+    block-size: 2.75rem;
+    margin: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+  .ds-slider:dir(rtl) {
+    --slider-fill-direction: to left;
+  }
+  .ds-slider:disabled {
+    cursor: not-allowed;
+  }
+  .ds-slider::-webkit-slider-runnable-track {
+    block-size: 20px;
+    background: linear-gradient(
+      var(--slider-fill-direction),
+      var(--slider-ink) var(--slider-share, 0%),
+      var(--border-control) var(--slider-share, 0%)
+    ) 0 50% / 100% 2px no-repeat;
+  }
+  .ds-slider::-moz-range-track {
+    block-size: 1px;
+    background: var(--border-control);
+  }
+  .ds-slider::-moz-range-progress {
+    block-size: 2px;
+    background: var(--slider-ink);
+  }
+  .ds-slider::-webkit-slider-thumb {
+    appearance: none;
+    inline-size: 20px;
+    block-size: 20px;
+    border: 0;
+    border-radius: 9999px;
+    background: var(--slider-ink);
+  }
+  .ds-slider::-moz-range-thumb {
+    inline-size: 20px;
+    block-size: 20px;
+    border: 0;
+    border-radius: 9999px;
+    background: var(--slider-ink);
+  }
+  .ds-slider:focus-visible {
+    outline: none;
+  }
+  .ds-slider:focus-visible::-webkit-slider-thumb {
+    outline: 2px solid var(--slider-ink);
+    outline-offset: 3px;
+  }
+  .ds-slider:focus-visible::-moz-range-thumb {
+    outline: 2px solid var(--slider-ink);
+    outline-offset: 3px;
+  }
+
+  /* ── 7. Back to the top ────────────────────────────────── */
+  /* An arrow, and a line under it that grows as you read. */
+  .back-to-top {
+    --btt-progress: 0;
+    position: fixed;
+    z-index: 45;
+    inset-block-end: calc(1rem + var(--player-height, 0px));
+    inset-inline-end: max(0.75rem, calc(var(--page-gutter) - 0.75rem));
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    display: grid;
+    place-items: center;
+    border: 0;
+    border-radius: var(--btn-radius);
+    background: var(--background);
+    color: var(--foreground);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: opacity 220ms linear, transform 300ms var(--ease-out), color 180ms linear, visibility 0s linear 0s;
+  }
+  .back-to-top__arrow {
+    inline-size: 0.8rem;
+    block-size: 1.15rem;
+    margin-block-end: 0.25rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.4;
+  }
+  .back-to-top::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0.5rem;
+    inset-block-end: 0.3rem;
+    block-size: 1px;
+    background: var(--primary);
+    transform: scaleX(var(--btt-progress));
+    transform-origin: var(--line-x) 50%;
+  }
+  .back-to-top:hover {
     color: var(--primary);
   }
-  .search-trigger__placeholder {
-    flex: 1;
-    min-inline-size: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+  /* Reading on, the button would only lie over the words. It is there again on
+     the way up. At the closing shot the footer has its own way back. */
+  .back-to-top[data-visible='false'],
+  .back-to-top[data-reading]:not(:focus-visible),
+  :root:has(.site-footer[data-seen]) .back-to-top:not(:focus-visible) {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: opacity 200ms linear, transform 200ms var(--ease-out), visibility 0s linear 200ms;
   }
-  .search-trigger--field .search-trigger__kbd {
-    padding: 0.25rem 0.5rem;
+
+  /* ── 8. The audio player ───────────────────────────────── */
+  /* The bar along the bottom of the page while audio is loaded. The page
+     ends above it, and what floats at the bottom sits on top of it. */
+  :root:has(.mini-player) {
+    --player-height: 5.5rem;
+    scroll-padding-block-end: var(--player-height);
+  }
+  :root:has(.mini-player) body {
+    padding-block-end: var(--player-height);
+  }
+
+  /* ── 9. In an app prototype ────────────────────────────── */
+  [data-prototype] :is(.ds-btn--secondary, .ds-btn--tertiary)::before,
+  [data-prototype] :is(.ds-btn--secondary, .ds-btn--tertiary)::after {
+    content: none;
+  }
+  [data-prototype] .ds-btn--secondary {
+    padding-inline: var(--btn-padding-inline-md);
+    border: 1px solid var(--border-strong);
+    font-weight: 600;
+  }
+  [data-prototype] .ds-btn--tertiary {
+    padding-inline: var(--btn-padding-inline-sm);
+    font-weight: 600;
+  }
+  [data-prototype] .ds-btn:is(.ds-btn--secondary, .ds-btn--tertiary, .ds-btn--icon):hover {
+    background: var(--mark);
+    color: var(--mark-ink);
+  }
+  [data-prototype] .ds-btn--overlay {
+    border: 1px solid var(--btn-overlay-border);
+  }
+  [data-prototype] .ds-input {
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    background: var(--background);
+    padding-inline: 0.875rem;
+  }
+  [data-prototype] .ds-input:is(:focus-visible, [aria-expanded='true']) {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+  [data-prototype] :is(.surface-menu, .ds-dialog) {
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-lg);
+    background: var(--surface-1);
+    box-shadow: var(--surface-shadow-lg);
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .back-to-top,
-    .back-to-top[data-visible='false'],
-    .back-to-top__core,
-    .back-to-top__progress {
+    .ds-btn::after,
+    .ds-input,
+    .quiet-link::after,
+    .quiet-link__arrow,
+    .back-to-top {
       transition-duration: 0s;
     }
-    .back-to-top[data-visible='false'] {
-      transform: none;
-    }
-    .back-to-top:hover .back-to-top__core,
-    .back-to-top:active .back-to-top__core {
-      transform: none;
-    }
+  }
+}
+
+/* ── Focus ──────────────────────────────────────────────────
+   One ring for everything on the wall, in the accent colour. Fields
+   have their line instead. The app prototypes bring their own. */
+:where(a, button, summary, input, select, textarea, [tabindex], [role='button']):focus-visible:not([data-prototype] *, .ds-input, .ds-slider) {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+/* A heading or region that only receives focus from a link to it. */
+[tabindex='-1']:focus-visible:not([data-prototype] *) {
+  outline: none;
+}
+
+/* ── Panels without a box ───────────────────────────────────
+   A card or a panel is its content, with a hairline above it when it
+   stands among others. Two classes strong, so the padding a page still
+   gives it at the sides does not pull the words off the line of the page. */
+[data-world] :where(:not([data-prototype], [data-prototype] *)) {
+  &:is(.surface-panel, .surface-elevated, .theme-card-content, .theme-card-flex) {
+    background: none;
+    border-width: 1px 0 0;
+    border-color: var(--border-subtle);
+    box-shadow: none;
+    backdrop-filter: none;
+  }
+  &:is(.surface-panel, .surface-elevated, .theme-card-content, .theme-card-flex):where(:not(a, button, label, summary)) {
+    padding-inline: 0;
+  }
+  &.theme-card-content > *,
+  &.theme-card-flex > * {
+    padding-inline: 0;
+  }
+  /* No capitals, whatever a class asks for. */
+  &.uppercase {
+    text-transform: none;
+  }
+  /* Facts are words, not chips. */
+  &.ds-badge {
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+  &:is(.ds-badge--overlay, .ds-badge--glass) {
+    padding: 0.2em 0.6em;
+    background: var(--badge-overlay-bg);
+  }
+  &.ds-alert {
+    padding: 1rem 0 0;
+    border-width: 1px 0 0;
+  }
+  /* Icons are line drawings: no grey layer behind them. */
+  &.fa-duotone {
+    -webkit-text-stroke: 0.014em currentColor;
+  }
+  &.fa-duotone:not(.fa-swap-opacity)::after {
+    opacity: 0;
   }
 }

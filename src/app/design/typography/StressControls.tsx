@@ -9,7 +9,7 @@ import type { CopyItem } from './copy';
 import {
   backgroundBehind,
   contrast,
-  floorFor,
+  TEXT_FLOOR,
   formatRatio,
   intendedFamily,
   labelContrast,
@@ -36,7 +36,6 @@ interface ButtonResult {
   tracking: number;
   min: number;
   max: number;
-  floor: number;
 }
 
 export function Buttons({ world, appearance, locale, label }: ScopeProps & { label: CopyItem }) {
@@ -57,7 +56,6 @@ export function Buttons({ world, appearance, locale, label }: ScopeProps & { lab
           tracking: cs.letterSpacing === 'normal' ? 0 : px(cs.letterSpacing) / size,
           min: ratios?.min ?? 0,
           max: ratios?.max ?? 0,
-          floor: floorFor(el),
         };
       });
       return out;
@@ -66,20 +64,20 @@ export function Buttons({ world, appearance, locale, label }: ScopeProps & { lab
   );
 
   const contexts = [
-    { id: 'body', cls: 'type-body', title: 'In running text (type-body)' },
-    { id: 'ui', cls: 'type-ui-body', title: 'In a toolbar or card (type-ui-body)' },
+    { id: 'body', cls: 'type-body', title: 'In a text (type-body)' },
+    { id: 'ui', cls: 'type-ui-body', title: 'In a toolbar (type-ui-body)' },
   ];
 
   return (
-    <div ref={ref} className="space-y-6">
+    <div ref={ref} className="space-y-10">
       {contexts.map((context) => (
-        <div key={context.id} className="space-y-3">
-          <div dir="ltr" lang="en" className="type-ui-label text-[var(--muted-foreground)]">
+        <div key={context.id} className="space-y-5">
+          <h3 dir="ltr" lang="en" className="type-h4">
             {context.title}
-          </div>
-          <div className="grid gap-4 md:grid-cols-2">
+          </h3>
+          <div className="grid gap-x-8 gap-y-8 xl:grid-cols-2">
             {(['primary', 'secondary'] as const).map((variant) => (
-              <div key={variant} className="surface-panel space-y-3 rounded-2xl p-4">
+              <div key={variant} className="space-y-4">
                 <LangScope world={world} appearance={appearance} locale={locale} className={context.cls}>
                   <div className="flex flex-wrap items-center gap-3">
                     {(['sm', 'md', 'lg'] as const).map((size) => (
@@ -89,18 +87,18 @@ export function Buttons({ world, appearance, locale, label }: ScopeProps & { lab
                     ))}
                   </div>
                 </LangScope>
-                <ul dir="ltr" lang="en" className="type-ui-meta space-y-1">
+                <ul dir="ltr" lang="en" className="type-ui-body space-y-1">
                   {(['sm', 'md', 'lg'] as const).map((size) => {
                     const r = results?.[`${context.id}-${variant}-${size}`];
                     return (
                       <li key={size}>
                         {r ? (
-                          <Verdict pass={r.size >= r.floor - 0.05 && r.min >= 4.5}>
+                          <Verdict pass={r.size >= TEXT_FLOOR - 0.05 && r.min >= 4.5}>
                             {variant} {size}: {round(r.size)}px · {r.face} {r.weight}
                             {r.transform !== 'none' ? ` · ${r.transform}` : ''}
                             {r.tracking ? ` · ${round(r.tracking, 3)}em` : ''} · {formatRatio(r.min)}
                             {r.max - r.min > 0.05 ? `–${formatRatio(r.max)}` : ''}
-                            {r.size < r.floor - 0.05 ? ` · under the ${r.floor}px floor` : ''}
+                            {r.size < TEXT_FLOOR - 0.05 ? ` · smaller than ${TEXT_FLOOR}px` : ''}
                           </Verdict>
                         ) : (
                           `${variant} ${size}: measuring…`
@@ -114,7 +112,7 @@ export function Buttons({ world, appearance, locale, label }: ScopeProps & { lab
           </div>
         </div>
       ))}
-      <p dir="ltr" lang="en" className="type-ui-meta text-[var(--muted-foreground)]">
+      <p dir="ltr" lang="en" className="type-ui-body text-quiet">
         Label: {label.source}.
       </p>
     </div>
@@ -149,7 +147,7 @@ export function LinkInText({ world, appearance, locale, siteWorld }: ScopeProps 
   );
 
   return (
-    <div className="surface-panel mt-8 space-y-3 rounded-2xl p-5">
+    <div className="mt-14 space-y-5">
       <div ref={ref}>
         <LangScope world={world} appearance={appearance} locale={locale}>
           <Prose>
@@ -163,7 +161,7 @@ export function LinkInText({ world, appearance, locale, siteWorld }: ScopeProps 
           </Prose>
         </LangScope>
       </div>
-      <ul dir="ltr" lang="en" className="type-ui-meta space-y-1 border-t border-[var(--border-subtle)] pt-3">
+      <ul dir="ltr" lang="en" className="type-ui-body space-y-1">
         {!result ? (
           <li>Measuring…</li>
         ) : (
@@ -187,7 +185,7 @@ export function LinkInText({ world, appearance, locale, siteWorld }: ScopeProps 
               </Verdict>
             </li>
             {world !== siteWorld && (
-              <li className="text-[var(--muted-foreground)]">
+              <li className="text-quiet">
                 Link styling in prose is a page-level rule in some worlds; with the site in {WORLD_NAMES[siteWorld]}, this
                 shows {WORLD_NAMES[siteWorld]}&apos;s rule, not {WORLD_NAMES[world]}&apos;s.
               </li>

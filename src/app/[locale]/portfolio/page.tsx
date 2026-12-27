@@ -1,6 +1,11 @@
-import PortfolioClient from '@/components/portfolio/PortfolioClient';
+import React from 'react';
 import { Metadata } from 'next';
+import Navigation from '@/components/Navigation';
+import GalleryOpening from '@/components/portfolio/work-index/GalleryOpening';
+import WorkIndex from '@/components/portfolio/work-index/WorkIndex';
+import '@/components/portfolio/work-index/gallery.css';
 import { i18n, alternateLanguages } from '@/i18n';
+import { longestWord } from '@/utils/title-size';
 import { getTranslation } from '@/utils/translations';
 import { publishedProjects } from '@/content/portfolio';
 
@@ -28,6 +33,22 @@ export async function generateMetadata({
   };
 }
 
-export default function PortfolioPage() {
-  return <PortfolioClient />;
+/** The gallery: a long wall in the house, a window at its end, and every work in its frame. */
+export default async function PortfolioPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const title = getTranslation(locale, 'portfolioPage.title');
+
+  return (
+    <div className="min-h-screen bg-background text-foreground">
+      <Navigation />
+      <main id="main-content" className="gallery-page" data-under-header="">
+        <header className="gallery-head">
+          <h1 style={{ '--longest': longestWord(title).toFixed(2) } as React.CSSProperties}>{title}</h1>
+          <p>{getTranslation(locale, 'portfolioPage.description', { count: publishedProjects.length })}</p>
+        </header>
+        <GalleryOpening />
+        <WorkIndex locale={locale} />
+      </main>
+    </div>
+  );
 }

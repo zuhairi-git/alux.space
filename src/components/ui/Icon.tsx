@@ -6,10 +6,7 @@ export type IconSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | 'display';
 export type IconVariant = 'outline' | 'filled';
 /** decorative: aria-hidden="true" | standalone: renders aria-label, requires label prop */
 export type IconPurpose = 'decorative' | 'standalone';
-export type IconSurfaceSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
 export type IconTone = 'current' | 'default' | 'muted' | 'primary' | 'accent' | 'inverse';
-export type IconSurfaceTone = 'neutral' | 'primary' | 'accent' | 'inverse';
-type IconSurfaceShape = 'square' | 'circle';
 
 export interface IconProps {
   /** Semantic icon name (legacy Material Symbols naming, translated to Font Awesome glyphs) */
@@ -40,6 +37,7 @@ const materialToFontAwesome: Record<string, string> = {
   apps: 'grid-2',
   arrow_back: 'arrow-left',
   arrow_forward: 'arrow-right',
+  arrow_downward: 'arrow-down',
   arrow_upward: 'arrow-up',
   attach_file: 'paperclip',
   auto_awesome: 'sparkles',
@@ -291,14 +289,6 @@ const sizeMap: Record<IconSize, string> = {
   display: 'var(--icon-size-display)',
 };
 
-const surfaceMap: Record<IconSurfaceSize, { boxSize: string; radius: string; iconSize: IconSize }> = {
-  xs: { boxSize: 'var(--icon-surface-size-xs)', radius: 'var(--icon-surface-radius-xs)', iconSize: 'xs' },
-  sm: { boxSize: 'var(--icon-surface-size-sm)', radius: 'var(--icon-surface-radius-sm)', iconSize: 'sm' },
-  md: { boxSize: 'var(--icon-surface-size-md)', radius: 'var(--icon-surface-radius-md)', iconSize: 'md' },
-  lg: { boxSize: 'var(--icon-surface-size-lg)', radius: 'var(--icon-surface-radius-lg)', iconSize: 'lg' },
-  xl: { boxSize: 'var(--icon-surface-size-xl)', radius: 'var(--icon-surface-radius-xl)', iconSize: 'xl' },
-};
-
 const toneMap: Record<IconTone, string> = {
   current: 'currentColor',
   default: 'var(--foreground)',
@@ -307,39 +297,6 @@ const toneMap: Record<IconTone, string> = {
   accent: 'var(--accent-text)',
   inverse: 'var(--text-on-primary)',
 };
-
-const surfaceToneMap: Record<IconSurfaceTone, { background: string; border: string; iconTone: IconTone }> = {
-  neutral: {
-    background: 'color-mix(in srgb, var(--foreground) 8%, transparent)',
-    border: 'color-mix(in srgb, var(--foreground) 10%, transparent)',
-    iconTone: 'default',
-  },
-  primary: {
-    background: 'color-mix(in srgb, var(--primary) 14%, transparent)',
-    border: 'color-mix(in srgb, var(--primary) 22%, transparent)',
-    iconTone: 'primary',
-  },
-  accent: {
-    background: 'color-mix(in srgb, var(--accent-text) 14%, transparent)',
-    border: 'color-mix(in srgb, var(--accent-text) 22%, transparent)',
-    iconTone: 'accent',
-  },
-  inverse: {
-    background: 'var(--primary)',
-    border: 'transparent',
-    iconTone: 'inverse',
-  },
-};
-
-export interface IconSurfaceProps extends Omit<IconProps, 'className' | 'style'> {
-  surfaceSize?: IconSurfaceSize;
-  surfaceTone?: IconSurfaceTone;
-  shape?: IconSurfaceShape;
-  className?: string;
-  surfaceStyle?: React.CSSProperties;
-  iconClassName?: string;
-  iconStyle?: React.CSSProperties;
-}
 
 function joinClassNames(...values: Array<string | undefined>) {
   return values.filter(Boolean).join(' ');
@@ -385,55 +342,5 @@ export default function Icon({
       aria-label={purpose === 'standalone' ? label : undefined}
       role={purpose === 'standalone' ? 'img' : undefined}
     />
-  );
-}
-
-export function IconSurface({
-  surfaceSize = 'md',
-  surfaceTone,
-  shape = 'square',
-  className,
-  surfaceStyle,
-  iconClassName,
-  iconStyle,
-  size,
-  tone,
-  ...iconProps
-}: IconSurfaceProps) {
-  const surfaceEntry = surfaceMap[surfaceSize];
-  const surfaceToneEntry = surfaceTone ? surfaceToneMap[surfaceTone] : undefined;
-
-  return (
-    <span
-      className={className}
-      data-icon-surface={surfaceSize}
-      data-icon-surface-tone={surfaceTone}
-      style={{
-        display: 'inline-flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        width: surfaceEntry.boxSize,
-        height: surfaceEntry.boxSize,
-        minWidth: surfaceEntry.boxSize,
-        minHeight: surfaceEntry.boxSize,
-        borderRadius: shape === 'circle' ? '9999px' : surfaceEntry.radius,
-        flexShrink: 0,
-        ...(surfaceToneEntry
-          ? {
-              backgroundColor: surfaceToneEntry.background,
-              border: `1px solid ${surfaceToneEntry.border}`,
-            }
-          : null),
-        ...surfaceStyle,
-      }}
-    >
-      <Icon
-        {...iconProps}
-        size={size ?? surfaceEntry.iconSize}
-        tone={tone ?? surfaceToneEntry?.iconTone}
-        className={iconClassName}
-        style={iconStyle}
-      />
-    </span>
   );
 }

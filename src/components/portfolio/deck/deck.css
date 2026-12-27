@@ -1,0 +1,351 @@
+/* The executive deck.
+
+   A slide has two forms. On a wide stage it is a 16:9 frame whose type and
+   spacing are measured against the stage (cqi), so it scales as one picture.
+   On a narrow one it is an ordinary column at the site's own type sizes, as
+   tall as its text needs. Both use the same markup and the same type roles:
+   only the size tokens change.
+
+   Without JavaScript every slide is shown, in order. */
+
+.deck {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  color: var(--foreground);
+}
+
+.deck:focus {
+  outline: none;
+}
+
+/* As wide as the page allows, but never so wide that the slide, its controls
+   and the site navigation do not fit on the screen together. */
+.deck-measure {
+  inline-size: 100%;
+  max-inline-size: max(56rem, calc((100svh - var(--header-height) - 12.5rem) * 16 / 9));
+  margin-inline: auto;
+}
+
+.deck-stage {
+  container: deck / inline-size;
+  border-block: var(--rule-width-strong) solid var(--border-strong);
+  touch-action: pan-y pinch-zoom;
+}
+
+.deck-slide {
+  --deck-pad: 1.5rem;
+  --deck-gap: 1.5rem;
+  /* On the page the text starts where the rules start. */
+  --deck-pad-inline: 0px;
+  position: relative;
+  display: none;
+  flex-direction: column;
+  gap: var(--deck-gap);
+  min-block-size: 30rem;
+  padding: var(--deck-pad) var(--deck-pad-inline);
+  overflow-wrap: break-word;
+}
+
+.deck-slide[data-current] {
+  display: flex;
+}
+
+@container deck (max-width: 39.99rem) {
+  .deck-slide {
+    --type-title-size: clamp(2.75rem, 12.5cqi, 5rem);
+    --type-display-size: clamp(2.5rem, 11cqi, 4.5rem);
+  }
+}
+
+@container deck (min-width: 40rem) {
+  .deck-slide {
+    --deck-pad: 2.5rem;
+    --deck-gap: 2rem;
+  }
+}
+
+@container deck (min-width: 56rem) {
+  .deck-slide {
+    --deck-pad: 4.4cqi;
+    --deck-gap: 2.4cqi;
+    --deck-text-scale: 1;
+    --type-title-size: 8.6cqi;
+    --type-display-size: 6.2cqi;
+    --type-h1-size: 4.1cqi;
+    --type-h2-size: 2.9cqi;
+    --type-h3-size: 2.05cqi;
+    --type-h4-size: 1.6cqi;
+    --type-metric-size: 3.4cqi;
+    --type-lead-size: calc(1.85cqi * var(--deck-text-scale));
+    --type-body-size: max(1rem, calc(1.45cqi * var(--deck-text-scale)));
+    --type-body-sm-size: max(0.875rem, calc(1.27cqi * var(--deck-text-scale)));
+    --type-micro-size: max(0.875rem, calc(1.05cqi * var(--deck-text-scale)));
+    aspect-ratio: 16 / 9;
+    /* Longer text makes the slide taller; it is never cut. */
+    min-block-size: auto;
+  }
+
+  .deck-slide:is(:lang(ar), :lang(fa)) {
+    --deck-text-scale: 1.03;
+    /* Arabic lines are taller, so the space between them is a little less. */
+    --deck-gap: 2cqi;
+    --type-title-size: 7.4cqi;
+  }
+}
+
+/* The site fades and lifts cards and text as the page scrolls
+   (ScrollState.tsx). A slide is read as one picture, so it stands still. */
+.deck :is(h2, h3, p, li, div) {
+  opacity: 1 !important;
+  translate: none !important;
+}
+
+/* A part of a slide, or a whole one, under the highlighter. Everything on it is ink. */
+.deck-mark,
+.deck-slide[data-tone='mark'] {
+  --foreground: var(--mark-ink);
+  --muted-foreground: var(--mark-ink);
+  --border-strong: var(--mark-ink);
+  --focus-ring: var(--mark-ink);
+  background: var(--mark);
+  color: var(--mark-ink);
+}
+
+.deck-slide[data-tone='mark'] {
+  --deck-pad-inline: var(--deck-pad);
+}
+
+/* Steps in order hang on one line: beside them on a narrow stage, above them
+   on a wide one. */
+.deck-line {
+  padding-inline-start: 1.5rem;
+  border-inline-start: var(--rule-width-strong) solid var(--border-strong);
+}
+
+/* Two sides with a line between them. */
+.deck-side + .deck-side {
+  border-block-start: var(--rule-width-strong) solid var(--border-strong);
+}
+
+@container deck (min-width: 56rem) {
+  .deck-line {
+    padding-inline-start: 0;
+    padding-block-start: 1.6cqi;
+    border-inline-start: 0;
+    border-block-start: var(--rule-width-strong) solid var(--border-strong);
+  }
+
+  .deck-side {
+    padding-inline-end: 3cqi;
+  }
+
+  .deck-side + .deck-side {
+    padding-inline: 3cqi 0;
+    border-block-start: 0;
+    border-inline-start: var(--rule-width-strong) solid var(--border-strong);
+  }
+}
+
+/* Name and number, for paper and for a reader without JavaScript. On screen
+   the controls show the number. */
+.deck-folio {
+  display: none;
+}
+
+/* ── Changing slides ───────────────────────────────────────── */
+
+@media (prefers-reduced-motion: no-preference) {
+  .deck[data-direction] .deck-slide[data-current] {
+    animation: deck-enter 320ms var(--world-ease, ease-out);
+  }
+}
+
+.deck[data-direction='forward'] { --deck-shift: 2rem; }
+.deck[data-direction='back'] { --deck-shift: -2rem; }
+[dir='rtl'] .deck[data-direction='forward'] { --deck-shift: -2rem; }
+[dir='rtl'] .deck[data-direction='back'] { --deck-shift: 2rem; }
+
+@keyframes deck-enter {
+  from {
+    opacity: 0;
+    transform: translateX(var(--deck-shift));
+  }
+}
+
+/* ── Controls ──────────────────────────────────────────────── */
+
+/* On a small screen a slide can be taller than the screen, so the controls
+   sit above it and stay in view, under the site header. */
+.deck-controls {
+  order: -1;
+  position: sticky;
+  inset-block-start: var(--header-height);
+  z-index: 20;
+  background: var(--background);
+}
+
+@media (min-width: 64rem) {
+  .deck-controls {
+    order: 0;
+    position: relative;
+    inset-block-start: auto;
+  }
+}
+
+.deck-panel {
+  inset-inline-end: 0;
+  inset-block-start: 100%;
+  max-block-size: min(32rem, 65svh);
+  padding: 0.25rem 1.25rem 1rem;
+  background: var(--background);
+  border: var(--rule-width-strong) solid var(--border-strong);
+}
+
+@media (min-width: 64rem) {
+  .deck-panel {
+    inset-block: auto calc(100% + 0.5rem);
+  }
+}
+
+/* A choice in a panel: a row of text, as tall as it needs to be. */
+.deck .deck-panel .deck-row {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: 0.25rem;
+  inline-size: 100%;
+  block-size: auto;
+  min-block-size: 2.75rem;
+  padding: 0.75rem 0;
+  background: none;
+  color: var(--foreground);
+  font-size: var(--type-body-size);
+  font-weight: 400;
+  text-align: start;
+  text-decoration: none;
+  white-space: normal;
+}
+.deck .deck-panel .deck-row--numbered {
+  display: grid;
+  grid-template-columns: 2ch minmax(0, 1fr);
+  align-items: baseline;
+  column-gap: 1rem;
+}
+.deck .deck-panel .deck-row[aria-current],
+.deck .deck-panel .deck-row[aria-current] * {
+  color: var(--mark-ink);
+  font-weight: 600;
+}
+
+/* The keyboard help is for a keyboard. */
+@media (hover: none) {
+  .deck-keys {
+    display: none;
+  }
+}
+
+/* ── Full screen ───────────────────────────────────────────── */
+
+.deck:fullscreen {
+  gap: 0;
+  overflow-y: auto;
+  background: var(--background);
+}
+
+.deck:fullscreen::backdrop {
+  background: var(--background);
+}
+
+.deck:fullscreen .deck-stage {
+  flex: none;
+  max-inline-size: calc((100dvh - 4rem) * 16 / 9);
+  margin-block: auto;
+  border: 0;
+}
+
+.deck:fullscreen .deck-slide {
+  --deck-pad-inline: var(--deck-pad);
+}
+
+.deck:fullscreen .deck-controls {
+  max-inline-size: none;
+  padding-inline: var(--page-gutter);
+}
+
+.deck:fullscreen .deck-keys {
+  display: none;
+}
+
+@media (max-width: 63.99rem) {
+  .deck:fullscreen .deck-stage {
+    max-inline-size: none;
+    margin-block: 0 auto;
+  }
+
+  .deck:fullscreen .deck-controls {
+    inset-block-start: 0;
+  }
+}
+
+/* ── Paper ─────────────────────────────────────────────────── */
+
+/* One slide to a landscape page. Everything that is not the deck, inside it
+   or around it is left out. The page size is set beside the deck, in Deck.tsx,
+   so it is gone once the visitor leaves this page. */
+@media print {
+  html:has(.deck),
+  html:has(.deck) body {
+    min-block-size: 0;
+    margin: 0;
+    padding: 0;
+    background: none;
+  }
+
+  body:has(.deck) *:not(.deck, .deck *, :has(.deck)) {
+    display: none !important;
+  }
+
+  body:has(.deck) *:has(.deck) {
+    max-inline-size: none !important;
+    min-block-size: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .deck,
+  .deck-stage {
+    display: block;
+    max-inline-size: none;
+    border: 0;
+  }
+
+  .deck-controls,
+  .deck-keys,
+  .deck [role='status'] {
+    display: none !important;
+  }
+
+  .deck-slide,
+  .deck-slide[data-current] {
+    --deck-pad-inline: var(--deck-pad);
+    display: flex;
+    animation: none !important;
+    break-inside: avoid;
+    break-after: page;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .deck-slide:last-of-type {
+    break-after: auto;
+  }
+
+  .deck-folio {
+    position: absolute;
+    inset-inline: var(--deck-pad);
+    inset-block-end: calc(var(--deck-pad) * 0.36);
+    display: flex;
+    justify-content: space-between;
+  }
+}

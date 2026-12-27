@@ -126,7 +126,7 @@ export function CopilotBody({ focusOnMount = false }: { focusOnMount?: boolean }
                 size="sm"
                 disabled={thinking}
                 onClick={() => send(prompt)}
-                className="h-auto! min-h-11 w-full justify-start! rounded-xl! border border-[var(--border-strong)] px-3! py-2 text-left text-[var(--foreground)]! sm:min-h-9 rtl:text-right"
+                className="h-auto! min-h-11 w-full justify-start! rounded-xl! border border-[var(--border-strong)] px-3! py-2 text-start text-[var(--foreground)]! sm:min-h-9"
               >
                 <span className="whitespace-normal">{prompt}</span>
               </Button>

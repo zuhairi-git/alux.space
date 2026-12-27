@@ -4,9 +4,10 @@ import {
   backgroundBehind,
   contrast,
   fitInColumn,
-  floorFor,
+  TEXT_FLOOR,
   formatRatio,
   intendedFamily,
+  isArabicScript,
   labelContrast,
   loadFontsFor,
   matchWeight,
@@ -28,7 +29,8 @@ import { round } from './shared';
 
 /** The roles probed in every world (the deprecated aliases are left out). */
 export const ROLES: TextVariant[] = [
-  'display', 'h1', 'h2', 'h3', 'h4', 'lead', 'reading', 'body', 'body-sm', 'caption', 'micro', 'kicker', 'metric',
+  'title', 'statement', 'display', 'h1', 'h2', 'h3', 'h4', 'lead', 'reading', 'body', 'body-sm', 'caption', 'micro',
+  'kicker', 'metric',
   'ui-title', 'ui-heading', 'ui-body', 'ui-label', 'ui-meta', 'ui-data', 'ui-metric',
 ];
 
@@ -39,7 +41,6 @@ export interface Control {
 }
 
 export interface CardResult {
-  floor: number;
   faces: { heading: string; text: string; kicker: string };
   /** Letters the language needs that the face does not draw. */
   coverage: { heading: string[]; text: string[] };
@@ -81,7 +82,7 @@ export async function measureCard(card: HTMLElement): Promise<CardResult> {
   );
 
   const locale = (card.getAttribute('lang') ?? 'en') as Locale;
-  const sample = locale === 'ar' ? 'أبجد' : 'RagQy';
+  const sample = isArabicScript(locale) ? 'أبجد' : 'RagQy';
   const roles = Array.from(card.querySelectorAll<HTMLElement>('[data-role]'));
   const roleEl = (role: string) => roles.find((r) => r.dataset.role === role) ?? null;
   const faceOf = (role: string) => {
@@ -135,7 +136,6 @@ export async function measureCard(card: HTMLElement): Promise<CardResult> {
   const fitsAt = wordRoles.find((role) => (fits[`word-${role}`]?.overflow ?? 1) <= 0.5) ?? null;
 
   return {
-    floor: floorFor(card),
     faces: { heading: faceOf('h2'), text: faceOf('body'), kicker: faceOf('kicker') },
     coverage,
     text: lowest(card, '--foreground', surfaces),
@@ -171,13 +171,13 @@ const ratioCell = (value: number | null, min: number): Cell => ({
   pass: value === null ? null : value >= min,
 });
 
-const controlCell = (control: Control | null, floor: number): Cell =>
+const controlCell = (control: Control | null): Cell =>
   control
     ? {
         value: `${round(control.size)}px · ${formatRatio(control.min)}${
           control.max - control.min > 0.05 ? `–${formatRatio(control.max)}` : ''
         }`,
-        pass: control.size >= floor - 0.05 && control.min >= 4.5,
+        pass: control.size >= TEXT_FLOOR - 0.05 && control.min >= 4.5,
       }
     : { value: 'n/a', pass: null };
 
@@ -209,7 +209,7 @@ export const ROWS: Array<{ label: string; note?: string; cell: (r: CardResult, l
     note: 'as rendered, on its own background; 4.5:1',
     cell: (r) => ({
       value: `${round(r.kicker.size)}px · ${formatRatio(r.kicker.ratio)}`,
-      pass: r.kicker.ratio === null ? null : r.kicker.ratio >= 4.5 && r.kicker.size >= r.floor - 0.05,
+      pass: r.kicker.ratio === null ? null : r.kicker.ratio >= 4.5 && r.kicker.size >= TEXT_FLOOR - 0.05,
     }),
   },
   {
@@ -217,8 +217,8 @@ export const ROWS: Array<{ label: string; note?: string; cell: (r: CardResult, l
     note: '--text-subtle; information only',
     cell: (r) => ({ value: formatRatio(r.subtle), pass: null }),
   },
-  { label: 'Primary button', note: 'label size and contrast on its fill', cell: (r) => controlCell(r.primaryButton, r.floor) },
-  { label: 'Secondary button', cell: (r) => controlCell(r.secondaryButton, r.floor) },
+  { label: 'Primary button', note: 'label size and contrast on its fill', cell: (r) => controlCell(r.primaryButton) },
+  { label: 'Secondary button', cell: (r) => controlCell(r.secondaryButton) },
   {
     label: 'Link underline',
     note: 'on the page; 3:1. † a page-level rule in some worlds',
@@ -229,8 +229,8 @@ export const ROWS: Array<{ label: string; note?: string; cell: (r: CardResult, l
   },
   {
     label: 'Smallest text',
-    note: 'all roles and controls; floor 12px (13px Arabic)',
-    cell: (r) => ({ value: `${round(r.smallest.size)}px ${r.smallest.what}`, pass: r.smallest.size >= r.floor - 0.05 }),
+    note: 'all roles and controls; at least 14px',
+    cell: (r) => ({ value: `${round(r.smallest.size)}px ${r.smallest.what}`, pass: r.smallest.size >= TEXT_FLOOR - 0.05 }),
   },
   {
     label: 'Weights the face lacks',
@@ -238,8 +238,8 @@ export const ROWS: Array<{ label: string; note?: string; cell: (r: CardResult, l
     cell: (r) => ({ value: r.weights.length ? r.weights.join('; ') : 'none', pass: r.weights.length === 0 }),
   },
   {
-    label: 'Phone: Home hero',
-    note: 'display at 375px',
+    label: 'Phone: opening sentence',
+    note: 'the statement of Home at 375px',
     cell: (r) =>
       r.hero
         ? {

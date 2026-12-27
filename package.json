@@ -2,20 +2,27 @@
   "name": "alux.space",
   "version": "0.1.0",
   "private": true,
+  "sideEffects": [
+    "**/*.css"
+  ],
   "engines": {
     "node": ">=20.10.0"
   },
   "scripts": {
     "dev": "node scripts/dev-with-open.js",
-    "prebuild": "node scripts/validate-text-integrity.js && node scripts/validate-locales.js && node scripts/validate-content.js",
+    "prebuild": "node scripts/validate-text-integrity.js && node scripts/validate-locales.js && node scripts/validate-content.js && node scripts/subset-icons.js --check",
     "build": "node scripts/run-build.js",
-    "build:direct": "next build && node scripts/inject-html-lang.js && node scripts/inject-font-preloads.js && node scripts/seo-build.js",
+    "build:direct": "next build",
     "postbuild": "node -e \"const fs = require('fs'); fs.rmSync('out/cache', { recursive: true, force: true });\"",
     "build:clean": "Remove-Item -Recurse -Force .next -ErrorAction SilentlyContinue; echo done",
     "clean:out-cache": "node -e \"const fs = require('fs'); fs.rmSync('out/cache', { recursive: true, force: true });\"",
     "lint:text": "node scripts/validate-text-integrity.js",
     "lint:locales": "node scripts/validate-locales.js",
     "lint:content": "node scripts/validate-content.js",
+    "icons": "node scripts/subset-icons.js",
+    "lint:icons": "node scripts/subset-icons.js --check",
+    "check:budgets": "node scripts/check-budgets.js",
+    "check:smoke": "node scripts/smoke-test.js",
     "start": "next start",
     "lint": "next lint",
     "snapshots:baseline": "node scripts/visual-snapshots.js baseline",
@@ -24,7 +31,7 @@
     "seo:monitor": "node scripts/seo-dev.js monitor",
     "seo:watch": "node scripts/seo-dev.js watch",
     "build:isolated": "node scripts/build-isolated.js",
-    "precommit": "npm run lint:text && npm run lint:locales && npm run lint:content && npm run lint && npm run seo:audit"
+    "precommit": "npm run lint:text && npm run lint:locales && npm run lint:content && npm run lint:icons && npm run lint && npm run seo:audit"
   },
   "dependencies": {
     "@headlessui/react": "^2.2.4",
@@ -52,10 +59,13 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "autoprefixer": "^10.4.21",
+    "axe-core": "^4.14.1",
     "eslint": "^9",
     "eslint-config-next": "15.3.0",
     "postcss": "^8.5.3",
     "puppeteer": "^23.0.0",
+    "sharp": "^0.34.5",
+    "subset-font": "^2.10.0",
     "tailwindcss": "^4.1.4",
     "typescript": "^5"
   }

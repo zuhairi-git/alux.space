@@ -83,7 +83,7 @@ function LanguageVeil() {
   const { transitions } = useWorld();
   const { phase, target } = transitions.language;
 
-  // If the exit animation never reports (animations disabled), lift anyway.
+  // If the exit animation never reports (no movement), lift anyway.
   useEffect(() => {
     if (phase !== 'revealing') return;
     const timer = window.setTimeout(finishLanguageReveal, 700);
@@ -134,7 +134,7 @@ function TravelStatus({ t }: { t: (key: string, p?: Record<string, string>) => s
   const name = t(getWorld(target).nameKey);
   return (
     <div className="world-travel-status">
-      <div className="world-travel-status__pill surface-floating" role="status">
+      <div className="world-travel-status__note surface-menu" role="status">
         <WorldLoader world={target} size="sm" />
         <span className="type-ui-label">{t('loading.world', { world: name })}</span>
         <Button variant="tertiary" size="sm" onClick={cancelTravel}>
@@ -170,7 +170,7 @@ function UndoTravel({ t }: { t: (key: string, p?: Record<string, string>) => str
     <div className="world-travel-status">
       {/* Not a live region: WorldLayer already announces the new world. */}
       <div
-        className="world-travel-status__pill world-travel-status__pill--undo surface-floating"
+        className="world-travel-status__note surface-menu"
         // Touch has no hover: a tap would otherwise hold the message open.
         onPointerEnter={(event) => event.pointerType === 'mouse' && setHeld(true)}
         onPointerLeave={() => setHeld(false)}

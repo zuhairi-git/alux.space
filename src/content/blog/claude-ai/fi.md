@@ -74,4 +74,4 @@ Claude AI:n ja vastaavien teknologioiden tulevaisuudessa on valtava potentiaali:
 * Parempi saavutettavuus
 * Saumattomampi arjen integrointi
 
-> Kun tekoäly jatkaa kehittymistään, on tärkeää säilyttää tasapaino teknologisen kehityksen ja inhimillisten arvojen välillä, jotta nämä työkalut tukevat eivätkä korvaa ihmisten kykyjä.
+> Kun tekoäly jatkaa kehittymistään, on tärkeää säilyttää tasapaino teknologisen kehityksen ja inhimillisten arvojen välillä, jotta nämä työkalut ==tukevat eivätkä korvaa ihmisten kykyjä.==

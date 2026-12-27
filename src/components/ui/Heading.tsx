@@ -9,14 +9,15 @@ import React from 'react';
  * the outline and still be set at `h4` size, without anyone picking the wrong
  * tag to get the size they want.
  *
- *   <Heading level={1} size="display">Ali Al-Zuhairi</Heading>
+ *   <Heading level={1} size="title">Career Coach</Heading>            (a case study)
+ *   <Heading level={1} size="statement">{marked(t.statement)}</Heading>
  *   <Heading level={2}>Selected work</Heading>
  *   <Heading level={3} size="h4">Card title</Heading>
  *   <Heading level={2} size="ui-title">Portal settings</Heading>
  */
 
 export type HeadingLevel = 1 | 2 | 3 | 4 | 5 | 6;
-export type HeadingSize = 'display' | 'h1' | 'h2' | 'h3' | 'h4' | 'ui-title' | 'ui-heading';
+export type HeadingSize = 'title' | 'statement' | 'display' | 'h1' | 'h2' | 'h3' | 'h4' | 'ui-title' | 'ui-heading';
 
 type HeadingOwnProps = {
   level: HeadingLevel;
@@ -30,6 +31,8 @@ export type HeadingProps = HeadingOwnProps &
 
 // Written out in full so Tailwind can see the class names.
 const SIZES: Record<HeadingSize, string> = {
+  title:        'type-title',
+  statement:    'type-statement',
   display:      'type-display',
   h1:           'type-h1',
   h2:           'type-h2',

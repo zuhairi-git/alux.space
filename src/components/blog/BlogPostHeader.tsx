@@ -1,152 +1,86 @@
 'use client';
 
-import React from 'react';
+import React, { type CSSProperties } from 'react';
 import Image from 'next/image';
-import Link from 'next/link';
-import { Button, Icon } from '@/design-system';
+import ArrowLink from '@/components/ui/ArrowLink';
 import { useLanguage } from '@/context/LanguageContext';
 import { useTranslations } from '@/hooks/useTranslations';
-import { useGlobalAudio } from '@/context/AudioPlayerContext';
+import { isPostTranslated, postCopy } from '@/content/blog';
+import type { Post } from '@/content/schema';
 import { localizePath } from '@/i18n';
 import { formatDate, toISOString } from '@/utils/dateUtils';
-import { topicLabel } from '@/content/blog/topics';
+import { readingTimeLabel } from '@/utils/readingTime';
+import { fitTitle, longestWord } from '@/utils/title-size';
+import Pane from './Pane';
+import { Colon, splitTitle, withMark } from './title';
+import './reading.css';
 
-interface BlogPostHeaderProps {
-  title: string;
-  description: string;
-  publishedDate: string;
-  readTime: string;
-  author: string;
-  tags: string[];
-  image: string;
-  /** Credit line for the cover image. */
-  imageCredit?: string;
-  slug?: string;
-  /** The audio item that narrates this post, when there is one. */
-  narration?: { src: string; duration?: string; slug: string };
-}
+/** Pictures less wide than this stand beside the title, whole. Wider ones lie under it. */
+const UPRIGHT = 1.3;
 
-export default function BlogPostHeader({
-  title,
-  description,
-  publishedDate,
-  readTime,
-  author,
-  tags,
-  image,
-  imageCredit,
-  slug,
-  narration,
-}: BlogPostHeaderProps) {
+/**
+ * The opening of an article: the title on the wall and its picture in a window. The picture of
+ * most articles is wide, and the window with it. A screenshot or a drawing has to be seen
+ * whole, so its window takes its shape and stands beside the title.
+ */
+export default function BlogPostHeader({ post, shape }: { post: Post; shape: number }) {
   const { locale } = useLanguage();
   const { t } = useTranslations(locale);
-  const { currentTrack, isPlaying, playTrack } = useGlobalAudio();
-
-  const displayDate = formatDate(publishedDate, locale);
-  const isoDate = toISOString(publishedDate);
-  const isThisAudioPlaying = Boolean(slug && currentTrack?.id === slug && isPlaying);
+  const copy = postCopy(post, locale);
+  const translated = isPostTranslated(post, locale);
+  const { name, claim } = splitTitle(copy.title);
+  const upright = shape < UPRIGHT;
+  // A Latin title on a right-to-left page keeps its own order and the page's alignment.
+  const own = translated ? {} : { lang: 'en', dir: 'ltr' as const };
+  // On one line when there is room for it. A space is as wide as an i.
+  const line = 100 / longestWord(name.replace(/\s+/g, 'i'));
+  const size: CSSProperties = upright
+    ? fitTitle(name, 'display')
+    : { fontSize: `min(max(var(--type-h1-size), min(var(--type-title-size), ${line.toFixed(2)}cqi)), calc(100cqi / ${longestWord(name).toFixed(2)}))` };
 
   return (
-    <header className="mb-10 space-y-6">
-      <nav aria-label={t('blog.aria.breadcrumb')}>
-        <Link
-          href={localizePath('/blog', locale)}
-          className="inline-flex items-center gap-2 max-md:min-h-11 type-ui-label text-[var(--muted-foreground)] hover:text-[var(--primary)] transition-colors"
-        >
-          <Icon name="arrow_back" size="xs" className="rtl-mirror" />
-          <span>{t('blog.back')}</span>
-        </Link>
-      </nav>
-
-      <ul className="flex flex-wrap gap-2" aria-label={t('blog.aria.tags')}>
-        {tags.slice(0, 5).map((tag) => (
-          <li
-            key={tag}
-            className="type-micro px-3 py-1 rounded-full bg-[var(--primary)]/10 text-[var(--primary)]"
-          >
-            {topicLabel(tag, locale)}
-          </li>
-        ))}
-      </ul>
-
-      <h1 id="blog-title" tabIndex={-1} className="type-h1 text-[var(--foreground)] focus:outline-none">
-        {title}
-      </h1>
-
-      <p className="type-lead measure-reading text-[var(--muted-foreground)]" role="doc-subtitle">
-        {description}
-      </p>
-
-      {/* Author, Date, Read Time & Persistent Audio Handoff */}
-      <div className="surface-panel rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div className="flex flex-wrap items-center gap-4 type-ui-label text-[var(--muted-foreground)]">
-          <div className="flex items-center gap-2.5">
-            <div className="relative w-9 h-9 rounded-full overflow-hidden border border-[var(--border-subtle)]">
-              <Image
-                src="/images/me/ali-160.webp"
-                alt={`${t('blog.aria.authorPhoto')} ${author}`}
-                fill
-                sizes="36px"
-                className="object-cover"
-              />
-            </div>
-            <span className="font-semibold text-[var(--foreground)]">
-              {author}
-            </span>
-          </div>
-          <span className="inline-flex items-center gap-1.5 nums-tabular">
-            <Icon name="calendar_today" size="xs" tone="primary" />
-            <time dateTime={isoDate}>{displayDate}</time>
-          </span>
-          {readTime && (
-            <span className="inline-flex items-center gap-1.5 nums-tabular">
-              <Icon name="schedule" size="xs" tone="primary" />
-              <span>{readTime}</span>
-            </span>
-          )}
+    <header className={`reading-top ${upright ? 'reading-top--upright' : ''}`} data-under-header="">
+      <div className="reading-title">
+        <div className="reading-back">
+          <nav aria-label={t('blog.aria.breadcrumb')}>
+            <ArrowLink back href={localizePath('/blog', locale)} className="type-body-sm">
+              {t('blog.back')}
+            </ArrowLink>
+          </nav>
+          {!translated && <p className="type-body-sm">{t('blog.fallbackNotice')}</p>}
         </div>
-
-        {narration && slug && (
-          <Button
-            variant={isThisAudioPlaying ? 'primary' : 'secondary'}
-            size="sm"
-            onClick={() =>
-              playTrack({
-                id: slug,
-                title,
-                subtitle: `${author} · ${t('blog.audioVersion')}`,
-                src: narration.src,
-                slug: narration.slug,
-                durationLabel: narration.duration,
-              })
-            }
-            leftIcon={<Icon name={isThisAudioPlaying ? 'stop' : 'play_arrow'} size="xs" />}
-            className="rounded-xl shrink-0"
-          >
-            <span>{isThisAudioPlaying ? t('blog.pauseNarration') : t('blog.listenNarration')}</span>
-            <span className="type-ui-data opacity-80">{narration.duration}</span>
-          </Button>
-        )}
-      </div>
-
-      {/* Cover Image */}
-      {image && (
-        <figure className="space-y-2">
-          <div className="relative aspect-[16/9] w-full rounded-3xl max-sm:rounded-2xl overflow-hidden border border-[var(--border-subtle)] bg-[var(--surface-2)]">
-            <Image
-              src={image}
-              alt={`${t('blog.aria.featuredImageFor')} ${title}`}
-              fill
-              priority
-              sizes="(max-width: 1024px) 100vw, 860px"
-              className="object-cover"
-            />
-          </div>
-          {imageCredit && (
-            <figcaption className="type-caption text-[var(--muted-foreground)]">{imageCredit}</figcaption>
+        <h1 id="blog-title" tabIndex={-1}>
+          <span className="reading-name type-display" style={size}>
+            <bdi {...own}>{withMark(name, copy.mark)}</bdi>
+          </span>
+          {claim && (
+            <>
+              <Colon />
+              <span className="reading-claim type-h2">
+                <bdi {...own}>{withMark(claim, copy.mark)}</bdi>
+              </span>
+            </>
           )}
-        </figure>
-      )}
+        </h1>
+        <p className="reading-facts nums-tabular">
+          <span>{post.author}</span>
+          <time dateTime={toISOString(post.date)}>{formatDate(post.date, locale)}</time>
+          <span>{readingTimeLabel(t, post.readingMinutes)}</span>
+        </p>
+      </div>
+      <figure className="reading-window" style={{ '--shape': shape.toFixed(3) } as CSSProperties}>
+        <Pane
+          src={post.image}
+          alt={`${t('blog.aria.featuredImageFor')} ${copy.title}`}
+          priority
+          sizes={upright ? '(max-width: 1023px) 96vw, 40vw' : '96vw'}
+        />
+        {post.imageCredit && <figcaption>{post.imageCredit}</figcaption>}
+        {/* What falls in lies on the wall below it, over the first lines. */}
+        <span className="reading-fall" aria-hidden="true">
+          <Image src={post.image} alt="" fill sizes="96px" />
+        </span>
+      </figure>
     </header>
   );
 }

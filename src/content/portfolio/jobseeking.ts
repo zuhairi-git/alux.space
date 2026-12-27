@@ -8,7 +8,7 @@ const project: Project = {
   cover: '/images/portfolio/jobseeking/cover.jpg',
   icon: 'work_history',
   keywords: ['job', 'seeking', 'career', 'coach', 'case', 'study'],
-  translated: ['en', 'fi'],
+  translated: ['en', 'fi', 'ar'],
   title: {
     en: 'Career Coach & Job Seeker',
     fi: 'Uravalmentaja & Työnhaku',
@@ -28,13 +28,27 @@ const project: Project = {
     da: "Mobil AI-app til forbrugere",
   },
   summary: {
-    en: 'Transparent local job discovery pairing explainable fit scoring ("Why 94% match") with 1-tap smart apply and mock-interview coaching.',
-    fi: 'Läpinäkyvä työnhakusovellus, joka yhdistää selitettävän sopivuusprosentin, yhden painalluksen haun ja tekoälyvalmentajan.',
+    en: 'Transparent local job discovery pairing explainable fit scoring with quick apply and interview coaching.',
+    fi: 'Läpinäkyvä työnhakusovellus, joka yhdistää selitettävän sopivuusprosentin, pikahakemuksen ja tekoälyvalmentajan.',
     ar: 'منصة شفافة لاكتشاف الوظائف تجمع تفسير نسبة التوافق مع التقديم الذكي السريع ومدرب المقابلات التفاعلي.',
     sv: "Lokal jobbsökning med förklarbara matchningspoäng, snabbansökan och intervjuträning.",
     de: "Lokale Jobsuche mit nachvollziehbarer Eignungsbewertung, Schnellbewerbung und Interviewtraining.",
     es: "Búsqueda de empleo local con puntuación de compatibilidad explicable, solicitud rápida y práctica de entrevistas.",
     da: "Lokal jobsøgning med forklarlig matchscore, hurtig ansøgning og interviewtræning.",
+  },
+  seo: {
+    en: {
+      title: 'Job Seeking Application Case Study | Portfolio',
+      description: 'A mobile app designed to streamline job searches—especially for local, part-time, and weekend work.',
+    },
+    fi: {
+      title: 'Työnhakusovelluksen tapaustutkimus | Portfolio',
+      description: 'Mobiilisovellus, joka on suunniteltu helpottamaan työnhakua—erityisesti paikallisia, osa-aikaisia ja viikonlopputöitä.',
+    },
+    ar: {
+      title: 'دراسة حالة تطبيق البحث عن عمل',
+      description: 'تطبيق جوال يبسّط البحث عن عمل، ولا سيما الوظائف المحلية وبدوام جزئي وفي عطلة نهاية الأسبوع.',
+    },
   },
   metrics: [
     {
@@ -55,7 +69,7 @@ const project: Project = {
       href: '/mobile/jobseeking/ios',
       localizedRoute: false,
       icon: 'work_history',
-      summary: 'Explainable Match Scoring & Mock Interview Coach',
+      summary: 'Explainable Match Scoring & Interview Coach',
       keywords: ['job', 'seeker', 'career', 'coach', 'cv', 'ios', 'mobile', 'prototype'],
     },
     {

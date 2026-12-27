@@ -1,21 +1,15 @@
 {
   "nav": {
+    "breadcrumb": "Polku tälle sivulle",
     "home": "Etusivu",
     "portfolio": "Portfolio",
     "blog": "Artikkelit",
     "audio": "Podcast",
     "prompts": "AI-laboratorio",
-    "workExperience": "Työkokemus",
-    "digitalDreams": "Filosofia",
-    "strengthsSkills": "Vahvuudet & Taidot",
-    "podcast": "Podcast",
-    "testimonials": "Suositukset",
     "designSystem": "Suunnittelujärjestelmä",
-    "search": "Hae & Siirry",
-    "liveApps": "Interaktiiviset Sovellukset",
-    "strategyCases": "Strategia & Järjestelmät",
-    "aiSeries": "AI-natiivi UX -sarja",
-    "games": "Pelit ja leikkisät sovellukset"
+    "search": "Haku",
+    "menu": "Valikko",
+    "main": "Päänavigaatio"
   },
   "close": "Sulje",
   "command": {
@@ -30,11 +24,10 @@
     },
     "hintNavigate": "Selaa",
     "hintSelect": "Avaa",
-    "hintClose": "Esc",
     "world": {
       "travel": "Siirry maailmaan {{world}}",
-      "openExplorer": "Avaa maailmanselain",
-      "openExplorerSubtitle": "Esikatsele jokaista maailmaa ennen siirtymistä",
+      "openExplorer": "Valitse maailma",
+      "openExplorerSubtitle": "Viisi ovea, yksi sivusto",
       "appearanceTo": "Ulkoasu: {{mode}}"
     }
   },
@@ -77,70 +70,22 @@
   },
   "home": {
     "hero": {
-      "title": "Hei, olen Ali Al-Zuhairi",
-      "subtitle": "Tekoälyyn erikoistunut tuotejohtaja, joka muuttaa monimutkaisuuden selkeydeksi.",
-      "cta": "Tutustu töihini"
+      "subtitle": "Tekoälyyn erikoistunut tuotejohtaja, joka muuttaa monimutkaisuuden selkeydeksi."
     },
     "about": {
-      "title": "Luotettavien digitaalisten järjestelmien rakentaja",
-      "intro": "Olen Ali, Helsingissä toimiva tuoteomistaja ja muotoilujohtaja. Urani Damaskoksesta Helsinkiin rakentuu tuotestrategian, järjestelmäarkkitehtuurin ja viimeistellyn käyttökokemuksen risteyskohtaan.",
-      "quote": "Suunnittelua siellä, missä strateginen tuotejohtajuus kohtaa rauhallisen ja luotettavan tekoälyn.",
-      "second": "Viimeisen vuosikymmenen aikana Webropolilla ja Reslink Solutionsilla olen johtanut monialaisia tuotekehitys- ja suunnittelutiimejä muuttaen vaativat yrityshaasteet yhtenäisiksi suunnittelujärjestelmiksi ja älykkäiksi työnkuluiksi.",
-      "third": "Tuotekehityksen ohella kirjoitan artikkeleita tekoälynatiivista UX-suunnittelusta, teen podcastia ja rakennan vuorovaikutteisia monialustaprototyyppejä."
-    },
-    "workExperience": {
-      "title": "Urapolku",
-      "current": "Nykyinen johtotehtävä",
-      "previous": "Aikaisemmat roolit",
-      "earlier": "Perusta"
-    },
-    "skills": {
-      "title": "Osaaminen & Toimintamalli"
+      "quote": "Suunnittelua siellä, missä strateginen tuotejohtajuus kohtaa rauhallisen ja luotettavan tekoälyn."
     },
     "testimonials": {
       "title": "Kollegoiden & Johdon Suositukset"
-    },
-    "experience": {
-      "years": "vuotta",
-      "design": "Tuote- & UX-suunnittelu",
-      "leadership": "Tuotejohtajuus",
-      "research": "Järjestelmät & Tutkimus",
-      "prototyping": "AI- & Frontend-prototypointi"
     }
-  },
-  "collaboration": {
-    "title": "Työnkulkualusta",
-    "intro": "Työnkulkualustan ytimessä on tekoälyohjattu yhteistyö, älykkäät työtilat ja reaaliaikainen tiimityö iOS 26-, Android 16- ja työpöytäportaalialustoilla.",
-    "projectType": "Projektityyppi",
-    "timeline": "Aikataulu",
-    "tools": "Työkalut",
-    "roles": "Roolit",
-    "objectives": "Tavoitteet",
-    "designProcess": {
-      "title": "Suunnitteluprosessi",
-      "discover": "Tutki",
-      "discoverDesc": "Kartoita käyttäjien tarpeet ja kipupisteet",
-      "define": "Määrittele",
-      "defineDesc": "Jäsennä oivallukset selkeäksi ongelmanrajaukseksi",
-      "develop": "Kehitä",
-      "developDesc": "Rakenna ja vertaile ratkaisukonsepteja",
-      "deliver": "Toimita",
-      "deliverDesc": "Validoi käyttäjillä ja hio yksityiskohdat"
-    }
-  },
-  "jobseeking": {
-    "title": "Uravalmentaja & Työnhakusovellus",
-    "intro": "Kahdelle mobiilialustalle suunniteltu sovellus, joka tekee paikallisten ja joustavien töiden löytämisestä läpinäkyvää yhdistämällä selitettävän sopivuuslaskennan ja tekoälyvalmentajan."
   },
   "blogPage": {
     "title": "Artikkelit & näkemykset",
     "description": "Näkemyksiä ja kenttämuistiinpanoja tuoteomistajuudesta, suunnittelujärjestelmistä, tekoälynatiivista UX:stä ja tiimien johtamisesta.",
     "metaTitle": "Artikkelit & näkemykset | Ali Al-Zuhairi",
     "metaDescription": "Ajatuksia, oppimista ja näkökulmia suunnittelujohtajuuteen, tuotehallintaan ja luovuuden ja teknologian risteyskohtaan.",
-    "kicker": "ARTIKKELIT & KENTTÄMUISTIINPANOT",
     "allTopics": "Kaikki aiheet",
     "searchPlaceholder": "Hae artikkeleita aiheen mukaan...",
-    "leadBadge": "NOSTO",
     "readArticle": "Lue artikkeli",
     "listen": "Kuuntele",
     "pause": "Keskeytä",
@@ -150,29 +95,11 @@
   },
   "blog": {
     "aria": {
-      "listenToArticle": "Kuuntele artikkeli",
       "breadcrumb": "Blogin murupolku",
-      "backToBlog": "Takaisin kaikkiin artikkeleihin",
       "tags": "Artikkelin aihetunnisteet",
-      "articleMeta": "Artikkelin metatiedot",
-      "authorPhoto": "Kirjoittajan valokuva",
-      "readTime": "Arvioitu lukuaika",
-      "audioNarration": "Artikkelin ääniversio",
-      "featuredImage": "Artikkelin pääkuva",
       "featuredImageFor": "Pääkuva artikkelille",
-      "audioLanguage": "Äänen kieli: englanti",
-      "shareAudio": "Jaa äänite",
-      "copyAudioLink": "Kopioi äänitteen linkki",
-      "audioLinkCopied": "Äänitteen linkki kopioitu leikepöydälle!",
-      "downloadAudio": "Lataa äänitiedosto",
       "socialShare": "Jaa tämä artikkeli",
-      "shareButtons": "Jakopainikkeet",
       "shareOn": "Jaa palvelussa",
-      "mobileShareButtons": "Jakopainikkeet, mobiili",
-      "cardLabel": "Lue artikkeli: {{title}}. Julkaistu {{date}}. {{readingTime}}. Tunnisteet: {{tags}}.",
-      "category": "Luokka: {{name}}",
-      "tag": "Tunniste: {{name}}",
-      "publishedOn": "Julkaistu {{date}}",
       "progress": "Lukemisen edistyminen",
       "progressAnnounce": "Lukeminen edennyt {{percent}} %",
       "progressValue": "{{percent}} % luettu",
@@ -185,7 +112,6 @@
     "readingTime": "{{minutes}} min lukuaika",
     "readingTimeLong": "{{minutes}} min lukuaika",
     "onThisPage": "Sisällysluettelo",
-    "readingProgress": "Lukutilanne",
     "fallbackNotice": "Tämä artikkeli näytetään englanninkielisenä alkuperäisversiona.",
     "authorBio": "Tuoteomistaja ja muotoilujohtaja Helsingissä — erikoistunut AI-natiiviin UX-arkkitehtuuriin, suunnittelujärjestelmiin ja monialustaisiin tuotteisiin.",
     "relatedCases": "Jatka käytäntöön: Tutustu interaktiivisiin tapaustutkimuksiin",
@@ -199,13 +125,13 @@
   "promptsPage": {
     "title": "AI UX & Kehotelaboratorio",
     "subtitle": "Tuotantokäytössä testattuja kehotearkkitehtuureja, agenttirajoitteita ja jäsennettyjä UI-työnkulkuja",
-    "kicker": "AI UX & KEHOTEARKKITEHTUURI",
     "copyBtn": "Kopioi kehote",
     "copiedBtn": "Kopioitu!",
     "customizeVars": "Muokkaa muuttujia livenä:",
     "studioCta": "Avaa PromptForge Desktop Studio",
     "essayCta": "Lue: Prompt as UX -tutkimus",
     "searchPlaceholder": "Hae kehotemalleja...",
+    "empty": "Ei hakua vastaavia kehotteita.",
     "artifact": "Tuotos",
     "allCategories": "Kaikki",
     "categories": "Luokat",
@@ -219,28 +145,17 @@
   },
   "footer": {
     "copyright": "Kaikki oikeudet pidätetään.",
-    "quickLinks": "Ekosysteemi",
-    "portfolio": "Avainprojektit",
     "contact": "Yhteystiedot",
     "location": "Helsinki, Suomi",
-    "profession": "Tuoteomistaja & Muotoilujohtaja",
+    "profession": "Tuoteomistaja ja muotoilujohtaja",
     "aria": {
-      "siteFooter": "Sivuston alatunniste navigoinnilla, projekteilla ja sosiaalisen median linkeillä",
-      "socialMedia": "Sosiaalisen median profiilit",
-      "socialPlatform": "Sosiaalisen median palvelu",
-      "quickLinks": "Pikanavigointilinkit",
-      "portfolioLinks": "Portfolion projektilinkit",
-      "emailContact": "Sähköpostiyhteys"
+      "siteFooter": "Sivuston alatunniste",
+      "quickLinks": "Sivuston linkit"
     }
   },
   "languageSwitcher": {
     "title": "Kieli",
     "changed": "Kieleksi vaihdettiin {{language}}"
-  },
-  "theme": {
-    "light": "Vaalea paperi",
-    "dark": "Tumma smaragdi",
-    "colorful": "Kosminen revontuli"
   },
   "translationBadge": {
     "machineTranslated": "Käännetty tekoälyllä"
@@ -248,33 +163,19 @@
   "portfolioPage": {
     "metaTitle": "Portfolio & Interaktiiviset Sovellukset | Ali Al-Zuhairi",
     "metaDescription": "Tutustu {{count}} UX-suunnittelun, tekoälyarkkitehtuurin ja tuotejohtajuuden tapaustutkimukseen sekä eläviin iOS-, Android- ja työpöytäprototyyppeihin.",
-    "kicker": "PORTFOLIO & INTERAKTIIVISET SOVELLUKSET",
-    "title": "Valitut työt, järjestelmät & live-prototyypit",
-    "description": "{{count}} julkaistua tapaustutkimusta: kolmesta monialustaisesta tuoteekosysteemistä (iOS 26, Android 16 & Web) strategisiin simulaattoreihin ja AI-natiiveihin UX-työkaluihin.",
-    "searchPlaceholder": "Hae projekteja tai alustoja...",
-    "explore": "Avaa tapaustutkimus",
+    "title": "Työt",
+    "description": "{{count}} tapaustutkimusta: tuotteita, strategiaa ja tekoälyä sekä pelejä. Monia voi kokeilla suoraan selaimessa.",
     "tiers": {
-      "all": {
-        "tab": "Kaikki"
-      },
       "flagship": {
-        "tab": "Live-ekosysteemit",
-        "heading": "01 · Lippulaivaekosysteemit (iOS 26 · Android 16 · Web)",
         "badge": "Lippulaiva"
       },
       "strategy": {
-        "tab": "Strategia & Järjestelmät",
-        "heading": "02 · Tuotestrategia, Priorisointi & Design Systemit",
         "badge": "Strategia"
       },
       "ai-ux": {
-        "tab": "AI-natiivi UX & Studiot",
-        "heading": "03 · AI-natiivi UX -sarja & Työpöytätyökalut",
         "badge": "AI-UX"
       },
       "games": {
-        "tab": "Pelit ja leikkisät sovellukset",
-        "heading": "04 · Pelit ja leikkisät sovellukset",
         "badge": "Peli"
       }
     },
@@ -282,30 +183,24 @@
     "empty": "Haku ei tuottanut tuloksia."
   },
   "audioPage": {
-    "kicker": "ÄÄNISTUDIO & PODCAST",
     "title": "Podcast & ääniartikkelit",
-    "subtitle": "Käynnistä mikä tahansa jakso ja jatka kuuntelua saumattomasti kelluvan minisoittimen avulla selatessasi sivustoa.",
+    "subtitle": "Käynnistä jakso tai luettu artikkeli. Toisto jatkuu sivun alareunan soittimessa, kun selaat sivustoa.",
     "all": "Kaikki jaksot",
     "search": "Hae jaksoja tai aiheita...",
+    "empty": "Ei hakua vastaavia jaksoja.",
     "play": "Toista",
     "pause": "Keskeytä",
-    "details": "Jaksosivu",
-    "featured": "SUOSITELTU JAKSO",
     "back": "Takaisin äänistudioon",
     "related": "Seuraavaksi kuunteluun",
     "track": "Ääniraita",
     "download": "Lataa {{format}}",
-    "listen": "Kuuntele",
     "notFound": "Äänitettä ei löytynyt"
   },
   "stage": {
-    "kicker": "INTERAKTIIVINEN LIVE-STUDIO",
-    "heading": "Kokeile elävää sovellusta suoraan tällä sivulla",
+    "heading": "Kokeile interaktiivista prototyyppiä suoraan tällä sivulla",
     "sub": "Vaihda iOS 26 Liquid Glassin, Android 16 Material 3 Expressiven tai työpöytäportaalin välillä.",
-    "compareOn": "Sulje rinnakkaisvertailu",
     "compareOff": "Vertaa iOS vs. Android rinnakkain",
     "openStudio": "Avaa täydessä studiossa",
-    "uxNotes": "Alustakohtaiset UX-ratkaisut",
     "openPrototype": "Avaa prototyyppi",
     "posterHint": "Prototyyppi avautuu puhelimessa koko näytölle.",
     "choose": "Prototyyppi"
@@ -313,10 +208,11 @@
   "caseStudy": {
     "back": "Takaisin portfolioon",
     "chapters": "Luvut",
-    "progress": "Lukemisen edistyminen",
     "chapterOf": "{{current}} / {{total}}",
     "fallbackNotice": "Tätä tapaustutkimusta ei ole vielä käännetty, joten se näytetään englanniksi.",
-    "figuresNote": "Tämän tapaustutkimuksen luvut ovat havainnollistavia, ellei lukua ole merkitty mitatuksi."
+    "figuresNote": "Tämän tapaustutkimuksen luvut ovat havainnollistavia, ellei lukua ole merkitty mitatuksi.",
+    "next": "Seuraava tapaustutkimus",
+    "tryIt": "Kokeile itse"
   },
   "metric": {
     "illustrative": "Havainnollistava",
@@ -335,32 +231,23 @@
     "label": "Maailma",
     "original": {
       "name": "Alkuperäinen",
-      "tagline": "ALUX-identiteetti",
-      "description": "Selkeä, toimituksellinen ja täsmällinen: studion oma muotokieli, vaaleana tai tummana.",
-      "caption": "Tunnusmaailma"
+      "tagline": "ALUX-identiteetti"
     },
     "nebula": {
       "name": "Tähtisumu",
-      "tagline": "Taivaallinen tunnelma",
-      "description": "Kosminen revontuli: syvä yötaivas, violetti valo ja pehmeä, eteerinen hehku.",
-      "caption": "Kosminen"
+      "tagline": "Taivaallinen tunnelma"
     },
     "multiverse": {
       "name": "Multiversumi",
-      "tagline": "Mustetta, rasteria ja liikettä",
-      "description": "Sarjakuvan energiaa: musteella piirretyt ruudut, rasteripainatus, kohdistuksesta siirtyneet värit ja joka toisella ruudulla animoitu liike."
+      "tagline": "Mustetta, rasteria ja liikettä"
     },
     "hextech": {
       "name": "Hextech",
-      "tagline": "Käsityötä ja arkaanista insinööritaitoa",
-      "description": "Messinkiä, safiiria ja smaragdia: kaiverretut pinnat, art deco -geometria ja maaginen valo."
+      "tagline": "Käsityötä ja arkaanista insinööritaitoa"
     },
     "trisolaris": {
       "name": "Trisolaris",
-      "tagline": "Fysiikkaa tunnetun rajalla",
-      "description": "Yksiväriset instrumentit, ratamekaniikka ja elävä kolmen kappaleen simulaatio, jota voit häiritä.",
-      "eraStable": "Vakaa aikakausi",
-      "eraChaotic": "Kaoottinen aikakausi"
+      "tagline": "Fysiikkaa tunnetun rajalla"
     }
   },
   "appearance": {
@@ -375,30 +262,16 @@
     "unsupportedNote": "Ulkoasuvalintasi säilyy ja palaa käyttöön maailmoissa, jotka tukevat sitä."
   },
   "worldExplorer": {
-    "open": "Tutki maailmoja",
-    "title": "Maailmanselain",
-    "kicker": "ALUX-maailmat",
-    "subtitle": "Yksi alusta, monta todellisuutta. Valitse maailma, jossa haluat kokea ALUXin.",
+    "open": "Valitse toinen maailma",
+    "title": "Valitse maailmasi",
+    "subtitle": "Sama sivusto viidessä maailmassa. Valitse mieleisesi.",
     "current": "Olet täällä",
-    "enter": "Siirry: {{world}}",
     "preparing": "Valmistellaan: {{world}}…",
     "entered": "Nyt maailmassa {{world}}",
-    "close": "Sulje maailmanselain",
+    "close": "Sulje maailman valinta",
     "worldsLabel": "Maailmat",
-    "previewLabel": "Esikatselu: {{world}}",
-    "previewHeadline": "Monimutkaisista järjestelmistä tuotteiksi, joihin ihmiset luottavat",
-    "previewCta": "Tutustu töihin",
-    "previewCard": "Tapaustutkimus",
-    "previewMeta": "Tuotestrategia · Design-järjestelmät",
-    "degraded": "Osa maailman {{world}} yksityiskohdista latautuu vielä ja näkyy pian.",
-    "currentWorld": "Nykyinen maailma: {{world}}",
-    "hint": "Esikatsele nuolinäppäimillä, siirry Enterillä.",
-    "ambient": "Taustaliike",
-    "ambientDescription": "Pysäytä liikkuvat taustatehosteet",
+    "degraded": "Osa maailmasta {{world}} latautuu vielä ja tulee pian näkyviin.",
     "inspiredBy": "Inspiraationa {{title}}",
-    "chooseTitle": "Valitse maailma",
-    "chooseSubtitle": "Napauta maailmaa, niin koko sivuston ulkoasu vaihtuu.",
-    "change": "Vaihda",
     "undo": "Kumoa",
     "undoLabel": "Kumoa: takaisin maailmaan {{world}}"
   },
@@ -410,5 +283,14 @@
     "retry": "Yritä uudelleen",
     "dismiss": "Pysy tällä sivulla",
     "world": "Valmistellaan: {{world}}"
+  },
+  "comingSoon": {
+    "title": "Tulossa pian",
+    "body": "Tämä sivu ei ole vielä valmis. Valmiit työt löydät portfoliosta."
+  },
+  "motion": {
+    "label": "Liike",
+    "turnOff": "Pysäytä liike",
+    "turnOn": "Ota liike käyttöön"
   }
 }

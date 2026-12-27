@@ -8,7 +8,7 @@ const project: Project = {
   cover: '/images/portfolio/market/market-intellegence.jpg',
   icon: 'candlestick_chart',
   keywords: ['market', 'intelligence', 'financial', 'enterprise', 'case', 'study'],
-  translated: ['en', 'fi'],
+  translated: ['en', 'fi', 'ar'],
   title: {
     en: 'AI Market Intelligence',
     fi: 'Tekoälypohjainen markkinatieto',
@@ -35,6 +35,20 @@ const project: Project = {
     de: "Finanzanalyse mit quellenbasierten SEC- und Ergebnisübersichten, interaktiven Zeitreihen und KI-Volatilitätsmeldungen.",
     es: "Terminal financiero con resúmenes de informes SEC y resultados con fuentes, gráficos interactivos y alertas de volatilidad con IA.",
     da: "Finansiel analyseterminal med kildebelagte SEC- og regnskabsoversigter, interaktive diagrammer og AI-baserede volatilitetsbeskeder.",
+  },
+  seo: {
+    en: {
+      title: 'AI-Powered Market Intelligence Mobile App | Portfolio',
+      description: 'A comprehensive case study on designing a mobile-first, AI-powered market intelligence application for enterprise users relying on trusted financial content.',
+    },
+    fi: {
+      title: 'Tekoälypohjainen markkinatiedon mobiilisovellus | Portfolio',
+      description: 'Kattava tapaustutkimus mobiililähtöisen, tekoälypohjaisen markkinatietosovelluksen suunnittelusta yrityskäyttäjille, jotka luottavat luotettavaan taloudelliseen sisältöön.',
+    },
+    ar: {
+      title: 'تطبيق ذكي لمعلومات السوق: دراسة حالة',
+      description: 'دراسة حالة عن تصميم تطبيق جوال مدعوم بالذكاء الاصطناعي لمعلومات السوق، موجّه إلى المستخدمين في المؤسسات الذين يعتمدون على محتوى مالي موثوق.',
+    },
   },
   metrics: [
     {

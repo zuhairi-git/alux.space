@@ -17,10 +17,8 @@ interface SkeletonProps {
 }
 
 /*
- * Placeholder blocks. Their look — radius, fill, shimmer — comes from the
- * active world (`.ds-skeleton` in src/design-system/worlds/*.css), so a
- * skeleton in Multiverse is an inked halftone panel and in Trisolaris a
- * scanned hairline frame, with no per-world logic here.
+ * Where something is still to come: a quiet patch of the wall that breathes
+ * (`.ds-skeleton` in src/design-system/worlds/engine.css).
  */
 
 const px = (value: string | number | undefined) => (typeof value === 'number' ? `${value}px` : value);
@@ -65,23 +63,6 @@ export default function Skeleton({
           }}
         />
       ))}
-    </div>
-  );
-}
-
-/**
- * A card-shaped placeholder built from the real card shell, so it takes the
- * active world's geometry, border and surface automatically.
- */
-export function SkeletonCard({ media = true, lines = 3, className = '' }: { media?: boolean; lines?: number; className?: string }) {
-  const { locale } = useLanguage();
-  return (
-    <div role="status" aria-busy="true" aria-label={getTranslation(locale, 'loading.content')} className={`theme-card ${className}`}>
-      <div className="theme-card-content p-5 gap-4">
-        {media && <Skeleton variant="rectangular" height={160} decorative />}
-        <Skeleton variant="text" width="40%" height={12} decorative />
-        <Skeleton variant="text" lines={lines} decorative />
-      </div>
     </div>
   );
 }

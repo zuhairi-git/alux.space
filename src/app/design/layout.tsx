@@ -2,20 +2,13 @@ import type { Metadata } from 'next';
 import DesignShell from './DesignShell';
 
 /**
- * The design-system showcase is an internal reference, not public content —
- * it has no locale prefix and must stay out of search results. Declaring that
- * needs a server component, which is why the interactive sidebar lives in
- * DesignShell.tsx and this file only carries metadata.
- *
- * Caveat: DesignShell calls useSearchParams(), which opts this whole route out
- * of static rendering, and a client-rendered route emits no <head> metadata at
- * all under `output: 'export'` — so the robots directive below never reaches
- * the exported HTML. src/app/robots.ts disallows /design/ as the actual
- * safeguard. Swapping useSearchParams() for a location.search read would
- * restore metadata here.
+ * The design system is open to every visitor, but it is a reference and not
+ * one of the texts of the site: it has no language prefix and stays out of
+ * search results (here and in src/app/robots.ts).
  */
 export const metadata: Metadata = {
-  title: 'Design System',
+  title: 'Design system',
+  description: 'How alux.space is made: five worlds, one light in each, and the parts every page is built from.',
   robots: { index: false, follow: false },
 };
 

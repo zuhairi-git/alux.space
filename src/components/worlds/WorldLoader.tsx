@@ -2,22 +2,17 @@
 
 import React from 'react';
 import AluxMark from '@/components/ui/AluxMark';
-import { BrandLogoGlyph } from '@/components/ui/BrandLogo';
 import { useWorld } from '@/context/WorldContext';
 import type { WorldId } from '@/worlds/types';
 
 /*
- * World loaders — each world's loading identity.
+ * Each world's loader is the same animated ALUX mark (AluxMark: it assembles, then ripples
+ * and catches the light) in the frame it has in that world: a precise ring, orbits, a comic
+ * burst, hexagons, the orbit of three bodies. The scenery is built around the same picture.
  *
- * Every loader is the same animated ALUX mark (AluxMark: it assembles, then
- * ripples and catches the light) set in its world's frame — a precise ring,
- * orbits, a comic burst, hexagons, a three-body orbit.
- *
- * Every loader is drawn on a fixed 120 × 120 stage and scaled to its size
- * class, so paths (orbits, the figure-eight) stay exact at any size. Motion
- * is pure CSS in the world's stylesheet and stops under reduced motion,
- * leaving a still, recognisable mark. Loaders are indeterminate: nothing here
- * pretends to know a percentage.
+ * Every loader is drawn on a stage of 120 by 120 and scaled to its size, so the orbits stay
+ * exact. The motion is CSS (section 6 of engine.css) and stops when the visitor wants none,
+ * which leaves a still mark. It never pretends to know a percentage.
  */
 
 export type WorldLoaderSize = 'sm' | 'md' | 'lg';
@@ -148,13 +143,15 @@ const LOADERS: Record<WorldId, () => React.JSX.Element> = {
 };
 
 export default function WorldLoader({ size = 'md', label, showLabel = false, world, className = '' }: WorldLoaderProps) {
-  const { world: activeWorld } = useWorld();
+  const { world: activeWorld, resolvedAppearance } = useWorld();
   const id = world ?? activeWorld;
   const Loader = LOADERS[id];
   return (
     <span
       className={`world-loader world-loader--${size} ${className}`}
       data-loader={id}
+      data-world={world}
+      data-appearance={world && resolvedAppearance}
       role={label ? 'status' : undefined}
       aria-hidden={label ? undefined : true}
     >
@@ -167,6 +164,3 @@ export default function WorldLoader({ size = 'md', label, showLabel = false, wor
     </span>
   );
 }
-
-/** The bare ALUX glyph, for places that only need a mark. */
-export { BrandLogoGlyph };

@@ -140,7 +140,7 @@ export function Shell() {
   const showDock = copilot.open === null || (copilot.docked && copilotOpen);
 
   return (
-    <div data-project="workflow" lang="en" className="lanes-portal">
+    <div data-project="workflow" data-prototype="" lang="en" className="lanes-portal">
       <style dangerouslySetInnerHTML={{ __html: PORTAL_CSS }} />
       <div className="lanes-scope min-h-dvh bg-[var(--background)] type-ui-body text-[var(--foreground)]">
         <div inert={modal} className="flex min-h-dvh flex-col">

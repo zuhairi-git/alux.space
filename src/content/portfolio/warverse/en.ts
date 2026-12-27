@@ -1,7 +1,7 @@
 import type { CaseStudy } from '../../schema';
 
 const study: CaseStudy = {
-  title: 'WarVerse',
+  title: '==WarVerse==',
   subtitle: 'Five battles, three worlds, one set of rules',
   appIcon: '/images/portfolio/warverse/icon.png',
   roles: ['Game Design', 'Interaction Design', '3D in Code', 'Simulation Design', 'Art Direction'],
@@ -26,7 +26,7 @@ const study: CaseStudy = {
           type: 'prose',
           lead: true,
           paragraphs: [
-            'First choose how you want to fight, then choose the world to fight in. WarVerse has five kinds of battle and three worlds, and every battle can be played in every world, with a mouse or with a thumb.',
+            'First choose how you want to fight, then choose the world to fight in. WarVerse has five kinds of battle and three worlds, and ==every battle can be played in every world==, with a mouse or with a thumb.',
             'It is a prototype, begun in the middle of December 2026. The question it asks is whether one set of rules can feel like three different wars.',
           ],
         },
@@ -188,7 +188,7 @@ const study: CaseStudy = {
           type: 'list',
           items: [
             'Keeping the rules out of the worlds is what makes fifteen combinations possible for one person.',
-            'Two resources that never mix make a better decision than two that do. Ammunition says stay, fuel says go home.',
+            'Two resources that never mix make a better decision than two that do. ==Ammunition says stay, fuel says go home.==',
             'Effects have to leave room for the game. The brightest era was toned down until you could read the battlefield again.',
             'An enemy that knows only what it has heard is a fairer opponent than one that is simply given better aim.',
           ],

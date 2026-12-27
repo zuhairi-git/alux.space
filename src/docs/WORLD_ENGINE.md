@@ -7,11 +7,11 @@ components are shared; only presentation changes.
 
 | World | Inspired by | Appearances (default) | Type | Motion |
 | :--- | :--- | :--- | :--- | :--- |
-| Original | — (the ALUX identity) | light, dark (system) | Plus Jakarta Sans / Inter | clean, purposeful |
+| Original | — (the ALUX identity) | light, dark (system) | IBM Plex Sans | clean, purposeful |
 | Nebula | — (the pre-Worlds Cosmic theme) | dark | as before | existing cosmic motion |
 | Multiverse | Spider-Verse | light, dark (dark) | Bangers / Rubik / Space Mono | expressive, stepped "on twos" |
 | Hextech | Arcane | light, dark (dark) | Oxanium / Titillium Web | cinematic, magical |
-| Trisolaris | 3 Body Problem (via CenterUX's three-body theme) | light, dark (dark) | Space Grotesk / Inter / IBM Plex Mono | orbital, calculated |
+| Trisolaris | 3 Body Problem (via CenterUX's three-body theme) | light, dark (dark) | Space Grotesk / IBM Plex Sans / IBM Plex Mono | orbital, calculated |
 
 All art is original: no characters, logos or scenes from the inspirations.
 
@@ -55,12 +55,11 @@ components through stable hook classes:
 
 `.ds-btn(--variant)` `.ds-input` `.ds-badge` `.ds-dialog` `.ds-backdrop`
 `.ds-tab` `.ds-toggle` `.ds-skeleton` `.surface-*` `.theme-card*`
-`.editorial-kicker` `.alux-prose` `.search-trigger` `.back-to-top*`
+`.alux-prose` `.back-to-top*`
 
 Anything that looks like a button carries a `.ds-btn--*` hook, even a plain
 `<a>` or `<Link>` (the hook has no base styles, so Original is unchanged), so
-every world can restyle it. `.search-trigger` and `.back-to-top` have
-defaults in `src/design-system/controls.css` (components layer).
+every world can restyle it. `.back-to-top` has its defaults in `src/design-system/controls.css` (components layer).
 
 Component rules use `:is(:root, .world-scope)[data-world='x'] .hook`, which
 beats the `.theme-*` rules in `globals.css` and Tailwind utilities, and also
@@ -76,7 +75,7 @@ geometry, motion and decoration. No component branches on a world id.
 | Language transition | `beginLanguageTransition` | destination prefetched at once; navigation committed once the veil covers, lifted after the new route paints; retry/stay on stall |
 | Page | `src/app/loading.tsx` | world loader, fades in only after 200ms |
 | Route | `RouteProgress` in `WorldLayer` | thin world-styled line, only if navigation takes >160ms |
-| Skeleton | `Skeleton`, `SkeletonCard` | shapes, radius, fill and shimmer from the active world |
+| Skeleton | `Skeleton` | shapes, radius, fill and shimmer from the active world |
 | Inline | `Button loading`, `BrandLoader` | the animated ALUX mark |
 
 One loader everywhere: `AluxMark` (src/components/ui/AluxMark.tsx, motion in

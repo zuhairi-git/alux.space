@@ -45,9 +45,8 @@ export default function Avatar({
         className={[
           s.container,
           'rounded-full overflow-hidden',
-          'bg-[var(--primary)]/15',
+          'bg-[var(--fill)]',
           'flex items-center justify-center',
-          'border-2 border-[var(--card-border)]',
         ].join(' ')}
       >
         {src ? (
@@ -62,12 +61,12 @@ export default function Avatar({
           <span
             role="img"
             aria-label={alt || initials}
-            className={`font-semibold text-[var(--primary)] select-none ${s.text}`}
+            className={`font-medium text-[var(--foreground)] select-none ${s.text}`}
           >
             {initials.slice(0, 2).toUpperCase()}
           </span>
         ) : (
-          <Icon name="person" className={`text-[var(--primary)] opacity-60 ${s.text}`} />
+          <Icon name="person" className={`text-[var(--muted-foreground)] ${s.text}`} />
         )}
       </div>
 

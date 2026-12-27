@@ -1,15 +1,38 @@
 import React from 'react';
-import Prose from '@/components/ui/Prose';
-import ChapterDivider from '@/components/ui/ChapterDivider';
+import Mark from '@/components/ui/Mark';
 import type { Block, Inline } from '@/content/blog/markdown';
+import CalmView from './CalmView';
+import Pane from './Pane';
+import './reading.css';
 
 /**
- * ArticleBody — renders an article's typed blocks as prose.
+ * ArticleBody: the typed blocks of an article in one column, set for long reading. Each `##`
+ * opens a section with room above it, a quotation is set large and hangs out of the column,
+ * and halfway a long article a low window shows the calm view of the world.
  *
- * A server component: the text is in the HTML, with no client JavaScript and
- * no entrance animation. Type, spacing and line length come from <Prose>;
- * nothing here picks a size.
+ * A server component: the text is in the HTML, with no client JavaScript. The look, also of
+ * tables, figures and notes, is in reading.css.
  */
+
+type Heading = Extract<Block, { type: 'heading' }>;
+interface Section {
+  heading: Heading;
+  blocks: Block[];
+}
+
+/** From this many sections on, there is a view between two of them. */
+const LONG = 5;
+
+/** The blocks before the first `##`, then one section per `##`. */
+function sectionsOf(blocks: Block[]): { before: Block[]; sections: Section[] } {
+  const before: Block[] = [];
+  const sections: Section[] = [];
+  for (const block of blocks) {
+    if (block.type === 'heading' && block.level === 2) sections.push({ heading: block, blocks: [] });
+    else (sections[sections.length - 1]?.blocks ?? before).push(block);
+  }
+  return { before, sections };
+}
 
 function renderInline(nodes: Inline[]): React.ReactNode {
   return nodes.map((node, index) => {
@@ -20,12 +43,14 @@ function renderInline(nodes: Inline[]): React.ReactNode {
         return <strong key={index}>{renderInline(node.children)}</strong>;
       case 'em':
         return <em key={index}>{renderInline(node.children)}</em>;
+      case 'mark':
+        return <Mark key={index}>{renderInline(node.children)}</Mark>;
       case 'code':
         return <code key={index}>{node.text}</code>;
       case 'link': {
         const external = /^https?:\/\//.test(node.href);
         return (
-          <a key={index} href={node.href} {...(external ? { rel: 'noopener noreferrer' } : {})}>
+          <a key={index} href={node.href} {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
             {renderInline(node.children)}
           </a>
         );
@@ -34,72 +59,49 @@ function renderInline(nodes: Inline[]): React.ReactNode {
   });
 }
 
-function renderBlock(block: Block, index: number, isLead: boolean, backToTop?: string): React.ReactNode {
+function renderBlock(block: Block, index: number): React.ReactNode {
   switch (block.type) {
-    case 'heading': {
-      if (block.level === 2) {
-        // Each section opens with the centred chapter divider: numbered tile,
-        // heading, accent rule and a link back to the top.
-        return (
-          <ChapterDivider
-            key={index}
-            id={block.id}
-            number={block.number}
-            title={renderInline(block.children)}
-            backToTop={backToTop}
-          />
-        );
-      }
-      if (block.level === 3) {
-        return (
-          <h3 key={index} id={block.id}>
-            {renderInline(block.children)}
-          </h3>
-        );
-      }
-      return <h4 key={index}>{renderInline(block.children)}</h4>;
-    }
-
-    case 'paragraph':
-      return (
-        <p key={index} className={isLead ? 'type-lead text-[var(--foreground)]' : undefined}>
+    case 'heading':
+      return block.level === 4 ? (
+        <h4 key={index}>{renderInline(block.children)}</h4>
+      ) : (
+        <h3 key={index} id={block.id} tabIndex={-1}>
           {renderInline(block.children)}
-        </p>
+        </h3>
       );
 
+    case 'paragraph':
+      return <p key={index}>{renderInline(block.children)}</p>;
+
     case 'list': {
-      const Tag = block.ordered ? 'ol' : 'ul';
-      return (
-        <Tag key={index}>
-          {block.items.map((item, itemIndex) => (
-            <li key={itemIndex}>{renderInline(item)}</li>
-          ))}
-        </Tag>
+      const items = block.items.map((item, itemIndex) => <li key={itemIndex}>{renderInline(item)}</li>);
+      // Safari forgets that a list without its own signs is one, unless it is told.
+      return block.ordered ? (
+        <ol key={index} role="list">
+          {items}
+        </ol>
+      ) : (
+        <ul key={index} role="list">
+          {items}
+        </ul>
       );
     }
 
     case 'quote':
       return (
-        <blockquote key={index} className="space-y-3">
-          {block.paragraphs.map((paragraph, paragraphIndex) => (
-            <p key={paragraphIndex}>{renderInline(paragraph)}</p>
-          ))}
-          {block.attribution && (
-            <footer className="type-caption text-[var(--muted-foreground)]">
-              — {block.attribution}
-            </footer>
-          )}
-        </blockquote>
+        <figure key={index} className="reading-quote">
+          <blockquote>
+            {block.paragraphs.map((paragraph, paragraphIndex) => (
+              <p key={paragraphIndex}>{renderInline(paragraph)}</p>
+            ))}
+          </blockquote>
+          {block.attribution && <figcaption>{block.attribution}</figcaption>}
+        </figure>
       );
 
     case 'code':
       return (
-        <pre
-          key={index}
-          tabIndex={0}
-          className="surface-elevated rounded-xl p-4 font-mono-tabular"
-          dir="ltr"
-        >
+        <pre key={index} tabIndex={0} dir="ltr">
           <code>{block.code}</code>
         </pre>
       );
@@ -109,21 +111,34 @@ function renderBlock(block: Block, index: number, isLead: boolean, backToTop?: s
 export default function ArticleBody({
   blocks,
   id,
-  backToTop,
+  lang,
 }: {
   blocks: Block[];
   id?: string;
-  /** Label for the link back to the top under each section heading. */
-  backToTop?: string;
+  /** Language of the text, when it is not the page's. */
+  lang?: string;
 }) {
-  // The first paragraph of the article is set as the lead.
-  const leadIndex = blocks.findIndex((block) => block.type === 'paragraph');
-  const firstHeading = blocks.findIndex((block) => block.type === 'heading');
-  const hasLead = leadIndex !== -1 && (firstHeading === -1 || leadIndex < firstHeading);
+  const { before, sections } = sectionsOf(blocks);
+  const view = sections.length >= LONG ? Math.ceil(sections.length / 2) : -1;
 
   return (
-    <Prose id={id}>
-      {blocks.map((block, index) => renderBlock(block, index, hasLead && index === leadIndex, backToTop))}
-    </Prose>
+    <div id={id} className="reading-text alux-prose" {...(lang ? { lang, dir: 'ltr' } : {})}>
+      {before.map(renderBlock)}
+      {sections.map((section, index) => (
+        <React.Fragment key={section.heading.id}>
+          {index === view && (
+            <Pane className="reading-view">
+              <CalmView />
+            </Pane>
+          )}
+          <section aria-labelledby={section.heading.id}>
+            <h2 id={section.heading.id} tabIndex={-1}>
+              {renderInline(section.heading.children)}
+            </h2>
+            {section.blocks.map(renderBlock)}
+          </section>
+        </React.Fragment>
+      ))}
+    </div>
   );
 }

@@ -1,12 +1,15 @@
+import { publishedProjects } from '@/content/portfolio';
+import { localize } from '@/content/schema';
 import { HOME_COPY } from '@/data/homeCopy';
+import { stripMarks } from '@/utils/marked';
 import { loadTranslations } from '@/utils/translations';
 import { i18n, type Locale } from '@/i18n';
 
 /**
  * Real copy for the specimen's stress tests, picked from the site's own
- * strings when the page is built: the Home hero title, the longest section and
- * card titles, the longest kicker and the longest words of each language. A
- * stress test on invented samples only proves the samples fit.
+ * strings when the page is built: Home's opening sentence, the longest section
+ * and row titles and the longest words of each language. A stress test on
+ * invented samples only proves the samples fit.
  */
 
 export interface CopyItem {
@@ -16,34 +19,20 @@ export interface CopyItem {
 }
 
 export interface StressCopy {
-  /** The Home hero title, set at display size. */
+  /** Home's opening sentence, set as a statement. */
   hero: CopyItem;
-  /** The longest Home section title (h2). */
+  /** The longest section title (h2). */
   sectionTitle: CopyItem;
-  /** The longest Home card title (h3). */
+  /** The longest title of a project or a capability (h3). */
   cardTitle: CopyItem;
-  /** The longest string set as a kicker. */
-  kicker: CopyItem;
   /** The longest words in the language's copy, longest first. */
   words: CopyItem[];
-  /** A real button label (the Home hero's first call to action). */
+  /** A real button label. */
   button: CopyItem;
 }
 
-/** common.json keys rendered with .editorial-kicker (grep the components). */
-const KICKER_KEYS = [
-  'blog.relatedArticles',
-  'blog.relatedCases',
-  'blog.onThisPage',
-  'blogPage.kicker',
-  'blogPage.leadBadge',
-  'footer.quickLinks',
-  'footer.portfolio',
-  'nav.liveApps',
-  'nav.strategyCases',
-  'nav.aiSeries',
-  'stage.kicker',
-];
+/** common.json keys of the section titles that stand outside Home. */
+const SECTION_KEYS = ['blog.relatedArticles', 'blog.relatedCases'];
 
 /** Fields that hold paths, ids or icon names rather than copy. */
 const NOT_COPY = new Set(['href', 'caseStudyHref', 'coverImage', 'icon', 'id', 'slug', 'code']);
@@ -53,7 +42,7 @@ const EDGE_PUNCTUATION = '"\'“”„«»‹›()[]{}.,:;!?¿¡…·×&|';
 
 function collect(value: unknown, path: string, out: CopyItem[]) {
   if (typeof value === 'string') {
-    out.push({ text: value, source: path });
+    out.push({ text: stripMarks(value), source: path });
   } else if (Array.isArray(value)) {
     value.forEach((item, index) => collect(item, `${path}[${index}]`, out));
   } else if (value && typeof value === 'object') {
@@ -115,44 +104,22 @@ export function collectStressCopy(): Record<Locale, StressCopy> {
     const home = HOME_COPY[locale];
     const catalog = catalogs[locale];
 
-    const sectionTitles: CopyItem[] = (
-      [
-        'flagshipTitle',
-        'strategicTitle',
-        'ledgerTitle',
-        'editorialTitle',
-        'contactTitle',
-        'aboutHeading',
-        'careerHeading',
-        'capabilitiesHeading',
-        'stackHeading',
-        'spokenHeading',
-      ] as const
-    ).map((key) => ({ text: home[key], source: `Home: ${key}` }));
-
-    const cardTitles: CopyItem[] = [
-      ...home.flagships.map((f) => ({ text: f.title, source: `Home: flagships.${f.id}.title` })),
-      ...home.strategicItems.map((s) => ({ text: s.title, source: `Home: strategicItems.${s.slug}.title` })),
-      ...home.capabilities.map((c, i) => ({ text: c.title, source: `Home: capabilities[${i}].title` })),
-    ];
-
-    const kickers: CopyItem[] = [
+    const sectionTitles: CopyItem[] = [
       ...(
-        [
-          'heroEyebrow',
-          'flagshipKicker',
-          'strategicKicker',
-          'ledgerKicker',
-          'editorialKicker',
-          'endorsementsKicker',
-        ] as const
-      ).map((key) => ({ text: home[key], source: `Home: ${key}` })),
-      ...home.flagships.map((f) => ({ text: f.kicker, source: `Home: flagships.${f.id}.kicker` })),
-      ...home.strategicItems.map((s) => ({ text: s.kicker, source: `Home: strategicItems.${s.slug}.kicker` })),
-      ...KICKER_KEYS.flatMap((key) => {
+        ['editorialTitle', 'contactTitle', 'capabilitiesHeading', 'stackHeading', 'careerHeading'] as const
+      ).map((key) => ({ text: stripMarks(home[key]), source: `Home: ${key}` })),
+      ...SECTION_KEYS.flatMap((key) => {
         const text = lookup(catalog, key);
         return text ? [{ text, source: `common.json: ${key}` }] : [];
       }),
+    ];
+
+    const cardTitles: CopyItem[] = [
+      ...publishedProjects.map((project) => ({
+        text: localize(project.title, locale),
+        source: `Portfolio: ${project.slug}`,
+      })),
+      ...home.capabilities.map((c, i) => ({ text: c.title, source: `Home: capabilities[${i}].title` })),
     ];
 
     const everything: CopyItem[] = [];
@@ -160,15 +127,11 @@ export function collectStressCopy(): Record<Locale, StressCopy> {
     collect(catalog, 'common.json', everything);
 
     result[locale] = {
-      hero: {
-        text: `${home.heroTitlePre}${home.heroTitleHighlight}${home.heroTitlePost}`.trim(),
-        source: 'Home: heroTitlePre + heroTitleHighlight + heroTitlePost',
-      },
+      hero: { text: stripMarks(`${home.name} ${home.statement}`), source: 'Home: name + statement' },
       sectionTitle: longest(sectionTitles),
       cardTitle: longest(cardTitles),
-      kicker: longest(kickers),
       words: longestWords(everything, 3),
-      button: { text: home.ctaPrimary, source: 'Home: ctaPrimary' },
+      button: { text: home.works.readCase, source: 'Home: works.readCase' },
     };
   }
 

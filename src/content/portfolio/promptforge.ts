@@ -36,6 +36,20 @@ const project: Project = {
     es: "Una herramienta de escritorio con paneles divididos que convierte ideas estructuradas de producto en especificaciones accesibles con tokens de diseño.",
     da: "Et interaktivt desktopværktøj med delt visning, der omsætter strukturerede produktidéer til tilgængelige grænsefladespecifikationer med designtokens.",
   },
+  seo: {
+    en: {
+      title: 'PromptForge Case Study | Portfolio',
+      description: 'An AI-powered design workflow tool that turns prompts into UI concepts.',
+    },
+    fi: {
+      title: 'PromptForge-tapaustutkimus | Portfolio',
+      description: 'Tekoälypohjainen suunnittelutyökalu, joka muuttaa kehotteet käyttöliittymäkonsepteiksi.',
+    },
+    ar: {
+      title: 'دراسة حالة PromptForge',
+      description: 'أداة لسير عمل التصميم مدعومة بالذكاء الاصطناعي تحوّل الأوامر النصية إلى نماذج واجهات أولية.',
+    },
+  },
   metrics: [],
   highlights: ['Live Desktop Studio', 'Token JSON Spec'],
 };

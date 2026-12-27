@@ -4,6 +4,7 @@
  * document.fonts and a canvas. Call from effects only.
  */
 
+import type { Locale } from '@/i18n';
 import { canvasFor, splitTopLevel } from './measure-text';
 
 const unquote = (name: string) => name.trim().replace(/^["']|["']$/g, '');
@@ -113,10 +114,11 @@ export function weightNote(style: CSSStyleDeclaration, family: FamilyInfo | null
   }`;
 }
 
-/** The smallest text allowed: 12px, and 13px in Arabic (tokens.css §3). */
-export function floorFor(el: Element): number {
-  return (el.closest('[lang]')?.getAttribute('lang') ?? '').startsWith('ar') ? 13 : 12;
-}
+/** The smallest text allowed, in px and in every language (tokens.css §3). */
+export const TEXT_FLOOR = 14;
+
+/** Arabic and Persian share a face, a set of type values and the tests for them. */
+export const isArabicScript = (locale: Locale) => locale === 'ar' || locale === 'fa';
 
 export function fontOf(style: CSSStyleDeclaration): string {
   return `${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;

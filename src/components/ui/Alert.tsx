@@ -65,8 +65,7 @@ export default function Alert({
       role="alert"
       aria-live={variant === 'error' ? 'assertive' : 'polite'}
       className={[
-        'flex gap-3 p-4 rounded-[var(--radius-lg)]',
-        'border',
+        'ds-alert flex gap-3 p-4 border',
         styles.bg,
         styles.border,
         className,
@@ -78,9 +77,9 @@ export default function Alert({
       {/* Content */}
       <div className="flex-1 min-w-0">
         {title && (
-          <h4 className={`text-sm font-semibold mb-1 ${styles.text}`}>{title}</h4>
+          <h4 className={`type-ui-heading mb-1 ${styles.text}`}>{title}</h4>
         )}
-        <div className="text-sm text-[var(--foreground)] opacity-80">{children}</div>
+        <div className="type-ui-body text-[var(--foreground)]">{children}</div>
       </div>
 
       {/* Dismiss button */}
