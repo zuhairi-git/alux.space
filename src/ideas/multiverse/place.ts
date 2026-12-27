@@ -90,12 +90,14 @@ function placeBones(words: HTMLElement[], planned: { word: HTMLElement; box: DOM
   words.forEach((word, index) => {
     const width = planned[index].box.width;
     // Letters of a joined script must not come apart: there the word itself is stretched a little.
+    // It grows from its middle, so the middle has to be right.
     if (getComputedStyle(word).direction === 'rtl') word.style.scale = `${width / natural[index]} 1`;
     else word.style.letterSpacing = `${(width - natural[index]) / (word.textContent?.length || 1)}px`;
   });
   return words.map((word, index) => {
     const { word: look, box, base } = planned[index];
-    word.style.left = `${box.left - origin.left}px`;
+    const middle = getComputedStyle(word).direction === 'rtl' ? (box.width - natural[index]) / 2 : 0;
+    word.style.left = `${box.left - origin.left + middle}px`;
     word.style.top = '0px';
     const drop = (word.firstElementChild as Element).getBoundingClientRect().bottom - origin.top;
     word.style.top = `${base - origin.top - drop}px`;

@@ -29,16 +29,16 @@ export default function Stage({ words, direction }: StageProps<'nebula'>) {
     `${words.themes.map((theme, index) => `${theme}: ${SIZES[index]}`).join('. ')}.`,
     `${words.answer} ${because}`,
   ];
-  const asked = useRef(false);
+  const [asked, setAsked] = useState(0);
   const message = told[question];
   useEffect(() => {
-    if (!asked.current) return;
+    if (!asked) return;
     const timer = setTimeout(() => setNews(message), still ? 0 : ARRIVED);
     return () => clearTimeout(timer);
-  }, [message, still]);
+  }, [asked, message, still]);
 
   const ask = (index: number) => {
-    asked.current = true;
+    setAsked((times) => times + 1);
     setPointed(null);
     setNews('');
     setQuestion(index);

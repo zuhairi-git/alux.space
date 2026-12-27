@@ -22,7 +22,7 @@ export function useSeam(look: string, sample: Sample, direction: 1 | -1) {
   const share = useRef(START);
   const placed = useRef<Placed | null>(null);
   const before = useRef<WordBox[] | null>(null);
-  const drag = useRef<{ id: number; from: number; share: number } | null>(null);
+  const drag = useRef<{ id: number; x: number; from: number; share: number } | null>(null);
   const hint = useRef(0);
 
   const show = useCallback((next: number) => {
@@ -37,6 +37,14 @@ export function useSeam(look: string, sample: Sample, direction: 1 | -1) {
     grip.current?.setAttribute('aria-valuenow', String(Math.round(share.current * 100)));
   }, [direction]);
 
+  /** Puts both layers on the plan. A hand that holds the seam goes on from where it is now. */
+  const settle = useCallback((element: HTMLElement) => {
+    placed.current = place(element);
+    show(share.current);
+    const held = drag.current;
+    if (held) drag.current = { ...held, from: held.x, share: share.current };
+  }, [show]);
+
   useLayoutEffect(() => {
     const element = frame.current;
     if (!element) return;
@@ -47,8 +55,7 @@ export function useSeam(look: string, sample: Sample, direction: 1 | -1) {
     const travels = Boolean(from) && !still;
     element.toggleAttribute('data-moving', travels);
     element.toggleAttribute('data-carried', travels);
-    placed.current = place(element);
-    show(share.current);
+    settle(element);
     if (!from || !travels) return;
 
     // Each word starts at the size and place of the word it takes over from. The structure has the same words.
@@ -64,9 +71,11 @@ export function useSeam(look: string, sample: Sample, direction: 1 | -1) {
     const end = window.setTimeout(() => {
       element.removeAttribute('data-moving');
       element.removeAttribute('data-carried');
+      // The room may have changed on the way, or the typeface of this look arrived.
+      settle(element);
     }, TRAVEL.duration + 60);
     return () => window.clearTimeout(end);
-  }, [look, sample, still, show]);
+  }, [look, sample, still, settle]);
 
   // The plan changes with the room there is, and when a typeface arrives.
   useEffect(() => {
@@ -74,9 +83,7 @@ export function useSeam(look: string, sample: Sample, direction: 1 | -1) {
     if (!element) return;
     let size = '';
     const again = () => {
-      if (element.hasAttribute('data-moving')) return;
-      placed.current = place(element);
-      show(share.current);
+      if (!element.hasAttribute('data-moving')) settle(element);
     };
     const room = new ResizeObserver(() => {
       const next = `${element.clientWidth} ${element.clientHeight}`;
@@ -90,7 +97,7 @@ export function useSeam(look: string, sample: Sample, direction: 1 | -1) {
       room.disconnect();
       document.fonts?.removeEventListener?.('loadingdone', again);
     };
-  }, [show]);
+  }, [settle]);
 
   const stopHint = useCallback(() => {
     cancelAnimationFrame(hint.current);
@@ -144,13 +151,14 @@ export function useSeam(look: string, sample: Sample, direction: 1 | -1) {
       onPointerDown(event: PointerEvent<HTMLElement>) {
         if (event.button !== 0 || drag.current) return;
         stopHint();
-        drag.current = { id: event.pointerId, from: event.clientX, share: share.current };
+        drag.current = { id: event.pointerId, x: event.clientX, from: event.clientX, share: share.current };
         event.currentTarget.setPointerCapture(event.pointerId);
         event.currentTarget.toggleAttribute('data-held', true);
       },
       onPointerMove(event: PointerEvent<HTMLElement>) {
         const [held, now] = [drag.current, placed.current];
-        if (!now || held?.id !== event.pointerId || event.clientX === held.from) return;
+        if (!now || held?.id !== event.pointerId || event.clientX === held.x) return;
+        held.x = event.clientX;
         move(held.share + ((event.clientX - held.from) * direction) / (now.panel.width + 2 * PAST));
       },
       onPointerUp: release,

@@ -113,6 +113,12 @@ export default function Gallery({ works, words }: { works: Work[]; words: Galler
     window.history.replaceState(window.history.state, '', `${pathname}${search}${next ? `#${next}` : ''}`);
   };
 
+  /** Closes the label before the works change, also in the address: a link to it would bring back all works. */
+  const close = () => {
+    setOpen(null);
+    window.history.replaceState(window.history.state, '', window.location.pathname + window.location.search);
+  };
+
   const typed = fold(query.trim());
   const inGroup = filter === 'all' ? works : works.filter(({ group }) => group === filter);
   const shown = inGroup.filter(({ search }) => search.includes(typed));
@@ -135,7 +141,10 @@ export default function Gallery({ works, words }: { works: Work[]; words: Galler
             label={words.filters}
             size="lg"
             value={filter}
-            onChange={setFilter}
+            onChange={(group) => {
+              setFilter(group);
+              close();
+            }}
             options={(['all', ...GROUPS] as const).map((group) => ({
               value: group,
               label: `${words.groups[group]} ${group === 'all' ? works.length : works.filter((work) => work.group === group).length}`,
@@ -151,7 +160,7 @@ export default function Gallery({ works, words }: { works: Work[]; words: Galler
           value={query}
           onChange={(event) => {
             setQuery(event.target.value);
-            setOpen(null);
+            close();
           }}
           className="gallery-find"
         />

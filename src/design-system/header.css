@@ -291,6 +291,11 @@
   from { opacity: 0; transform: translateY(1.5rem); }
 }
 
+/* "Suunnittelujärjestelmä" is one word, as wide as the phone. */
+:lang(fi) .site-menu__links a {
+  font-size: clamp(1.625rem, min(8.4vw, 4.9svh), 3rem);
+}
+
 /* Arabic and Persian: the script is never spaced or squeezed. */
 :is(:lang(ar), :lang(fa)) .site-menu__links a {
   letter-spacing: 0;

@@ -49,6 +49,7 @@ export default function Stage({ words, direction }: StageProps<'multiverse'>) {
             lang={'lang' in one ? one.lang : undefined}
             aria-pressed={one.id === look}
             onClick={() => {
+              if (one.id === look) return;
               remember();
               setLook(one.id);
             }}

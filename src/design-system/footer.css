@@ -20,7 +20,8 @@
 }
 .site-foot__name {
   font-family: var(--font-display);
-  font-size: clamp(2.75rem, 5.6 * var(--ds-u), 6rem);
+  /* On one line, also on the narrowest phone. */
+  font-size: min(clamp(2.75rem, 5.6 * var(--ds-u), 6rem), 15vw);
   line-height: 1;
   letter-spacing: -0.035em;
   white-space: nowrap;

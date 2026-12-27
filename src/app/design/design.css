@@ -153,7 +153,8 @@
 @media (max-width: 1023.98px) {
   .guide-bar {
     position: sticky;
-    z-index: 39;
+    /* Over the fade behind the header, under the menu of the site. */
+    z-index: 38;
     inset-block-start: var(--header-height);
     display: flex;
     align-items: center;

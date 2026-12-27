@@ -192,10 +192,11 @@
     grid-area: 1 / 2 / 3 / 3;
   }
   :is([data-look='web'], [data-look='turned']) .plan-bar {
-    padding: 22px clamp(28px, 4.4cqi, 52px) 0;
+    padding: 22px clamp(28px, 4.4cqi, 52px) 4px;
   }
   :is([data-look='web'], [data-look='turned']) .plan-text {
-    justify-content: center;
+    /* Text that is too high runs out at the end, where it is noticed and made smaller. */
+    justify-content: safe center;
     padding: 0 clamp(28px, 4.4cqi, 52px) 36px;
   }
   [data-look='turned'] .plan-panel {
@@ -242,5 +243,10 @@
   }
   [data-look='phone'] .plan-text {
     padding-block: 10px 18px;
+  }
+  /* The page of the comic is low as well: its words stand beside the mark, not under it. */
+  [data-look='comic'] .plan-text {
+    width: 50%;
+    margin-inline-start: 76px;
   }
 }

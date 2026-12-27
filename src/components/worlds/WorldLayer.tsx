@@ -151,7 +151,7 @@ const UNDO_MS = 8000;
 
 /** "Now in Nebula · Undo". Stays while it is hovered or focused. */
 function UndoTravel({ t }: { t: (key: string, p?: Record<string, string>) => string }) {
-  const { undo, dismissUndo, travelTo, explorerOpen } = useWorld();
+  const { world, undo, dismissUndo, travelTo, explorerOpen } = useWorld();
   const [held, setHeld] = useState(false);
 
   useEffect(() => {
@@ -164,7 +164,8 @@ function UndoTravel({ t }: { t: (key: string, p?: Record<string, string>) => str
     return () => window.clearTimeout(timer);
   }, [undo, held, dismissUndo]);
 
-  if (!undo || explorerOpen) return null;
+  // Another tab may have gone on to another world since.
+  if (!undo || undo.to !== world || explorerOpen) return null;
   const name = (id: typeof undo.from) => t(getWorld(id).nameKey);
   return (
     <div className="world-travel-status">

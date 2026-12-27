@@ -16,6 +16,11 @@
   /* A link to a section brings its first words up, not the space above them. */
   scroll-margin-block-start: clamp(-6rem, -6 * var(--ds-u), -2.5rem);
 }
+/* In a large text size a word can be longer than the page. It breaks and is not cut off. */
+.home-offer,
+.home-section {
+  overflow-wrap: break-word;
+}
 /* A marked phrase begins where its line begins. */
 .home .mark {
   padding: 0;
@@ -141,6 +146,13 @@ html[data-world='multiverse'] .home-headline {
   .home-intro .idea-stage {
     grid-column: 1 / -1;
     margin-block-start: clamp(0.5rem, 2svh, 1.5rem);
+  }
+}
+
+/* Without a script there is no thread to pull: the page does not ask for it, nor keep its room. */
+@media (scripting: none) {
+  .home-intro :is(.idea-hint, .idea-stage) {
+    display: none;
   }
 }
 
@@ -345,6 +357,7 @@ html:not([dir='rtl']) .home-portrait {
 /* ── What he does ───────────────────────────────────────── */
 .home-skills > ul {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 2.5rem var(--home-gap);
   margin-block-start: clamp(2rem, 4 * var(--ds-u), 4rem);
 }

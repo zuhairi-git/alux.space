@@ -4,7 +4,7 @@ import ArrowLink from '@/components/ui/ArrowLink';
 import { getProject, projectPath, publishedProjects } from '@/content/portfolio';
 import { localize } from '@/content/schema';
 import { HOME_WORKS, type HomeLocaleCopy } from '@/data/homeCopy';
-import { localizePath } from '@/i18n';
+import { localizePath, type Locale } from '@/i18n';
 
 /** Four works, one to a line, across the whole page. */
 export default function Work({ copy, locale }: { copy: HomeLocaleCopy; locale: string }) {
@@ -25,7 +25,7 @@ export default function Work({ copy, locale }: { copy: HomeLocaleCopy; locale: s
             project && (
               <li key={slug}>
                 <TrackedLink href={localizePath(projectPath(project), locale)} event={['portfolio_click', 'home', slug]} className="home-index-line">
-                  <h3>{localize(project.title, locale)}</h3>
+                  <h3 lang={project.title[locale as Locale] ? undefined : 'en'}>{localize(project.title, locale)}</h3>
                   <p>{work.entries[slug]}</p>
                   <span className="sr-only">{works.readCase}</span>
                   <svg className="home-index-arrow" viewBox="0 0 45 22" aria-hidden="true">

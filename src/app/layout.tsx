@@ -5,7 +5,6 @@ import {
   Schibsted_Grotesk,
   Markazi_Text,
   Vazirmatn,
-  IBM_Plex_Sans,
   IBM_Plex_Mono,
   Bangers,
   Rubik,
@@ -17,6 +16,7 @@ import "./globals.css";
 import "./no-glow.css";
 // Font Awesome Duotone Thin, cut to the icons in use by `npm run icons`.
 import "./icons/icons.css";
+import "./fonts/ibm-plex-sans.css";
 import { ThemeProvider } from "@/context/ThemeContext";
 import { LanguageProvider } from "@/context/LanguageContext";
 import { AudioPlayerProvider } from "@/context/AudioPlayerContext";
@@ -89,8 +89,7 @@ const rubik = Rubik({ display: 'swap', preload: false, subsets: ['latin', 'arabi
 const spaceMono = Space_Mono({ display: 'swap', preload: false, weight: ['400', '700'], subsets: ['latin'], variable: '--face-space-mono' });
 const lalezar = Lalezar({ display: 'swap', preload: false, weight: '400', subsets: ['arabic'], variable: '--face-lalezar' });
 const spaceGrotesk = Space_Grotesk({ display: 'swap', preload: false, subsets: ['latin'], variable: '--face-space-grotesk' });
-const plexSans = IBM_Plex_Sans({ display: 'swap', preload: false, weight: ['400', '500', '600'], subsets: ['latin'], variable: '--face-plex-sans' });
-const worldFaceVariables = [bangers, rubik, spaceMono, lalezar, spaceGrotesk, plexSans]
+const worldFaceVariables = [bangers, rubik, spaceMono, lalezar, spaceGrotesk]
   .map((face) => face.variable)
   .join(' ');
 

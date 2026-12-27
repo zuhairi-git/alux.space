@@ -205,3 +205,7 @@
   min-block-size: calc(100svh - var(--header-height));
   padding: 2rem var(--page-gutter) 5rem;
 }
+/* "Próximamente" is one word, and fits on a phone. */
+.status-page h1 {
+  font-size: min(var(--type-display-size), 13.4vw);
+}
