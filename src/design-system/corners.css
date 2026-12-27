@@ -9,6 +9,9 @@
 :is(.world-picture, .read-picture, .case-picture, .work-frame, .prompt-sheet, .world-scope),
 :is(.read-frame, .case-frame),
 :is(.read-frame, .case-frame) > span,
+.case-side > div,
+.case-sheet pre,
+.case-slip,
 .work-print {
   border-radius: var(--picture-radius);
 }
