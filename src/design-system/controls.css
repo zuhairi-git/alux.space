@@ -7,10 +7,10 @@
 
    .ds-btn         Button.tsx, button-classes.ts
    .quiet-link     ArrowLink.tsx: words, a hairline, an arrow
-   .ds-input       Input.tsx, Select.tsx: a line on the wall
+   .ds-input       Input.tsx, Select.tsx: a line
    .ds-toggle      Toggle.tsx
    .ds-slider      Slider.tsx, a native range input
-   .surface-*      a board in front of the wall (menus, dialogs)
+   .surface-*      menus and dialogs, in front of the page
    .back-to-top    BackToTop.tsx
    .mini-player    GlobalMiniPlayer.tsx: makes room for its bar
 
@@ -39,7 +39,7 @@
     background: var(--btn-primary-gradient-hover);
     color: var(--btn-primary-hover-text);
   }
-  /* On a picture: a piece of the wall with words on it. */
+  /* On a picture: the colour of the page with words on it. */
   .ds-btn--overlay {
     background: var(--btn-overlay-bg);
     color: var(--btn-overlay-text);
@@ -164,7 +164,7 @@
     scale: 1 1;
   }
 
-  /* ── 3. Fields: a line on the wall ─────────────────────── */
+  /* ── 3. Fields: a line ─────────────────────────────────── */
   .ds-input {
     border: 0;
     border-radius: 0;
@@ -188,7 +188,7 @@
       linear-gradient(var(--color-error), var(--color-error)) 0 100% / 100% 2px no-repeat;
   }
 
-  /* ── 4. A board in front of the wall ───────────────────── */
+  /* ── 4. In front of the page ───────────────────────────── */
   /* Menus, lists and dialogs. No outline: light falls on the board, and it
      throws one soft shadow. */
   .surface-menu,
@@ -234,7 +234,7 @@
     block-size: 2.75rem;
     margin: 0;
     background: transparent;
-    cursor: pointer;
+    cursor: var(--cursor-point);
   }
   .ds-slider:dir(rtl) {
     --slider-fill-direction: to left;
@@ -301,7 +301,7 @@
     border-radius: var(--btn-radius);
     background: var(--background);
     color: var(--foreground);
-    cursor: pointer;
+    cursor: var(--cursor-point);
     -webkit-tap-highlight-color: transparent;
     transition: opacity 220ms linear, transform 300ms var(--ease-out), color 180ms linear, visibility 0s linear 0s;
   }
@@ -398,7 +398,7 @@
 }
 
 /* ── Focus ──────────────────────────────────────────────────
-   One ring for everything on the wall, in the accent colour. Fields
+   One ring for everything on the page, in the accent colour. Fields
    have their line instead. The app prototypes bring their own. */
 :where(a, button, summary, input, select, textarea, [tabindex], [role='button']):focus-visible:not([data-prototype] *, .ds-input, .ds-slider) {
   outline: 2px solid var(--focus-ring);

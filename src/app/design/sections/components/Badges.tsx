@@ -31,7 +31,7 @@ export default function BadgesSection() {
             <Badge variant="error">Failed</Badge>
           </div>
         </Sample>
-        <Sample name="overlay" note="On a picture the words get a piece of the wall to stand on.">
+        <Sample name="overlay" note="On a picture the words stand on the colour of the page.">
           <div className="relative w-full max-w-xl">
             <Image {...SAMPLE_PICTURE} alt={SAMPLE_PICTURE.alt} className="block w-full" />
             <Badge variant="overlay" className="absolute start-0 bottom-0">

@@ -129,7 +129,6 @@
 [data-prototype] {
   --fill: var(--surface-2);
   --border-control: color-mix(in srgb, var(--foreground) 55%, var(--background));
-  --wall-light: none;
   --focus-ring: var(--primary);
   --mark: color-mix(in srgb, var(--primary) 26%, var(--background));
   --mark-ink: var(--foreground);

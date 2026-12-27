@@ -80,7 +80,7 @@ export default function AudioPage({ audio: recorded }: { audio: AudioItem }) {
       </article>
 
       {related.length > 0 && (
-        <section aria-labelledby="related-audio" className="audio-list read-sun">
+        <section aria-labelledby="related-audio" className="audio-list">
           <h2 id="related-audio" className="type-h3">
             {t('audioPage.related')}
           </h2>

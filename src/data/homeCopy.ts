@@ -13,23 +13,19 @@ export interface HomeLocaleCopy {
   /** What Ali does, after the name. Only the specimen page (/design/typography) shows it. */
   statement: string;
 
-  /** In front of the door. */
-  door: {
+  /** The first screen. */
+  intro: {
     /** Where Ali lives. It follows the name. */
     place: string;
-    /** Two lines, divided by a line break. The promise is marked. */
+    /** Two or three lines on a phone, divided by line breaks, and one line on a wide screen. The promise is marked. */
     headline: string;
     body: string;
     action: string;
-    /** Small, under the door. */
-    follow: string;
-    scroll: string;
   };
-  /** The index on the sky: one short line for each work, by its slug. */
+  /** The four works: one short line for each work, by its slug. */
   work: { eyebrow: string; title: string; line: string; entries: Record<HomeWork, string> };
   path: { title: string };
   /** What the path marker calls the stops of the page, and itself. */
-  stops: { label: string; door: string; work: string; path: string; contact: string };
 
   works: WorksCopy;
 
@@ -88,13 +84,11 @@ export const HOME_COPY: Record<Locale, HomeLocaleCopy> = {
   en: {
     name: 'Ali Al-Zuhairi',
     statement: 'is a ==product owner and design leader== in Helsinki, turning complex enterprise & AI systems into ==products people trust.==',
-    door: {
+    intro: {
       place: 'Helsinki',
       headline: 'Products\npeople\n==trust.==',
       body: 'Product owner and design leader. I turn complex enterprise and AI systems into calm, legible products.',
       action: 'See the work',
-      follow: 'Follow the light.',
-      scroll: 'Scroll to walk',
     },
     work: {
       eyebrow: 'Selected work',
@@ -107,8 +101,7 @@ export const HOME_COPY: Record<Locale, HomeLocaleCopy> = {
         jobseeking: 'Local job search that says why a job fits.',
       },
     },
-    path: { title: 'From Damascus to Helsinki.' },
-    stops: { label: 'The path through this page', door: 'Start', work: 'The work', path: 'The way here', contact: 'Contact' },
+    path: { title: 'The long way round to Helsinki.' },
 
     works: {
       groups: { all: 'All', flagship: 'Products', strategy: 'Strategy and AI', games: 'Games' },
@@ -173,13 +166,11 @@ export const HOME_COPY: Record<Locale, HomeLocaleCopy> = {
   fi: {
     name: 'Ali Al-Zuhairi',
     statement: 'on Helsingissä toimiva ==tuoteomistaja ja muotoilujohtaja==, joka muuttaa monimutkaiset yritys- ja tekoäly\u00ADjärjestelmät ==tuotteiksi, joihin luotetaan.==',
-    door: {
+    intro: {
       place: 'Helsinki',
       headline: 'Tuotteita,\njoihin\n==luotetaan.==',
       body: 'Tuoteomistaja ja muotoilujohtaja. Teen monimutkaisista yritys- ja tekoälyjärjestelmistä rauhallisia, selkeitä tuotteita.',
       action: 'Katso työt',
-      follow: 'Seuraa valoa.',
-      scroll: 'Vieritä ja kävele',
     },
     work: {
       eyebrow: 'Valittuja töitä',
@@ -192,8 +183,7 @@ export const HOME_COPY: Record<Locale, HomeLocaleCopy> = {
         jobseeking: 'Työnhakua, joka kertoo, miksi työ sopii.',
       },
     },
-    path: { title: 'Damaskoksesta Helsinkiin.' },
-    stops: { label: 'Reitti tämän sivun läpi', door: 'Alku', work: 'Työt', path: 'Matka tänne', contact: 'Yhteys' },
+    path: { title: 'Pitkää reittiä Helsinkiin.' },
 
     works: {
       groups: { all: 'Kaikki', flagship: 'Tuotteet', strategy: 'Strategia ja tekoäly', games: 'Pelit' },
@@ -255,13 +245,11 @@ export const HOME_COPY: Record<Locale, HomeLocaleCopy> = {
   ar: {
     name: 'علي الزهيري',
     statement: '==مالك منتج وقائد تصميم== في هلسنكي، يحوّل أنظمة المؤسسات والذكاء الاصطناعي المعقدة إلى ==منتجات يثق بها الناس.==',
-    door: {
+    intro: {
       place: 'هلسنكي',
       headline: 'منتجات\nتستحق\n==الثقة.==',
       body: 'مالك منتج وقائد تصميم. أحوّل أنظمة المؤسسات والذكاء الاصطناعي المعقدة إلى منتجات هادئة وواضحة.',
       action: 'شاهد الأعمال',
-      follow: 'اتبع الضوء.',
-      scroll: 'مرّر لتمشي',
     },
     work: {
       eyebrow: 'أعمال مختارة',
@@ -274,8 +262,7 @@ export const HOME_COPY: Record<Locale, HomeLocaleCopy> = {
         jobseeking: 'بحث محلي عن عمل يشرح لماذا تناسبك الوظيفة.',
       },
     },
-    path: { title: 'من دمشق إلى هلسنكي.' },
-    stops: { label: 'المسار عبر هذه الصفحة', door: 'البداية', work: 'الأعمال', path: 'الطريق إلى هنا', contact: 'تواصل' },
+    path: { title: 'الطريق الطويل إلى هلسنكي.' },
 
     works: {
       groups: { all: 'الكل', flagship: 'المنتجات', strategy: 'الاستراتيجية والذكاء الاصطناعي', games: 'الألعاب' },
@@ -337,13 +324,11 @@ export const HOME_COPY: Record<Locale, HomeLocaleCopy> = {
   fa: {
     name: 'علی الزهیری',
     statement: '==مالک محصول و رهبر طراحی== در هلسینکی است و سیستم‌های پیچیدهٔ سازمانی و هوش مصنوعی را به ==محصولاتی که مردم به آن‌ها اعتماد می‌کنند== تبدیل می‌کند.',
-    door: {
+    intro: {
       place: 'هلسینکی',
       headline: 'محصولاتی\nشایستهٔ\n==اعتماد.==',
       body: 'مالک محصول و رهبر طراحی. سیستم‌های پیچیدهٔ سازمانی و هوش مصنوعی را به محصولاتی آرام و روشن تبدیل می‌کنم.',
       action: 'دیدن کارها',
-      follow: 'نور را دنبال کن.',
-      scroll: 'اسکرول کن تا راه بیفتی',
     },
     work: {
       eyebrow: 'کارهای برگزیده',
@@ -356,8 +341,7 @@ export const HOME_COPY: Record<Locale, HomeLocaleCopy> = {
         jobseeking: 'جست‌وجوی کاری که می‌گوید چرا یک شغل مناسب است.',
       },
     },
-    path: { title: 'از دمشق تا هلسینکی.' },
-    stops: { label: 'مسیر این صفحه', door: 'شروع', work: 'کارها', path: 'راه تا اینجا', contact: 'تماس' },
+    path: { title: 'راه دور و دراز تا هلسینکی.' },
 
     works: {
       groups: { all: 'همه', flagship: 'محصولات', strategy: 'راهبرد و هوش مصنوعی', games: 'بازی‌ها' },

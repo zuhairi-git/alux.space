@@ -41,7 +41,7 @@ html:is([data-motion='full'], [data-motion='light']) .mini-player {
   display: flex;
   align-items: center;
   block-size: 1.75rem;
-  cursor: pointer;
+  cursor: var(--cursor-point);
 }
 .mini-player__time > span {
   position: relative;

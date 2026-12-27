@@ -21,7 +21,7 @@ export default function CaseStudyKitPage() {
 
   return (
     <ProjectScope project={PROJECT}>
-      <PageTitle id="case-study-kit" title="Case-study kit" summary="Every block a case study is built from, with the content that makes it." />
+      <PageTitle title="Case-study kit" summary="Every block a case study is built from, with the content that makes it." />
       <Note>
         <p>
           A study is written as content, not as a page: <code className="wrap-anywhere">src/content/portfolio/&lt;slug&gt;/&lt;locale&gt;.ts</code>{' '}

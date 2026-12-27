@@ -3,11 +3,11 @@ import './bench.css';
 
 interface BenchProps {
   children: React.ReactNode;
-  /** What a demo is and what it is not, in quiet words in front of it. One or two paragraphs. */
+  /** What a demo is and what it is not, in quiet words under it. One or two paragraphs. */
   note?: React.ReactNode;
 }
 
-/** The place where a demo stands: its board, and the bench it stands on. See bench.css. */
+/** The place where a demo stands: its board, and the words under it. See bench.css. */
 export default function Bench({ children, note }: BenchProps) {
   return (
     <div className="bench">

@@ -5,14 +5,15 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import Navigation from '@/components/Navigation';
 import SectionList, { type Direction } from './SectionList';
+import { PageDirection } from './shared/page-direction';
 import './design.css';
 
 const LIST_ID = 'design-sections';
 
 /**
- * The room every page under /design stands in: the site's own header, and the
- * list of sections on the wall beside the page. On narrow screens the list is
- * a wall of its own, behind "Sections".
+ * What every page under /design has: the site's own header, and the list of
+ * sections beside the page. On narrow screens the list covers the page, behind
+ * "Sections".
  */
 export default function DesignShell({ children }: { children: React.ReactNode }) {
   const path = usePathname().replace(/\/$/, '');
@@ -27,7 +28,7 @@ export default function DesignShell({ children }: { children: React.ReactNode })
     toggle.current?.focus();
   }, []);
 
-  // The whole document turns, so the doors, the scenes and the header turn with it.
+  // The whole document turns, so the header turns with it.
   useEffect(() => {
     document.documentElement.dir = direction;
     return () => {
@@ -70,7 +71,7 @@ export default function DesignShell({ children }: { children: React.ReactNode })
         </div>
         <SectionList id={LIST_ID} open={open} path={path} onNavigate={close} direction={direction} onDirection={setDirection} />
         <main id="main-content" tabIndex={-1} inert={open} className="guide-page">
-          {children}
+          <PageDirection.Provider value={direction}>{children}</PageDirection.Provider>
         </main>
       </div>
     </>

@@ -4,7 +4,7 @@ import { getLocaleConfig } from '@/i18n';
 import { getTranslation } from '@/utils/translations';
 import { listText } from './list-text';
 
-/** Who, when and with what: a small label at the start of the wall, before the first chapter. */
+/** Who, when and with what: in small print before the first chapter. */
 export default function CaseStudyFacts({ study, locale }: { study: Pick<CaseStudy, 'roles' | 'facts'>; locale: string }) {
   const roles = listText(study.roles);
   const hasRolesFact = study.facts.some((fact) => fact.value === roles);

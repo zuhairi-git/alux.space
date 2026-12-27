@@ -231,19 +231,19 @@
     "label": "Maailma",
     "original": {
       "name": "Alkuperäinen",
-      "tagline": "ALUX-identiteetti"
+      "tagline": "Jokainen projekti alkaa solmusta."
     },
     "nebula": {
       "name": "Tähtisumu",
-      "tagline": "Taivaallinen tunnelma"
+      "tagline": "Kolmesataa ihmistä. Yksi päätös."
     },
     "multiverse": {
       "name": "Multiversumi",
-      "tagline": "Mustetta, rasteria ja liikettä"
+      "tagline": "Muuta kaikki. Säilytä ajatus."
     },
     "trisolaris": {
       "name": "Trisolaris",
-      "tagline": "Fysiikkaa tunnetun rajalla"
+      "tagline": "Tuote on kolmen kappaleen ongelma."
     }
   },
   "designSwitch": {
@@ -274,7 +274,6 @@
     "close": "Sulje maailman valinta",
     "worldsLabel": "Maailmat",
     "degraded": "Osa maailmasta {{world}} latautuu vielä ja tulee pian näkyviin.",
-    "inspiredBy": "Inspiraationa {{title}}",
     "undo": "Kumoa",
     "undoLabel": "Kumoa: takaisin maailmaan {{world}}"
   },

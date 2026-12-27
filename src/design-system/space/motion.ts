@@ -8,7 +8,7 @@ import { COARSE_QUERY, MOTION_STORAGE_KEY, REDUCED_QUERY } from './motion-script
  * Three levels of motion, published as <html data-motion="…"> before the first paint.
  *
  *   full   a desktop with a mouse
- *   light  phones, tablets, or a device that struggled to keep up
+ *   light  phones, tablets, or any device without a mouse
  *   still  reduced motion, or the visitor turned motion off
  *
  * Without JavaScript the attribute is absent and every page is laid out as "still".
@@ -18,7 +18,6 @@ import { COARSE_QUERY, MOTION_STORAGE_KEY, REDUCED_QUERY } from './motion-script
 export type MotionLevel = 'full' | 'light' | 'still';
 
 const listeners = new Set<() => void>();
-let steppedDown = false;
 let watching = false;
 let sessionChoice: string | null = null;
 
@@ -42,7 +41,7 @@ function remember(choice: 'on' | 'off') {
 function resolve(): MotionLevel {
   const choice = getAmbient() === 'paused' ? 'off' : sessionChoice ?? stored();
   if (choice === 'off' || (choice !== 'on' && window.matchMedia(REDUCED_QUERY).matches)) return 'still';
-  return steppedDown || window.matchMedia(COARSE_QUERY).matches ? 'light' : 'full';
+  return window.matchMedia(COARSE_QUERY).matches ? 'light' : 'full';
 }
 
 function publish() {
@@ -93,12 +92,5 @@ export function useMotionLevel(): MotionLevel {
 export function setMotionPreference(on: boolean) {
   remember(on ? 'on' : 'off');
   setAmbient(on ? 'on' : 'paused');
-  publish();
-}
-
-/** Called by the scroll loop when frames drop. Lasts until the page is reloaded. */
-export function stepDownMotion() {
-  if (steppedDown) return;
-  steppedDown = true;
   publish();
 }

@@ -1,245 +1,185 @@
-/* Home. Words stand on a wall, on the sky and beside the water, never on cards. One column of
-   type runs through every stop, from the first line to the last. Sizes come from the type
-   roles in tokens.css; --ds-u is the size of the view, so what stands in a scene grows with
-   the screen and always fits its height. */
+/* Home. Words and drawings stand on the plain wall: no cards, no boxes, nothing behind them.
+   Sizes come from the type roles in tokens.css; --ds-u is the size of the view. Every section
+   has its own layout, on the same margins and the same twelve columns. */
 .home {
-  /* The accent, deep enough to be read as small text on open sky. */
-  --home-mark: color-mix(in srgb, var(--sc-accent) 80%, var(--sc-ink));
-  --home-rule: color-mix(in srgb, var(--sc-ink) 34%, transparent);
+  --home-rule: color-mix(in srgb, var(--sc-ink) 26%, transparent);
+  --home-gap: clamp(1.5rem, 2.4vw, 2.5rem);
   color: var(--sc-ink);
   overflow-x: clip;
 }
-.home-eyebrow {
-  font: var(--type-kicker-weight) var(--type-kicker-size) / var(--type-kicker-line) var(--font-kicker);
+.home :is(h1, h2, h3) {
+  color: inherit;
 }
-.home-eyebrow > span {
-  color: var(--sc-accent);
-  margin-inline: 0.2em;
+.home-section {
+  padding-inline: var(--page-gutter);
+  padding-block-start: clamp(5.5rem, 11 * var(--ds-u), 11rem);
+  /* A link to a section brings its first words up, not the space above them. */
+  scroll-margin-block-start: clamp(-6rem, -6 * var(--ds-u), -2.5rem);
+}
+/* A marked phrase begins where its line begins. */
+.home .mark {
+  padding: 0;
 }
 .home-title {
-  margin-block-start: calc(var(--ds-u) * 0.7);
-  font: var(--type-h1-weight) var(--type-h1-size) / var(--type-h1-line) var(--font-heading);
+  font: var(--type-h1-weight) min(var(--type-h1-size), 5.8vw) / var(--type-h1-line) var(--font-heading);
   letter-spacing: var(--type-h1-track);
   text-wrap: balance;
 }
-.home-line {
-  margin-block-start: calc(var(--ds-u) * 0.9);
-  max-width: 36rem;
-  font: var(--type-lead-weight) var(--type-lead-size) / var(--type-lead-line) var(--font-body);
-  letter-spacing: var(--type-lead-track);
-  text-wrap: pretty;
-}
-.home-large {
-  font: var(--type-statement-weight) var(--type-statement-size) / var(--type-statement-line) var(--font-heading);
-  letter-spacing: var(--type-statement-track);
+/* A whole sentence. In a world whose lettering is all capitals it is set in the text face. */
+.home-sentence {
+  font: var(--type-said-weight, var(--type-statement-weight)) var(--type-statement-size) / var(--type-statement-line) var(--font-statement);
+  letter-spacing: var(--type-said-track, var(--type-statement-track));
   text-wrap: balance;
 }
-.stop-field {
-  --side: 90deg;
-  --reach: 40%;
-  width: var(--ds-page);
-  margin-inline: auto;
-}
-/* The list of work is wider than the words of a waymarker. */
-#work .stop-field {
-  --reach: 50%;
-}
-html[dir='rtl'] .stop-field {
-  --side: -90deg;
-}
-/* The air is thicker behind the words, whatever is there. --near runs from 0 to 1 as the words come close. */
-.stop-field::before {
-  --air: var(--sc-sky-3);
-  content: '';
-  position: absolute;
-  z-index: -1;
-  inset: calc(clamp(7rem, 15svh, 10rem) * -1) calc(50% - 50vw) 0;
-  pointer-events: none;
-  opacity: var(--near, 1);
-  background: linear-gradient(var(--side), var(--air), var(--air) var(--reach), transparent calc(var(--reach) + 34%));
-  mask-image: linear-gradient(rgb(0 0 0 / 0.24), rgb(0 0 0 / 0.5) 60%, rgb(0 0 0 / 0.5) 88%, transparent);
-}
-html:is([data-appearance='dark'], [data-world='nebula']) .stop-field::before {
-  --air: var(--sc-sky-1);
-  mask-image: linear-gradient(rgb(0 0 0 / 0.74) 84%, transparent);
-}
-
-/* ── Stop 1: the door ───────────────────────────────────── */
-.home-door {
-  background: var(--sc-wall);
-}
-.home-door > .stop-pin {
-  overflow: clip;
-}
-.door-plane {
-  position: relative;
-  display: grid;
-  align-items: center;
-  min-height: min(100svh, 70rem);
-  padding: calc(var(--header-height) + 1rem) var(--page-gutter) clamp(5rem, 11svh, 6.5rem);
-}
-.door-plane[data-behind] {
-  opacity: 0;
-}
-.door-plane[data-behind],
-.door-plane[data-behind] * {
-  pointer-events: none !important;
-  animation-play-state: paused;
-}
-.door-grid {
-  --door-width: min(114%, max(18rem, (100svh - 11.5rem) * 0.98));
-  --door-out: -8%;
-  display: grid;
-  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
-  align-items: center;
-  column-gap: 1.5rem;
-  width: 100%;
-  max-width: 82rem;
-  margin-inline: auto;
-}
-.door-visual {
-  grid-area: 1 / 2;
-  justify-self: end;
-  width: var(--door-width);
-  margin-inline-end: var(--door-out);
-}
-.door-copy {
-  position: relative;
-  z-index: 2;
-  grid-area: 1 / 1;
-  container-type: inline-size;
-}
-:is(.door-copy, .door-follow, .door-strip) {
-  opacity: var(--written, 1);
-}
-.door-title {
-  margin-block: calc(var(--ds-u) * 1.5) calc(var(--ds-u) * 1.9);
-  /* No line is longer than ten letters, in any language: a tenth of the column, and a bit. */
-  font: var(--type-title-weight) min(var(--type-title-size), 19cqi, 14.2svh) / var(--type-title-line) var(--font-heading);
-  letter-spacing: var(--type-title-track);
-  white-space: nowrap;
-  :is(:lang(ar), :lang(fa)) & {
-    font-size: min(var(--type-title-size), 19cqi, 12.2svh);
-  }
-}
-.door-title > span {
-  display: block;
-}
-.door-body {
-  max-width: 27em;
-  margin-block-end: calc(var(--ds-u) * 2.1);
+.home-lead {
   font: var(--type-lead-weight) var(--type-lead-size) / var(--type-lead-line) var(--font-body);
   letter-spacing: var(--type-lead-track);
   text-wrap: pretty;
 }
-.door-touch {
-  cursor: pointer;
-  pointer-events: auto;
+.home-role {
+  font: var(--type-h3-weight) var(--type-h3-size) / var(--type-h3-line) var(--font-heading);
+  letter-spacing: var(--type-h3-track);
+  text-wrap: balance;
 }
-/* In the light on the floor, straight in front of the door. */
-.door-follow {
-  position: relative;
-  z-index: 2;
-  grid-area: 1 / 2;
-  align-self: end;
-  justify-self: end;
-  width: var(--door-width);
-  margin-inline-end: var(--door-out);
-  text-align: center;
+.home-deed,
+.home-quote {
+  max-width: 38rem;
+  margin-block-start: 0.75rem;
+  font: var(--type-body-weight) var(--type-body-size) / var(--type-body-line) var(--font-body);
+  text-wrap: pretty;
 }
-.door-follow,
-.door-strip {
-  font: var(--type-micro-weight) var(--type-micro-size) / var(--type-micro-line) var(--font-body);
-}
-/* The strip lies on the floor, in front of the door. */
-.door-strip {
-  position: absolute;
-  z-index: 2;
-  inset-block-end: 0;
-  inset-inline: var(--page-gutter);
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
-  gap: 1.25rem;
-  max-width: 82rem;
-  min-height: 3.75rem;
-  margin-inline: auto;
-  border-block-start: 1px solid var(--home-rule);
-}
-.door-strip > :last-child {
-  justify-self: end;
-}
-.door-strip a {
-  display: flex;
-  align-items: center;
-  gap: 0.625rem;
-  min-height: 2.75rem;
-  white-space: nowrap;
-}
-.door-strip a svg {
-  width: 0.625rem;
-}
-html:is([data-motion='full'], [data-motion='light']) .door-strip a:hover svg {
-  transform: translateY(3px);
-  transition: transform var(--duration-normal) var(--ease-out);
+.home-quiet,
+.home-place {
+  color: var(--sc-ink-soft);
+  font: var(--type-body-sm-weight) var(--type-body-sm-size) / var(--type-body-sm-line) var(--font-body);
 }
 
-/* ── Stop 2: the work ───────────────────────────────────── */
-.home-work,
-.home-path {
-  padding-block: clamp(7rem, 15svh, 10rem) clamp(14rem, 36svh, 24rem);
+/* On a phone the longest words of every language fit on a line. */
+@media (max-width: 767.98px) {
+  .home-title {
+    font-size: min(var(--type-h1-size), 9.4vw);
+  }
+  .home-sentence,
+  .home-heart {
+    font-size: min(var(--type-statement-size), 8.6vw);
+  }
+  .home > .home-writing .home-article {
+    font-size: 7.8vw;
+  }
 }
-.home-index,
-.home-marks {
-  width: min(100%, max(36rem, calc(var(--ds-u) * 52)));
+
+/* ── The first screen ───────────────────────────────────── */
+/* The promise across the top, what Ali does beside what there is to do, and the idea over the
+   whole width in all the height that is left. */
+.home-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding: clamp(0.75rem, 2.6svh, 2.5rem) var(--page-gutter) 0;
+  container-type: inline-size;
+}
+.home-who {
+  font: var(--type-kicker-weight) var(--type-kicker-size) / var(--type-kicker-line) var(--font-kicker);
+}
+.home-who > span {
+  margin-inline: 0.2em;
+  color: var(--sc-accent);
+}
+.home-headline {
+  /* How wide a letter is on average, in the lettering of this world. */
+  --letter: 0.46;
+  margin-block: 0.75rem 1rem;
+  font: var(--type-title-weight) min(17.5cqi, 9svh) / var(--type-title-line) var(--font-heading);
+  letter-spacing: var(--type-title-track);
+  :is(:lang(ar), :lang(fa)) & {
+    font-size: min(21cqi, 10.5svh);
+  }
+}
+.home-headline > span {
+  display: block;
+}
+html[data-world='multiverse'] .home-headline {
+  --letter: 0.41;
+}
+.home-offer > p {
+  max-width: 27em;
+  margin-block-end: 1.25rem;
+  font: var(--type-lead-weight) var(--type-lead-size) / var(--type-lead-line) var(--font-body);
+  letter-spacing: var(--type-lead-track);
+  text-wrap: pretty;
+}
+.home-intro .idea {
+  --idea-height: clamp(22rem, 56svh, 30rem);
+  margin-block-start: 2.5rem;
+}
+@media (min-width: 768px) {
+  .home-intro {
+    grid-template: auto auto auto 1fr / repeat(2, minmax(0, 1fr));
+    column-gap: var(--home-gap);
+    min-height: min(100svh - var(--header-height), 66rem);
+  }
+  .home-who,
+  .home-headline {
+    grid-column: 1 / -1;
+  }
+  .home-headline,
+  .home-headline:is(:lang(ar), :lang(fa)) {
+    margin-block: clamp(0.25rem, 1.2svh, 1rem) clamp(1rem, 3svh, 2.25rem);
+    font-size: min(17svh, 13rem, 100cqi / (var(--letters) * var(--letter)));
+  }
+  .home-headline > span {
+    display: inline;
+  }
+  /* The two halves of the idea take their own places: its words beside the offer, the stage below both. */
+  .home-intro .idea {
+    --idea-height: clamp(19rem, 100svh - 28.5rem, 38rem);
+    display: contents;
+  }
+  .home-intro .idea-stage {
+    grid-column: 1 / -1;
+    margin-block-start: clamp(0.5rem, 2svh, 1.5rem);
+  }
+}
+
+/* ── The work ───────────────────────────────────────────── */
+.home-work-head {
+  display: grid;
+  gap: 1rem var(--home-gap);
 }
 .home-index {
-  margin-block-start: calc(var(--ds-u) * 2);
+  margin-block: clamp(2rem, 4 * var(--ds-u), 4rem) 1.25rem;
+  border-block-end: 1px solid var(--home-rule);
 }
 .home-index-line {
   position: relative;
   display: grid;
-  grid-template-columns: 2.25rem minmax(0, 1fr) auto;
-  align-items: baseline;
-  column-gap: 0.25rem;
-  padding-block: calc(var(--ds-u) * 1.05) calc(var(--ds-u) * 1.15);
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.375rem 1rem;
+  padding-block: 1.25rem;
   border-block-start: 1px solid var(--home-rule);
-  transform-origin: 0 50%;
-  transition: transform var(--duration-normal) var(--ease-out);
-}
-html[dir='rtl'] .home-index-line {
-  transform-origin: 100% 50%;
-}
-.home-number {
-  color: var(--home-mark);
-  font: var(--type-micro-weight) var(--type-micro-size) / 1 var(--font-body);
 }
 .home-index h3 {
-  font: var(--type-h2-weight) calc(var(--ds-u) * 2.5) / 1.14 var(--font-heading);
+  font: var(--type-h2-weight) min(var(--type-h2-size), 7.4vw) / var(--type-h2-line) var(--font-heading);
   letter-spacing: var(--type-h2-track);
   text-wrap: balance;
-  transition: color var(--duration-normal);
+  transition: color var(--duration-normal), transform var(--duration-slow) var(--ease-out);
 }
 .home-index p {
-  grid-area: 2 / 2;
-  margin-block-start: 0.25rem;
-  font: var(--type-body-sm-weight) var(--type-body-sm-size) / var(--type-body-sm-line) var(--font-body);
+  grid-row: 2;
+  font: var(--type-body-weight) var(--type-body-size) / var(--type-body-line) var(--font-body);
+  text-wrap: pretty;
 }
-.home-index-action {
-  grid-area: 1 / 3;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.75rem;
-  padding-inline-start: 1.25rem;
-  font: var(--font-medium) var(--type-caption-size) / var(--type-caption-line) var(--font-body);
-  white-space: nowrap;
+.home-index-arrow {
+  width: 2rem;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.5;
+  transition: color var(--duration-normal), transform var(--duration-slow) var(--ease-out);
 }
-.home-all {
-  padding-block-start: calc(var(--ds-u) * 1.2);
-  border-block-start: 1px solid var(--home-rule);
-  font: var(--font-medium) var(--type-body-sm-size) / var(--type-body-sm-line) var(--font-body);
+html[dir='rtl'] .home-index-arrow {
+  scale: -1 1;
 }
-/* The line you point at comes forward, the others step back. */
+/* The line you point at is drawn in the accent colour, from where reading begins. */
 .home-index-line::before {
   content: '';
   position: absolute;
@@ -247,335 +187,191 @@ html[dir='rtl'] .home-index-line {
   height: 2px;
   background: var(--sc-accent);
   transform: scaleX(0);
-  transform-origin: inherit;
-  transition: transform var(--duration-normal) var(--ease-out);
+  transform-origin: 0 50%;
+  transition: transform var(--duration-slow) var(--ease-out);
+}
+html[dir='rtl'] .home-index-line::before {
+  transform-origin: 100% 50%;
 }
 .home-index-line:is(:hover, :focus-visible) {
-  :is(h3, .home-index-action) {
-    color: var(--home-mark);
+  :is(h3, .home-index-arrow) {
+    color: var(--sc-accent);
   }
   &::before {
     transform: none;
   }
 }
-html:is([data-motion='full'], [data-motion='light']) .home-index-line:is(:hover, :focus-visible) {
-  transform: translateX(calc(var(--ds-u) * 0.6)) scale(1.014);
-}
-html:is([data-motion='full'], [data-motion='light'])[dir='rtl'] .home-index-line:is(:hover, :focus-visible) {
-  transform: translateX(calc(var(--ds-u) * -0.6)) scale(1.014);
-}
 .home-index-line:focus-visible {
   outline-offset: 0.375rem;
 }
-
-/* ── Stop 3: the way here ───────────────────────────────── */
-/* As an ordinary section: the years one under the other. */
-.home-marks {
-  margin-block-start: calc(var(--ds-u) * 4);
+@media (min-width: 768px) {
+  .home-work-head {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: end;
+  }
+  .home-work-head > .home-lead {
+    max-width: 24em;
+    padding-block-end: 0.4em;
+  }
+  .home-index-line {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    column-gap: var(--home-gap);
+    padding-block: clamp(1.25rem, 2 * var(--ds-u), 2.25rem);
+  }
+  .home-index p,
+  .home-index-arrow {
+    grid-area: 1 / 2;
+  }
+  .home-index p {
+    padding-inline-end: 4.5rem;
+  }
+  .home-index-arrow {
+    justify-self: end;
+    width: 2.8125rem;
+  }
 }
-.home-mark {
-  position: relative;
-  padding-block-end: clamp(3rem, 8svh, 5rem);
+
+/* ── The way here ───────────────────────────────────────── */
+.home-steps {
+  margin-block-start: clamp(2.5rem, 4 * var(--ds-u), 4rem);
+}
+.home-step + .home-step {
+  margin-block-start: 3.5rem;
 }
 .home-year {
-  display: block;
-  font: var(--type-title-weight) calc(var(--ds-u) * 6) / 0.96 var(--font-heading);
-  letter-spacing: var(--type-title-track);
+  font: var(--type-title-weight) var(--type-display-size) / 1 var(--font-heading);
+  letter-spacing: var(--type-display-track);
   font-variant-numeric: lining-nums;
 }
-.home-role {
-  display: block;
-  margin-block-start: calc(var(--ds-u) * 1);
-  font: var(--type-h2-weight) var(--type-h2-size) / var(--type-h2-line) var(--font-heading);
-  letter-spacing: var(--type-h2-track);
+.home-step > div {
+  margin-block-start: 0.75rem;
 }
 .home-place {
   margin-block-start: 0.5rem;
-  font: var(--font-medium) var(--type-body-size) / var(--type-body-line) var(--font-body);
 }
-.home-deed {
-  max-width: 28rem;
-  margin-block-start: 0.375rem;
-  font: var(--type-body-weight) var(--type-body-size) / var(--type-body-line) var(--font-body);
-  text-wrap: pretty;
-}
-.home-path {
-  padding-block-end: clamp(20rem, 48svh, 32rem);
-}
-
-/* ── Narrower than a desk ───────────────────────────────── */
-@media (max-width: 1023px) {
-  .home-index h3 {
-    font-size: calc(var(--ds-u) * 2.4);
-  }
-  .home-index-action {
-    padding-inline-start: 0.75rem;
-  }
-}
-@media (max-width: 767px) {
-  .door-plane {
-    align-items: start;
-    padding-block: calc(var(--header-height) + 1.5rem) 5.5rem;
-  }
-  .door-grid {
-    --door-width: min(100%, 27rem, max(17rem, (100svh - 31rem) * 0.94));
-    --door-out: 0;
-    grid-template-columns: minmax(0, 1fr);
-    row-gap: 0.25rem;
-  }
-  .door-copy {
-    grid-area: 1 / 1;
-  }
-  .door-title {
-    margin-block: 0.75rem 1rem;
-    font-size: min(17.5cqi, 9svh);
-    :is(:lang(ar), :lang(fa)) & {
-      font-size: min(21cqi, 10.5svh);
-    }
-  }
-  .door-body {
-    margin-block-end: 1.25rem;
-    font-size: var(--type-body-size);
-    line-height: var(--type-body-line);
-  }
-  .door-visual {
-    grid-area: 2 / 1;
-    justify-self: center;
-  }
-  .door-follow {
-    grid-area: 2 / 1;
-    justify-self: center;
-  }
-  .door-strip {
-    grid-template-columns: 1fr auto;
-  }
-  .door-strip > :last-child {
-    display: none;
-  }
-  .home-title {
-    margin-block-start: 0.375rem;
-    font-size: min(var(--type-h1-size), 9.6vw);
-  }
-  .home-large {
-    font-size: min(var(--type-statement-size), 10.4vw);
-  }
+@media (min-width: 900px) {
+  /* Three steps of the same height. The first is low, the last stands beside the heading. */
   .home-path {
-    padding-block-end: 38rem;
+    --rise: calc(var(--ds-u) * 12);
+    display: grid;
+    grid-template: minmax(var(--rise), auto) var(--rise) 1fr / repeat(3, minmax(0, 1fr));
+    column-gap: var(--home-gap);
   }
-  .stop-field::before {
-    background: var(--air);
-    mask-image: linear-gradient(rgb(0 0 0 / 0.4) 56%, transparent 86%);
+  .home-path > .home-title {
+    grid-area: 1 / 1 / 2 / 3;
+    max-width: 9em;
+    padding-block-end: 1.5rem;
   }
-  html:is([data-appearance='dark'], [data-world='nebula']) .stop-field::before {
-    mask-image: linear-gradient(rgb(0 0 0 / 0.7) 88%, transparent);
+  .home-steps {
+    display: contents;
   }
-  .home-question {
-    padding-block-start: calc(var(--header-height) + 1rem);
+  .home-step {
+    grid-area: 3 / 1 / 4;
+    padding-block-start: 1.25rem;
+    border-block-start: 2px solid var(--sc-accent);
   }
-  .home-question h2 {
-    margin-block-end: 1.25rem;
-    font-size: min(var(--type-statement-size), 9vw);
+  .home-step + .home-step {
+    grid-area: 2 / 2 / 4;
+    margin-block-start: 0;
   }
-  .home-line {
-    margin-block-start: 0.5rem;
-    font-size: var(--type-body-size);
-    line-height: var(--type-body-line);
-  }
-  .home-index {
-    margin-block-start: 1.125rem;
-  }
-  .home-index h3 {
-    font-size: clamp(1.25rem, 5.6vw, 2.125rem);
-  }
-  .home-index-line {
-    grid-template-columns: 1.5rem minmax(0, 1fr) auto;
-    padding-block: 0.625rem 0.75rem;
-  }
-  /* The arrow says it on a phone; the words stay for those who listen. */
-  .home-index-action {
-    font-size: 0;
-    gap: 0;
-  }
-  .home-index p {
-    grid-column: 2 / 4;
-    font-size: var(--type-caption-size);
-    line-height: var(--type-caption-line);
+  .home-steps > .home-step:last-child {
+    grid-area: 1 / 3 / 4;
   }
 }
 
-/* Without a script nobody looks down at the low door of a phone, so the view comes up to it. */
-@media (scripting: none) and (max-width: 767px) {
-  .home-door > .stop-scene > .scene {
-    translate: 0 26%;
-  }
-  .door-plane {
-    padding-block-start: calc(var(--header-height) + 4.5rem);
-  }
+/* ── Ali ────────────────────────────────────────────────── */
+.home-about {
+  display: grid;
+  margin-block-start: clamp(5.5rem, 11 * var(--ds-u), 11rem);
+  border-block-end: 1px solid var(--sc-ink);
 }
-
-/* ── Pinned: the three stops as one walk ────────────────── */
-@media (min-height: 560px) and (max-height: 1500px) {
-  html:is([data-motion='full'], [data-motion='light']) .home-walk:not([data-unpinned]) {
-    .home-door {
-      z-index: 5;
-      background: none;
-    }
-    .door-plane {
-      height: 100svh;
-      min-height: 0;
-    }
-    .home-work {
-      z-index: 3;
-    }
-    .home-path {
-      z-index: 2;
-    }
-    .home-work,
-    .home-path,
-    .home-passing {
-      padding: 0;
-    }
-    .stop-field::before {
-      inset-block: 0 var(--clear, 14svh);
-    }
-    .stop-field {
-      display: flex;
-      flex-direction: column;
-      padding-block-start: calc(var(--header-height) + 2.5svh);
-    }
-
-    /* One thing at a time. */
-    .home-things {
-      position: relative;
-      flex: 1;
-      margin: 0;
-    }
-    .home-thing {
-      position: absolute;
-      inset-block-start: 3svh;
-      inset-inline: 0;
-      margin: 0;
-    }
-    .home-about .stop-field {
-      min-height: 0;
-      padding-block-end: 0;
-    }
-
-    /* One year at a time. */
-    .home-marks {
-      flex: 1;
-      width: auto;
-      margin: 0;
-    }
-    .home-mark {
-      position: static;
-      padding: 0;
-    }
-    .home-mark-text {
-      position: absolute;
-      z-index: 200;
-      inset-inline: 0;
-      margin-block-start: 4svh;
-    }
-    .home-year {
-      font-size: max(5.5rem, calc(var(--ds-u) * 9));
-    }
-  }
+.home-about > .home-sentence {
+  padding-inline: var(--page-gutter);
 }
-/* A low screen: the index keeps its four lines in one view, and the line above it is only read out. */
-@media (min-height: 560px) and (max-height: 820px) {
-  html:is([data-motion='full'], [data-motion='light']) .home-walk:not([data-unpinned]) {
-    .home-work .home-line {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      margin: 0;
-      overflow: hidden;
-      clip-path: inset(50%);
-    }
-    .home-index-line {
-      padding-block: 0.5rem 0.5625rem;
-    }
-    .home-all {
-      padding-block-start: 0.5rem;
-    }
-  }
+.home-portrait {
+  /* The part of the photograph above the print on the shirt. */
+  aspect-ratio: 800 / 594;
+  min-height: 0;
+  width: min(100%, 34rem);
+  margin-block-start: 2rem;
+  overflow: clip;
 }
-/* On a phone the door reaches down to the edge of the screen: there is no floor to write on. */
-@media (max-width: 767px) and (min-height: 560px) and (max-height: 1500px) {
-  html:is([data-motion='full'], [data-motion='light']) .home-walk:not([data-unpinned]) .door-strip {
-    display: none;
-  }
-}
-@media (min-width: 1024px) and (min-height: 560px) and (max-height: 1500px) and (min-aspect-ratio: 11/10) {
-  html:is([data-motion='full'], [data-motion='light']) .home-walk:not([data-unpinned]) {
-    .stop-field {
-      padding-block-start: max(6.5rem, 13svh);
-    }
-    .home-mark-text {
-      inset-inline-end: 50%;
-      margin-block-start: 5svh;
-    }
-    .home-thing {
-      inset-block-start: 6svh;
-    }
-    .home-year {
-      font-size: calc(var(--ds-u) * 14.5);
-    }
-  }
-}
-
-/* ── Stops 4 to 7: Ali, what he does, what others say, what he writes ── */
-/* Each thing stands on the open sky on its own: no lines, no columns, one size of words that
-   carries and one that explains. */
-.home-passing {
-  --words: min(100%, max(34rem, calc(var(--ds-u) * 54)));
-}
-.home-passing .stop-field {
-  --reach: 46%;
-}
-.home-thing + .home-thing {
-  margin-block-start: calc(var(--ds-u) * 7);
-}
-.home-thing {
-  max-width: var(--words);
-}
-.stop-heading + .home-things {
-  margin-block-start: calc(var(--ds-u) * 2.4);
-}
-/* A whole sentence. In a world whose lettering is all capitals it is set in the text face. */
-.home-said {
-  font: var(--type-said-weight, var(--type-h1-weight)) calc(var(--ds-u) * 4.1) / 1.14 var(--font-statement);
-  letter-spacing: var(--type-said-track, var(--type-h1-track));
-  text-wrap: balance;
-  :is(:lang(ar), :lang(fa)) & {
-    line-height: 1.42;
-  }
-}
-.home-eyebrow + .home-said {
-  margin-block-start: calc(var(--ds-u) * 1.4);
-}
-.home-passing .home-line {
-  margin-block-start: calc(var(--ds-u) * 1.9);
-}
-.home-skill {
-  font: var(--type-title-weight) calc(var(--ds-u) * 7) / var(--type-title-line) var(--font-heading);
-  letter-spacing: var(--type-title-track);
-  text-wrap: balance;
-}
-.home-with {
+.home-portrait img {
   display: block;
-  margin-block-start: calc(var(--ds-u) * 1.1);
-  font: var(--type-body-sm-weight) var(--type-body-sm-size) / var(--type-body-sm-line) var(--font-body);
-  color: var(--sc-ink-soft);
+  width: 100%;
+  height: auto;
+  margin-block-start: -11.75%;
+}
+html:not([dir='rtl']) .home-portrait {
+  justify-self: end;
+}
+@media (min-width: 768px) {
+  .home-about {
+    grid-template-columns: minmax(0, 1fr) min(50%, 50rem);
+    align-items: center;
+  }
+  .home-about > .home-sentence {
+    /* A long word may reach over the empty corner of the photograph, but never breaks. */
+    position: relative;
+    z-index: 1;
+    padding-inline-end: 0;
+    font-size: min(var(--type-display-size), 6.2vw);
+    line-height: var(--type-display-line);
+    overflow-wrap: normal;
+    hyphens: manual;
+  }
+  .home-portrait {
+    width: 100%;
+    margin-block-start: 0;
+  }
+  /* The window ends on the right in every language, and so does the photograph. */
+  html[dir='rtl'] .home-about {
+    grid-template-columns: min(50%, 50rem) minmax(0, 1fr);
+  }
+  html[dir='rtl'] .home-about > .home-sentence {
+    grid-area: 1 / 2;
+    padding-inline: 0 var(--page-gutter);
+  }
+}
+
+/* ── What he does ───────────────────────────────────────── */
+.home-skills > ul {
+  display: grid;
+  gap: 2.5rem var(--home-gap);
+  margin-block-start: clamp(2rem, 4 * var(--ds-u), 4rem);
+}
+.home-skills .home-quiet {
+  margin-block-start: 0.5rem;
+}
+@media (min-width: 640px) {
+  .home-skills > ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: clamp(2.5rem, 4.5 * var(--ds-u), 4.5rem);
+  }
+}
+@media (min-width: 1200px) {
+  .home-skills {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: var(--home-gap);
+  }
+  .home-skills > ul {
+    margin-block-start: 0.5rem;
+  }
+}
+
+/* ── What others say ────────────────────────────────────── */
+.home-voice {
+  margin-block-start: clamp(2rem, 3.5 * var(--ds-u), 3.5rem);
+}
+.home-voice + .home-voice {
+  margin-block-start: clamp(3.5rem, 7 * var(--ds-u), 7rem);
 }
 .home-heart {
-  font: var(--type-title-weight) calc(var(--ds-u) * 5) / 1.06 var(--font-heading);
-  letter-spacing: var(--type-title-track);
+  max-width: 17em;
+  font: var(--type-statement-weight) var(--type-statement-size) / var(--type-statement-line) var(--font-heading);
+  letter-spacing: var(--type-statement-track);
   text-wrap: balance;
-  :is(:lang(ar), :lang(fa)) & {
-    line-height: 1.3;
-  }
 }
 .home-heart::before {
   content: open-quote;
@@ -583,184 +379,98 @@ html:is([data-motion='full'], [data-motion='light'])[dir='rtl'] .home-index-line
 .home-heart::after {
   content: close-quote;
 }
-.home-quote {
-  max-width: 41rem;
-  margin-block-start: calc(var(--ds-u) * 2.2);
-  font: var(--type-body-weight) var(--type-body-size) / var(--type-body-line) var(--font-body);
-  text-wrap: pretty;
+.home-voice .home-quote {
+  margin-block-start: 1.25rem;
 }
-.home-voices figcaption {
-  margin-block-start: calc(var(--ds-u) * 1.4);
-  font: var(--type-body-sm-weight) var(--type-body-sm-size) / var(--type-body-sm-line) var(--font-body);
-  color: var(--sc-ink-soft);
+.home-voice figcaption {
+  margin-block-start: 1.25rem;
 }
-.home-voice {
+.home-voice figcaption > span {
   display: block;
   color: var(--sc-ink);
   font-weight: var(--font-medium);
 }
-.home-writing .home-said {
-  font-size: calc(var(--ds-u) * 4.6);
-  line-height: 1.12;
-  a {
-    transition: color var(--duration-normal);
+@media (min-width: 900px) {
+  /* The second answers the first, from the other side of the page. */
+  .home-voice {
+    width: 75%;
   }
-  a:is(:hover, :focus-visible) {
-    color: var(--sc-accent);
+  .home-voice + .home-voice {
+    margin-inline-start: 25%;
   }
+}
+
+/* ── What he writes ─────────────────────────────────────── */
+.home-writing > .home-lead {
+  max-width: 24em;
+}
+.home-writing > article {
+  margin-block: 2rem 1.25rem;
+}
+.home-onward {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.home-article {
+  font: var(--type-said-weight, var(--type-h1-weight)) var(--type-h1-size) / 1.1 var(--font-statement);
+  letter-spacing: var(--type-said-track, var(--type-h1-track));
+  text-wrap: balance;
   :is(:lang(ar), :lang(fa)) & {
     line-height: 1.36;
   }
 }
-.home-onward {
+.home-article a {
+  transition: color var(--duration-normal);
+}
+.home-article a:is(:hover, :focus-visible) {
+  color: var(--sc-accent);
+}
+.home-listen {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.75rem 2.5rem;
-  margin-block-start: calc(var(--ds-u) * 2.6);
-  font: var(--font-medium) var(--type-body-sm-size) / var(--type-body-sm-line) var(--font-body);
+  gap: 0.25rem 2rem;
+  margin-block-start: 1rem;
 }
-
-/* Ali stands close to you. The photograph ends where the screen ends: his shoulder at the side,
-   his chest below. */
-.home-beside {
-  position: absolute;
-  z-index: 0;
-  inset-block-end: 0;
-  inset-inline-end: 0;
-  width: min(92svh, 58vw);
-  transform-origin: 70% 100%;
-  pointer-events: none;
-}
-.home-portrait {
-  display: block;
-  width: 100%;
-  height: auto;
-  margin-block-end: -13%;
-}
-/* On the other side of the page his shoulder would be cut off in the open: it fades instead. */
-html[dir='rtl'] .home-portrait {
-  mask-image: linear-gradient(to left, transparent, black 34%);
-}
-.home-about .stop-field {
-  /* Only behind the words: Ali stands in clear air. */
-  --reach: 18%;
-  z-index: 1;
-}
-.home-about .home-thing {
-  max-width: max(20rem, 47%);
-}
-@media (min-width: 768px) {
-  .home-about .home-said {
-    font-size: calc(var(--ds-u) * 3.8);
+@media (min-width: 900px) {
+  .home-writing {
+    display: grid;
+    grid-template: auto 1fr / minmax(0, 8fr) minmax(0, 4fr);
+    column-gap: var(--home-gap);
+  }
+  .home-writing > article {
+    grid-area: 1 / 1 / 3;
+    margin-block: 0;
+  }
+  .home-onward {
+    grid-area: 2 / 2;
+    margin-block-start: 0.75rem;
   }
 }
 
-/* Not pinned: ordinary sections, each with its own still view. */
-.home-passing {
-  padding-block: clamp(7rem, 15svh, 10rem) clamp(16rem, 42svh, 28rem);
-}
-.home-about {
-  overflow: clip;
-  padding-block-end: 0;
-}
-.home-about .stop-field {
-  min-height: min(100svh, 52rem);
-}
-
-/* ── The last stop: a question  ──────────────────────────── */
+/* ── The question ───────────────────────────────────────── */
 .home-closing {
-  scroll-margin-block-start: calc(var(--header-height) * -1);
+  padding-block-end: clamp(5rem, 9 * var(--ds-u), 9rem);
 }
-.home-question {
-  width: var(--ds-page);
-  margin-inline: auto;
-  padding-block: clamp(6rem, 14svh, 9rem) 2.5rem;
-}
-.home-question h2 {
-  position: relative;
-  /* Not as far as the heart of the scene. */
-  max-width: min(15em, 56vw);
-  margin-block-end: calc(var(--ds-u) * 2.4);
-}
-/* The same thicker air as behind the words of the walk. */
-.home-question h2::before {
-  --side: 90deg;
-  --air: var(--sc-sky-3);
-  content: '';
-  position: absolute;
-  z-index: -1;
-  inset-block: -9rem;
-  inset-inline-start: calc((100vw - var(--ds-page)) / -2);
-  inline-size: 100vw;
-  pointer-events: none;
-  background: linear-gradient(var(--side), var(--air), var(--air) 30%, transparent 76%);
-  mask-image: linear-gradient(transparent, rgb(0 0 0 / 0.6) 30%, rgb(0 0 0 / 0.6) 72%, transparent);
-}
-html[dir='rtl'] .home-question h2::before {
-  --side: -90deg;
-}
-html:is([data-appearance='dark'], [data-world='nebula']) .home-question h2::before {
-  --air: var(--sc-sky-1);
-}
-@media (max-width: 767px) {
-  .home-question h2 {
-    max-width: 68vw;
-  }
-  .home-question h2::before {
-    background: linear-gradient(var(--side), var(--air), var(--air) 62%, transparent);
-    mask-image: linear-gradient(transparent, rgb(0 0 0 / 0.68) 26%, rgb(0 0 0 / 0.68) 76%, transparent);
-  }
+.home-closing > h2 {
+  max-width: 17em;
+  margin-block-end: clamp(1.5rem, 2.6 * var(--ds-u), 2.5rem);
 }
 
-/* ── Narrower than a desk ───────────────────────────────── */
-@media (max-width: 767px) {
-  .home-said,
-  .home-writing .home-said {
-    font-size: min(8.2vw, 4.6svh);
-  }
-  .home-skill {
-    font-size: min(12.4vw, 7svh);
-  }
-  .home-heart {
-    font-size: min(9.4vw, 5.2svh);
-  }
-  .home-quote {
-    font-size: var(--type-body-sm-size);
-    line-height: var(--type-body-sm-line);
+/* ── Arriving ───────────────────────────────────────────── */
+/* Things take one step into their place as they come up, moved by scrolling itself. Without
+   motion, a script or this kind of animation they are simply there. */
+@supports (animation-timeline: view()) {
+  html:is([data-motion='full'], [data-motion='light']) :is(.home-index > li, .home-step, .home-skills li, .home-voice) {
+    animation: home-arrive linear backwards;
+    animation-timeline: view();
+    animation-range: entry 0% entry 12rem;
   }
 }
-/* An upright screen: Ali stands below the words, not beside them. */
-@media (max-aspect-ratio: 11/10) {
-  .home-beside {
-    width: min(112vw, 56svh);
-    inset-inline-end: max(-8vw, -4rem);
-  }
-  .home-about .stop-field {
-    min-height: 0;
-    padding-block-end: min(88vw, 46svh);
-  }
-  html:not([data-motion='full'], [data-motion='light']) .home-about .stop-field::before {
-    inset-block-end: min(88vw, 46svh);
-  }
-  .home-about .home-thing {
-    max-width: none;
-  }
-  /* The thicker air ends where the words do, so what stands below them keeps its colours. */
-  #work {
-    --clear: 21svh;
-  }
-  #path,
-  #writing {
-    --clear: 36svh;
-  }
-  #about {
-    --clear: 58svh;
-  }
-  #skills {
-    --clear: 46svh;
-  }
-  #voices {
-    --clear: 26svh;
+@keyframes home-arrive {
+  from {
+    opacity: 0.2;
+    transform: translateY(2.5rem);
   }
 }

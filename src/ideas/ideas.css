@@ -1,0 +1,53 @@
+/* The ideas: one for each world, to play with. Shared parts only; what a single idea needs is
+   in its own folder. Colours are the scene colours of the world (--sc-*). */
+.idea {
+  --idea-height: clamp(21rem, 52svh, 34rem);
+  color: var(--sc-ink);
+}
+.idea-words {
+  display: none;
+}
+html:not([data-world]) .idea-words[data-idea='original'],
+html[data-world='original'] .idea-words[data-idea='original'],
+html[data-world='nebula'] .idea-words[data-idea='nebula'],
+html[data-world='multiverse'] .idea-words[data-idea='multiverse'],
+html[data-world='trisolaris'] .idea-words[data-idea='trisolaris'] {
+  display: block;
+}
+.idea-title {
+  font: var(--type-h2-weight) var(--type-h2-size) / var(--type-h2-line) var(--font-heading);
+  letter-spacing: var(--type-h2-track);
+  text-wrap: balance;
+}
+.idea-hint {
+  margin-block-start: 0.375rem;
+  max-width: 36rem;
+  color: var(--sc-ink-soft);
+  font: var(--type-body-weight) var(--type-body-size) / var(--type-body-line) var(--font-body);
+  text-wrap: pretty;
+}
+/* The room is kept from the start, so nothing moves when the idea arrives. */
+.idea-stage {
+  position: relative;
+  min-height: var(--idea-height);
+}
+.idea-canvas,
+.idea-sketch {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.idea-sketch {
+  pointer-events: none;
+}
+/* Two ideas need more room on a narrow page. */
+@media (max-width: 47.99rem) {
+  html[data-world='nebula'] .idea-stage {
+    min-height: 32rem;
+  }
+  html[data-world='multiverse'] .idea-stage {
+    min-height: 40.5rem;
+  }
+}

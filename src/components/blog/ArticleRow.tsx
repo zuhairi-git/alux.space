@@ -15,9 +15,9 @@ import { Colon, splitTitle } from './title';
 import './blog.css';
 
 /**
- * One article on the wall: its name set large, what it claims, the facts, and its picture in a
+ * One article of the list: its name set large, what it claims, the facts, and its picture in a
  * small frame that comes nearer when you point at it. The whole of it leads to the article.
- * `large` hangs the picture above the words, for two of them side by side.
+ * `large` puts the picture above the words, for two of them side by side.
  */
 export default function ArticleRow({ post, as: Heading = 'h2', large = false }: { post: Post; as?: 'h2' | 'h3'; large?: boolean }) {
   const { locale } = useLanguage();

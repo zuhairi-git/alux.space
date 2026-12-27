@@ -3,13 +3,11 @@ import type { HomeLocaleCopy } from '../../data/homeCopy';
 export default {
   name: 'Ali Al-Zuhairi',
   statement: 'es ==responsable de producto y líder de diseño== en Helsinki y transforma sistemas empresariales y de IA complejos en ==productos en los que las personas confían.==',
-  door: {
+  intro: {
     place: 'Helsinki',
     headline: 'Productos\ndignos de\n==confianza.==',
     body: 'Responsable de producto y líder de diseño. Convierto sistemas empresariales y de IA complejos en productos serenos y claros.',
     action: 'Ver los trabajos',
-    follow: 'Sigue la luz.',
-    scroll: 'Desplázate para caminar',
   },
   work: {
     eyebrow: 'Trabajos seleccionados',
@@ -22,8 +20,7 @@ export default {
       jobseeking: 'Búsqueda que explica por qué encajas.',
     },
   },
-  path: { title: 'De Damasco a Helsinki.' },
-  stops: { label: 'El camino por esta página', door: 'Inicio', work: 'Los trabajos', path: 'El camino hasta aquí', contact: 'Contacto' },
+  path: { title: 'El camino largo a Helsinki.' },
 
   works: {
     groups: { all: 'Todos', flagship: 'Productos', strategy: 'Estrategia e IA', games: 'Juegos' },

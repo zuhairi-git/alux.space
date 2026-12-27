@@ -2,21 +2,20 @@ import React from 'react';
 import Image from 'next/image';
 import type { HomeLocaleCopy } from '@/data/homeCopy';
 import { marked } from '@/utils/marked';
-import Passing from './Passing';
 
-/** Stop 4. At the end of the years you meet Ali: he stands close to you, at the edge of the view. */
+/**
+ * Ali, and what he does in one sentence. The photograph ends at his shoulder and his chest, so it
+ * stands where a page can end as well: at the right edge of the window, in every language, and on a line.
+ */
 export default function About({ copy }: { copy: HomeLocaleCopy }) {
   return (
-    <Passing
-      name="about"
-      marker={copy.name}
-      beside={<Image src="/images/me/ali.webp" alt={copy.name} width={800} height={800} sizes="(max-width: 1023px) 110vw, 60vw" className="home-portrait" />}
-      items={[
-        <React.Fragment key="only">
-          <p className="home-eyebrow">{copy.name}</p>
-          <h2 className="home-said">{marked(copy.complexity)}</h2>
-        </React.Fragment>,
-      ]}
-    />
+    <section id="about" aria-labelledby="about-title" className="home-about">
+      <h2 id="about-title" className="home-sentence">
+        {marked(copy.complexity)}
+      </h2>
+      <div className="home-portrait">
+        <Image src="/images/me/ali.webp" alt={copy.name} width={800} height={800} sizes="(max-width: 767px) 100vw, 50rem" />
+      </div>
+    </section>
   );
 }

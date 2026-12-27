@@ -4,29 +4,28 @@ import React from 'react';
 import Button from '@/components/ui/Button';
 import Segmented from '@/components/ui/Segmented';
 import { useWorld } from '@/context/WorldContext';
-import Opening from '@/design-system/space/Opening';
+import Sketch from '@/ideas/Sketch';
 import enCatalog from '@/locales/en/common.json';
 import { prefetchWorld } from '@/worlds/assets';
-import { WORLDS } from '@/worlds/registry';
+import { resolveAppearance, WORLDS } from '@/worlds/registry';
 import type { AppearancePreference, ResolvedAppearance, WorldDefinition, WorldId } from '@/worlds/types';
-import { doorSize } from '../../shared/door-sizes';
 import { Note, Part, Terms } from '../../shared/Samples';
 import Usage from '../../shared/Usage';
 
-/** Where the light comes from. The colours in scenes.css follow it. */
+/** The colours of a world in a few words. The values are in scenes.css. */
 const LIGHT: Record<WorldId, Partial<Record<ResolvedAppearance, string>>> = {
   original: {
-    light: 'Daylight on paper. The planes are indigo glass.',
-    dark: 'The lights are down. The ring and the planes shine emerald.',
+    light: 'Ink on paper, and one line of indigo.',
+    dark: 'The lights are down, and the line is emerald.',
   },
-  nebula: { dark: 'A star behind the crystals lights the clouds from below. It is always night here.' },
+  nebula: { dark: 'Deep violet, with points of pink and blue. It is always night here.' },
   multiverse: {
     light: 'Flat colours on cream paper, a little out of register.',
     dark: 'The same page after dark, in magenta, cyan and yellow.',
   },
   trisolaris: {
-    light: 'Haze over still water, and three suns that are never where you expect them.',
-    dark: 'Night. The three suns light the water.',
+    light: 'A cool, pale page, and three bodies in orange, blue and violet.',
+    dark: 'The same three bodies at night.',
   },
 };
 
@@ -41,7 +40,7 @@ const APPEARANCES: { value: AppearancePreference; label: string }[] = [
   { value: 'system', label: 'As on this device' },
 ];
 
-const PAINTS = ['--sc-sky-1', '--sc-sky-4', '--sc-glow', '--sc-wall', '--sc-accent', '--sc-ink'];
+const PAINTS = ['--sc-wall', '--sc-wall-shade', '--sc-trim-1', '--sc-trim-2', '--sc-trim-3', '--sc-accent', '--sc-ink'];
 
 /** The Latin typefaces of a world: the one for titles, then the one for text. */
 const facesOf = ({ fonts }: WorldDefinition) => [
@@ -54,9 +53,9 @@ function World({ definition }: { definition: WorldDefinition }) {
   const { name, tagline } = enCatalog.worlds[id];
   const [title, text] = facesOf(definition);
   return (
-    <li className="guide-world-room">
-      <span className="lit-door" style={doorSize(id)} data-world={id} data-appearance={resolvedAppearance} aria-hidden="true">
-        <Opening world={id} />
+    <li className="guide-world">
+      <span className="world-picture" data-world={id} data-appearance={resolveAppearance(id, resolvedAppearance, false)}>
+        <Sketch world={id} />
       </span>
       <div>
         <h2 className="type-h1">{name}</h2>
@@ -64,7 +63,7 @@ function World({ definition }: { definition: WorldDefinition }) {
           {tagline}
           {inspiration && `, inspired by ${inspiration}`}.
         </p>
-        <dl className="guide-world-room__light">
+        <dl className="guide-world__light">
           {SIDES.filter(({ appearance }) => appearances.includes(appearance)).map(({ appearance, label }) => (
             <div key={appearance}>
               <dt className="type-ui-label">{label}</dt>
@@ -90,8 +89,8 @@ function World({ definition }: { definition: WorldDefinition }) {
               onPointerEnter={() => prefetchWorld(id)}
               onFocus={() => prefetchWorld(id)}
               onClick={(event) => {
-                const door = event.currentTarget.closest('.guide-world-room')?.querySelector<HTMLElement>('.lit-door');
-                void travelTo(id, { origin: door ?? event.currentTarget, undoable: true });
+                const picture = event.currentTarget.closest('.guide-world')?.querySelector<HTMLElement>('.world-picture');
+                void travelTo(id, { origin: picture ?? event.currentTarget, undoable: true });
               }}
             >
               Go in
@@ -108,7 +107,7 @@ export default function WorldsSection() {
   return (
     <>
       <Segmented label="Light" options={APPEARANCES} value={appearance} onChange={setAppearance} />
-      <ol className="guide-world-rooms">
+      <ol className="guide-worlds">
         {WORLDS.map((definition) => (
           <World key={definition.id} definition={definition} />
         ))}
@@ -117,10 +116,9 @@ export default function WorldsSection() {
       <Part title="What a world changes">
         <Terms
           terms={[
-            { name: 'The opening', text: 'Its outline is cut into every opening of the site.' },
             { name: 'The colours', text: 'One block for each light in worlds/scenes.css. Everything else is made from it.' },
             { name: 'The typefaces', text: 'One for titles and one for text, in every alphabet the site uses.' },
-            { name: 'The scenery', text: 'Drawn live by a shader that tells the story of the world: two cities across a tear, one city on two levels, three suns over a dry plain, the birth of a star, tangled lines that find their order.' },
+            { name: 'The idea', text: 'One thing to play with: a knot that becomes a line, voices that find an order, a thought that fits any look, or three bodies in balance.' },
           ]}
         />
         <Note className="mt-14">

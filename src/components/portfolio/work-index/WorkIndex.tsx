@@ -43,9 +43,8 @@ function factsOf(project: Project, study: CaseStudy | undefined, translated: boo
 const yearOf = (study?: CaseStudy) => study?.facts.find(({ icon }) => icon === 'schedule')?.value.match(/\b20\d\d\b/)?.[0];
 
 /**
- * Every published work, hung on the wall of the gallery. What hangs there and
- * what its label says is made here, on the server; Gallery finds, hangs and
- * opens.
+ * Every published work. Its picture and its label are made here, on the
+ * server; Gallery finds, arranges and opens.
  */
 export default function WorkIndex({ locale }: { locale: string }) {
   const home = HOME_COPY[locale as Locale] ?? HOME_COPY.en;
@@ -58,7 +57,7 @@ export default function WorkIndex({ locale }: { locale: string }) {
     .map((project) => {
       const translation = getCaseStudy(project.slug, locale);
       const study = translation?.study;
-      const piece = PIECES[project.slug] ?? { shape: 'door' };
+      const piece = PIECES[project.slug] ?? { shape: 'words' };
       // The hyphen that opens a word (Finnish: "AI -järjestelmä") goes to the next line with it.
       const title = localize(project.title, locale).replace(/ -(?=\S)/g, ' \u2011');
       // A line that breaks at the dot keeps the dot at its end.

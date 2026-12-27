@@ -11,13 +11,15 @@ npm run lint    # includes the four design-system rules
 ## Change a token
 
 1. Look for an existing token first. A new one needs a use that none of them has.
-2. Write the value in `tokens.css`. A colour needs one for light and one for dark;
-   everything else needs one.
+2. Write the value in `tokens.css`. A colour of a world goes in
+   `worlds/scenes.css`, in the light and in the dark block of every world, and
+   `tokens.css` gives it a role.
 3. Give it a Tailwind name in `tailwind.config.js` if components should use it as
    a class.
-4. Give it a value in `worlds/base.css` if the other worlds need their own.
+4. Give it a value in `worlds/<name>.css` if a world needs its own, and in
+   `worlds/base.css` if the app prototypes do.
 5. Show it on `/design`: colours in `src/app/design/sections/foundations/Colors.tsx`,
-   spaces and lines in `Spacing.tsx` and `Rules.tsx`.
+   spaces and lines in `Spacing.tsx`.
 
 `tokens.ts` is only for motion values that Framer Motion needs as numbers.
 
@@ -31,18 +33,17 @@ npm run lint    # includes the four design-system rules
    {
      name: 'Mark',
      path: 'src/components/ui/Mark.tsx',
-     category: 'primitive', // primitive | composite | section | layout | a11y
-     props: [{ name: 'animate', type: 'boolean', default: 'false', description: 'Draw the stroke once, on arrival' }],
-     tokens: ['--mark', '--mark-ink'],
+     category: 'primitive', // primitive | composite | space | section | a11y | layout
+     does: 'The phrase that matters, in the accent colour.',
+     props: [{ name: 'animate', type: 'boolean', default: 'false', description: 'The colour comes up once, when the phrase appears' }],
      a11y: ['mark element'],
-     variants: [],
    }
    ```
 
 4. Export it from `index.ts` if more than one part of the site uses it.
 5. Add a section with live samples in `src/app/design/sections/components`.
-6. List the section in `src/app/design/registry.ts`. The sidebar and the overview
-   read that file.
+6. List the section in `src/app/design/sections.ts`, which the sidebar and the
+   overview read, and connect the two in `registry.ts`.
 
 An icon used for the first time needs `npm run icons`.
 
@@ -51,7 +52,7 @@ An icon used for the first time needs `npm run icons`.
 For something too large for a section, like the case-study kit.
 
 1. Create `src/app/design/<name>/page.tsx` and start it with `PageTitle`.
-2. List it in `src/app/design/registry.ts` with its address.
+2. List it in `src/app/design/sections.ts` with its address.
 
 ## Before it is done
 
@@ -60,4 +61,4 @@ For something too large for a section, like the case-study kit.
 - It works in English and in Arabic, where the page runs from right to left.
 - It works with the keyboard alone, and the focus is always visible.
 - With less motion switched on, nothing moves.
-- It can be read in the other four worlds.
+- It can be read in all four worlds.

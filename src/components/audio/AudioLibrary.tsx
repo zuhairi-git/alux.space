@@ -14,7 +14,7 @@ import ListeningWall from './ListeningWall';
 
 const ALL = 'all';
 
-/** The listening room: the episode in the player, or else the newest, and all of them below. */
+/** All audio: the episode in the player, or else the newest, and all of them below. */
 export default function AudioLibrary() {
   const { locale } = useLanguage();
   const { t } = useTranslations(locale);
@@ -75,7 +75,7 @@ export default function AudioLibrary() {
       />
 
       {episodes.length > 0 ? (
-        <ul className="audio-list read-sun">
+        <ul className="audio-list">
           {episodes.map((audio) => (
             <li key={audio.id}>
               <AudioRow audio={audio} />

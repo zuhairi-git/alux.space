@@ -6,7 +6,6 @@ import { usePathname } from 'next/navigation';
 import ArrowLink from '@/components/ui/ArrowLink';
 import { useLanguage } from '@/context/LanguageContext';
 import { LINKEDIN_URL } from '@/data/links';
-import Picture from '@/design-system/space/Picture';
 import { useTranslations } from '@/hooks/useTranslations';
 import { localizePath } from '@/i18n';
 import { useAnalyticsTracking } from '../../seo/AnalyticsProvider';
@@ -25,11 +24,7 @@ const LINKS = [
 const isTool = (pathname: string | null) =>
   Boolean(pathname && (/^\/mobile(\/|$)/.test(pathname) || pathname.includes('/portfolio/workflow/admin')));
 
-/**
- * The closing shot at the end of every page: one last wide view of the world
- * you are in, with the name, a few links and the small print on its lower
- * part. The view itself is laid out in space.css, the words in footer.css.
- */
+/** The end of every page: the name, the way to every part of the site, and the small print. Styles: footer.css. */
 export default function Footer() {
   const pathname = usePathname();
   const { locale, config } = useLanguage();
@@ -42,9 +37,8 @@ export default function Footer() {
   // Back-to-top steps aside while the footer, with its own way up, is on the screen.
   useEffect(() => {
     if (hidden || !root.current) return;
-    const words = root.current.querySelector('.site-foot') ?? root.current;
     const observer = new IntersectionObserver(([entry]) => setSeen(entry.isIntersecting));
-    observer.observe(words);
+    observer.observe(root.current);
     return () => observer.disconnect();
   }, [hidden]);
 
@@ -53,7 +47,6 @@ export default function Footer() {
 
   return (
     <footer ref={root} id="footer" className="site-footer" aria-label={t('footer.aria.siteFooter')} data-seen={seen || undefined}>
-      <Picture name="end" className="closing-view" />
       <div className="site-foot">
         <div className="site-foot__who">
           <p className="site-foot__name" dir="ltr" lang="en">

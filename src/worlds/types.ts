@@ -1,7 +1,7 @@
 /**
  * ALUX Worlds — type contracts for the World Engine.
  *
- * A *world* is a place with its own door, light, colours, typefaces and way of
+ * A *world* is one idea to play with, in its own colours, typefaces and way of
  * moving. An *appearance* is the light/dark axis. The two
  * are independent: a world declares which appearances it supports and which it
  * prefers, and the engine resolves the user's appearance preference against it.

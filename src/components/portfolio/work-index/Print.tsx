@@ -2,7 +2,6 @@ import type { CSSProperties } from 'react';
 import Image from 'next/image';
 import type { CaseStudy, Project } from '@/content/schema';
 import { localize } from '@/content/schema';
-import Door from './Door';
 import type { Piece, Print as PrintSource } from './pieces';
 
 /** What the study says about its pictures, in the language it is written in. */
@@ -23,7 +22,7 @@ function altOf({ src, prototype }: PrintSource, { project, study }: Words): stri
 
 function Framed({ print, words, sizes }: { print: PrintSource; words: Words; sizes: string }) {
   return (
-    <span className={`work-frame ${print.mat ? 'work-frame--mat' : ''}`}>
+    <span className="work-frame">
       <span className="work-print" style={{ '--ratio': print.ratio } as CSSProperties}>
         <Image src={print.src} alt={altOf(print, words)} lang={words.lang} fill sizes={sizes} loading="lazy" style={{ objectPosition: print.at }} />
       </span>
@@ -31,9 +30,8 @@ function Framed({ print, words, sizes }: { print: PrintSource; words: Words; siz
   );
 }
 
-/** What hangs on the wall: a picture in its frame, the screens of an app on one sheet, or a door that stands open. */
+/** What shows a work: a picture, or the screens of an app on one sheet. */
 export default function Print({ piece, words }: { piece: Piece; words: Words }) {
-  if (piece.shape === 'door') return <Door />;
   if (piece.screens) {
     return (
       <span className="work-frame work-frame--screens" style={{ '--screens': piece.screens.length } as CSSProperties}>

@@ -3,7 +3,7 @@ import { longestWord } from '@/utils/title-size';
 
 /**
  * How a chapter opens. `over`: a large title above everything. `beside`: a smaller one at the
- * start of the wall, with the text beside it. `quiet`: only a name, because the first words
+ * start side, with the text beside it. `quiet`: only a name, because the first words
  * are large themselves.
  */
 export type ChapterOpening = 'over' | 'beside' | 'quiet';
@@ -21,10 +21,9 @@ export default function CaseStudySection({ id, title, opening = 'over', children
   return (
     <section
       id={id}
-      // Watched by <ChapterRail>, which marks the chapter being read, and by the header.
+      // Watched by <ChapterRail>, which marks the chapter being read.
       data-chapter=""
       data-marker={title}
-      data-indoors=""
       className={`case-chapter case-chapter--${opening}`}
     >
       <div className="case-chapter-head">

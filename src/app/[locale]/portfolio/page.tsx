@@ -1,7 +1,6 @@
 import React from 'react';
 import { Metadata } from 'next';
 import Navigation from '@/components/Navigation';
-import GalleryOpening from '@/components/portfolio/work-index/GalleryOpening';
 import WorkIndex from '@/components/portfolio/work-index/WorkIndex';
 import '@/components/portfolio/work-index/gallery.css';
 import { i18n, alternateLanguages } from '@/i18n';
@@ -33,7 +32,7 @@ export async function generateMetadata({
   };
 }
 
-/** The gallery: a long wall in the house, a window at its end, and every work in its frame. */
+/** The gallery: a title, and every work in its frame. */
 export default async function PortfolioPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const title = getTranslation(locale, 'portfolioPage.title');
@@ -41,12 +40,11 @@ export default async function PortfolioPage({ params }: { params: Promise<{ loca
   return (
     <div className="min-h-screen bg-background text-foreground">
       <Navigation />
-      <main id="main-content" className="gallery-page" data-under-header="">
+      <main id="main-content" className="gallery-page">
         <header className="gallery-head">
           <h1 style={{ '--longest': longestWord(title).toFixed(2) } as React.CSSProperties}>{title}</h1>
           <p>{getTranslation(locale, 'portfolioPage.description', { count: publishedProjects.length })}</p>
         </header>
-        <GalleryOpening />
         <WorkIndex locale={locale} />
       </main>
     </div>

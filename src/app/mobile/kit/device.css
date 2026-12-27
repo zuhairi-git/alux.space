@@ -59,7 +59,7 @@
 }
 
 .device button {
-  cursor: pointer;
+  cursor: var(--cursor-point);
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -821,9 +821,9 @@
 .dk-sheet-top {
   flex: none;
   touch-action: none;
-  cursor: grab;
+  cursor: var(--cursor-grab);
 }
-.dk-sheet-top:active { cursor: grabbing; }
+.dk-sheet-top:active { cursor: var(--cursor-held); }
 
 /* The sheet keeps a denser backdrop under the content. */
 .device[data-os='ios'] .dk-sheet {

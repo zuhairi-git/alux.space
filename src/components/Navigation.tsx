@@ -135,7 +135,7 @@ export default function Navigation() {
           </div>
         </nav>
       </header>
-      {/* The header is fixed; this keeps its place on a page without a scene. */}
+      {/* The header is fixed; this keeps its place in the page. */}
       <div aria-hidden="true" className="site-header-space" />
 
       {open && (

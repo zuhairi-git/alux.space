@@ -231,19 +231,19 @@
     "label": "Värld",
     "original": {
       "name": "Original",
-      "tagline": "ALUX-identiteten"
+      "tagline": "Varje projekt börjar som en knut."
     },
     "nebula": {
       "name": "Nebulosa",
-      "tagline": "Himmelsk atmosfär"
+      "tagline": "Trehundra människor. Ett beslut."
     },
     "multiverse": {
       "name": "Multiversum",
-      "tagline": "Bläck, raster och rörelse"
+      "tagline": "Ändra allt. Behåll idén."
     },
     "trisolaris": {
       "name": "Trisolaris",
-      "tagline": "Fysik vid gränsen till det kända"
+      "tagline": "En produkt är ett trekropparsproblem."
     }
   },
   "designSwitch": {
@@ -274,7 +274,6 @@
     "close": "Stäng världsväljaren",
     "worldsLabel": "Världar",
     "degraded": "En del av {{world}} laddas fortfarande och visas snart.",
-    "inspiredBy": "Inspirerad av {{title}}",
     "undo": "Ångra",
     "undoLabel": "Ångra: tillbaka till {{world}}"
   },

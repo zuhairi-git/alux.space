@@ -231,19 +231,19 @@
     "label": "Verden",
     "original": {
       "name": "Original",
-      "tagline": "ALUX-identiteten"
+      "tagline": "Ethvert projekt begynder som en knude."
     },
     "nebula": {
       "name": "Stjernetåge",
-      "tagline": "Himmelsk atmosfære"
+      "tagline": "Tre hundrede mennesker. Én beslutning."
     },
     "multiverse": {
       "name": "Multivers",
-      "tagline": "Blæk, raster og bevægelse"
+      "tagline": "Lav alt om. Behold idéen."
     },
     "trisolaris": {
       "name": "Trisolaris",
-      "tagline": "Fysik ved grænsen til det kendte"
+      "tagline": "Et produkt er et trelegemeproblem."
     }
   },
   "designSwitch": {
@@ -274,7 +274,6 @@
     "close": "Luk verdensvælgeren",
     "worldsLabel": "Verdener",
     "degraded": "Noget af {{world}} indlæses stadig og vises snart.",
-    "inspiredBy": "Inspireret af {{title}}",
     "undo": "Fortryd",
     "undoLabel": "Fortryd: tilbage til {{world}}"
   },

@@ -231,19 +231,19 @@
     "label": "Mundo",
     "original": {
       "name": "Original",
-      "tagline": "La identidad ALUX"
+      "tagline": "Todo proyecto empieza como un nudo."
     },
     "nebula": {
       "name": "Nebulosa",
-      "tagline": "Atmósfera celeste"
+      "tagline": "Trescientas voces. Una decisión."
     },
     "multiverse": {
       "name": "Multiverso",
-      "tagline": "Tinta, trama y movimiento"
+      "tagline": "Cámbialo todo. Conserva la idea."
     },
     "trisolaris": {
       "name": "Trisolaris",
-      "tagline": "Física al borde de lo conocido"
+      "tagline": "Un producto es un problema de tres cuerpos."
     }
   },
   "designSwitch": {
@@ -274,7 +274,6 @@
     "close": "Cerrar el selector de mundos",
     "worldsLabel": "Mundos",
     "degraded": "Parte de {{world}} aún se está cargando y aparecerá en breve.",
-    "inspiredBy": "Inspirado en {{title}}",
     "undo": "Deshacer",
     "undoLabel": "Deshacer: volver a {{world}}"
   },

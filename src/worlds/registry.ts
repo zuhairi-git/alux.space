@@ -5,12 +5,12 @@
  *   1. add its id to `WorldId` (types.ts) and a definition below;
  *   2. give it its colours in src/design-system/worlds/scenes.css, and its
  *      typefaces and manner in src/design-system/worlds/<id>.css;
- *   3. give it an opening (src/scenery/doors.ts), its frame (Wall.tsx), a loader
- *      (WorldLoader.tsx) and pictures (src/scenery/<id>);
+ *   3. give it an idea to play with (src/ideas/<id>, listed in load.ts, with its
+ *      words) and a loader (WorldLoader.tsx);
  *   4. add `worlds.<id>.*` copy to every src/locales/<code>/common.json.
  * Nothing in the application core changes.
  *
- * `chrome` is the colour of the browser around the page: the wall of the
+ * `chrome` is the colour of the browser around the page: the page of the
  * world, the same value as --sc-wall in scenes.css.
  */
 

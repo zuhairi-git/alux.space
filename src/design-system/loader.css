@@ -2,8 +2,8 @@
    ALUX loader — the animated mark (AluxMark.tsx)
    ============================================================
    The mark while something works: BrandLoader (buttons, regions,
-   redirects, splash). A world on its way shows its door instead
-   (worlds/engine.css, WorldLoader.tsx).
+   redirects, splash). A world on its way shows its own loader
+   around it (worlds/engine.css, WorldLoader.tsx).
 
    1. Assemble  the outer wings swing in from the sides, the two
                 blades rise into place, staggered (~0.8s, once).

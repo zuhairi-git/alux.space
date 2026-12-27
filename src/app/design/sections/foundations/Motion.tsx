@@ -9,9 +9,9 @@ import { Shelf, Note, Part, Terms } from '../../shared/Samples';
 import Usage from '../../shared/Usage';
 
 const LEVELS: { level: MotionLevel; name: string; text: string }[] = [
-  { level: 'full', name: 'Full', text: 'Scenes follow the scroll, layer by layer. The view leans a little with the mouse, a lamp pulses and mist drifts.' },
-  { level: 'light', name: 'Light', text: 'The same walk with fewer layers. A slow device steps down to this level by itself.' },
-  { level: 'still', name: 'Still', text: 'Nothing moves. Every page is laid out again without the walk, with all its words and pictures in order.' },
+  { level: 'full', name: 'Full', text: 'An idea moves when you play with it, and small things answer the mouse.' },
+  { level: 'light', name: 'Light', text: 'The same for phones, tablets and other devices without a mouse.' },
+  { level: 'still', name: 'Still', text: 'Nothing travels. An idea shows its result at once, and every page has all its words and pictures in order.' },
 ];
 
 const DURATIONS = [
@@ -92,11 +92,10 @@ export default function MotionSection() {
       <Part title="What moves">
         <Terms
           terms={[
-            { name: 'You do', text: 'Scrolling is the walk. It stays the browser’s own: the page only reads where you are and never takes the wheel from you.' },
-            { name: 'The door', text: 'It gives a little when you reach for it, and opens before you walk through.' },
+            { name: 'You do', text: 'Scrolling stays the browser’s own: the page only reads where you are and never takes the wheel from you.' },
+            { name: 'A new world', text: 'It opens from the picture you chose and grows to the whole window.' },
             { name: 'A line, under a word', text: 'It runs along the baseline when you point at a link, and stays under the page you are on.' },
-            { name: 'The opening of a page', text: 'It comes a little nearer while you scroll away from it.' },
-            { name: 'Air, water and light', text: 'Very slowly, by themselves, and only while you can see them.' },
+            { name: 'An idea', text: 'It answers your hand, comes to rest when you stop, and is not drawn while it is off the screen.' },
             { name: 'Never the words', text: 'Text does not fly in, fade in on scroll or wait for anything. It is there when the page is there.' },
           ]}
         />
@@ -105,10 +104,7 @@ export default function MotionSection() {
 html:is([data-motion='full'], [data-motion='light']) .lamp { animation: pulse 2.6s infinite alternate; }
 
 // In React
-const level = useMotionLevel();                 // 'full', 'light' or 'still'
-useScrollProgress(ref, (progress) => {          // null at the still level
-  ref.current.style.transform = progress ? \`scale(\${1 + progress * 0.1})\` : '';
-});`}
+const level = useMotionLevel();                 // 'full', 'light' or 'still'`}
         />
       </Part>
     </>

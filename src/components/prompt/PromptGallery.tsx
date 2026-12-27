@@ -1,11 +1,10 @@
 'use client';
 
-import React, { useEffect, useMemo, useState, type CSSProperties } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import Navigation from '@/components/Navigation';
 import ArrowLink from '@/components/ui/ArrowLink';
 import LibraryTop, { LibraryTools } from '@/components/ui/LibraryTop';
 import { useLanguage } from '@/context/LanguageContext';
-import Opening from '@/design-system/space/Opening';
 import { useTranslations } from '@/hooks/useTranslations';
 import { localizePath } from '@/i18n';
 import { PROMPT_CATEGORIES, prompts } from '@/content/prompts';
@@ -50,33 +49,23 @@ export default function PromptGallery() {
     <div className="min-h-screen">
       <Navigation />
 
-      <main id="main-content" className="read-room prompt-room">
-        <LibraryTop
-          title={t('promptsPage.title')}
-          lead={t('promptsPage.subtitle')}
-          opening={
-            <span className="lit-door" style={{ '--w': 520, '--h': 660 } as CSSProperties} aria-hidden="true">
-              <Opening />
-            </span>
-          }
-          standing={
-            <LibraryTools
-              filter={{
-                label: t('promptsPage.categories'),
-                value: category,
-                onChange: setCategory,
-                options: [
-                  { value: ALL, label: `${t('promptsPage.allCategories')} ${prompts.length}` },
-                  ...PROMPT_CATEGORIES.map((name) => ({ value: name, label: t(`promptsPage.categoryLabels.${name}`) })),
-                ],
-              }}
-              search={{ placeholder: t('promptsPage.searchPlaceholder'), value: searchQuery, onChange: setSearchQuery }}
-            />
-          }
-        >
+      <main id="main-content" className="read-room">
+        <LibraryTop title={t('promptsPage.title')} lead={t('promptsPage.subtitle')}>
           <ArrowLink href={localizePath('/portfolio/promptforge', locale)}>{t('promptsPage.studioCta')}</ArrowLink>
           <ArrowLink href={localizePath('/portfolio/prompt-as-ux', locale)}>{t('promptsPage.essayCta')}</ArrowLink>
         </LibraryTop>
+        <LibraryTools
+          filter={{
+            label: t('promptsPage.categories'),
+            value: category,
+            onChange: setCategory,
+            options: [
+              { value: ALL, label: `${t('promptsPage.allCategories')} ${prompts.length}` },
+              ...PROMPT_CATEGORIES.map((name) => ({ value: name, label: t(`promptsPage.categoryLabels.${name}`) })),
+            ],
+          }}
+          search={{ placeholder: t('promptsPage.searchPlaceholder'), value: searchQuery, onChange: setSearchQuery }}
+        />
 
         {filtered.length > 0 ? (
           <ul className="prompt-pile">

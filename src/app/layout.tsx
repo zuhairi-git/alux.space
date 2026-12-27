@@ -36,7 +36,7 @@ import { structuredDataGenerator, toJsonLd } from "../../seo/structured-data";
 import { seoConfig } from "../../seo/config";
 
 // Typefaces. Two families carry the default world: Hedvig Letters Serif for
-// what stands in the scene, Schibsted Grotesk for what you read. Roles are
+// what is set large, Schibsted Grotesk for what you read. Roles are
 // assigned in src/design-system/tokens.css, which refers to the families by
 // name; the `variable` here only exposes each face for debugging and one-off
 // use. `subsets` chooses what is preloaded, not what is available: latin-ext

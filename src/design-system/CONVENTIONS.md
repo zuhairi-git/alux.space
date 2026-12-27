@@ -5,43 +5,39 @@ rules, with live samples and values read from the browser, are on `/design`.
 
 ## The look
 
-Light paper, near-black ink, thin rules and one yellow highlighter.
+One plain page in the colours of a world, with words, pictures and one accent.
 
-| | Light | Dark |
-|---|---|---|
-| Paper, `--background` | #FCFCFB | #101010 |
-| Ink, `--foreground` | #101010 | #F4F4F0 |
-| Quiet text, `--muted-foreground` | #5A5A57 | #ABABA5 |
-| Fill, `--fill` | #E7E7E3 | #2A2A28 |
-| Highlighter, `--mark` | #FFE83D | #FFE83D |
-| Ink on the highlighter, `--mark-ink` | #101010 | #101010 |
+- **No backgrounds.** A graphic is the content, or it is not there. Nothing is
+  drawn behind words.
+- **Pictures in the flow**, in a plain rectangle beside or under the words.
+- **One accent.** It marks the one thing that matters now: a word, the current
+  item, the main button.
+- **Few lines, no boxes.** Room separates things. No cards, panels, tiles or
+  pills. The frames of the prototypes are the exception: they show products.
+- **Flat.** No shadows, glows or gradients for the look of it. Only what opens
+  over the page has a shadow.
+- **Links look like links**: a line under the words, or an arrow after them.
+- **Status is a word.** The colour helps to find it and never says it alone.
+- **44px** is the smallest target. Nothing is set under 14px.
+- **Motion** is an answer to the visitor, and there is none while `data-motion`
+  is `still`.
 
-- **The highlighter means something.** It marks who, the outcome, the decision,
-  the open row or the current item, once in a group. It is never decoration.
-- **Rules, not boxes.** Lines and space separate things. No cards, tiles or
-  pills, and no box inside a box.
-- **Square and flat.** No rounded corners, shadows, gradients, blur or glow. The
-  frames of the prototypes are the exception: they show products.
-- **Two weights**, 400 and 600. Nothing under 14px. No capitals for decoration
-  and no numbers in front of headings.
-- **Links look like links**: ink, 600, underlined.
-- **Status is a word**, not a colour. Red is for an error only.
-- **44px** is the smallest target of a button, a tab or a menu entry.
-- **Motion** happens on arrival or as an answer, and never under
-  `prefers-reduced-motion`.
+The four worlds are described in [WORLD_ENGINE.md](../docs/WORLD_ENGINE.md).
 
 ## Where things are
 
 | File | What it holds |
 |---|---|
-| `tokens.css` | Every value: colour, type, space, lines, motion |
-| `typography.css` | Type roles, rules, links and the highlighter, as classes |
+| `worlds/scenes.css` | Every colour of the four worlds, in light and in dark |
+| `tokens.css` | The colours by role, type, space, lines, motion |
+| `worlds/<name>.css` | The typefaces, corners and motion of one world. Original has its own in `tokens.css` |
+| `worlds/engine.css`, `worlds/explorer.css` | Changing world or language, loaders; the chooser |
+| `worlds/base.css` | The look of the app prototypes, the same in every world |
+| `typography.css` | Type roles, hairlines, links and emphasis, as classes |
+| `controls.css`, `header.css`, `footer.css`, `loader.css`, `previews.css`, `cursors.css` | Styles of single parts |
+| `projects.css` | The accent of a project |
+| `space/` | The three levels of motion |
 | `tokens.ts` | The motion values as numbers, for Framer Motion |
-| `controls.css`, `index-rows.css`, `loader.css`, `previews.css` | Styles of single components |
-| `worlds/original.css` | What only the default look needs |
-| `worlds/base.css` | Corners, shadows, accent and type for the other worlds and the app prototypes |
-| `worlds/<name>.css` | One world each |
-| `projects.css` | The accent of a project, in the worlds that show one |
 | `components.ts` | The component reference shown on `/design` |
 | `index.ts` | What `@/design-system` exports |
 
@@ -59,9 +55,10 @@ Write a token, or a class that resolves to one. Never a raw value.
 
 ## Type
 
-IBM Plex Sans sets everything, IBM Plex Sans Arabic the Arabic and Persian
-pages, and IBM Plex Mono code and ids. A component asks for a role, never for a
-typeface.
+In Original, Hedvig Letters Serif sets titles and Schibsted Grotesk the text,
+Markazi Text and Vazirmatn do the same in Arabic and Persian, and IBM Plex Mono
+sets code. The other worlds bring their own. A component asks for a role, never
+for a typeface.
 
 A role sets the size, line height, tracking and weight together, so a size never
 travels alone:
@@ -69,32 +66,31 @@ travels alone:
 - Pages: `type-title`, `type-statement`, `type-display`, `type-h1` to `type-h4`,
   `type-lead`, `type-reading`, `type-body`, `type-body-sm`, `type-caption`,
   `type-micro`, `type-kicker`, `type-metric`. The large ones grow with the
-  window, from 390 to 1440px.
+  window.
 - Tools and forms: `type-ui-title`, `type-ui-heading`, `type-ui-body`,
   `type-ui-label`, `type-ui-meta`, `type-ui-data`, `type-ui-metric`. Fixed.
 
 `<Text>` and `<Heading>` set the same roles. `<Heading>` keeps the outline level
 apart from the size. Long text goes inside `<Prose>`.
 
-## The highlighter
+## Emphasis
+
+What matters in a line takes the accent colour. Nothing lies behind it.
 
 | Use | For |
 |---|---|
-| `<Mark>` | A phrase. `animate` draws it once, on arrival |
+| `<Mark>` | A phrase. With `animate` the colour comes up once, on arrival |
 | `marked('I turned ==11 roadmaps into one==.')` | A phrase inside a string, also in translations |
 | `stripMarks(text)` | The same string where only plain text fits: metadata, `aria-label` |
-| `.mark-sweep` | A word that is current (`aria-current`, `aria-pressed`, `aria-selected`) or under the pointer |
-| `.mark-fill` | A whole row that is open or chosen |
-
-Text on the highlighter is always `--mark-ink`, also in dark.
+| `.mark-sweep` | The words of a link or a choice. A line runs out under them when they are pointed at or current |
+| `.mark-fill` | A whole row that is a choice. Open or chosen, its words take the accent |
 
 ## Layout
 
 - `px-page` is the margin of the page, `-mx-page` reaches back to its edge.
-- `rule-t`, `rule-t-strong`, `rule-b` and `rule-b-strong` draw a line of 1 or 3px.
-  `ruled-list` puts one between the items of a list.
+- `rule-t` and `rule-b` draw a quiet hairline, `rule-t-strong` and
+  `rule-b-strong` a clearer one. `ruled-list` puts one above every item.
 - `pt-section` is the space before a section.
-- Three things are columns under a rule. Anything else is a list of rows.
 
 ## Components
 

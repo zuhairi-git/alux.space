@@ -13,7 +13,7 @@ interface HungProps {
   className?: string;
 }
 
-/** A picture in a thin frame on the wall. */
+/** A picture in a thin frame. */
 export default function Hung({ src, sizes, alt = '', ratio, priority = false, className = '' }: HungProps) {
   return (
     <span className={`read-frame ${className}`} style={ratio ? ({ '--ratio': ratio } as CSSProperties) : undefined}>

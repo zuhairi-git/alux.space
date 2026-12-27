@@ -1,11 +1,11 @@
 /* ============================================================
-   ALUX WORLDS: what all five share
+   ALUX WORLDS: what all four share
    ============================================================
-   A world is a wall with an opening in it and a scene behind the
-   door. Where each part of it lives:
+   A world is a set of colours, typefaces and one idea to play
+   with. Where each part of it lives:
      scenes.css       every colour, in one table
      <world>.css      its typefaces, its manner, the shape of its corners
-     src/scenery      its door, its pictures, its drawings
+     src/ideas        its idea, drawn in code
    This file is the machinery between them: travelling from one to
    another, waiting, changing the language.
 
@@ -21,20 +21,17 @@
 }
 
 /* ── 1. Travelling (View Transitions) ─────────────────────── */
-/* The engine sets data-vt ('world' | 'appearance' | 'reduced'), data-vt-to
-   and --vt-x / --vt-y / --vt-r (the point you walk toward and the radius that
-   covers the window). You step toward the wall, and the new world opens in the
-   shape of its own door. */
+/* The engine sets data-vt ('world' | 'appearance' | 'reduced') and --vt-from, the edges of
+   what you chose. The new world opens there and grows to the whole window. */
 html[data-vt]::view-transition-old(root),
 html[data-vt]::view-transition-new(root) {
   mix-blend-mode: normal;
 }
 html[data-vt='world']::view-transition-old(root) {
-  transform-origin: var(--vt-x) var(--vt-y);
-  animation: vt-step 1000ms cubic-bezier(0.5, 0, 0.2, 1) both;
+  animation: none;
 }
 html[data-vt='world']::view-transition-new(root) {
-  animation: vt-door 1000ms cubic-bezier(0.6, 0, 0.2, 1) both;
+  animation: vt-open 760ms cubic-bezier(0.6, 0, 0.2, 1) both;
 }
 html[data-vt='appearance']::view-transition-old(root) {
   animation: vt-fade-out 520ms var(--ease-standard) both;
@@ -50,32 +47,13 @@ html[data-vt='reduced']::view-transition-new(root) {
 }
 @keyframes vt-fade-in { from { opacity: 0; } }
 @keyframes vt-fade-out { to { opacity: 0; } }
-@keyframes vt-step {
-  to { transform: scale(1.12); }
-}
-@keyframes vt-door {
-  from { clip-path: var(--vt-shut); }
-  to { clip-path: var(--vt-open); }
-}
-html[data-vt-to='original'] {
-  --vt-shut: polygon(calc(var(--vt-x) + -0.0124 * var(--vt-r)) calc(var(--vt-y) + 0.0173 * var(--vt-r)), calc(var(--vt-x) + -0.0124 * var(--vt-r)) calc(var(--vt-y) + -0.0019 * var(--vt-r)), calc(var(--vt-x) + -0.0114 * var(--vt-r)) calc(var(--vt-y) + -0.0066 * var(--vt-r)), calc(var(--vt-x) + -0.0087 * var(--vt-r)) calc(var(--vt-y) + -0.0106 * var(--vt-r)), calc(var(--vt-x) + -0.0047 * var(--vt-r)) calc(var(--vt-y) + -0.0133 * var(--vt-r)), calc(var(--vt-x) + 0 * var(--vt-r)) calc(var(--vt-y) + -0.0142 * var(--vt-r)), calc(var(--vt-x) + 0.0047 * var(--vt-r)) calc(var(--vt-y) + -0.0133 * var(--vt-r)), calc(var(--vt-x) + 0.0087 * var(--vt-r)) calc(var(--vt-y) + -0.0106 * var(--vt-r)), calc(var(--vt-x) + 0.0114 * var(--vt-r)) calc(var(--vt-y) + -0.0066 * var(--vt-r)), calc(var(--vt-x) + 0.0124 * var(--vt-r)) calc(var(--vt-y) + -0.0019 * var(--vt-r)), calc(var(--vt-x) + 0.0124 * var(--vt-r)) calc(var(--vt-y) + 0.0173 * var(--vt-r)));
-  --vt-open: polygon(calc(var(--vt-x) + -1.03 * var(--vt-r)) calc(var(--vt-y) + 1.44 * var(--vt-r)), calc(var(--vt-x) + -1.03 * var(--vt-r)) calc(var(--vt-y) + -0.156 * var(--vt-r)), calc(var(--vt-x) + -0.9516 * var(--vt-r)) calc(var(--vt-y) + -0.5502 * var(--vt-r)), calc(var(--vt-x) + -0.7283 * var(--vt-r)) calc(var(--vt-y) + -0.8843 * var(--vt-r)), calc(var(--vt-x) + -0.3942 * var(--vt-r)) calc(var(--vt-y) + -1.1076 * var(--vt-r)), calc(var(--vt-x) + 0 * var(--vt-r)) calc(var(--vt-y) + -1.186 * var(--vt-r)), calc(var(--vt-x) + 0.3942 * var(--vt-r)) calc(var(--vt-y) + -1.1076 * var(--vt-r)), calc(var(--vt-x) + 0.7283 * var(--vt-r)) calc(var(--vt-y) + -0.8843 * var(--vt-r)), calc(var(--vt-x) + 0.9516 * var(--vt-r)) calc(var(--vt-y) + -0.5502 * var(--vt-r)), calc(var(--vt-x) + 1.03 * var(--vt-r)) calc(var(--vt-y) + -0.156 * var(--vt-r)), calc(var(--vt-x) + 1.03 * var(--vt-r)) calc(var(--vt-y) + 1.44 * var(--vt-r)));
-}
-html[data-vt-to='nebula'] {
-  --vt-shut: ellipse(calc(0.0122 * var(--vt-r)) calc(0.016 * var(--vt-r)) at var(--vt-x) var(--vt-y));
-  --vt-open: ellipse(calc(1.02 * var(--vt-r)) calc(1.33 * var(--vt-r)) at var(--vt-x) var(--vt-y));
-}
-html[data-vt-to='multiverse'] {
-  --vt-shut: polygon(calc(var(--vt-x) + -0.0136 * var(--vt-r)) calc(var(--vt-y) + 0.0167 * var(--vt-r)), calc(var(--vt-x) + -0.0111 * var(--vt-r)) calc(var(--vt-y) + -0.0152 * var(--vt-r)), calc(var(--vt-x) + 0.0136 * var(--vt-r)) calc(var(--vt-y) + -0.0172 * var(--vt-r)), calc(var(--vt-x) + 0.0112 * var(--vt-r)) calc(var(--vt-y) + 0.0167 * var(--vt-r)));
-  --vt-open: polygon(calc(var(--vt-x) + -1.132 * var(--vt-r)) calc(var(--vt-y) + 1.392 * var(--vt-r)), calc(var(--vt-x) + -0.924 * var(--vt-r)) calc(var(--vt-y) + -1.264 * var(--vt-r)), calc(var(--vt-x) + 1.132 * var(--vt-r)) calc(var(--vt-y) + -1.432 * var(--vt-r)), calc(var(--vt-x) + 0.932 * var(--vt-r)) calc(var(--vt-y) + 1.392 * var(--vt-r)));
-}
-html[data-vt-to='trisolaris'] {
-  --vt-shut: circle(calc(0.012 * var(--vt-r)) at var(--vt-x) var(--vt-y));
-  --vt-open: circle(calc(1.02 * var(--vt-r)) at var(--vt-x) var(--vt-y));
+@keyframes vt-open {
+  from { clip-path: inset(var(--vt-from)); }
+  to { clip-path: inset(0); }
 }
 
-/* For browsers without View Transitions: a wall in the colour of the
-   destination covers the change, then lifts. */
+/* For browsers without View Transitions: the colour of the destination
+   covers the change, then lifts. */
 .world-portal-veil {
   position: fixed;
   inset: 0;
@@ -120,7 +98,7 @@ html[data-vt-to='trisolaris'] {
 }
 
 /* ── 3. Another language ──────────────────────────────────── */
-/* For a moment you stand before the bare wall, with the name of the language on it. */
+/* The plain colour of the world, with the name of the language on it. */
 .language-veil {
   position: fixed;
   inset: 0;
@@ -128,7 +106,7 @@ html[data-vt-to='trisolaris'] {
   display: grid;
   place-items: center;
   padding: var(--page-gutter);
-  background: var(--wall-light), var(--background);
+  background: var(--background);
   animation: veil-in 180ms var(--ease-out) both;
 }
 .language-veil[data-phase='revealing'] {

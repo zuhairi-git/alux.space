@@ -6,7 +6,7 @@ import { useLanguage } from '@/context/LanguageContext';
 import { useTranslations } from '@/hooks/useTranslations';
 import { leadPost, postCopy, posts } from '@/content/blog';
 import { topicLabel } from '@/content/blog/topics';
-import ArticleLead, { LeadWindow } from './ArticleLead';
+import ArticleLead from './ArticleLead';
 import ArticleRow from './ArticleRow';
 import './blog.css';
 
@@ -50,18 +50,16 @@ export default function ClientBlogPage() {
     });
   }, [locale, searchQuery, topic]);
 
-  // The newest article has the window. Under one topic the list is complete, with it as well.
+  // The newest article is large, beside the title. Under one topic the list is complete, with it as well.
   const lead = leadPost(posts);
   const listed = topic === ALL && !searchQuery.trim() ? filteredPosts.filter((post) => post !== lead) : filteredPosts;
 
   return (
-    <main id="main-content" className="read-room blog-room">
+    <main id="main-content" className="read-room">
       <LibraryTop
         title={t('blogPage.title')}
         lead={t('blogPage.description')}
-        opening={lead && <LeadWindow post={lead} />}
-        light={lead?.image}
-        standing={lead && <ArticleLead post={lead} />}
+        beside={lead && <ArticleLead post={lead} />}
       />
       <LibraryTools
         filter={{
@@ -81,7 +79,7 @@ export default function ClientBlogPage() {
       />
 
       {listed.length > 0 ? (
-        <ul className="blog-list read-sun">
+        <ul className="blog-list">
           {listed.map((post) => (
             <li key={post.slug}>
               <ArticleRow post={post} />

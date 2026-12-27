@@ -1,7 +1,6 @@
 'use client';
 
 import React from 'react';
-import Image from 'next/image';
 import { fitTitle } from '@/utils/title-size';
 import Input from './Input';
 import Segmented, { type SegmentedOption } from './Segmented';
@@ -12,41 +11,24 @@ interface LibraryTopProps {
   lead: string;
   /** Under the lead: links to related pages. */
   children?: React.ReactNode;
-  /** The one opening of the page, in the wall beside the title. */
-  opening: React.ReactNode;
-  /** The picture behind it, when it is one: its light lies on the floor. */
-  light?: string;
-  /** What stands on the floor before the opening. */
-  standing?: React.ReactNode;
+  /** What stands beside the title, such as the newest article. */
+  beside?: React.ReactNode;
 }
 
-/**
- * LibraryTop: the first view of a page that is a list (articles, prompts). A wall with the
- * title on it, an opening beside it, and the floor its light falls on.
- */
-export default function LibraryTop({ title, lead, children, opening, light, standing }: LibraryTopProps) {
+/** LibraryTop: the first view of a page that is a list (articles, prompts). Its title, and what stands beside it. */
+export default function LibraryTop({ title, lead, children, beside }: LibraryTopProps) {
   // An "&" goes with the word after it.
   const whole = title.replace(/ & /g, ' &\u00A0');
   return (
-    <header className="read-top" data-under-header="">
-      <div className="read-wall">
-        <div className="read-words">
-          <h1 className="read-title type-title" style={fitTitle(whole)}>
-            {whole}
-          </h1>
-          <p className="type-lead">{lead}</p>
-          {children && <div className="read-ways type-lead">{children}</div>}
-        </div>
-        <div className="read-opening">{opening}</div>
+    <header className={`read-top ${beside ? 'read-top--beside' : ''}`}>
+      <div className="read-words">
+        <h1 className="read-title type-title" style={fitTitle(whole)}>
+          {whole}
+        </h1>
+        <p className="type-lead">{lead}</p>
+        {children && <div className="read-ways type-lead">{children}</div>}
       </div>
-      <div className="read-ground">
-        <div className="read-floor" aria-hidden="true">
-          <span className="read-plane">
-            <span className="read-light">{light && <Image src={light} alt="" fill sizes="96px" />}</span>
-          </span>
-        </div>
-        {standing}
-      </div>
+      {beside}
     </header>
   );
 }

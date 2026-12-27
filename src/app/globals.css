@@ -3,6 +3,7 @@
 @import "../design-system/tokens.css";
 @import "../design-system/typography.css";
 @import "../design-system/projects.css";
+@import "../design-system/cursors.css";
 @import "../design-system/controls.css";
 @import "../design-system/previews.css";
 @import "../design-system/loader.css";
@@ -51,14 +52,13 @@
   transform: scaleX(-1);
 }
 
-/* The page is a wall. Light falls on the first screen of it. */
 html {
   /* Full-width backgrounds are 100vw, which counts the scrollbar too. */
   overflow-x: clip;
   background: var(--background);
 }
 body {
-  background: var(--wall-light) 0 0 / 100% min(100svh, 70rem) no-repeat, var(--background);
+  background: var(--background);
   color: var(--foreground);
   font-family: var(--font-body);
   font-size: var(--type-body-size);
@@ -68,10 +68,9 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-/* A page that paints its own ground (bg-background on its outermost element)
-   paints the same wall, so the light on it is left alone. */
-body .min-h-screen.bg-background {
-  background-color: transparent;
+/* The hand of Tailwind becomes the cursor of the world. */
+@utility cursor-pointer {
+  cursor: var(--cursor-point);
 }
 
 /* Base heading element styles — sit in @layer base so Tailwind utilities still win */
@@ -184,7 +183,7 @@ body .min-h-screen.bg-background {
   scrollbar-width: none;
 }
 
-/* A hairline scrollbar in the colours of the wall. */
+/* A hairline scrollbar in the colours of the page. */
 * {
   scrollbar-width: thin;
   scrollbar-color: var(--scrollbar-thumb) transparent;
@@ -230,9 +229,8 @@ html[data-motion='still'] *::after {
   }
 }
 
-/* What framer-motion hid in the exported page must show before it wakes up. The
-   scenes set their own opacity, layer by layer. */
-html[data-reduce-motion] [style*="opacity"]:not(.scene *, .walk *, .picture *) {
+/* What framer-motion hid in the exported page must show before it wakes up. */
+html[data-reduce-motion] [style*="opacity"] {
   opacity: 1 !important;
 }
 

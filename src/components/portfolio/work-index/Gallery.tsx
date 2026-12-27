@@ -4,7 +4,6 @@ import React, { useEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import Input from '@/components/ui/Input';
 import Segmented from '@/components/ui/Segmented';
-import Opening from '@/design-system/space/Opening';
 import { fold } from './find';
 import type { Hanging } from './hang';
 import Wall from './Wall';
@@ -45,7 +44,7 @@ export interface GalleryCopy {
   viewAll: string;
 }
 
-/** A stretch of wall: works that hang together, under a title or without one. */
+/** Works that stand together, under a title or without one. */
 export interface Stretch {
   id: string;
   title: string;
@@ -58,8 +57,8 @@ export interface Stretch {
 const readFilter = (value: string | null): Filter => (value === 'ai-ux' ? 'strategy' : (GROUPS.find((group) => group === value) ?? 'all'));
 
 /**
- * Finds, hangs and opens the works. Without this script the page is the whole
- * wall, and every label opens: it is a <details>.
+ * Finds, hangs and opens the works. Without this script the page has all
+ * works, and every label opens: it is a <details>.
  *
  * What you chose is in the address, so it can be shared: ?tier, ?q and,
  * for an open label, #name-of-the-work.
@@ -159,16 +158,12 @@ export default function Gallery({ works, words }: { works: Work[]; words: Galler
       </div>
 
       {shown.length > 0 &&
-        stretches.map((stretch) => (
-          <React.Fragment key={stretch.id}>
-            {stretch.id === 'games' && filter === 'all' && (
-              <div className="gallery-rest">
-                <Opening />
-              </div>
-            )}
-            {stretch.works.length > 0 && <Wall stretch={stretch} words={words} query={typed} open={open} setOpen={setOpen} toggle={toggle} />}
-          </React.Fragment>
-        ))}
+        stretches.map(
+          (stretch) =>
+            stretch.works.length > 0 && (
+              <Wall key={stretch.id} stretch={stretch} words={words} query={typed} open={open} setOpen={setOpen} toggle={toggle} />
+            ),
+        )}
 
       <div role="status" className={shown.length ? 'sr-only' : 'gallery-empty'}>
         {typed && shown.length > 0 && `${words.groups[filter]}: ${shown.length}`}

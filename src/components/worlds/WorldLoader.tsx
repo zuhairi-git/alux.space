@@ -8,7 +8,7 @@ import type { WorldId } from '@/worlds/types';
 /*
  * Each world's loader is the same animated ALUX mark (AluxMark: it assembles, then ripples
  * and catches the light) in the frame it has in that world: a precise ring, orbits, a comic
- * burst, hexagons, the orbit of three bodies. The scenery is built around the same picture.
+ * burst, hexagons, the orbit of three bodies.
  *
  * Every loader is drawn on a stage of 120 by 120 and scaled to its size, so the orbits stay
  * exact. The motion is CSS (section 6 of engine.css) and stops when the visitor wants none,

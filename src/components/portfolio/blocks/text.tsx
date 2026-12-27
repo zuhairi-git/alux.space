@@ -49,7 +49,7 @@ export function ListBlock({ block }: { block: Of<'list'> }) {
   );
 }
 
-/** A slip of paper on the wall. */
+/** A note on a lighter ground. */
 function Slip({ note }: { note: Of<'note'> }) {
   return (
     <div role="note" className="case-slip">

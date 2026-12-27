@@ -1,5 +1,5 @@
-/* The articles: the wall they hang on (ClientBlogPage) and the room you read one in
-   (blog/[slug]). The wall, the window and the frames themselves are in room.css. */
+/* The articles: the list of them (ClientBlogPage) and what the page of one shares with it
+   (blog/[slug]). The pictures and the frames themselves are in room.css. */
 
 .article-facts {
   display: flex;
@@ -10,15 +10,8 @@
 }
 
 /* ── The newest article ─────────────────────────────────── */
-.blog-window {
-  display: block;
-  inline-size: 100%;
-  /* The window ends above the floor, however low the screen is. */
-  max-inline-size: max(24rem, calc((76svh - 11rem) * 1.5));
-  margin-inline-start: auto;
-}
-.blog-lead {
-  grid-column: 2;
+.blog-lead h2 {
+  margin-block-start: clamp(1rem, 2.4svh, 1.5rem);
 }
 .blog-lead h2 a {
   display: grid;
@@ -33,10 +26,6 @@
 .blog-lead > p {
   margin-block-start: 0.75rem;
 }
-/* On the floor the soft ink is too close to the boards. */
-.blog-lead .article-facts {
-  color: inherit;
-}
 .blog-lead-ways {
   display: flex;
   flex-wrap: wrap;
@@ -46,7 +35,7 @@
 }
 @media (hover: hover) {
   .blog-lead h2 a:hover .blog-lead-name,
-  .blog-room:has(.blog-window:hover) .blog-lead-name {
+  .blog-lead > a:hover ~ h2 .blog-lead-name {
     color: var(--primary);
   }
 }
@@ -98,57 +87,18 @@
 }
 .wall-article-picture {
   z-index: 1;
-  inline-size: var(--broad, 13rem);
-  margin-inline-start: var(--along, auto);
-}
-/* Nobody hangs pictures in a column. */
-.blog-list > :nth-child(4n + 1) .wall-article-picture {
-  --broad: 14.5rem;
-  --along: 5.5rem;
-  --ratio: 1;
-}
-.blog-list > :nth-child(4n + 2) .wall-article-picture {
-  --broad: 17rem;
-  --along: 0rem;
-}
-.blog-list > :nth-child(4n + 3) .wall-article-picture {
-  --broad: 12rem;
-  --along: 8rem;
-}
-.blog-list > :nth-child(4n) .wall-article-picture {
-  --broad: 15.5rem;
-  --along: 2rem;
-  --ratio: 5 / 4;
-}
-html:is([data-motion='full'], [data-motion='light']) .wall-article-picture {
-  transition: transform 620ms var(--ease-out);
-}
-html:is([data-motion='full'], [data-motion='light']) .wall-article-picture::before {
-  transition: opacity 620ms var(--ease-out);
+  inline-size: 15rem;
+  margin-inline-start: auto;
 }
 .wall-article:has(a:focus-visible) {
   .wall-article-name a {
     color: var(--primary);
-  }
-  .wall-article-picture {
-    z-index: 2;
-    transform: scale(1.16);
-  }
-  .wall-article-picture::before {
-    opacity: 1;
   }
 }
 @media (hover: hover) {
   .wall-article:hover {
     .wall-article-name a {
       color: var(--primary);
-    }
-    .wall-article-picture {
-      z-index: 2;
-      transform: scale(1.16);
-    }
-    .wall-article-picture::before {
-      opacity: 1;
     }
   }
 }
@@ -164,27 +114,16 @@ html:is([data-motion='full'], [data-motion='light']) .wall-article-picture::befo
 .wall-article--large > .wall-article-picture {
   order: -1;
   inline-size: auto;
-  margin-inline: var(--bar);
+  margin-inline: 0;
 }
 
 /* ── A phone ────────────────────────────────────────────── */
 @media (max-width: 1023.98px) {
-  .blog-lead {
-    grid-column: 1;
-  }
-  .blog-window {
-    max-inline-size: none;
-  }
   .wall-article:not(.wall-article--large) {
     grid-template-columns: minmax(0, 1fr) minmax(0, 13rem);
   }
-  .blog-list > :nth-child(n) .wall-article-picture {
-    --broad: 100%;
-    --along: 0rem;
-  }
-  .blog-list > :nth-child(even) .wall-article-picture {
-    --broad: 78%;
-    --along: 12%;
+  .wall-article-picture {
+    inline-size: 100%;
   }
 }
 @media (max-width: 639.98px) {
@@ -201,7 +140,6 @@ html:is([data-motion='full'], [data-motion='light']) .wall-article-picture::befo
     line-height: var(--type-body-line);
   }
   .wall-article:not(.wall-article--large) .wall-article-picture {
-    --bar: 3px;
     margin-block-start: 0.6rem;
   }
 }

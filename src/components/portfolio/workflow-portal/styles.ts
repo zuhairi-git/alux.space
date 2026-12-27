@@ -65,7 +65,7 @@ export const PORTAL_CSS = `
   opacity: 1;
 }
 .lanes-portal input[type="search"]::-webkit-search-cancel-button {
-  cursor: pointer;
+  cursor: var(--cursor-point);
 }
 
 @media (max-width: 639.98px), (pointer: coarse) {

@@ -8,7 +8,7 @@ interface InputProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, '
   error?: string;
   leftIcon?: React.ReactNode;
   rightIcon?: React.ReactNode;
-  /** Every field is a line on the wall. `line` leaves out the small inset that lines words up in a form. */
+  /** Every field is a line. `line` leaves out the small inset that lines words up in a form. */
   variant?: 'box' | 'line';
 }
 

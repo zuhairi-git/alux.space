@@ -32,7 +32,7 @@ export default function ButtonsSection() {
             </Button>
           </div>
         </Sample>
-        <Sample name="overlay" note="On a picture: a piece of the wall.">
+        <Sample name="overlay" note="On a picture: the colour of the page.">
           <div className="relative w-full max-w-xl">
             <Image {...SAMPLE_PICTURE} alt={SAMPLE_PICTURE.alt} className="block w-full" />
             <Button variant="overlay" className="absolute start-0 bottom-0">

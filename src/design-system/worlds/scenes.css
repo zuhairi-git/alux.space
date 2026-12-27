@@ -1,41 +1,32 @@
 /* ============================================================
    SCENES — the colours of the four worlds, in one table
    ============================================================
-   Everything on the site is coloured from here: the wall you
-   stand in front of, the opening in it, the scene behind it and
-   the words on it. tokens.css turns these into the names the
-   components use (--background, --foreground, --primary …), and
-   the scenery (src/scenery, src/design-system/space) reads them
+   Everything on the site is coloured from here. tokens.css turns
+   these into the names the components use (--background,
+   --foreground, --primary …), and the ideas (src/ideas) read them
    directly.
 
-   Each world has one source of light, so each block has one
-   --sc-glow and one accent. A world is changed by editing its
+   Each world has one accent. A world is changed by editing its
    block, nothing else.
 
-     ink, ink-soft      words on the wall
+     ink, ink-soft      words
      accent, on-accent  the one colour, and words on it
-     sky-1 … sky-4      from the top down to the horizon
-     ground-1, -2       land: far, near
-     water-1, -2        water: at the horizon, at your feet
-     near-1 … near-3    things close to you, against the light
-     haze, far, far-lit the air, and what stands in it
-     wall, wall-lit,    the wall, where light falls on it, where it
-     wall-shade, -edge  does not, its cut edge, and along the floor
-     wall-foot
-     reveal, -shade     the thickness of the wall inside the door
-     glow               the light itself
-     structure, -lit    built things in the scene
-     shadow             what falls behind them
-     panel-*            glass, signs and other small surfaces
+     error, success     words about how something went
+     wall               the page
+     wall-lit, -shade   one step lighter, one step darker
+     glow               the light that crosses the logo while it loads
+     structure,         the edge of a device, and the lines and paper
+     panel-rim          of a loader
+     shadow             what falls behind a menu or a dialog
      night              the ground for a picture that is always dark
-     trim-1 … trim-3    the frame around the opening, and small marks
+     trim-1 … trim-3    the colours of a drawing
 
    Contrast, checked for every block: ink and ink-soft at least
    4.5:1 on wall, wall-lit and wall-shade; accent at least 4.5:1 on
    wall and wall-lit; on-accent at least 6:1 on accent.
    ============================================================ */
 
-/* Original, light. The ALUX identity: paper, ink and one precise ring. Loose sheets come together into four clean planes. */
+/* Original, light. The ALUX identity: paper, ink and one line of indigo. */
 :root,
 [data-world='original'] {
   --sc-ink: #0f172a;
@@ -44,30 +35,11 @@
   --sc-on-accent: #ffffff;
   --sc-error: #b3261e;
   --sc-success: #166c43;
-  --sc-sky-1: #ccd3de;
-  --sc-sky-2: #dfe4ea;
-  --sc-sky-3: #eeeeec;
-  --sc-sky-4: #f7f5f0;
-  --sc-ground-1: #e4e2dc;
-  --sc-ground-2: #d3d1ca;
-  --sc-water-1: #f3f1eb;
-  --sc-water-2: #e9e7e1;
-  --sc-near-1: #8b93a7;
-  --sc-near-2: #59627a;
-  --sc-near-3: #2b3347;
-  --sc-haze: #f4f2ed;
-  --sc-far: #c3c9e8;
-  --sc-far-lit: #e2e4f7;
   --sc-wall: #f6f4ef;
   --sc-wall-lit: #ffffff;
   --sc-wall-shade: #e7e5df;
-  --sc-wall-edge: #efede8;
-  --sc-wall-foot: #d6d4ce;
-  --sc-reveal: #ecebf4;
-  --sc-reveal-shade: #c9c9dc;
   --sc-glow: #ffffff;
   --sc-structure: #3b4260;
-  --sc-structure-lit: #cfd3e6;
   --sc-shadow: #1e2536;
   --sc-panel-rim: #ffffff;
   --sc-night: #0d1117;
@@ -76,7 +48,7 @@
   --sc-trim-3: #0f172a;
 }
 
-/* Original, dark. The same room with the lights down. The ring and the planes shine emerald. */
+/* Original, dark. The same page with the lights down. The line is emerald. */
 [data-world='original'][data-appearance='dark'] {
   --sc-ink: #f1f5f9;
   --sc-ink-soft: #a3b1c4;
@@ -84,30 +56,11 @@
   --sc-on-accent: #03140e;
   --sc-error: #ffb4ab;
   --sc-success: #7ee2b8;
-  --sc-sky-1: #06090c;
-  --sc-sky-2: #0a1013;
-  --sc-sky-3: #0e1917;
-  --sc-sky-4: #12241f;
-  --sc-ground-1: #0d1a17;
-  --sc-ground-2: #0a1311;
-  --sc-water-1: #0c1614;
-  --sc-water-2: #060a0a;
-  --sc-near-1: #0c1413;
-  --sc-near-2: #080e0e;
-  --sc-near-3: #040707;
-  --sc-haze: #14302a;
-  --sc-far: #10231e;
-  --sc-far-lit: #1f5a48;
   --sc-wall: #0d1215;
   --sc-wall-lit: #171f23;
   --sc-wall-shade: #07090c;
-  --sc-wall-edge: #0a0e11;
-  --sc-wall-foot: #040608;
-  --sc-reveal: #1a3a31;
-  --sc-reveal-shade: #0a1512;
   --sc-glow: #6ee7b7;
   --sc-structure: #0a1110;
-  --sc-structure-lit: #2c4a42;
   --sc-shadow: #010303;
   --sc-panel-rim: #3b4a4c;
   --sc-night: #07090c;
@@ -116,7 +69,7 @@
   --sc-trim-3: #6ee7b7;
 }
 
-/* Nebula, dark. Celestial atmosphere: star dust falls together into four crystals, on two orbits above the clouds. Dark only. */
+/* Nebula, dark. Deep violet, with points of pink and blue. Dark only. */
 [data-world='nebula'] {
   --sc-ink: #f2f0ff;
   --sc-ink-soft: #bab2de;
@@ -124,30 +77,11 @@
   --sc-on-accent: #0d0624;
   --sc-error: #ffa9b8;
   --sc-success: #9fe3c4;
-  --sc-sky-1: #0b0920;
-  --sc-sky-2: #1a1140;
-  --sc-sky-3: #3c1f60;
-  --sc-sky-4: #6e2f78;
-  --sc-ground-1: #5c2f86;
-  --sc-ground-2: #3f2370;
-  --sc-water-1: #8a3fa6;
-  --sc-water-2: #3a1f6e;
-  --sc-near-1: #2a1a55;
-  --sc-near-2: #1c1140;
-  --sc-near-3: #100a28;
-  --sc-haze: #7a3f8c;
-  --sc-far: #3a2570;
-  --sc-far-lit: #c56ab0;
   --sc-wall: #100c26;
   --sc-wall-lit: #1d1640;
   --sc-wall-shade: #080716;
-  --sc-wall-edge: #0c091e;
-  --sc-wall-foot: #05040f;
-  --sc-reveal: #3c2a6e;
-  --sc-reveal-shade: #140d30;
   --sc-glow: #ff9bd0;
   --sc-structure: #150e30;
-  --sc-structure-lit: #6d4aa0;
   --sc-shadow: #03020c;
   --sc-panel-rim: #6f5fa8;
   --sc-night: #080716;
@@ -156,7 +90,7 @@
   --sc-trim-3: #60a5fa;
 }
 
-/* Multiverse, light. Ink, halftone and motion: one form, printed in four realities at once. */
+/* Multiverse, light. Ink and flat colours on cream paper. */
 [data-world='multiverse'][data-appearance='light'] {
   --sc-ink: #121016;
   --sc-ink-soft: #4c4454;
@@ -164,30 +98,11 @@
   --sc-on-accent: #ffffff;
   --sc-error: #96201a;
   --sc-success: #14603f;
-  --sc-sky-1: #ffe9bd;
-  --sc-sky-2: #ffdf9c;
-  --sc-sky-3: #ffd070;
-  --sc-sky-4: #ffd170;
-  --sc-ground-1: #f7cf86;
-  --sc-ground-2: #f2b705;
-  --sc-water-1: #ffe0a0;
-  --sc-water-2: #fff0cf;
-  --sc-near-1: #1b1730;
-  --sc-near-2: #161226;
-  --sc-near-3: #0e0b18;
-  --sc-haze: #ffe2a0;
-  --sc-far: #7ccbe6;
-  --sc-far-lit: #f58fb3;
   --sc-wall: #fff4dc;
   --sc-wall-lit: #fffdf6;
   --sc-wall-shade: #f2e2bf;
-  --sc-wall-edge: #fbeed2;
-  --sc-wall-foot: #dcc99f;
-  --sc-reveal: #ffe08a;
-  --sc-reveal-shade: #e0b45a;
   --sc-glow: #fff0b8;
   --sc-structure: #1b1730;
-  --sc-structure-lit: #ffd45c;
   --sc-shadow: #121016;
   --sc-panel-rim: #ffffff;
   --sc-night: #121016;
@@ -196,7 +111,7 @@
   --sc-trim-3: #f2b705;
 }
 
-/* Multiverse, dark. The same page after dark: magenta, cyan and yellow out of register. */
+/* Multiverse, dark. The same page after dark: magenta, cyan and yellow. */
 [data-world='multiverse'][data-appearance='dark'] {
   --sc-ink: #fff8e7;
   --sc-ink-soft: #cfc3dc;
@@ -204,30 +119,11 @@
   --sc-on-accent: #1a0310;
   --sc-error: #ffb199;
   --sc-success: #7fe6c4;
-  --sc-sky-1: #0f0a1c;
-  --sc-sky-2: #1f0f42;
-  --sc-sky-3: #42145f;
-  --sc-sky-4: #661869;
-  --sc-ground-1: #2a1150;
-  --sc-ground-2: #1b1033;
-  --sc-water-1: #2a1150;
-  --sc-water-2: #0b0a12;
-  --sc-near-1: #1d1a4a;
-  --sc-near-2: #151033;
-  --sc-near-3: #0b0a12;
-  --sc-haze: #6a1a78;
-  --sc-far: #3a1f7a;
-  --sc-far-lit: #b02a80;
   --sc-wall: #110e1c;
   --sc-wall-lit: #1f1931;
   --sc-wall-shade: #0a0910;
-  --sc-wall-edge: #0d0b16;
-  --sc-wall-foot: #06050b;
-  --sc-reveal: #3a1a5e;
-  --sc-reveal-shade: #150d28;
   --sc-glow: #ff8abb;
   --sc-structure: #0b0a12;
-  --sc-structure-lit: #5a2a86;
   --sc-shadow: #020105;
   --sc-panel-rim: #7c6a9c;
   --sc-night: #0a0910;
@@ -236,7 +132,7 @@
   --sc-trim-3: #ffd93d;
 }
 
-/* Trisolaris, light. Physics at the edge of the known: three suns that never repeat their path, and one form that holds still. */
+/* Trisolaris, light. Cool and pale, with three bodies in orange, blue and violet. */
 [data-world='trisolaris'][data-appearance='light'] {
   --sc-ink: #111e35;
   --sc-ink-soft: #46566f;
@@ -244,30 +140,11 @@
   --sc-on-accent: #ffffff;
   --sc-error: #a5281f;
   --sc-success: #17664c;
-  --sc-sky-1: #c3d1e2;
-  --sc-sky-2: #d5e0ec;
-  --sc-sky-3: #e6eef7;
-  --sc-sky-4: #eef4fa;
-  --sc-ground-1: #d3dfec;
-  --sc-ground-2: #bccadb;
-  --sc-water-1: #dde8f3;
-  --sc-water-2: #c9dbec;
-  --sc-near-1: #6f8299;
-  --sc-near-2: #4a5c74;
-  --sc-near-3: #24344b;
-  --sc-haze: #eaf1f8;
-  --sc-far: #b6c6d8;
-  --sc-far-lit: #dfeaf5;
   --sc-wall: #eff4f9;
   --sc-wall-lit: #fbfdff;
   --sc-wall-shade: #dbe4ee;
-  --sc-wall-edge: #e6edf4;
-  --sc-wall-foot: #c2cfdd;
-  --sc-reveal: #dbe9f2;
-  --sc-reveal-shade: #a9bccd;
   --sc-glow: #ffffff;
   --sc-structure: #2c3f58;
-  --sc-structure-lit: #b9cadb;
   --sc-shadow: #111e35;
   --sc-panel-rim: #ffffff;
   --sc-night: #0a1426;
@@ -276,7 +153,7 @@
   --sc-trim-3: #7a5fc4;
 }
 
-/* Trisolaris, dark. The same three bodies over still water at night. */
+/* Trisolaris, dark. The same three bodies at night. */
 [data-world='trisolaris'][data-appearance='dark'] {
   --sc-ink: #edf5ff;
   --sc-ink-soft: #a9bbd2;
@@ -284,48 +161,15 @@
   --sc-on-accent: #02161b;
   --sc-error: #ffb39e;
   --sc-success: #7fe3c0;
-  --sc-sky-1: #03070f;
-  --sc-sky-2: #071228;
-  --sc-sky-3: #0b1d38;
-  --sc-sky-4: #10294a;
-  --sc-ground-1: #0c2340;
-  --sc-ground-2: #081830;
-  --sc-water-1: #174a68;
-  --sc-water-2: #02060e;
-  --sc-near-1: #0a1a30;
-  --sc-near-2: #071222;
-  --sc-near-3: #040a14;
-  --sc-haze: #133556;
-  --sc-far: #0e2745;
-  --sc-far-lit: #2a6f96;
   --sc-wall: #0a1324;
   --sc-wall-lit: #152440;
   --sc-wall-shade: #050b18;
-  --sc-wall-edge: #080f1d;
-  --sc-wall-foot: #03070f;
-  --sc-reveal: #1a3f5c;
-  --sc-reveal-shade: #08131f;
   --sc-glow: #7af2ff;
   --sc-structure: #060d18;
-  --sc-structure-lit: #31506e;
   --sc-shadow: #010308;
   --sc-panel-rim: #5a7794;
   --sc-night: #050b18;
   --sc-trim-1: #e99a42;
   --sc-trim-2: #43b9d6;
   --sc-trim-3: #a58adc;
-}
-
-/* The same for every world: names the scenery uses for a colour above. */
-:root,
-[data-world] {
-  --sc-ground-3: var(--sc-water-1);
-  --sc-ground-4: var(--sc-water-2);
-
-  --sc-panel:        color-mix(in srgb, var(--sc-wall) 86%, var(--sc-sky-2));
-  --sc-panel-2:      color-mix(in srgb, var(--sc-wall-shade) 78%, var(--sc-sky-2));
-  --sc-panel-edge:   var(--sc-wall-edge);
-  --sc-panel-ink:    var(--sc-ink);
-  --sc-panel-muted:  var(--sc-ink-soft);
-  --sc-panel-accent: var(--sc-accent);
 }

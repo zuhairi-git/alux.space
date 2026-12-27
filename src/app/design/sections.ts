@@ -15,12 +15,12 @@ export interface DesignEntry {
 }
 
 const foundations = [
-  { id: 'worlds', label: 'Four worlds', summary: 'The same house in four places. Each has its own door, colours, typefaces and light.' },
-  { id: 'colors', label: 'Colour', summary: 'Colours belong to a scene: a sky, a wall, one light. One of them is the accent.' },
+  { id: 'worlds', label: 'Four worlds', summary: 'The same pages in four worlds. Each has its own idea, colours and typefaces.' },
+  { id: 'colors', label: 'Colour', summary: 'Each world has one table of colours: a page, an ink and a few more. One of them is the accent.' },
   { id: 'type', label: 'Type', summary: 'A serif for titles, a plain sans for everything else, and two faces of their own for Arabic and Persian.' },
   { id: 'type-specimen', label: 'Type specimen', summary: 'Every type role in every world and language, measured in the browser.', href: '/design/typography' },
-  { id: 'space', label: 'Space and depth', summary: 'A scene is drawn live by code, and moves on in its story as you scroll.' },
-  { id: 'openings', label: 'Openings and frames', summary: 'A door, a window, a wide view, a frame on the wall. One opening to a page.' },
+  { id: 'ideas', label: 'Ideas', summary: 'Each world is one idea about the work, drawn in code. You play with it.' },
+  { id: 'pictures', label: 'Pictures', summary: 'Large and plain at the top of a page, with a hairline inside a text or a list.' },
   { id: 'spacing', label: 'Spacing and shape', summary: 'Room between things does the work of boxes. Hairlines do the rest.' },
   { id: 'motion', label: 'Motion', summary: 'The page moves when you do. Three levels decide how much.' },
   { id: 'writing', label: 'Writing', summary: 'Plain words, short sentences, eight languages.' },
@@ -40,7 +40,7 @@ const components = [
   { id: 'icons', label: 'Icons', summary: 'Thin line drawings in the colour of the text beside them.' },
   { id: 'inputs', label: 'Inputs', summary: 'A line to write on, with a label, a hint and an error.' },
   { id: 'links', label: 'Links', summary: 'Words with a hairline under them, and an arrow that takes a step.' },
-  { id: 'logo', label: 'Logo', summary: 'A door left ajar, and the emblem and name of ALUX.' },
+  { id: 'logo', label: 'Logo', summary: 'The emblem and the name of ALUX.' },
   { id: 'modals', label: 'Modals', summary: 'A window that holds the page until it is closed.' },
   { id: 'progress', label: 'Progress', summary: 'How far something has come, as a bar or a ring.' },
   { id: 'quotes', label: 'Quotes', summary: 'What someone said, with their name.' },
@@ -73,12 +73,6 @@ export const groups: { title: string; entries: readonly DesignEntry[] }[] = [
 
 export const sections = groups.flatMap(({ entries }) => entries).filter(({ href }) => !href);
 
-const order: readonly string[] = groups.flatMap(({ entries }) => entries.map(({ id }) => id));
-/** How far down the list an entry is: 0 at the start, 1 at the end. Its opening stands as far along the way. */
-export const distanceTo = (id: string) => Math.max(0, order.indexOf(id)) / (order.length - 1);
-/** Components have a low window, so their first example is on the first screen. Everything else has the door. */
-export const shapeOf = (id: string) => (components.some((entry) => entry.id === id) ? 'window' : 'door');
-
 export const pageHref = ({ id, href }: DesignEntry) => href ?? `/design/${id}`;
 
 /** Sections that were joined to another one, and where their part is now. */
@@ -92,6 +86,8 @@ const moved: Record<string, string> = {
   section: 'reference#section',
   a11y: 'reference#a11y',
   layout: 'reference#layout',
+  space: 'ideas',
+  openings: 'pictures',
 };
 
 /** The address of a section in the form it had before: /design?s=<id>. */

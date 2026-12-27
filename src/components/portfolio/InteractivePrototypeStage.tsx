@@ -120,7 +120,7 @@ export default function InteractivePrototypeStage({
       {!embed ? (
         /* Compact: a poster and one action. Nothing is embedded. */
         <div className="case-stage-poster" data-kind={current.kind}>
-          <div className="case-floor">
+          <div className="case-stage-shot">
             <PrototypeShot id={current.id} platform={current.kind === 'desktop' ? 'web' : current.kind} />
           </div>
           {name(current)}
@@ -131,7 +131,7 @@ export default function InteractivePrototypeStage({
           {notes}
         </div>
       ) : comparing && iosVariant && androidVariant ? (
-        <div className="case-stage-both case-floor" dir="ltr">
+        <div className="case-stage-both" dir="ltr">
           {[iosVariant, androidVariant].map((variant) => (
             // Shared rows, so both devices start on one line.
             <div key={variant.id}>
@@ -144,7 +144,7 @@ export default function InteractivePrototypeStage({
           ))}
         </div>
       ) : current.kind === 'desktop' ? (
-        <div className="case-stage-wide case-floor">
+        <div className="case-stage-wide">
           <div>
             {name(current)}
             {openLink(current.href, t('stage.openStudio'))}
@@ -152,7 +152,7 @@ export default function InteractivePrototypeStage({
           <DeviceFrame variant={current} />
         </div>
       ) : (
-        <div className="case-stage-one case-floor">
+        <div className="case-stage-one">
           <DeviceFrame variant={current} />
           <div>
             {name(current)}

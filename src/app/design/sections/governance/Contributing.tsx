@@ -6,8 +6,8 @@ const GUIDES = [
     title: 'Change a colour',
     note: 'The colours of a world are written once, in src/design-system/worlds/scenes.css.',
     steps: [
-      'Change the colour of the scene there, in the light and in the dark block of the world.',
-      'The names the site uses, such as --primary and --foreground, follow by themselves. That happens in worlds/base.css.',
+      'Change the colour there, in the light and in the dark block of the world.',
+      'The names the site uses, such as --primary and --foreground, follow by themselves. That happens in tokens.css.',
       'Open Colour here and read the measured contrast. Nothing may fall under 4.5:1.',
     ],
   },
@@ -28,7 +28,7 @@ const GUIDES = [
     steps: [
       'Its id in src/worlds/types.ts, and one entry in the registry.',
       'Its colours in worlds/scenes.css, its typefaces and motion in a file of its own.',
-      'Its door in src/scenery/doors.ts, and its drawings or pictures in src/scenery.',
+      'Its idea in src/ideas: a stage to play with, a small sketch and its words.',
       'Its words in all eight languages.',
     ],
   },

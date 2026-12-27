@@ -17,7 +17,7 @@ interface SkeletonProps {
 }
 
 /*
- * Where something is still to come: a quiet patch of the wall that breathes
+ * Where something is still to come: a quiet patch that breathes
  * (`.ds-skeleton` in src/design-system/worlds/engine.css).
  */
 

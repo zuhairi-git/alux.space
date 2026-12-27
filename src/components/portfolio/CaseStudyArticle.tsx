@@ -3,14 +3,12 @@ import Navigation from '@/components/Navigation';
 import { getProject } from '@/content/portfolio';
 import { getCaseStudy } from '@/content/portfolio/studies';
 import type { CaseStudyChapter } from '@/content/schema';
-import Picture from '@/design-system/space/Picture';
 import { getLocaleConfig, localizePath } from '@/i18n';
 import { getTranslation } from '@/utils/translations';
 import { Blocks } from './blocks';
 import CaseStudyFacts from './CaseStudyFacts';
 import CaseStudyHero, { type HeroAction } from './CaseStudyHero';
 import CaseStudySection, { type ChapterOpening } from './CaseStudySection';
-import CaseStudyWindow from './CaseStudyWindow';
 import ChapterRail from './ChapterRail';
 import NextCase from './NextCase';
 import type { ProjectSlug } from './ProjectScope';
@@ -32,8 +30,8 @@ function openings(chapters: CaseStudyChapter[]): ChapterOpening[] {
  *
  * The study is a brief and a list of chapters made of typed blocks
  * (src/content/schema.ts); ./blocks decides how each one looks. Every study
- * has the same way through it: a door with its picture, the calm wall with its
- * chapters, a window halfway, and the door of the next study.
+ * has the same way through it: its name and its picture, its chapters, and
+ * the next study.
  *
  * It renders on the server, so a visitor downloads the study they opened as
  * HTML and not the text of every other study as JavaScript.
@@ -62,7 +60,6 @@ export default function CaseStudyArticle({ slug, locale }: { slug: ProjectSlug; 
   // Only the study itself is in English where there is no translation.
   const own = translated ? undefined : { lang: language, dir: getLocaleConfig(language).dir };
   const opens = openings(study.chapters);
-  const halfway = Math.ceil(study.chapters.length / 2);
 
   return (
     <div className="case text-foreground">
@@ -71,29 +68,23 @@ export default function CaseStudyArticle({ slug, locale }: { slug: ProjectSlug; 
       <main id="main-content">
         <CaseStudyHero slug={slug} study={study} actions={actions} locale={locale} language={own} />
 
-        <div className="case-room">
-          <Picture name="room" className="case-room-wall" />
-          <div className="case-study" {...own}>
-            <ChapterRail chapters={study.chapters.map(({ key, title }) => ({ id: key, title }))} />
-            <div className="case-text">
-              {!translated && (
-                <p lang={locale} dir={getLocaleConfig(locale).dir} className="case-fallback">
-                  {getTranslation(locale, 'caseStudy.fallbackNotice')}
-                </p>
-              )}
-              <CaseStudyFacts study={study} locale={locale} />
-              {study.chapters.map((chapter, index) => (
-                <React.Fragment key={chapter.key}>
-                  {index === halfway && <CaseStudyWindow />}
-                  <CaseStudySection id={chapter.key} title={chapter.title} opening={opens[index]}>
-                    <Blocks blocks={chapter.blocks} project={project} locale={locale} />
-                  </CaseStudySection>
-                </React.Fragment>
-              ))}
-            </div>
+        <div className="case-study" {...own}>
+          <ChapterRail chapters={study.chapters.map(({ key, title }) => ({ id: key, title }))} />
+          <div className="case-text">
+            {!translated && (
+              <p lang={locale} dir={getLocaleConfig(locale).dir} className="case-fallback">
+                {getTranslation(locale, 'caseStudy.fallbackNotice')}
+              </p>
+            )}
+            <CaseStudyFacts study={study} locale={locale} />
+            {study.chapters.map((chapter, index) => (
+              <CaseStudySection key={chapter.key} id={chapter.key} title={chapter.title} opening={opens[index]}>
+                <Blocks blocks={chapter.blocks} project={project} locale={locale} />
+              </CaseStudySection>
+            ))}
           </div>
-          <NextCase slug={slug} locale={locale} />
         </div>
+        <NextCase slug={slug} locale={locale} />
       </main>
     </div>
   );

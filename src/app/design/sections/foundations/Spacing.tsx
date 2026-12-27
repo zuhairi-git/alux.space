@@ -18,7 +18,7 @@ const SHAPES = [
   { token: '--btn-height-md', use: 'The usual button and every field.' },
   { token: '--btn-height-lg', use: 'The one button of a page.' },
   { token: '--radius-md', use: 'Corners are cut, not round. Only a bead, a dot and a ring are full circles.' },
-  { token: '--rule-width', use: 'Every line on the wall.' },
+  { token: '--rule-width', use: 'Every line on the page.' },
 ];
 
 /** Lengths as this window has them, in pixels. */
@@ -80,8 +80,8 @@ export default function SpacingSection() {
       </ul>
       <Note className="mt-10">
         <p>
-          Twelve steps, in pixels, each the gap between two posts on the same floor. What belongs together stands close. What
-          does not has at least twice as much room between it.
+          Twelve steps, in pixels. What belongs together stands close. What does not has at least twice as much room between
+          it.
         </p>
       </Note>
 
@@ -122,7 +122,7 @@ export default function SpacingSection() {
         <div className="mt-16">
           <Terms
             terms={[
-              { name: 'Shadows are real', text: 'Something that hangs on the wall or stands on a board throws one shadow, away from the light. A card that floats for no reason does not exist here.' },
+              { name: 'No shadows', text: 'What is on the page is flat. Only what opens over it, such as a menu or a window, has a shadow.' },
               { name: 'Nothing in a box', text: 'No panels, tiles, pills or tinted grounds. The phone and browser frames of the prototypes are the exception, because they show products.' },
             ]}
           />

@@ -2,7 +2,7 @@
  * Loading & Transition Engine.
  *
  * One coordinator for the three things that change the whole screen:
- *   - world travel     (you go through a door)
+ *   - world travel     (the new world opens from the picture you chose)
  *   - language change  (a short veil in the active world's style)
  *   - route change     (a thin progress line, only when navigation is slow)
  *
@@ -74,13 +74,13 @@ const nextFrame = () => new Promise<void>((resolve) => requestAnimationFrame(() 
 let worldSeq = 0;
 
 interface TravelOptions {
-  /** Viewport point the portal opens from (usually the control that was used). */
-  origin?: { x: number; y: number };
+  /** What the new world opens from, on the screen: the picture or the control that was used. */
+  origin?: DOMRect;
   /** Runs in the same frame the world is applied (e.g. close the Explorer). */
   onCommit?: () => void;
 }
 
-type ViewTransitionLike = { finished: Promise<void> };
+type ViewTransitionLike = { ready: Promise<void>; finished: Promise<void> };
 type DocumentWithViewTransition = Document & {
   startViewTransition?: (update: () => void | Promise<void>) => ViewTransitionLike;
 };
@@ -88,11 +88,10 @@ type DocumentWithViewTransition = Document & {
 /**
  * Travel to another world:
  *   1. keep the current world on screen and interactive;
- *   2. load the destination's fonts and pictures (indicator only if slow);
+ *   2. load the destination's fonts and idea (indicator only if slow);
  *   3. capture the current frame (View Transitions API);
  *   4. apply the destination's tokens under the captured frame;
- *   5. reveal it with the exit animation of the world being left and the
- *      entrance animation of the world being entered.
+ *   5. reveal it: the place it was chosen from grows to the whole window.
  * Resolves true when this request was the one that landed.
  */
 export async function travelToWorld(target: WorldId, options: TravelOptions = {}): Promise<boolean> {
@@ -115,7 +114,7 @@ export async function travelToWorld(target: WorldId, options: TravelOptions = {}
   if (token !== worldSeq) return false;
 
   update('world', { phase: 'transitioning', slow: false });
-  await runPortal(from, target, options.origin, () => {
+  await runPortal(target, options.origin, () => {
     flushSync(() => {
       setWorldState({ world: target });
       options.onCommit?.();
@@ -134,35 +133,31 @@ export function cancelWorldTravel() {
   update('world', { phase: 'idle', target: null, slow: false });
 }
 
-async function runPortal(from: WorldId, to: WorldId, origin: TravelOptions['origin'], apply: () => void) {
+let portals = 0;
+
+async function runPortal(to: WorldId, origin: TravelOptions['origin'], apply: () => void) {
   const root = document.documentElement;
   const reduced = prefersReducedMotion();
-  const x = origin?.x ?? window.innerWidth / 2;
-  const y = origin?.y ?? window.innerHeight / 2;
-  const radius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+  const mine = ++portals;
+  const { left, top, right, bottom } = origin ?? new DOMRect(window.innerWidth / 2, window.innerHeight / 2);
+  const edges = [top, window.innerWidth - right, window.innerHeight - bottom, left];
 
-  root.style.setProperty('--vt-x', `${Math.round(x)}px`);
-  root.style.setProperty('--vt-y', `${Math.round(y)}px`);
-  root.style.setProperty('--vt-r', `${Math.ceil(radius)}px`);
+  root.style.setProperty('--vt-from', edges.map((edge) => `${Math.max(0, Math.round(edge))}px`).join(' '));
   root.dataset.vt = reduced ? 'reduced' : 'world';
-  root.dataset.vtFrom = from;
-  root.dataset.vtTo = to;
 
   try {
     const doc = document as DocumentWithViewTransition;
     if (typeof doc.startViewTransition === 'function') {
       const transition = doc.startViewTransition(apply);
+      // A newer travel skips this one, which rejects `ready`.
+      transition.ready.catch(() => undefined);
       await transition.finished.catch(() => undefined);
     } else {
       await overlayPortal(to, reduced, apply);
     }
   } finally {
-    // A newer travel may own these attributes by now.
-    if (root.dataset.vtTo === to && root.dataset.vtFrom === from) {
-      delete root.dataset.vt;
-      delete root.dataset.vtFrom;
-      delete root.dataset.vtTo;
-    }
+    // A newer travel may own this attribute by now.
+    if (mine === portals) delete root.dataset.vt;
   }
 }
 

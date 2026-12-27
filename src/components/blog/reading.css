@@ -1,14 +1,14 @@
-/* The room you read an article in (blog/[slug]): the title on the wall, the picture in a
-   window, one column of text, and a thin line that says how far you are.
+/* The page of an article (blog/[slug]): its title, its picture, one column of text, and a thin
+   line that says how far you are.
 
    .reading-top        BlogPostHeader.tsx
-   .reading-grid       the outline, the column and the empty wall beside it
+   .reading-grid       the outline, the column and the room beside it
    .reading-text       ArticleBody.tsx, on top of .alux-prose
    .reading-end        what comes after the last line */
 
-/* ── The title and the window ───────────────────────────── */
+/* ── The title and the picture ──────────────────────────── */
 .reading-top {
-  padding: calc(var(--header-height) + clamp(0.5rem, 1.6svh, 1.25rem)) var(--page-gutter) 0;
+  padding: clamp(0.5rem, 1.6svh, 1.25rem) var(--page-gutter) 0;
 }
 .reading-title {
   container-type: inline-size;
@@ -41,47 +41,20 @@
   margin-block-start: clamp(0.75rem, 1.8svh, 1.25rem);
   color: var(--muted-foreground);
 }
-.reading-window {
+.reading-picture {
   position: relative;
   margin-block-start: clamp(1.5rem, 4svh, 2.75rem);
-  margin-inline: calc(var(--page-gutter) * -0.35);
 }
-.reading-window .read-window {
+.reading-picture .read-picture {
   aspect-ratio: 21 / 9;
   max-block-size: 84svh;
 }
-.reading-window figcaption {
+.reading-picture figcaption {
   margin-block-start: 0.75rem;
-  padding-inline: calc(var(--page-gutter) * 0.35);
   font: var(--type-caption-weight) var(--type-caption-size) / var(--type-caption-line) var(--font-body);
   text-align: end;
   color: var(--muted-foreground);
 }
-.reading-fall {
-  position: absolute;
-  z-index: -2;
-  inset: 82% 6% auto;
-  block-size: min(50rem, 100svh);
-  pointer-events: none;
-  transform-origin: 50% 0;
-  transform: skewX(calc(var(--fall) * -14deg));
-  background: linear-gradient(color-mix(in srgb, var(--sc-glow) 78%, transparent), transparent 88%);
-  mask-image: linear-gradient(90deg, transparent, black 22% 78%, transparent);
-}
-.reading-fall > img {
-  filter: blur(40px) saturate(1.2);
-  opacity: 0.05;
-  scale: 1 -1;
-  object-fit: cover;
-  mask-image: linear-gradient(transparent 12%, black);
-}
-html:is([data-appearance='dark'], [data-world='nebula']) .reading-fall {
-  background: none;
-}
-html:is([data-appearance='dark'], [data-world='nebula']) .reading-fall > img {
-  opacity: 0.42;
-}
-
 /* A picture that has to be seen whole. */
 @media (min-width: 1024px) {
   .reading-top--upright {
@@ -97,23 +70,17 @@ html:is([data-appearance='dark'], [data-world='nebula']) .reading-fall > img {
   .reading-top--upright h1 {
     margin-block-start: auto;
   }
-  .reading-top--upright .reading-window {
+  .reading-top--upright .reading-picture {
     margin: 0;
   }
 }
-.reading-top--upright .reading-window .read-window {
+.reading-top--upright .reading-picture .read-picture {
   aspect-ratio: var(--shape);
   max-block-size: none;
   max-inline-size: calc(80svh * var(--shape));
   margin-inline-start: auto;
 }
-/* Nothing of it may be cut off, so it lies still behind the glass. */
-.reading-top--upright .read-window-view {
-  inset: 0;
-  transform: none !important;
-}
-
-/* ── The outline, the column and the wall beside them ───── */
+/* ── The outline and the column  ───── */
 .reading-grid {
   --column: 41rem;
   container-type: inline-size;
@@ -214,7 +181,7 @@ html[dir='rtl'] .reading-progress > span {
   gap: 0.5rem;
   min-block-size: 2.75rem;
   font: var(--type-lead-weight) var(--type-lead-size) / var(--type-lead-line) var(--font-body);
-  cursor: pointer;
+  cursor: var(--cursor-point);
   list-style: none;
 }
 .reading-outline summary::-webkit-details-marker {
@@ -326,7 +293,7 @@ html[dir='rtl'] .reading-progress > span {
 .reading-text li > :is(ul, ol) {
   margin-block-start: 0.7em;
 }
-/* Someone's words: large, and out into the empty wall. */
+/* Someone's words: large, and out of the column. */
 .reading-text .reading-quote {
   margin-block: clamp(3rem, 7svh, 4.5rem);
   margin-inline: calc(min(var(--aside), 3rem) * -1) calc(min(var(--aside), 9rem) * -1);
@@ -347,14 +314,11 @@ html[dir='rtl'] .reading-progress > span {
 .reading-text section > .reading-quote + * {
   margin-block-start: 0;
 }
-/* Code is on a sheet of its own that lies in the light. */
+/* Code is on a sheet of its own. */
 .reading-text pre {
   margin-inline: calc(min(var(--aside), 2rem) * -1);
   padding: 1.5rem min(2rem, 5vw);
   background: var(--sc-wall-lit);
-  box-shadow:
-    calc(var(--fall) * 2px) 3px 5px color-mix(in srgb, var(--sc-shadow) 22%, transparent),
-    calc(var(--fall) * 10px) 18px 28px -4px color-mix(in srgb, var(--sc-shadow) 26%, transparent);
 }
 .reading-text pre code {
   font-size: 1em;
@@ -390,16 +354,13 @@ html[dir='rtl'] .reading-progress > span {
   display: block;
   inline-size: 100%;
   block-size: auto;
-  padding: 0.5rem;
-  background: color-mix(in srgb, var(--sc-wall-lit) 82%, var(--sc-panel-rim));
-  outline: 4px solid color-mix(in srgb, var(--sc-structure) 82%, var(--sc-accent));
-  box-shadow: calc(var(--fall) * 12px) 22px 30px 2px color-mix(in srgb, var(--sc-shadow) 28%, transparent);
+  outline: 1px solid color-mix(in srgb, var(--sc-ink) 16%, transparent);
 }
 .reading-text figcaption {
   margin-block-start: 1rem;
   max-inline-size: 44ch;
 }
-/* A note stands in the empty wall beside the text, and in the text where there is none. */
+/* A note stands in the room beside the text, and in the text where there is none. */
 .reading-text :is(aside, .footnotes) {
   padding-inline-start: 2.25rem;
   font-family: var(--font-body);
@@ -410,12 +371,6 @@ html[dir='rtl'] .reading-progress > span {
 .reading-text sup {
   font-size: 0.7em;
   line-height: 0;
-}
-/* The calm view halfway: from the column out to the edge of the page. */
-.reading-text .reading-view {
-  margin-block: clamp(4rem, 11svh, 7rem) 0;
-  margin-inline: calc(min(var(--aside), 3rem) * -1) calc(var(--aside) * -1);
-  aspect-ratio: 5 / 2;
 }
 @media (min-width: 1240px) {
   .reading-text aside {
@@ -490,7 +445,7 @@ html[dir='rtl'] .reading-progress > span {
   text-align: end;
 }
 @media (max-width: 767.98px) {
-  .reading-window .read-window {
+  .reading-picture .read-picture {
     aspect-ratio: 4 / 3;
   }
   .reading-by {
@@ -508,19 +463,13 @@ html[dir='rtl'] .reading-progress > span {
   .reading-pair > :last-child {
     margin-block-start: 0;
   }
-  .reading-text .reading-view {
-    margin-inline: calc(var(--page-gutter) * -0.35);
-    aspect-ratio: 4 / 3;
-  }
   .reading-onward > :last-child:not(:first-child) {
     text-align: start;
   }
 }
 @media print {
   .reading-side,
-  .reading-progress,
-  .reading-view,
-  .reading-fall {
+  .reading-progress {
     display: none;
   }
 }

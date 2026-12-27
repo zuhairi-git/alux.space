@@ -1,0 +1,246 @@
+/* Where everything is in each look. Laid out by the browser, never seen: see Screen.tsx.
+   The narrow plan comes first, the wide one follows. */
+.plan {
+  position: absolute;
+  inset-block: 0 3.75rem;
+  inset-inline: 12px;
+  display: flex;
+  justify-content: center;
+  visibility: hidden;
+}
+.plan,
+.plan * {
+  box-sizing: border-box;
+  transition: none !important;
+}
+.plan-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  overflow: hidden;
+}
+.plan-bar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+}
+[data-plan='mark'],
+[data-plan='menu'] {
+  display: block;
+  width: 36px;
+  height: 36px;
+}
+.plan-picture {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: hidden;
+}
+[data-plan='clock'] {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  width: var(--clock);
+  height: var(--clock);
+  margin-block-start: calc(var(--clock) / -2);
+  margin-inline-start: calc(var(--clock) / -2);
+}
+.plan-text {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: flex-start;
+  max-height: 100%;
+}
+[data-plan='queue'] {
+  display: block;
+  flex: none;
+  width: 92px;
+  height: 14px;
+}
+.plan-title,
+.plan-body {
+  max-width: 100%;
+  text-wrap: balance;
+  /* The letters of the structure are wide: without this its short words would touch. */
+  word-spacing: 0.06em;
+}
+.plan-title {
+  margin-block-start: calc(16px * var(--fit));
+}
+.plan-body {
+  word-spacing: 0.12em;
+  margin-block-start: calc(16px * var(--fit));
+}
+.plan-action {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 0.28em;
+  min-height: 46px;
+  margin-block-start: calc(20px * var(--fit));
+  padding-inline: 26px;
+  white-space: nowrap;
+}
+.plan-word {
+  display: inline-block;
+  line-height: 1;
+}
+
+/* Web: a page. Text at the start, a tall picture at the end. */
+[data-look='web'] .plan {
+  --clock: 178px;
+}
+[data-look='web'] .plan-text {
+  padding: 20px 20px 26px;
+}
+[data-look='web'] .plan-action {
+  min-height: 48px;
+}
+
+/* Phone: one hand. Everything on one axis, the button at the thumb. */
+/* On a low screen the clock is as tall as its card allows. */
+[data-look='phone'] [data-plan='clock'] {
+  inset: 0;
+  width: auto;
+  height: min(164px, 86%);
+  aspect-ratio: 1;
+  margin: auto;
+}
+[data-look='phone'] .plan-panel {
+  width: min(18.5rem, 92%);
+  padding: 9px;
+}
+[data-look='phone'] .plan-bar {
+  padding: 38px 13px 8px;
+}
+[data-look='phone'] .plan-picture {
+  margin-inline: 13px;
+}
+[data-look='phone'] .plan-text {
+  align-items: center;
+  padding: 16px 13px 26px;
+  text-align: center;
+}
+[data-look='phone'] .plan-action {
+  align-self: stretch;
+  min-height: 50px;
+}
+
+/* Comic: the picture is the page, and the words are lettered into it. */
+[data-look='comic'] .plan {
+  --clock: 216px;
+}
+[data-look='comic'] .plan-panel {
+  padding: 5px;
+}
+[data-look='comic'] .plan-bar {
+  position: absolute;
+  inset-block-start: 5px;
+  inset-inline: 5px;
+}
+[data-look='comic'] .plan-picture {
+  position: absolute;
+  inset: 5px;
+}
+[data-look='comic'] [data-plan='clock'] {
+  inset-block-start: 27%;
+}
+[data-look='comic'] .plan-text {
+  margin: auto 13px 15px;
+  padding: 18px 18px 20px;
+}
+
+/* The other script: the text leads, the picture stands in an arch. */
+[data-look='turned'] .plan {
+  --clock: 150px;
+}
+[data-look='turned'] .plan-text {
+  order: 1;
+  padding: 4px 20px 22px;
+}
+[data-look='turned'] .plan-picture {
+  order: 2;
+  align-self: center;
+  width: 226px;
+}
+[data-look='turned'] [data-plan='clock'] {
+  inset-block-start: 113px;
+}
+
+@container (min-width: 44rem) {
+  .plan {
+    inset-inline: 24px;
+  }
+  /* So large that the picture cuts it off: it is about these ten minutes, not about the clock. */
+  [data-look='web'] .plan {
+    --clock: min(46cqi, 520px);
+  }
+  [data-look='web'] [data-plan='clock'] {
+    inset-block-start: 60%;
+    inset-inline-start: 58%;
+  }
+  :is([data-look='web'], [data-look='turned']) .plan-panel {
+    display: grid;
+    grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) 46%;
+  }
+  :is([data-look='web'], [data-look='turned']) .plan-picture {
+    grid-area: 1 / 2 / 3 / 3;
+  }
+  :is([data-look='web'], [data-look='turned']) .plan-bar {
+    padding: 22px clamp(28px, 4.4cqi, 52px) 0;
+  }
+  :is([data-look='web'], [data-look='turned']) .plan-text {
+    justify-content: center;
+    padding: 0 clamp(28px, 4.4cqi, 52px) 36px;
+  }
+  [data-look='turned'] .plan-panel {
+    grid-template-columns: 46% minmax(0, 1fr);
+  }
+  [data-look='turned'] .plan-picture {
+    grid-column: 1 / 2;
+  }
+  [data-look='comic'] .plan-text {
+    width: 54%;
+    margin-block: auto 28px;
+    margin-inline: clamp(24px, 3.4cqi, 40px) 0;
+    padding: 28px 32px 30px;
+  }
+  [data-look='comic'] .plan-bar {
+    padding: 18px 20px;
+  }
+  [data-look='comic'] [data-plan='clock'] {
+    inset-block-start: 47%;
+    inset-inline-start: 77%;
+  }
+  [data-look='turned'] .plan-picture {
+    align-self: end;
+    justify-self: center;
+    width: min(34cqi, 370px);
+    height: 90%;
+  }
+  [data-look='turned'] [data-plan='clock'] {
+    inset-block-start: calc(min(34cqi, 370px) / 2 + 12px);
+  }
+}
+
+/* Beside its choices the phone is low, so the clock moves up between the mark and the menu. */
+@media (min-width: 64rem) {
+  [data-look='phone'] .plan-bar {
+    position: absolute;
+    inset-block-start: 9px;
+    inset-inline: 9px;
+    padding-block-start: 32px;
+  }
+  [data-look='phone'] .plan-picture {
+    margin-block-start: 34px;
+    margin-inline: 62px;
+  }
+  [data-look='phone'] .plan-text {
+    padding-block: 10px 18px;
+  }
+}

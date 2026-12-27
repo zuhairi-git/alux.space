@@ -37,7 +37,7 @@
   min-block-size: 92px;
   padding: 18px var(--page-gutter) 20px;
   list-style: none;
-  cursor: pointer;
+  cursor: var(--cursor-point);
 }
 .index-row::-webkit-details-marker {
   display: none;

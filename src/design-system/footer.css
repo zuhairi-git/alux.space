@@ -1,78 +1,23 @@
 /* ============================================================
-   FOOTER: the closing shot
+   FOOTER: the end of every page
    ============================================================
-   One last wide view of the world, and the words on its water.
-   space.css places the view (.site-footer, .closing-view) and says
-   how it joins the last section of the home page; --ds-end and
-   --ds-foot in tokens.css say how tall the whole is and how much
-   of it the words cover. Here: the words, and the colours the view
-   has before its picture is there.
+   The name on one side, the way to every part of the site on the
+   other, and the small print under a line. It stands on the shaded
+   part of the page, so you see where the page ends.
    ============================================================ */
 
 .site-footer {
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  min-block-size: var(--ds-end);
+  position: relative;
+  background: var(--sc-wall-shade);
   color: var(--foreground);
 }
-.closing-view {
-  background: linear-gradient(
-    var(--sc-sky-1),
-    var(--sc-sky-2) 24%,
-    var(--sc-sky-3) 46%,
-    var(--sc-sky-4) 60%,
-    var(--sc-water-1) 60.2%,
-    var(--sc-water-2)
-  );
-}
-/* Below the picture the water simply goes on. */
-.site-footer::after {
-  content: '';
-  position: absolute;
-  z-index: -2;
-  inset: auto 0 0;
-  block-size: calc(var(--ds-under) + 8rem);
-  background: var(--sc-water-2);
-}
-@media (max-width: 767.98px) {
-  .site-footer > .closing-view {
-    inset-block-end: var(--ds-under);
-    mask-image: linear-gradient(transparent, black 9rem, black calc(100% - 8rem), transparent);
-  }
-  :root:has(.home-closing) .site-footer > .closing-view {
-    mask-image: linear-gradient(black calc(100% - 8rem), transparent);
-  }
-}
 .site-foot {
-  position: relative;
   display: grid;
-  align-content: end;
-  gap: 0 clamp(2rem, 5vw, 6rem);
+  gap: 2.5rem clamp(2rem, 5vw, 6rem);
   inline-size: var(--ds-page);
-  min-block-size: var(--ds-foot);
   margin-inline: auto;
-  padding-block: 0 max(0.75rem, env(safe-area-inset-bottom));
-  grid-template-columns: 1fr;
+  padding-block: clamp(3.5rem, 6.5 * var(--ds-u), 6.5rem) max(0.75rem, env(safe-area-inset-bottom));
 }
-/* The water is deeper under the words, whatever the picture does there. */
-.site-foot::before {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  inset: -3rem calc(50% - 50vw) 0;
-  pointer-events: none;
-  background: linear-gradient(transparent, color-mix(in srgb, var(--sc-foot, var(--sc-water-1)) 52%, transparent) 36%, color-mix(in srgb, var(--sc-foot, var(--sc-water-1)) 72%, transparent));
-}
-
-/* On a phone they stand higher, where the light still lies on the water. */
-@media (max-width: 767.98px) {
-  .site-foot::before {
-    inset-block-start: -5rem;
-    background: linear-gradient(transparent, color-mix(in srgb, var(--sc-foot, var(--sc-water-1)) 74%, transparent) 24%, color-mix(in srgb, var(--sc-foot, var(--sc-water-1)) 84%, transparent));
-  }
-}
-
 .site-foot__name {
   font-family: var(--font-display);
   font-size: clamp(2.75rem, 5.6 * var(--ds-u), 6rem);
@@ -90,13 +35,12 @@
   text-align: end;
 }
 .site-foot__who p + p {
-  margin-block-start: 0.6rem;
+  margin-block-start: 0.75rem;
 }
 .site-foot__links ul {
   display: grid;
   /* Two halves, and more for the second if a word needs it. */
   grid-template-columns: minmax(0, 1fr) minmax(50%, auto);
-  margin-block-start: 0.75rem;
 }
 .site-foot__links a {
   display: inline-flex;
@@ -105,24 +49,20 @@
   font-size: 1.0625rem;
   font-weight: 500;
 }
-.site-foot__contact {
-  margin-block-start: 0.25rem;
-}
 .site-foot__small {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 0 2rem;
-  margin-block-start: 0.9rem;
   padding-block-start: 0.4rem;
   border-block-start: 1px solid var(--border-strong);
 }
 .site-foot__small > p {
   padding-block: 0.35rem;
 }
-/* On the water the accent and the soft ink are too close to it, so words are
-   ink, and the accent is a line. */
+/* In the shade the accent is too close to the ground for words, so they are ink
+   and the accent is a line. */
 .site-foot :is([aria-current], .mark-sweep) {
   color: inherit;
 }
@@ -130,19 +70,18 @@
 @media (min-width: 768px) {
   .site-foot {
     grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) auto;
-    align-items: end;
   }
   .site-foot__links ul {
     grid-template-columns: repeat(2, auto);
     justify-content: start;
     column-gap: clamp(2rem, 4vw, 4.5rem);
-    margin-block-start: 0;
   }
-  .site-foot__contact {
-    margin-block-start: 0;
+  /* The first line of the links stands on the line of the name. */
+  .site-foot :is(.site-foot__links, .site-foot__contact) {
+    padding-block-start: clamp(0rem, 2.1 * var(--ds-u) - 1rem, 1.5rem);
   }
   .site-foot__small {
     grid-column: 1 / -1;
-    margin-block-start: 1.75rem;
+    margin-block-start: clamp(0.5rem, 2 * var(--ds-u), 2rem);
   }
 }

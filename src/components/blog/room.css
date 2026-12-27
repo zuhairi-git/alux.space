@@ -1,70 +1,30 @@
-/* The rooms you read and listen in: the articles, the audio and the prompts.
-   A wall in soft light, a window or a door in it, a floor the light falls on, and frames
-   that hang on nails. Colours are the scene colours of the world (--sc-*).
+/* What the pages with articles, audio and prompts share. Colours are the colours of the
+   world (--sc-*).
 
    .read-room     the page
-   .read-top      LibraryTop.tsx: the wall, the opening in it, the floor before it
-   .read-window   Pane.tsx: a hole in the wall with a picture behind it
-   .read-frame    Hung.tsx: a picture in a thin frame
-   .read-sun      a wall with the light of a window on it that is not in view
+   .read-top      LibraryTop.tsx: the title of a list, and what stands beside it
+   .read-picture  LeadPicture.tsx: a large plain picture
+   .read-frame    Hung.tsx: a picture with a hairline round it
    .read-tools    the filter and the search above a list */
 .read-room {
-  /* The window has another shape in every world. */
-  --window-radius: 2px;
-  --window-cut: none;
-  /* Where the light comes from: above, on the outer side. */
-  --fall: -1;
-  position: relative;
   isolation: isolate;
   overflow-x: clip;
-}
-html[dir='rtl'] .read-room {
-  --fall: 1;
-}
-html[data-world='nebula'] .read-room {
-  --window-radius: 44% 56% 1.5rem 1.5rem / 26% 18% 1.5rem 1.5rem;
-}
-html[data-world='multiverse'] .read-room {
-  --window-radius: 0;
-  --window-cut: polygon(1.6% 3.4%, 100% 0, 98.6% 97%, 0 100%);
-}
-html[data-world='multiverse'][dir='rtl'] .read-room {
-  --window-cut: polygon(0 0, 98.4% 3.4%, 100% 100%, 1.4% 97%);
-}
-html[data-world='trisolaris'] .read-room {
-  --window-radius: 0;
 }
 
 /* ── The top of a library ───────────────────────────────── */
 .read-top {
-  --cols: minmax(0, 5fr) minmax(0, 7fr);
-  --between: clamp(2rem, 4.4vw, 4.75rem);
-  /* The way you look: the lines of the floor meet above the opening. */
-  --vanish: 64%;
+  padding: clamp(1.25rem, 5svh, 3.5rem) var(--page-gutter) 0;
 }
-html[dir='rtl'] .read-top {
-  --vanish: 36%;
-}
-.read-wall {
+.read-top--beside {
   display: grid;
-  grid-template-columns: var(--cols);
-  column-gap: var(--between);
-  align-items: end;
-  min-block-size: min(73svh, 54rem);
-  padding: calc(var(--header-height) + clamp(1.25rem, 5svh, 3.5rem)) var(--page-gutter) clamp(2.75rem, 7svh, 4.75rem);
+  gap: clamp(2rem, 5svh, 3.5rem) clamp(2rem, 4.4vw, 4.75rem);
 }
-/* The board along the floor. */
-.read-wall::after {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  inset: auto 0 0;
-  block-size: clamp(0.75rem, 1.5vw, 1.25rem);
-  background: linear-gradient(var(--sc-wall-lit), var(--sc-wall-edge) 24%, var(--sc-wall-shade));
-  box-shadow: 0 -1px 0 color-mix(in srgb, var(--sc-shadow) 22%, transparent);
+@media (min-width: 1024px) {
+  .read-top--beside {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
 }
 .read-words {
-  align-self: start;
   container-type: inline-size;
 }
 .read-title {
@@ -82,199 +42,29 @@ html[dir='rtl'] .read-top {
   margin-block-start: clamp(1rem, 2.6svh, 2rem);
 }
 
-/* The floor lies before the wall and comes toward you, out of the picture. */
-.read-ground {
-  position: relative;
-  isolation: isolate;
-  display: grid;
-  grid-template-columns: var(--cols);
-  column-gap: var(--between);
-  min-block-size: 24svh;
-  padding: clamp(1.75rem, 4svh, 2.75rem) var(--page-gutter) clamp(2.5rem, 6svh, 4rem);
-}
-.read-floor {
-  position: absolute;
-  z-index: -1;
-  inset: 0 0 -4.5rem;
-  overflow: clip;
-  pointer-events: none;
-  perspective: 56rem;
-  perspective-origin: var(--vanish) 0;
-  mask-image: linear-gradient(black 24%, transparent);
-}
-.read-plane {
-  position: absolute;
-  inset: 0 -40% auto;
-  block-size: 42rem;
-  transform-origin: 50% 0;
-  transform: rotateX(76deg);
-  background: linear-gradient(var(--sc-wall-foot), color-mix(in srgb, var(--sc-wall-foot) 62%, var(--sc-wall-shade)) 30%, var(--sc-wall-shade));
-}
-/* What falls in through the opening lies on the floor under it. The plane is 180% wide, so
-   the outer 40% on each side are not in view. */
-.read-light {
-  position: absolute;
-  inset-block: 3% 0;
-  inset-inline: calc((40% + 44% + var(--light-in, 0%)) / 1.8) calc((40% + 5% + var(--light-out, 0%)) / 1.8);
-  overflow: clip;
-  overflow-clip-margin: 4rem;
-  filter: blur(18px);
-  opacity: var(--light-strength, 0.85);
-  background: linear-gradient(color-mix(in srgb, var(--sc-glow) 70%, var(--sc-sky-4)), color-mix(in srgb, var(--sc-glow) 60%, transparent) 62%, transparent);
-}
-.read-light > img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  scale: 1 -1;
-  opacity: 0.1;
-  mask-image: linear-gradient(transparent, black 70%);
-}
-html:is([data-appearance='dark'], [data-world='nebula']) .read-light {
-  --light-strength: 0.62;
-  background: linear-gradient(color-mix(in srgb, var(--sc-glow) 26%, transparent), transparent 70%);
-}
-html:is([data-appearance='dark'], [data-world='nebula']) .read-light > img {
-  opacity: 0.95;
-}
-
-/* ── A window with a picture behind it ──────────────────── */
-.read-window {
-  --thick: clamp(0.75rem, 1.7vw, 1.625rem);
-  --trim: clamp(6px, 0.75vw, 11px);
+/* ── A large picture ────────────────────────────────────── */
+.read-picture {
   position: relative;
   display: block;
-  margin: var(--trim);
-  aspect-ratio: 3 / 2;
-}
-/* The air around it: the picture itself, so soft that only its light is left. */
-.read-window-air {
-  position: absolute;
-  z-index: -2;
-  inset: -17% -13%;
-  pointer-events: none;
-  opacity: 0.5;
-  mask-image: radial-gradient(closest-side, black 56%, transparent);
-  background: radial-gradient(closest-side, var(--sc-glow), transparent);
-}
-.read-window-air > img {
-  filter: blur(46px) saturate(1.3);
-  opacity: 0.3;
-}
-html:is([data-appearance='dark'], [data-world='nebula']) .read-window-air {
-  background: none;
-}
-html:is([data-appearance='dark'], [data-world='nebula']) .read-window-air > img {
-  opacity: 0.9;
-}
-/* The wood around the hole, and the soft shadow it throws on the wall. */
-.read-window-trim {
-  position: absolute;
-  z-index: -1;
-  inset: calc(var(--trim) * -1);
-  filter: drop-shadow(calc(var(--fall) * 2px) 5px 6px color-mix(in srgb, var(--sc-shadow) 30%, transparent));
-}
-.read-window-trim::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: var(--window-radius);
-  clip-path: var(--window-cut);
-  background: linear-gradient(var(--sc-wall-lit), var(--sc-wall-edge) 40%, var(--sc-wall-shade));
-}
-/* The board under it stands out from the wall and takes the light. */
-.read-window-trim::after {
-  content: '';
-  position: absolute;
-  inset-block-end: calc(var(--trim) * -0.55);
-  inset-inline: calc(var(--trim) * -1.6);
-  block-size: calc(var(--trim) * 1.75);
-  border-radius: 1px;
-  background: linear-gradient(color-mix(in srgb, var(--sc-glow) 50%, var(--sc-wall-lit)), var(--sc-wall-edge) 30%, var(--sc-wall-shade));
-}
-html[data-world='nebula'] .read-window-trim::after {
-  display: none;
-}
-html[data-world='multiverse'] .read-window-trim::after {
-  rotate: calc(var(--fall) * 0.7deg);
-}
-html:is([data-appearance='dark'], [data-world='nebula']) .read-window-trim::after {
-  background: linear-gradient(color-mix(in srgb, var(--sc-glow) 20%, var(--sc-wall-lit)), var(--sc-wall-edge) 30%, var(--sc-wall-shade));
-}
-/* The thickness of the wall: the underside above, the far side, and the sill in the light. */
-.read-window-hole {
-  position: absolute;
-  inset: 0;
   overflow: hidden;
-  border-style: solid;
-  border-block-start: var(--thick) solid var(--sc-reveal-shade);
-  border-inline-end: calc(var(--thick) * 1.45) solid color-mix(in srgb, var(--sc-reveal) 84%, var(--sc-reveal-shade));
-  border-block-end: calc(var(--thick) * 0.72) solid color-mix(in srgb, var(--sc-glow) 46%, var(--sc-reveal));
-  border-inline-start: 0 solid transparent;
-  border-radius: var(--window-radius);
-  clip-path: var(--window-cut);
+  aspect-ratio: 3 / 2;
+  background: var(--fill);
 }
-.read-window-view {
-  position: absolute;
-  inset: -7%;
-  display: block;
-}
-.read-window-view > :is(img, .picture) {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  aspect-ratio: auto;
+.read-picture > img {
   object-fit: cover;
 }
-/* The shade of the wall on the view, and a trace of glass. */
-.read-window-hole::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background:
-    linear-gradient(color-mix(in srgb, var(--sc-shadow) 46%, transparent), transparent 11%),
-    linear-gradient(118deg, transparent 30%, color-mix(in srgb, var(--sc-panel-rim) 9%, transparent) 30.4% 38%, transparent 38.4% 41%, color-mix(in srgb, var(--sc-panel-rim) 6%, transparent) 41.4% 43%, transparent 43.4%);
-  box-shadow: inset 0 0 1px 1px color-mix(in srgb, var(--sc-shadow) 40%, transparent);
-}
-html:is([data-appearance='dark'], [data-world='nebula']) .read-window-hole {
-  border-block-end-color: color-mix(in srgb, var(--sc-glow) 22%, var(--sc-reveal));
-}
-html:is([data-motion='full'], [data-motion='light']) .read-window-view {
-  will-change: transform;
-}
 
-/* ── A picture on a nail ────────────────────────────────── */
+/* ── A picture in a list ─────────────────────────────────── */
 .read-frame {
-  --paper: color-mix(in srgb, var(--sc-wall-lit) 82%, var(--sc-panel-rim));
-  --mat: clamp(0.375rem, 0.7vw, 0.625rem);
-  --bar: 4px;
   position: relative;
   display: block;
-  padding: var(--mat);
-  margin: var(--bar);
-  background: var(--paper);
-  outline: var(--bar) solid color-mix(in srgb, var(--sc-structure) 82%, var(--sc-accent));
-  box-shadow:
-    calc(var(--fall) * 3px) 6px 7px 4px color-mix(in srgb, var(--sc-shadow) 26%, transparent),
-    calc(var(--fall) * 12px) 22px 30px 2px color-mix(in srgb, var(--sc-shadow) 28%, transparent);
-}
-/* The deeper shadow of a frame that has come away from the wall. */
-.read-frame::before {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  opacity: 0;
-  box-shadow: calc(var(--fall) * 34px) 62px 60px 6px color-mix(in srgb, var(--sc-shadow) 46%, transparent);
+  outline: 1px solid color-mix(in srgb, var(--sc-ink) 16%, transparent);
 }
 .read-frame > span {
   position: relative;
   display: block;
   overflow: hidden;
   aspect-ratio: var(--ratio, 3 / 2);
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--sc-shadow) 22%, transparent);
 }
 .read-frame > span > img {
   position: absolute;
@@ -282,32 +72,6 @@ html:is([data-motion='full'], [data-motion='light']) .read-window-view {
   width: 100%;
   height: 100%;
   object-fit: cover;
-}
-
-/* ── Light from somewhere else ──────────────────────────── */
-/* Three panes of light lie askew on the wall behind a list, and move a little less than it. */
-.read-sun {
-  position: relative;
-}
-.read-sun::before {
-  content: '';
-  position: absolute;
-  z-index: -2;
-  inset-block: -7rem clamp(2rem, 10%, 9rem);
-  inset-inline: 46% -4%;
-  pointer-events: none;
-  transform: skewX(calc(var(--fall) * 17deg));
-  background: linear-gradient(90deg, var(--sun) 0 31.5%, transparent 32.5% 34%, var(--sun) 35% 65.5%, transparent 66.5% 68%, var(--sun) 69%);
-  filter: blur(5px);
-  opacity: 0.8;
-  mask-image:
-    linear-gradient(transparent, black 26%, black 62%, transparent),
-    linear-gradient(transparent 0 47.4%, black 47.8% 100%), linear-gradient(black 0 46%, transparent 46.4% 100%);
-  mask-composite: intersect, add;
-  --sun: color-mix(in srgb, var(--sc-glow) 74%, var(--sc-wall-lit));
-}
-html:is([data-appearance='dark'], [data-world='nebula']) .read-sun::before {
-  --sun: color-mix(in srgb, var(--sc-sky-4) 24%, transparent);
 }
 
 /* ── The filter and the search ──────────────────────────── */
@@ -327,34 +91,6 @@ html:is([data-appearance='dark'], [data-world='nebula']) .read-sun::before {
 }
 @media (scripting: none) {
   .read-tools {
-    display: none;
-  }
-}
-
-/* ── Narrower than a desk ───────────────────────────────── */
-@media (max-width: 1023.98px) {
-  .read-top {
-    --cols: minmax(0, 1fr);
-    --vanish: 50%;
-  }
-  .read-wall {
-    min-block-size: 0;
-    row-gap: clamp(2rem, 5svh, 3.5rem);
-    padding-block-end: clamp(2rem, 5svh, 3.5rem);
-  }
-  .read-ground {
-    min-block-size: 0;
-  }
-  .read-light {
-    inset-inline: calc(52% / 1.8);
-  }
-  .read-window-hole::after {
-    background: linear-gradient(color-mix(in srgb, var(--sc-shadow) 46%, transparent), transparent 11%);
-  }
-}
-@media print {
-  .read-floor,
-  .read-window-air {
     display: none;
   }
 }

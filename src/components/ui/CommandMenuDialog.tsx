@@ -179,7 +179,8 @@ export default function CommandMenuDialog({ open, onClose }: CommandMenuDialogPr
       keywords: 'world explorer worlds theme switch universe dimension',
       onSelect: () => {
         closeMenu();
-        openExplorer(null);
+        // Once the focus is back where the search was opened from: closing the worlds returns there.
+        requestAnimationFrame(() => openExplorer());
       },
     });
     for (const definition of WORLDS) {

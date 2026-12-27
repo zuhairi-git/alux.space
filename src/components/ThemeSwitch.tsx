@@ -50,7 +50,7 @@ export function AppearanceSwitch({ labelled = false, className = '' }: { labelle
   );
 }
 
-/** "World", with the name of the one you are in. Opens the wall of doors. */
+/** "World", with the name of the one you are in. Opens the world chooser. */
 export function WorldSwitch({ className = '', onOpen }: { className?: string; onOpen?: (trigger: HTMLElement) => void }) {
   const { definition, openExplorer, explorerOpen } = useWorld();
   const { locale } = useLanguage();

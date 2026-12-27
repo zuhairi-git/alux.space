@@ -1,11 +1,11 @@
 import React from 'react';
 
-/** Something shown in the light: a wall behind it and a board under it. */
+/** Something shown on a lighter ground. */
 export function Shelf({ children, className = '' }: { children: React.ReactNode; className?: string }) {
   return <div className={`guide-shelf ${className}`}>{children}</div>;
 }
 
-/** Examples of one thing. The first stands on the bench, the others follow beside their names. */
+/** Examples of one thing. The first is large, the others follow beside their names. */
 export function Samples({ children }: { children: React.ReactNode }) {
   return <ul className="guide-samples">{children}</ul>;
 }
@@ -33,7 +33,7 @@ export function Part({ title, id, children }: { title: string; id?: string; chil
   );
 }
 
-/** Rules, facts or names with their explanation: words on the wall, no lines between them. */
+/** Rules, facts or names with their explanation: words on the page, no lines between them. */
 export function Terms({ terms }: { terms: readonly { name: React.ReactNode; text: React.ReactNode }[] }) {
   return (
     <dl className="guide-terms">

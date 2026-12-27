@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import Mark from '@/components/ui/Mark';
 import { useWorld } from '@/context/WorldContext';
-import Scene from '@/design-system/space/Scene';
+import Sketch from '@/ideas/Sketch';
 import enCatalog from '@/locales/en/common.json';
 import { contrast, formatRatio, tokenColor } from '@/utils/color-contrast';
 import { WORLDS } from '@/worlds/registry';
@@ -11,30 +11,32 @@ import CopyName from '../../shared/CopyName';
 import { Note, Part } from '../../shared/Samples';
 import Usage from '../../shared/Usage';
 
-/** The colours of a landscape, at the height where you find them in it. */
-const SCENE = [
-  { token: '--sc-sky-1', name: 'The top of the sky', at: 7 },
-  { token: '--sc-sky-2', name: 'Lower down', at: 21 },
-  { token: '--sc-sky-3', name: 'Above the horizon', at: 35 },
-  { token: '--sc-glow', name: 'The light itself', at: 49 },
-  { token: '--sc-water-1', name: 'Water, far away', at: 63 },
-  { token: '--sc-structure-lit', name: 'What people built', at: 77 },
-  { token: '--sc-water-2', name: 'Water, at your feet', at: 91 },
+/** The colours of a world, as you find them in its idea and on its pages. */
+const PALETTE = [
+  { token: '--sc-wall-lit', name: 'A step lighter' },
+  { token: '--sc-wall', name: 'The page' },
+  { token: '--sc-wall-shade', name: 'A step darker' },
+  { token: '--sc-ink', name: 'Ink' },
+  { token: '--sc-ink-soft', name: 'Soft ink' },
+  { token: '--sc-accent', name: 'The accent' },
+  { token: '--sc-trim-1', name: 'In a drawing: first' },
+  { token: '--sc-trim-2', name: 'Second' },
+  { token: '--sc-trim-3', name: 'Third' },
 ];
 
 const WALLS = ['--sc-wall-lit', '--sc-wall', '--sc-wall-shade'];
-const WALL_NAMES = ['in the light', 'on the wall', 'in the shade'];
+const WALL_NAMES = ['on the lighter ground', 'on the page', 'on the darker one'];
 
-/** The words on a wall. */
+/** The words on a page. */
 const INKS = [
   { token: '--foreground', name: 'Ink', use: 'What you read.' },
   { token: '--muted-foreground', name: 'Soft ink', use: 'Facts beside something more important: a place, a year.' },
   { token: '--primary', name: 'Accent', use: 'The one thing that matters now.' },
 ];
 
-/** What a component asks for. tokens.css makes these from the colours of the scene. */
+/** What a component asks for. tokens.css makes these from the colours of the world. */
 const ROLES = [
-  { token: '--background', use: 'The wall. Every page and every surface.' },
+  { token: '--background', use: 'The page and every surface.' },
   { token: '--foreground', use: 'Words, icons and lines that carry meaning.' },
   { token: '--muted-foreground', use: 'Quiet facts.' },
   { token: '--primary', use: 'The accent: the main button, the current item, a marked word, the focus ring.' },
@@ -70,7 +72,7 @@ const ratioOf = (scope: Element, text: string, ground: string) => {
 const lowest = (scope: Element, text: string, grounds: string[]) =>
   Math.min(...grounds.map((ground) => ratioOf(scope, text, ground) ?? Infinity));
 
-function OnTheWall() {
+function OnThePage() {
   const { scope, ratios } = useRatios((element) => INKS.map(({ token }) => WALLS.map((wall) => ratioOf(element, token, wall))));
   return (
     <div ref={scope} className="guide-inks">
@@ -102,10 +104,10 @@ const PAIRS = [
 
 const COMBINATIONS = WORLDS.flatMap(({ id, appearances }) => appearances.map((appearance) => ({ id, appearance })));
 
-/** Nine rooms, measured one by one: each row carries its own world. */
+/** Every world in every light, measured one by one: each row carries its own world. */
 function Measured() {
   const { scope, ratios } = useRatios((element) =>
-    Array.from(element.querySelectorAll('[data-room]'), (room) => PAIRS.map(({ measure }) => measure(room))),
+    Array.from(element.querySelectorAll('[data-measured]'), (sample) => PAIRS.map(({ measure }) => measure(sample))),
   );
   return (
     <div ref={scope} dir="ltr" role="region" aria-label="Measured contrast" tabIndex={0} className="overflow-x-auto">
@@ -122,7 +124,7 @@ function Measured() {
           {COMBINATIONS.map(({ id, appearance }, row) => (
             <tr key={`${id}-${appearance}`}>
               <th>
-                <span data-room="" data-world={id} data-appearance={appearance} className="guide-measured__room" aria-hidden="true">
+                <span data-measured="" data-world={id} data-appearance={appearance} className="guide-measured__sample" aria-hidden="true">
                   <span />
                 </span>
                 {enCatalog.worlds[id].name}, {appearance}
@@ -147,15 +149,13 @@ function Measured() {
 export default function ColorsSection() {
   return (
     <>
-      <div className="guide-scene-key">
-        <div className="guide-scene-key__view guide-frame" aria-hidden="true">
-          <span>
-            <Scene name="rest" />
-          </span>
+      <div className="guide-palette">
+        <div className="guide-palette__view" aria-hidden="true">
+          <Sketch />
         </div>
         <ul>
-          {SCENE.map(({ token, name, at }) => (
-            <li key={token} style={{ '--y': at } as React.CSSProperties}>
+          {PALETTE.map(({ token, name }) => (
+            <li key={token}>
               <span className="guide-chip" style={{ background: `var(${token})` }} aria-hidden="true" />
               <span>
                 <span className="type-ui-body block">{name}</span>
@@ -167,13 +167,13 @@ export default function ColorsSection() {
       </div>
       <Note className="mt-14">
         <p>
-          No colour is chosen on its own. Each world has one source of light, and its colours are what you would see there: the
-          sky from the top down to the horizon, the ground, the wall you stand in front of, and the light that falls on it. Change the world or the light in the header, and this page changes with it.
+          No colour is chosen on its own. Each world has one table: the page you read on, the ink, one accent, and three more
+          for its drawing. Change the world or the light in the header, and this page changes with it.
         </p>
       </Note>
 
-      <Part title="Words on a wall">
-        <OnTheWall />
+      <Part title="Words on a page">
+        <OnThePage />
       </Part>
 
       <Part title="One accent" id="accent">
@@ -182,7 +182,7 @@ export default function ColorsSection() {
         </p>
         <Note className="mt-10">
           <p>
-            The accent is the colour of the door, the lamp or the sign of a world. On a page it means: this is the way in,
+            The accent is the colour of what matters in the idea of a world. On a page it means: this is what to do first,
             this is where you are, or this is the part that matters. When two things have it, neither does.
           </p>
           <p>
@@ -199,11 +199,11 @@ import { marked } from '@/utils/marked';
         />
       </Part>
 
-      <Part title="Measured in every room">
+      <Part title="Measured in every world">
         <Note className="mb-10">
           <p>
-            Your browser measures these now. Text needs 4.5:1 (WCAG 2.2, level AA). Ink and soft ink are measured on the lit,
-            the plain and the shaded wall, and the lowest value is shown.
+            Your browser measures these now. Text needs 4.5:1 (WCAG 2.2, level AA). Ink and soft ink are measured on the page,
+            and one step lighter and darker, and the lowest value is shown.
           </p>
         </Note>
         <Measured />
@@ -225,8 +225,8 @@ import { marked } from '@/utils/marked';
 <p className="text-[var(--primary)]">You are here</p>
 <p className="text-[var(--color-error)]">The address needs an @</p>
 
-/* A colour of a scene, for something that stands in one. In CSS only. */
-background: linear-gradient(var(--sc-wall-lit), var(--sc-wall));`}
+/* A colour of the world, for something that is drawn. In CSS only. */
+background: var(--sc-wall-lit);`}
         />
       </Part>
     </>

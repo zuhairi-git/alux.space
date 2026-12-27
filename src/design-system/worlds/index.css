@@ -2,7 +2,7 @@
    tokens. scenes.css has every colour; a world's own file its typefaces
    and manner. They are tokens and a few rules, small enough to be there
    before the first paint. Fonts and pictures load per world
-   (src/worlds/assets.ts, src/scenery). */
+   (src/worlds/assets.ts, src/ideas). */
 @import './scenes.css';
 @import './engine.css';
 @import './base.css';

@@ -8,7 +8,7 @@ import { rich } from './rich';
 
 type Of<T extends StudyBlock['type']> = Extract<StudyBlock, { type: T }>;
 
-/** Screens of a phone stand in the light, pictures hang on the wall in thin frames. */
+/** Screens of a phone in a device, pictures with a hairline round them. */
 export function GalleryBlock({ block }: { block: Of<'gallery'> }) {
   const portrait = block.orientation === 'portrait';
   // Two pictures side by side are never the same size. Which one is larger changes from row to row.

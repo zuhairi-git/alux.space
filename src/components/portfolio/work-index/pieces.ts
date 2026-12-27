@@ -10,11 +10,9 @@ export interface Print {
   at?: string;
   /** A running prototype, by its id. Other pictures take their alt text from the study. */
   prototype?: string;
-  /** A wide paper border. Without it the picture fills its frame. */
-  mat?: boolean;
 }
 
-/** What hangs on the wall for a work: only pictures of the work itself, or the photograph it has always had. */
+/** What shows a work: only pictures of the work itself, or the photograph it has always had. */
 export interface Piece extends Hanging {
   print?: Print;
   /** A smaller one that hangs a little closer to you, and its width in hundredths of the large one. */
@@ -52,15 +50,15 @@ export const PIECES: Record<Project['slug'], Piece> = {
     ],
   },
 
-  'healthcare-prioritization': { shape: 'wide', print: { src: image('healthcare/healthcare'), ratio: '4 / 5', at: '88% 50%', mat: true } },
-  accessibility: { shape: 'wide', print: { src: image('accessibility/accessiblity-showcase'), ratio: '1 / 1', at: '62% 50%', mat: true } },
+  'healthcare-prioritization': { shape: 'wide', print: { src: image('healthcare/healthcare'), ratio: '4 / 5', at: '88% 50%' } },
+  accessibility: { shape: 'wide', print: { src: image('accessibility/accessiblity-showcase'), ratio: '1 / 1', at: '62% 50%' } },
   'game-strategy': { shape: 'wide', print: { src: image('game-dev/cover'), ratio: '3 / 2', at: '50% 40%' } },
-  // Its old picture was a man in a hood. It says nothing about the work, so here is a way in instead.
-  promptforge: { shape: 'door' },
-  axiom: { shape: 'wide', print: { src: image('five-cases/Axiom'), ratio: '3 / 2', mat: true } },
-  delegate: { shape: 'wide', print: { src: image('five-cases/Delegate'), ratio: '1 / 1', at: '30% 50%', mat: true } },
-  'intelligence-by-design': { shape: 'wide', print: { src: image('five-cases/IntelligencebyDesign'), ratio: '4 / 5', at: '18% 50%', mat: true } },
-  'prompt-as-ux': { shape: 'wide', print: { src: image('five-cases/PromptasUX'), ratio: '3 / 2', mat: true } },
+  // Its old picture was a man in a hood. It says nothing about the work, so its line is set large instead.
+  promptforge: { shape: 'words' },
+  axiom: { shape: 'wide', print: { src: image('five-cases/Axiom'), ratio: '3 / 2' } },
+  delegate: { shape: 'wide', print: { src: image('five-cases/Delegate'), ratio: '1 / 1', at: '30% 50%' } },
+  'intelligence-by-design': { shape: 'wide', print: { src: image('five-cases/IntelligencebyDesign'), ratio: '4 / 5', at: '18% 50%' } },
+  'prompt-as-ux': { shape: 'wide', print: { src: image('five-cases/PromptasUX'), ratio: '3 / 2' } },
 
   'cue-masters': { shape: 'wide', print: { src: image('cue-masters/duel'), ratio: '4 / 5', at: '50% 40%' } },
   'drone-drift': { shape: 'wide', print: { src: image('drone-drift/tablet-coast-run'), ratio: '16 / 10' } },

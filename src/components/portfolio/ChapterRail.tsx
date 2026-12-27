@@ -3,7 +3,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import Icon from '@/components/ui/Icon';
 import { useLanguage } from '@/context/LanguageContext';
-import { markGround } from '@/design-system/space/stops';
 import { useTranslations } from '@/hooks/useTranslations';
 
 interface ChapterRailProps {
@@ -24,7 +23,7 @@ function readPlace(chapters: ChapterRailProps['chapters']) {
 }
 
 /**
- * The chapters of a case study as a path along the wall: a notch for each, with its name, and
+ * The chapters of a case study as a path beside the text: a notch for each, with its name, and
  * a light at the one you are reading. From the large breakpoint it stands at the start side
  * of the text. Below that it is one line under the site header, which appears with the first
  * chapter and opens the rest.
@@ -41,14 +40,13 @@ export default function ChapterRail({ chapters }: ChapterRailProps) {
     let frame = 0;
     const update = () => {
       frame = 0;
-      markGround();
       const { index: at, through } = readPlace(chapters);
       setIndex(at);
       for (const element of [path.current, menu.current]) {
         element?.style.setProperty('--at', chapters.length > 1 ? (Math.max(0, at) / (chapters.length - 1)).toFixed(4) : '0');
         element?.style.setProperty('--through', ((Math.max(0, at) + through) / chapters.length).toFixed(4));
       }
-      // A window or a bench as wide as the page passes in front of the path.
+      // A picture or a bench as wide as the page passes in front of the path.
       const own = path.current?.getBoundingClientRect();
       const covered = !!own?.width && Array.from(document.querySelectorAll('[data-wide]')).some((element) => {
         const { top, bottom } = element.getBoundingClientRect();
@@ -66,7 +64,6 @@ export default function ChapterRail({ chapters }: ChapterRailProps) {
       cancelAnimationFrame(frame);
       window.removeEventListener('scroll', ask);
       window.removeEventListener('resize', ask);
-      for (const name of ['data-walking', 'data-at-wall']) document.documentElement.removeAttribute(name);
     };
   }, [chapters]);
 

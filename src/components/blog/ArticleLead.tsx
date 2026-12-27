@@ -11,43 +11,27 @@ import type { Post } from '@/content/schema';
 import { localizePath } from '@/i18n';
 import { useAnalyticsTracking } from '../../../seo/AnalyticsProvider';
 import ArticleFacts from './ArticleFacts';
+import LeadPicture from './LeadPicture';
 import NarrationButton from './NarrationButton';
-import Pane from './Pane';
 import { Colon, splitTitle } from './title';
 
-/** What the picture and the words of the newest article share. */
-function useArticle(post: Post) {
+/** The newest article: its picture, its name and what to do with it. The picture leads where the words lead. */
+export default function ArticleLead({ post }: { post: Post }) {
   const { locale } = useLanguage();
   const { t } = useTranslations(locale);
   const { trackEvent } = useAnalyticsTracking();
-  return {
-    locale,
-    t,
-    copy: postCopy(post, locale),
-    href: localizePath(`/blog/${post.slug}`, locale),
-    track: () => trackEvent('blog_card_click', 'blog', `featured_${post.slug}_${post.tags[0] || 'uncategorized'}`),
-  };
-}
-
-/** The window of the newest article: its picture, behind the wall. It leads where the words below it lead. */
-export function LeadWindow({ post }: { post: Post }) {
-  const { href, track } = useArticle(post);
-  return (
-    <Link href={href} onClick={track} tabIndex={-1} aria-hidden="true" className="blog-window">
-      <Pane src={post.image} priority sizes="(max-width: 1023px) 96vw, 56vw" />
-    </Link>
-  );
-}
-
-/** Its name and what to do with it, in the light that falls from the window. */
-export default function ArticleLead({ post }: { post: Post }) {
-  const { locale, t, copy, href, track } = useArticle(post);
+  const copy = postCopy(post, locale);
+  const href = localizePath(`/blog/${post.slug}`, locale);
+  const track = () => trackEvent('blog_card_click', 'blog', `featured_${post.slug}_${post.tags[0] || 'uncategorized'}`);
   const { name, claim } = splitTitle(copy.title);
   const narration = post.audio ? getAudioBySlug(post.audio) : null;
   const own = isPostTranslated(post, locale) ? {} : { lang: 'en', dir: 'ltr' as const };
 
   return (
     <article className="blog-lead" aria-labelledby={`blog-title-${post.slug}`}>
+      <Link href={href} onClick={track} tabIndex={-1} aria-hidden="true">
+        <LeadPicture src={post.image} sizes="(max-width: 1023px) 96vw, 56vw" />
+      </Link>
       <h2 id={`blog-title-${post.slug}`}>
         <Link href={href} onClick={track}>
           <bdi {...own} className="blog-lead-name">

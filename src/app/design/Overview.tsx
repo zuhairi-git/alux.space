@@ -2,13 +2,24 @@ import React from 'react';
 import Link from 'next/link';
 import ArrowLink from '@/components/ui/ArrowLink';
 import { marked } from '@/utils/marked';
-import FiveDoors from './overview/FiveDoors';
-import FollowTheLight from './overview/FollowTheLight';
+import { fitTitle } from '@/utils/title-size';
+import FourWorlds from './overview/FourWorlds';
 import { groups, pageHref } from './sections';
-import WayOut from './shared/WayOut';
-import WideView from './shared/WideView';
+import { Terms } from './shared/Samples';
+import WorldIdea from './shared/WorldIdea';
 
 const [foundations, components, making] = groups;
+
+const CLAIM = 'The graphic is the ==content.==';
+// Measured two narrow letters longer: the highlighter takes some space around its word.
+const CLAIM_SIZE = fitTitle(`${CLAIM}ii`);
+
+const PARTS = [
+  { name: 'A plain page', text: 'One calm colour with words on it. There are no boxes to put them in.' },
+  { name: 'An idea', text: 'The graphic is something to read or to play with. Nothing is drawn behind words to fill the space.' },
+  { name: 'A place for pictures', text: 'A picture shows the work. It stands beside or under the words, large and plain.' },
+  { name: 'One accent', text: 'Every world has one accent colour. It marks the word, the link or the button that matters now.' },
+];
 
 function Names({ title, entries }: (typeof groups)[number]) {
   return (
@@ -27,37 +38,36 @@ function Names({ title, entries }: (typeof groups)[number]) {
   );
 }
 
-/** The first page: the idea, the four worlds, and the way to everything else. */
+/** The first page: what the site is about, the four worlds, and the way to everything else. */
 export default function Overview() {
   return (
     <>
       <header className="guide-hero">
-        <div>
-          <p className="type-kicker mb-4">The design system of alux.space</p>
-          <h1 className="type-title">{marked('Follow the ==light.==', { animate: true })}</h1>
-          <p className="type-lead measure-lead mt-6 text-pretty">
-            Every page of this site is a room in the same house: a wall in soft light, words standing on it, and one
-            opening to the world outside. This is how it is made.
-          </p>
-          <p className="guide-hero__ways type-lead">
-            <ArrowLink href="/design/worlds">The four worlds</ArrowLink>
-            <ArrowLink href="#contents">All sections</ArrowLink>
-          </p>
-        </div>
-        <WayOut />
+        <p className="type-kicker mb-4">The design system of alux.space</p>
+        <h1 className="type-title" style={CLAIM_SIZE}>{marked(CLAIM, { animate: true })}</h1>
+        <p className="type-lead measure-lead mt-6 text-pretty">
+          This site has four worlds. Each one is an idea about how Ali works, drawn in code, and you can play with it.
+          This is how it is made.
+        </p>
+        <p className="guide-hero__ways type-lead">
+          <ArrowLink href="/design/worlds">The four worlds</ArrowLink>
+          <ArrowLink href="#contents">All sections</ArrowLink>
+        </p>
       </header>
 
       <section className="guide-part">
+        <WorldIdea />
+      </section>
+
+      <section className="guide-part">
         <h2 className="type-h1">Four parts, always the same</h2>
-        <FollowTheLight />
+        <Terms terms={PARTS} />
       </section>
 
-      <section className="guide-part guide-doors">
-        <h2 className="type-h1">Four worlds, one house</h2>
-        <FiveDoors />
+      <section className="guide-part">
+        <h2 className="type-h1">Four worlds, one site</h2>
+        <FourWorlds />
       </section>
-
-      <WideView />
 
       <section id="contents" className="guide-part">
         <h2 className="type-h1">What you find here</h2>

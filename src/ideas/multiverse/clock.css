@@ -1,0 +1,192 @@
+/* The clock in each look: the drawing is in Clock.tsx. The radii are here because they travel. */
+.clock-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+}
+.clock-face {
+  r: var(--rim);
+}
+/* A sixth of a circle, drawn as one thick line: thick enough to be a slice, thin enough to be a ring. */
+.clock-ten {
+  r: var(--ten);
+  stroke-dasharray: calc(var(--ten) * 1.0472) 1000px;
+}
+.clock-hub {
+  r: var(--hub);
+}
+.clock-weight,
+.clock-dots,
+.clock-burst,
+.clock-star,
+.clock-bells {
+  opacity: 0;
+}
+.clock-burst,
+.clock-bells {
+  transform: scale(0.6);
+}
+.clock-star {
+  transform: rotate(-45deg) scale(0.7);
+}
+/* The ring of the phone goes all the way round, so there the slice lies on a paler ring. */
+.clock-weight {
+  stroke-width: 0;
+}
+
+[data-look='web'] .clock-art {
+  --rim: 150px;
+  --ten: 75px;
+  --hub: 7px;
+}
+[data-look='web'] .look .clock-face {
+  fill: #ffffff;
+}
+[data-look='web'] .look .clock-ten {
+  stroke: #ff7a59;
+  stroke-width: 150px;
+}
+[data-look='web'] .look .clock-ticks {
+  stroke: #1c1a2b;
+  stroke-width: 1.5px;
+  transform: translateY(0) scale(1.18);
+}
+[data-look='web'] .look .clock-hands {
+  stroke: #1c1a2b;
+  stroke-width: 5px;
+}
+[data-look='web'] .look .clock-hub {
+  fill: #1c1a2b;
+}
+
+[data-look='phone'] .clock-art {
+  --rim: 128px;
+  --ten: 128px;
+  --hub: 9px;
+}
+[data-look='phone'] .look .clock-face {
+  fill: #ffffff;
+  stroke: #dfe6f3;
+  stroke-width: 26px;
+}
+[data-look='phone'] .look .clock-ten {
+  stroke: #0b5fd8;
+  stroke-width: 26px;
+  stroke-linecap: round;
+}
+[data-look='phone'] .look .clock-ticks {
+  stroke: #aab1c2;
+  stroke-width: 4px;
+  stroke-linecap: round;
+  transform: scale(0.86);
+}
+[data-look='phone'] .look .clock-hands {
+  stroke: #0b0c10;
+  stroke-width: 11px;
+  stroke-linecap: round;
+}
+/* Shorter hands, in the structure too. */
+[data-look='phone'] .clock-hands {
+  transform: scale(0.72);
+}
+[data-look='phone'] .look .clock-hub {
+  fill: #0b0c10;
+}
+
+[data-look='comic'] .clock-art {
+  --rim: 134px;
+  --ten: 60px;
+  --hub: 13px;
+}
+[data-look='comic'] .look :is(.clock-dots, .clock-burst, .clock-bells, .clock-weight) {
+  opacity: 1;
+  transform: none;
+}
+[data-look='comic'] .look .clock-dots {
+  fill: #ff8a1f;
+}
+[data-look='comic'] .look .clock-burst {
+  fill: #ffffff;
+  stroke: #15111d;
+  stroke-width: 7px;
+  stroke-linejoin: miter;
+}
+[data-look='comic'] .look .clock-bells {
+  stroke: #15111d;
+  stroke-width: 12px;
+  stroke-linecap: round;
+}
+[data-look='comic'] .look .bell {
+  fill: #0a93cc;
+  stroke-width: 8px;
+  stroke-linejoin: round;
+}
+/* A second circle out of place makes the ink heavier on one side, as a brush would. */
+[data-look='comic'] .look .clock-weight {
+  fill: #15111d;
+  transform: translate(6px, 7px);
+}
+[data-look='comic'] .look .clock-face {
+  fill: #ffffff;
+  stroke: #15111d;
+  stroke-width: 11px;
+}
+[data-look='comic'] .look .clock-ten {
+  stroke: #cf0f55;
+  stroke-width: 120px;
+}
+[data-look='comic'] .look .clock-ticks {
+  stroke: #15111d;
+  stroke-width: 6px;
+}
+[data-look='comic'] .look .quarter {
+  stroke-width: 13px;
+}
+[data-look='comic'] .look .clock-hands {
+  stroke: #15111d;
+  stroke-width: 15px;
+  stroke-linecap: round;
+}
+[data-look='comic'] .look .clock-hub {
+  fill: #ffffff;
+  stroke: #15111d;
+  stroke-width: 8px;
+}
+
+[data-look='turned'] .clock-art {
+  --rim: 100px;
+  --ten: 50px;
+  --hub: 8px;
+}
+[data-look='turned'] .look .clock-star {
+  opacity: 1;
+  transform: none;
+}
+[data-look='turned'] .look .clock-star path {
+  stroke: #f7dfa6;
+  stroke-width: 3px;
+}
+[data-look='turned'] .look .clock-star path:last-child {
+  fill: #0f2240;
+}
+[data-look='turned'] .look .clock-face {
+  fill: #fbf3e0;
+}
+[data-look='turned'] .look .clock-ten {
+  stroke: #f4b740;
+  stroke-width: 100px;
+}
+[data-look='turned'] .look .clock-ticks {
+  stroke: #f7dfa6;
+  stroke-width: 5px;
+  transform: scale(1.08);
+}
+[data-look='turned'] .look .clock-hands {
+  stroke: #0f2240;
+  stroke-width: 6px;
+}
+[data-look='turned'] .look .clock-hub {
+  fill: #0f2240;
+}

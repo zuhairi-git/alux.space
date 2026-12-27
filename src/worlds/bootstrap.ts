@@ -21,7 +21,7 @@ import { DEFAULT_APPEARANCE, DEFAULT_WORLD, STORAGE_KEYS, bootstrapTable } from 
 export function worldBootstrapScript(): string {
   const table = JSON.stringify(bootstrapTable());
   const keys = JSON.stringify(STORAGE_KEYS);
-  return `(function(){var D=document.documentElement;try{var T=${table},K=${keys},s=window.localStorage,w=null,a=null;try{w=s.getItem(K.world);a=s.getItem(K.appearance)}catch(e){}
+  return `(function(){var D=document.documentElement;try{var T=${table},K=${keys},s=null,w=null,a=null;try{s=window.localStorage;w=s.getItem(K.world);a=s.getItem(K.appearance)}catch(e){}
 if(!T[w]){var l=null;try{l=s.getItem(K.legacyTheme)}catch(e){}if(l==='colorful'){w='nebula'}else if(l==='light'||l==='dark'){w='original';if(!a)a=l}}
 if(!T[w])w=${JSON.stringify(DEFAULT_WORLD)};if(a!=='light'&&a!=='dark'&&a!=='system')a=${JSON.stringify(DEFAULT_APPEARANCE)};
 var sys=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light',want=a==='system'?sys:a,e=T[w],r=e.a.indexOf(want)>-1?want:e.d;

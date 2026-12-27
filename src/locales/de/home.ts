@@ -3,13 +3,11 @@ import type { HomeLocaleCopy } from '../../data/homeCopy';
 export default {
   name: 'Ali Al-Zuhairi',
   statement: 'ist ==Product Owner und Design Lead== in Helsinki und gestaltet aus komplexen Unternehmens- und KI-Systemen ==Produkte, denen Menschen vertrauen.==',
-  door: {
+  intro: {
     place: 'Helsinki',
     headline: 'Produkte,\ndenen man\n==vertraut.==',
     body: 'Product Owner und Design Lead. Aus komplexen Unternehmens- und KI-Systemen mache ich ruhige, verständliche Produkte.',
     action: 'Arbeiten ansehen',
-    follow: 'Folge dem Licht.',
-    scroll: 'Scrollen und losgehen',
   },
   work: {
     eyebrow: 'Ausgewählte Arbeiten',
@@ -22,8 +20,7 @@ export default {
       jobseeking: 'Jobsuche, die sagt, warum eine Stelle passt.',
     },
   },
-  path: { title: 'Von Damaskus nach Helsinki.' },
-  stops: { label: 'Der Weg durch diese Seite', door: 'Start', work: 'Die Arbeiten', path: 'Der Weg hierher', contact: 'Kontakt' },
+  path: { title: 'Der lange Weg nach Helsinki.' },
 
   works: {
     groups: { all: 'Alle', flagship: 'Produkte', strategy: 'Strategie und KI', games: 'Spiele' },

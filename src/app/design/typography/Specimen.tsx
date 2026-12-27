@@ -106,7 +106,6 @@ export default function Specimen({ stress }: { stress: Record<Locale, StressCopy
   return (
     <div>
       <PageTitle
-        id="type-specimen"
         title="Type specimen"
         summary="Every type role, in every world and all eight languages. The figures beside the samples are read from the browser at this window width."
       />

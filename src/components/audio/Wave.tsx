@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useRef, type RefObject } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import { useGlobalAudio } from '@/context/AudioPlayerContext';
 import { useMotionLevel } from '@/design-system/space/motion';
 import { PER_SECOND, shapeOf, useLevels } from './levels';
@@ -10,11 +10,10 @@ const BARS = 128;
 const REACH = 22;
 
 /**
- * A recording as a row of thin lines on the wall: what has been heard has the accent. While it
- * plays, the lines around the present moment move with the voice, and so does the light behind
- * the cover (`light`). It stands still when nothing plays, and when motion is off.
+ * A recording as a row of thin lines: what has been heard has the accent. While it
+ * plays, the lines around the present moment move with the voice. It stands still when nothing plays, and when motion is off.
  */
-export default function Wave({ src, light }: { src: string; light?: RefObject<HTMLElement | null> }) {
+export default function Wave({ src }: { src: string }) {
   const { currentTrack, isPlaying, currentTime, duration, playbackRate } = useGlobalAudio();
   const motion = useMotionLevel();
   const levels = useLevels(src);
@@ -34,7 +33,6 @@ export default function Wave({ src, light }: { src: string; light?: RefObject<HT
   useEffect(() => {
     const bars = root.current?.children;
     if (!moving || !levels || !bars) return;
-    const lamp = light?.current;
     let frame = 0;
     let loud = 0;
     let from = 0;
@@ -55,10 +53,6 @@ export default function Wave({ src, light }: { src: string; light?: RefObject<HT
       }
       from = first;
       to = last;
-      if (lamp) {
-        lamp.style.opacity = (0.5 + loud * 0.5).toFixed(3);
-        lamp.style.transform = `scale(${(0.97 + loud * 0.09).toFixed(3)})`;
-      }
       frame = requestAnimationFrame(draw);
     };
     frame = requestAnimationFrame(draw);
@@ -67,10 +61,8 @@ export default function Wave({ src, light }: { src: string; light?: RefObject<HT
       shape.forEach((height, index) => {
         (bars[index] as HTMLElement).style.transform = `scaleY(${height.toFixed(3)})`;
       });
-      lamp?.style.removeProperty('opacity');
-      lamp?.style.removeProperty('transform');
     };
-  }, [duration, levels, light, moving, shape]);
+  }, [duration, levels, moving, shape]);
 
   return (
     // Time runs from left to right in every language, like the player under it.

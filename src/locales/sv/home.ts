@@ -3,13 +3,11 @@ import type { HomeLocaleCopy } from '../../data/homeCopy';
 export default {
   name: 'Ali Al-Zuhairi',
   statement: 'är ==produktägare och designledare== i Helsingfors och omvandlar komplexa företags- och AI-system till ==produkter människor litar på.==',
-  door: {
+  intro: {
     place: 'Helsingfors',
     headline: 'Produkter\nfolk\n==litar på.==',
     body: 'Produktägare och designledare. Jag gör komplexa företags- och AI-system till lugna, begripliga produkter.',
     action: 'Se arbetena',
-    follow: 'Följ ljuset.',
-    scroll: 'Skrolla för att gå',
   },
   work: {
     eyebrow: 'Utvalda arbeten',
@@ -22,8 +20,7 @@ export default {
       jobseeking: 'Jobbsök som visar varför ett jobb passar.',
     },
   },
-  path: { title: 'Från Damaskus till Helsingfors.' },
-  stops: { label: 'Vägen genom sidan', door: 'Start', work: 'Arbetena', path: 'Vägen hit', contact: 'Kontakt' },
+  path: { title: 'Den långa vägen till Helsingfors.' },
 
   works: {
     groups: { all: 'Alla', flagship: 'Produkter', strategy: 'Strategi och AI', games: 'Spel' },

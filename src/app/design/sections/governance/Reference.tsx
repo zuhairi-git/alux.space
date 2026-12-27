@@ -6,7 +6,7 @@ import { Part } from '../../shared/Samples';
 const CATEGORIES: { id: ComponentEntry['category']; title: string }[] = [
   { id: 'primitive', title: 'Small parts' },
   { id: 'composite', title: 'Made of others' },
-  { id: 'space', title: 'With depth' },
+  { id: 'space', title: 'Worlds' },
   { id: 'section', title: 'Parts of a page' },
   { id: 'a11y', title: 'For access' },
   { id: 'layout', title: 'Around every page' },

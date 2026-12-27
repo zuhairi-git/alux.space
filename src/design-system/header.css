@@ -1,25 +1,19 @@
 /* ============================================================
-   HEADER: words on the scene
+   HEADER: one line of words
    ============================================================
-   The header has no ground of its own. While you stand at the top
-   of a page its words are simply part of the picture. When the
-   page moves, the air above thickens behind it (.site-air), in the
-   colour of the wall or of the sky you are under, so whatever
+   The header has no ground of its own. When the page moves, the
+   colour of the page thickens behind it (.site-air), so whatever
    passes there fades out before it reaches the words.
 
    .site-header        Navigation.tsx
    .site-air           the soft fade behind it
-   .site-header-space  keeps its place on pages without a scene
-   .site-menu          the menu of narrow screens: a whole wall
+   .site-header-space  keeps its place in the page
+   .site-menu          the menu of narrow screens, over the whole page
    .when-*             icons that show what a switch will do; the
                        attributes on <html> are there before the
                        first paint, so they are right at once
    ============================================================ */
 
-/* A page that opens with a scene lies under the header. */
-body:has(.walk, [data-under-header]) .site-header-space {
-  display: none;
-}
 .site-header-space {
   block-size: var(--header-height);
 }
@@ -37,15 +31,13 @@ body:has(.walk, [data-under-header]) .site-header-space {
   block-size: calc(var(--header-height) + 2.5rem);
   pointer-events: none;
 }
-.site-air::before,
-.site-air::after {
-  --air: var(--sc-wall);
+.site-air::before {
   content: '';
   position: absolute;
   inset: 0;
   opacity: 0;
   transition: opacity 420ms linear;
-  background: var(--air);
+  background: var(--sc-wall);
   mask-image: linear-gradient(
     black 42%,
     color-mix(in srgb, black 86%, transparent) 56%,
@@ -54,21 +46,8 @@ body:has(.walk, [data-under-header]) .site-header-space {
     transparent
   );
 }
-.site-air::after {
-  --air: color-mix(in srgb, var(--sc-sky-1) 80%, var(--sc-wall));
-}
-/* From the wall into the open and back, one stays until the other is there:
-   between two half-thick airs you would read the page through both. */
-.site-air[data-moved]::before,
-.site-air[data-moved]::after {
-  transition-delay: 380ms;
-}
-/* Out of doors: the page has a walk, and you are not in front of a wall. */
-:root:not(:has(.walk)) .site-air[data-moved]::before,
-:root[data-at-wall] .site-air[data-moved]::before,
-:root:has(.walk):not([data-at-wall]) .site-air[data-moved]::after {
+.site-air[data-moved]::before {
   opacity: 1;
-  transition-delay: 0s;
 }
 
 /* ── The line of words ───────────────────────────────────── */
@@ -119,7 +98,7 @@ body:has(.walk, [data-under-header]) .site-header-space {
   font-weight: 500;
   line-height: 1;
   white-space: nowrap;
-  cursor: pointer;
+  cursor: var(--cursor-point);
 }
 /* A thin line under the page you are on, and under the one you point at. */
 .site-link::after {
@@ -168,7 +147,7 @@ body:has(.walk, [data-under-header]) .site-header-space {
   gap: 0.75rem;
   min-inline-size: 2.5rem;
   min-block-size: 2.75rem;
-  cursor: pointer;
+  cursor: var(--cursor-point);
   transition: color 180ms linear;
 }
 .site-tool svg {
@@ -201,7 +180,7 @@ body:has(.walk, [data-under-header]) .site-header-space {
   inline-size: 2.75rem;
   block-size: 2.75rem;
   margin-inline-start: 0.25rem;
-  cursor: pointer;
+  cursor: var(--cursor-point);
 }
 .site-menu-toggle span {
   inline-size: 1.5rem;
@@ -231,16 +210,13 @@ body:has(.walk, [data-under-header]) .site-header-space {
   }
 }
 
-/* ── The menu of narrow screens: names on a whole wall ───── */
+/* ── The menu of narrow screens: names on the whole page ───── */
 .site-menu {
   position: fixed;
   z-index: 39;
   inset: 0;
-  background: radial-gradient(120% 60% at 78% 6%, var(--sc-wall-lit), var(--sc-wall) 52%, var(--sc-wall-shade));
+  background: var(--sc-wall);
   color: var(--foreground);
-}
-[dir='rtl'] .site-menu {
-  background: radial-gradient(120% 60% at 22% 6%, var(--sc-wall-lit), var(--sc-wall) 52%, var(--sc-wall-shade));
 }
 .site-menu__scroll {
   position: absolute;

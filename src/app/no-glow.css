@@ -1,4 +1,4 @@
-/* Letters never glow or cast a shadow: depth comes from the scene behind them. */
+/* Letters never glow or cast a shadow. */
 h1, h2, h3, h4, h5, h6,
 .font-heading {
   text-shadow: none !important;

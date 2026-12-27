@@ -1,0 +1,258 @@
+/* The seam: what moves, and how. Where things are in each look is in plan.css, how they look
+   is in looks.css and clock.css. */
+
+/* Registered, so that the seam can travel along when the screen changes its shape. */
+@property --cut {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0px;
+}
+.seam {
+  padding-block-start: 1.5rem;
+}
+.seam-frame {
+  --travel: 620ms cubic-bezier(0.3, 0, 0.1, 1);
+  --tall: clamp(28rem, 56svh, 34rem);
+  position: relative;
+  max-width: 70rem;
+  margin-inline: auto;
+  /* Below the screen there is room for the knob, so a thumb never covers the words. */
+  height: calc(var(--tall) + 3.75rem);
+  container-type: inline-size;
+  cursor: ew-resize;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.seam-screen,
+.layer {
+  position: absolute;
+  inset: 0;
+}
+.layer > *,
+.layer .clock {
+  position: absolute;
+  box-sizing: border-box;
+}
+/* A little room around the cut, for lines that stand out of their box. */
+.look {
+  clip-path: inset(-1rem -1rem -1rem var(--cut));
+}
+.bones {
+  clip-path: inset(-1rem calc(100% - var(--cut)) -1rem -1rem);
+}
+[dir='rtl'] .seam .look {
+  clip-path: inset(-1rem calc(100% - var(--cut)) -1rem -1rem);
+}
+[dir='rtl'] .seam .bones {
+  clip-path: inset(-1rem -1rem -1rem var(--cut));
+}
+.layer .word.word {
+  white-space: nowrap;
+  line-height: 1;
+  /* Measured right after it is placed, so it may never be on its way: not even for the blink that
+     the site allows when a visitor wants no motion. */
+  transition-property: color !important;
+}
+.word > i,
+.plan-word > i {
+  display: inline-block;
+}
+.picture {
+  overflow: hidden;
+}
+.queue {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.mark {
+  padding: 4px;
+  overflow: visible;
+}
+.menu {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* The structure: the same parts, without a look. */
+.bones {
+  color: var(--sc-ink);
+}
+.bones .panel {
+  background: var(--sc-wall);
+  border: 1px solid var(--sc-accent);
+}
+.bones .picture {
+  outline: 1px dashed var(--sc-accent);
+  outline-offset: -1px;
+}
+.bones .cross {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.bones .cross path,
+.bones .clock-art * {
+  fill: none;
+  stroke: var(--sc-accent);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+.bones .title,
+.bones .body {
+  outline: 1px dashed var(--sc-ink-soft);
+  outline-offset: 3px;
+}
+[data-look='comic'] .bones .plate {
+  border: 1px solid var(--sc-accent);
+  background: var(--sc-wall);
+}
+.bones .action,
+.bones .queue.queue.queue i,
+.bones .menu {
+  border: 1px dashed var(--sc-accent);
+}
+.bones .mark {
+  fill: none;
+  stroke: var(--sc-accent);
+}
+.bones .queue.queue.queue i {
+  border-style: solid;
+  background: none;
+}
+.bones .queue.queue.queue i:nth-child(3) {
+  background: var(--sc-accent);
+}
+.bones .word.word {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  color: var(--sc-ink);
+}
+/* There is no typewriter for joined letters. A light, plain one does the same work. */
+.bones .word.word:is(:lang(ar), :lang(fa)) {
+  font-family: 'Vazirmatn', var(--font-mono), system-ui, sans-serif;
+}
+.bones .word.word[data-role='action'] {
+  color: var(--sc-accent);
+}
+
+.seam-line,
+.seam-grip {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  transform: translateX(var(--cut));
+}
+.seam-line {
+  inset-block: -0.75rem 2.5rem;
+  width: 2px;
+  margin-inline-start: -1px;
+  background: var(--sc-ink);
+}
+.seam-grip {
+  display: flex;
+  align-items: flex-end;
+  width: 3rem;
+  height: 100%;
+  margin-inline-start: -1.5rem;
+  outline: none;
+}
+.seam-knob {
+  width: 3rem;
+  height: 3rem;
+  background: var(--sc-ink);
+  fill: none;
+  stroke: var(--sc-wall);
+  stroke-width: 2.5;
+}
+.seam-frame:is(:hover, [data-held]) .seam-knob {
+  background: var(--sc-accent);
+  stroke: var(--sc-on-accent);
+}
+.seam-grip:focus-visible .seam-knob {
+  outline: 3px solid var(--sc-accent);
+  outline-offset: 3px;
+}
+
+.seam-looks {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-block-start: 1.25rem;
+}
+.seam-looks button {
+  min-width: 4.5rem;
+  min-height: 2.75rem;
+  padding-inline: 1.125rem;
+  border: 2px solid var(--sc-ink);
+  background: var(--sc-wall);
+  color: var(--sc-ink);
+  font: 500 1rem/1.2 var(--font-body);
+  cursor: var(--cursor-point);
+}
+.seam-looks button:lang(ar) {
+  font-family: 'Vazirmatn', system-ui, sans-serif;
+}
+.seam-looks button:hover {
+  border-color: var(--sc-accent);
+  color: var(--sc-accent);
+}
+.seam-looks button[aria-pressed='true'] {
+  border-color: var(--sc-ink);
+  background: var(--sc-ink);
+  color: var(--sc-wall);
+}
+.seam-looks button:focus-visible {
+  outline: 3px solid var(--sc-accent);
+  outline-offset: 3px;
+}
+
+/* From one look to the next every part travels, changes its shape and its colour, all at one pace. */
+.seam-frame[data-carried] {
+  transition: --cut var(--travel);
+}
+.seam-frame[data-moving] .layer :not(.word, .word *) {
+  transition: inset var(--travel), width var(--travel), height var(--travel), border-radius var(--travel),
+    border-width var(--travel), border-color var(--travel), background-color var(--travel), box-shadow var(--travel),
+    fill var(--travel), stroke var(--travel), stroke-width var(--travel), stroke-dasharray var(--travel), r var(--travel), opacity var(--travel),
+    transform var(--travel), rotate var(--travel), gap var(--travel);
+}
+.seam-frame[data-moving] .look .word {
+  transition: color var(--travel);
+}
+@media (max-width: 47.99rem) {
+  .seam-looks {
+    gap: 0.375rem;
+  }
+  .seam-looks button {
+    min-width: 3.25rem;
+    padding-inline: clamp(0.5rem, 3.2vw, 0.8125rem);
+  }
+  .seam-frame {
+    --tall: 31rem;
+  }
+}
+/* On a wide page the choices stand beside the screen, and the screen takes the height that is left. */
+@media (min-width: 64rem) {
+  .seam {
+    display: grid;
+    grid-template-columns: minmax(0, 70rem) auto;
+    justify-content: center;
+    gap: 2.5rem;
+  }
+  .seam-frame {
+    --tall: clamp(21.5rem, var(--idea-height) - 5.25rem, 34rem);
+    width: 100%;
+  }
+  .seam-looks {
+    flex-direction: column;
+    justify-content: flex-start;
+    margin-block-start: 0;
+  }
+}

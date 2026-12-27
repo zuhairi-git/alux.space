@@ -58,7 +58,7 @@ export default function WritingSection() {
             sound as if it was written in that language.
           </p>
           <p>
-            Arabic and Persian read from right to left, so the whole page is mirrored: the layout, the scenes and the arrows.
+            Arabic and Persian read from right to left, so the whole page is mirrored: the layout, the ideas and the arrows.
             Numbers, code and names in Latin letters keep their direction.
           </p>
           <p>These pages are the exception. They are a reference for people who work on the site, and are in English only.</p>

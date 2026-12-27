@@ -19,7 +19,7 @@ function FeatureName({ item, heading: Name }: { item: Feature; heading: ItemHead
 
 /**
  * Three to a row stand side by side, each under a short bar. Anything else stands below each
- * other: the name at the start of the wall, what it means on the column of the text.
+ * other: the name at the start of the page, what it means on the column of the text.
  */
 export function FeaturesBlock({ block, heading }: { block: Of<'features'>; heading: ItemHeading }) {
   if (block.columns === 3) {
@@ -140,7 +140,7 @@ function PersonaEntry({ persona, labels, heading: Name }: { persona: Persona; la
   );
 }
 
-/** People the study is about: portraits that hang on the wall, now on one side, now on the other. */
+/** People the study is about: portraits, now on one side, now on the other. */
 export function PersonasBlock({ block, heading }: { block: Of<'personas'>; heading: ItemHeading }) {
   return (
     <div className="case-personas">

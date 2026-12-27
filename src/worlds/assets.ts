@@ -6,14 +6,14 @@
  * heavy is loaded here, only for the world being entered:
  *   - its web fonts (declared with preload: false in layout.tsx, so the browser
  *     downloads nothing until asked);
- *   - the code that draws its scenes (src/scenery).
+ *   - its idea: the stage and the small drawing (src/ideas).
  *
  * Readiness is real: the world transition waits on these promises, never on a
- * timer. A slow or failed asset degrades (fallback face, a plain sky) rather
+ * timer. A slow or failed asset degrades (fallback face, an empty picture) rather
  * than blocking the switch, and is retried the next time.
  */
 
-import { loadScenery } from '@/scenery';
+import { loadIdea } from '@/ideas/load';
 import { getWorld } from './registry';
 import type { WorldId } from './types';
 
@@ -54,7 +54,7 @@ export interface PrepareResult {
 
 /** Everything a world needs before it is revealed. */
 export function prepareWorld(id: WorldId, { timeoutMs = 4000, lang = documentLang() } = {}): Promise<PrepareResult> {
-  const work = Promise.all([loadWorldFonts(id, lang), loadScenery(id)]).then(
+  const work = Promise.all([loadWorldFonts(id, lang), loadIdea(id)]).then(
     () => ({ complete: true }),
     () => ({ complete: false }),
   );

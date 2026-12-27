@@ -3,7 +3,8 @@ import Mark from '@/components/ui/Mark';
 import { Part, Terms } from '../../shared/Samples';
 
 const LOOK = [
-  { name: 'One opening', text: 'A page has one door or window, and it is the only spectacular thing on it. Around it the wall is calm.' },
+  { name: 'No backgrounds', text: 'A graphic is the content, or it is not there. Nothing is drawn behind words.' },
+  { name: 'Pictures in the flow', text: 'A picture has a place of its own beside or under the words, in a plain rectangle.' },
   {
     name: 'One accent',
     text: (
@@ -12,9 +13,9 @@ const LOOK = [
       </>
     ),
   },
-  { name: 'A place, not a box', text: 'No cards, panels, tiles or pills. A picture hangs in a frame, a demo stands on a bench, words stand on the wall.' },
+  { name: 'No boxes', text: 'No cards, panels, tiles or pills. A pale picture has a hairline round it, a demo stands on a lighter ground, words stand on the page.' },
   { name: 'Few lines', text: 'Room separates things. A hairline is for the rows of a table and for a word you can press.' },
-  { name: 'Shadows from one light', text: 'Only what hangs or stands throws a shadow, and always away from the light. Words never do.' },
+  { name: 'Flat', text: 'No shadows, glows or gradients for the look of it. Only what opens over the page has a shadow.' },
   { name: 'Links you can see', text: 'A line under the words, or an arrow after them. Colour alone is never the sign.' },
   { name: 'Status in words', text: 'Passed, failed, at risk. The colour helps to find it and never says it alone.' },
   { name: 'Large enough to hit', text: 'Everything you press is at least 44 pixels high.' },
@@ -22,7 +23,7 @@ const LOOK = [
 
 const CONTEXTS = [
   ['Colour', 'text-quiet, var(--primary)', 'text-gray-500, a hex value'],
-  ['A colour of the scene', 'var(--sc-wall-lit)', 'a copy of it'],
+  ['A colour of the world', 'var(--sc-wall-lit)', 'a copy of it'],
   // eslint-disable-next-line design-system/no-arbitrary-type -- the example of what not to write
   ['Type', 'type-body, <Heading level={2}>', 'text-[17px], font-black, uppercase'],
   // eslint-disable-next-line design-system/no-physical-css -- the example of what not to write
@@ -31,12 +32,12 @@ const CONTEXTS = [
 ];
 
 const FILES = [
-  { name: 'worlds/scenes.css', text: 'Every colour of the four worlds, in light and in dark. The only file with raw colours.' },
-  { name: 'worlds/', text: 'base.css turns the scene into the names the site uses. Each world has a file for its typefaces and motion.' },
-  { name: 'tokens.css', text: 'Type sizes, spaces, lines, durations and layers.' },
+  { name: 'worlds/scenes.css', text: 'Every colour of the four worlds, in light and in dark.' },
+  { name: 'worlds/', text: 'Each world has a file for its typefaces and motion. base.css is the look of the app prototypes.' },
+  { name: 'tokens.css', text: 'Turns the colours into the names the site uses. Also type sizes, spaces, lines, durations and layers.' },
   { name: 'typography.css', text: 'The type roles and links as classes.' },
   { name: 'controls.css', text: 'Buttons, fields, switches, dialogs and the focus ring.' },
-  { name: 'space/', text: 'The board, the camera, the wall and the pictures: everything with depth.' },
+  { name: 'space/', text: 'The three levels of motion, and the script that sets one before the first paint.' },
   { name: 'components.ts', text: 'The component reference on these pages.' },
 ];
 
@@ -44,7 +45,7 @@ const NAMES = [
   { name: 'Components', text: 'PascalCase: ChapterDivider.tsx' },
   { name: 'Hooks and functions', text: 'camelCase: useTranslations.ts' },
   { name: 'Addresses', text: 'kebab-case: case-study-kit' },
-  { name: 'Tokens', text: '--what-which-size: --type-body-size, --space-4. The colours of a scene start with --sc.' },
+  { name: 'Tokens', text: '--what-which-size: --type-body-size, --space-4. The colours of a world start with --sc.' },
 ];
 
 export default function ConventionsSection() {
@@ -76,7 +77,7 @@ export default function ConventionsSection() {
       </Part>
 
       <Part title="Where things are">
-        <p className="type-body text-quiet">All of it stands in src/design-system.</p>
+        <p className="type-body text-quiet">All of it stands in src/design-system. The ideas of the worlds are in src/ideas.</p>
         <Terms terms={FILES} />
       </Part>
 

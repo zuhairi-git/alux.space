@@ -1,38 +1,22 @@
-/* The listening room (audio, audio/[slug]): the cover of an episode hangs in the light, the
-   recording runs along the wall under it, and the others are lines below. The wall and the
-   frame are in blog/room.css.
+/* The audio pages (audio, audio/[slug]): the cover of an episode, the recording under it, and
+   the others as lines below. The picture is in blog/room.css.
 
    .audio-wall     ListeningWall.tsx
    .audio-wave     Wave.tsx
    .audio-list     the episodes, AudioRow.tsx */
 .audio-wall {
   position: relative;
-  isolation: isolate;
   display: grid;
   grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
   grid-template-areas: 'words cover' 'sound sound';
   column-gap: clamp(2.5rem, 7vw, 7.5rem);
   row-gap: clamp(1.5rem, 4svh, 2.75rem);
-  min-block-size: calc(100svh - var(--player-height, 0px));
-  padding: calc(var(--header-height) + clamp(1rem, 3.5svh, 2.5rem)) var(--page-gutter) clamp(2.5rem, 7svh, 4.5rem);
+  min-block-size: calc(100svh - var(--header-height) - var(--player-height, 0px));
+  padding: clamp(1rem, 3.5svh, 2.5rem) var(--page-gutter) clamp(2.5rem, 7svh, 4.5rem);
 }
 .audio-wall--mirrored {
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   grid-template-areas: 'cover words' 'sound sound';
-}
-.audio-backdrop {
-  position: absolute;
-  z-index: -4;
-  inset: 0;
-  aspect-ratio: auto;
-  mask-image: linear-gradient(black 66%, transparent);
-}
-/* The light of the window falls where the cover hangs. */
-.audio-wall--mirrored > .audio-backdrop {
-  scale: -1 1;
-}
-html[dir='rtl'] .audio-wall--mirrored > .audio-backdrop {
-  scale: 1 1;
 }
 .audio-words {
   grid-area: words;
@@ -98,25 +82,6 @@ html[dir='rtl'] .audio-wall--mirrored > .audio-backdrop {
   isolation: isolate;
   inline-size: min(100%, 44svh * 1.25 + 2rem);
   margin-inline: auto;
-}
-.audio-cover .read-frame {
-  --mat: clamp(0.5rem, 1.1vw, 1rem);
-}
-/* A lamp over the frame. It follows the voice, and nothing else on the wall does. */
-.audio-light {
-  position: absolute;
-  z-index: -1;
-  inset: -34% -30% -26%;
-  opacity: 0.62;
-  background: radial-gradient(closest-side, var(--sc-glow) 40%, color-mix(in srgb, var(--sc-glow) 46%, transparent) 66%, transparent);
-}
-html:is([data-appearance='dark'], [data-world='nebula']) .audio-light {
-  background: radial-gradient(
-    closest-side,
-    color-mix(in srgb, var(--sc-glow) 58%, transparent) 40%,
-    color-mix(in srgb, var(--sc-glow) 22%, transparent) 66%,
-    transparent
-  );
 }
 html:is([data-motion='full'], [data-motion='light']) .audio-wave:not([data-moving]) > span {
   transition: transform 700ms var(--ease-out);
@@ -289,11 +254,5 @@ html[dir='rtl'] .audio-heard > span {
   }
   .audio-heard {
     inset-inline-start: 3.5rem;
-  }
-}
-@media print {
-  .audio-backdrop,
-  .audio-light {
-    display: none;
   }
 }

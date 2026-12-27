@@ -1,15 +1,13 @@
 /* ============================================================
    THE BENCH: where a demo stands
    ============================================================
-   A demo is an instrument. Its board stands on a bench in front of
-   the wall, in the light that comes from the side of the door. The
-   board is the only surface: everything on it is words, figures and
-   thin lines, set apart by space. What there is to say about the
-   demo lies in front of it on the bench.
+   A demo is an instrument. Its board is a lighter ground and the only
+   surface: everything on it is words, figures and thin lines, set
+   apart by space. What there is to say about the demo stands under it.
 
-   .bench         the place, the light on the wall, the bench itself
+   .bench         the place
    .bench-board   the board, and the colours on it
-   .bench-note    quiet words that lie on the bench
+   .bench-note    quiet words under the board
    .rod, .scale   a length that is measured, and what it is read against
    .lamps         so many of so many
    .in-view       four corners around what the instrument looks at
@@ -22,44 +20,15 @@
 
 @layer components {
   .bench {
-    /* The light is up on the side of the door, so shadows fall the other way. */
-    --fall: -1;
     --bench-out: var(--page-gutter);
     --bench-in: var(--page-gutter);
-    position: relative;
-    isolation: isolate;
     /* What the demos ask for with @3xl/demo and the like. */
     container: demo / inline-size;
-    padding-block-end: 4.5rem;
+    padding-block-end: 2rem;
   }
-  html[dir='rtl'] .bench {
-    --fall: 1;
-  }
-
-  /* The light on the wall behind the board. */
-  .bench::before {
-    content: '';
-    position: absolute;
-    z-index: -2;
-    inset: -7rem calc(var(--page-gutter) * -1) 6rem;
-    pointer-events: none;
-    background: radial-gradient(62% 58% at 74% 34%, color-mix(in srgb, var(--sc-glow) var(--bench-glow, 62%), transparent), transparent);
-    opacity: 0.8;
-    transition: opacity 620ms var(--ease-out);
-  }
-  html[dir='rtl'] .bench::before {
-    scale: -1 1;
-  }
-  :root:is([data-appearance='dark'], [data-world='nebula']) .bench {
-    --bench-glow: 9%;
-  }
-  .bench:is(:hover, :focus-within)::before {
-    opacity: 1;
-  }
-
   /* ── The board ─────────────────────────────────────────── */
   .bench-board {
-    /* Here the lit wall is the ground, so whatever asks for the ground gets that. */
+    /* Here the lighter step is the ground, so whatever asks for the ground gets that. */
     --background: var(--sc-wall-lit);
     --surface-canvas: var(--sc-wall-lit);
     --surface-0: var(--sc-wall-lit);
@@ -68,73 +37,19 @@
     --surface-floating: var(--sc-wall-lit);
     --fill: color-mix(in srgb, var(--sc-ink) 9%, var(--sc-wall-lit));
     --border-control: color-mix(in srgb, var(--sc-ink) 62%, var(--sc-wall-lit));
-    --cast: color-mix(in srgb, var(--sc-shadow) var(--bench-cast, 30%), transparent);
     position: relative;
     isolation: isolate;
     margin-inline: calc(var(--bench-out) * -1);
     padding: 1.75rem var(--bench-in) 2.25rem;
     background-color: var(--sc-wall-lit);
-    box-shadow:
-      inset 0 1px 0 color-mix(in srgb, var(--sc-panel-rim) 80%, transparent),
-      inset 0 -1px 0 color-mix(in srgb, var(--sc-shadow) 22%, transparent),
-      0 7px 9px -5px var(--cast),
-      calc(var(--fall) * 26px) 46px 64px -22px var(--cast),
-      calc(var(--fall) * 8px) 12px 26px -8px color-mix(in srgb, var(--sc-shadow) 12%, transparent);
-  }
-  :root:is([data-appearance='dark'], [data-world='nebula']) .bench-board {
-    --bench-cast: 78%;
-  }
-  /* How the light runs out toward the lower corner. */
-  .bench-board::before {
-    content: '';
-    position: absolute;
-    z-index: -1;
-    inset: 0;
-    pointer-events: none;
-    background:
-      radial-gradient(70% 60% at 78% 0%, color-mix(in srgb, var(--sc-glow) calc(var(--bench-glow, 62%) * 0.55), transparent), transparent),
-      linear-gradient(200deg, transparent 45%, color-mix(in srgb, var(--sc-wall) 34%, transparent));
-  }
-  html[dir='rtl'] .bench-board::before {
-    scale: -1 1;
   }
 
-  /* ── The bench ─────────────────────────────────────────── */
+  /* ── Under the board ───────────────────────────────────── */
   .bench-top {
-    --over: var(--page-gutter);
-    position: relative;
-    margin-inline: calc(var(--over) * -1);
-    padding: 1.625rem var(--page-gutter) 1.5rem;
-    min-block-size: 3.25rem;
-  }
-  /* Seen a little from above: darker at the back, where the board stands. */
-  .bench-top::before,
-  .bench-top::after {
-    content: '';
-    position: absolute;
-    z-index: -1;
-    inset: 0;
-    pointer-events: none;
-    background: linear-gradient(var(--sc-wall-shade), color-mix(in srgb, var(--sc-wall-shade) 32%, var(--sc-wall)));
-  }
-  /* The front of it. Its upper edge catches the light, and it throws a shadow down the wall. */
-  .bench-top::after {
-    inset-block: 100% auto;
-    block-size: 0.8125rem;
-    background: linear-gradient(color-mix(in srgb, var(--sc-wall-shade) 60%, var(--sc-wall-foot)), var(--sc-wall-foot));
-    box-shadow:
-      inset 0 1px 0 color-mix(in srgb, var(--sc-panel-rim) 85%, transparent),
-      0 3px 5px color-mix(in srgb, var(--sc-shadow) 16%, transparent),
-      calc(var(--fall) * 18px) 34px 44px -18px color-mix(in srgb, var(--sc-shadow) var(--bench-cast, 34%), transparent);
-  }
-  :root:is([data-appearance='dark'], [data-world='nebula']) .bench-top {
-    --bench-cast: 80%;
+    padding-block: 1.25rem;
   }
 
-  /* What lies on it. */
   .bench-note {
-    position: relative;
-    z-index: 1;
     display: grid;
     gap: 0.5rem 3.5rem;
     color: var(--sc-ink-soft);
@@ -151,17 +66,6 @@
     }
     .bench-board {
       padding-block: clamp(1.75rem, 3vw, 2.75rem) clamp(2rem, 3.4vw, 3.25rem);
-      border-radius: 2px 2px 0 0;
-    }
-    .bench-top {
-      --over: calc(var(--bench-out) + 0.875rem);
-      padding-inline: calc(var(--over) - var(--bench-out) + var(--bench-in));
-    }
-    .bench-top::before {
-      clip-path: polygon(0.75rem 0, calc(100% - 0.75rem) 0, 100% 100%, 0 100%);
-    }
-    .bench-top::after {
-      border-radius: 0 0 2px 2px;
     }
     .bench-note:has(> :nth-child(2)) {
       grid-template-columns: repeat(2, minmax(0, 1fr));

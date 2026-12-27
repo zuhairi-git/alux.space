@@ -1,8 +1,7 @@
 'use client';
 
-import React, { useId, useRef, useSyncExternalStore, type CSSProperties } from 'react';
+import React, { useId, useSyncExternalStore, type CSSProperties } from 'react';
 import TrackedLink from '@/components/TrackedLink';
-import { PASS, useScrollProgress } from '@/design-system/space/scroll';
 import Found from './Found';
 import type { GalleryCopy, Stretch, Work } from './Gallery';
 import { hang, type Place } from './hang';
@@ -20,35 +19,12 @@ interface Opens {
 
 /** One work: the picture, its name, a line, and a label that opens. */
 function Hung({ work, place, words, query, open, setOpen, toggle }: { work: Work; place: Place } & Opens) {
-  const spot = useRef<HTMLLIElement>(null);
-  const moving = useRef<HTMLDivElement>(null);
-  const middle = useRef<number | null>(null);
   // aria-expanded only where this script keeps it true to the label.
   const running = useSyncExternalStore(never, () => true, () => false);
   const lang = work.untranslated ? 'en' : undefined;
 
-  // What hangs closer to you passes a little faster.
-  useScrollProgress(
-    spot,
-    (progress, level) => {
-      const piece = moving.current;
-      if (!piece) return;
-      if (progress === null) {
-        piece.removeAttribute('style');
-        return;
-      }
-      // What is on the screen on arrival stays where it is until you move.
-      middle.current ??= window.scrollY < 4 && progress > 0 ? progress : 0.5;
-      const way = (middle.current - progress) * 2;
-      piece.style.setProperty('--slide', `${(way * place.near * (level === 'full' ? 64 : 20)).toFixed(1)}px`);
-      piece.style.setProperty('--slide-second', `${(way * (level === 'full' ? 34 : 10)).toFixed(1)}px`);
-    },
-    { range: PASS, settle: 120 },
-  );
-
   return (
     <li
-      ref={spot}
       id={work.slug}
       className="work"
       data-shape={work.shape}
@@ -60,14 +36,13 @@ function Hung({ work, place, words, query, open, setOpen, toggle }: { work: Work
           '--column': place.span.join(' / '),
           '--row': place.row,
           '--drop': place.drop,
-          '--near': place.near,
           '--phone-column': place.phone.join(' / '),
           '--phone-row': place.phoneRow + 1,
         } as CSSProperties
       }
     >
-      <div ref={moving} className="work-hang">
-        <div className="work-piece">{work.picture}</div>
+      <div className="work-hang">
+        {work.picture && <div className="work-piece">{work.picture}</div>}
         <div className="work-text">
           <h3>
             <TrackedLink href={work.href} event={['portfolio_card_click', 'portfolio', work.title]} lang={lang}>
@@ -110,7 +85,7 @@ function Hung({ work, place, words, query, open, setOpen, toggle }: { work: Work
   );
 }
 
-/** A stretch of the wall with the works that hang on it. */
+/** A stretch of works. */
 export default function Wall({ stretch, ...opens }: { stretch: Stretch } & Opens) {
   const id = useId();
   const places = hang(stretch.works, !stretch.quiet);

@@ -1,14 +1,11 @@
 import React from 'react';
 import Mark from '@/components/ui/Mark';
 import type { Block, Inline } from '@/content/blog/markdown';
-import CalmView from './CalmView';
-import Pane from './Pane';
 import './reading.css';
 
 /**
  * ArticleBody: the typed blocks of an article in one column, set for long reading. Each `##`
- * opens a section with room above it, a quotation is set large and hangs out of the column,
- * and halfway a long article a low window shows the calm view of the world.
+ * opens a section with room above it, and a quotation is set large and hangs out of the column.
  *
  * A server component: the text is in the HTML, with no client JavaScript. The look, also of
  * tables, figures and notes, is in reading.css.
@@ -19,9 +16,6 @@ interface Section {
   heading: Heading;
   blocks: Block[];
 }
-
-/** From this many sections on, there is a view between two of them. */
-const LONG = 5;
 
 /** The blocks before the first `##`, then one section per `##`. */
 function sectionsOf(blocks: Block[]): { before: Block[]; sections: Section[] } {
@@ -119,25 +113,17 @@ export default function ArticleBody({
   lang?: string;
 }) {
   const { before, sections } = sectionsOf(blocks);
-  const view = sections.length >= LONG ? Math.ceil(sections.length / 2) : -1;
 
   return (
     <div id={id} className="reading-text alux-prose" {...(lang ? { lang, dir: 'ltr' } : {})}>
       {before.map(renderBlock)}
-      {sections.map((section, index) => (
-        <React.Fragment key={section.heading.id}>
-          {index === view && (
-            <Pane className="reading-view">
-              <CalmView />
-            </Pane>
-          )}
-          <section aria-labelledby={section.heading.id}>
-            <h2 id={section.heading.id} tabIndex={-1}>
-              {renderInline(section.heading.children)}
-            </h2>
-            {section.blocks.map(renderBlock)}
-          </section>
-        </React.Fragment>
+      {sections.map((section) => (
+        <section key={section.heading.id} aria-labelledby={section.heading.id}>
+          <h2 id={section.heading.id} tabIndex={-1}>
+            {renderInline(section.heading.children)}
+          </h2>
+          {section.blocks.map(renderBlock)}
+        </section>
       ))}
     </div>
   );

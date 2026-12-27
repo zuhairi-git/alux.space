@@ -24,7 +24,7 @@ function besides(element: HTMLElement, keep: HTMLElement): HTMLElement[] {
 }
 
 /**
- * The menu of narrow screens: the parts of the site written large on a wall.
+ * The menu of narrow screens: the parts of the site written large over the page.
  * The header stays in reach above it, and everything else waits. Escape
  * closes it, and so does a window that grows wide.
  */

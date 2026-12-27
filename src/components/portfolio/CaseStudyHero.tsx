@@ -8,8 +8,8 @@ import { localizePath } from '@/i18n';
 import { marked, stripMarks } from '@/utils/marked';
 import { fillTitle } from '@/utils/title-size';
 import { getTranslation } from '@/utils/translations';
-import CaseWalk from './door/CaseWalk';
-import { doorPicture } from './door/pictures';
+import CasePicture from './CasePicture';
+import { casePicture } from './pictures';
 import type { ProjectSlug } from './ProjectScope';
 
 export interface HeroAction {
@@ -20,7 +20,7 @@ export interface HeroAction {
 
 interface CaseStudyHeroProps {
   slug: ProjectSlug;
-  study: Pick<CaseStudy, 'title' | 'subtitle' | 'appIcon'>;
+  study: Pick<CaseStudy, 'title' | 'subtitle' | 'appIcon' | 'chapters'>;
   /** The first is the main one. */
   actions: HeroAction[];
   /** Language of the page, which can differ from the study's. */
@@ -54,25 +54,28 @@ function ActionLink({ action, main }: { action: HeroAction; main: boolean }) {
   );
 }
 
+/** What the study says about the picture. One that only sets the mood has nothing to add to the title. */
+const altOf = (src: string, { chapters }: CaseStudyHeroProps['study']) =>
+  chapters.flatMap(({ blocks }) => blocks.flatMap((block) => (block.type === 'gallery' ? block.items : []))).find((item) => item.src === src)?.alt;
+
 /**
- * The opening of a case study: its name on the wall, and beside it a door with the picture of
- * the study behind it. What the visitor can do first is a button, the rest are quiet links.
+ * The opening of a case study: its name across the page, and under it what it is about beside
+ * its picture. What the visitor can do first is a button, the rest are quiet links.
  */
 export default function CaseStudyHero({ slug, study, actions, locale, language }: CaseStudyHeroProps) {
-  const picture = doorPicture(slug);
-  if (!picture) return null;
+  const picture = casePicture(slug);
   return (
-    <CaseWalk picture={picture} name={stripMarks(study.title)}>
+    <header id="start" data-marker={stripMarks(study.title)} className="case-top">
       <ArrowLink back href={localizePath('/portfolio', locale)} className="case-back">
         {getTranslation(locale, 'caseStudy.back')}
       </ArrowLink>
-      <div {...language}>
-        <div className="case-name">
-          {study.appIcon && <Image src={study.appIcon} alt="" width={96} height={96} priority className="case-icon" />}
-          <h1 className="case-title" style={fillTitle(study.title, { height: 58, low: 48, least: '3rem' })}>
-            {marked(study.title, { animate: true })}
-          </h1>
-        </div>
+      <div className="case-name" {...language}>
+        {study.appIcon && <Image src={study.appIcon} alt="" width={96} height={96} priority className="case-icon" />}
+        <h1 className="case-title" style={fillTitle(study.title, { height: 24, low: 34, least: '3rem' })}>
+          {marked(study.title, { animate: true })}
+        </h1>
+      </div>
+      <div className="case-about" {...language}>
         <p className="case-subtitle">{study.subtitle}</p>
         {actions.length > 0 && (
           <ul className="case-ways">
@@ -84,6 +87,9 @@ export default function CaseStudyHero({ slug, study, actions, locale, language }
           </ul>
         )}
       </div>
-    </CaseWalk>
+      {picture && (
+        <CasePicture picture={picture} alt={altOf(picture.src, study)} lang={language?.lang} sizes="(max-width: 1023px) 100vw, 62vw" priority />
+      )}
+    </header>
   );
 }

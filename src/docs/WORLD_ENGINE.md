@@ -1,126 +1,84 @@
-# ALUX Worlds — World Engine
+# ALUX Worlds
 
-ALUX renders in one of five **worlds**, each a complete design language
-(type, colour, geometry, surfaces, motion, loaders, atmosphere), on top of an
-independent **appearance** (system / light / dark). Content, routes and
-components are shared; only presentation changes.
+ALUX renders in one of four **worlds**. A world is one playable idea about how
+Ali works, drawn in code, with its own colours, typefaces and motion.
+Independent of it is the **appearance** (system / light / dark). Content,
+routes, layout and components are the same in all of them.
 
-| World | Inspired by | Appearances (default) | Type | Motion |
-| :--- | :--- | :--- | :--- | :--- |
-| Original | — (the ALUX identity) | light, dark (system) | IBM Plex Sans | clean, purposeful |
-| Nebula | — (the pre-Worlds Cosmic theme) | dark | as before | existing cosmic motion |
-| Multiverse | Spider-Verse | light, dark (dark) | Bangers / Rubik / Space Mono | expressive, stepped "on twos" |
-| Trisolaris | 3 Body Problem (via CenterUX's three-body theme) | light, dark (dark) | Space Grotesk / IBM Plex Sans / IBM Plex Mono | orbital, calculated |
+| World | Inspired by | Appearances | Its idea |
+| :--- | :--- | :--- | :--- |
+| Original | (the ALUX identity) | light, dark | a knot that is pulled into one line |
+| Nebula | (the earlier Cosmic theme) | dark | many voices that find an order |
+| Multiverse | Spider-Verse | light, dark | one thought in any appearance |
+| Trisolaris | 3 Body Problem | light, dark | people, business and technology in balance |
 
 All art is original: no characters, logos or scenes from the inspirations.
+There are no backgrounds. A graphic is the content, or it is not there.
 
-## Architecture
+## Where things are
 
 ```
 src/worlds/
-  types.ts         contracts (WorldDefinition, effects)
-  registry.ts      the five world definitions — the single list
-  bootstrap.ts     pre-paint inline script (generated from the registry)
-  store.ts         world/appearance/ambient state outside React
-  assets.ts        Asset Manager: per-world fonts + effect chunks, cached
-  transitions.ts   Loading & Transition Engine (world, language, route)
-  effects/         ambient effects, one lazily loaded chunk per world
-src/context/WorldContext.tsx   React provider + useWorld()
-src/context/ThemeContext.tsx   compatibility shim (useTheme still works)
-src/components/worlds/         WorldAtmosphere, WorldLoader, WorldExplorer, WorldLayer
-src/design-system/worlds/      engine.css + one stylesheet per world + explorer.css
+  types.ts         contracts (WorldDefinition)
+  registry.ts      the four definitions, the single list
+  bootstrap.ts     inline script that runs before the first paint
+  store.ts         world, appearance and ambient state outside React
+  assets.ts        fonts and idea of a world, loaded on demand and cached
+  transitions.ts   changing world, language and route
+src/ideas/                     the ideas: a Stage to play with, a small sketch, the words
+src/context/WorldContext.tsx   provider and useWorld()
+src/components/worlds/         WorldExplorer (the chooser), WorldChoice, WorldLoader, WorldLayer
+src/design-system/worlds/      scenes.css (all colours), engine.css, explorer.css, one file per world
 ```
 
 **State.** `<html>` carries `data-world`, `data-appearance` (resolved),
-`data-atmosphere`, `data-ambient` and the legacy `theme-light|dark|colorful`
-class. The bootstrap script writes them before first paint, so there is no
-flash of the wrong world. Preferences persist in `localStorage`
-(`alux.world`, `alux.appearance`, `alux.ambient`) and sync across tabs.
+`data-ambient`, `data-motion` and the older `theme-light|dark|colorful` class.
+They are there before the first paint, so no page flashes in the wrong world.
+Preferences are in `localStorage` (`alux.world`, `alux.appearance`,
+`alux.ambient`, `alux.motion`) and follow in other tabs.
 
-**Migration.** The old `theme` key is read once: `colorful` → Nebula,
-`light`/`dark` → Original with that appearance. New visitors get Original +
-System (change `DEFAULT_WORLD` in `registry.ts`).
+**Colours.** Every colour of a world is a `--sc-*` value in `scenes.css`.
+`tokens.css` turns them into the names the components use. Any element with
+`data-world` and `data-appearance` shows another world inside the page.
 
-**Compatibility.** Nebula keeps the `theme-colorful` class, so the Cosmic
-tokens in `tokens.css` and every `.theme-colorful …` rule apply unchanged.
-`useTheme()` still returns `light|dark|colorful`.
+## Ideas
 
-## Design tokens
+`<Idea words direction />` shows the idea of the current world, with its title
+and a hint. `<Sketch world? />` draws the finished idea small and silent and
+fills its box. `load.ts` fetches only the idea that is shown. An idea draws only
+while it is on the screen and something moves, and shows its result at once
+without motion.
 
-Layers: foundation (`tokens.css` `:root`) → semantic (`.theme-*`) → world
-(`[data-world=x]`, `[data-world=x][data-appearance=y]`) → component hooks.
-World stylesheets override the semantic and type tokens, then restyle shared
-components through stable hook classes:
+## Changing
 
-`.ds-btn(--variant)` `.ds-input` `.ds-badge` `.ds-dialog` `.ds-backdrop`
-`.ds-tab` `.ds-toggle` `.ds-skeleton` `.surface-*` `.theme-card*`
-`.alux-prose` `.back-to-top*`
-
-Anything that looks like a button carries a `.ds-btn--*` hook, even a plain
-`<a>` or `<Link>` (the hook has no base styles, so Original is unchanged), so
-every world can restyle it. `.back-to-top` has its defaults in `src/design-system/controls.css` (components layer).
-
-Component rules use `:is(:root, .world-scope)[data-world='x'] .hook`, which
-beats the `.theme-*` rules in `globals.css` and Tailwind utilities, and also
-styles the World Explorer's live previews (a `.world-scope` element scopes a
-world to itself). Worlds never change layout; only type, colour, surface,
-geometry, motion and decoration. No component branches on a world id.
-
-## Loading hierarchy
-
-| Level | Where | Behaviour |
+| What | Where | Behaviour |
 | :--- | :--- | :--- |
-| World transition | `transitions.ts` `travelToWorld` | current world stays live while fonts/effects load; portal via View Transitions (overlay fallback); newest request wins |
-| Language transition | `beginLanguageTransition` | destination prefetched at once; navigation committed once the veil covers, lifted after the new route paints; retry/stay on stall |
-| Page | `src/app/loading.tsx` | world loader, fades in only after 200ms |
-| Route | `RouteProgress` in `WorldLayer` | thin world-styled line, only if navigation takes >160ms |
-| Skeleton | `Skeleton` | shapes, radius, fill and shimmer from the active world |
-| Inline | `Button loading`, `BrandLoader` | the animated ALUX mark |
+| World | `travelToWorld` | the current world stays live while fonts and idea load; the new one then grows from the picture that was chosen (View Transitions, a plain fade where there are none); the newest request wins |
+| Language | `beginLanguageTransition` | the page is fetched at once, changed under a plain veil, and shown after it has painted; retry or stay when it stalls |
+| Page | `src/app/loading.tsx` | the loader of the world, only after 200ms |
+| Route | `RouteProgress` in `WorldLayer` | a thin line, only when it takes longer than 160ms |
 
-One loader everywhere: `AluxMark` (src/components/ui/AluxMark.tsx, motion in
-src/design-system/loader.css) assembles its four shards, then loops a ripple
-and a sweep of light. `BrandLoader` renders it at any size (with the ALUX
-letters on splash and redirect screens), and every world loader puts it at
-the centre of its own frame. Worlds tune it with `--alux-loop`,
-`--alux-sheen` and `--alux-sheen-strength` in their token blocks.
-
-Loaders are indeterminate (no invented percentages) and only appear after a
-delay, so fast operations show nothing.
+Loaders never show an invented percentage. `AluxMark` is at the centre of all
+of them.
 
 ## Accessibility
 
-- All world token pairs meet WCAG AA (text ≥ 4.5:1).
-- Decoration stays out from behind text: Multiverse masks its atmosphere to
-  the gutters beside the content column, and prints the footer halftone as a
-  band above the text. Small headings and kickers carry no print shadow.
-- `prefers-contrast: more` and forced colours remove the atmosphere in every
-  world (and Multiverse's lettering shadows).
-- Reduced motion: portals become a 160ms cross-fade; atmospheres draw one
-  still frame; loaders and skeletons stop.
-- WCAG 2.2.2: the World Explorer's "Ambient motion" switch pauses all looping
-  decoration, persisted and applied before paint.
-- The Explorer is a modal dialog with focus trap, arrow-key radiogroup,
-  Escape to cancel/close and focus restored to its trigger; travel results
-  are announced.
-
-## Performance
-
-- World CSS ships with the page (needed before paint to avoid a flash).
-- World fonts use `preload: false` and are fetched only when a world uses
-  them; `prepareWorld` loads them before the portal opens.
-- Each ambient effect is its own chunk, loaded when its world is active,
-  capped at 24–30fps, DPR ≤ 1.5, paused in background tabs, reduced on small
-  or low-power devices, and disposed when the world is left.
+- Text has at least 4.5:1 in every world and light. `/design/colors` measures it.
+- Reduced motion, or the motion switch: a world changes with a short fade, and
+  loaders and ideas stand still.
+- The chooser is a modal dialog: the focus stays inside, arrow keys, Home and
+  End go from world to world, Escape cancels or closes, and the focus returns.
+  The world you are in is marked in words and with `aria-current`.
 
 ## Adding a world
 
-1. Add the id to `WorldId` and a definition to `registry.ts`.
-2. Add `src/design-system/worlds/<id>.css` (tokens for each appearance,
-   component rules, loader, skeleton, portal entrance/exit, preview motif)
-   and import it in `worlds/index.css`.
-3. Add a loader to `LOADERS` in `WorldLoader.tsx`.
-4. Add `worlds.<id>.*` copy to every `src/locales/*/common.json`.
-5. Optionally add `src/worlds/effects/<id>.ts`.
+1. Its id in `types.ts` and a definition in `registry.ts`.
+2. Its colours in `scenes.css`, its typefaces and motion in
+   `src/design-system/worlds/<id>.css`, imported in `worlds/index.css`.
+3. Its idea in `src/ideas/<id>/`, listed in `load.ts`, with its words in every
+   language.
+4. Its loader in `WorldLoader.tsx`.
+5. `worlds.<id>.*` in every `src/locales/*/common.json`.
 
-Then check every page in both appearances, in English and Arabic, with
-reduced motion on.
+Then check every page in both appearances, in English and Arabic, and with
+motion off.

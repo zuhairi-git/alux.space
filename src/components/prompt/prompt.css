@@ -1,97 +1,18 @@
-/* The prompts (prompt): sheets of paper that lie in the light of an open door. The wall and
-   the floor are in blog/room.css, the door in worlds/explorer.css.
+/* The prompts (prompt), one under the other. The title and the tools are in blog/room.css.
 
-   .prompt-pile    the sheets, one over the edge of the other
-   .prompt-sheet   PromptSheet.tsx. Only the paper lies askew; the words on it are straight. */
-.prompt-room .read-top {
-  --cols: minmax(0, 1fr) auto;
-  --light-in: -4%;
-  --light-out: 2%;
-}
-/* The door stands on the floor. */
-.prompt-room .read-opening {
-  isolation: isolate;
-  margin-block-end: calc(-1 * clamp(2.75rem, 7svh, 4.75rem));
-  margin-inline-end: clamp(1rem, 7vw, 8rem);
-}
-.prompt-room .lit-door {
-  --unit: min(30vw / 520, 58svh / 660);
-}
-.prompt-room .read-ground {
-  grid-template-columns: minmax(0, 1fr);
-  min-block-size: 0;
-}
-.prompt-room .read-tools {
-  padding: 0;
-}
-.prompt-room .read-floor {
-  inset-block-end: -30rem;
-}
-
+   .prompt-pile    the list
+   .prompt-sheet   PromptSheet.tsx: one prompt, on a lighter ground */
 .prompt-pile {
-  position: relative;
+  display: grid;
+  gap: 0.75rem;
   max-inline-size: 78rem;
   margin-inline: auto;
   padding: 0 var(--page-gutter) var(--section-gap);
 }
-.prompt-pile > li + li {
-  margin-block-start: -0.5rem;
-}
-.prompt-pile > :nth-child(3n + 1) {
-  --turn: -0.35deg;
-  --aside: 0rem;
-}
-.prompt-pile > :nth-child(3n + 2) {
-  --turn: 0.45deg;
-  --aside: 1.25rem;
-}
-.prompt-pile > :nth-child(3n) {
-  --turn: -0.6deg;
-  --aside: -0.75rem;
-}
 .prompt-sheet {
   --inside: clamp(1.25rem, 3.6vw, 3.5rem);
-  position: relative;
-  isolation: isolate;
   scroll-margin-block-start: calc(var(--header-height) + 1.5rem);
-}
-.prompt-sheet::before,
-.prompt-sheet::after {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  transform: translateX(calc(var(--aside) * var(--fall) * -1)) rotate(var(--turn));
-  background: linear-gradient(168deg, var(--sc-panel-rim) -60%, var(--sc-wall-lit) 44%, color-mix(in srgb, var(--sc-wall-lit) 74%, var(--sc-wall)));
-  box-shadow:
-    calc(var(--fall) * 1px) 1px 2px color-mix(in srgb, var(--sc-shadow) 24%, transparent),
-    calc(var(--fall) * 6px) 12px 22px -4px color-mix(in srgb, var(--sc-shadow) 30%, transparent);
-}
-html:is([data-appearance='dark'], [data-world='nebula']) .prompt-sheet::before {
-  background: linear-gradient(
-    168deg,
-    color-mix(in srgb, var(--sc-glow) 22%, var(--sc-wall-lit)) -30%,
-    var(--sc-wall-lit) 52%,
-    color-mix(in srgb, var(--sc-wall-lit) 70%, var(--sc-wall))
-  );
-}
-/* The deeper shadow of a sheet you lift. */
-.prompt-sheet::after {
-  z-index: -2;
-  opacity: 0;
-  background: none;
-  box-shadow: calc(var(--fall) * 18px) 34px 48px -6px color-mix(in srgb, var(--sc-shadow) 44%, transparent);
-}
-/* The one you read lies straight. */
-.prompt-sheet[open]::before,
-.prompt-sheet[open]::after {
-  transform: none;
-}
-html:is([data-motion='full'], [data-motion='light']) .prompt-sheet::before,
-html:is([data-motion='full'], [data-motion='light']) .prompt-sheet::after {
-  transition:
-    transform 520ms var(--ease-out),
-    opacity 520ms var(--ease-out);
+  background: var(--sc-wall-lit);
 }
 
 .prompt-sheet > summary {
@@ -100,7 +21,7 @@ html:is([data-motion='full'], [data-motion='light']) .prompt-sheet::after {
   align-items: start;
   gap: 0.75rem clamp(1.5rem, 3vw, 3rem);
   padding: clamp(1.5rem, 3.6svh, 2.25rem) var(--inside) clamp(1.75rem, 4.2svh, 2.5rem);
-  cursor: pointer;
+  cursor: var(--cursor-point);
   list-style: none;
 }
 .prompt-sheet > summary::-webkit-details-marker {
@@ -142,12 +63,6 @@ html:is([data-motion='full'], [data-motion='light']) .prompt-sheet::after {
 }
 @media (hover: hover) {
   .prompt-sheet:not([open]):has(> summary:hover) {
-    &::before {
-      transform: translateX(calc(var(--aside) * var(--fall) * -1)) translateY(-5px) rotate(calc(var(--turn) * 0.4));
-    }
-    &::after {
-      opacity: 1;
-    }
     h2 {
       color: var(--primary);
     }
@@ -196,18 +111,6 @@ html:is([data-motion='full'], [data-motion='light']) .prompt-sheet[open] > .prom
   }
 }
 
-@media (max-width: 1023.98px) {
-  .prompt-room .read-top {
-    --cols: minmax(0, 1fr);
-  }
-  .prompt-room .read-opening {
-    justify-self: end;
-    margin-block-end: calc(-1 * clamp(2rem, 5svh, 3.5rem));
-  }
-  .prompt-room .lit-door {
-    --unit: min(52vw, 17rem) / 520;
-  }
-}
 @media (max-width: 899.98px) {
   .prompt-sheet > summary {
     grid-template-columns: minmax(0, 1fr) 1.5rem;
@@ -225,14 +128,5 @@ html:is([data-motion='full'], [data-motion='light']) .prompt-sheet[open] > .prom
   }
   .prompt-pile {
     padding-inline: calc(var(--page-gutter) * 0.4);
-  }
-  .prompt-pile > li {
-    --aside: 0rem !important;
-  }
-}
-@media print {
-  .prompt-sheet::before,
-  .prompt-sheet::after {
-    display: none;
   }
 }

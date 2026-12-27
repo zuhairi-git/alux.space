@@ -42,8 +42,8 @@ import type {
 } from '@/worlds/types';
 
 interface TravelRequest {
-  /** Element (or point) the portal opens from. */
-  origin?: HTMLElement | { x: number; y: number } | null;
+  /** The element the new world opens from. */
+  origin?: HTMLElement | null;
   /** Offer a way back after landing (for one-tap switches with no confirm step). */
   undoable?: boolean;
 }
@@ -73,15 +73,6 @@ export interface WorldContextValue {
 }
 
 const WorldContext = createContext<WorldContextValue | undefined>(undefined);
-
-function originPoint(origin: TravelRequest['origin']) {
-  if (!origin) return undefined;
-  if (origin instanceof HTMLElement) {
-    const rect = origin.getBoundingClientRect();
-    return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
-  }
-  return origin;
-}
 
 type DocumentWithViewTransition = Document & {
   startViewTransition?: (update: () => void) => { finished: Promise<void> };
@@ -118,7 +109,7 @@ export function WorldProvider({ children }: { children: React.ReactNode }) {
       const from = getWorldSnapshot().world;
       setUndo(null);
       return travelToWorld(world, {
-        origin: originPoint(request.origin),
+        origin: request.origin?.getBoundingClientRect(),
         // The Explorer closes in the same frame the new world is applied, so
         // the portal reveals the destination, not the dialog.
         onCommit: () => setExplorerOpen(false),

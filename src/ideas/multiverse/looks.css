@@ -1,0 +1,324 @@
+/* The four looks. Their colours are the content of the picture, not of the page, so they are
+   written here and stay the same in light and dark. Words are at least 4.5:1 on what is behind them. */
+.say-title,
+.say-body,
+.say-action {
+  font-size: calc(var(--size) * var(--fit, 1));
+}
+.look .title,
+.look .body {
+  display: none;
+}
+.look .panel {
+  border: 1px solid transparent;
+}
+.look .panel::before,
+.look .panel::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  margin-inline: auto;
+  border-radius: 99px;
+  background: #23252f;
+  opacity: 0;
+}
+.look .menu {
+  gap: 6px;
+}
+.look .menu i {
+  width: 22px;
+  height: 2px;
+  background: currentColor;
+}
+.queue i {
+  width: 10px;
+  height: 10px;
+}
+.look .plate {
+  border: 0 solid transparent;
+}
+.look .action {
+  border: 0 solid transparent;
+}
+
+/* ---- Web: quiet, editorial, a lot of white ---- */
+[data-look='web'] .say-title {
+  --size: 32px;
+  color: #1c1a2b;
+  font-family: 'Hedvig Letters Serif', 'Markazi Text', Georgia, serif;
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+[data-look='web'] .say-body {
+  --size: 16px;
+  color: #57536a;
+  font-family: 'Schibsted Grotesk', 'Vazirmatn', system-ui, sans-serif;
+  font-weight: 400;
+  line-height: 1.5;
+}
+[data-look='web'] .say-action {
+  --size: 16px;
+  color: #ffffff;
+  font-family: 'Schibsted Grotesk', 'Vazirmatn', system-ui, sans-serif;
+  font-weight: 500;
+}
+[data-look='web'] .look {
+  color: #1c1a2b;
+}
+[data-look='web'] .look .panel {
+  border-color: #ded9d2;
+  background: #ffffff;
+}
+[data-look='web'] .look .picture {
+  background: #e6e3fa;
+}
+[data-look='web'] .look .action {
+  border-radius: 4px;
+  background: #4338ca;
+}
+[data-look='web'] .look .mark {
+  fill: #4338ca;
+}
+[data-look='web'] .look .menu i:last-child {
+  width: 14px;
+  margin-inline-start: 8px;
+}
+/* A line of steps. */
+[data-look='web'] .queue i {
+  width: 14px;
+  height: 3px;
+  background: #cdc8e6;
+}
+[data-look='web'] .queue i:nth-child(3) {
+  width: 26px;
+  background: #4338ca;
+}
+
+/* ---- Phone: soft, round, close to the thumb ---- */
+[data-look='phone'] .say-title {
+  --size: 25px;
+  color: #0b0c10;
+  font-family: system-ui, -apple-system, 'Segoe UI', 'Vazirmatn', sans-serif;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+[data-look='phone'] .say-body {
+  --size: 15px;
+  color: #5b5d68;
+  font-family: system-ui, -apple-system, 'Segoe UI', 'Vazirmatn', sans-serif;
+  font-weight: 400;
+  line-height: 1.4;
+}
+[data-look='phone'] .say-action {
+  --size: 17px;
+  color: #ffffff;
+  font-family: system-ui, -apple-system, 'Segoe UI', 'Vazirmatn', sans-serif;
+  font-weight: 600;
+}
+[data-look='phone'] .look {
+  color: #0b0c10;
+}
+[data-look='phone'] .look .panel {
+  border: 9px solid #23252f;
+  border-radius: 46px;
+  background: #f1f2f6;
+}
+[data-look='phone'] .look .panel::before {
+  inset-block-start: 10px;
+  width: 82px;
+  height: 22px;
+  opacity: 1;
+}
+[data-look='phone'] .look .panel::after {
+  inset-block-end: 8px;
+  width: 104px;
+  height: 4px;
+  opacity: 1;
+}
+[data-look='phone'] .look .picture {
+  border-radius: 26px;
+  background: #ffffff;
+}
+[data-look='phone'] .look .action {
+  border-radius: 25px;
+  background: #0b5fd8;
+}
+[data-look='phone'] .look .mark {
+  fill: #0b5fd8;
+}
+[data-look='phone'] .look .menu {
+  flex-direction: column;
+  gap: 5px;
+  border-radius: 18px;
+  background: #e0e2ea;
+}
+[data-look='phone'] .look .menu i {
+  width: 14px;
+  border-radius: 2px;
+}
+[data-look='phone'] .queue {
+  padding-inline: 8px;
+}
+[data-look='phone'] .queue i {
+  width: 8px;
+  height: 8px;
+  border-radius: 8px;
+  background: #c3c7d3;
+}
+[data-look='phone'] .queue i:nth-child(3) {
+  width: 24px;
+  background: #0b5fd8;
+}
+
+/* ---- Comic: ink first, then three colours and dots ---- */
+[data-look='comic'] .say-title {
+  --size: 40px;
+  color: #15111d;
+  font-family: 'Bangers', 'Lalezar', 'Rubik', Impact, sans-serif;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+[data-look='comic'] .say-body {
+  --size: 16px;
+  color: #15111d;
+  font-family: 'Rubik', 'Vazirmatn', system-ui, sans-serif;
+  font-weight: 500;
+  line-height: 1.35;
+}
+[data-look='comic'] .say-action {
+  --size: 25px;
+  color: #ffffff;
+  font-family: 'Bangers', 'Lalezar', 'Rubik', Impact, sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+}
+[data-look='comic'] .look {
+  color: #15111d;
+}
+[data-look='comic'] .look .panel {
+  border: 5px solid #15111d;
+  background: #ffd42e;
+}
+[data-look='comic'] .look .picture {
+  background: #ffd42e;
+}
+[data-look='comic'] .look .plate {
+  border: 4px solid #15111d;
+  background: #ffffff;
+}
+[data-look='comic'] .look .action {
+  border: 4px solid #15111d;
+  background: #cf0f55;
+  box-shadow: 5px 5px 0 #15111d;
+}
+[data-look='comic'] .look .mark,
+[data-look='comic'] .look .menu {
+  border: 3px solid #15111d;
+  background: #ffffff;
+  fill: #cf0f55;
+}
+[data-look='comic'] .look .mark {
+  padding: 1px;
+}
+[data-look='comic'] .look .menu {
+  gap: 4px;
+}
+[data-look='comic'] .look .menu i {
+  width: 18px;
+  height: 4px;
+}
+[data-look='comic'] .queue i {
+  width: 14px;
+  height: 14px;
+  border: 3px solid #15111d;
+  border-radius: 14px;
+  background: #ffffff;
+}
+[data-look='comic'] .queue i:nth-child(3) {
+  background: #cf0f55;
+}
+[data-look='comic'] .queue i:nth-child(-n + 2) {
+  background: #15111d;
+}
+
+/* ---- The other script: night blue, saffron, geometry ---- */
+[data-look='turned'] .say-title {
+  --size: 38px;
+  color: #fbf3e0;
+  font-family: 'Schibsted Grotesk', system-ui, sans-serif;
+  font-weight: 600;
+  line-height: 1.12;
+}
+[data-look='turned'] .say-title:lang(ar) {
+  --size: 44px;
+  font-family: 'Markazi Text', 'Vazirmatn', serif;
+}
+[data-look='turned'] .say-body {
+  --size: 16px;
+  color: #c9d3e2;
+  font-family: 'Vazirmatn', 'Schibsted Grotesk', system-ui, sans-serif;
+  font-weight: 400;
+  line-height: 1.7;
+}
+[data-look='turned'] .say-action {
+  --size: 17px;
+  color: #22170a;
+  font-family: 'Vazirmatn', 'Schibsted Grotesk', system-ui, sans-serif;
+  font-weight: 600;
+}
+[data-look='turned'] .look {
+  color: #f4b740;
+}
+[data-look='turned'] .look .panel {
+  border-color: #33496b;
+  border-radius: 20px;
+  background: #0f2240;
+}
+[data-look='turned'] .look .picture {
+  border-radius: 185px 185px 0 0;
+  background: #1a7d78;
+}
+[data-look='turned'] .look .action {
+  border-radius: 14px;
+  background: #f4b740;
+}
+[data-look='turned'] .look .mark {
+  fill: #f4b740;
+}
+[data-look='turned'] .queue i {
+  width: 9px;
+  height: 9px;
+  border: 1.5px solid #8ea3c2;
+  rotate: 45deg;
+}
+[data-look='turned'] .queue i:nth-child(3) {
+  border-color: #f4b740;
+  background: #f4b740;
+}
+
+@container (min-width: 44rem) {
+  [data-look='web'] .say-title {
+    --size: clamp(38px, 5cqi, 58px);
+  }
+  [data-look='web'] .say-body {
+    --size: 18px;
+  }
+  [data-look='comic'] .say-title {
+    --size: clamp(52px, 6.4cqi, 74px);
+  }
+  [data-look='comic'] .say-body {
+    --size: 19px;
+  }
+  [data-look='turned'] .say-title {
+    --size: clamp(38px, 4.8cqi, 54px);
+  }
+  [data-look='turned'] .say-title:lang(ar) {
+    --size: clamp(50px, 6.2cqi, 70px);
+  }
+  [data-look='turned'] .say-body {
+    --size: 18px;
+  }
+}

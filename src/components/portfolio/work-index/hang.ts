@@ -1,13 +1,13 @@
 /**
- * How the works hang on the wall. The rhythm is the same whatever is asked for
+ * How the works are laid out. The rhythm is the same whatever is asked for
  * (all works, one group, a few found by their name): a large picture and a
  * small one, then the other way round, three upright ones, one alone with much
- * wall around it. Two neighbouring rows never look the same.
+ * room around it. Two neighbouring rows never look the same.
  *
- * The wall has 12 columns, on a phone 6. gallery.css reads the places as custom
+ * The page has 12 columns, on a phone 6. gallery.css reads the places as custom
  * properties.
  */
-export type Shape = 'wide' | 'tall' | 'door';
+export type Shape = 'wide' | 'tall' | 'words';
 
 export interface Hanging {
   shape: Shape;
@@ -25,25 +25,24 @@ export interface Place {
   beside: boolean;
   /** How much lower than its neighbour, in steps. */
   drop: number;
-  /** 0 on the wall, 1 closest to you: it moves faster when you walk by. */
-  near: number;
   large: boolean;
   phone: Span;
   phoneRow: number;
   phoneDrop: boolean;
 }
 
-type Spot = Pick<Place, 'span' | 'drop' | 'near'> & { large?: boolean };
-const spot = (from: number, to: number, drop: number, near: number, large = false): Spot => ({ span: [from, to], drop, near, large });
+type Spot = Pick<Place, 'span' | 'drop'> & { large?: boolean };
+const spot = (from: number, to: number, drop: number, large = false): Spot => ({ span: [from, to], drop, large });
 
-const LARGE_SMALL = [spot(1, 8, 0, 0.1, true), spot(9, 13, 3, 0.9)];
-const SMALL_LARGE = [spot(1, 5, 2, 0.8), spot(6, 13, 0, 0.15, true)];
-const TALL_LARGE = [spot(2, 5, 2, 0.85), spot(6, 13, 0, 0.1, true)];
-const LARGE_TALL = [spot(1, 8, 0, 0.15, true), spot(9, 12, 1, 1)];
-const TWO_TALL = [spot(3, 6, 0, 0.3), spot(8, 11, 2, 0.95)];
-const THREE_TALL = [spot(2, 5, 1, 0.35), spot(6, 9, 3, 1), spot(10, 13, 0, 0.6)];
-const ALONE = { large: spot(3, 12, 0, 0.2, true), opening: spot(5, 13, 0, 0.15, true), small: spot(7, 12, 0, 0.6), tall: spot(5, 8, 0, 0.5) };
-const DOOR = spot(2, 13, 0, 0.1, true);
+const LARGE_SMALL = [spot(1, 8, 0, true), spot(9, 13, 3)];
+const SMALL_LARGE = [spot(1, 5, 2), spot(6, 13, 0, true)];
+const TALL_LARGE = [spot(2, 5, 2), spot(6, 13, 0, true)];
+const LARGE_TALL = [spot(1, 8, 0, true), spot(9, 12, 1)];
+const TWO_TALL = [spot(3, 6, 0), spot(8, 11, 2)];
+const THREE_TALL = [spot(2, 5, 1), spot(6, 9, 3), spot(10, 13, 0)];
+const ALONE = { large: spot(3, 12, 0, true), opening: spot(5, 13, 0, true), small: spot(7, 12, 0), tall: spot(5, 8, 0) };
+/** A work without a picture: its line is set large instead. */
+const WORDS = spot(1, 13, 0, true);
 
 /** How many upright ones follow each other from here. */
 const upright = (works: readonly Hanging[], from: number) => {
@@ -60,7 +59,7 @@ function onPhone(works: readonly Hanging[]): Pick<Place, 'phone' | 'phoneRow' | 
   for (let index = 0; index < works.length; index++) {
     row++;
     if (works[index].shape !== 'tall') {
-      const full = works[index].grand || works[index].shape === 'door' || wide % 2 === 0;
+      const full = works[index].grand || works[index].shape === 'words' || wide % 2 === 0;
       places.push({ phone: full ? [1, 7] : wide % 4 === 1 ? [2, 7] : [1, 6], phoneRow: row, phoneDrop: false });
       wide++;
     } else if (upright(works, index) % 2) {
@@ -80,7 +79,7 @@ export function hang(works: readonly Hanging[], titled = false): Place[] {
   for (let index = 0; index < works.length; index += rows[rows.length - 1].length) {
     const [{ shape, grand }, next] = [works[index], works[index + 1]?.shape];
     const tall = upright(works, shape === 'tall' ? index : index + 1);
-    if (shape === 'door') rows.push([DOOR]);
+    if (shape === 'words') rows.push([WORDS]);
     else if (shape === 'tall') rows.push(tall >= 3 ? THREE_TALL : tall === 2 ? TWO_TALL : next === 'wide' ? TALL_LARGE : [ALONE.tall]);
     else if (next === 'wide' && !grand && !works[index + 1].grand) rows.push(pairs++ % 2 ? SMALL_LARGE : LARGE_SMALL);
     // Two upright ones between two wide ones: one goes to each.

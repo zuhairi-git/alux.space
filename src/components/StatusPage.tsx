@@ -1,6 +1,5 @@
-import type { CSSProperties, ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import ArrowLink from '@/components/ui/ArrowLink';
-import Opening from '@/design-system/space/Opening';
 
 interface StatusPageProps {
   title: string;
@@ -10,7 +9,7 @@ interface StatusPageProps {
   children?: ReactNode;
 }
 
-/** A page with nothing to show: what happened, where to go instead, and a door that is open. */
+/** A page with nothing to show: what happened, where to go instead. */
 export default function StatusPage({ title, body, links, children }: StatusPageProps) {
   return (
     <>
@@ -27,9 +26,6 @@ export default function StatusPage({ title, body, links, children }: StatusPageP
             ))}
           </ul>
         </div>
-        <span className="lit-door" style={{ '--w': 520, '--h': 660 } as CSSProperties} aria-hidden="true">
-          <Opening />
-        </span>
       </main>
     </>
   );

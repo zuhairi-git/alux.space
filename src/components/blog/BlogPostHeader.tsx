@@ -1,7 +1,6 @@
 'use client';
 
 import React, { type CSSProperties } from 'react';
-import Image from 'next/image';
 import ArrowLink from '@/components/ui/ArrowLink';
 import { useLanguage } from '@/context/LanguageContext';
 import { useTranslations } from '@/hooks/useTranslations';
@@ -11,7 +10,7 @@ import { localizePath } from '@/i18n';
 import { formatDate, toISOString } from '@/utils/dateUtils';
 import { readingTimeLabel } from '@/utils/readingTime';
 import { fitTitle, longestWord } from '@/utils/title-size';
-import Pane from './Pane';
+import LeadPicture from './LeadPicture';
 import { Colon, splitTitle, withMark } from './title';
 import './reading.css';
 
@@ -19,9 +18,9 @@ import './reading.css';
 const UPRIGHT = 1.3;
 
 /**
- * The opening of an article: the title on the wall and its picture in a window. The picture of
- * most articles is wide, and the window with it. A screenshot or a drawing has to be seen
- * whole, so its window takes its shape and stands beside the title.
+ * The opening of an article: its title and its picture. The picture of most articles is wide
+ * and lies under the title. A screenshot or a drawing has to be seen whole, so it keeps its
+ * shape and stands beside the title.
  */
 export default function BlogPostHeader({ post, shape }: { post: Post; shape: number }) {
   const { locale } = useLanguage();
@@ -39,7 +38,7 @@ export default function BlogPostHeader({ post, shape }: { post: Post; shape: num
     : { fontSize: `min(max(var(--type-h1-size), min(var(--type-title-size), ${line.toFixed(2)}cqi)), calc(100cqi / ${longestWord(name).toFixed(2)}))` };
 
   return (
-    <header className={`reading-top ${upright ? 'reading-top--upright' : ''}`} data-under-header="">
+    <header className={`reading-top ${upright ? 'reading-top--upright' : ''}`}>
       <div className="reading-title">
         <div className="reading-back">
           <nav aria-label={t('blog.aria.breadcrumb')}>
@@ -68,18 +67,13 @@ export default function BlogPostHeader({ post, shape }: { post: Post; shape: num
           <span>{readingTimeLabel(t, post.readingMinutes)}</span>
         </p>
       </div>
-      <figure className="reading-window" style={{ '--shape': shape.toFixed(3) } as CSSProperties}>
-        <Pane
+      <figure className="reading-picture" style={{ '--shape': shape.toFixed(3) } as CSSProperties}>
+        <LeadPicture
           src={post.image}
           alt={`${t('blog.aria.featuredImageFor')} ${copy.title}`}
-          priority
           sizes={upright ? '(max-width: 1023px) 96vw, 40vw' : '96vw'}
         />
         {post.imageCredit && <figcaption>{post.imageCredit}</figcaption>}
-        {/* What falls in lies on the wall below it, over the first lines. */}
-        <span className="reading-fall" aria-hidden="true">
-          <Image src={post.image} alt="" fill sizes="96px" />
-        </span>
       </figure>
     </header>
   );
