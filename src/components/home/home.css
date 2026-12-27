@@ -42,13 +42,12 @@
 }
 /* The list of work is wider than the words of a waymarker. */
 #work .stop-field {
-  --reach: 58%;
+  --reach: 50%;
 }
 html[dir='rtl'] .stop-field {
   --side: -90deg;
 }
-/* The air is thicker behind the words, whatever is there: rocks and trees by day, northern
-   lights and the beam at night. --near runs from 0 to 1 as the words come close. */
+/* The air is thicker behind the words, whatever is there. --near runs from 0 to 1 as the words come close. */
 .stop-field::before {
   --air: var(--sc-sky-3);
   content: '';
@@ -119,6 +118,9 @@ html:is([data-appearance='dark'], [data-world='nebula']) .stop-field::before {
   font: var(--type-title-weight) min(var(--type-title-size), 19cqi, 14.2svh) / var(--type-title-line) var(--font-heading);
   letter-spacing: var(--type-title-track);
   white-space: nowrap;
+  :is(:lang(ar), :lang(fa)) & {
+    font-size: min(var(--type-title-size), 19cqi, 12.2svh);
+  }
 }
 .door-title > span {
   display: block;
@@ -189,7 +191,7 @@ html:is([data-motion='full'], [data-motion='light']) .door-strip a:hover svg {
 }
 .home-index,
 .home-marks {
-  width: min(100%, max(44rem, calc(var(--ds-u) * 60)));
+  width: min(100%, max(36rem, calc(var(--ds-u) * 52)));
 }
 .home-index {
   margin-block-start: calc(var(--ds-u) * 2);
@@ -213,7 +215,7 @@ html[dir='rtl'] .home-index-line {
   font: var(--type-micro-weight) var(--type-micro-size) / 1 var(--font-body);
 }
 .home-index h3 {
-  font: var(--type-h2-weight) calc(var(--ds-u) * 2.85) / 1.12 var(--font-heading);
+  font: var(--type-h2-weight) calc(var(--ds-u) * 2.5) / 1.14 var(--font-heading);
   letter-spacing: var(--type-h2-track);
   text-wrap: balance;
   transition: color var(--duration-normal);
@@ -297,17 +299,8 @@ html:is([data-motion='full'], [data-motion='light'])[dir='rtl'] .home-index-line
   font: var(--type-body-weight) var(--type-body-size) / var(--type-body-line) var(--font-body);
   text-wrap: pretty;
 }
-/* Posts stand on the jetty, and it is only beside the years while you walk along it. */
-.home-post {
-  display: none;
-}
 .home-path {
   padding-block-end: clamp(20rem, 48svh, 32rem);
-}
-/* The view tips up, so all the lines stand in the sky. */
-.home-path .stop-scene > .scene {
-  inset: 0 0 auto;
-  height: 118%;
 }
 
 /* ── Narrower than a desk ───────────────────────────────── */
@@ -325,7 +318,7 @@ html:is([data-motion='full'], [data-motion='light'])[dir='rtl'] .home-index-line
     padding-block: calc(var(--header-height) + 1.5rem) 5.5rem;
   }
   .door-grid {
-    --door-width: min(100%, 27rem);
+    --door-width: min(100%, 27rem, max(17rem, (100svh - 31rem) * 0.94));
     --door-out: 0;
     grid-template-columns: minmax(0, 1fr);
     row-gap: 0.25rem;
@@ -443,7 +436,7 @@ html:is([data-motion='full'], [data-motion='light'])[dir='rtl'] .home-index-line
       padding: 0;
     }
     .stop-field::before {
-      inset-block: 0 14svh;
+      inset-block: 0 var(--clear, 14svh);
     }
     .stop-field {
       display: flex;
@@ -468,7 +461,7 @@ html:is([data-motion='full'], [data-motion='light'])[dir='rtl'] .home-index-line
       padding-block-end: 0;
     }
 
-    /* One year at a time. Its post stands on the jetty: approach.ts puts it there. */
+    /* One year at a time. */
     .home-marks {
       flex: 1;
       width: auto;
@@ -486,16 +479,6 @@ html:is([data-motion='full'], [data-motion='light'])[dir='rtl'] .home-index-line
     }
     .home-year {
       font-size: max(5.5rem, calc(var(--ds-u) * 9));
-    }
-    .home-post {
-      display: block;
-      position: absolute;
-      inset: auto auto 0 50%;
-      height: 33svh;
-      aspect-ratio: 1 / 5;
-      overflow: visible;
-      translate: -50% 0;
-      transform-origin: 50% 100%;
     }
   }
 }
@@ -536,9 +519,6 @@ html:is([data-motion='full'], [data-motion='light'])[dir='rtl'] .home-index-line
     .home-thing {
       inset-block-start: 6svh;
     }
-    .home-post {
-      height: 66svh;
-    }
     .home-year {
       font-size: calc(var(--ds-u) * 14.5);
     }
@@ -549,7 +529,7 @@ html:is([data-motion='full'], [data-motion='light'])[dir='rtl'] .home-index-line
 /* Each thing stands on the open sky on its own: no lines, no columns, one size of words that
    carries and one that explains. */
 .home-passing {
-  --words: min(100%, max(38rem, calc(var(--ds-u) * 72)));
+  --words: min(100%, max(34rem, calc(var(--ds-u) * 54)));
 }
 .home-passing .stop-field {
   --reach: 46%;
@@ -579,7 +559,7 @@ html:is([data-motion='full'], [data-motion='light'])[dir='rtl'] .home-index-line
   margin-block-start: calc(var(--ds-u) * 1.9);
 }
 .home-skill {
-  font: var(--type-title-weight) calc(var(--ds-u) * 8.2) / var(--type-title-line) var(--font-heading);
+  font: var(--type-title-weight) calc(var(--ds-u) * 7) / var(--type-title-line) var(--font-heading);
   letter-spacing: var(--type-title-track);
   text-wrap: balance;
 }
@@ -590,7 +570,7 @@ html:is([data-motion='full'], [data-motion='light'])[dir='rtl'] .home-index-line
   color: var(--sc-ink-soft);
 }
 .home-heart {
-  font: var(--type-title-weight) calc(var(--ds-u) * 6) / 1.04 var(--font-heading);
+  font: var(--type-title-weight) calc(var(--ds-u) * 5) / 1.06 var(--font-heading);
   letter-spacing: var(--type-title-track);
   text-wrap: balance;
   :is(:lang(ar), :lang(fa)) & {
@@ -620,8 +600,8 @@ html:is([data-motion='full'], [data-motion='light'])[dir='rtl'] .home-index-line
   font-weight: var(--font-medium);
 }
 .home-writing .home-said {
-  font-size: calc(var(--ds-u) * 5.4);
-  line-height: 1.08;
+  font-size: calc(var(--ds-u) * 4.6);
+  line-height: 1.12;
   a {
     transition: color var(--duration-normal);
   }
@@ -663,7 +643,8 @@ html[dir='rtl'] .home-portrait {
   mask-image: linear-gradient(to left, transparent, black 34%);
 }
 .home-about .stop-field {
-  --reach: 60%;
+  /* Only behind the words: Ali stands in clear air. */
+  --reach: 18%;
   z-index: 1;
 }
 .home-about .home-thing {
@@ -698,7 +679,7 @@ html[dir='rtl'] .home-portrait {
 }
 .home-question h2 {
   position: relative;
-  /* Not as far as the lighthouse. */
+  /* Not as far as the heart of the scene. */
   max-width: min(15em, 56vw);
   margin-block-end: calc(var(--ds-u) * 2.4);
 }
@@ -759,7 +740,27 @@ html:is([data-appearance='dark'], [data-world='nebula']) .home-question h2::befo
     min-height: 0;
     padding-block-end: min(88vw, 46svh);
   }
+  html:not([data-motion='full'], [data-motion='light']) .home-about .stop-field::before {
+    inset-block-end: min(88vw, 46svh);
+  }
   .home-about .home-thing {
     max-width: none;
+  }
+  /* The thicker air ends where the words do, so what stands below them keeps its colours. */
+  #work {
+    --clear: 21svh;
+  }
+  #path,
+  #writing {
+    --clear: 36svh;
+  }
+  #about {
+    --clear: 58svh;
+  }
+  #skills {
+    --clear: 46svh;
+  }
+  #voices {
+    --clear: 26svh;
   }
 }

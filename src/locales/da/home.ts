@@ -23,7 +23,7 @@ export default {
     },
   },
   path: { title: 'Fra Damaskus til Helsinki.' },
-  stops: { label: 'Vejen gennem siden', door: 'Døren', work: 'Arbejdet', path: 'Vejen hertil', shore: 'Den anden bred' },
+  stops: { label: 'Vejen gennem siden', door: 'Start', work: 'Arbejdet', path: 'Vejen hertil', contact: 'Kontakt' },
 
   works: {
     groups: { all: 'Alle', flagship: 'Produkter', strategy: 'Strategi og AI', games: 'Spil' },
@@ -39,7 +39,7 @@ export default {
       jobseeking: 'Tydelige matchfaktorer for ==kompetencer, pendling, vagter og løn==',
     },
   },
-  complexity: 'Virksomhedssoftware fejler sjældent på grund af for få funktioner. Det bliver svært at bruge, når ==kompleksiteten tager over.==',
+  complexity: 'Jeg gør ==det komplekse forståeligt.==',
   careerHeading: 'Karriereforløb',
   career: [
     {
@@ -65,7 +65,6 @@ export default {
       points: ['Etablerede mobile UX-mønstre, løbende brugertest og grundlæggende komponentbiblioteker.'],
     },
   ],
-  about: 'Jeg arbejder med produktledelse, designsystemer og frontendarkitektur og omsætter strategiske planer til testbar, produktionsklar software.',
   capabilitiesHeading: 'Kernekompetencer',
   capabilities: [
     {

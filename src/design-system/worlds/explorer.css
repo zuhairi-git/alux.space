@@ -71,7 +71,7 @@
 /* ── A door ──────────────────────────────────────────────── */
 .world-door {
   /* One unit of the wall the door is cut in. */
-  --unit: min(calc((20cqi - 2rem) / 540), calc((100svh - 30rem) / 700));
+  --unit: min(calc((20cqi - 2rem) / 580), calc((100svh - 30rem) / 720));
   display: flex;
   flex-direction: column;
   inline-size: 100%;

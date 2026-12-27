@@ -29,7 +29,7 @@
     color: var(--foreground);
     transition: background-color 180ms linear, color 180ms linear, opacity 180ms linear;
   }
-  /* The one main action: a planed plank in the accent colour. */
+  /* The one main action: a solid bar in the accent colour. */
   .ds-btn--primary {
     background: var(--btn-primary-gradient);
     color: var(--text-on-primary);

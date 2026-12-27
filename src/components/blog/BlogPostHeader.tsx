@@ -39,7 +39,7 @@ export default function BlogPostHeader({ post, shape }: { post: Post; shape: num
     : { fontSize: `min(max(var(--type-h1-size), min(var(--type-title-size), ${line.toFixed(2)}cqi)), calc(100cqi / ${longestWord(name).toFixed(2)}))` };
 
   return (
-    <header className={`reading-top read-boards ${upright ? 'reading-top--upright' : ''}`} data-under-header="">
+    <header className={`reading-top ${upright ? 'reading-top--upright' : ''}`} data-under-header="">
       <div className="reading-title">
         <div className="reading-back">
           <nav aria-label={t('blog.aria.breadcrumb')}>

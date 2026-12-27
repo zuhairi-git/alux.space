@@ -5,158 +5,35 @@
    the whole picture is mirrored, here and only here: `scale` turns the box, and everything
    inside keeps its numbers. What stands on the screen itself (the wall you walk toward) gets
    its direction from <Walk direction>. */
-@import '../../scenery/scenery.css';
-
 /* ── Scenes ─────────────────────────────────────────────── */
+/* A scene is drawn live on a canvas (src/scenery/engine.ts). Until it is, and wherever it can't
+   be, you see the sky of the world. */
 .scene {
   position: absolute;
   inset: 0;
   overflow: hidden;
   pointer-events: none;
-  container-type: size;
 }
-html[dir='rtl'] .scene {
+.scene,
+:where(.picture) {
+  background: linear-gradient(var(--sc-sky-1), var(--sc-sky-2) 30%, var(--sc-sky-3) 70%, var(--sc-sky-4));
+}
+html[dir='rtl'] :is(.scene, .picture) {
   scale: -1 1;
 }
-.scene--back {
-  background: var(--sc-water-2);
-}
-/* What you see until the pictures are there. */
-.scene-sky {
-  position: absolute;
-  inset: -40% 0 0;
-  background: linear-gradient(
-    var(--sc-sky-1) 28%,
-    var(--sc-sky-2) 46%,
-    var(--sc-sky-3) 61%,
-    var(--sc-sky-4) 70%,
-    var(--sc-water-1) 70.2%,
-    var(--sc-water-2)
-  );
-}
-/* A layer is a point: the vanishing point, around which it grows. So all the graphics card
-   keeps is the picture, not a pixel more. What stands in it has its place on a board of
-   1600 × 1000 whose horizon is at 580. --u is a unit of that board; UNITS in sheets.ts
-   follows it. On narrow screens the board slides, so the light stays in view. */
-.scene-layer {
-  position: absolute;
-  left: 50%;
-  top: 58%;
-  width: 0;
-  height: 0;
-}
-/* Not on the layer itself: its style changes with every step, and all of this would with it. */
-.scene-layer > * {
-  --u: max(0.1cqh, 0.056cqw);
-  --focus: 800;
-  --ux: var(--u);
-  --uy: var(--u);
-  --left: calc(var(--u) * var(--focus) * -1);
-  --top: calc(var(--u) * -580);
-}
-/* While you walk, a layer is stretched and not drawn again: what is drawn is a picture, and
-   that has no more to give when it grows. */
-.walk-view .scene-layer {
-  will-change: transform;
-}
-/* What stands in front of the words keeps its place at their feet, however wide the screen
-   is: y = 900 on the board is always 90% of the way down. */
-.scene--front .scene-layer > * {
-  --top: calc(32cqh - var(--u) * 900);
-}
-/* Upright screens see the world smaller, so the light clears the headline. */
-@container (max-aspect-ratio: 1/1) {
-  .scene-layer > * {
-    --u: 0.057cqh;
-    --focus: 1088;
-  }
-}
-@container (max-aspect-ratio: 1/1) and (min-width: 700px) {
-  .scene-layer > * {
-    --focus: 928;
-  }
-}
-/* One still view fills its box, whatever the shape. What there is to see stands on the right. */
-.scene-layer--rest {
-  inset: 0;
-  width: auto;
-  height: auto;
-  --picture-at: 70% 50%;
-}
-/* A drawing covers the whole board. */
-.scene-layer > svg {
-  position: absolute;
-  overflow: visible;
-  max-width: none;
-  left: var(--left);
-  top: var(--top);
-  width: calc(var(--u) * 1600);
-  height: calc(var(--u) * 1000);
-}
-
-/* ── Pictures ───────────────────────────────────────────── */
-/* sheets.ts fills these places. A sheet has its own place on a board, or fills the box. */
-.plate {
-  display: contents;
-}
-.sheet {
+.drawing {
   position: absolute;
   inset: 0;
-  background: var(--picture-at, 50%) / cover no-repeat;
-}
-.sheet[data-placed] {
-  inset: auto;
-  left: calc(var(--left, 0px) + var(--x) * var(--ux));
-  top: calc(var(--top, 0px) + var(--y) * var(--uy));
-  width: calc(var(--w) * var(--ux));
-  height: calc(var(--h) * var(--uy));
-}
-.sheet > img {
   display: block;
   width: 100%;
   height: 100%;
-  max-width: none;
-  object-fit: cover;
-  object-position: var(--picture-at, 50%);
-  user-select: none;
-  /* The clear background is what lets a layer grow without being drawn again: Chrome draws a
-     layer that holds a picture and nothing else at every new size, whatever will-change says. */
-  background: linear-gradient(transparent, transparent);
-}
-/* Drawn while it can't be seen, so neither the fade nor its end draws anything again. */
-.sheet[data-stage] > img {
-  will-change: opacity;
-}
-.sheet[data-stage='waiting'] > img,
-.sheet[data-stage='gone'] {
   opacity: 0;
+  transition: opacity 500ms ease-out;
 }
-.sheet[data-stage='in'] > img,
-.sheet[data-stage='gone'] {
-  transition: opacity 700ms ease-in-out;
+.drawing[data-drawn] {
+  opacity: 1;
 }
-/* The same condition as PHONE in sheets.ts. */
-@media not ((max-width: 699px) and (max-aspect-ratio: 7/10)) {
-  .sheet[data-only='phone'] {
-    display: none;
-  }
-}
-@media (max-width: 699px) and (max-aspect-ratio: 7/10) {
-  .sheet[data-placed] {
-    --x: var(--px) !important;
-    --y: var(--py) !important;
-    --w: var(--pw) !important;
-    --h: var(--ph) !important;
-  }
-  .sheet[data-only='wide'] {
-    display: none;
-  }
-  :where(.picture) {
-    --shape: var(--phone-shape) !important;
-  }
-}
-/* Outside scenes. A single class may give it any place and size; without one it has the
-   picture's shape. */
+/* Outside scenes. A single class may give it any place and size; without one it has its own shape. */
 :where(.picture) {
   position: relative;
   display: block;
@@ -164,164 +41,11 @@ html[dir='rtl'] .scene {
   aspect-ratio: var(--shape);
   pointer-events: none;
 }
-.picture {
-  --ux: calc(100% / 800);
-  --uy: calc(100% / 850);
-}
-html[dir='rtl'] .picture {
-  scale: -1 1;
-}
-html[data-world='original'] .picture:not([data-worlds~='original']),
-html[data-world='nebula'] .picture:not([data-worlds~='nebula']),
-html[data-world='multiverse'] .picture:not([data-worlds~='multiverse']),
-html[data-world='hextech'] .picture:not([data-worlds~='hextech']),
-html[data-world='trisolaris'] .picture:not([data-worlds~='trisolaris']) {
-  display: none;
-}
-
-/* ── Drawings, where a world has no pictures yet ────────── */
-/* The exported page is drawn for the default world. Another one waits until the page is awake. */
-html[data-world='nebula'] :is(.scene:not([data-themed]), .drawn)[data-drawn]:not([data-drawn='nebula']),
-html[data-world='multiverse'] :is(.scene:not([data-themed]), .drawn)[data-drawn]:not([data-drawn='multiverse']),
-html[data-world='hextech'] :is(.scene:not([data-themed]), .drawn)[data-drawn]:not([data-drawn='hextech']),
-html[data-world='trisolaris'] :is(.scene:not([data-themed]), .drawn)[data-drawn]:not([data-drawn='trisolaris']) {
-  & > :not(.scene-sky) {
-    visibility: hidden !important;
-  }
-}
-/* What is only there by day, or only by night. Without a script it is day. */
-.by-night {
-  display: none;
-}
-html:is([data-appearance='dark'], [data-world='nebula']) {
-  .by-day {
-    display: none;
-  }
-  .by-night {
-    display: inline;
-  }
-}
-.drawn {
-  position: absolute;
-  inset: 0;
-  display: block;
-  container-type: size;
-}
-/* A drawn view fills its box and stands on its lower edge. */
-.drawn > svg:not(.drawn-mark) {
-  --u: max(0.1cqh, 0.0625cqw);
-  --focus: 800;
-  position: absolute;
-  left: calc(50cqw - var(--u) * var(--focus));
-  bottom: 0;
-  width: calc(var(--u) * 1600);
-  height: calc(var(--u) * 1000);
-  max-width: none;
-  overflow: visible;
-}
-.drawn svg svg {
-  overflow: visible;
-}
-@container (max-aspect-ratio: 4/5) {
-  .drawn > svg:not(.drawn-mark) {
-    --focus: 1010;
-  }
-}
-.drawn-mark {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-/* Planks, and the daylight of a window that falls across them. */
-.drawn-room,
-.drawn-room::before,
-.drawn-window {
-  position: absolute;
-  inset: 0;
-  display: block;
-}
-.drawn-room {
-  overflow: clip;
-  background: radial-gradient(110% 80% at 76% 12%, var(--sc-wall-lit), var(--sc-wall) 58%, var(--sc-wall-shade));
-}
-.drawn-room::before {
-  content: '';
-  background: repeating-linear-gradient(
-    90deg,
-    var(--sc-wall-shade) 0 2px,
-    color-mix(in srgb, var(--sc-wall-lit) 70%, transparent) 2px 3.5px,
-    transparent 3.5px 112px
-  );
-  opacity: 0.62;
-}
-.drawn-window {
-  --pane: color-mix(in srgb, var(--sc-glow) 74%, transparent);
-  inset: -6% 4% auto auto;
-  width: min(44%, 640px);
-  aspect-ratio: 4 / 5;
-  transform: skew(-17deg, 7deg);
-  opacity: 0.62;
-  filter: blur(7px);
-  background:
-    linear-gradient(90deg, transparent 48.4%, var(--sc-wall) 48.4% 51.6%, transparent 51.6%),
-    linear-gradient(transparent 32.4%, var(--sc-wall) 32.4% 34.4%, transparent 34.4% 65.6%, var(--sc-wall) 65.6% 67.6%, transparent 67.6%),
-    linear-gradient(200deg, var(--pane), color-mix(in srgb, var(--sc-glow) 34%, transparent));
-}
-html:is([data-appearance='dark'], [data-world='nebula']) .drawn-window {
-  opacity: 0.09;
-}
-
-/* A life of its own, very slow: mist drifts, a lamp pulses, light swells, cloth sways. Only
-   transform and opacity, so the graphics card does it alone. */
-html:is([data-motion='full'], [data-motion='light']) :is(.plate[data-life] > .sheet, .scene-layer[data-life] > svg) {
-  animation: 24s ease-in-out infinite alternate;
-}
-html:is([data-motion='full'], [data-motion='light']) [data-life='drift'] > :is(.sheet, svg) {
-  animation-name: life-drift;
-}
-html:is([data-motion='full'], [data-motion='light']) [data-life='pulse'] > :is(.sheet, svg) {
-  animation-name: life-pulse;
-  animation-duration: 2.6s;
-}
-html:is([data-motion='full'], [data-motion='light']) [data-life='swell'] > :is(.sheet, svg) {
-  animation-name: life-swell;
-  animation-duration: 7s;
-}
-html:is([data-motion='full'], [data-motion='light']) [data-life='sway'] > :is(.sheet, svg) {
-  animation-name: life-sway;
-  animation-duration: 5s;
-  transform-origin: 0 50%;
-}
-@keyframes life-drift {
-  from { transform: translateX(-1.6%); }
-  to { transform: translateX(1.6%); }
-}
-@keyframes life-pulse {
-  from { opacity: 0.55; }
-}
-@keyframes life-swell {
-  from { opacity: 0.72; }
-}
-@keyframes life-sway {
-  from { transform: skewY(-1.2deg) scaleX(0.985); }
-  to { transform: skewY(1.2deg); }
-}
-/* It sleeps while nobody can see it. */
-.scene[data-asleep] :is(.sheet, svg),
-.scene-layer[data-gone] :is(.sheet, svg) {
-  animation-play-state: paused !important;
-}
 
 /* ── Walls ──────────────────────────────────────────────── */
 /* The walls of all worlds are in the page; only the current one shows. */
 [data-wall] {
   display: none;
-  --wall-edge: var(--edge-day, var(--sc-wall));
-}
-html:is([data-appearance='dark'], [data-world='nebula']) [data-wall] {
-  --wall-edge: var(--edge-night, var(--sc-wall));
 }
 html:not([data-world]) [data-wall='original'],
 html[data-world='original'] [data-wall='original'],
@@ -331,43 +55,21 @@ html[data-world='hextech'] [data-wall='hextech'],
 html[data-world='trisolaris'] [data-wall='trisolaris'] {
   display: block;
 }
-.wall-night,
-html:is([data-appearance='dark'], [data-world='nebula']) .wall-day {
-  display: none;
-}
-html:is([data-appearance='dark'], [data-world='nebula']) .wall-night {
-  display: inline;
-}
 .wall {
   position: relative;
   width: 100%;
   height: auto;
   overflow: visible;
 }
-/* Its picture lies exactly over the plain one and takes its place. */
-.wall-photo {
-  position: absolute;
-  inset: 0 0 auto;
-  aspect-ratio: 800 / 850;
-  pointer-events: none;
-  --ux: calc(100% / 800);
-  --uy: calc(100% / 850);
-}
-:has(> .wall-photo > .plate:first-child > .sheet[data-stage='here']) > svg .wall-plain {
-  display: none;
-}
-
-/* A door on a board of 800 × 850: the far edge of the wall, the leaf that closes it, the wall,
-   and the light that falls in. In front of it lies nothing but words. */
+/* An opening on a board of 800 × 850: the far edge of the wall, the wall, and the light that
+   falls in. In front of it lies nothing but words. */
 .door-board {
   position: relative;
-  /* The perspective of the leaf grows with the board. */
-  container-type: inline-size;
 }
 html[dir='rtl'] .door-board {
   scale: -1 1;
 }
-:is(.door-far, .door-leaf, .door-light) {
+:is(.door-far, .door-light) {
   position: absolute;
   inset: 0 0 auto;
   aspect-ratio: 800 / 850;
@@ -376,22 +78,6 @@ html[dir='rtl'] .door-board {
 .door-far {
   transform-origin: -52% 60%;
   transform: scale(calc(1 / var(--far, 1.12)));
-}
-.door-hinge {
-  position: absolute;
-  inset: 0;
-  font-size: 100cqw;
-  transform-origin: var(--hinge, 82.5%) 60%;
-}
-/* The drawn leaf is a closed door that turns away from you. The one in the picture is drawn as
-   it stands ajar, so it only grows narrower. --open runs from 0 to 1. */
-.door-hinge > svg {
-  transform-origin: var(--hinge, 82.5%) 60%;
-  transform: perspective(3.2em) rotateY(calc(-58deg - 27deg * var(--open, 0)));
-}
-.door-hinge > .wall-photo {
-  transform-origin: var(--hinge, 82.5%) 0;
-  transform: scaleX(calc(1 - 0.8 * var(--open, 0)));
 }
 .door-light {
   opacity: 0.86;
@@ -411,42 +97,18 @@ html:is([data-appearance='dark'], [data-world='nebula']) .door-swell {
   inset: 12% 18% 7%;
 }
 html:is([data-motion='full'], [data-motion='light']) {
-  .door-hinge > svg {
-    animation: door-turns 1.7s cubic-bezier(0.3, 0, 0.12, 1) 160ms backwards;
-    transition: transform 1.1s cubic-bezier(0.3, 0, 0.15, 1);
-  }
-  .door-hinge > .wall-photo {
-    animation: door-narrows 1.7s cubic-bezier(0.3, 0, 0.12, 1) 160ms backwards;
-    transition: transform 1.1s cubic-bezier(0.3, 0, 0.15, 1);
-  }
   .door-swell {
     animation:
       door-dawn 2.2s ease-out 260ms backwards,
       door-swell 9s ease-in-out 2.6s infinite alternate;
   }
-  /* Reach for the door, and it gives a little. */
-  .door-reach:hover,
-  .door-reach:has(:focus-visible) {
-    .door-hinge {
-      --open: 0.22;
-    }
-    .door-light {
-      opacity: 1;
-    }
+  /* Reach for it, and more light falls through. */
+  .door-reach:is(:hover, :has(:focus-visible)) .door-light {
+    opacity: 1;
   }
-  .walk:not([data-unpinned]) :is(.wall-photo .sheet, .door-board > svg) {
+  .walk:not([data-unpinned]) .door-board > svg {
     will-change: transform;
   }
-}
-/* Walking, it follows your step at once. */
-.door-hinge[data-walking] > :is(svg, .wall-photo) {
-  transition: none !important;
-}
-@keyframes door-turns {
-  from { transform: perspective(3.2em) rotateY(-5deg); }
-}
-@keyframes door-narrows {
-  from { transform: scaleX(calc(1 / var(--ajar, 0.42))); }
 }
 @keyframes door-dawn {
   from { opacity: 0.08; }
@@ -480,17 +142,21 @@ html[dir='rtl'] .opening .scene {
   border-radius: inherit;
   clip-path: inherit;
 }
+/* The outlines of src/scenery/doors.ts. */
 .opening[data-door='original'] {
-  --opening-radius: 50% 50% 0 0 / 14% 14% 0 0;
+  --opening-radius: 50% 50% 0 0 / 39.2% 39.2% 0 0;
 }
 .opening[data-door='nebula'] {
-  --opening-clip: polygon(6% 100%, 2% 62%, 12% 30%, 36% 5%, 62% 0, 84% 12%, 97% 42%, 96% 100%);
+  --opening-radius: 50%;
 }
 .opening[data-door='multiverse'] {
-  --opening-clip: polygon(0 100%, 9% 6%, 100% 0, 91% 100%);
+  --opening-clip: polygon(0 100%, 9.2% 5.9%, 100% 0, 91.2% 100%);
 }
 .opening[data-door='hextech'] {
-  --opening-clip: polygon(0 100%, 0 24%, 25% 0, 75% 0, 100% 24%, 100% 100%);
+  --opening-clip: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+}
+.opening[data-door='trisolaris'] {
+  --opening-radius: 50%;
 }
 
 /* ── Walks ──────────────────────────────────────────────── */
@@ -513,9 +179,24 @@ html[dir='rtl'] .opening .scene {
 .stop-scene {
   position: absolute;
   inset: 0;
-  overflow: hidden;
+  overflow: clip;
   z-index: -1;
   background: var(--sc-sky-1);
+}
+/* It stays with you while you read past it. */
+.stop-scene > .scene {
+  position: sticky;
+  inset: 0 auto auto;
+  height: min(100%, 100lvh);
+}
+/* Words that run over all of it need it quieter. */
+@media (max-width: 1023px) {
+  .stop:not(.home-door, .home-about) > .stop-scene::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: color-mix(in srgb, var(--sc-sky-2) 74%, transparent);
+  }
 }
 
 /* Pinned: only when motion is on and the screen is a normal size. Search engines open pages
@@ -558,9 +239,6 @@ html[dir='rtl'] .opening .scene {
       position: absolute;
       inset: 0;
       pointer-events: none;
-    }
-    .walk-stage--front {
-      z-index: 6;
     }
     .walk-view {
       position: sticky;
@@ -606,11 +284,7 @@ html[dir='rtl'] .opening .scene {
   /* Where no walk leads up to it, it comes out of the haze at the end of the page. */
   mask-image: linear-gradient(transparent, black clamp(140px, 15vw, 240px));
 }
-.closing-view > .plate {
-  display: block;
-}
 .closing-view > * {
-  --picture-at: 50% 100%;
   position: relative;
   inset: auto;
   grid-area: 1 / 1;
@@ -690,7 +364,7 @@ html[dir='rtl'] .opening .scene {
 }
 
 /* While a walk holds the screen nothing passes under the header, so by day the air there stays
-   clear. At night the northern lights shine right behind the words: some of it stays. */
+   clear. At night the scene shines right behind the words: some of it stays. */
 .site-air {
   transition: opacity 420ms linear;
 }
@@ -702,7 +376,7 @@ html[dir='rtl'] .opening .scene {
 }
 
 /* By day the sky of the walk is hazy at the very top instead, behind the words of the header. */
-:root:not([data-appearance='dark'], [data-world='nebula']) .walk-stage .scene--back::after {
+:root:not([data-appearance='dark'], [data-world='nebula']) .walk-stage .scene::after {
   content: '';
   position: absolute;
   inset: 0 0 auto;
@@ -716,8 +390,7 @@ html[dir='rtl'] .opening .scene {
 }
 
 /* ── The path marker ────────────────────────────────────────
-   At the outer edge of the view: a jetty seen from above, a plank for every stop, and a
-   lantern where you are. --at runs from 0 at the first stop to 1 at the last. Point at it, and
+   At the outer edge of the view: one line, a notch for every stop, and a light where you are. --at runs from 0 at the first stop to 1 at the last. Point at it, and
    the stops say their names on a piece of haze. */
 .path-marker {
   display: none;
@@ -757,7 +430,7 @@ html[dir='rtl'] .path-marker::before {
   height: var(--step);
   padding-inline-end: calc(var(--in) + 1px);
 }
-/* The plank. */
+/* The notch. */
 .path-marker a::after {
   content: '';
   width: 0.875rem;
@@ -777,7 +450,7 @@ html[dir='rtl'] .path-marker a::after {
 .path-marker a:focus-visible {
   outline-offset: -4px;
 }
-/* The long side of the jetty, and how much of it lies behind you. */
+/* The line, and how much of it lies behind you. */
 .path-marker ol::after,
 .path-walked {
   content: '';
@@ -794,7 +467,7 @@ html[dir='rtl'] .path-marker a::after {
   transform-origin: 50% 0;
   transform: scaleY(var(--at, 0));
 }
-.path-lantern {
+.path-light {
   position: absolute;
   inset-block: calc(var(--step) / 2);
   inset-inline-end: var(--in);
@@ -802,7 +475,7 @@ html[dir='rtl'] .path-marker a::after {
   pointer-events: none;
   transform: translateY(calc(var(--at, 0) * 100%));
 }
-.path-lantern > span {
+.path-light > span {
   position: absolute;
   inset: -4.5px;
   inset-block-end: auto;

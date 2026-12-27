@@ -167,9 +167,8 @@ export default function ColorsSection() {
       </div>
       <Note className="mt-14">
         <p>
-          No colour is chosen on its own. Each world has a place and one source of light, and its colours are what you would
-          see there: the sky from the top down to the horizon, the water, the wall you stand in front of, and the light that
-          falls on it. Change the world or the light in the header, and this page changes with it.
+          No colour is chosen on its own. Each world has one source of light, and its colours are what you would see there: the
+          sky from the top down to the horizon, the ground, the wall you stand in front of, and the light that falls on it. Change the world or the light in the header, and this page changes with it.
         </p>
       </Note>
 

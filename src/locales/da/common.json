@@ -231,23 +231,23 @@
     "label": "Verden",
     "original": {
       "name": "Original",
-      "tagline": "Et bådehus ved havet"
+      "tagline": "ALUX-identiteten"
     },
     "nebula": {
       "name": "Stjernetåge",
-      "tagline": "Et skib over skyerne"
+      "tagline": "Himmelsk atmosfære"
     },
     "multiverse": {
       "name": "Multivers",
-      "tagline": "En by trykt med blæk"
+      "tagline": "Blæk, raster og bevægelse"
     },
     "hextech": {
       "name": "Hextech",
-      "tagline": "Et værksted ved kanalen"
+      "tagline": "Håndværk møder arkan ingeniørkunst"
     },
     "trisolaris": {
       "name": "Trisolaris",
-      "tagline": "En station, der lytter til himlen"
+      "tagline": "Fysik ved grænsen til det kendte"
     }
   },
   "appearance": {
@@ -264,11 +264,11 @@
   "worldExplorer": {
     "open": "Vælg en anden verden",
     "title": "Vælg din verden",
-    "subtitle": "Bag hver dør står det samme websted, i et andet lys.",
+    "subtitle": "Det samme websted i fem verdener. Vælg den, du bedst kan lide.",
     "current": "Du er her",
     "preparing": "Forbereder {{world}}…",
     "entered": "Nu i {{world}}",
-    "close": "Luk væggen med døre",
+    "close": "Luk verdensvælgeren",
     "worldsLabel": "Verdener",
     "degraded": "Noget af {{world}} indlæses stadig og vises snart.",
     "inspiredBy": "Inspireret af {{title}}",

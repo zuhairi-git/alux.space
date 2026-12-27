@@ -6,7 +6,7 @@ import { clearPlace } from '@/design-system/space/place';
 import Scene from '@/design-system/space/Scene';
 import { Stop, useWalk, useWalkStep } from '@/design-system/space/walk';
 import { approach, pass } from './approach';
-import { LOOK, plans, reads, type Reading } from './plans';
+import { LOOK, MOMENT, plans, reads, type Reading } from './plans';
 
 /**
  * A stop where a few things come toward you out of the haze, one at a time, stay to be read
@@ -68,7 +68,7 @@ export default function Passing({
       className={`home-passing home-${name}`}
       scene={
         <div className="stop-scene">
-          <Scene camera={{ x: 0, y: 0, z: 2.6, tilt: LOOK[name].wide }} />
+          <Scene camera={{ x: 0, y: 0, z: 2.6, tilt: LOOK[name].wide, pan: 0.06, open: beside ? 1 : 0, story: MOMENT[name] }} />
         </div>
       }
     >

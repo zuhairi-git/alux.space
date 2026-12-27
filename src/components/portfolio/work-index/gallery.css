@@ -399,7 +399,6 @@ html:is([data-appearance='dark'], [data-world='nebula']) .work[data-large]::befo
 .work-door .picture {
   position: absolute;
   inset: 0;
-  --picture-at: 50% 50%;
 }
 /* Its light lies behind the words beside it. */
 .work[data-shape='door'] .work-piece {

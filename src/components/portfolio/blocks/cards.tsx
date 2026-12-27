@@ -18,7 +18,7 @@ function FeatureName({ item, heading: Name }: { item: Feature; heading: ItemHead
 }
 
 /**
- * Three to a row stand side by side, each under a short plank. Anything else stands below each
+ * Three to a row stand side by side, each under a short bar. Anything else stands below each
  * other: the name at the start of the wall, what it means on the column of the text.
  */
 export function FeaturesBlock({ block, heading }: { block: Of<'features'>; heading: ItemHeading }) {

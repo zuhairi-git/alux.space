@@ -16,7 +16,7 @@ const DIRECTIONS: { value: Direction; label: string }[] = [
 
 /**
  * The list of sections. It stands on the wall like the path marker on Home: a
- * line, a plank for every group, and a light where you are. The group you are
+ * line, a notch for every group, and a light where you are. The group you are
  * in is open; a search opens every group that has a match.
  */
 export default function SectionList({

@@ -23,7 +23,7 @@ export default {
     },
   },
   path: { title: 'Från Damaskus till Helsingfors.' },
-  stops: { label: 'Vägen genom sidan', door: 'Dörren', work: 'Arbetena', path: 'Vägen hit', shore: 'Andra stranden' },
+  stops: { label: 'Vägen genom sidan', door: 'Start', work: 'Arbetena', path: 'Vägen hit', contact: 'Kontakt' },
 
   works: {
     groups: { all: 'Alla', flagship: 'Produkter', strategy: 'Strategi och AI', games: 'Spel' },
@@ -39,7 +39,7 @@ export default {
       jobseeking: 'Tydliga matchningsfaktorer för ==kompetens, pendling, arbetspass och lön==',
     },
   },
-  complexity: 'Företagsprogramvara misslyckas sällan på grund av för få funktioner. Den blir svår att använda när ==komplexiteten tar över.==',
+  complexity: 'Jag gör ==det komplexa begripligt.==',
   careerHeading: 'Karriär',
   career: [
     {
@@ -65,7 +65,6 @@ export default {
       points: ['Etablerade mobila UX-mönster, återkommande användningstester och grundläggande komponentbibliotek.'],
     },
   ],
-  about: 'Jag arbetar med produktledning, designsystem och frontendarkitektur och omsätter strategiska planer i testbar programvara som är redo för produktion.',
   capabilitiesHeading: 'Kärnkompetenser',
   capabilities: [
     {

@@ -5,8 +5,8 @@
  *   1. add its id to `WorldId` (types.ts) and a definition below;
  *   2. give it its colours in src/design-system/worlds/scenes.css, and its
  *      typefaces and manner in src/design-system/worlds/<id>.css;
- *   3. give it a door (src/scenery/doors.ts), drawings and pictures
- *      (src/scenery/<id>);
+ *   3. give it an opening (src/scenery/doors.ts), its frame (Wall.tsx), a loader
+ *      (WorldLoader.tsx) and pictures (src/scenery/<id>);
  *   4. add `worlds.<id>.*` copy to every src/locales/<code>/common.json.
  * Nothing in the application core changes.
  *
@@ -36,7 +36,7 @@ const original: WorldDefinition = {
   appearances: ['light', 'dark'],
   defaultAppearance: 'light',
   themeClass: { light: 'light', dark: 'dark' },
-  chrome: { light: '#eae7df', dark: '#14212a' },
+  chrome: { light: '#f6f4ef', dark: '#0d1215' },
   fonts: [
     { spec: '400 1em "Hedvig Letters Serif"', sample: 'Alux' },
     { spec: '400 1em "Schibsted Grotesk"', sample: 'Alux' },
@@ -58,7 +58,7 @@ const nebula: WorldDefinition = {
   appearances: ['dark'],
   defaultAppearance: 'dark',
   themeClass: { dark: 'colorful' },
-  chrome: { dark: '#17122c' },
+  chrome: { dark: '#100c26' },
   fonts: [
     { spec: '300 1em "Space Grotesk"', sample: 'Alux' },
     { spec: '400 1em "Schibsted Grotesk"', sample: 'Alux' },
@@ -79,7 +79,7 @@ const multiverse: WorldDefinition = {
   appearances: ['light', 'dark'],
   defaultAppearance: 'dark',
   themeClass: { light: 'light', dark: 'dark' },
-  chrome: { light: '#e2ecec', dark: '#1c1630' },
+  chrome: { light: '#fff4dc', dark: '#110e1c' },
   fonts: [
     { spec: '400 1em "Bangers"', sample: 'ALUX' },
     { spec: '400 1em "Rubik"', sample: 'Alux' },
@@ -101,7 +101,7 @@ const hextech: WorldDefinition = {
   appearances: ['light', 'dark'],
   defaultAppearance: 'dark',
   themeClass: { light: 'light', dark: 'dark' },
-  chrome: { light: '#dde5da', dark: '#12271f' },
+  chrome: { light: '#f3ecdd', dark: '#0c1322' },
   fonts: [
     { spec: '400 1em "Oxanium"', sample: 'ALUX' },
     { spec: '400 1em "Titillium Web"', sample: 'Alux' },
@@ -123,7 +123,7 @@ const trisolaris: WorldDefinition = {
   appearances: ['light', 'dark'],
   defaultAppearance: 'dark',
   themeClass: { light: 'light', dark: 'dark' },
-  chrome: { light: '#e4e5e1', dark: '#1a1c1e' },
+  chrome: { light: '#eff4f9', dark: '#0a1324' },
   fonts: [
     { spec: '500 1em "Space Grotesk"', sample: 'Alux' },
     { spec: '400 1em "IBM Plex Sans"', sample: 'Alux' },

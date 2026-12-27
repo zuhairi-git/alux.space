@@ -12,24 +12,28 @@ export type Camera = {
   tilt?: number;
   /** Looking to the side: the same, across. */
   pan?: number;
+  /** 1: only the open landscape is there. What the scene is about is out of sight. */
+  open?: number;
+  /** Which part of the world's story you are in: 0 at the door, 1 at the end of the walk. */
+  story?: number;
 };
 
 /** The point everything recedes to, as fractions of the screen. space.css uses the same. */
 export const VANISH = { x: 0.5, y: 0.58 } as const;
 
-/** The board of the scene on a screen: how large one of its units is, and what stands in the middle. The sizes are those of .scene-layer in space.css. */
+/** The board of the scene on a screen: how large one of its units is, and what stands in the middle. */
 export function boardOn(width: number, height: number) {
   const upright = width <= height;
   return {
     unit: upright ? 0.00057 * height : Math.max(0.001 * height, 0.00056 * width),
-    middle: upright ? (width < 700 ? 1088 : 928) : 800,
+    middle: upright ? (width < 700 ? 1190 : 928) : 800,
   };
 }
 
-/** How far beside the middle of the screen something far away on the board of the scene is, as a fraction of its width. */
-export function beside(x: number, width: number, height: number) {
+/** How far from the vanishing point something on the board of the scene is, as fractions of the screen, at the size it was made for. */
+export function sighted({ x, y }: { x: number; y: number }, width: number, height: number) {
   const { unit, middle } = boardOn(width, height);
-  return ((x - middle) * unit) / width;
+  return { x: ((x - middle) * unit) / width, y: ((y - 580) * unit) / height };
 }
 
 export type LayerDepth = {

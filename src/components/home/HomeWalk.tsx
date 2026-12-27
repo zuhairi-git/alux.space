@@ -14,14 +14,12 @@ import './home.css';
 /** The world the stops share. It stays on the screen while they change, and dissolves at the end. */
 function Scenes({ door }: { door: DoorPlace }) {
   const back = useRef<SceneHandle>(null);
-  const front = useRef<SceneHandle>(null);
   const stage = useRef<HTMLDivElement>(null);
   const { mode } = useWalk();
   useWalkStep((position) => {
     if (position === null) return;
     const camera = cameraAt(position, mode, door);
     back.current?.look(camera);
-    front.current?.look(camera);
     if (!stage.current || mode === 'flow') return;
     const { length } = plans[mode];
     const left = 1 - ease(length - DISSOLVE, length - 4, position);
@@ -36,11 +34,6 @@ function Scenes({ door }: { door: DoorPlace }) {
       <div className="walk-stage" ref={stage}>
         <div className="walk-view">
           <Scene ref={back} camera={start} home={home} lean={18} />
-        </div>
-      </div>
-      <div className="walk-stage walk-stage--front">
-        <div className="walk-view">
-          <Scene ref={front} side="front" camera={start} home={home} lean={18} />
         </div>
       </div>
     </>
@@ -59,9 +52,9 @@ export type WalkWords = {
   stops: HomeLocaleCopy['stops'];
 };
 
-/** Through the door, up to the work, along the jetty and on past the stops in `children`, in one walk. */
+/** Through the door, up to the work, along the years and on past the stops in `children`, in one walk. */
 export default function HomeWalk({ words, direction, children }: { words: WalkWords; direction: Direction; children: ReactNode }) {
-  const [door, setDoor] = useState<DoorPlace>({ x: 0.24, tilt: 0, pan: 0 });
+  const [door, setDoor] = useState<DoorPlace>({ x: 0.24, tilt: 0.12, pan: 0.03, across: 0.24, low: 0 });
   const { stops } = words;
   return (
     <Walk plans={plans} direction={direction} className="home-walk">

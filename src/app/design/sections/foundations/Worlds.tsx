@@ -16,18 +16,18 @@ import Usage from '../../shared/Usage';
 /** Where the light comes from. The colours in scenes.css follow it. */
 const LIGHT: Record<WorldId, Partial<Record<ResolvedAppearance, string>>> = {
   original: {
-    light: 'Past midnight in June. The sun is low on the horizon, just outside the door.',
-    dark: 'January. Green light in the sky, and a lamp in the room.',
+    light: 'Daylight on paper. The planes are indigo glass.',
+    dark: 'The lights are down. The ring and the planes shine emerald.',
   },
-  nebula: { dark: 'One young star lights the clouds from below. It is always night here.' },
+  nebula: { dark: 'A star behind the crystals lights the clouds from below. It is always night here.' },
   multiverse: {
-    light: 'Noon over a printed city. Flat colours, a little out of register.',
-    dark: 'After dark, with one great sign lit across the street.',
+    light: 'Flat colours on cream paper, a little out of register.',
+    dark: 'The same page after dark, in magenta, cyan and yellow.',
   },
-  hextech: { light: 'Morning on the canal. The brass is warm.', dark: 'Night on the canal. One arc lamp hangs over the water.' },
+  hextech: { light: 'Morning in the forge. The brass is warm.', dark: 'Night in the forge. The core is lit, and it lights the brass.' },
   trisolaris: {
-    light: 'An even grey sky, and one sun behind the haze.',
-    dark: 'Night. The receiver has picked something up, and its lamp is green.',
+    light: 'Haze over still water, and three suns that are never where you expect them.',
+    dark: 'Night. The three suns light the water.',
   },
 };
 
@@ -118,10 +118,10 @@ export default function WorldsSection() {
       <Part title="What a world changes">
         <Terms
           terms={[
-            { name: 'The door', text: 'Its outline is cut into every opening of the site, from the first screen on Home to the small mark beside the name in the header.' },
+            { name: 'The opening', text: 'Its outline is cut into every opening of the site.' },
             { name: 'The colours', text: 'One block for each light in worlds/scenes.css. Everything else is made from it.' },
             { name: 'The typefaces', text: 'One for titles and one for text, in every alphabet the site uses.' },
-            { name: 'The scenery', text: 'The landscape behind the door, the walls and the closing shot at the foot of the page.' },
+            { name: 'The scenery', text: 'Drawn live by a shader that tells the story of the world: two cities across a tear, one city on two levels, three suns over a dry plain, the birth of a star, tangled lines that find their order.' },
           ]}
         />
         <Note className="mt-14">

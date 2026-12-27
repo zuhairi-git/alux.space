@@ -3,6 +3,7 @@
 import React, { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import AluxMark, { AluxWordmark } from '@/components/ui/AluxMark';
 import MotionSwitch from '@/components/ui/MotionSwitch';
 import SearchTrigger from '@/components/ui/SearchTrigger';
 import { useLanguage } from '@/context/LanguageContext';
@@ -13,7 +14,6 @@ import { useAnalyticsTracking } from '../../seo/AnalyticsProvider';
 import LanguageSwitcher from './LanguageSwitcher';
 import NavigationMenu from './NavigationMenu';
 import { AppearanceSwitch, WorldSwitch } from './ThemeSwitch';
-import DoorMark from './worlds/DoorMark';
 
 const HOME = '/';
 /** The design system stands outside the languages. */
@@ -27,7 +27,7 @@ const LINKS = [
 ];
 
 /**
- * The header of every page: the name beside a door left ajar, the parts of the
+ * The header of every page: the logo, the parts of the
  * site as plain words, then what changes how you see it (world, language,
  * search, motion, light). It has no ground of its own: header.css thickens the
  * air behind it once the page moves. On narrow screens the words are on a
@@ -82,8 +82,9 @@ export default function Navigation() {
             onClick={() => trackEvent('nav_brand_click', 'navigation', 'home')}
             className="site-brand"
           >
-            <DoorMark world={world} className="site-brand__door" />
-            <span dir="ltr" lang="en">
+            <AluxMark animated={false} sheen={false} />
+            <AluxWordmark animated={false} />
+            <span className="sr-only" dir="ltr" lang="en">
               Alux
             </span>
           </Link>

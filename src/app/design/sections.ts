@@ -19,7 +19,7 @@ const foundations = [
   { id: 'colors', label: 'Colour', summary: 'Colours belong to a scene: a sky, a wall, one light. One of them is the accent.' },
   { id: 'type', label: 'Type', summary: 'A serif for titles, a plain sans for everything else, and two faces of their own for Arabic and Persian.' },
   { id: 'type-specimen', label: 'Type specimen', summary: 'Every type role in every world and language, measured in the browser.', href: '/design/typography' },
-  { id: 'space', label: 'Space and depth', summary: 'A scene is a stack of flat pictures at real distances, and a camera that walks between them.' },
+  { id: 'space', label: 'Space and depth', summary: 'A scene is drawn live by code, and moves on in its story as you scroll.' },
   { id: 'openings', label: 'Openings and frames', summary: 'A door, a window, a wide view, a frame on the wall. One opening to a page.' },
   { id: 'spacing', label: 'Spacing and shape', summary: 'Room between things does the work of boxes. Hairlines do the rest.' },
   { id: 'motion', label: 'Motion', summary: 'The page moves when you do. Three levels decide how much.' },

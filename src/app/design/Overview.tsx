@@ -8,7 +8,7 @@ import { groups, pageHref } from './sections';
 import WayOut from './shared/WayOut';
 import WideView from './shared/WideView';
 
-const [foundations, components, reference, making] = groups;
+const [foundations, components, making] = groups;
 
 function Names({ title, entries }: (typeof groups)[number]) {
   return (
@@ -75,10 +75,7 @@ export default function Overview() {
         </ul>
         <div className="guide-contents-rest mt-16">
           <Names {...components} />
-          <div className="space-y-12">
-            <Names {...reference} />
-            <Names {...making} />
-          </div>
+          <Names {...making} />
         </div>
       </section>
     </>

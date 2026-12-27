@@ -23,7 +23,7 @@ export default {
     },
   },
   path: { title: 'De Damasco a Helsinki.' },
-  stops: { label: 'El camino por esta página', door: 'La puerta', work: 'Los trabajos', path: 'El camino hasta aquí', shore: 'La otra orilla' },
+  stops: { label: 'El camino por esta página', door: 'Inicio', work: 'Los trabajos', path: 'El camino hasta aquí', contact: 'Contacto' },
 
   works: {
     groups: { all: 'Todos', flagship: 'Productos', strategy: 'Estrategia e IA', games: 'Juegos' },
@@ -39,7 +39,7 @@ export default {
       jobseeking: 'Desglose de compatibilidad por ==habilidades, desplazamiento, turnos y salario==',
     },
   },
-  complexity: 'El software empresarial rara vez falla por falta de funciones. Los problemas aparecen cuando ==la complejidad desborda al usuario.==',
+  complexity: 'Hago que ==lo complejo sea claro.==',
   careerHeading: 'Trayectoria profesional',
   career: [
     {
@@ -65,7 +65,6 @@ export default {
       points: ['Establecí patrones de UX móvil, ciclos de pruebas de usabilidad y bibliotecas de componentes.'],
     },
   ],
-  about: 'Trabajo con gestión de producto, sistemas de diseño y arquitectura frontend para convertir planes estratégicos en software verificable y listo para producción.',
   capabilitiesHeading: 'Competencias clave',
   capabilities: [
     {

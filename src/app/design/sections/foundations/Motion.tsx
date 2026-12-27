@@ -27,12 +27,12 @@ const EASINGS = [
   { token: '--ease-gentle', use: 'Something large that comes to rest.' },
 ];
 
-/** A lantern on a wire. It goes to the other end with the duration and the easing of a token. */
-function Lantern({ token, use, there, easing }: { token: string; use: string; there: boolean; easing?: boolean }) {
+/** A light on a wire. It goes to the other end with the duration and the easing of a token. */
+function Light({ token, use, there, easing }: { token: string; use: string; there: boolean; easing?: boolean }) {
   return (
     <li>
       <span
-        className="guide-lantern"
+        className="guide-light"
         data-there={there || undefined}
         style={{
           transitionDuration: `var(${easing ? '--duration-glacial' : token})`,
@@ -75,16 +75,16 @@ export default function MotionSection() {
         <Shelf className="guide-wires">
           <ul>
             {DURATIONS.map((duration) => (
-              <Lantern key={duration.token} there={there} {...duration} />
+              <Light key={duration.token} there={there} {...duration} />
             ))}
           </ul>
           <ul>
             {EASINGS.map((easing) => (
-              <Lantern key={easing.token} there={there} easing {...easing} />
+              <Light key={easing.token} there={there} easing {...easing} />
             ))}
           </ul>
           <Button variant="secondary" className="justify-self-start" onClick={() => setThere(!there)} disabled={level === 'still'}>
-            {there ? 'Send them back' : 'Send the lanterns'}
+            {there ? 'Send them back' : 'Send the lights'}
           </Button>
         </Shelf>
       </Part>

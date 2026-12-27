@@ -29,7 +29,7 @@ export default function LibraryTop({ title, lead, children, opening, light, stan
   const whole = title.replace(/ & /g, ' &\u00A0');
   return (
     <header className="read-top" data-under-header="">
-      <div className="read-wall read-boards">
+      <div className="read-wall">
         <div className="read-words">
           <h1 className="read-title type-title" style={fitTitle(whole)}>
             {whole}

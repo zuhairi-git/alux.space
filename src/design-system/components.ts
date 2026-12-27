@@ -341,7 +341,7 @@ export const componentRegistry: ComponentEntry[] = [
     name: 'DoorMark',
     path: 'src/components/worlds/DoorMark.tsx',
     category: 'primitive',
-    does: 'The door of a world, small: the mark of the site.',
+    does: 'The door of a world, small.',
     props: [
       { name: 'world', type: 'WorldId', default: 'required', description: 'Whose door' },
       { name: 'className', type: 'string', default: "''", description: 'More classes' },
@@ -474,7 +474,7 @@ export const componentRegistry: ComponentEntry[] = [
     category: 'space',
     does: 'One picture of the current world, in its light.',
     props: [
-      { name: 'name', type: 'string', default: 'required', description: 'end, room, mark or rest; a world without pictures draws them itself' },
+      { name: 'name', type: 'string', default: 'required', description: 'end, room or rest' },
       { name: 'className', type: 'string', default: "''", description: 'More classes' },
     ],
     a11y: ['Decoration'],
@@ -499,9 +499,9 @@ export const componentRegistry: ComponentEntry[] = [
     name: 'Wall',
     path: 'src/design-system/space/Wall.tsx',
     category: 'space',
-    does: 'The wall with the door in it, in four parts.',
+    does: 'The wall with the opening in it, in three parts.',
     props: [
-      { name: 'part', type: "'face' | 'reveal' | 'leaf' | 'spill'", default: 'required', description: 'The near side, the thickness, the door itself, the light that falls in' },
+      { name: 'part', type: "'face' | 'reveal' | 'spill'", default: 'required', description: 'The near side with its frame, the thickness, the light that falls in' },
     ],
     a11y: ['Decoration'],
   },

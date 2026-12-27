@@ -23,7 +23,7 @@ export default {
     },
   },
   path: { title: 'Von Damaskus nach Helsinki.' },
-  stops: { label: 'Der Weg durch diese Seite', door: 'Die Tür', work: 'Die Arbeiten', path: 'Der Weg hierher', shore: 'Das andere Ufer' },
+  stops: { label: 'Der Weg durch diese Seite', door: 'Start', work: 'Die Arbeiten', path: 'Der Weg hierher', contact: 'Kontakt' },
 
   works: {
     groups: { all: 'Alle', flagship: 'Produkte', strategy: 'Strategie und KI', games: 'Spiele' },
@@ -39,7 +39,7 @@ export default {
       jobseeking: 'Nachvollziehbare Passung nach ==Fähigkeiten, Arbeitsweg, Schichten und Gehalt==',
     },
   },
-  complexity: 'Unternehmenssoftware scheitert selten an zu wenigen Funktionen. Sie wird schwierig, wenn ==die Komplexität die Nutzer überfordert.==',
+  complexity: 'Ich mache ==Komplexes verständlich.==',
   careerHeading: 'Beruflicher Werdegang',
   career: [
     {
@@ -65,7 +65,6 @@ export default {
       points: ['Etablierte mobile UX-Muster, regelmäßige Usability-Tests und grundlegende Komponentenbibliotheken.'],
     },
   ],
-  about: 'Ich arbeite mit Produktmanagement, Designsystemen und Frontend-Architektur und übersetze strategische Roadmaps in testbare, produktionsreife Software.',
   capabilitiesHeading: 'Kernkompetenzen',
   capabilities: [
     {

@@ -10,7 +10,7 @@ import Scene from '@/design-system/space/Scene';
 import { Stop, useWalkStep } from '@/design-system/space/walk';
 import { useAnalyticsTracking } from '../../../seo/AnalyticsProvider';
 import { approach } from './approach';
-import { LOOK, plans } from './plans';
+import { LOOK, MOMENT, plans } from './plans';
 
 export type WorkEntry = { slug: string; title: string; line: string; href: string };
 
@@ -73,7 +73,7 @@ export default function Work({
       className="home-work"
       scene={
         <div className="stop-scene">
-          <Scene camera={{ x: 0, y: 0, z: 2, tilt: LOOK.work.wide }} />
+          <Scene camera={{ x: 0, y: 0, z: 2, tilt: LOOK.work.wide, pan: 0.06, story: MOMENT.work }} />
         </div>
       }
     >

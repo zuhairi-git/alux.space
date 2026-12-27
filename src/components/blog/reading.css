@@ -8,7 +8,6 @@
 
 /* ── The title and the window ───────────────────────────── */
 .reading-top {
-  --boards-fade: linear-gradient(black 46%, transparent 84%);
   padding: calc(var(--header-height) + clamp(0.5rem, 1.6svh, 1.25rem)) var(--page-gutter) 0;
 }
 .reading-title {

@@ -10,7 +10,7 @@ import { LINKEDIN_URL } from '@/data/links';
  */
 export default function Closing({ copy, locale }: { copy: HomeLocaleCopy; locale: string }) {
   return (
-    <section id="contact" data-marker={copy.stops.shore} aria-labelledby="contact-title" className="home-closing">
+    <section id="contact" data-marker={copy.stops.contact} aria-labelledby="contact-title" className="home-closing">
       <div className="home-question">
         <h2 id="contact-title" className="home-large">
           {copy.contactTitle}

@@ -55,7 +55,6 @@ function Approach({ picture, children }: { picture: DoorPicture; children: React
   const board = useRef<HTMLDivElement>(null);
   const view = useRef<HTMLDivElement>(null);
   const reveal = useRef<HTMLDivElement>(null);
-  const leaf = useRef<HTMLDivElement>(null);
   const shade = useRef<HTMLDivElement>(null);
   const place = useRef<Place | null>(null);
   /** What was drawn last. */
@@ -63,12 +62,10 @@ function Approach({ picture, children }: { picture: DoorPicture; children: React
 
   const draw = useCallback(() => {
     const { position, mode } = now.current;
-    const [near, wall, picture, edge, hung] = [plane.current, board.current, view.current, reveal.current, leaf.current];
-    const hinge = hung?.firstElementChild as HTMLElement | null;
-    if (!near || !wall || !picture || !edge || !hung || !hinge) return;
+    const [near, wall, picture, edge] = [plane.current, board.current, view.current, reveal.current];
+    if (!near || !wall || !picture || !edge) return;
     if (position === null || !place.current) {
-      clearPlace(near, picture, edge, hung, words.current, shade.current);
-      hinge.style.removeProperty('--open');
+      clearPlace(near, picture, edge, words.current, shade.current);
       near.style.removeProperty('--written');
       near.removeAttribute('data-inside');
       return;
@@ -91,16 +88,9 @@ function Approach({ picture, children }: { picture: DoorPicture; children: React
     // What is further away than the face of the wall moves less than it does.
     const camera = { x: off.x - doorX / scale, y: off.y - doorY / scale };
     const eye = `${(400 * unit - off.x).toFixed(1)}px ${(centre[1] * unit - off.y).toFixed(1)}px`;
-    const hang = (element: HTMLElement, distance: number, size: number) => {
-      const within = (1 - z) / (distance - z);
-      element.style.transformOrigin = eye;
-      element.style.transform = `translate(${(camera.x * (1 - within)).toFixed(1)}px, ${(camera.y * (1 - within)).toFixed(1)}px) scale(${(size * within).toFixed(4)})`;
-    };
-    hang(edge, depth, 1);
-    const inside = 1 + (depth - 1) * 0.4;
-    hang(hung, inside, inside);
-    hinge.style.setProperty('--open', mix(0.5, 1, ease(0, 0.42, walked)).toFixed(3));
-    hinge.toggleAttribute('data-walking', position > 0);
+    const within = (1 - z) / (depth - z);
+    edge.style.transformOrigin = eye;
+    edge.style.transform = `translate(${(camera.x * (1 - within)).toFixed(1)}px, ${(camera.y * (1 - within)).toFixed(1)}px) scale(${within.toFixed(4)})`;
 
     // The picture is close behind the wall. It grows with the door until it fills the screen,
     // and then only as much as one more step brings.
@@ -174,7 +164,7 @@ function Approach({ picture, children }: { picture: DoorPicture; children: React
             <span className="case-reserve" data-fit-within />
           </div>
           <div className="case-doorway">
-            <Doorway picture={picture} priority board={board} view={view} reveal={reveal} leaf={leaf} />
+            <Doorway picture={picture} priority board={board} view={view} reveal={reveal} />
           </div>
         </div>
       </div>

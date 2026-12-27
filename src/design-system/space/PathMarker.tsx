@@ -7,8 +7,8 @@ import { currentStop, markGround, pathPosition, readStops, type PathStop } from 
 import './space.css';
 
 /**
- * The path through this page at the outer edge of the view: a jetty seen from above, with a
- * plank for every stop, and a lantern where you are. It is built from what the page marks as
+ * The path through this page at the outer edge of the view: one line, with a
+ * notch for every stop, and a light where you are. It is built from what the page marks as
  * stops (an id and data-marker), after the page is there, so no words appear twice in the
  * HTML. It shows on wide screens only; the page itself has every link that it has.
  * It also tells the header whether a wall or the sky is behind it (markGround).
@@ -82,7 +82,7 @@ export default function PathMarker({ label }: { label: string }) {
         ))}
       </ol>
       <span className="path-walked" aria-hidden="true" />
-      <span className="path-lantern" aria-hidden="true">
+      <span className="path-light" aria-hidden="true">
         <span />
       </span>
     </nav>

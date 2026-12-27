@@ -4,21 +4,22 @@ import { useCallback, useEffect, useRef, type CSSProperties } from 'react';
 import { getButtonClassName } from '@/components/ui/button-classes';
 import { useWorld } from '@/context/WorldContext';
 import type { HomeLocaleCopy } from '@/data/homeCopy';
-import { beside, ease, linear, VANISH } from '@/design-system/space/camera';
+import { linear, project, sighted, VANISH } from '@/design-system/space/camera';
 import { clearPlace } from '@/design-system/space/place';
 import Scene from '@/design-system/space/Scene';
 import { Stop, useWalk, useWalkStep } from '@/design-system/space/walk';
 import Wall from '@/design-system/space/Wall';
-import { doors } from '@/scenery/doors';
+import { doors, HEART } from '@/scenery/doors';
 import { marked } from '@/utils/marked';
 import { useAnalyticsTracking } from '../../../seo/AnalyticsProvider';
 import { cameraAt, THROUGH, type Door as DoorPlace } from './plans';
 
-/** Where the boathouse stands. The same in every language. */
+/** Where Ali works: Helsinki. The same in every language. */
 const COORDINATES = '60.17° N 24.94° E';
+const START = { x: 0, y: 0, z: 0 };
 
 /**
- * Stop 1. You stand in front of a wall with a door in it, and the opening grows as you walk.
+ * Stop 1. You stand in front of a wall with an opening in it, and the opening grows as you walk.
  * Everything here lies on one plane, which is stretched around your eye.
  */
 export default function Door({
@@ -37,53 +38,36 @@ export default function Door({
   const { world } = useWorld();
   const { mode, direction } = useWalk();
   const { trackEvent } = useAnalyticsTracking();
-  const { centre, depth, leaf: hanging, sight } = doors[world];
+  const { centre, depth } = doors[world];
   const plane = useRef<HTMLDivElement>(null);
   const words = useRef<HTMLDivElement>(null);
   const board = useRef<HTMLDivElement>(null);
   const reveal = useRef<HTMLDivElement>(null);
-  const leaf = useRef<HTMLDivElement>(null);
   const eye = useRef({ x: 0, y: 0 });
-  const welcomed = useRef(false);
   /** The position that was drawn last. */
   const now = useRef(0);
 
-  /** Draws the wall, what hangs in it and its far edge as seen from `position`. */
+  /** Draws the wall and its far edge as seen from `position`. */
   const draw = useCallback(
     (position: number) => {
       now.current = position;
       const near = plane.current;
-      const [edge, hung] = [reveal.current, leaf.current];
-      const hinge = hung?.firstElementChild as HTMLElement | null;
-      if (!near || !edge || !hung || !hinge) return;
-      // The door opens fully before you walk through it. Setting off cuts its welcome short.
-      if (position > 0) hinge.style.setProperty('--open', ease(0, 33, position).toFixed(3));
-      else hinge.style.removeProperty('--open');
-      hinge.toggleAttribute('data-walking', position > 0);
-      if (position > 1 && !welcomed.current) {
-        welcomed.current = true;
-        hinge.getAnimations({ subtree: true }).forEach((animation) => animation.updatePlaybackRate(4));
-      }
+      const edge = reveal.current;
+      if (!near || !edge) return;
       const camera = cameraAt(position, mode, place);
       const { offsetWidth: width, offsetHeight: height } = near;
       near.toggleAttribute('data-behind', camera.z >= THROUGH);
       if (camera.z >= THROUGH) return;
       const scale = 1 / (1 - camera.z);
       const { x, y } = eye.current;
-      const within = (distance: number) => (1 - camera.z) / (distance - camera.z);
-      // The board is mirrored as a whole, so what hangs in it always moves the same way.
-      const set = (element: HTMLElement, distance: number, size: number) => {
-        element.style.transform = `translate(${(camera.x * width * (1 - within(distance))).toFixed(1)}px, 0) scale(${(size * within(distance)).toFixed(4)})`;
-      };
       near.style.transformOrigin = `${x}px ${y}px`;
       near.style.transform =
         position === 0
           ? ''
           : `translate3d(${(-direction * camera.x * width * scale).toFixed(1)}px, ${(((camera.tilt ?? 0) - place.tilt) * height).toFixed(1)}px, 0) scale(${scale.toFixed(4)})`;
-      set(edge, depth, 1);
-      // The leaf hangs inside the wall and is drawn as you see it from where you start.
-      const inside = 1 + (depth - 1) * 0.4;
-      set(hung, inside, inside);
+      // The board is mirrored as a whole, so its far edge always moves the same way.
+      const within = (1 - camera.z) / (depth - camera.z);
+      edge.style.transform = `translate(${(camera.x * width * (1 - within)).toFixed(1)}px, 0) scale(${within.toFixed(4)})`;
       // Everything written on the wall slides away beside you.
       // On a phone it would pass under the header, so there it goes sooner.
       const written = 1 - (mode === 'compact' ? linear(1.03, 1.3, scale) : linear(1.06, 1.5, scale));
@@ -103,7 +87,7 @@ export default function Door({
     const measure = () => {
       const near = plane.current;
       const box = board.current;
-      if (!near || !box || !reveal.current || !leaf.current) return;
+      if (!near || !box || !reveal.current) return;
       let left = 0;
       let top = 0;
       for (let node: HTMLElement | null = box; node && node !== near; node = node.offsetParent as HTMLElement | null) {
@@ -113,23 +97,23 @@ export default function Door({
       const unit = box.offsetWidth / 800;
       const at = (x: number) => (left + (direction === 1 ? x : 800 - x) * unit) / near.offsetWidth;
       const door = { x: at(centre[0]), y: (top + centre[1] * unit) / near.offsetHeight };
-      // On a phone the door is low on the screen, so you start out looking down at it.
-      const tilt = near.offsetWidth < 768 ? Math.max(0, door.y - VANISH.y + 0.05) : 0;
+      // You start out looking at the heart of the scene: it is in the middle of the opening.
+      const across = sighted(HEART, near.offsetWidth, near.offsetHeight);
+      const { scale } = project(HEART, START, START);
+      const tilt = Math.max(0, door.y - VANISH.y - across.y * scale);
       eye.current = { x: near.offsetWidth * VANISH.x, y: near.offsetHeight * (VANISH.y + tilt) };
       const inBoard = direction === 1 ? eye.current.x - left : left + box.offsetWidth - eye.current.x;
-      reveal.current.style.transformOrigin = leaf.current.style.transformOrigin = `${inBoard}px ${eye.current.y - top}px`;
-      // Beside the leaf you see only a part of the view: the part with what you walk toward.
-      const gap = centre[0] - (hanging.hinge - centre[0]) * hanging.ajar;
-      const pan = (at(gap) - VANISH.x) * direction - beside(sight, near.offsetWidth, near.offsetHeight);
-      const next = { x: (door.x - VANISH.x) * direction, tilt, pan: Math.max(-0.24, Math.min(0.24, pan)) };
-      if (Math.abs(next.x - place.x) + Math.abs(next.tilt - place.tilt) + Math.abs(next.pan - place.pan) > 0.001) onMeasure(next);
+      reveal.current.style.transformOrigin = `${inBoard}px ${eye.current.y - top}px`;
+      const pan = (door.x - VANISH.x) * direction - across.x * scale;
+      const next = { x: (door.x - VANISH.x) * direction, tilt, pan: Math.max(-0.24, Math.min(0.24, pan)), across: across.x, low: Math.max(0, 760 / near.offsetHeight - 1) * 0.55 };
+      if (Math.abs(next.x - place.x) + Math.abs(next.tilt - place.tilt) + Math.abs(next.pan - place.pan) + Math.abs(next.across - place.across) + Math.abs(next.low - place.low) > 0.001) onMeasure(next);
       else draw(now.current);
     };
     measure();
     const observer = new ResizeObserver(measure);
     if (board.current) observer.observe(board.current);
     return () => observer.disconnect();
-  }, [centre, hanging, sight, direction, place, draw, onMeasure]);
+  }, [centre, direction, place, draw, onMeasure]);
 
   const lines = copy.headline.split('\n');
   return (
@@ -152,11 +136,6 @@ export default function Door({
             <div className="door-board" ref={board} style={{ '--far': depth } as CSSProperties}>
               <div className="door-far" ref={reveal}>
                 <Wall part="reveal" />
-              </div>
-              <div className="door-leaf" ref={leaf} aria-hidden="true">
-                <span className="door-hinge">
-                  <Wall part="leaf" />
-                </span>
               </div>
               <Wall part="face" />
               <span className="door-light" aria-hidden="true">

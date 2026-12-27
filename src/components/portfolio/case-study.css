@@ -147,7 +147,7 @@ html[dir='rtl'] :is(.case, .case-block) {
   -webkit-line-clamp: 2;
   overflow-wrap: anywhere;
 }
-/* The plank. */
+/* The notch. */
 .case-rail a::before {
   content: '';
   position: absolute;
@@ -159,7 +159,7 @@ html[dir='rtl'] :is(.case, .case-block) {
   transform-origin: var(--line-x) 50%;
   transition: transform 240ms var(--ease-out);
 }
-/* The lantern. */
+/* The light. */
 .case-rail a::after {
   content: '';
   position: absolute;
@@ -438,7 +438,7 @@ html[dir='rtl'] :is(.case, .case-block) {
 .case-points li {
   font: var(--type-body-weight) var(--type-body-size) / var(--type-body-line) var(--font-body);
 }
-/* A short plank before every line. */
+/* A short bar before every line. */
 :is(.case-points, .case-list) li::before {
   content: '';
   position: absolute;
@@ -623,7 +623,7 @@ html[dir='rtl'] :is(.case, .case-block) {
   position: relative;
   padding-block-start: 1.375rem;
 }
-/* Each hangs on a plank of the path. */
+/* Each hangs on a bar of the path. */
 .case-columns > li::before {
   content: '';
   position: absolute;
@@ -1343,7 +1343,6 @@ html[dir='rtl'] :is(.case, .case-block) {
   aspect-ratio: 16 / 9;
 }
 .case-window-view {
-  --picture-at: 70% 62%;
 }
 html[data-world='nebula'] .case-window {
   --window-radius: 6rem 2.5rem 6rem 2.5rem;

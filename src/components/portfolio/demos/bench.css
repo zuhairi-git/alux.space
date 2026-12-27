@@ -383,7 +383,7 @@
       linear-gradient(-45deg, transparent calc(50% - 0.8px), var(--foreground) calc(50% - 0.8px) calc(50% + 0.8px), transparent calc(50% + 0.8px)),
       var(--background);
   }
-  /* The lantern: where the run is now. */
+  /* The light: where the run is now. */
   [aria-current='step'] > .run-mark {
     scale: 1;
     border-color: var(--primary);

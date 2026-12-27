@@ -5,7 +5,7 @@
    things this site is made of standing in its light.
 
    .guide        the room: the list of sections and the page
-   .guide-list   the list: a line on the wall, a plank for every
+   .guide-list   the list: a line on the wall, a notch for every
                  group, a light where you are
    .guide-title  the name of a page beside its opening
    .guide-shelf        a board in the light, with something on it
@@ -71,7 +71,7 @@
 .guide-list > ul {
   position: relative;
 }
-/* The line, from the first plank to the last. */
+/* The line, from the first notch to the last. */
 .guide-list > ul::before {
   content: '';
   position: absolute;
@@ -935,7 +935,7 @@ html:is([data-motion='still']) .guide-follow-light {
   display: grid;
   justify-items: start;
 }
-.guide-lantern {
+.guide-light {
   position: relative;
   display: block;
   inline-size: 100%;
@@ -944,7 +944,7 @@ html:is([data-motion='still']) .guide-follow-light {
   /* The line moves with it, so the light can travel on its own percentage. */
   transform: translateX(0);
 }
-.guide-lantern::before {
+.guide-light::before {
   content: '';
   position: absolute;
   inset-block-start: 0.25rem;
@@ -955,10 +955,10 @@ html:is([data-motion='still']) .guide-follow-light {
   background: var(--primary);
   box-shadow: 0 0 0 6px color-mix(in srgb, var(--primary) 18%, transparent);
 }
-.guide-lantern[data-there] {
+.guide-light[data-there] {
   transform: translateX(calc(100% - 1rem));
 }
-[dir='rtl'] .guide-lantern[data-there] {
+[dir='rtl'] .guide-light[data-there] {
   transform: translateX(calc(-100% + 1rem));
 }
 .guide-wires li {

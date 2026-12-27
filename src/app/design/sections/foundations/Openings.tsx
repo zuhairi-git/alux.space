@@ -30,7 +30,6 @@ export default function OpeningsSection() {
             <li key={id}>
               <svg viewBox="80 0 640 850" aria-hidden="true">
                 <path d={doors[id].path} fill="var(--sc-wall-lit)" stroke="currentColor" strokeWidth="5" />
-                <path d={`M${doors[id].leaf.hinge} 440h14`} stroke="var(--primary)" strokeWidth="14" />
                 <path d="M80 790H720" stroke="currentColor" strokeWidth="3" opacity=".5" />
               </svg>
               <span className="type-h4">{enCatalog.worlds[id].name}</span>
@@ -39,8 +38,8 @@ export default function OpeningsSection() {
         </ul>
         <Note className="mt-10">
           <p>
-            A door is one line on a board of 800 by 850, with its sill at 790. The scene, the wall of doors, the small mark in
-            the header and every opening on a page are cut with it.
+            An opening is one line on a board of 800 by 850, with its sill at 790. Every opening on a page is cut with the outline of the
+            world you are in.
           </p>
         </Note>
       </Part>
@@ -80,14 +79,14 @@ export default function OpeningsSection() {
               <Picture name="room" className="guide-named-picture" />
             </span>
             <h3 className="type-h4">room</h3>
-            <p className="type-body text-quiet">The wall of a room with daylight on it, behind long text on Home.</p>
+            <p className="type-body text-quiet">The world with nothing in it, behind long text.</p>
           </li>
           <li>
             <span>
               <DoorMark world={world} className="guide-named-mark" />
             </span>
-            <h3 className="type-h4">The mark</h3>
-            <p className="type-body text-quiet">The door of the world in its smallest size, left ajar.</p>
+            <h3 className="type-h4">The outline</h3>
+            <p className="type-body text-quiet">The frame of the world in its smallest size.</p>
           </li>
         </ul>
       </Part>
@@ -106,7 +105,7 @@ export default function OpeningsSection() {
 import Picture from '@/design-system/space/Picture';
 
 // --unit is one unit of the wall; its parent is isolation: isolate, so the light stays behind the words
-<span className="lit-door" style={{ '--w': 520, '--h': 660 }} aria-hidden="true">
+<span className="lit-door" style={{ '--w': 500, '--h': 638 }} aria-hidden="true">
   <Opening />                 // the current world
   <Opening world="hextech" /> // or another one, inside data-world="hextech"
 </span>

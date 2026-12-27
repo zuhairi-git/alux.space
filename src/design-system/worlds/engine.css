@@ -1,7 +1,7 @@
 /* ============================================================
    ALUX WORLDS: what all five share
    ============================================================
-   A world is a wall with a door in it and a landscape behind the
+   A world is a wall with an opening in it and a scene behind the
    door. Where each part of it lives:
      scenes.css       every colour, in one table
      <world>.css      its typefaces, its manner, the shape of its corners
@@ -58,24 +58,24 @@ html[data-vt='reduced']::view-transition-new(root) {
   to { clip-path: var(--vt-open); }
 }
 html[data-vt-to='original'] {
-  --vt-shut: polygon(calc(var(--vt-x) + -0.01 * var(--vt-r)) calc(var(--vt-y) + 0.012 * var(--vt-r)), calc(var(--vt-x) + -0.01 * var(--vt-r)) calc(var(--vt-y) + -0.008 * var(--vt-r)), calc(var(--vt-x) + -0.005 * var(--vt-r)) calc(var(--vt-y) + -0.012 * var(--vt-r)), calc(var(--vt-x) + 0 * var(--vt-r)) calc(var(--vt-y) + -0.013 * var(--vt-r)), calc(var(--vt-x) + 0.005 * var(--vt-r)) calc(var(--vt-y) + -0.012 * var(--vt-r)), calc(var(--vt-x) + 0.01 * var(--vt-r)) calc(var(--vt-y) + -0.008 * var(--vt-r)), calc(var(--vt-x) + 0.01 * var(--vt-r)) calc(var(--vt-y) + 0.012 * var(--vt-r)));
-  --vt-open: polygon(calc(var(--vt-x) + -1.5 * var(--vt-r)) calc(var(--vt-y) + 1.86 * var(--vt-r)), calc(var(--vt-x) + -1.5 * var(--vt-r)) calc(var(--vt-y) + -1.26 * var(--vt-r)), calc(var(--vt-x) + -0.78 * var(--vt-r)) calc(var(--vt-y) + -1.74 * var(--vt-r)), calc(var(--vt-x) + 0 * var(--vt-r)) calc(var(--vt-y) + -1.89 * var(--vt-r)), calc(var(--vt-x) + 0.78 * var(--vt-r)) calc(var(--vt-y) + -1.74 * var(--vt-r)), calc(var(--vt-x) + 1.5 * var(--vt-r)) calc(var(--vt-y) + -1.26 * var(--vt-r)), calc(var(--vt-x) + 1.5 * var(--vt-r)) calc(var(--vt-y) + 1.86 * var(--vt-r)));
+  --vt-shut: polygon(calc(var(--vt-x) + -0.0124 * var(--vt-r)) calc(var(--vt-y) + 0.0173 * var(--vt-r)), calc(var(--vt-x) + -0.0124 * var(--vt-r)) calc(var(--vt-y) + -0.0019 * var(--vt-r)), calc(var(--vt-x) + -0.0114 * var(--vt-r)) calc(var(--vt-y) + -0.0066 * var(--vt-r)), calc(var(--vt-x) + -0.0087 * var(--vt-r)) calc(var(--vt-y) + -0.0106 * var(--vt-r)), calc(var(--vt-x) + -0.0047 * var(--vt-r)) calc(var(--vt-y) + -0.0133 * var(--vt-r)), calc(var(--vt-x) + 0 * var(--vt-r)) calc(var(--vt-y) + -0.0142 * var(--vt-r)), calc(var(--vt-x) + 0.0047 * var(--vt-r)) calc(var(--vt-y) + -0.0133 * var(--vt-r)), calc(var(--vt-x) + 0.0087 * var(--vt-r)) calc(var(--vt-y) + -0.0106 * var(--vt-r)), calc(var(--vt-x) + 0.0114 * var(--vt-r)) calc(var(--vt-y) + -0.0066 * var(--vt-r)), calc(var(--vt-x) + 0.0124 * var(--vt-r)) calc(var(--vt-y) + -0.0019 * var(--vt-r)), calc(var(--vt-x) + 0.0124 * var(--vt-r)) calc(var(--vt-y) + 0.0173 * var(--vt-r)));
+  --vt-open: polygon(calc(var(--vt-x) + -1.03 * var(--vt-r)) calc(var(--vt-y) + 1.44 * var(--vt-r)), calc(var(--vt-x) + -1.03 * var(--vt-r)) calc(var(--vt-y) + -0.156 * var(--vt-r)), calc(var(--vt-x) + -0.9516 * var(--vt-r)) calc(var(--vt-y) + -0.5502 * var(--vt-r)), calc(var(--vt-x) + -0.7283 * var(--vt-r)) calc(var(--vt-y) + -0.8843 * var(--vt-r)), calc(var(--vt-x) + -0.3942 * var(--vt-r)) calc(var(--vt-y) + -1.1076 * var(--vt-r)), calc(var(--vt-x) + 0 * var(--vt-r)) calc(var(--vt-y) + -1.186 * var(--vt-r)), calc(var(--vt-x) + 0.3942 * var(--vt-r)) calc(var(--vt-y) + -1.1076 * var(--vt-r)), calc(var(--vt-x) + 0.7283 * var(--vt-r)) calc(var(--vt-y) + -0.8843 * var(--vt-r)), calc(var(--vt-x) + 0.9516 * var(--vt-r)) calc(var(--vt-y) + -0.5502 * var(--vt-r)), calc(var(--vt-x) + 1.03 * var(--vt-r)) calc(var(--vt-y) + -0.156 * var(--vt-r)), calc(var(--vt-x) + 1.03 * var(--vt-r)) calc(var(--vt-y) + 1.44 * var(--vt-r)));
 }
 html[data-vt-to='nebula'] {
-  --vt-shut: polygon(calc(var(--vt-x) + -0.01 * var(--vt-r)) calc(var(--vt-y) + 0.012 * var(--vt-r)), calc(var(--vt-x) + -0.01 * var(--vt-r)) calc(var(--vt-y) + 0.002 * var(--vt-r)), calc(var(--vt-x) + -0.007 * var(--vt-r)) calc(var(--vt-y) + -0.008 * var(--vt-r)), calc(var(--vt-x) + -0 * var(--vt-r)) calc(var(--vt-y) + -0.014 * var(--vt-r)), calc(var(--vt-x) + 0.006 * var(--vt-r)) calc(var(--vt-y) + -0.012 * var(--vt-r)), calc(var(--vt-x) + 0.01 * var(--vt-r)) calc(var(--vt-y) + -0.004 * var(--vt-r)), calc(var(--vt-x) + 0.01 * var(--vt-r)) calc(var(--vt-y) + 0.012 * var(--vt-r)));
-  --vt-open: polygon(calc(var(--vt-x) + -1.55 * var(--vt-r)) calc(var(--vt-y) + 1.922 * var(--vt-r)), calc(var(--vt-x) + -1.55 * var(--vt-r)) calc(var(--vt-y) + 0.31 * var(--vt-r)), calc(var(--vt-x) + -1.116 * var(--vt-r)) calc(var(--vt-y) + -1.302 * var(--vt-r)), calc(var(--vt-x) + -0.062 * var(--vt-r)) calc(var(--vt-y) + -2.17 * var(--vt-r)), calc(var(--vt-x) + 0.992 * var(--vt-r)) calc(var(--vt-y) + -1.922 * var(--vt-r)), calc(var(--vt-x) + 1.488 * var(--vt-r)) calc(var(--vt-y) + -0.62 * var(--vt-r)), calc(var(--vt-x) + 1.55 * var(--vt-r)) calc(var(--vt-y) + 1.922 * var(--vt-r)));
+  --vt-shut: ellipse(calc(0.0122 * var(--vt-r)) calc(0.016 * var(--vt-r)) at var(--vt-x) var(--vt-y));
+  --vt-open: ellipse(calc(1.02 * var(--vt-r)) calc(1.33 * var(--vt-r)) at var(--vt-x) var(--vt-y));
 }
 html[data-vt-to='multiverse'] {
-  --vt-shut: polygon(calc(var(--vt-x) + -0.011 * var(--vt-r)) calc(var(--vt-y) + 0.013 * var(--vt-r)), calc(var(--vt-x) + -0.01 * var(--vt-r)) calc(var(--vt-y) + 0.002 * var(--vt-r)), calc(var(--vt-x) + -0.009 * var(--vt-r)) calc(var(--vt-y) + -0.012 * var(--vt-r)), calc(var(--vt-x) + 0 * var(--vt-r)) calc(var(--vt-y) + -0.013 * var(--vt-r)), calc(var(--vt-x) + 0.011 * var(--vt-r)) calc(var(--vt-y) + -0.014 * var(--vt-r)), calc(var(--vt-x) + 0.01 * var(--vt-r)) calc(var(--vt-y) + 0 * var(--vt-r)), calc(var(--vt-x) + 0.009 * var(--vt-r)) calc(var(--vt-y) + 0.013 * var(--vt-r)));
-  --vt-open: polygon(calc(var(--vt-x) + -1.68 * var(--vt-r)) calc(var(--vt-y) + 1.98 * var(--vt-r)), calc(var(--vt-x) + -1.56 * var(--vt-r)) calc(var(--vt-y) + 0.3 * var(--vt-r)), calc(var(--vt-x) + -1.38 * var(--vt-r)) calc(var(--vt-y) + -1.8 * var(--vt-r)), calc(var(--vt-x) + 0 * var(--vt-r)) calc(var(--vt-y) + -1.92 * var(--vt-r)), calc(var(--vt-x) + 1.62 * var(--vt-r)) calc(var(--vt-y) + -2.04 * var(--vt-r)), calc(var(--vt-x) + 1.5 * var(--vt-r)) calc(var(--vt-y) + 0 * var(--vt-r)), calc(var(--vt-x) + 1.38 * var(--vt-r)) calc(var(--vt-y) + 1.98 * var(--vt-r)));
+  --vt-shut: polygon(calc(var(--vt-x) + -0.0136 * var(--vt-r)) calc(var(--vt-y) + 0.0167 * var(--vt-r)), calc(var(--vt-x) + -0.0111 * var(--vt-r)) calc(var(--vt-y) + -0.0152 * var(--vt-r)), calc(var(--vt-x) + 0.0136 * var(--vt-r)) calc(var(--vt-y) + -0.0172 * var(--vt-r)), calc(var(--vt-x) + 0.0112 * var(--vt-r)) calc(var(--vt-y) + 0.0167 * var(--vt-r)));
+  --vt-open: polygon(calc(var(--vt-x) + -1.132 * var(--vt-r)) calc(var(--vt-y) + 1.392 * var(--vt-r)), calc(var(--vt-x) + -0.924 * var(--vt-r)) calc(var(--vt-y) + -1.264 * var(--vt-r)), calc(var(--vt-x) + 1.132 * var(--vt-r)) calc(var(--vt-y) + -1.432 * var(--vt-r)), calc(var(--vt-x) + 0.932 * var(--vt-r)) calc(var(--vt-y) + 1.392 * var(--vt-r)));
 }
 html[data-vt-to='hextech'] {
-  --vt-shut: polygon(calc(var(--vt-x) + -0.01 * var(--vt-r)) calc(var(--vt-y) + 0.012 * var(--vt-r)), calc(var(--vt-x) + -0.01 * var(--vt-r)) calc(var(--vt-y) + -0.007 * var(--vt-r)), calc(var(--vt-x) + -0.005 * var(--vt-r)) calc(var(--vt-y) + -0.013 * var(--vt-r)), calc(var(--vt-x) + 0 * var(--vt-r)) calc(var(--vt-y) + -0.013 * var(--vt-r)), calc(var(--vt-x) + 0.005 * var(--vt-r)) calc(var(--vt-y) + -0.013 * var(--vt-r)), calc(var(--vt-x) + 0.01 * var(--vt-r)) calc(var(--vt-y) + -0.007 * var(--vt-r)), calc(var(--vt-x) + 0.01 * var(--vt-r)) calc(var(--vt-y) + 0.012 * var(--vt-r)));
-  --vt-open: polygon(calc(var(--vt-x) + -1.56 * var(--vt-r)) calc(var(--vt-y) + 1.86 * var(--vt-r)), calc(var(--vt-x) + -1.56 * var(--vt-r)) calc(var(--vt-y) + -1.02 * var(--vt-r)), calc(var(--vt-x) + -0.78 * var(--vt-r)) calc(var(--vt-y) + -1.92 * var(--vt-r)), calc(var(--vt-x) + 0 * var(--vt-r)) calc(var(--vt-y) + -1.92 * var(--vt-r)), calc(var(--vt-x) + 0.78 * var(--vt-r)) calc(var(--vt-y) + -1.92 * var(--vt-r)), calc(var(--vt-x) + 1.56 * var(--vt-r)) calc(var(--vt-y) + -1.02 * var(--vt-r)), calc(var(--vt-x) + 1.56 * var(--vt-r)) calc(var(--vt-y) + 1.86 * var(--vt-r)));
+  --vt-shut: polygon(calc(var(--vt-x) + 0 * var(--vt-r)) calc(var(--vt-y) + -0.0143 * var(--vt-r)), calc(var(--vt-x) + 0.0124 * var(--vt-r)) calc(var(--vt-y) + -0.0071 * var(--vt-r)), calc(var(--vt-x) + 0.0124 * var(--vt-r)) calc(var(--vt-y) + 0.0071 * var(--vt-r)), calc(var(--vt-x) + 0 * var(--vt-r)) calc(var(--vt-y) + 0.0143 * var(--vt-r)), calc(var(--vt-x) + -0.0124 * var(--vt-r)) calc(var(--vt-y) + 0.0071 * var(--vt-r)), calc(var(--vt-x) + -0.0124 * var(--vt-r)) calc(var(--vt-y) + -0.0071 * var(--vt-r)));
+  --vt-open: polygon(calc(var(--vt-x) + 0 * var(--vt-r)) calc(var(--vt-y) + -1.19 * var(--vt-r)), calc(var(--vt-x) + 1.03 * var(--vt-r)) calc(var(--vt-y) + -0.595 * var(--vt-r)), calc(var(--vt-x) + 1.03 * var(--vt-r)) calc(var(--vt-y) + 0.595 * var(--vt-r)), calc(var(--vt-x) + 0 * var(--vt-r)) calc(var(--vt-y) + 1.19 * var(--vt-r)), calc(var(--vt-x) + -1.03 * var(--vt-r)) calc(var(--vt-y) + 0.595 * var(--vt-r)), calc(var(--vt-x) + -1.03 * var(--vt-r)) calc(var(--vt-y) + -0.595 * var(--vt-r)));
 }
 html[data-vt-to='trisolaris'] {
-  --vt-shut: polygon(calc(var(--vt-x) + -0.007 * var(--vt-r)) calc(var(--vt-y) + 0.014 * var(--vt-r)), calc(var(--vt-x) + -0.007 * var(--vt-r)) calc(var(--vt-y) + 0 * var(--vt-r)), calc(var(--vt-x) + -0.007 * var(--vt-r)) calc(var(--vt-y) + -0.014 * var(--vt-r)), calc(var(--vt-x) + 0 * var(--vt-r)) calc(var(--vt-y) + -0.014 * var(--vt-r)), calc(var(--vt-x) + 0.007 * var(--vt-r)) calc(var(--vt-y) + -0.014 * var(--vt-r)), calc(var(--vt-x) + 0.007 * var(--vt-r)) calc(var(--vt-y) + 0 * var(--vt-r)), calc(var(--vt-x) + 0.007 * var(--vt-r)) calc(var(--vt-y) + 0.014 * var(--vt-r)));
-  --vt-open: polygon(calc(var(--vt-x) + -1.224 * var(--vt-r)) calc(var(--vt-y) + 2.38 * var(--vt-r)), calc(var(--vt-x) + -1.224 * var(--vt-r)) calc(var(--vt-y) + 0 * var(--vt-r)), calc(var(--vt-x) + -1.224 * var(--vt-r)) calc(var(--vt-y) + -2.38 * var(--vt-r)), calc(var(--vt-x) + 0 * var(--vt-r)) calc(var(--vt-y) + -2.38 * var(--vt-r)), calc(var(--vt-x) + 1.224 * var(--vt-r)) calc(var(--vt-y) + -2.38 * var(--vt-r)), calc(var(--vt-x) + 1.224 * var(--vt-r)) calc(var(--vt-y) + 0 * var(--vt-r)), calc(var(--vt-x) + 1.224 * var(--vt-r)) calc(var(--vt-y) + 2.38 * var(--vt-r)));
+  --vt-shut: circle(calc(0.012 * var(--vt-r)) at var(--vt-x) var(--vt-y));
+  --vt-open: circle(calc(1.02 * var(--vt-r)) at var(--vt-x) var(--vt-y));
 }
 
 /* For browsers without View Transitions: a wall in the colour of the
@@ -208,36 +208,44 @@ html[data-vt-to='trisolaris'] {
   50% { opacity: 0.45; }
 }
 
-/* ── 6. Loader: the light in the doorway ──────────────────── */
-/* The door of the world, and its light, which rises and sinks behind it.
-   src/components/worlds/WorldLoader.tsx draws the door from src/scenery. */
+/* ── 6. Loaders: the mark in the frame of its world ────────── */
+/* Drawn on a stage of 120px and scaled per size, so orbits and paths stay exact
+   (WorldLoader.tsx). Physical left and top on purpose: a loader has no reading direction. */
 .world-loader {
   display: inline-grid;
   justify-items: center;
-  color: var(--foreground);
+  color: var(--sc-accent);
   vertical-align: middle;
 }
-.world-loader__door {
-  display: block;
-  inline-size: auto;
+.world-loader__frame {
+  position: relative;
+  inline-size: var(--world-loader-size);
   block-size: var(--world-loader-size);
+}
+.world-loader__stage {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 120px;
+  height: 120px;
+  transform: scale(var(--wl-scale));
+  transform-origin: 0 0;
+}
+.world-loader__stage > * {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+.wl-svg {
+  width: 120px;
+  height: 120px;
   overflow: visible;
 }
-.world-loader--sm { --world-loader-size: 24px; }
-.world-loader--md { --world-loader-size: 72px; }
-.world-loader--lg { --world-loader-size: 132px; }
-.world-loader__sky { stop-color: var(--sc-sky-1); }
-.world-loader__low { stop-color: var(--sc-sky-4); }
-.world-loader__water { fill: var(--sc-water-1); }
-.world-loader__light { fill: var(--sc-glow); }
-.world-loader__frame { fill: none; stroke: currentColor; stroke-width: var(--loader-line, 12); }
-.world-loader--sm { --loader-line: 34; }
-.world-loader__light {
-  animation: loader-light 2.6s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
-}
-@keyframes loader-light {
-  from { transform: translateY(150px); }
-  to { transform: translateY(-190px); }
+.world-loader--sm { --world-loader-size: 24px; --wl-scale: 0.2; }
+.world-loader--md { --world-loader-size: 72px; --wl-scale: 0.6; }
+.world-loader--lg { --world-loader-size: 132px; --wl-scale: 1.1; }
+.wl-glyph {
+  fill: currentColor;
 }
 .world-loader__label {
   margin-block-start: var(--space-4);
@@ -245,6 +253,193 @@ html[data-vt-to='trisolaris'] {
   font-size: var(--type-ui-body-size);
   color: var(--muted-foreground);
 }
+
+/* Original: a precise ring that never says how long. */
+[data-loader='original'] .wl-track {
+  fill: none;
+  stroke: currentColor;
+  stroke-opacity: 0.14;
+  stroke-width: 3;
+}
+[data-loader='original'] .wl-arc {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 22 78;
+  transform-origin: 60px 60px;
+  animation: wl-spin 1.1s linear infinite;
+}
+@keyframes wl-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Nebula: light in orbit around the mark, in a field of stars. */
+[data-loader='nebula'] .wl-star {
+  fill: var(--sc-ink);
+  animation: wl-nebula-twinkle 2.4s ease-in-out infinite;
+  animation-delay: calc(var(--i) * -0.37s);
+}
+[data-loader='nebula'] .wl-ring {
+  fill: none;
+  stroke: var(--sc-accent);
+  stroke-opacity: 0.28;
+  stroke-width: 1;
+}
+[data-loader='nebula'] .wl-glyph {
+  fill: var(--sc-accent);
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--sc-accent) 80%, transparent));
+}
+[data-loader='nebula'] .wl-orbiter {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 10px 2px currentColor;
+  offset-path: path('M 14.32 80.34 A 50 19 -24 1 1 105.68 39.66 A 50 19 -24 1 1 14.32 80.34');
+  offset-rotate: 0deg;
+  animation: wl-orbit 2.6s linear infinite;
+}
+[data-loader='nebula'] .wl-orbiter--a { color: var(--sc-accent); }
+[data-loader='nebula'] .wl-orbiter--b {
+  color: var(--sc-trim-2);
+  width: 5px;
+  height: 5px;
+  offset-path: path('M 24.38 37.74 A 42 15 32 1 1 95.62 82.26 A 42 15 32 1 1 24.38 37.74');
+  animation-duration: 3.3s;
+  animation-direction: reverse;
+}
+[data-loader='nebula'] .wl-orbiter--c {
+  color: var(--sc-trim-3);
+  width: 4px;
+  height: 4px;
+  animation-delay: -1.3s;
+}
+@keyframes wl-orbit {
+  from { offset-distance: 0%; }
+  to { offset-distance: 100%; }
+}
+@keyframes wl-nebula-twinkle {
+  0%, 100% { opacity: 0.15; }
+  50% { opacity: 0.9; }
+}
+
+/* Multiverse: a panel that bursts, its colour plates off register. */
+[data-loader='multiverse'] .wl-mv-dots {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--sc-trim-1) 30%, transparent 34%) 0 0 / 9px 9px;
+  mask-image: radial-gradient(circle, black 30%, transparent 70%);
+  opacity: 0.6;
+  animation: mv-dots-pulse 0.8s steps(4, jump-none) infinite alternate;
+}
+[data-loader='multiverse'] .wl-mv-burst polygon {
+  fill: var(--sc-trim-3);
+  stroke: var(--sc-structure);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+[data-loader='multiverse'] .wl-mv-burst {
+  transform-origin: 60px 60px;
+  animation: mv-burst-turn 1.2s steps(6, jump-none) infinite;
+}
+[data-loader='multiverse'] .wl-mv-panel {
+  left: 30px;
+  top: 30px;
+  width: 60px;
+  height: 60px;
+  background: var(--sc-panel-rim);
+  border: 3px solid var(--sc-structure);
+  box-shadow: 4px 4px 0 0 var(--sc-structure);
+  rotate: -5deg;
+  animation: mv-panel-pop 1.2s steps(4, jump-none) infinite;
+}
+[data-loader='multiverse'] .wl-mv-ink { fill: var(--sc-structure); }
+[data-loader='multiverse'] .wl-mv-ghost--c { fill: var(--sc-trim-2); animation: mv-ghost-c 0.34s steps(2, jump-none) infinite; }
+[data-loader='multiverse'] .wl-mv-ghost--m { fill: var(--sc-trim-1); animation: mv-ghost-m 0.34s steps(2, jump-none) infinite; }
+[data-loader='multiverse'] .wl-mv-ghost,
+[data-loader='multiverse'] .wl-mv-ink { mix-blend-mode: multiply; }
+@keyframes mv-dots-pulse { to { transform: scale(1.12); } }
+@keyframes mv-burst-turn { to { transform: rotate(60deg); } }
+@keyframes mv-panel-pop {
+  0%, 100% { transform: scale(1); }
+  25% { transform: scale(1.08); }
+  50% { transform: scale(0.96); }
+}
+@keyframes mv-ghost-c { from { translate: -3px 1px; } to { translate: -1px -1px; } }
+@keyframes mv-ghost-m { from { translate: 3px -1px; } to { translate: 1px 2px; } }
+
+/* Hextech: hexagons that turn against each other and charge the core. */
+[data-loader='hextech'] .wl-hx-rays line {
+  stroke: var(--sc-trim-1);
+  stroke-width: 2;
+  opacity: 0.18;
+  animation: hx-ray 1.8s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 0.15s);
+}
+[data-loader='hextech'] .wl-hx-outer {
+  fill: none;
+  stroke: var(--sc-trim-1);
+  stroke-width: 2.5;
+  transform-origin: 60px 60px;
+  animation: wl-spin 10s linear infinite;
+}
+[data-loader='hextech'] .wl-hx-inner {
+  fill: none;
+  stroke: var(--sc-trim-3);
+  stroke-width: 2;
+  stroke-dasharray: 26 24;
+  transform-origin: 60px 60px;
+  animation: hx-dash 2.2s linear infinite, hx-counter 7s linear infinite;
+}
+[data-loader='hextech'] .wl-hx-core {
+  fill: color-mix(in srgb, var(--sc-trim-3) 20%, transparent);
+  stroke: color-mix(in srgb, var(--sc-trim-3) 60%, transparent);
+  stroke-width: 1;
+  transform-origin: 60px 60px;
+  animation: hx-core 2.2s ease-in-out infinite;
+}
+[data-loader='hextech'] .wl-glyph {
+  fill: var(--sc-ink);
+  filter: drop-shadow(0 0 5px var(--sc-trim-3));
+}
+@keyframes hx-ray {
+  0%, 100% { opacity: 0.18; }
+  30% { opacity: 1; }
+}
+@keyframes hx-dash {
+  to { stroke-dashoffset: -100; }
+}
+@keyframes hx-counter {
+  to { transform: rotate(-360deg); }
+}
+@keyframes hx-core {
+  0%, 100% { transform: scale(0.9); opacity: 0.7; }
+  50% { transform: scale(1.08); opacity: 1; }
+}
+
+/* Trisolaris: three suns on the figure eight, a real solution of the three-body problem. */
+[data-loader='trisolaris'] .wl-ts-orbit {
+  fill: none;
+  stroke: var(--sc-accent);
+  stroke-opacity: 0.4;
+  stroke-width: 1;
+  stroke-dasharray: 2 4;
+}
+[data-loader='trisolaris'] .wl-body {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, var(--sc-panel-rim) 0 12%, var(--sun) 40%, color-mix(in srgb, var(--sun) 45%, var(--sc-shadow)) 100%);
+  box-shadow: 0 0 0 3px var(--sc-wall), 0 0 0 4px color-mix(in srgb, var(--sun) 55%, transparent), 0 0 14px var(--sun);
+  offset-path: path('M60,60 C80,36 106,36 106,60 C106,84 80,84 60,60 C40,36 14,36 14,60 C14,84 40,84 60,60');
+  offset-rotate: 0deg;
+  animation: wl-orbit 4.2s linear infinite;
+}
+[data-loader='trisolaris'] .wl-body--a { --sun: var(--sc-trim-1); }
+[data-loader='trisolaris'] .wl-body--b { --sun: var(--sc-trim-2); width: 10px; height: 10px; animation-delay: -1.4s; }
+[data-loader='trisolaris'] .wl-body--c { --sun: var(--sc-trim-3); width: 8px; height: 8px; animation-delay: -2.8s; }
 
 /* ── 7. Without movement ──────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {

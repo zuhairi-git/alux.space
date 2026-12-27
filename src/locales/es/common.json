@@ -231,23 +231,23 @@
     "label": "Mundo",
     "original": {
       "name": "Original",
-      "tagline": "Una casa de botes junto al mar"
+      "tagline": "La identidad ALUX"
     },
     "nebula": {
       "name": "Nebulosa",
-      "tagline": "Un barco sobre las nubes"
+      "tagline": "Atmósfera celeste"
     },
     "multiverse": {
       "name": "Multiverso",
-      "tagline": "Una ciudad impresa en tinta"
+      "tagline": "Tinta, trama y movimiento"
     },
     "hextech": {
       "name": "Hextech",
-      "tagline": "Un taller junto al canal"
+      "tagline": "Artesanía e ingeniería arcana"
     },
     "trisolaris": {
       "name": "Trisolaris",
-      "tagline": "Una estación que escucha el cielo"
+      "tagline": "Física al borde de lo conocido"
     }
   },
   "appearance": {
@@ -264,11 +264,11 @@
   "worldExplorer": {
     "open": "Elegir otro mundo",
     "title": "Elige tu mundo",
-    "subtitle": "Detrás de cada puerta está el mismo sitio, con otra luz.",
+    "subtitle": "El mismo sitio, en cinco mundos. Elige el que más te guste.",
     "current": "Estás aquí",
     "preparing": "Preparando {{world}}…",
     "entered": "Ahora en {{world}}",
-    "close": "Cerrar la pared de puertas",
+    "close": "Cerrar el selector de mundos",
     "worldsLabel": "Mundos",
     "degraded": "Parte de {{world}} aún se está cargando y aparecerá en breve.",
     "inspiredBy": "Inspirado en {{title}}",

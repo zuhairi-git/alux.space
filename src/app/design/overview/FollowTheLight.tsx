@@ -12,8 +12,8 @@ const PARTS = [
     text: 'A page starts in front of a wall. It is quiet and lit from one side, and the words stand on it. There are no boxes to put them in.',
   },
   {
-    title: 'A door',
-    text: 'One opening shows the world outside. It is the only spectacular thing on a page, so you always know where to look first.',
+    title: 'An opening',
+    text: 'One opening shows the world behind it. It is the only spectacular thing on a page, so you always know where to look first.',
   },
   {
     title: 'A way',
@@ -33,7 +33,7 @@ const walked = track([0, 0], [0.44, 0], [0.74, 1.9], [1, 3.3]);
 /** Outside you look up a little, at the light. */
 const lookUp = track([0.44, 0], [0.8, 0.02], [1, 0.12]);
 const cameraAt = (way: number): Camera => ({ x: 0, y: 0, z: walked(way), tilt: lookUp(way) });
-/** Where the door stands open and you see all four parts: the view without motion. */
+/** Where the light falls in and you see all four parts: the view without motion. */
 const WHOLE = 0.42;
 
 /** The four parts of every page, one after the other on a stage that stays beside the words. */
@@ -52,7 +52,6 @@ export default function FollowTheLight() {
       const z = walked(way);
       near.hidden = z >= 0.92;
       near.style.transform = z > 0 ? `scale(${(1 / (1 - Math.min(z, 0.95))).toFixed(4)})` : '';
-      near.style.setProperty('--open', ease(0.14, 0.42, way).toFixed(3));
       near.querySelector<HTMLElement>('.door-light')!.style.opacity = (ease(0.12, 0.34, way) * 0.86).toFixed(3);
       steps.current?.style.setProperty('--at', way.toFixed(4));
     },
@@ -67,11 +66,6 @@ export default function FollowTheLight() {
           <div className="door-board">
             <div className="door-far">
               <Wall part="reveal" />
-            </div>
-            <div className="door-leaf">
-              <span className="door-hinge" data-walking="">
-                <Wall part="leaf" />
-              </span>
             </div>
             <Wall part="face" />
             <span className="door-light">

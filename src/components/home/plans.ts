@@ -1,5 +1,6 @@
-import { linear, track, type Camera } from '@/design-system/space/camera';
+import { ease, linear, project, track, type Camera } from '@/design-system/space/camera';
 import type { WalkMode, WalkPlan } from '@/design-system/space/walk';
+import { HEART } from '@/scenery/doors';
 
 /**
  * The walk on Home, in hundredths of a screen. A stop holds the screen between `from` and
@@ -45,17 +46,19 @@ export const DISSOLVE = 60;
 
 /** How far the view looks up: the horizon is at 58% of the screen, plus this. The more there is to read, the more sky. */
 export const LOOK = {
-  work: { wide: 0.25, compact: 0.35 },
-  path: { wide: 0.06, compact: 0.27 },
-  // The light in the distance is right behind Ali, not above his head.
-  about: { wide: 0.32, compact: 0.35 },
+  work: { wide: 0.25, compact: 0.54 },
+  path: { wide: 0.23, compact: 0.38 },
+  about: { wide: 0.3, compact: 0.4 },
   skills: { wide: 0.28, compact: 0.36 },
-  voices: { wide: 0.36, compact: 0.38 },
-  writing: { wide: 0.39, compact: 0.39 },
+  voices: { wide: 0.36, compact: 0.5 },
+  writing: { wide: 0.39, compact: 0.44 },
 } as const;
 
-/** At the work the view moves aside on wide screens, so the lighthouse stands beside the list. */
-const BESIDE = 0.075;
+/** Which part of the story stands behind each stop when nothing moves. */
+export const MOMENT = { work: 0.12, path: 0.34, about: 0.42, skills: 0.56, voices: 0.75, writing: 0.9 } as const;
+
+/** How far beside the middle of a wide screen the heart of the scene is, so there is room for the words. */
+const BESIDE = 0.315;
 
 /** How far the wall has to be behind you before it can be put away. */
 export const THROUGH = 0.9;
@@ -63,11 +66,11 @@ export const THROUGH = 0.9;
 // Walking up to the door is a steady growth of the opening, then the pace picks up outside.
 const walkUp = (end: number) => [0.18, 0.36, 0.52, 0.66, 0.78, 0.875].map((z, index) => [((index + 1) / 6) * end, z] as const);
 const z = {
-  wide: track([0, 0], ...walkUp(66), [118, 2], [160, 2.06], [224, 2.9], [330, 3.9], [392, 4.15], [946, 4.8]),
+  wide: track([0, 0], ...walkUp(66), [118, 2], [160, 2.06], [224, 2.9], [330, 3.5], [392, 3.65], [946, 4.1]),
   compact: track([0, 0], ...walkUp(56), [94, 2], [138, 2.06], [198, 2.9], [292, 3.8], [350, 4.05], [856, 4.7]),
 };
 const toDoor = track([0, 0], [20, 0.36], [50, 0.95], [66, 1], [400, 1]);
-// Out of the door you look up at the sky, then down at the jetty, and from there up again, step by step.
+// Out of the door you look up at the sky, then down along the way, and from there up again, step by step.
 const looking = (at: 'wide' | 'compact', out: number) => {
   const { stops, length } = plans[at];
   const still = (['work', 'path', 'about', 'skills', 'voices', 'writing'] as const).flatMap((name) => {
@@ -78,22 +81,31 @@ const looking = (at: 'wide' | 'compact', out: number) => {
 };
 const look = { wide: looking('wide', 62), compact: looking('compact', 50) };
 
-const aside = track([74, 0], [116, BESIDE], [164, BESIDE], [216, 0], [946, 0]);
+const aside = track([60, 0], [112, 1], [946, 1]);
 
 /**
  * Where the door is: how far beside the middle of the screen, on the side of its outer edge,
- * and how far you look down and to the side to see through it from where you start.
+ * and how far you look down and to the side to see through it from where you start. `across` is
+ * where the heart of the scene is by itself, beside the middle. On a low phone the words reach further
+ * down, so you look up a bit more: `low`.
  */
-export type Door = { x: number; tilt: number; pan: number };
+export type Door = { x: number; tilt: number; pan: number; across: number; low: number };
+
+/** While Ali is there, nothing stands behind him: what the scene is about is gone before he comes, and back after he has left. */
+const alone = (at: 'wide' | 'compact', position: number) => {
+  const { path, about } = plans[at].stops;
+  return ease(path.until - 8, about.read - 46, position) - ease(about.until + 27, about.until + 50, position);
+};
 
 export function cameraAt(position: number, mode: WalkMode, door: Door): Camera {
   const at = mode === 'compact' ? 'compact' : 'wide';
   const before = 1 - linear(0, 60, position);
+  const camera = { x: door.x * toDoor(position), y: 0, z: z[at](position) };
   return {
-    x: door.x * toDoor(position),
-    y: 0,
-    z: z[at](position),
-    tilt: door.tilt * before + look[at](position),
-    pan: door.pan * before + (at === 'wide' ? aside(position) : 0),
+    ...camera,
+    open: alone(at, position),
+    story: position / plans[at].length,
+    tilt: door.tilt * before + look[at](position) + (at === 'compact' ? door.low * (1 - before) : 0),
+    pan: door.pan * before + (at === 'wide' ? aside(position) * (BESIDE - door.across * project(HEART, camera, camera).scale) : 0),
   };
 }

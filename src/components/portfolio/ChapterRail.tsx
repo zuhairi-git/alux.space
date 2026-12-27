@@ -24,8 +24,8 @@ function readPlace(chapters: ChapterRailProps['chapters']) {
 }
 
 /**
- * The chapters of a case study as a path along the wall: a plank for each, with its name, and
- * a lantern at the one you are reading. From the large breakpoint it stands at the start side
+ * The chapters of a case study as a path along the wall: a notch for each, with its name, and
+ * a light at the one you are reading. From the large breakpoint it stands at the start side
  * of the text. Below that it is one line under the site header, which appears with the first
  * chapter and opens the rest.
  */

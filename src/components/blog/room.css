@@ -3,15 +3,13 @@
    that hang on nails. Colours are the scene colours of the world (--sc-*).
 
    .read-room     the page
-   .read-boards   the seams of the wall, on whatever stands in front of it
    .read-top      LibraryTop.tsx: the wall, the opening in it, the floor before it
    .read-window   Pane.tsx: a hole in the wall with a picture behind it
    .read-frame    Hung.tsx: a picture in a thin frame
    .read-sun      a wall with the light of a window on it that is not in view
    .read-tools    the filter and the search above a list */
 .read-room {
-  /* The wall is built differently in every world. */
-  --seam: max(4.8vw, 3.75rem);
+  /* The window has another shape in every world. */
   --window-radius: 2px;
   --window-cut: none;
   /* Where the light comes from: above, on the outer side. */
@@ -24,11 +22,9 @@ html[dir='rtl'] .read-room {
   --fall: 1;
 }
 html[data-world='nebula'] .read-room {
-  --seam: 200vw;
   --window-radius: 44% 56% 1.5rem 1.5rem / 26% 18% 1.5rem 1.5rem;
 }
 html[data-world='multiverse'] .read-room {
-  --seam: max(16vw, 11rem);
   --window-radius: 0;
   --window-cut: polygon(1.6% 3.4%, 100% 0, 98.6% 97%, 0 100%);
 }
@@ -36,33 +32,11 @@ html[data-world='multiverse'][dir='rtl'] .read-room {
   --window-cut: polygon(0 0, 98.4% 3.4%, 100% 100%, 1.4% 97%);
 }
 html[data-world='hextech'] .read-room {
-  --seam: max(9.6vw, 7rem);
   --window-radius: 0;
   --window-cut: polygon(0 9%, 6% 0, 94% 0, 100% 9%, 100% 100%, 0 100%);
 }
 html[data-world='trisolaris'] .read-room {
-  --seam: max(24vw, 16rem);
   --window-radius: 0;
-}
-
-/* The seams run down and fade before the reading starts. */
-.read-boards {
-  position: relative;
-}
-.read-boards::before {
-  content: '';
-  position: absolute;
-  z-index: -3;
-  inset: 0;
-  pointer-events: none;
-  background: repeating-linear-gradient(
-    90deg,
-    color-mix(in srgb, var(--sc-shadow) 34%, transparent) 0 1.5px,
-    color-mix(in srgb, var(--sc-wall-lit) 80%, transparent) 1.5px 3px,
-    transparent 3px var(--seam)
-  );
-  opacity: 0.55;
-  mask-image: var(--boards-fade, none);
 }
 
 /* ── The top of a library ───────────────────────────────── */
@@ -138,16 +112,9 @@ html[dir='rtl'] .read-top {
   block-size: 42rem;
   transform-origin: 50% 0;
   transform: rotateX(76deg);
-  background:
-    repeating-linear-gradient(
-      90deg,
-      color-mix(in srgb, var(--sc-shadow) 52%, transparent) 0 3px,
-      color-mix(in srgb, var(--sc-wall-lit) 34%, transparent) 3px 5px,
-      transparent 5px 8.5rem
-    ),
-    linear-gradient(var(--sc-wall-foot), color-mix(in srgb, var(--sc-wall-foot) 62%, var(--sc-wall-shade)) 30%, var(--sc-wall-shade));
+  background: linear-gradient(var(--sc-wall-foot), color-mix(in srgb, var(--sc-wall-foot) 62%, var(--sc-wall-shade)) 30%, var(--sc-wall-shade));
 }
-/* What falls in through the opening lies on the boards under it. The plane is 180% wide, so
+/* What falls in through the opening lies on the floor under it. The plane is 180% wide, so
    the outer 40% on each side are not in view. */
 .read-light {
   position: absolute;
@@ -391,7 +358,6 @@ html:is([data-appearance='dark'], [data-world='nebula']) .read-sun::before {
 }
 @media print {
   .read-floor,
-  .read-boards::before,
   .read-window-air {
     display: none;
   }

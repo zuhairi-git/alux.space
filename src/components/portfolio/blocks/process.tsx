@@ -4,7 +4,7 @@ import { Points, rich, sized, type ItemHeading } from './rich';
 
 type Of<T extends StudyBlock['type']> = Extract<StudyBlock, { type: T }>;
 
-/** An ordered sequence along one path, with a lantern at every step. The last one is lit. */
+/** An ordered sequence along one path, with a light at every step. The last one is lit. */
 export function StepsBlock({ block, heading: Name }: { block: Of<'steps'>; heading: ItemHeading }) {
   return (
     <ol className="case-steps">

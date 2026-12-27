@@ -1,7 +1,6 @@
-import { boardOn, ease, VANISH, type Camera } from '@/design-system/space/camera';
+import { ease, VANISH } from '@/design-system/space/camera';
 import { along } from '@/design-system/space/place';
 import type { Direction } from '@/design-system/space/walk';
-import type { JettyEdge } from '@/scenery/doors';
 
 /** Layout positions inside a stop, read once per size. */
 const places = new WeakMap<HTMLElement, { x: number; y: number; width: number; height: number }>();
@@ -49,33 +48,6 @@ export function approach(
   element.style.opacity = opacity >= 1 ? '' : Math.max(0, opacity).toFixed(3);
   // Out of reach for the mouse, but never for the keyboard, search or screen readers.
   element.style.pointerEvents = opacity > 0.6 ? '' : 'none';
-}
-
-/** How far away the picture of the jetty is (scenery/drawn, and the pictures of the painted world). */
-const JETTY = 8;
-
-/**
- * Stands a post at the side of the jetty, wherever the camera is. `scale` says how near it is:
- * at 1 its foot is at `foot`, in heights of the screen below the horizon. Further away it comes
- * closer to the horizon, always on the line of the jetty's edge.
- */
-export function plant(
-  post: HTMLElement | null,
-  pin: HTMLElement,
-  { scale, foot, opacity, camera, jetty, direction }: { scale: number; foot: number; opacity: number; camera: Camera; jetty: JettyEdge; direction: Direction },
-) {
-  if (!post) return;
-  const { clientWidth: width, clientHeight: height } = pin;
-  const { unit, middle } = boardOn(width, height);
-  const size = (unit * (JETTY - jetty.at)) / (JETTY - camera.z);
-  const { near: [nearX, nearY], far: [farX, farY] } = jetty;
-  const down = foot * scale * height;
-  const across = nearX + ((580 + down / size - nearY) * (farX - nearX)) / (farY - nearY);
-  const x = width / 2 + (across - middle) * size * direction;
-  const y = height * (VANISH.y + (camera.tilt ?? 0)) + down;
-  // The box of a post stands in the middle of the lower edge of the screen until it gets its place.
-  post.style.transform = `translate3d(${(x - width / 2).toFixed(1)}px, ${(y - height).toFixed(1)}px, 0) scale(${scale.toFixed(4)})`;
-  post.style.opacity = opacity >= 1 ? '' : Math.max(0, opacity).toFixed(3);
 }
 
 /**

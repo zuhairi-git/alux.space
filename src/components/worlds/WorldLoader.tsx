@@ -1,16 +1,18 @@
 'use client';
 
-import React, { useId } from 'react';
+import React from 'react';
+import AluxMark from '@/components/ui/AluxMark';
 import { useWorld } from '@/context/WorldContext';
-import { doors } from '@/scenery/doors';
 import type { WorldId } from '@/worlds/types';
-import { DOOR_BOX } from './DoorMark';
 
 /*
- * Something is on its way: the door of the world, and its light, which rises
- * and sinks behind it. Small beside a line of text, larger on an empty page.
- * It never pretends to know a percentage. Without movement the light simply
- * stands in the doorway. Colours and movement: section 6 of engine.css.
+ * Each world's loader is the same animated ALUX mark (AluxMark: it assembles, then ripples
+ * and catches the light) in the frame it has in that world: a precise ring, orbits, a comic
+ * burst, hexagons, the orbit of three bodies. The scenery is built around the same picture.
+ *
+ * Every loader is drawn on a stage of 120 by 120 and scaled to its size, so the orbits stay
+ * exact. The motion is CSS (section 6 of engine.css) and stops when the visitor wants none,
+ * which leaves a still mark. It never pretends to know a percentage.
  */
 
 export type WorldLoaderSize = 'sm' | 'md' | 'lg';
@@ -19,48 +21,146 @@ interface WorldLoaderProps {
   size?: WorldLoaderSize;
   /** Accessible label. Omit when a parent region already announces loading. */
   label?: string;
-  /** Show the label under the door as well as to assistive tech. */
+  /** Show the label under the mark as well as to assistive tech. */
   showLabel?: boolean;
-  /** The door of another world (the travel status). */
+  /** Render a specific world's loader (previews, the travel status). */
   world?: WorldId;
   className?: string;
 }
 
-/** Where the water meets the sky behind the door, on its board. */
-const HORIZON = 560;
+/** The animated ALUX mark, nested in a loader stage and centred on (60, 60). */
+function Shards({ size = 56, className, sheen = true }: { size?: number; className?: string; sheen?: boolean }) {
+  const height = (size * 340) / 352;
+  return <AluxMark x={60 - size / 2} y={60 - height / 2} width={size} height={height} className={className} sheen={sheen} />;
+}
+
+function OriginalLoader() {
+  return (
+    <svg className="wl-svg" viewBox="0 0 120 120" aria-hidden="true">
+      <circle className="wl-track" cx="60" cy="60" r="52" />
+      <circle className="wl-arc" cx="60" cy="60" r="52" pathLength={100} />
+      <Shards size={58} className="wl-glyph" />
+    </svg>
+  );
+}
+
+const STARS: Array<[number, number, number]> = [
+  [14, 22, 1.2], [104, 16, 1], [96, 98, 1.4], [20, 92, 1], [62, 8, 0.9],
+  [8, 58, 1.1], [112, 64, 0.9], [40, 110, 1.2], [84, 112, 0.8], [30, 40, 0.7],
+];
+
+function NebulaLoader() {
+  return (
+    <>
+      <svg className="wl-svg" viewBox="0 0 120 120" aria-hidden="true">
+        {STARS.map(([cx, cy, r], i) => (
+          <circle key={i} className="wl-star" cx={cx} cy={cy} r={r} style={{ '--i': i } as React.CSSProperties} />
+        ))}
+        <ellipse className="wl-ring" cx="60" cy="60" rx="50" ry="19" transform="rotate(-24 60 60)" />
+        <ellipse className="wl-ring" cx="60" cy="60" rx="42" ry="15" transform="rotate(32 60 60)" />
+        <Shards size={44} className="wl-glyph" />
+      </svg>
+      <span className="wl-orbiter wl-orbiter--a" />
+      <span className="wl-orbiter wl-orbiter--b" />
+      <span className="wl-orbiter wl-orbiter--c" />
+    </>
+  );
+}
+
+function MultiverseLoader() {
+  return (
+    <>
+      <span className="wl-mv-dots" />
+      <svg className="wl-svg wl-mv-burst" viewBox="0 0 120 120" aria-hidden="true">
+        <polygon points="60,6 70,40 104,22 84,52 116,62 82,72 100,104 68,86 58,116 50,84 18,102 36,70 4,58 38,48 20,16 50,36" />
+      </svg>
+      <span className="wl-mv-panel" />
+      <svg className="wl-svg wl-mv-ghost wl-mv-ghost--c" viewBox="0 0 120 120" aria-hidden="true">
+        <Shards size={50} sheen={false} />
+      </svg>
+      <svg className="wl-svg wl-mv-ghost wl-mv-ghost--m" viewBox="0 0 120 120" aria-hidden="true">
+        <Shards size={50} sheen={false} />
+      </svg>
+      <svg className="wl-svg wl-mv-ink" viewBox="0 0 120 120" aria-hidden="true">
+        <Shards size={50} />
+      </svg>
+    </>
+  );
+}
+
+const hexagon = (r: number) =>
+  Array.from({ length: 6 }, (_, i) => {
+    const a = (Math.PI / 3) * i - Math.PI / 2;
+    return `${(60 + r * Math.cos(a)).toFixed(2)},${(60 + r * Math.sin(a)).toFixed(2)}`;
+  }).join(' ');
+
+function HextechLoader() {
+  return (
+    <svg className="wl-svg" viewBox="0 0 120 120" aria-hidden="true">
+      <g className="wl-hx-rays">
+        {Array.from({ length: 12 }, (_, i) => (
+          <line
+            key={i}
+            x1="60"
+            y1="4"
+            x2="60"
+            y2={i % 2 ? 11 : 15}
+            transform={`rotate(${i * 30} 60 60)`}
+            style={{ '--i': i } as React.CSSProperties}
+          />
+        ))}
+      </g>
+      <polygon className="wl-hx-outer" points={hexagon(46)} />
+      <polygon className="wl-hx-inner" points={hexagon(34)} pathLength={100} />
+      <circle className="wl-hx-core" cx="60" cy="60" r="20" />
+      <Shards size={30} className="wl-glyph" />
+    </svg>
+  );
+}
+
+const FIGURE_EIGHT = 'M60,60 C80,36 106,36 106,60 C106,84 80,84 60,60 C40,36 14,36 14,60 C14,84 40,84 60,60';
+
+function TrisolarisLoader() {
+  return (
+    <>
+      <svg className="wl-svg" viewBox="0 0 120 120" aria-hidden="true">
+        <path className="wl-ts-orbit" d={FIGURE_EIGHT} />
+        <Shards size={26} className="wl-glyph" />
+      </svg>
+      <span className="wl-body wl-body--a" />
+      <span className="wl-body wl-body--b" />
+      <span className="wl-body wl-body--c" />
+    </>
+  );
+}
+
+const LOADERS: Record<WorldId, () => React.JSX.Element> = {
+  original: OriginalLoader,
+  nebula: NebulaLoader,
+  multiverse: MultiverseLoader,
+  hextech: HextechLoader,
+  trisolaris: TrisolarisLoader,
+};
 
 export default function WorldLoader({ size = 'md', label, showLabel = false, world, className = '' }: WorldLoaderProps) {
-  const { world: here, resolvedAppearance } = useWorld();
-  const id = useId();
-  const shown = world ?? here;
-  const { path } = doors[shown];
-
+  const { world: activeWorld, resolvedAppearance } = useWorld();
+  const id = world ?? activeWorld;
+  const Loader = LOADERS[id];
   return (
     <span
       className={`world-loader world-loader--${size} ${className}`}
+      data-loader={id}
       data-world={world}
       data-appearance={world && resolvedAppearance}
       role={label ? 'status' : undefined}
       aria-hidden={label ? undefined : true}
     >
-      <svg className="world-loader__door" viewBox={DOOR_BOX} aria-hidden="true" focusable="false">
-        <defs>
-          <linearGradient id={`${id}-sky`} x1="0" y1="0" x2="0" y2="1">
-            <stop className="world-loader__sky" offset="0" />
-            <stop className="world-loader__low" offset="0.68" />
-          </linearGradient>
-          <clipPath id={`${id}-door`}>
-            <path d={path} />
-          </clipPath>
-        </defs>
-        <g clipPath={`url(#${id}-door)`}>
-          <rect x="100" y="60" width="610" height="740" fill={`url(#${id}-sky)`} />
-          <circle className="world-loader__light" cx="400" cy={HORIZON - 40} r="92" />
-          <rect className="world-loader__water" x="100" y={HORIZON} width="610" height="240" />
-        </g>
-        <path className="world-loader__frame" d={path} />
-      </svg>
-      {label && <span className={showLabel ? 'world-loader__label' : 'sr-only'}>{label}</span>}
+      <span className="world-loader__frame">
+        <span className="world-loader__stage">
+          <Loader />
+        </span>
+      </span>
+      {label && (showLabel ? <span className="world-loader__label">{label}</span> : <span className="sr-only">{label}</span>)}
     </span>
   );
 }

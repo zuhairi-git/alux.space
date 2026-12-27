@@ -29,16 +29,15 @@ export interface HomeLocaleCopy {
   work: { eyebrow: string; title: string; line: string; entries: Record<HomeWork, string> };
   path: { title: string };
   /** What the path marker calls the stops of the page, and itself. */
-  stops: { label: string; door: string; work: string; path: string; shore: string };
+  stops: { label: string; door: string; work: string; path: string; contact: string };
 
   works: WorksCopy;
 
-  /** The large sentence beside Ali's portrait, and one that says how. */
+  /** The large sentence beside Ali's portrait. */
   complexity: string;
   careerHeading: string;
   /** Newest first: the first entry is the current role. */
   career: { role: string; company: string; period: string; points: string[] }[];
-  about: string;
 
   capabilitiesHeading: string;
   /** In the same order in every language: HOME_TOOLS goes with them. */
@@ -109,7 +108,7 @@ export const HOME_COPY: Record<Locale, HomeLocaleCopy> = {
       },
     },
     path: { title: 'From Damascus to Helsinki.' },
-    stops: { label: 'The path through this page', door: 'The door', work: 'The work', path: 'The way here', shore: 'The far shore' },
+    stops: { label: 'The path through this page', door: 'Start', work: 'The work', path: 'The way here', contact: 'Contact' },
 
     works: {
       groups: { all: 'All', flagship: 'Products', strategy: 'Strategy and AI', games: 'Games' },
@@ -125,7 +124,7 @@ export const HOME_COPY: Record<Locale, HomeLocaleCopy> = {
         jobseeking: 'Explainable fit breakdown ==across skills, commute radius, shift availability & pay==',
       },
     },
-    complexity: 'Great enterprise software rarely fails for lack of features; it fails when ==complexity outgrows human comprehension.==',
+    complexity: 'I turn ==complexity into clarity.==',
     careerHeading: 'Career',
     career: [
       {
@@ -151,7 +150,6 @@ export const HOME_COPY: Record<Locale, HomeLocaleCopy> = {
         points: ['Established mobile UX patterns, usability testing loops, and foundational component libraries.'],
       },
     ],
-    about: 'Because I operate fluently across product management, design systems, and frontend architecture, I bridge executive roadmaps directly into testable, production-grade software.',
     capabilitiesHeading: 'Core capabilities',
     capabilities: [
       { title: 'Product Strategy & Ownership', desc: 'Outcome roadmaps, RICE/compliance trade-offs & stakeholder alignment.' },
@@ -195,7 +193,7 @@ export const HOME_COPY: Record<Locale, HomeLocaleCopy> = {
       },
     },
     path: { title: 'Damaskoksesta Helsinkiin.' },
-    stops: { label: 'Reitti tämän sivun läpi', door: 'Ovi', work: 'Työt', path: 'Matka tänne', shore: 'Vastaranta' },
+    stops: { label: 'Reitti tämän sivun läpi', door: 'Alku', work: 'Työt', path: 'Matka tänne', contact: 'Yhteys' },
 
     works: {
       groups: { all: 'Kaikki', flagship: 'Tuotteet', strategy: 'Strategia ja tekoäly', games: 'Pelit' },
@@ -211,7 +209,7 @@ export const HOME_COPY: Record<Locale, HomeLocaleCopy> = {
         jobseeking: 'Selkeä erittely ==osaamisen, työmatkan, vuorojen ja palkkatason== yhteensopivuudesta',
       },
     },
-    complexity: 'Vaativat yritysohjelmistot harvoin kaatuvat ominaisuuksien puutteeseen, vaan ==hallitsemattomaan monimutkaisuuteen.==',
+    complexity: 'Teen ==monimutkaisesta selkeää.==',
     careerHeading: 'Urapolku',
     career: [
       {
@@ -237,7 +235,6 @@ export const HOME_COPY: Record<Locale, HomeLocaleCopy> = {
         points: ['Mobiilikäyttöliittymämallien, käytettävyystestauksen ja komponenttikirjastojen perusta.'],
       },
     ],
-    about: 'Koska toimin sujuvasti tuotehallinnan, suunnittelujärjestelmien ja frontend-kehityksen välillä, vien strategiset tiekartat suoraan testattaviksi tuotteiksi.',
     capabilitiesHeading: 'Ydinosaaminen',
     capabilities: [
       { title: 'Tuotestrategia & Omistajuus', desc: 'Vaikuttavuustiekartat, priorisointimallit ja sidosryhmäjohtaminen.' },
@@ -278,7 +275,7 @@ export const HOME_COPY: Record<Locale, HomeLocaleCopy> = {
       },
     },
     path: { title: 'من دمشق إلى هلسنكي.' },
-    stops: { label: 'المسار عبر هذه الصفحة', door: 'الباب', work: 'الأعمال', path: 'الطريق إلى هنا', shore: 'الضفة الأخرى' },
+    stops: { label: 'المسار عبر هذه الصفحة', door: 'البداية', work: 'الأعمال', path: 'الطريق إلى هنا', contact: 'تواصل' },
 
     works: {
       groups: { all: 'الكل', flagship: 'المنتجات', strategy: 'الاستراتيجية والذكاء الاصطناعي', games: 'الألعاب' },
@@ -294,7 +291,7 @@ export const HOME_COPY: Record<Locale, HomeLocaleCopy> = {
         jobseeking: 'تحليل واضح لتوافق ==المهارات والمسافة وأوقات العمل والأجر المتوقع==',
       },
     },
-    complexity: 'نادراً ما تفشل برمجيات المؤسسات بسبب نقص المزايا؛ بل تفشل عندما ==يتجاوز التعقيد قدرة الإنسان على الاستيعاب.==',
+    complexity: 'أحوّل ==التعقيد إلى وضوح.==',
     careerHeading: 'المسار المهني',
     career: [
       {
@@ -320,7 +317,6 @@ export const HOME_COPY: Record<Locale, HomeLocaleCopy> = {
         points: ['تأسيس أنماط تجربة الجوال وحلقات اختبار قابلية الاستخدام ومكتبات المكونات.'],
       },
     ],
-    about: 'بفضل عملي المتكامل عبر إدارة المنتج وأنظمة التصميم وهندسة الواجهات، أحوّل خرائط الطريق التنفيذية مباشرة إلى نماذج ومنتجات عالية الموثوقية.',
     capabilitiesHeading: 'الركائز الأساسية',
     capabilities: [
       { title: 'استراتيجية وملكية المنتج', desc: 'خرائط طريق مبنية على النتائج، مفاضلات الامتثال، ومواءمة الفرق.' },
@@ -361,7 +357,7 @@ export const HOME_COPY: Record<Locale, HomeLocaleCopy> = {
       },
     },
     path: { title: 'از دمشق تا هلسینکی.' },
-    stops: { label: 'مسیر این صفحه', door: 'در', work: 'کارها', path: 'راه تا اینجا', shore: 'ساحل روبه‌رو' },
+    stops: { label: 'مسیر این صفحه', door: 'شروع', work: 'کارها', path: 'راه تا اینجا', contact: 'تماس' },
 
     works: {
       groups: { all: 'همه', flagship: 'محصولات', strategy: 'راهبرد و هوش مصنوعی', games: 'بازی‌ها' },
@@ -377,7 +373,7 @@ export const HOME_COPY: Record<Locale, HomeLocaleCopy> = {
         jobseeking: 'تفکیک روشن تطابق ==مهارت، فاصله، ساعت کاری و حقوق مورد انتظار==',
       },
     },
-    complexity: 'نرم‌افزار سازمانی به‌ندرت از کمبود قابلیت شکست می‌خورد؛ شکست آن وقتی است که ==پیچیدگی از توان درک انسان فراتر برود.==',
+    complexity: '==پیچیدگی را به وضوح== تبدیل می‌کنم.',
     careerHeading: 'مسیر حرفه‌ای',
     career: [
       {
@@ -403,7 +399,6 @@ export const HOME_COPY: Record<Locale, HomeLocaleCopy> = {
         points: ['پایه‌گذاری الگوهای تجربهٔ موبایل، چرخه‌های آزمون قابلیت استفاده و کتابخانه‌های مؤلفه.'],
       },
     ],
-    about: 'از آنجا که مدیریت محصول، سیستم‌های طراحی و مهندسی رابط کاربری را یکجا انجام می‌دهم، نقشه‌های راه اجرایی را مستقیماً به نمونه‌ها و محصولات بسیار قابل‌اتکا تبدیل می‌کنم.',
     capabilitiesHeading: 'ستون‌های اصلی',
     capabilities: [
       { title: 'راهبرد و مالکیت محصول', desc: 'نقشه‌های راه نتیجه‌محور، مبادلات انطباق و همسوسازی تیم‌ها.' },

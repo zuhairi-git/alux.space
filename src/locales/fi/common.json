@@ -231,23 +231,23 @@
     "label": "Maailma",
     "original": {
       "name": "Alkuperäinen",
-      "tagline": "Venevaja meren rannalla"
+      "tagline": "ALUX-identiteetti"
     },
     "nebula": {
       "name": "Tähtisumu",
-      "tagline": "Laiva pilvien yllä"
+      "tagline": "Taivaallinen tunnelma"
     },
     "multiverse": {
       "name": "Multiversumi",
-      "tagline": "Musteella painettu kaupunki"
+      "tagline": "Mustetta, rasteria ja liikettä"
     },
     "hextech": {
       "name": "Hextech",
-      "tagline": "Paja kanavan varrella"
+      "tagline": "Käsityötä ja arkaanista insinööritaitoa"
     },
     "trisolaris": {
       "name": "Trisolaris",
-      "tagline": "Asema, joka kuuntelee taivasta"
+      "tagline": "Fysiikkaa tunnetun rajalla"
     }
   },
   "appearance": {
@@ -264,11 +264,11 @@
   "worldExplorer": {
     "open": "Valitse toinen maailma",
     "title": "Valitse maailmasi",
-    "subtitle": "Jokaisen oven takana on sama sivusto, eri valossa.",
+    "subtitle": "Sama sivusto viidessä maailmassa. Valitse mieleisesi.",
     "current": "Olet täällä",
     "preparing": "Valmistellaan: {{world}}…",
     "entered": "Nyt maailmassa {{world}}",
-    "close": "Sulje ovien seinä",
+    "close": "Sulje maailman valinta",
     "worldsLabel": "Maailmat",
     "degraded": "Osa maailmasta {{world}} latautuu vielä ja tulee pian näkyviin.",
     "inspiredBy": "Inspiraationa {{title}}",

@@ -6,17 +6,15 @@
  * heavy is loaded here, only for the world being entered:
  *   - its web fonts (declared with preload: false in layout.tsx, so the browser
  *     downloads nothing until asked);
- *   - the pictures of what you see first (src/scenery).
+ *   - the code that draws its scenes (src/scenery).
  *
  * Readiness is real: the world transition waits on these promises, never on a
- * timer. A slow or failed asset degrades (fallback face, drawn scenery) rather
+ * timer. A slow or failed asset degrades (fallback face, a plain sky) rather
  * than blocking the switch, and is retried the next time.
  */
 
-import { lightOf } from '@/design-system/space/sheets';
 import { loadScenery } from '@/scenery';
-import { getWorld, resolveAppearance } from './registry';
-import { getWorldSnapshot } from './store';
+import { getWorld } from './registry';
 import type { WorldId } from './types';
 
 const fontCache = new Map<string, Promise<boolean>>();
@@ -54,15 +52,9 @@ export interface PrepareResult {
   complete: boolean;
 }
 
-/** The pictures of a world, in the light you will see it in. */
-function loadWorldScenery(id: WorldId) {
-  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-  return loadScenery(id, lightOf(resolveAppearance(id, getWorldSnapshot().appearance, prefersDark)));
-}
-
 /** Everything a world needs before it is revealed. */
 export function prepareWorld(id: WorldId, { timeoutMs = 4000, lang = documentLang() } = {}): Promise<PrepareResult> {
-  const work = Promise.all([loadWorldFonts(id, lang), loadWorldScenery(id)]).then(
+  const work = Promise.all([loadWorldFonts(id, lang), loadScenery(id)]).then(
     () => ({ complete: true }),
     () => ({ complete: false }),
   );

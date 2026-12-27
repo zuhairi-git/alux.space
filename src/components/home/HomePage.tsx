@@ -37,8 +37,8 @@ function wordsOf(copy: HomeLocaleCopy, locale: string): WalkWords {
 }
 
 /**
- * Home is one way from a room to the water: through the red door, up to the work on the sky,
- * along the jetty past the years to where Ali stands, and up into the sky, where what he does,
+ * Home is one way from a room into the world: through the opening, up to the work,
+ * past the years to where Ali stands, and up into the sky, where what he does,
  * what others say and what he writes come past one by one. It dissolves into the far shore; the
  * footer (root layout) stands in the same closing shot as the last question.
  *

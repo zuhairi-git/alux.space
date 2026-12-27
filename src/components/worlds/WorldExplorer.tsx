@@ -33,13 +33,13 @@ const subscribeScheme = (onChange: () => void) => {
 };
 const systemDark = () => window.matchMedia('(prefers-color-scheme: dark)').matches;
 
-/** The size of each door, in units of the walls they are cut in, so a wide gate stays wider than a narrow slab. */
+/** The size of each opening, in units of the walls they are cut in. */
 const SIZES: Record<WorldId, { width: number; height: number }> = {
-  original: { width: 520, height: 660 },
-  nebula: { width: 540, height: 740 },
-  multiverse: { width: 560, height: 700 },
-  hextech: { width: 520, height: 700 },
-  trisolaris: { width: 380, height: 706 },
+  original: { width: 500, height: 638 },
+  nebula: { width: 524, height: 682 },
+  multiverse: { width: 566, height: 706 },
+  hextech: { width: 554, height: 640 },
+  trisolaris: { width: 576, height: 576 },
 };
 
 type Translate = (key: string, params?: Record<string, string>) => string;

@@ -489,8 +489,7 @@ html {
    5. SHAPE
    -------------------------------------------------------
    A hairline where two things need one. No boxes, no glass and no
-   shadows: depth comes from the scene. A button has the corner of
-   a planed plank.
+   shadows: depth comes from the scene.
    ------------------------------------------------------- */
 :root,
 [data-world] {
