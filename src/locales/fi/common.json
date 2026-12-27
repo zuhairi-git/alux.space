@@ -248,8 +248,8 @@
   },
   "designSwitch": {
     "label": "Ulkoasu",
-    "classic": "Aiempi",
-    "new": "Uusi",
+    "classic": "Aiempi ulkoasu",
+    "new": "Uusi ulkoasu",
     "previous": "Aiempi ulkoasu",
     "toPrevious": "Vaihda aiempaan ulkoasuun"
   },

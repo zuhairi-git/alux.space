@@ -248,8 +248,8 @@
   },
   "designSwitch": {
     "label": "Design",
-    "classic": "Previous",
-    "new": "New",
+    "classic": "Previous design",
+    "new": "New design",
     "previous": "Previous design",
     "toPrevious": "Switch to the previous design"
   },

@@ -248,8 +248,8 @@
   },
   "designSwitch": {
     "label": "طراحی",
-    "classic": "قبلی",
-    "new": "جدید",
+    "classic": "طراحی قبلی",
+    "new": "طراحی جدید",
     "previous": "طراحی قبلی",
     "toPrevious": "تغییر به طراحی قبلی"
   },

@@ -248,8 +248,8 @@
   },
   "designSwitch": {
     "label": "Design",
-    "classic": "Tidligere",
-    "new": "Nyt",
+    "classic": "Tidligere design",
+    "new": "Nyt design",
     "previous": "Tidligere design",
     "toPrevious": "Skift til det tidligere design"
   },
