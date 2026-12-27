@@ -205,7 +205,7 @@ export const HOME_COPY: Record<Locale, HomeLocaleCopy> = {
       {
         role: 'Product Owner & Senior Designer',
         company: 'Webropol · Helsinki',
-        period: '2023 – Nykyhetki',
+        period: '2023 – nykyhetki',
         points: [
           'Kansainvälisten tuotekehitystiimien ohjaus ja kokonaisvaltainen alusta-UX',
           'Tekoälyavusteisten analytiikka- ja kyselytyönkulkujen sekä design systemin johtaminen',
@@ -227,12 +227,12 @@ export const HOME_COPY: Record<Locale, HomeLocaleCopy> = {
     ],
     capabilitiesHeading: 'Ydinosaaminen',
     capabilities: [
-      { title: 'Tuotestrategia & Omistajuus', desc: 'Vaikuttavuustiekartat, priorisointimallit ja sidosryhmäjohtaminen.' },
+      { title: 'Tuotestrategia ja omistajuus', desc: 'Vaikuttavuustiekartat, priorisointimallit ja sidosryhmäjohtaminen.' },
       { title: 'AI-natiivi UX-arkkitehtuuri', desc: 'Lähdeviitteet, agenttien autonomiatasot ja luotettavat tekoälykokemukset.' },
-      { title: 'Moniteemaiset Design Systemit', desc: 'Semanttiset CSS-tokenit, WCAG 2.2 AA ja RTL-monikielisyys.' },
-      { title: 'Koodipohjainen Prototypointi', desc: 'Next.js-, React- ja TypeScript-prototyypit tuotantolaatuisella viimeistelyllä.' },
+      { title: 'Moniteemaiset design systemit', desc: 'Semanttiset CSS-tokenit, WCAG 2.2 AA ja RTL-monikielisyys.' },
+      { title: 'Koodipohjainen prototypointi', desc: 'Next.js-, React- ja TypeScript-prototyypit tuotantolaatuisella viimeistelyllä.' },
     ],
-    stackHeading: 'Työkalut & Teknologiat',
+    stackHeading: 'Työkalut ja teknologiat',
     editorialTitle: 'Artikkeleita ja podcast-jaksoja ihmisen harkintakyvystä tekoälyn aikakaudella.',
     allArticlesCta: 'Selaa kaikkia artikkeleita',
     playAudioCta: 'Toista jakso nyt',
@@ -337,7 +337,7 @@ export const HOME_COPY: Record<Locale, HomeLocaleCopy> = {
       entries: {
         'market-intelligence': 'پژوهشی که هر ادعای آن منبع دارد.',
         'healthcare-prioritization': 'انطباق، بدهی فنی و درآمد، کنار هم.',
-        delegate: 'عامل‌هایی که می‌توانی متوقف و بازبینی کنی.',
+        delegate: 'عامل‌هایی که می‌توانید متوقف و بازبینی کنید.',
         jobseeking: 'جست‌وجوی کاری که می‌گوید چرا یک شغل مناسب است.',
       },
     },
@@ -377,7 +377,7 @@ export const HOME_COPY: Record<Locale, HomeLocaleCopy> = {
         points: ['طراحی اکوسیستم‌های SaaS و اپلیکیشن‌های عملیات میدانی برای مشتریان سازمانی در سراسر جهان.'],
       },
       {
-        role: 'طراح رابط و تجربه کاربری',
+        role: 'طراح رابط و تجربهٔ کاربری',
         company: 'Reslink Solutions · هلسینکی',
         period: '2014 – 2016 · 2 سال',
         points: ['پایه‌گذاری الگوهای تجربهٔ موبایل، چرخه‌های آزمون قابلیت استفاده و کتابخانه‌های مؤلفه.'],
@@ -386,7 +386,7 @@ export const HOME_COPY: Record<Locale, HomeLocaleCopy> = {
     capabilitiesHeading: 'ستون‌های اصلی',
     capabilities: [
       { title: 'راهبرد و مالکیت محصول', desc: 'نقشه‌های راه نتیجه‌محور، مبادلات انطباق و همسوسازی تیم‌ها.' },
-      { title: 'معماری تجربه کاربری هوش مصنوعی', desc: 'منبع‌دهی، سطوح استقلال عامل‌ها و طراحی اعتماد.' },
+      { title: 'معماری تجربهٔ کاربری هوش مصنوعی', desc: 'منبع‌دهی، سطوح استقلال عامل‌ها و طراحی اعتماد.' },
       { title: 'سیستم‌های طراحی چندظاهری', desc: 'توکن‌های معنایی، انطباق با WCAG 2.2 AA و پشتیبانی بومی از RTL.' },
       { title: 'نمونه‌سازی پیشرفتهٔ برنامه‌نویسی', desc: 'ساخت اپلیکیشن‌های تعاملی با Next.js، React و TypeScript در سطح تولید.' },
     ],

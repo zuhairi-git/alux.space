@@ -466,23 +466,28 @@ html {
    A hairline where two things need one. No boxes and no
    glass.
    ------------------------------------------------------- */
+/* 0 is boxy, 1 is rounded: the visitor chooses (src/worlds/corners-script.ts). */
+:root {
+  --corners: 0;
+}
 :root,
 [data-world] {
   --rule-width:         1px;
   --rule-width-strong:  1px;
   --outline-width:      1px;   /* fields, sliders */
 
-  --radius-xs:   2px;
-  --radius-sm:   2px;
-  --radius-md:   2px;
-  --radius-lg:   2px;
-  --radius-xl:   2px;
-  --radius-2xl:  2px;
-  --radius-3xl:  2px;
-  --radius-4xl:  2px;
+  --radius-xs:   calc(2px + var(--corners) * 4px);
+  --radius-sm:   calc(2px + var(--corners) * 6px);
+  --radius-md:   calc(2px + var(--corners) * 10px);
+  --radius-lg:   calc(2px + var(--corners) * 14px);
+  --radius-xl:   calc(2px + var(--corners) * 18px);
+  --radius-2xl:  calc(2px + var(--corners) * 22px);
+  --radius-3xl:  calc(2px + var(--corners) * 26px);
+  --radius-4xl:  calc(2px + var(--corners) * 30px);
   --radius-full: 9999px;
-  --card-radius: 0;
-  --btn-radius:    2px;
+  --card-radius: calc(var(--corners) * 24px);
+  --picture-radius: calc(var(--corners) * 28px);
+  --btn-radius:    calc(2px + var(--corners) * 26px);
   --btn-radius-sm: var(--btn-radius);
   --btn-radius-md: var(--btn-radius);
   --btn-radius-lg: var(--btn-radius);

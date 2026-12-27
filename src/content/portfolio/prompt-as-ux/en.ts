@@ -253,7 +253,7 @@ Output Schema:
             },
             {
               icon: 'smart_toy',
-              title: 'Delegate',
+              title: 'Reins',
               text: 'The autonomy blueprint as a case study: the same three modes, in a simulator you can play.',
               href: '/en/portfolio/delegate/',
             },

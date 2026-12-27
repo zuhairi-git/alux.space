@@ -1,7 +1,7 @@
 import type { CaseStudy } from '../../schema';
 
 const study: CaseStudy = {
-  title: 'Delegate: ==agenttitekoälyn== työnkulut',
+  title: 'Reins: ==agenttitekoälyn== työnkulut',
   subtitle:
     'Kalibroidun luottamuksen, asteittaisen autonomian ja ihmisen ohjauksen muotoilu monivaiheisille tekoälyagenteille.',
   roles: ['Agentti-UX', 'Ihminen mukana päätöksissä', 'Tekoälyn hallintamallit'],
@@ -24,7 +24,7 @@ const study: CaseStudy = {
           lead: true,
           paragraphs: [
             'Tekoälyagentit pystyvät suorittamaan monivaiheisia tehtäviä itsenäisesti, mutta useimmat käyttöliittymät pakottavat valitsemaan ==sokean luottamuksen ja mikromanageerauksen välillä.==',
-            'Delegate määrittelee selkeän mallin ihmisen ja agentin yhteistyölle.',
+            'Reins määrittelee selkeän mallin ihmisen ja agentin yhteistyölle.',
           ],
         },
         {

@@ -53,7 +53,7 @@ function Lengths({ tokens }: { tokens: { token: string; use: string }[] }) {
     <ul ref={scope} className="guide-lengths">
       {tokens.map(({ token, use }) => (
         <li key={token}>
-          <span className="type-h2 nums-tabular" dir="ltr">
+          <span className="type-h2 nums-tabular">
             {lengths[token] ?? '…'}
           </span>
           <span>

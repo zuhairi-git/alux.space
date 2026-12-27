@@ -2,6 +2,7 @@
 
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import ArrowLink from '@/components/ui/ArrowLink';
+import { useWorld } from '@/context/WorldContext';
 import { marked } from '@/utils/marked';
 import CopyName from '../../shared/CopyName';
 import { Note, Part } from '../../shared/Samples';
@@ -64,11 +65,12 @@ function Roles({ roles }: { roles: TypeRole[] }) {
 }
 
 export default function TypeScaleSection() {
+  const { resolvedAppearance } = useWorld();
   return (
     <>
-      <div className="guide-faces">
+      <div className="guide-faces" data-world="original" data-appearance={resolvedAppearance}>
         <figure>
-          <p className="guide-faces__serif">Follow the light</p>
+          <p className="guide-faces__serif">Keep the idea</p>
           <figcaption>
             <span className="type-h4">Hedvig Letters Serif</span>
             <span className="type-body text-quiet">Titles, large sentences and figures. One weight, never bold.</span>
@@ -85,7 +87,7 @@ export default function TypeScaleSection() {
         </figure>
         <figure>
           <p lang="ar" dir="rtl" className="guide-faces__serif guide-faces__markazi">
-            اتبع الضوء
+            أبقِ الفكرة
           </p>
           <figcaption>
             <span className="type-h4">Markazi Text</span>

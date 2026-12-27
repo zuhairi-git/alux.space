@@ -31,6 +31,7 @@ import { AnalyticsProvider } from "../../seo/AnalyticsProvider";
 import SmoothMotionProvider from "@/components/SmoothMotionProvider";
 import WorldLayer from "@/components/worlds/WorldLayer";
 import { worldBootstrapScript } from "@/worlds/bootstrap";
+import { cornersScript } from '@/worlds/corners-script';
 import { motionScript } from "@/design-system/space/motion-script";
 import { structuredDataGenerator, toJsonLd } from "../../seo/structured-data";
 import { seoConfig } from "../../seo/config";
@@ -186,6 +187,8 @@ export default function RootLayout({
         {/* Blocking script: how much may move, as <html data-motion="full|light|still">.
             Layouts depend on it, so it has to be there before the first paint. */}
         <script dangerouslySetInnerHTML={{ __html: motionScript }} />
+        {/* Blocking script: how round the corners are, as --corners on <html>. */}
+        <script dangerouslySetInnerHTML={{ __html: cornersScript }} />
         {/* The same answer for what reads the older names: window.__ALUX_DISABLE_ANIM
             (SmoothMotionProvider) and data-reduce-motion (the stylesheets). */}
         <script dangerouslySetInnerHTML={{ __html: `(function(){try{var d=document.documentElement,w=window,r=d.getAttribute("data-motion")==="still";if(w.innerWidth<=768)d.setAttribute("data-mobile-device","");if(r)d.setAttribute("data-reduce-motion","");w.__ALUX_DISABLE_ANIM=r}catch(e){}})()` }} />

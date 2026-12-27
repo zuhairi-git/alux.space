@@ -27,7 +27,7 @@ export default function Voices({ locale }: { locale: string }) {
             </blockquote>
             <figcaption className="home-quiet">
               <span>{name}</span>
-              {position.split(' | ').join(', ')}
+              {position.split(' | ').join(locale === 'ar' ? '، ' : ', ')}
             </figcaption>
           </figure>
         ))}

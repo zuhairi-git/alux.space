@@ -53,7 +53,7 @@
       "gameStrategy": "Strategi för spelutveckling",
       "promptforge": "PromptForge Studio",
       "axiom": "Designsystemet Axiom för AI",
-      "delegate": "Agentbaserade arbetsflöden med Delegate",
+      "delegate": "Agentbaserade arbetsflöden med Reins",
       "intelligenceByDesign": "Intelligens genom design",
       "promptAsUx": "Prompten som användargränssnitt",
       "droneDrift": "Drone Drift: Overcharge",
@@ -289,6 +289,11 @@
   "comingSoon": {
     "title": "Kommer snart",
     "body": "Den här sidan är inte klar än. Det färdiga arbetet finns i portfolion."
+  },
+  "corners": {
+    "label": "Hörn",
+    "boxy": "Kantig",
+    "rounded": "Rundad"
   },
   "motion": {
     "label": "Rörelse",

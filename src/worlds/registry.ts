@@ -49,7 +49,7 @@ const original: WorldDefinition = {
 };
 
 // Nebula was the colourful theme before there were worlds (`.theme-colorful`).
-// It is a place above the clouds at night, so it only exists in dark.
+// It is always night there, so it only exists in dark.
 const nebula: WorldDefinition = {
   id: 'nebula',
   nameKey: 'worlds.nebula.name',
@@ -119,7 +119,7 @@ export const WORLDS: readonly WorldDefinition[] = [original, nebula, multiverse,
 const byId = Object.fromEntries(WORLDS.map((w) => [w.id, w])) as Record<WorldId, WorldDefinition>;
 
 export function isWorldId(value: unknown): value is WorldId {
-  return typeof value === 'string' && value in byId;
+  return typeof value === 'string' && Object.hasOwn(byId, value);
 }
 
 export function getWorld(id: WorldId | string | null | undefined): WorldDefinition {

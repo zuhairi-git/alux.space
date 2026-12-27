@@ -61,7 +61,7 @@ function World({ definition }: { definition: WorldDefinition }) {
         <h2 className="type-h1">{name}</h2>
         <p className="type-lead mt-2">
           {tagline}
-          {inspiration && `, inspired by ${inspiration}`}.
+          {inspiration && ` Inspired by ${inspiration}.`}
         </p>
         <dl className="guide-world__light">
           {SIDES.filter(({ appearance }) => appearances.includes(appearance)).map(({ appearance, label }) => (

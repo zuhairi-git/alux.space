@@ -27,7 +27,7 @@
   --type-h4-track:       -0.02em;
   --type-metric-weight:  300;
 
-  --btn-radius: 10px;
+  --btn-radius: calc(10px + var(--corners) * 18px);
 
   --world-duration: 520ms;
 }

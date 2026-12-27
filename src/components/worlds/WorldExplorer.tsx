@@ -13,6 +13,7 @@ import { useTranslations } from '@/hooks/useTranslations';
 import { prefetchWorld } from '@/worlds/assets';
 import { WORLDS, resolveAppearance } from '@/worlds/registry';
 import type { AppearancePreference, WorldId } from '@/worlds/types';
+import CornerSlider from './CornerSlider';
 import WorldChoice, { pictureOf } from './WorldChoice';
 
 /*
@@ -95,7 +96,7 @@ export default function WorldExplorer() {
         return;
       }
       if (event.key !== 'Tab' || !dialog.current) return;
-      const stops = Array.from(dialog.current.querySelectorAll<HTMLElement>('button:not([disabled])')).filter((stop) => stop.tabIndex >= 0);
+      const stops = Array.from(dialog.current.querySelectorAll<HTMLElement>('button:not([disabled]), input')).filter((stop) => stop.tabIndex >= 0);
       const [first, last] = [stops[0], stops[stops.length - 1]];
       const active = document.activeElement;
       if (dialog.current.contains(active) && active !== (event.shiftKey ? first : last)) return;
@@ -212,6 +213,7 @@ export default function WorldExplorer() {
             onChange={setAppearance}
           />
           <Toggle label={t('motion.label')} checked={moving} onChange={setMotionPreference} className="min-h-11" />
+          <CornerSlider />
           <p className="type-ui-meta">
             {only && `${only} ${t('appearance.unsupportedNote')}`}
           </p>

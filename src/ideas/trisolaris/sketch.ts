@@ -9,7 +9,7 @@ const ROUND = 40;
 export const sketch = (): Draw => ({ ctx, width, height, time, still, colours }) => {
   const rise = Math.sqrt(3) / 2;
   const edge = Math.max(3, Math.min(width, height) * 0.08);
-  // The bodies are 0.13 of a side: they stay discs, not dots, in the smallest door.
+  // The bodies are 0.13 of a side: they stay discs, not dots, in the smallest box.
   const side = Math.min((width - edge * 2) / 1.26, (height - edge * 2) / (rise + 0.26), 300);
   const body = side * 0.13;
   const [x, top] = [width / 2, (height - side * rise) / 2];

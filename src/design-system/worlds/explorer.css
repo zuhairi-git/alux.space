@@ -70,6 +70,14 @@
   padding-block: 0.75rem max(1rem, env(safe-area-inset-bottom));
   border-block-start: 1px solid var(--border-subtle);
 }
+.corner-slider {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+}
+.corner-slider .ds-slider {
+  inline-size: clamp(7rem, 12vw, 11rem);
+}
 .world-dialog__foot p {
   color: var(--muted-foreground);
 }

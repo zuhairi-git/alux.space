@@ -53,7 +53,7 @@
       "gameStrategy": "Estrategia de desarrollo de videojuegos",
       "promptforge": "PromptForge Studio",
       "axiom": "Axiom, sistema de diseño para IA",
-      "delegate": "Flujos de trabajo con agentes en Delegate",
+      "delegate": "Flujos de trabajo con agentes en Reins",
       "intelligenceByDesign": "Inteligencia a través del diseño",
       "promptAsUx": "El prompt como interfaz",
       "droneDrift": "Drone Drift: Overcharge",
@@ -289,6 +289,11 @@
   "comingSoon": {
     "title": "Próximamente",
     "body": "Esta página aún no está lista. El trabajo terminado está en el portafolio."
+  },
+  "corners": {
+    "label": "Esquinas",
+    "boxy": "Recto",
+    "rounded": "Redondeado"
   },
   "motion": {
     "label": "Movimiento",

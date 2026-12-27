@@ -1,0 +1,38 @@
+/* ============================================================
+   CORNERS: from boxy to rounded (src/worlds/corners.ts)
+   ============================================================
+   --corners goes from 0 to 1. The radius tokens in tokens.css grow
+   with it; here are the pictures and panels that have no radius of
+   their own. App prototypes and the screens in pictures keep the
+   corners their product has.
+   ============================================================ */
+:is(.world-picture, .read-picture, .case-picture, .work-frame, .prompt-sheet, .world-scope),
+:is(.read-frame, .case-frame),
+:is(.read-frame, .case-frame) > span,
+.work-print {
+  border-radius: var(--picture-radius);
+}
+/* The knot, the dots and the bodies end inside their picture. */
+.world-picture {
+  overflow: hidden;
+}
+.site-footer {
+  border-start-start-radius: calc(var(--corners) * 3rem);
+  border-start-end-radius: calc(var(--corners) * 3rem);
+}
+.seam-looks button {
+  border-radius: calc(var(--corners) * 1.375rem);
+}
+.seam-knob {
+  border-radius: calc(var(--corners) * 1.5rem);
+}
+/* The slider shows what it does. */
+.corner-slider .ds-slider {
+  --thumb-radius: calc(2px + var(--corners) * 8px);
+}
+.corner-slider .ds-slider::-webkit-slider-thumb {
+  border-radius: var(--thumb-radius);
+}
+.corner-slider .ds-slider::-moz-range-thumb {
+  border-radius: var(--thumb-radius);
+}

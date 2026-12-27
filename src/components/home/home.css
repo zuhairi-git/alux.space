@@ -21,7 +21,7 @@
   padding: 0;
 }
 .home-title {
-  font: var(--type-h1-weight) min(var(--type-h1-size), 5.8vw) / var(--type-h1-line) var(--font-heading);
+  font: var(--type-h1-weight) min(var(--type-h1-size), 5.4vw) / var(--type-h1-line) var(--font-heading);
   letter-spacing: var(--type-h1-track);
   text-wrap: balance;
 }
@@ -60,7 +60,7 @@
     font-size: min(var(--type-h1-size), 9.4vw);
   }
   .home-sentence,
-  .home-heart {
+  .home .home-heart {
     font-size: min(var(--type-statement-size), 8.6vw);
   }
   .home > .home-writing .home-article {
@@ -133,6 +133,10 @@ html[data-world='multiverse'] .home-headline {
   .home-intro .idea {
     --idea-height: clamp(19rem, 100svh - 28.5rem, 38rem);
     display: contents;
+  }
+  /* Its longest word fits in half a page. */
+  .home-intro .idea-title {
+    font-size: min(var(--type-h2-size), 4.7vw);
   }
   .home-intro .idea-stage {
     grid-column: 1 / -1;
@@ -217,6 +221,10 @@ html[dir='rtl'] .home-index-line::before {
     grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
     column-gap: var(--home-gap);
     padding-block: clamp(1.25rem, 2 * var(--ds-u), 2.25rem);
+  }
+  /* The longest word of every language fits in its column. */
+  .home-index h3 {
+    font-size: min(var(--type-h2-size), 5.3vw);
   }
   .home-index p,
   .home-index-arrow {
@@ -442,6 +450,9 @@ html:not([dir='rtl']) .home-portrait {
   .home-writing > article {
     grid-area: 1 / 1 / 3;
     margin-block: 0;
+  }
+  .home-writing .home-article {
+    font-size: min(var(--type-h1-size), 8.2vw);
   }
   .home-onward {
     grid-area: 2 / 2;

@@ -253,7 +253,7 @@ Output Schema:
             },
             {
               icon: 'smart_toy',
-              title: 'Delegate',
+              title: 'Reins',
               text: 'قالب الاستقلالية في صورة دراسة حالة: الأوضاع الثلاثة نفسها في محاكٍ يمكنك تشغيله.',
               href: '/ar/portfolio/delegate/',
             },

@@ -41,23 +41,23 @@ export default {
   career: [
     {
       role: 'Produktägare och senior designer',
-      company: 'Webropol · Helsinki',
+      company: 'Webropol · Helsingfors',
       period: '2023 – nu',
       points: [
         'Samordnar internationella teams backloggar och leder arbetet med plattformens användarupplevelse',
         'Driver AI-stödda enkäter och analyser samt styrning av designsystemet för flera produkter',
-        'Kopplar samman tidig användarstudie, ledning och agil utveckling',
+        'Kopplar samman tidiga användarstudier, ledning och agil utveckling',
       ],
     },
     {
       role: 'Senior produktdesigner',
-      company: 'Reslink Solutions · Espoo',
+      company: 'Reslink Solutions · Esbo',
       period: '2016–2023 · 7 år',
       points: ['Designade B2B-tjänster för fältarbete på mobil och webb för internationella kunder.'],
     },
     {
       role: 'UI-/UX-designer',
-      company: 'Reslink Solutions · Helsinki',
+      company: 'Reslink Solutions · Helsingfors',
       period: '2014–2016 · 2 år',
       points: ['Etablerade mobila UX-mönster, återkommande användningstester och grundläggande komponentbibliotek.'],
     },

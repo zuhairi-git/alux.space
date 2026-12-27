@@ -77,7 +77,7 @@ export default function ConventionsSection() {
       </Part>
 
       <Part title="Where things are">
-        <p className="type-body text-quiet">All of it stands in src/design-system. The ideas of the worlds are in src/ideas.</p>
+        <p className="type-body mb-10 text-quiet">All of it stands in src/design-system. The ideas of the worlds are in src/ideas.</p>
         <Terms terms={FILES} />
       </Part>
 

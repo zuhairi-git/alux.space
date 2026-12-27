@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { Suspense } from 'react';
 import dynamic from 'next/dynamic';
 import type { DemoId } from '@/content/schema';
 
@@ -31,7 +31,15 @@ const DEMOS: Record<DemoId, React.ComponentType<DemoProps>> = {
   'prompt-conversation': dynamic(() => import('./PromptConversation')),
 };
 
+/**
+ * The demo waits for its chunk on its own. Without this the whole page waits with it: the study
+ * that was already on the screen gives way to the loader (src/app/loading.tsx) and comes back.
+ */
 export default function DemoSlot({ id, locale }: { id: DemoId; locale: string }) {
   const Demo = DEMOS[id];
-  return <Demo locale={locale} />;
+  return (
+    <Suspense>
+      <Demo locale={locale} />
+    </Suspense>
+  );
 }

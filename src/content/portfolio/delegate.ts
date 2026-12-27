@@ -10,13 +10,13 @@ const project: Project = {
   keywords: ['delegate', 'agentic', 'workflows', 'autonomy', 'trust'],
   translated: ['en', 'fi', 'ar'],
   title: {
-    en: 'Delegate',
-    fi: 'Delegate',
-    ar: 'Delegate لتدفقات الوكلاء الأذكياء',
-    sv: "Delegate",
-    de: "Delegate",
-    es: "Delegate",
-    da: "Delegate",
+    en: 'Reins',
+    fi: 'Reins',
+    ar: 'Reins لتدفقات الوكلاء الأذكياء',
+    sv: "Reins",
+    de: "Reins",
+    es: "Reins",
+    da: "Reins",
   },
   discipline: {
     en: 'Agentic AI Workflows',
@@ -38,15 +38,15 @@ const project: Project = {
   },
   seo: {
     en: {
-      title: 'Delegate Case Study | Portfolio',
+      title: 'Reins Case Study | Portfolio',
       description: 'Designing trust, transparency, and control for agentic AI workflows.',
     },
     fi: {
-      title: 'Delegate-tapaustutkimus | Portfolio',
+      title: 'Reins-tapaustutkimus | Portfolio',
       description: 'Luottamuksen, läpinäkyvyyden ja hallinnan suunnittelu agenttipohjaisiin tekoälytyönkulkuihin.',
     },
     ar: {
-      title: 'دراسة حالة Delegate',
+      title: 'دراسة حالة Reins',
       description: 'تصميم الثقة والشفافية والتحكم في سير العمل القائم على وكلاء الذكاء الاصطناعي.',
     },
   },

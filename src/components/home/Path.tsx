@@ -18,7 +18,7 @@ export default function Path({ copy }: { copy: HomeLocaleCopy }) {
             <div>
               <h3 className="home-role">{role}</h3>
               <p className="home-place">
-                <bdi>{company}</bdi>
+                {company}
                 <br />
                 <bdi>{period}</bdi>
               </p>

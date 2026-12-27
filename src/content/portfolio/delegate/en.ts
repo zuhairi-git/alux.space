@@ -1,7 +1,7 @@
 import type { CaseStudy } from '../../schema';
 
 const study: CaseStudy = {
-  title: 'Delegate: ==Agentic AI== Workflows',
+  title: 'Reins: ==Agentic AI== Workflows',
   subtitle:
     'Designing calibrated trust, progressive autonomy, and human intervention for multi-step AI agents.',
   roles: ['Agentic UX', 'Human-in-the-Loop', 'AI Governance'],
@@ -24,7 +24,7 @@ const study: CaseStudy = {
           lead: true,
           paragraphs: [
             'Autonomous AI agents can now execute multi-step workflows across tools—yet most agent interfaces force an all-or-nothing choice between ==blind trust and exhausting micromanagement.==',
-            'Delegate establishes an interaction architecture for calibrated human-in-the-loop control.',
+            'Reins establishes an interaction architecture for calibrated human-in-the-loop control.',
           ],
         },
         {

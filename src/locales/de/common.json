@@ -53,7 +53,7 @@
       "gameStrategy": "Strategie für die Spieleentwicklung",
       "promptforge": "PromptForge Studio",
       "axiom": "Axiom-Designsystem für KI",
-      "delegate": "Agentenbasierte Workflows mit Delegate",
+      "delegate": "Agentenbasierte Workflows mit Reins",
       "intelligenceByDesign": "Intelligenz durch Design",
       "promptAsUx": "Der Prompt als Benutzeroberfläche",
       "droneDrift": "Drone Drift: Overcharge",
@@ -289,6 +289,11 @@
   "comingSoon": {
     "title": "Demnächst",
     "body": "Diese Seite ist noch nicht fertig. Die abgeschlossenen Arbeiten findest du im Portfolio."
+  },
+  "corners": {
+    "label": "Ecken",
+    "boxy": "Eckig",
+    "rounded": "Rund"
   },
   "motion": {
     "label": "Bewegung",

@@ -46,7 +46,7 @@ export default {
       points: [
         'Koordinerer internationale teams backlogs og leder arbejdet med platformens brugeroplevelse',
         'Driver AI-understøttede undersøgelser og analyser samt fælles styring af designsystemet',
-        'Forbinder tidlig brugerundersøgelse, ledelse og agil udvikling',
+        'Forbinder tidlige brugerundersøgelser, ledelse og agil udvikling',
       ],
     },
     {

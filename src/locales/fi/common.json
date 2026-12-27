@@ -53,7 +53,7 @@
       "gameStrategy": "Pelinkehitysstrategia",
       "promptforge": "PromptForge Studio",
       "axiom": "Axiom AI -suunnittelujärjestelmä",
-      "delegate": "Delegate-agenttityönkulut",
+      "delegate": "Reins-agenttityönkulut",
       "intelligenceByDesign": "Älykkyys suunnittelun ytimessä",
       "promptAsUx": "Kehote käyttökokemuksena",
       "droneDrift": "Drone Drift: Overcharge",
@@ -289,6 +289,11 @@
   "comingSoon": {
     "title": "Tulossa pian",
     "body": "Tämä sivu ei ole vielä valmis. Valmiit työt löydät portfoliosta."
+  },
+  "corners": {
+    "label": "Kulmat",
+    "boxy": "Kulmikas",
+    "rounded": "Pyöreä"
   },
   "motion": {
     "label": "Liike",

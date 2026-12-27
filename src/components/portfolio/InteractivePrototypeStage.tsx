@@ -39,7 +39,7 @@ function useRoomForStage(): boolean {
   return room;
 }
 
-/** The app in the frame of the device it is made for. It stands on the floor, in the light. */
+/** The app in the frame of the device it is made for. */
 function DeviceFrame({ variant }: { variant: PrototypeVariantSpec }) {
   return (
     <div dir="ltr" className={`case-device case-device--live case-device--${variant.kind}`}>

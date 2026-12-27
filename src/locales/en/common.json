@@ -53,7 +53,7 @@
       "gameStrategy": "Game Development Strategy",
       "promptforge": "PromptForge Studio",
       "axiom": "Axiom AI Design System",
-      "delegate": "Delegate Agentic Workflows",
+      "delegate": "Reins Agentic Workflows",
       "intelligenceByDesign": "Intelligence by Design",
       "promptAsUx": "Prompt as UX",
       "droneDrift": "Drone Drift: Overcharge",
@@ -289,6 +289,11 @@
   "comingSoon": {
     "title": "Coming soon",
     "body": "This page is not ready yet. The finished work is in the portfolio."
+  },
+  "corners": {
+    "label": "Corners",
+    "boxy": "Boxy",
+    "rounded": "Rounded"
   },
   "motion": {
     "label": "Motion",

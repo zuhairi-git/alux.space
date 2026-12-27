@@ -13,7 +13,6 @@
    ============================================================ */
 
 .guide {
-  isolation: isolate;
   overflow-x: clip;
   padding-inline: var(--page-gutter);
 }
@@ -161,6 +160,7 @@
     justify-content: space-between;
     margin-inline: calc(-1 * var(--page-gutter));
     padding-inline: var(--page-gutter);
+    background: var(--background);
   }
   .guide-bar > * {
     display: inline-flex;
@@ -196,6 +196,7 @@
 
 /* ── The name of a page ──────────────────────────────────── */
 .guide-title {
+  container-type: inline-size;
   margin-block-end: clamp(2.5rem, 5vw, 4.5rem);
 }
 
@@ -382,10 +383,12 @@
 }
 .guide-palette {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 2.5rem clamp(2rem, 5vw, 5rem);
 }
 .guide-palette__view {
   position: relative;
+  inline-size: 100%;
   min-block-size: 20rem;
   aspect-ratio: 4 / 3;
   background: var(--sc-wall);
@@ -483,7 +486,6 @@
   display: grid;
   gap: 3.5rem;
   align-items: end;
-  padding-inline: 8px;
 }
 @media (min-width: 1024px) {
   .guide-hanging {

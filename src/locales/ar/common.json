@@ -53,7 +53,7 @@
       "gameStrategy": "استراتيجية تطوير الألعاب",
       "promptforge": "استوديو PromptForge",
       "axiom": "نظام Axiom المدعوم بالذكاء الاصطناعي",
-      "delegate": "تيسير الوكلاء الأذكياء Delegate",
+      "delegate": "تيسير الوكلاء الأذكياء Reins",
       "intelligenceByDesign": "الذكاء في صميم التصميم",
       "promptAsUx": "هندسة الأوامر كتجربة مستخدم",
       "droneDrift": "Drone Drift: Overcharge",
@@ -289,6 +289,11 @@
   "comingSoon": {
     "title": "قريبًا",
     "body": "هذه الصفحة ليست جاهزة بعد. ستجد الأعمال المنجزة في معرض الأعمال."
+  },
+  "corners": {
+    "label": "الزوايا",
+    "boxy": "حادة",
+    "rounded": "مستديرة"
   },
   "motion": {
     "label": "الحركة",

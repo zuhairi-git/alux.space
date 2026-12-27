@@ -32,7 +32,7 @@
   --type-h4-track:        -0.02em;
   --type-h4-weight:       500;
 
-  --btn-radius: 1px;
+  --btn-radius: calc(1px + var(--corners) * 27px);
 
   --world-duration: 260ms;
   --world-ease: cubic-bezier(0.2, 0.8, 0.2, 1);

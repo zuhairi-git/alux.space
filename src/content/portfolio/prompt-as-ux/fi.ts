@@ -253,7 +253,7 @@ Output Schema:
             },
             {
               icon: 'smart_toy',
-              title: 'Delegate',
+              title: 'Reins',
               text: 'Autonomiaa käsittelevä malli tapaustutkimuksena: samat kolme tasoa pelattavassa simulaattorissa.',
               href: '/fi/portfolio/delegate/',
             },

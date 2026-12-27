@@ -203,6 +203,19 @@
     display: none;
   }
 }
+/* Finnish and Spanish have the longest words: closer together, all of them fit. */
+@media (min-width: 1024px) and (max-width: 1279.98px) {
+  :is(:lang(fi), :lang(es)) .site-links {
+    margin-inline-start: 1.25rem;
+  }
+  :is(:lang(fi), :lang(es)) .site-header .site-link {
+    padding-inline: 0.45rem;
+    font-size: 0.875rem;
+  }
+  :is(:lang(fi), :lang(es)) .site-header .site-link::after {
+    inset-inline: 0.45rem;
+  }
+}
 @media (max-width: 1023.98px) {
   /* The menu has them, each with its name. */
   .site-tools > [data-wide] {
