@@ -33,6 +33,10 @@ html[dir='rtl'] :is(.scene, .picture) {
 .drawing[data-drawn] {
   opacity: 1;
 }
+/* A room is only there to stand in: what hangs on its wall comes first. */
+[data-picture='room'] > .drawing[data-drawn] {
+  opacity: 0.42;
+}
 /* Outside scenes. A single class may give it any place and size; without one it has its own shape. */
 :where(.picture) {
   position: relative;
