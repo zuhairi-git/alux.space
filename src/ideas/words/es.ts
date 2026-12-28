@@ -4,30 +4,33 @@ import { inArabic } from './samples';
 const es: IdeaWords = {
   original: {
     title: 'Todo proyecto empieza sobrecargado.',
-    hint: 'Arrastra el control hasta que quede claro.',
+    hint: 'Arrastra el control hasta que todo encuentre su lugar.',
     steps: ['Escuchar', 'Enfocar', 'Decidir', 'Crear', 'Aprender'],
     notes: [
-      'Primero se van los avisos y las ventanas emergentes.',
-      'Luego todo lo que solo vende.',
-      'Una acción clara, no cinco.',
-      'Ahora hay sitio para el pedido.',
+      'Todo aquí le importa a alguien, así que todo grita.',
+      'Cada mensaje va a donde corresponde.',
+      'Una acción manda. Las demás están a un toque.',
+      'La búsqueda y las ofertas dan un paso atrás, pero siguen ahí.',
     ],
     drag: 'Arrastra',
-    slider: 'Cuánto muestra la pantalla',
-    to: 'Lo que importa',
+    slider: 'Lo clara que está la pantalla',
+    to: 'Todo en su lugar',
     choose: 'Elige una pantalla',
     frames: { web: 'Web', mobile: 'Móvil' },
     screen: { title: 'Tu pedido está en camino.', body: 'Llega hoy entre las 14 y las 16 h.', action: 'Seguir' },
     order: {
       heading: 'Tu pedido', things: ['Lámpara de mesa', 'Taza de café'], prices: ['89 €', '14 €'], total: 'Total', sum: '103 €',
     },
-    noise: {
-      alert: 'Actualiza la app ahora', cookies: 'Usamos cookies', accept: 'Aceptar', promo: '20 % de descuento hoy', fresh: 'Nuevo',
+    news: {
+      count: '3', driver: 'A 3 paradas', next: 'Ya te toca', paid: 'Pagado', home: '¿No hay nadie?', answer: 'Responder',
+    },
+    around: {
+      promo: '20 % de descuento hoy', fresh: 'Nuevo',
       extras: ['Ofertas', 'Invitar', 'Premium', 'Ayuda'],
       nav: ['Novedades', 'Rebajas', 'Marcas'], search: 'Buscar', upsell: 'Prueba Premium gratis',
-      more: 'También te puede gustar', others: ['Jarrón', 'Silla', 'Reloj'],
+      more: 'También te puede gustar', others: ['Jarrón', 'Silla', 'Reloj'], offers: 'Ofertas para ti',
     },
-    done: 'La misma pantalla, solo lo que importa. Así trabajo.',
+    done: 'No se perdió nada. Todo encontró su lugar. Así trabajo.',
   },
   nebula: {
     title: 'Trescientas voces. Una decisión.',

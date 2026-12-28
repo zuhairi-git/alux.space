@@ -40,10 +40,10 @@ const original: WorldDefinition = {
   fonts: [
     { spec: '400 1em "Hedvig Letters Serif"', sample: 'Alux' },
     { spec: '400 1em "Schibsted Grotesk"', sample: 'Alux' },
-    { spec: '400 1em "Markazi Text"', sample: 'علي', lang: 'ar' },
-    { spec: '400 1em "Vazirmatn"', sample: 'علي', lang: 'ar' },
-    { spec: '400 1em "Markazi Text"', sample: 'علی', lang: 'fa' },
-    { spec: '400 1em "Vazirmatn"', sample: 'علی', lang: 'fa' },
+    { spec: '700 1em "Tajawal"', sample: 'علي', lang: 'ar' },
+    { spec: '400 1em "Tajawal"', sample: 'علي', lang: 'ar' },
+    { spec: '700 1em "Estedad"', sample: 'علی', lang: 'fa' },
+    { spec: '400 1em "Estedad"', sample: 'علی', lang: 'fa' },
   ],
   motion: { duration: 0.4, ease: [0.22, 1, 0.36, 1] },
 };
@@ -62,10 +62,10 @@ const nebula: WorldDefinition = {
   fonts: [
     { spec: '300 1em "Space Grotesk"', sample: 'Alux' },
     { spec: '400 1em "Schibsted Grotesk"', sample: 'Alux' },
-    { spec: '400 1em "Markazi Text"', sample: 'علي', lang: 'ar' },
-    { spec: '400 1em "Vazirmatn"', sample: 'علي', lang: 'ar' },
-    { spec: '400 1em "Markazi Text"', sample: 'علی', lang: 'fa' },
-    { spec: '400 1em "Vazirmatn"', sample: 'علی', lang: 'fa' },
+    { spec: '700 1em "Tajawal"', sample: 'علي', lang: 'ar' },
+    { spec: '400 1em "Tajawal"', sample: 'علي', lang: 'ar' },
+    { spec: '700 1em "Estedad"', sample: 'علی', lang: 'fa' },
+    { spec: '400 1em "Estedad"', sample: 'علی', lang: 'fa' },
   ],
   motion: { duration: 0.4, ease: [0.22, 1, 0.36, 1] },
 };
@@ -105,10 +105,10 @@ const trisolaris: WorldDefinition = {
   fonts: [
     { spec: '500 1em "Space Grotesk"', sample: 'Alux' },
     { spec: '400 1em "IBM Plex Sans"', sample: 'Alux' },
-    { spec: '400 1em "Markazi Text"', sample: 'علي', lang: 'ar' },
-    { spec: '400 1em "Vazirmatn"', sample: 'علي', lang: 'ar' },
-    { spec: '400 1em "Markazi Text"', sample: 'علی', lang: 'fa' },
-    { spec: '400 1em "Vazirmatn"', sample: 'علی', lang: 'fa' },
+    { spec: '700 1em "Tajawal"', sample: 'علي', lang: 'ar' },
+    { spec: '400 1em "Tajawal"', sample: 'علي', lang: 'ar' },
+    { spec: '700 1em "Estedad"', sample: 'علی', lang: 'fa' },
+    { spec: '400 1em "Estedad"', sample: 'علی', lang: 'fa' },
   ],
   motion: { duration: 0.6, ease: [0.2, 0.8, 0.2, 1] },
 };

@@ -38,8 +38,9 @@
   --world-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-/* Arabic in Nebula and Trisolaris is set in Markazi Text and Vazirmatn at the
-   sizes of tokens.css, so the Latin values above must not reach it. */
+/* The Latin values above must not reach Arabic and Persian. Their sizes and
+   weights, in Tajawal and Estedad, come from the last Arabic block of
+   tokens.css, which wins over these. */
 :is([data-world='nebula'], [data-world='trisolaris']):is(:lang(ar), :lang(fa)) {
   --type-title-size:      clamp(4rem, 9.8 * var(--ds-u), 10.5rem);
   --type-title-line:      1.04;  --type-title-track:     0em;  --type-title-weight:     400;

@@ -4,30 +4,33 @@ import { inArabic } from './samples';
 const sv: IdeaWords = {
   original: {
     title: 'Varje projekt börjar överfullt.',
-    hint: 'Dra reglaget så klarnar det.',
+    hint: 'Dra reglaget så får allt sin plats.',
     steps: ['Lyssna', 'Avgränsa', 'Besluta', 'Skapa', 'Lär'],
     notes: [
-      'Först bort med popupfönster och varningar.',
-      'Sedan allt som bara säljer.',
-      'En tydlig handling, inte fem.',
-      'Nu får själva beställningen plats.',
+      'Allt här är viktigt för någon, så allt ropar.',
+      'Varje meddelande flyttar dit det hör hemma.',
+      'En handling leder. De andra väntar ett tryck bort.',
+      'Sök och erbjudanden tar ett steg tillbaka, men finns kvar.',
     ],
     drag: 'Dra',
-    slider: 'Hur mycket skärmen visar',
-    to: 'Det som räknas',
+    slider: 'Hur tydlig skärmen är',
+    to: 'Allt på sin plats',
     choose: 'Välj skärm',
     frames: { web: 'Webb', mobile: 'Mobil' },
     screen: { title: 'Din beställning är på väg.', body: 'Den kommer i dag mellan 14 och 16.', action: 'Spåra' },
     order: {
       heading: 'Din beställning', things: ['Bordslampa', 'Kaffekopp'], prices: ['89 €', '14 €'], total: 'Totalt', sum: '103 €',
     },
-    noise: {
-      alert: 'Uppdatera appen nu', cookies: 'Vi använder kakor', accept: 'Godkänn', promo: '20 % rabatt i dag', fresh: 'Nytt',
+    news: {
+      count: '3', driver: '3 stopp bort', next: 'Du är näst på tur', paid: 'Betalt', home: 'Ingen hemma?', answer: 'Svara',
+    },
+    around: {
+      promo: '20 % rabatt i dag', fresh: 'Nytt',
       extras: ['Erbjudanden', 'Bjud in', 'Premium', 'Hjälp'],
       nav: ['Nyheter', 'Rea', 'Märken'], search: 'Sök', upsell: 'Prova Premium gratis',
-      more: 'Du kanske också gillar', others: ['Vas', 'Stol', 'Klocka'],
+      more: 'Du kanske också gillar', others: ['Vas', 'Stol', 'Klocka'], offers: 'Erbjudanden till dig',
     },
-    done: 'Samma skärm, bara det som räknas. Så arbetar jag.',
+    done: 'Inget gick förlorat. Allt hittade sin plats. Så arbetar jag.',
   },
   nebula: {
     title: 'Trehundra människor. Ett beslut.',

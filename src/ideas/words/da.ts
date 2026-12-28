@@ -4,30 +4,33 @@ import { inArabic } from './samples';
 const da: IdeaWords = {
   original: {
     title: 'Ethvert projekt begynder overfyldt.',
-    hint: 'Træk i skyderen, så bliver det klart.',
+    hint: 'Træk i skyderen, så får alt sin plads.',
     steps: ['Lyt', 'Afgræns', 'Beslut', 'Skab', 'Lær'],
     notes: [
-      'Først væk med pop op-vinduer og advarsler.',
-      'Så alt det, der kun sælger.',
-      'Én tydelig handling, ikke fem.',
-      'Nu er der plads til selve ordren.',
+      'Alt her er vigtigt for nogen, så alt råber.',
+      'Hver besked flytter hen, hvor den hører til.',
+      'Én handling fører an. De andre er et tryk væk.',
+      'Søgning og tilbud træder tilbage, men de er der stadig.',
     ],
     drag: 'Træk',
-    slider: 'Hvor meget skærmen viser',
-    to: 'Det vigtige',
+    slider: 'Hvor klar skærmen er',
+    to: 'Alt på sin plads',
     choose: 'Vælg en skærm',
     frames: { web: 'Web', mobile: 'Mobil' },
     screen: { title: 'Din ordre er på vej.', body: 'Den kommer i dag mellem 14 og 16.', action: 'Følg den' },
     order: {
       heading: 'Din ordre', things: ['Bordlampe', 'Kaffekop'], prices: ['89 €', '14 €'], total: 'I alt', sum: '103 €',
     },
-    noise: {
-      alert: 'Opdater appen nu', cookies: 'Vi bruger cookies', accept: 'Accepter', promo: '20 % rabat i dag', fresh: 'Nyt',
+    news: {
+      count: '3', driver: '3 stop væk', next: 'Du er den næste', paid: 'Betalt', home: 'Ingen hjemme?', answer: 'Svar',
+    },
+    around: {
+      promo: '20 % rabat i dag', fresh: 'Nyt',
       extras: ['Tilbud', 'Inviter', 'Premium', 'Hjælp'],
       nav: ['Nyheder', 'Udsalg', 'Mærker'], search: 'Søg', upsell: 'Prøv Premium gratis',
-      more: 'Måske kan du også lide', others: ['Vase', 'Stol', 'Ur'],
+      more: 'Måske kan du også lide', others: ['Vase', 'Stol', 'Ur'], offers: 'Tilbud til dig',
     },
-    done: 'Samme skærm, kun det vigtige. Sådan arbejder jeg.',
+    done: 'Intet gik tabt. Alt fandt sin plads. Sådan arbejder jeg.',
   },
   nebula: {
     title: 'Tre hundrede mennesker. Én beslutning.',

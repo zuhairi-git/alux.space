@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useId, type ReactNode } from 'react';
 
 /** The pictures on the order page. All are decoration: what they say is also said in words, or does not matter. */
 
@@ -47,6 +47,9 @@ const SIGNS = {
   person: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8M4.5 20c1-4 4-5.5 7.5-5.5s6.5 1.5 7.5 5.5',
   search: 'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14M16.2 16.2 20.5 20.5',
   arrow: 'M5 12h14M13 6l6 6-6 6',
+  next: 'M9.5 6l6 6-6 6',
+  check: 'M5 12.5 9.5 17 19 7.5',
+  dots: 'M5 12h.01M12 12h.01M19 12h.01',
   web: 'M3.5 5h17v14h-17zM3.5 9.5h17',
   mobile: 'M8 3h8a1.5 1.5 0 0 1 1.5 1.5v15A1.5 1.5 0 0 1 16 21H8a1.5 1.5 0 0 1-1.5-1.5v-15A1.5 1.5 0 0 1 8 3M11 17.8h2',
 } as const;
@@ -60,23 +63,51 @@ export const Sign = ({ of }: { of: keyof typeof SIGNS }) => (
 
 const ROUTE = 'M92 246H150Q164 246 164 232V214Q164 200 178 200H246Q260 200 260 186V168Q260 154 274 154H312';
 
+/** A soft tile, lit from above, with a glow of its own colour and a solid sign on it. */
+function Tile({ kind, children }: { kind: 'van' | 'home'; children: ReactNode }) {
+  const id = useId().replace(/[^\w-]/g, '');
+  return (
+    <>
+      <defs>
+        <linearGradient id={`${id}-body`} x1="0" y1="0" x2="0" y2="1">
+          <stop className={`tile-${kind}-top`} offset="0" />
+          <stop className={`tile-${kind}-foot`} offset="1" />
+        </linearGradient>
+        <linearGradient id={`${id}-edge`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#ffffff" stopOpacity="0.7" />
+          <stop offset="0.5" stopColor="#ffffff" stopOpacity="0" />
+        </linearGradient>
+        <filter id={`${id}-glow`} x="-60%" y="-60%" width="220%" height="220%">
+          <feGaussianBlur stdDeviation="6" />
+        </filter>
+      </defs>
+      <rect className={`tile-glow tile-${kind}-glow`} x="-17" y="-8" width="34" height="34" rx="12" filter={`url(#${id}-glow)`} />
+      <rect x="-21" y="-21" width="42" height="42" rx="14" fill={`url(#${id}-body)`} />
+      <rect x="-20.2" y="-20.2" width="40.4" height="40.4" rx="13.2" fill="none" stroke={`url(#${id}-edge)`} strokeWidth="1.6" />
+      {children}
+    </>
+  );
+}
+
 /** A part of a town, the road the order takes through it, the van and the door. What counts is in the middle, for the edges get cut. */
 export const TownMap = () => (
-  <svg className="map" viewBox="0 -18 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <svg className="map" viewBox="0 -23 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <path className="map-park" d="M178 260h180v160H178z" />
     <path className="map-road" d="M-20 246H420M164-20V420M260-20V246M-20 154H420M-20 60H420M344-20V246" />
     <path className="map-way" d={ROUTE} />
     <path className="map-route" d={ROUTE} pathLength={100} />
     <g className="map-start"><circle cx="92" cy="246" r="8" /></g>
-    <g className="map-home" transform="translate(312 154) scale(0.86)">
-      <path d="M0 0C-7-13-19-19-19-33A19 19 0 0 1 19-33C19-19 7-13 0 0z" />
-      <path className="map-sign" d="M-8-33 0-40 8-33M-5.5-34.5v8.5h11v-8.5" />
+    <g className="map-van">
+      <rect className="map-ring" x="-21" y="-21" width="42" height="42" rx="14" />
+      <Tile kind="van">
+        <path className="tile-sign" d="M-12-7H1.5V5H-12zM5-3H8.5L12 1V5H5z" />
+        <g className="tile-wheels"><circle cx="-6" cy="6.5" r="3.3" /><circle cx="7.5" cy="6.5" r="3.3" /></g>
+      </Tile>
     </g>
-    <g className="map-van" transform="translate(222 200)">
-      <circle className="map-ring" r="19" />
-      <circle className="map-disc" r="19" />
-      <path className="map-sign" d="M-10-6H2V5H-10zM2-2.5H7L10.5 1.5V5H2z" />
-      <g className="map-wheels"><circle cx="-5.5" cy="6" r="2.6" /><circle cx="6" cy="6" r="2.6" /></g>
+    <g className="map-home" transform="translate(312 154)">
+      <Tile kind="home">
+        <path className="tile-sign" d="M-9-1.5 0-9.5 9-1.5V9H3V4a3 3 0 0 0-6 0V9H-9z" />
+      </Tile>
     </g>
   </svg>
 );

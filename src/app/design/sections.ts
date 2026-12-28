@@ -17,7 +17,7 @@ export interface DesignEntry {
 const foundations = [
   { id: 'worlds', label: 'Four worlds', summary: 'The same pages in four worlds. Each has its own idea, colours and typefaces.' },
   { id: 'colors', label: 'Colour', summary: 'Each world has one table of colours: a page, an ink and a few more. One of them is the accent.' },
-  { id: 'type', label: 'Type', summary: 'A serif for titles, a plain sans for everything else, and two faces of their own for Arabic and Persian.' },
+  { id: 'type', label: 'Type', summary: 'A serif for titles, a plain sans for everything else, one face for Arabic and one for Persian.' },
   { id: 'type-specimen', label: 'Type specimen', summary: 'Every type role in every world and language, measured in the browser.', href: '/design/typography' },
   { id: 'ideas', label: 'Ideas', summary: 'Each world is one idea about the work, drawn in code. You play with it.' },
   { id: 'pictures', label: 'Pictures', summary: 'Large and plain at the top of a page, with a hairline inside a text or a list.' },

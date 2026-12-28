@@ -4,7 +4,7 @@ import type { WorldId } from '@/worlds/types';
 /**
  * Each world is one idea about how Ali works, which the visitor plays through:
  *
- *   original     a crowded screen that is cleared up     complexity becomes clarity
+ *   original     a loud screen that is put in order      complexity becomes clarity
  *   nebula       hundreds of voices that find an order   listening, then deciding
  *   multiverse   one thought in any appearance           what a design system is
  *   trisolaris   people, business, technology in balance a product owner's work
@@ -15,8 +15,10 @@ export type IdeaWords = {
   /**
    * `steps`: how Ali works, in order: what each part of the slider's way does. The notes say what that is on the screen;
    * the last step has `done` instead. `to` names its end and `slider` the whole of it, both for a screen reader; `drag` is on
-   * the knob. `screen` and `order` are what the page is for, `noise` is everything else on it.
-   * `done`: said when only `screen` is left. `frames`: the two screens to choose from.
+   * the knob. `screen` and `order` are what the page is for. `news` are three messages about the order: `driver` ends up on
+   * the map, where it becomes `next`, `paid` at the sum and `home` beside the action; `answer` is the button of `home`, and
+   * `count` stays in the bell. `around` is everything else on the page; its `offers` is the line that the offers become.
+   * `done`: said when everything has its place. `frames`: the two screens to choose from.
    */
   original: {
     title: string; hint: string; steps: readonly [string, string, string, string, string];
@@ -27,10 +29,11 @@ export type IdeaWords = {
     order: {
       heading: string; things: readonly [string, string]; prices: readonly [string, string]; total: string; sum: string;
     };
-    noise: {
-      alert: string; cookies: string; accept: string; promo: string; fresh: string;
+    news: { count: string; driver: string; next: string; paid: string; home: string; answer: string };
+    around: {
+      promo: string; fresh: string;
       extras: readonly [string, string, string, string];
-      nav: readonly [string, string, string]; search: string; upsell: string; more: string; others: readonly [string, string, string];
+      nav: readonly [string, string, string]; search: string; upsell: string; more: string; others: readonly [string, string, string]; offers: string;
     };
   };
   /** `questions` are the four buttons. `themes` run from the largest to the smallest. `note` says that the voices are made up. */

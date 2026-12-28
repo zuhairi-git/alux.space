@@ -16,15 +16,14 @@ const CLEAR = 0.97;
 const STOPS = [0, 1, 2, 3, 4] as const;
 const LAST = 4;
 /**
- * Where on the slider's way each thing leaves the page, so that at every stop it has done what the step says:
- * first what interrupts goes, then what sells, then the choices nobody needs, then what only fills the page.
- * On the way to the last stop the order itself comes alive.
+ * Where on the slider's way each thing goes to its place. Nothing is dismissed, for all of it matters to someone:
+ * first every message goes to what it is about, then one action leads and the others wait behind one button, then
+ * the offers become one line and the search a sign. On the way to the last stop the order itself comes alive.
  */
-const LEAVES = {
-  cookies: 0.05, alert: 0.09, badge: 0.12,
-  promo: 0.15, upsell: 0.175, aside: 0.19, more: 0.225,
-  extras: [0.39, 0.42, 0.45, 0.475], chosen: 0.49,
-  search: 0.67, nav: 0.71,
+const MOVES = {
+  driver: 0.07, paid: 0.12, home: 0.17, bell: 0.21,
+  extras: [0.33, 0.37, 0.41, 0.45], chosen: 0.47,
+  promo: 0.57, upsell: 0.61, aside: 0.62, more: 0.66, offers: 0.68, search: 0.71,
   alive: 0.89,
 } as const;
 
@@ -48,20 +47,21 @@ function showAt(seconds: number): number {
 /** How long the slider takes to come to rest on a stop, in milliseconds. */
 const SETTLING = 260;
 
-/** Something that is on the screen for no good reason. It gives up its room when it leaves, and takes it back when it returns. */
-function Noise({ gone, kind, children }: { gone: boolean; kind: string; children: ReactNode }) {
+/** Something that folds away once it is somewhere else, or unfolds where it belongs. Folded, it takes no room. */
+function Fold({ gone, kind, children }: { gone: boolean; kind: string; children: ReactNode }) {
   return (
-    <div className={`noise noise-${kind}`} data-gone={gone || undefined}>
+    <div className={`fold fold-${kind}`} data-gone={gone || undefined}>
       <div>
-        <div className="noise-in">{children}</div>
+        <div className="fold-in">{children}</div>
       </div>
     </div>
   );
 }
 
 /**
- * The order page of a shop with everything on it that such pages collect, and a slider that takes it away again,
- * until only the order is left. It is a page in a browser or one on a phone, and has a layout for each.
+ * The order page of a shop on which everything is equally loud, and a slider that gives each thing its place, until
+ * the order leads and the rest is where one would look for it. It is a page in a browser or one on a phone, and has a
+ * layout for each.
  */
 export default function Stage({ words, direction }: StageProps<'original'>) {
   // A wide page starts with the page in a browser, a narrow one with the phone.
@@ -136,11 +136,11 @@ export default function Stage({ words, direction }: StageProps<'original'>) {
   const clear = percent / 100;
   const past = (place: number) => clear >= place;
   const step = Math.round(clear * LAST);
-  const { screen: say, order, noise, steps } = words;
+  const { screen: say, order, news, around, steps } = words;
   const note = step < LAST ? words.notes[step] : words.done;
 
   return (
-    <div ref={root} className="clarity" data-turning={turning || undefined} data-alive={past(LEAVES.alive) || undefined} style={{ '--clear': clear } as CSSProperties}>
+    <div ref={root} className="clarity" data-turning={turning || undefined} data-alive={past(MOVES.alive) || undefined} style={{ '--clear': clear } as CSSProperties}>
       <div className="clarity-frames" role="group" aria-label={words.choose}>
         {(['web', 'mobile'] as const).map((one) => (
           <button
@@ -163,54 +163,69 @@ export default function Stage({ words, direction }: StageProps<'original'>) {
         <div className="clarity-screen">
           {/* Everything but what the page has to say is decoration here: a screen reader gets the three lines that matter. */}
           <div aria-hidden="true">
-            <Noise kind="alert" gone={past(LEAVES.alert)}>
+            <Fold kind="driver" gone={past(MOVES.driver)}>
               <b>!</b>
-              <span>{noise.alert}</span>
-              <i>×</i>
-            </Noise>
+              <span>{news.driver}</span>
+            </Fold>
+            <Fold kind="paid" gone={past(MOVES.paid)}>
+              <Sign of="check" />
+              <span>{news.paid}</span>
+              <span>{order.sum}</span>
+            </Fold>
             <div className="shop-bar">
               <span className="shop-mark" />
-              <Noise kind="nav" gone={past(LEAVES.nav)}>
-                {noise.nav.map((name) => <span key={name}>{name}</span>)}
-              </Noise>
-              <Noise kind="search" gone={past(LEAVES.search)}>
+              <span className="shop-nav">
+                {around.nav.map((name) => <span key={name}>{name}</span>)}
+              </span>
+              <span className="shop-search" data-small={past(MOVES.search) || undefined}>
                 <Sign of="search" />
-                <span>{noise.search}</span>
-              </Noise>
-              <span className="shop-me" data-quiet={past(LEAVES.badge) || undefined}>
+                <span>{around.search}</span>
+              </span>
+              {/* The three messages stay in the bell, wherever else they are. It only stops shouting. */}
+              <span className="shop-me" data-calm={past(MOVES.bell) || undefined}>
                 <Sign of="bell" />
-                <b>9+</b>
+                <b>{news.count}</b>
               </span>
               <span className="shop-me"><Sign of="person" /></span>
             </div>
           </div>
           <div className="shop-page">
             <div className="shop-order">
-              <div className="shop-aside" aria-hidden="true" data-gone={past(LEAVES.aside) || undefined}>
-                <Noise kind="promo" gone={past(LEAVES.promo)}>
-                  <em>{noise.fresh}</em>
-                  <strong>{noise.promo}</strong>
-                </Noise>
-                <Noise kind="upsell" gone={past(LEAVES.upsell)}>
-                  <strong>{noise.upsell}</strong>
-                </Noise>
+              <div className="shop-aside" aria-hidden="true" data-gone={past(MOVES.aside) || undefined}>
+                <Fold kind="promo" gone={past(MOVES.promo)}>
+                  <em>{around.fresh}</em>
+                  <strong>{around.promo}</strong>
+                </Fold>
+                <Fold kind="upsell" gone={past(MOVES.upsell)}>
+                  <strong>{around.upsell}</strong>
+                </Fold>
               </div>
               <div className="shop-map" aria-hidden="true">
                 <TownMap />
+                <span className="map-chip" data-here={past(MOVES.driver) || undefined}>
+                  <i />
+                  {past(MOVES.alive) ? news.next : news.driver}
+                </span>
               </div>
               <div className="shop-main">
                 <p className="shop-title">{say.title}</p>
                 <p className="shop-body">{say.body}</p>
                 <div className="shop-actions">
-                  <span className="shop-action" data-chosen={past(LEAVES.chosen) || undefined}>
+                  <span className="shop-action" data-chosen={past(MOVES.chosen) || undefined}>
                     {say.action}
                     <Sign of="arrow" />
                   </span>
-                  {noise.extras.map((extra, at) => (
-                    <span key={extra} className="shop-extra" aria-hidden="true" data-gone={past(LEAVES.extras[at]) || undefined}>
+                  <span className="shop-extra shop-home" aria-hidden="true" data-gone={!past(MOVES.home) || undefined}>
+                    {news.home}
+                  </span>
+                  {around.extras.map((extra, at) => (
+                    <span key={extra} className="shop-extra" aria-hidden="true" data-gone={past(MOVES.extras[at]) || undefined}>
                       {extra}
                     </span>
                   ))}
+                  <span className="shop-extra shop-rest" aria-hidden="true" data-gone={!past(MOVES.chosen) || undefined}>
+                    <Sign of="dots" />
+                  </span>
                 </div>
                 <div className="shop-things" aria-hidden="true">
                   <b>{order.heading}</b>
@@ -221,24 +236,32 @@ export default function Stage({ words, direction }: StageProps<'original'>) {
                       <span>{order.prices[at]}</span>
                     </span>
                   ))}
-                  <strong><span>{order.total}</span><span>{order.sum}</span></strong>
+                  <strong>
+                    <span>{order.total}</span>
+                    <em data-here={past(MOVES.paid) || undefined}><Sign of="check" />{news.paid}</em>
+                    <span>{order.sum}</span>
+                  </strong>
                 </div>
               </div>
             </div>
             <div aria-hidden="true">
-              <Noise kind="more" gone={past(LEAVES.more)}>
-                <b>{noise.more}</b>
+              <Fold kind="more" gone={past(MOVES.more)}>
+                <b>{around.more}</b>
                 <div>
                   {(['vase', 'chair', 'clock'] as const).map((thing, at) => (
-                    <span key={thing}><Picture of={thing} />{noise.others[at]}</span>
+                    <span key={thing}><Picture of={thing} />{around.others[at]}</span>
                   ))}
                 </div>
-              </Noise>
+              </Fold>
+              <Fold kind="offers" gone={!past(MOVES.offers)}>
+                <span>{around.offers}</span>
+                <Sign of="next" />
+              </Fold>
             </div>
           </div>
-          <div className="shop-cookies" aria-hidden="true" data-gone={past(LEAVES.cookies) || undefined}>
-            <span>{noise.cookies}</span>
-            <b>{noise.accept}</b>
+          <div className="shop-asks" aria-hidden="true" data-gone={past(MOVES.home) || undefined}>
+            <span>{news.home}</span>
+            <b>{news.answer}</b>
           </div>
         </div>
       </div>

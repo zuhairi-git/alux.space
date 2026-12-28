@@ -13,6 +13,8 @@
   --font-mono:    'Space Mono', 'IBM Plex Mono', ui-monospace, monospace;
   --font-arabic:         'Rubik', 'Vazirmatn', system-ui, sans-serif;
   --font-arabic-display: 'Lalezar', 'Rubik', system-ui, sans-serif;
+  --font-persian:         var(--font-arabic);
+  --font-persian-display: var(--font-arabic-display);
   /* Capitals shout when they go on for a whole sentence. */
   --font-statement:      var(--font-text);
   --type-said-weight:    700;

@@ -117,7 +117,7 @@ export function weightNote(style: CSSStyleDeclaration, family: FamilyInfo | null
 /** The smallest text allowed, in px and in every language (tokens.css §3). */
 export const TEXT_FLOOR = 14;
 
-/** Arabic and Persian share a face, a set of type values and the tests for them. */
+/** Arabic and Persian are tested the same way; each has a face of its own. */
 export const isArabicScript = (locale: Locale) => locale === 'ar' || locale === 'fa';
 
 export function fontOf(style: CSSStyleDeclaration): string {

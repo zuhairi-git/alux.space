@@ -29,7 +29,7 @@ const WIDTH_OF = new Map(WIDTHS.flatMap(([width, letters]) => [...letters].map((
 
 /** The letters of a title stand this much closer together (--type-title-track). */
 const TRACK = 0.035;
-/** Markazi Text, letter by letter as they stand in a word. */
+/** Markazi Text, letter by letter as they stand in a word. Tajawal and Estedad are wider: --type-title-fit in tokens.css. */
 const ARABIC = 0.43;
 
 function letterWidth(letter: string): number {

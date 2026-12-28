@@ -1,5 +1,5 @@
-/* The order page of a shop with too much on it, and a slider that clears it. --clear runs from 0, everything,
-   to 1, what matters: what stays grows with it, what leaves is told by the stage (data-gone). */
+/* The order page of a shop on which everything is equally loud, and a slider that gives each thing its place. --clear
+   runs from 0, all at once, to 1, in order: what leads grows with it, what folds away is told by the stage (data-gone). */
 .clarity {
   --clear: 0;
   --turning: 420ms cubic-bezier(0.3, 0, 0.1, 1);
@@ -8,6 +8,8 @@
   --shout: #d92d2d;
   --warn: #f5b301;
   --warn-ink: #241a00;
+  --good: #1d7a52;
+  --good-ink: color-mix(in srgb, #22a06b 72%, var(--sc-ink));
   --card: var(--sc-wall-lit);
   --faint: color-mix(in srgb, var(--sc-ink) 9%, var(--sc-wall-lit));
   --edge: color-mix(in srgb, var(--sc-ink) 20%, var(--sc-wall-lit));
@@ -150,40 +152,46 @@
   transition-duration: 0s;
 }
 
-/* Something that leaves gives up its room, and takes it back when it returns. */
-.noise {
+/* Something that folds away gives up its room, and takes it back when it returns. */
+.fold {
   display: grid;
   grid-template-rows: 1fr;
   transition: grid-template-rows var(--leaving), opacity 0.3s ease-out;
 }
-.noise > div {
+.fold > div {
   min-width: 0;
   min-height: 0;
   overflow: hidden;
 }
-.noise[data-gone] {
+.fold[data-gone] {
   grid-template-rows: 0fr;
   opacity: 0;
 }
 /* It does not just stop being there: it lets go, a little up. */
-.noise-in {
+.fold-in {
   transition: transform var(--leaving);
 }
-.noise[data-gone] .noise-in {
+.fold[data-gone] .fold-in {
   transform: translateY(-0.375rem);
 }
 
-/* What interrupts. */
-.noise-alert .noise-in {
+/* Three messages about the order, each as loud as the others: two bars, and one that lies over the page and asks. */
+:is(.fold-driver, .fold-paid) .fold-in {
   display: flex;
   align-items: center;
   gap: 0.5rem;
   padding: 0.4375rem 0.75rem;
-  background: var(--warn);
-  color: var(--warn-ink);
   font-weight: 700;
 }
-.noise-alert b {
+.fold-driver .fold-in {
+  background: var(--warn);
+  color: var(--warn-ink);
+}
+.fold-paid .fold-in {
+  background: var(--good);
+  color: #ffffff;
+}
+.fold-driver b {
   display: grid;
   flex: none;
   place-items: center;
@@ -194,12 +202,12 @@
   color: var(--warn);
   line-height: 1;
 }
-.noise-alert span {
-  flex: 1;
+.fold-paid svg {
+  width: 1.125rem;
+  height: 1.125rem;
 }
-.noise-alert i {
-  font-size: 1rem;
-  line-height: 1;
+.fold-paid span:last-child {
+  margin-inline-start: auto;
 }
 .shop-me b {
   position: absolute;
@@ -212,9 +220,9 @@
   font-size: 0.625rem;
   font-weight: 700;
   line-height: 1.6;
-  transition: transform var(--leaving), opacity 0.3s ease-out;
+  transition: background-color 0.35s ease-out, color 0.35s ease-out;
 }
-.shop-cookies {
+.shop-asks {
   position: absolute;
   inset-block-end: 0.625rem;
   inset-inline: 0.625rem;
@@ -231,21 +239,21 @@
   color: var(--sc-wall);
   transition: transform var(--leaving), opacity var(--leaving);
 }
-.shop-cookies:dir(rtl) {
+.shop-asks:dir(rtl) {
   padding: 0.5rem 0.875rem 0.5rem 0.5rem;
 }
-.shop-cookies b {
+.shop-asks b {
   padding: 0.3125rem 0.75rem;
   border-radius: 1rem;
   background: var(--sc-wall);
   color: var(--sc-ink);
 }
-.shop-cookies[data-gone] {
+.shop-asks[data-gone] {
   opacity: 0;
   transform: translateY(150%);
 }
 
-/* The bar of the shop: its mark, the bell and the visitor stay, what is between them goes. */
+/* The bar of the shop. All of it stays: the search becomes a sign. */
 .shop-bar {
   display: flex;
   align-items: center;
@@ -268,38 +276,46 @@
   flex: none;
   font-size: 1.0625rem;
 }
-.shop-me[data-quiet] b {
-  opacity: 0;
-  transform: scale(0);
+/* Its messages have found their place. It keeps them, and no longer shouts. */
+.shop-me[data-calm] b {
+  background: var(--sc-accent);
+  color: var(--sc-on-accent);
 }
-:is(.noise-nav, .noise-search) {
-  display: block;
-  overflow: hidden;
-  max-width: 14rem;
-  transition: max-width var(--leaving), opacity 0.3s ease-out;
-}
-:is(.noise-nav, .noise-search)[data-gone] {
-  max-width: 0;
-}
-:is(.noise-nav, .noise-search) .noise-in {
+.shop-nav {
   display: flex;
-  align-items: center;
+  gap: 0.625rem;
   white-space: nowrap;
 }
-.noise-nav .noise-in {
-  gap: 0.625rem;
-}
-.noise-search {
+.shop-search {
+  display: flex;
+  box-sizing: border-box;
   flex: 1 1 0;
-  max-width: 100%;
-}
-.noise-search .noise-in {
+  align-items: center;
   gap: 0.375rem;
+  overflow: hidden;
+  max-width: 100%;
   height: 1.625rem;
   padding-inline: 0.5rem;
   border-radius: 1rem;
   background: var(--faint);
   color: var(--sc-ink-soft);
+  white-space: nowrap;
+  transition: max-width var(--leaving), padding var(--leaving), background-color 0.3s ease-out, color 0.3s ease-out;
+}
+.shop-search > * {
+  transition: opacity 0.2s ease-out, font-size var(--leaving);
+}
+.shop-search[data-small] {
+  max-width: 1.1953rem;
+  padding-inline: 0;
+  background: transparent;
+  color: var(--sc-ink);
+}
+.shop-search[data-small] > svg {
+  font-size: 1.0625rem;
+}
+.shop-search[data-small] > span {
+  opacity: 0;
 }
 
 /* What is under the bar. On a narrow page one thing follows the other. */
@@ -317,12 +333,12 @@
 }
 
 /* What sells. */
-.noise:is(.noise-promo, .noise-upsell) .noise-in {
+.fold:is(.fold-promo, .fold-upsell) .fold-in {
   margin-block-end: 0.5rem;
   padding: 0.4375rem 0.625rem;
   border-radius: calc(0.125rem + var(--corners, 1) * 0.5rem);
 }
-.noise-promo .noise-in {
+.fold-promo .fold-in {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -330,13 +346,13 @@
   background: var(--shout);
   color: #ffffff;
 }
-.noise-promo strong {
+.fold-promo strong {
   order: -1;
   font-size: 1rem;
   font-weight: 800;
   line-height: 1.15;
 }
-.noise-promo em {
+.fold-promo em {
   flex: none;
   padding: 0.0625rem 0.4375rem;
   border-radius: 1rem;
@@ -345,14 +361,14 @@
   font-size: 0.6875rem;
   font-weight: 700;
 }
-.noise-upsell .noise-in {
+.fold-upsell .fold-in {
   background: var(--faint);
 }
 
 /* The town the order comes through. It is pale until the order comes alive. */
 .shop-map {
   position: relative;
-  flex: 1 0 calc(4rem + var(--clear) * 3rem);
+  flex: 1 0 calc(4rem + var(--clear) * 1.25rem);
   overflow: hidden;
   border-radius: calc(0.125rem + var(--corners, 1) * 0.75rem);
   background: var(--faint);
@@ -386,10 +402,10 @@
   stroke: var(--sc-accent);
   stroke-dasharray: 0 100;
   opacity: 0;
-  transition: stroke-dasharray 1.1s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s;
+  transition: stroke-dasharray 1.6s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s;
 }
 .clarity[data-alive] .map-route {
-  stroke-dasharray: 57 100;
+  stroke-dasharray: 78 100;
   opacity: 1;
 }
 .map-start circle {
@@ -397,41 +413,97 @@
   stroke: var(--sc-ink);
   stroke-width: 5;
 }
-.map-home > path:first-child {
-  fill: var(--sc-ink);
+/* A message where it belongs. It arrives when its bar has gone. */
+.map-chip,
+.shop-things em {
+  opacity: 0;
+  scale: 0.8;
+  transition: opacity 0.3s ease-out 0.12s, scale 0.45s cubic-bezier(0.3, 1.6, 0.5, 1) 0.12s;
 }
-.map-sign {
-  fill: none;
-  stroke: var(--sc-wall);
-  stroke-width: 2.4;
-  stroke-linecap: round;
+:is(.map-chip, .shop-things em)[data-here] {
+  opacity: 1;
+  scale: 1;
+}
+/* Always on the left: the map does not turn round with the language, and its house is on the right. */
+.map-chip {
+  position: absolute;
+  inset-block-start: 0.5rem;
+  left: 0.5rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.625rem;
+  border-radius: calc(0.25rem + var(--corners, 1) * 1rem);
+  background: var(--card);
+  box-shadow: 0 0.25rem 0.75rem -0.25rem rgb(11 12 16 / 0.35);
+  font-size: calc(0.6875rem + var(--clear) * 0.125rem);
+  font-weight: 700;
+  white-space: nowrap;
+}
+.map-chip i {
+  width: 0.4375rem;
+  height: 0.4375rem;
+  border-radius: 50%;
+  background: var(--sc-accent);
+}
+/* The van and the door are a pair of soft tiles: the van in the accent, the door in the colour of a lit window. */
+.tile-van-top {
+  stop-color: color-mix(in srgb, var(--sc-accent) 82%, #ffffff);
+}
+.tile-van-foot {
+  stop-color: color-mix(in srgb, var(--sc-accent) 80%, #000000);
+}
+.tile-home-top {
+  stop-color: #ffd66b;
+}
+.tile-home-foot {
+  stop-color: #f59e2e;
+}
+.tile-glow {
+  opacity: 0.55;
+}
+.tile-van-glow {
+  fill: var(--sc-accent);
+}
+.tile-home-glow {
+  fill: #f59e2e;
+}
+/* The line round it only makes its corners soft. */
+.tile-sign {
+  fill: #ffffff;
+  stroke: #ffffff;
+  stroke-width: 2;
   stroke-linejoin: round;
 }
-.map-van .map-disc {
-  fill: var(--sc-ink-soft);
-  stroke: var(--card);
-  stroke-width: 4;
-}
-.map-ring {
-  opacity: 0;
-}
-.map-van :is(.map-sign, .map-wheels) {
-  stroke: var(--card);
-}
-.map-wheels {
-  fill: var(--sc-ink-soft);
+.tile-wheels {
+  fill: #ffffff;
+  stroke: color-mix(in srgb, var(--sc-accent) 80%, #000000);
   stroke-width: 2;
 }
-.clarity[data-alive] .map-van .map-disc,
-.clarity[data-alive] .map-wheels {
-  fill: var(--sc-accent);
+/* When the order comes alive the van drives on, nearly to the door. --drive is how far it is from its place along
+   the road: 24 ahead, the bend, whose radius is 14, and then up. */
+@property --drive {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
 }
-.clarity[data-alive] .map-van :is(.map-sign, .map-wheels) {
-  stroke: var(--sc-on-accent);
+.map-van {
+  --bend: calc(clamp(0, (var(--drive) - 24) / 22, 1) * 90deg);
+  transform: translate(
+    calc((222 + min(var(--drive), 24) + 14 * sin(var(--bend))) * 1px),
+    calc((186 + 14 * cos(var(--bend)) - max(0, var(--drive) - 46)) * 1px)
+  );
+  transition: --drive 1.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.clarity[data-alive] .map-van {
+  --drive: 60;
+}
+.map-ring {
+  fill: var(--sc-accent);
+  opacity: 0;
 }
 .clarity[data-alive] .map-ring {
-  fill: var(--sc-accent);
-  animation: clarity-ring 2s ease-out 0.6s infinite;
+  animation: clarity-ring 2s ease-out 1.6s infinite;
 }
 /* What the page is for. It is small among the rest, and takes the room the rest leaves. */
 .shop-main {
@@ -443,8 +515,9 @@
   padding-block-start: calc(0.5rem + var(--clear) * 0.375rem);
 }
 .shop-title {
-  font: var(--type-h3-weight) calc(1rem + var(--clear) * var(--title-grows)) / 1.12 var(--font-heading);
-  letter-spacing: var(--type-h3-track);
+  /* It is an app, so it has the letters of one, not those of the site's titles. */
+  font: 650 calc(0.9375rem + var(--clear) * var(--title-grows)) / 1.18 var(--font-body);
+  letter-spacing: -0.02em;
   text-wrap: balance;
 }
 .shop-body {
@@ -501,11 +574,27 @@
 }
 .shop-action[data-chosen] {
   height: calc(1.625rem + var(--clear) * 1.125rem);
-  margin-inline-end: 0;
+  margin-inline-end: 0.5rem;
   padding-inline: calc(0.5625rem + var(--clear) * 1.0625rem);
   background: var(--sc-accent);
   color: var(--sc-on-accent);
   font-size: calc(0.6875rem + var(--clear) * 0.25rem);
+}
+/* The question is longer than the others in some languages. */
+.shop-home:not([data-gone]) {
+  max-width: 11rem;
+}
+/* Beside what leads: the question that needs an answer, and one button for all the others. */
+.shop-action[data-chosen] ~ :is(.shop-home, .shop-rest):not([data-gone]) {
+  max-width: 11rem;
+  height: calc(1.625rem + var(--clear) * 0.625rem);
+  margin-inline-end: 0.5rem;
+  font-size: calc(0.6875rem + var(--clear) * 0.125rem);
+}
+.shop-rest svg {
+  width: 1rem;
+  height: 1rem;
+  stroke-width: 3.5;
 }
 /* Once it is the one thing to do it says where it leads. */
 .shop-action svg {
@@ -539,6 +628,19 @@
 .shop-things > strong > span:first-child {
   display: none;
 }
+.shop-things > strong {
+  display: grid;
+  justify-items: end;
+  line-height: 1.25;
+}
+.shop-things em {
+  display: inline-flex;
+  order: 1;
+  align-items: center;
+  gap: 0.1875rem;
+  color: var(--good-ink);
+  font-size: 0.6875rem;
+}
 .thing {
   display: block;
   flex: none;
@@ -559,34 +661,57 @@
 }
 
 /* More to buy, under what was bought. */
-.noise-more .noise-in {
+.fold-more .fold-in {
   padding-block-start: 0.625rem;
 }
-.noise-more .noise-in > div {
+.fold-more .fold-in > div {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.5rem;
   margin-block-start: 0.375rem;
 }
-.noise-more .noise-in > div > span {
+.fold-more .fold-in > div > span {
   overflow: hidden;
   padding-block-end: 0.25rem;
   border-radius: calc(0.125rem + var(--corners, 1) * 0.5rem);
   text-align: center;
 }
-.noise-more .thing {
+.fold-more .thing {
   width: 100%;
   height: 3rem;
   margin-block-end: 0.25rem;
   border-radius: 0;
 }
-/* With less room than its words need, a narrow page has no room for the names in the bar. */
+/* The offers, once they are one line. */
+.fold-offers .fold-in {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-block-start: 0.75rem;
+  padding-block-start: 0.625rem;
+  border-block-start: 1px solid var(--faint);
+  color: var(--sc-ink-soft);
+  font-size: 0.8125rem;
+}
+.fold-offers svg:dir(rtl) {
+  scale: -1 1;
+}
+/* With less room than its words need, a narrow page has no room for the names in the bar. What leads has a line of its own. */
 @container screen (max-width: 35.99rem) {
-  .noise-nav {
+  .shop-nav {
     display: none;
   }
   .shop-action[data-chosen] {
-    flex-grow: 1;
+    flex: 1 0 100%;
+    margin-inline-end: 0;
+    margin-block-end: 0.25rem;
+  }
+  .shop-action[data-chosen] ~ .shop-home:not([data-gone]) {
+    flex: 1 1 0;
+    max-width: none;
+  }
+  .shop-action[data-chosen] ~ .shop-rest:not([data-gone]) {
+    margin-inline-end: 0;
   }
 }
 
@@ -596,7 +721,7 @@
     gap: 1rem;
     padding-inline: calc(1rem + var(--clear) * 0.5rem);
   }
-  .noise-nav .noise-in {
+  .shop-nav {
     gap: 1rem;
   }
   .shop-page {
@@ -635,20 +760,20 @@
     width: 0;
     opacity: 0;
   }
-  .noise-promo .noise-in {
+  .fold-promo .fold-in {
     display: grid;
     justify-items: start;
     padding-block: 0.75rem;
   }
-  .noise-promo strong {
+  .fold-promo strong {
     order: 0;
     font-size: 1.25rem;
   }
   /* The last one takes the room that is left, as they do. */
-  .noise-upsell:not([data-gone]) {
+  .fold-upsell:not([data-gone]) {
     flex-grow: 1;
   }
-  .noise-upsell .noise-in {
+  .fold-upsell .fold-in {
     display: grid;
     box-sizing: border-box;
     place-content: center;
@@ -674,6 +799,11 @@
   }
   .shop-things > strong {
     margin: 0;
+    line-height: inherit;
+  }
+  .shop-things em {
+    order: 0;
+    font-size: inherit;
   }
   .shop-things > span,
   .shop-things > strong {
@@ -699,14 +829,14 @@
     width: calc(1.375rem + var(--clear) * 0.5rem);
     height: calc(1.375rem + var(--clear) * 0.5rem);
   }
-  .noise-more .noise-in > div > span {
+  .fold-more .fold-in > div > span {
     display: flex;
     align-items: center;
     gap: 0.625rem;
     padding: 0;
     font-weight: 600;
   }
-  .noise-more .thing {
+  .fold-more .thing {
     width: 2.75rem;
     height: 2.75rem;
     margin: 0;

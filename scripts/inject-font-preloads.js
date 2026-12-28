@@ -13,7 +13,7 @@
  * `*.p.woff2`. Those are Hedvig Letters Serif and Schibsted Grotesk; every other
  * face is set to `preload: false` in src/app/layout.tsx and is not touched.
  *
- * Arabic and Persian pages also get the two faces they are read in. next/font cannot preload by
+ * Arabic and Persian pages also get the face they are read in. next/font cannot preload by
  * language, and the page is laid out again when these arrive late: everything below the title moved.
  *
  * Runs after `next build`, from scripts/finish-export.js.
@@ -37,14 +37,17 @@ function htmlFiles(dir) {
   return files;
 }
 
-/** The files with the Arabic letters of the two default faces, read from the stylesheets. */
-function arabicFonts() {
+/** The face a language is read in: Tajawal has no Persian letters. */
+const FACES = { ar: 'Tajawal', fa: 'Estedad' };
+
+/** The files with the Arabic letters of these faces, read from the stylesheets. */
+function arabicFonts(families) {
   const folder = path.join(OUT, '_next', 'static', 'css');
   const files = new Set();
   for (const name of fs.existsSync(folder) ? fs.readdirSync(folder) : []) {
     if (!name.endsWith('.css')) continue;
     for (const [face] of fs.readFileSync(path.join(folder, name), 'utf8').matchAll(/@font-face\s*\{[^}]*\}/g)) {
-      if (!/font-family:\s*["']?(Vazirmatn|Markazi Text)["']?;/.test(face) || !/unicode-range:\s*u\+06/i.test(face)) continue;
+      if (!new RegExp(`font-family:\\s*["']?(${families})["']?;`).test(face) || !/unicode-range:\s*u\+06/i.test(face)) continue;
       const file = face.match(/\/media\/([^)"']+\.woff2)/);
       if (file) files.add(file[1]);
     }
@@ -62,20 +65,20 @@ function addLinks(html, links) {
 }
 
 function preloadArabic() {
-  const fonts = arabicFonts();
-  const pages = ['ar', 'fa'].flatMap((locale) => {
+  for (const [locale, families] of Object.entries(FACES)) {
+    const fonts = arabicFonts(families);
     const folder = path.join(OUT, locale);
-    return fs.existsSync(folder) ? htmlFiles(folder) : [];
-  });
-  let updated = 0;
-  for (const file of pages) {
-    const html = fs.readFileSync(file, 'utf8');
-    const links = fonts.filter((font) => !html.includes(`/media/${font}" as="font"`)).map(linkTo).join('');
-    if (!links) continue;
-    fs.writeFileSync(file, addLinks(html, links), 'utf8');
-    updated += 1;
+    const pages = fs.existsSync(folder) ? htmlFiles(folder) : [];
+    let updated = 0;
+    for (const file of pages) {
+      const html = fs.readFileSync(file, 'utf8');
+      const links = fonts.filter((font) => !html.includes(`/media/${font}" as="font"`)).map(linkTo).join('');
+      if (!links) continue;
+      fs.writeFileSync(file, addLinks(html, links), 'utf8');
+      updated += 1;
+    }
+    console.log(`[inject-font-preloads] ${families} on ${updated}/${pages.length} pages in /${locale} (${fonts.length} fonts)`);
   }
-  console.log(`[inject-font-preloads] Arabic faces on ${updated}/${pages.length} Arabic and Persian pages (${fonts.length} fonts)`);
 }
 
 function main() {

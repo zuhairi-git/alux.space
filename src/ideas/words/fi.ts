@@ -4,30 +4,33 @@ import { inArabic } from './samples';
 const fi: IdeaWords = {
   original: {
     title: 'Jokainen projekti alkaa liian täytenä.',
-    hint: 'Vedä liukua, niin näkymä selkenee.',
+    hint: 'Vedä liukua, niin kaikki löytää paikkansa.',
     steps: ['Kuuntelen', 'Rajaan', 'Päätän', 'Teen', 'Opin'],
     notes: [
-      'Ensin pois ponnahdusikkunat ja ilmoitukset.',
-      'Sitten kaikki, mikä vain myy.',
-      'Yksi selkeä toiminto, ei viittä.',
-      'Nyt itse tilaukselle on tilaa.',
+      'Kaikki tällä sivulla on jollekin tärkeää, joten kaikki huutaa.',
+      'Jokainen viesti siirtyy sinne, minne se kuuluu.',
+      'Yksi toiminto johtaa. Muut ovat napautuksen päässä.',
+      'Haku ja tarjoukset väistyvät, mutta ovat yhä tallella.',
     ],
     drag: 'Vedä',
-    slider: 'Kuinka paljon näkymässä on',
-    to: 'Olennainen',
+    slider: 'Kuinka selkeä näkymä on',
+    to: 'Kaikki paikallaan',
     choose: 'Valitse näyttö',
     frames: { web: 'Web', mobile: 'Mobiili' },
     screen: { title: 'Tilauksesi on matkalla.', body: 'Se saapuu tänään kello 14–16.', action: 'Seuraa' },
     order: {
       heading: 'Tilauksesi', things: ['Pöytälamppu', 'Kahvikuppi'], prices: ['89 €', '14 €'], total: 'Yhteensä', sum: '103 €',
     },
-    noise: {
-      alert: 'Päivitä sovellus nyt', cookies: 'Käytämme evästeitä', accept: 'Hyväksy', promo: '−20 % tänään', fresh: 'Uusi',
+    news: {
+      count: '3', driver: '3 pysähdyksen päässä', next: 'Olet seuraava', paid: 'Maksettu', home: 'Etkö ole kotona?', answer: 'Vastaa',
+    },
+    around: {
+      promo: '−20 % tänään', fresh: 'Uusi',
       extras: ['Tarjoukset', 'Kutsu', 'Premium', 'Ohje'],
       nav: ['Uutuudet', 'Ale', 'Merkit'], search: 'Hae', upsell: 'Kokeile Premiumia ilmaiseksi',
-      more: 'Saatat pitää myös näistä', others: ['Maljakko', 'Tuoli', 'Kello'],
+      more: 'Saatat pitää myös näistä', others: ['Maljakko', 'Tuoli', 'Kello'], offers: 'Tarjouksia sinulle',
     },
-    done: 'Sama näkymä, vain olennainen. Näin työskentelen.',
+    done: 'Mitään ei kadonnut. Kaikki löysi paikkansa. Näin työskentelen.',
   },
   nebula: {
     title: 'Kolmesataa ihmistä. Yksi päätös.',

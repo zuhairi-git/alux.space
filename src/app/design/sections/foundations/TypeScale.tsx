@@ -86,12 +86,30 @@ export default function TypeScaleSection() {
           </figcaption>
         </figure>
         <figure>
-          <p lang="ar" dir="rtl" className="guide-faces__serif guide-faces__markazi">
+          <p lang="ar" dir="rtl" className="guide-faces__serif guide-faces__tajawal">
             أبقِ الفكرة
           </p>
           <figcaption>
-            <span className="type-h4">Markazi Text</span>
-            <span className="type-body text-quiet">Titles in Arabic and Persian.</span>
+            <span className="type-h4">Tajawal</span>
+            <span className="type-body text-quiet">Titles in Arabic, in bold.</span>
+          </figcaption>
+        </figure>
+        <figure>
+          <p lang="ar" dir="rtl" className="guide-faces__sans">
+            للنص العربي المقاسات نفسها، مع مسافة أكبر بين السطور.
+          </p>
+          <figcaption>
+            <span className="type-h4">Tajawal</span>
+            <span className="type-body text-quiet">Text in Arabic, in the same face. 400, 500 and 700.</span>
+          </figcaption>
+        </figure>
+        <figure>
+          <p lang="fa" dir="rtl" className="guide-faces__serif guide-faces__tajawal">
+            ایده را نگه دار
+          </p>
+          <figcaption>
+            <span className="type-h4">Estedad</span>
+            <span className="type-body text-quiet">Titles in Persian, in bold. Tajawal lacks five of its letters.</span>
           </figcaption>
         </figure>
         <figure>
@@ -99,8 +117,8 @@ export default function TypeScaleSection() {
             متن فارسی همان اندازه‌ها را دارد، با فاصلهٔ بیشتر میان سطرها.
           </p>
           <figcaption>
-            <span className="type-h4">Vazirmatn</span>
-            <span className="type-body text-quiet">Text in Arabic and Persian. The letters are joined, so they are never tracked.</span>
+            <span className="type-h4">Estedad</span>
+            <span className="type-body text-quiet">Text in Persian. The letters are joined, so they are never tracked.</span>
           </figcaption>
         </figure>
       </div>

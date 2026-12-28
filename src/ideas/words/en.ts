@@ -4,30 +4,33 @@ import { english, inArabic } from './samples';
 const en: IdeaWords = {
   original: {
     title: 'Every project starts too full.',
-    hint: 'Drag the slider to clear it up.',
+    hint: 'Drag the slider to give everything its place.',
     steps: ['Listen', 'Frame', 'Decide', 'Make', 'Learn'],
     notes: [
-      'Pop-ups and alerts go first.',
-      'Then everything that is only there to sell.',
-      'One clear action, not five.',
-      'Now there is room for the order itself.',
+      'Everything here matters to someone, so everything shouts.',
+      'Every message moves to where it belongs.',
+      'One action leads. The others wait one tap away.',
+      'Search and offers step back. They are still there.',
     ],
     drag: 'Drag',
-    slider: 'How much the screen shows',
-    to: 'What matters',
+    slider: 'How clear the screen is',
+    to: 'Everything in its place',
     choose: 'Choose a screen',
     frames: { web: 'Web', mobile: 'Mobile' },
     screen: { title: 'Your order is on its way.', body: 'It arrives today between 2 and 4 pm.', action: 'Track it' },
     order: {
       heading: 'Your order', things: ['Table lamp', 'Coffee cup'], prices: ['€89', '€14'], total: 'Total', sum: '€103',
     },
-    noise: {
-      alert: 'Update the app now', cookies: 'We use cookies', accept: 'Accept', promo: '20% off today', fresh: 'New',
+    news: {
+      count: '3', driver: '3 stops away', next: 'You are next', paid: 'Paid', home: 'Nobody home?', answer: 'Answer',
+    },
+    around: {
+      promo: '20% off today', fresh: 'New',
       extras: ['Offers', 'Invite', 'Premium', 'Help'],
       nav: ['New', 'Sale', 'Brands'], search: 'Search', upsell: 'Try Premium free',
-      more: 'You may also like', others: ['Vase', 'Chair', 'Clock'],
+      more: 'You may also like', others: ['Vase', 'Chair', 'Clock'], offers: 'Offers for you',
     },
-    done: 'The same screen, with only what matters. This is how I work.',
+    done: 'Nothing was lost. Everything found its place. This is how I work.',
   },
   nebula: {
     title: 'Three hundred voices. One decision.',

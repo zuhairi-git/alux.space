@@ -5,6 +5,7 @@ import {
   Schibsted_Grotesk,
   Markazi_Text,
   Vazirmatn,
+  Tajawal,
   IBM_Plex_Mono,
   Bangers,
   Rubik,
@@ -17,6 +18,8 @@ import "./no-glow.css";
 // Font Awesome Duotone Thin, cut to the icons in use by `npm run icons`.
 import "./icons/icons.css";
 import "./fonts/ibm-plex-sans.css";
+// Estedad, for Persian.
+import "./fonts/estedad.css";
 import { ThemeProvider } from "@/context/ThemeContext";
 import { LanguageProvider } from "@/context/LanguageContext";
 import { AudioPlayerProvider } from "@/context/AudioPlayerContext";
@@ -55,15 +58,24 @@ const textFace = Schibsted_Grotesk({
   display: 'swap',
 });
 
-// Arabic and Persian. Not preloaded, so the six Latin languages don't pay for them.
-const arabicDisplayFace = Markazi_Text({
+// Arabic: Tajawal for titles and text. It has no چ ژ گ ک ی, so Persian is set in
+// Estedad (fonts/estedad.css). Not preloaded, so the six Latin languages don't pay for them.
+const arabicFace = Tajawal({
+  variable: "--face-tajawal",
+  weight: ['400', '500', '700'],
+  subsets: ["arabic"],
+  display: 'swap',
+  preload: false,
+});
+// Behind the Latin faces: an Arabic or Persian word in a page of another language.
+const fallbackDisplayFace = Markazi_Text({
   variable: "--face-markazi",
   weight: '400',
   subsets: ["arabic"],
   display: 'swap',
   preload: false,
 });
-const arabicFace = Vazirmatn({
+const fallbackFace = Vazirmatn({
   variable: "--face-vazirmatn",
   subsets: ["arabic"],
   display: 'swap',
@@ -202,7 +214,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: siteGraph }}
         />
       </head>
-      <body className={`${displayFace.variable} ${textFace.variable} ${arabicDisplayFace.variable} ${arabicFace.variable} ${monoFace.variable} ${worldFaceVariables}`}>
+      <body className={`${displayFace.variable} ${textFace.variable} ${arabicFace.variable} ${fallbackDisplayFace.variable} ${fallbackFace.variable} ${monoFace.variable} ${worldFaceVariables}`}>
         <ThemeProvider>
           <LanguageProvider>
             <AudioPlayerProvider>

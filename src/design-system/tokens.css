@@ -203,8 +203,11 @@
      Arabic face follows, so an Arabic word in a Latin page is set in it. */
   --font-text:            'Schibsted Grotesk', 'Schibsted Grotesk Fallback', 'Vazirmatn', system-ui, -apple-system, sans-serif;
   --font-display:         'Hedvig Letters Serif', 'Hedvig Letters Serif Fallback', 'Markazi Text', Georgia, serif;
-  --font-arabic:          'Vazirmatn', 'Schibsted Grotesk', system-ui, sans-serif;
-  --font-arabic-display:  'Markazi Text', 'Vazirmatn', 'Hedvig Letters Serif', serif;
+  --font-arabic:          'Tajawal', 'Vazirmatn', 'Schibsted Grotesk', system-ui, sans-serif;
+  --font-arabic-display:  'Tajawal', 'Vazirmatn', system-ui, sans-serif;
+  /* Tajawal has no چ ژ گ ک ی, so Persian has a face of its own. */
+  --font-persian:         'Estedad', 'Vazirmatn', 'Schibsted Grotesk', system-ui, sans-serif;
+  --font-persian-display: 'Estedad', 'Vazirmatn', system-ui, sans-serif;
   --font-mono:            'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
 
   /* Numbers in a column. The tabular figures of Schibsted Grotesk come with
@@ -373,8 +376,9 @@
    - No tracking, ever: letter-spacing pulls joined letterforms apart.
    - No uppercase: the script has no case.
    - Looser leading for the taller ascenders, descenders and diacritics.
-   - Markazi Text is drawn small on its body, so the display sizes go up
-     and their lines can stay fairly close.
+   - The display sizes here are for a face drawn small on its body, as
+     Lalezar is in Multiverse. Tajawal and Estedad have their own in the
+     last block.
    The second selector gives an Arabic passage inside an English or Finnish
    page (a quotation, the specimen page) the same values. */
 :is(:root, [data-world]):is(:lang(ar), :lang(fa)),
@@ -419,6 +423,46 @@
   --type-ui-metric-track:  0em;
 
   --measure-reading: 50ch;
+}
+
+/* Persian: Estedad for titles and text. */
+:is(:root, [data-world]):lang(fa),
+[lang='fa'] {
+  --font-heading:  var(--font-persian-display);
+  --font-body:     var(--font-persian);
+  --font-reading:  var(--font-persian);
+  --font-kicker:   var(--font-persian);
+  --font-sans:     var(--font-persian);
+}
+
+/* Tajawal (Arabic) and Estedad (Persian), for titles and text. Both are drawn
+   as large on their body as a Latin face, so the display sizes are those of
+   the Latin scale, and a title is bold, since it is the same face as the text
+   below it. Tajawal has 400, 500 and 700; a role that asks for 600 gets 700.
+   Not in Multiverse, which letters both in Lalezar and Rubik. The extra
+   :not() also puts these values above a world's own Arabic sizes. */
+:is(:root, [data-world]):not([data-world='multiverse']):is(:lang(ar), :lang(fa)),
+:is([lang='ar'], [lang='fa']):not([data-world='multiverse'], [data-world='multiverse'] *) {
+  /* A bold letter of either is 0.52em wide, where utils/title-size.ts counts
+     with 0.36em. */
+  --type-title-fit:        0.7;
+  --type-title-size:       clamp(3.5rem, 9.2 * var(--ds-u), 10rem);
+  --type-title-line:       1.2;   --type-title-weight:     700;
+  --type-statement-size:   clamp(2.25rem, 4.9 * var(--ds-u), 5.25rem);
+  --type-statement-line:   1.3;   --type-statement-weight: 700;
+  --type-display-size:     clamp(3rem, 7.2 * var(--ds-u), 7.75rem);
+  --type-display-line:     1.22;  --type-display-weight:   700;
+  --type-h1-size:          clamp(2.5rem, 5.2 * var(--ds-u), 5.5rem);
+  --type-h1-line:          1.25;  --type-h1-weight:        700;
+  --type-h2-size:          clamp(1.9375rem, 3.3 * var(--ds-u), 3.375rem);
+  --type-h2-line:          1.3;   --type-h2-weight:        700;
+  --type-h3-size:          clamp(1.5rem, 2.05 * var(--ds-u), 2rem);
+  --type-h3-line:          1.4;   --type-h3-weight:        700;
+  --type-h4-size:          1.3125rem;
+  --type-h4-line:          1.5;   --type-h4-weight:        700;
+  --type-metric-weight:    700;
+  --type-ui-title-size:    1.625rem;
+  --type-ui-title-line:    1.45;  --type-ui-title-weight:  700;
 }
 
 /* -------------------------------------------------------
