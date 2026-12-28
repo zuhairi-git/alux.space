@@ -58,7 +58,7 @@ const study: CaseStudy = {
           type: 'gallery',
           orientation: 'portrait',
           items: [
-            { src: '/images/portfolio/mug-squads/01-arena.jpg', alt: 'Arena fight under an erupting volcano: Big Mug, with axe and shield, meets an enemy on wave 1 of 15', caption: 'Arena' },
+            { src: '/images/portfolio/mug-squads/01-arena.jpg', alt: 'Arena fight under an erupting volcano: Big Mug, with hammer and shield, meets two enemies on wave 1 of 15', caption: 'Arena' },
             { src: '/images/portfolio/mug-squads/03-payout.jpg', alt: 'Payout board: balls fall through gates from ×2 to ×8, past one ÷2 gate, into a smiling cup', caption: 'Payout board' },
             { src: '/images/portfolio/mug-squads/02-hero-deck.jpg', alt: 'Skill pick after wave 1: Tempered Glaze, Cool Head and Light Footing, with a reroll offer', caption: 'Skill pick' },
             { src: '/images/portfolio/mug-squads/06-eras.jpg', alt: 'The Modern Era page with its trial, its technology bonus and the enemies it fields', caption: 'Eras' },
