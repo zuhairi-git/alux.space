@@ -42,12 +42,21 @@ html[data-world='trisolaris'] .idea-words[data-idea='trisolaris'] {
 .idea-sketch {
   pointer-events: none;
 }
-/* Two ideas need more room on a narrow page. */
+/* Three ideas need more room on a narrow page. */
 @media (max-width: 47.99rem) {
+  html:is(:not([data-world]), [data-world='original']) .idea-stage {
+    min-height: clamp(40rem, 92svh, 45rem);
+  }
   html[data-world='nebula'] .idea-stage {
     min-height: 32rem;
   }
   html[data-world='multiverse'] .idea-stage {
     min-height: 40.5rem;
+  }
+}
+/* A whole page of a shop, with the slider over it. */
+@media (min-width: 48rem) {
+  html:is(:not([data-world]), [data-world='original']) .idea-stage {
+    min-height: max(var(--idea-height), 37rem);
   }
 }

@@ -4,7 +4,7 @@ import type { WorldId } from '@/worlds/types';
 /**
  * Each world is one idea about how Ali works, which the visitor plays through:
  *
- *   original     a knot that is pulled into one line     complexity becomes clarity
+ *   original     a crowded screen that is cleared up     complexity becomes clarity
  *   nebula       hundreds of voices that find an order   listening, then deciding
  *   multiverse   one thought in any appearance           what a design system is
  *   trisolaris   people, business, technology in balance a product owner's work
@@ -12,8 +12,27 @@ import type { WorldId } from '@/worlds/types';
 export type Sample = { title: string; body: string; action: string };
 
 export type IdeaWords = {
-  /** `steps`: how Ali works, in order. `grip`: names the end of the thread for a screen reader. `done`: said when it is straight. */
-  original: { title: string; hint: string; steps: readonly [string, string, string, string, string]; grip: string; done: string };
+  /**
+   * `steps`: how Ali works, in order: what each part of the slider's way does. The notes say what that is on the screen;
+   * the last step has `done` instead. `to` names its end and `slider` the whole of it, both for a screen reader; `drag` is on
+   * the knob. `screen` and `order` are what the page is for, `noise` is everything else on it.
+   * `done`: said when only `screen` is left. `frames`: the two screens to choose from.
+   */
+  original: {
+    title: string; hint: string; steps: readonly [string, string, string, string, string];
+    notes: readonly [string, string, string, string];
+    drag: string; slider: string; to: string; done: string;
+    choose: string; frames: { web: string; mobile: string };
+    screen: Sample;
+    order: {
+      heading: string; things: readonly [string, string]; prices: readonly [string, string]; total: string; sum: string;
+    };
+    noise: {
+      alert: string; cookies: string; accept: string; promo: string; fresh: string;
+      extras: readonly [string, string, string, string];
+      nav: readonly [string, string, string]; search: string; upsell: string; more: string; others: readonly [string, string, string];
+    };
+  };
   /** `questions` are the four buttons. `themes` run from the largest to the smallest. `note` says that the voices are made up. */
   nebula: {
     title: string; hint: string; note: string; ask: string;

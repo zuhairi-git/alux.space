@@ -7,7 +7,7 @@ routes, layout and components are the same in all of them.
 
 | World | Inspired by | Appearances | Its idea |
 | :--- | :--- | :--- | :--- |
-| Original | (the ALUX identity) | light, dark | a knot that is pulled into one line |
+| Original | (the ALUX identity) | light, dark | a crowded screen that is cleared up |
 | Nebula | (the earlier Cosmic theme) | dark | many voices that find an order |
 | Multiverse | Spider-Verse | light, dark | one thought in any appearance |
 | Trisolaris | 3 Body Problem | light, dark | people, business and technology in balance |

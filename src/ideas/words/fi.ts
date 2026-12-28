@@ -3,11 +3,31 @@ import { inArabic } from './samples';
 
 const fi: IdeaWords = {
   original: {
-    title: 'Jokainen projekti alkaa solmusta.',
-    hint: 'Vedä langasta.',
+    title: 'Jokainen projekti alkaa liian täytenä.',
+    hint: 'Vedä liukua, niin näkymä selkenee.',
     steps: ['Kuuntelen', 'Rajaan', 'Päätän', 'Teen', 'Opin'],
-    grip: 'Langan pää',
-    done: 'Se oli koko ajan yksi ja sama lanka. Näin työskentelen.',
+    notes: [
+      'Ensin pois ponnahdusikkunat ja ilmoitukset.',
+      'Sitten kaikki, mikä vain myy.',
+      'Yksi selkeä toiminto, ei viittä.',
+      'Nyt itse tilaukselle on tilaa.',
+    ],
+    drag: 'Vedä',
+    slider: 'Kuinka paljon näkymässä on',
+    to: 'Olennainen',
+    choose: 'Valitse näyttö',
+    frames: { web: 'Web', mobile: 'Mobiili' },
+    screen: { title: 'Tilauksesi on matkalla.', body: 'Se saapuu tänään kello 14–16.', action: 'Seuraa' },
+    order: {
+      heading: 'Tilauksesi', things: ['Pöytälamppu', 'Kahvikuppi'], prices: ['89 €', '14 €'], total: 'Yhteensä', sum: '103 €',
+    },
+    noise: {
+      alert: 'Päivitä sovellus nyt', cookies: 'Käytämme evästeitä', accept: 'Hyväksy', promo: '−20 % tänään', fresh: 'Uusi',
+      extras: ['Tarjoukset', 'Kutsu', 'Premium', 'Ohje'],
+      nav: ['Uutuudet', 'Ale', 'Merkit'], search: 'Hae', upsell: 'Kokeile Premiumia ilmaiseksi',
+      more: 'Saatat pitää myös näistä', others: ['Maljakko', 'Tuoli', 'Kello'],
+    },
+    done: 'Sama näkymä, vain olennainen. Näin työskentelen.',
   },
   nebula: {
     title: 'Kolmesataa ihmistä. Yksi päätös.',

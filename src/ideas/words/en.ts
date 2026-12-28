@@ -3,11 +3,31 @@ import { english, inArabic } from './samples';
 
 const en: IdeaWords = {
   original: {
-    title: 'Every project starts as a knot.',
-    hint: 'Pull the thread.',
+    title: 'Every project starts too full.',
+    hint: 'Drag the slider to clear it up.',
     steps: ['Listen', 'Frame', 'Decide', 'Make', 'Learn'],
-    grip: 'The end of the thread',
-    done: 'It was one line all along. This is how I work.',
+    notes: [
+      'Pop-ups and alerts go first.',
+      'Then everything that is only there to sell.',
+      'One clear action, not five.',
+      'Now there is room for the order itself.',
+    ],
+    drag: 'Drag',
+    slider: 'How much the screen shows',
+    to: 'What matters',
+    choose: 'Choose a screen',
+    frames: { web: 'Web', mobile: 'Mobile' },
+    screen: { title: 'Your order is on its way.', body: 'It arrives today between 2 and 4 pm.', action: 'Track it' },
+    order: {
+      heading: 'Your order', things: ['Table lamp', 'Coffee cup'], prices: ['€89', '€14'], total: 'Total', sum: '€103',
+    },
+    noise: {
+      alert: 'Update the app now', cookies: 'We use cookies', accept: 'Accept', promo: '20% off today', fresh: 'New',
+      extras: ['Offers', 'Invite', 'Premium', 'Help'],
+      nav: ['New', 'Sale', 'Brands'], search: 'Search', upsell: 'Try Premium free',
+      more: 'You may also like', others: ['Vase', 'Chair', 'Clock'],
+    },
+    done: 'The same screen, with only what matters. This is how I work.',
   },
   nebula: {
     title: 'Three hundred voices. One decision.',

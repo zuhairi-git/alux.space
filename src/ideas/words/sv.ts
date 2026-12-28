@@ -3,11 +3,31 @@ import { inArabic } from './samples';
 
 const sv: IdeaWords = {
   original: {
-    title: 'Varje projekt börjar som en knut.',
-    hint: 'Dra i tråden.',
+    title: 'Varje projekt börjar överfullt.',
+    hint: 'Dra reglaget så klarnar det.',
     steps: ['Lyssna', 'Avgränsa', 'Besluta', 'Skapa', 'Lär'],
-    grip: 'Trådens ände',
-    done: 'Det var en enda tråd hela tiden. Så arbetar jag.',
+    notes: [
+      'Först bort med popupfönster och varningar.',
+      'Sedan allt som bara säljer.',
+      'En tydlig handling, inte fem.',
+      'Nu får själva beställningen plats.',
+    ],
+    drag: 'Dra',
+    slider: 'Hur mycket skärmen visar',
+    to: 'Det som räknas',
+    choose: 'Välj skärm',
+    frames: { web: 'Webb', mobile: 'Mobil' },
+    screen: { title: 'Din beställning är på väg.', body: 'Den kommer i dag mellan 14 och 16.', action: 'Spåra' },
+    order: {
+      heading: 'Din beställning', things: ['Bordslampa', 'Kaffekopp'], prices: ['89 €', '14 €'], total: 'Totalt', sum: '103 €',
+    },
+    noise: {
+      alert: 'Uppdatera appen nu', cookies: 'Vi använder kakor', accept: 'Godkänn', promo: '20 % rabatt i dag', fresh: 'Nytt',
+      extras: ['Erbjudanden', 'Bjud in', 'Premium', 'Hjälp'],
+      nav: ['Nyheter', 'Rea', 'Märken'], search: 'Sök', upsell: 'Prova Premium gratis',
+      more: 'Du kanske också gillar', others: ['Vas', 'Stol', 'Klocka'],
+    },
+    done: 'Samma skärm, bara det som räknas. Så arbetar jag.',
   },
   nebula: {
     title: 'Trehundra människor. Ett beslut.',

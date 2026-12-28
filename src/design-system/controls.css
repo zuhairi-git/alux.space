@@ -289,51 +289,103 @@
   }
 
   /* ── 7. Back to the top ────────────────────────────────── */
-  /* An arrow, and a line under it that grows as you read. */
+  /* An arrow in a button that fills with water as you read. */
   .back-to-top {
     --btt-progress: 0;
     position: fixed;
     z-index: 45;
-    inset-block-end: calc(1rem + var(--player-height, 0px));
+    inset-block-end: calc(1rem + env(safe-area-inset-bottom, 0px) + var(--player-height, 0px));
     inset-inline-end: max(0.75rem, calc(var(--page-gutter) - 0.75rem));
     inline-size: 2.75rem;
     block-size: 2.75rem;
     display: grid;
     place-items: center;
+    overflow: hidden;
+    padding: 0;
     border: 0;
     border-radius: var(--btn-radius);
     background: var(--background);
     color: var(--foreground);
     cursor: var(--cursor-point);
     -webkit-tap-highlight-color: transparent;
-    transition: opacity 220ms linear, transform 300ms var(--ease-out), color 180ms linear, visibility 0s linear 0s;
+    transition: opacity 220ms linear, transform 300ms var(--ease-out), visibility 0s linear 0s;
   }
-  .back-to-top__arrow {
-    inline-size: 0.8rem;
-    block-size: 1.15rem;
-    margin-block-end: 0.25rem;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.4;
+  @media (min-width: 48rem) {
+    .back-to-top {
+      inline-size: 3.25rem;
+      block-size: 3.25rem;
+    }
   }
   .back-to-top::after {
     content: '';
     position: absolute;
-    inset-inline: 0.5rem;
-    inset-block-end: 0.3rem;
-    block-size: 1px;
+    inset: 0;
+    border: 1.5px solid color-mix(in srgb, var(--foreground) 22%, transparent);
+    border-radius: inherit;
+  }
+  .back-to-top > span {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+  }
+  .back-to-top__water {
     background: var(--primary);
-    transform: scaleX(var(--btt-progress));
-    transform-origin: var(--line-x) 50%;
+    translate: 0 calc((1 - var(--btt-progress)) * 100%);
+    transition: translate 160ms linear;
   }
-  .back-to-top:hover {
-    color: var(--primary);
+  /* The wave is twice as wide as the button and moves by half of that, so it has no end. */
+  .back-to-top__water svg {
+    position: absolute;
+    inset-block-end: calc(100% - 1px);
+    left: 0;
+    inline-size: 200%;
+    max-inline-size: none;
+    block-size: 0.5rem;
+    fill: var(--primary);
+    animation: back-to-top-wave 1.8s linear infinite paused;
   }
-  /* Reading on, the button would only lie over the words. It is there again on
-     the way up. At the closing shot the footer has its own way back. */
-  .back-to-top[data-visible='false'],
-  .back-to-top[data-reading]:not(:focus-visible),
-  :root:has(.site-footer[data-seen]) .back-to-top:not(:focus-visible) {
+  .back-to-top[data-moving] .back-to-top__water svg {
+    animation-play-state: running;
+  }
+  .back-to-top__wet {
+    color: var(--text-on-primary);
+    clip-path: inset(calc((1 - var(--btt-progress)) * 100%) 0 0);
+    transition: clip-path 160ms linear;
+  }
+  .back-to-top__arrow {
+    inline-size: 0.8rem;
+    block-size: 1.15rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    transition: translate 260ms var(--ease-out);
+  }
+  .back-to-top:hover .back-to-top__arrow {
+    translate: 0 -0.1875rem;
+  }
+  /* Pressed, the arrow goes ahead: out at the top, and in again from below. */
+  .back-to-top[data-leaving] .back-to-top__arrow {
+    animation: back-to-top-leaving 480ms var(--ease-out);
+  }
+  @keyframes back-to-top-wave {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes back-to-top-leaving {
+    45% {
+      transform: translateY(-2.25rem);
+    }
+    46% {
+      transform: translateY(2.25rem);
+    }
+  }
+  html[data-motion='still'] .back-to-top * {
+    animation: none;
+    transition: none;
+  }
+  .back-to-top[data-visible='false'] {
     opacity: 0;
     visibility: hidden;
     transform: translateY(10px);
@@ -394,8 +446,12 @@
     .ds-input,
     .quiet-link::after,
     .quiet-link__arrow,
-    .back-to-top {
+    .back-to-top,
+    .back-to-top * {
       transition-duration: 0s;
+    }
+    .back-to-top * {
+      animation: none;
     }
   }
 
@@ -410,6 +466,19 @@
     }
     .ds-input {
       border-block-end: 1px solid CanvasText;
+    }
+    .back-to-top {
+      background: Canvas;
+      color: CanvasText;
+    }
+    .back-to-top__water {
+      background: Highlight;
+    }
+    .back-to-top__water svg {
+      fill: Highlight;
+    }
+    .back-to-top__wet {
+      color: HighlightText;
     }
     .ds-toggle {
       background: Canvas;

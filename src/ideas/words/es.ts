@@ -3,11 +3,31 @@ import { inArabic } from './samples';
 
 const es: IdeaWords = {
   original: {
-    title: 'Todo proyecto empieza como un nudo.',
-    hint: 'Tira del hilo.',
+    title: 'Todo proyecto empieza sobrecargado.',
+    hint: 'Arrastra el control hasta que quede claro.',
     steps: ['Escuchar', 'Enfocar', 'Decidir', 'Crear', 'Aprender'],
-    grip: 'El extremo del hilo',
-    done: 'Siempre fue un solo hilo. Así trabajo.',
+    notes: [
+      'Primero se van los avisos y las ventanas emergentes.',
+      'Luego todo lo que solo vende.',
+      'Una acción clara, no cinco.',
+      'Ahora hay sitio para el pedido.',
+    ],
+    drag: 'Arrastra',
+    slider: 'Cuánto muestra la pantalla',
+    to: 'Lo que importa',
+    choose: 'Elige una pantalla',
+    frames: { web: 'Web', mobile: 'Móvil' },
+    screen: { title: 'Tu pedido está en camino.', body: 'Llega hoy entre las 14 y las 16 h.', action: 'Seguir' },
+    order: {
+      heading: 'Tu pedido', things: ['Lámpara de mesa', 'Taza de café'], prices: ['89 €', '14 €'], total: 'Total', sum: '103 €',
+    },
+    noise: {
+      alert: 'Actualiza la app ahora', cookies: 'Usamos cookies', accept: 'Aceptar', promo: '20 % de descuento hoy', fresh: 'Nuevo',
+      extras: ['Ofertas', 'Invitar', 'Premium', 'Ayuda'],
+      nav: ['Novedades', 'Rebajas', 'Marcas'], search: 'Buscar', upsell: 'Prueba Premium gratis',
+      more: 'También te puede gustar', others: ['Jarrón', 'Silla', 'Reloj'],
+    },
+    done: 'La misma pantalla, solo lo que importa. Así trabajo.',
   },
   nebula: {
     title: 'Trescientas voces. Una decisión.',

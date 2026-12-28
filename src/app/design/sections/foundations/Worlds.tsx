@@ -118,7 +118,7 @@ export default function WorldsSection() {
           terms={[
             { name: 'The colours', text: 'One block for each light in worlds/scenes.css. Everything else is made from it.' },
             { name: 'The typefaces', text: 'One for titles and one for text, in every alphabet the site uses.' },
-            { name: 'The idea', text: 'One thing to play with: a knot that becomes a line, voices that find an order, a thought that fits any look, or three bodies in balance.' },
+            { name: 'The idea', text: 'One thing to play with: a crowded page that clears up, voices that find an order, a thought that fits any look, or three bodies in balance.' },
           ]}
         />
         <Note className="mt-14">

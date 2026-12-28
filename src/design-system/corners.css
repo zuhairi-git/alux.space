@@ -15,7 +15,7 @@
 .work-print {
   border-radius: var(--picture-radius);
 }
-/* The knot, the dots and the bodies end inside their picture. */
+/* The screen, the dots and the bodies end inside their picture. */
 .world-picture {
   overflow: hidden;
 }

@@ -576,7 +576,7 @@ export const componentRegistry: ComponentEntry[] = [
     name: 'BackToTop',
     path: 'src/components/ui/BackToTop.tsx',
     category: 'a11y',
-    does: 'The way back to the top of a long page.',
+    does: 'The way back to the top of a long page, in a button that fills as you go down it.',
     props: [],
     a11y: ['A button with a name', 'Says when it has arrived', 'Jumps without motion'],
   },

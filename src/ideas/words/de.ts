@@ -3,11 +3,31 @@ import { inArabic } from './samples';
 
 const de: IdeaWords = {
   original: {
-    title: 'Jedes Projekt beginnt als Knoten.',
-    hint: 'Zieh am Faden.',
+    title: 'Jedes Projekt beginnt überladen.',
+    hint: 'Zieh den Regler, bis es klar ist.',
     steps: ['Zuhören', 'Klären', 'Entscheiden', 'Bauen', 'Lernen'],
-    grip: 'Das Ende des Fadens',
-    done: 'Es war die ganze Zeit ein einziger Faden. So arbeite ich.',
+    notes: [
+      'Zuerst gehen Pop-ups und Warnungen.',
+      'Dann alles, was nur verkaufen will.',
+      'Eine klare Aktion statt fünf.',
+      'Jetzt ist Platz für die Bestellung selbst.',
+    ],
+    drag: 'Ziehen',
+    slider: 'Wie viel der Bildschirm zeigt',
+    to: 'Das Wesentliche',
+    choose: 'Bildschirm wählen',
+    frames: { web: 'Web', mobile: 'Mobil' },
+    screen: { title: 'Deine Bestellung ist unterwegs.', body: 'Sie kommt heute zwischen 14 und 16 Uhr.', action: 'Verfolgen' },
+    order: {
+      heading: 'Deine Bestellung', things: ['Tischlampe', 'Kaffeetasse'], prices: ['89 €', '14 €'], total: 'Gesamt', sum: '103 €',
+    },
+    noise: {
+      alert: 'App jetzt aktualisieren', cookies: 'Wir verwenden Cookies', accept: 'Akzeptieren', promo: 'Heute 20 % Rabatt', fresh: 'Neu',
+      extras: ['Angebote', 'Einladen', 'Premium', 'Hilfe'],
+      nav: ['Neu', 'Sale', 'Marken'], search: 'Suchen', upsell: 'Premium gratis testen',
+      more: 'Das könnte dir gefallen', others: ['Vase', 'Stuhl', 'Uhr'],
+    },
+    done: 'Derselbe Bildschirm, nur das Wesentliche. So arbeite ich.',
   },
   nebula: {
     title: 'Dreihundert Stimmen. Eine Entscheidung.',

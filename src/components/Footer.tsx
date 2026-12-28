@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
+import React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import ArrowLink from '@/components/ui/ArrowLink';
@@ -30,23 +30,12 @@ export default function Footer() {
   const { locale, config } = useLanguage();
   const { t } = useTranslations(locale);
   const { trackEvent, trackNavigation, trackSocialShare } = useAnalyticsTracking();
-  const root = useRef<HTMLElement>(null);
-  const [seen, setSeen] = useState(false);
-  const hidden = isTool(pathname);
 
-  // Back-to-top steps aside while the footer, with its own way up, is on the screen.
-  useEffect(() => {
-    if (hidden || !root.current) return;
-    const observer = new IntersectionObserver((entries) => setSeen(entries[entries.length - 1].isIntersecting));
-    observer.observe(root.current);
-    return () => observer.disconnect();
-  }, [hidden]);
-
-  if (hidden) return null;
+  if (isTool(pathname)) return null;
   const here = pathname?.replace(/\/$/, '');
 
   return (
-    <footer ref={root} id="footer" className="site-footer" aria-label={t('footer.aria.siteFooter')} data-seen={seen || undefined}>
+    <footer id="footer" className="site-footer" aria-label={t('footer.aria.siteFooter')}>
       <div className="site-foot">
         <div className="site-foot__who">
           <p className="site-foot__name" dir="ltr" lang="en">

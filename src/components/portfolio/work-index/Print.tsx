@@ -12,15 +12,24 @@ interface Words {
   lang?: string;
 }
 
-function altOf({ src, prototype }: PrintSource, { project, study }: Words): string {
+function altOf({ src, prototype, from = src }: PrintSource, { project, study }: Words): string {
   const running = project.prototypes?.find(({ id }) => id === prototype);
   if (running) return `${localize(project.title, 'en')}, ${running.label}`;
   const pictures = study.chapters.flatMap(({ blocks }) => blocks.flatMap((block) => (block.type === 'gallery' ? block.items : [])));
   // A photograph that only sets the mood says nothing the name below it doesn't.
-  return pictures.find((picture) => picture.src === src)?.alt ?? '';
+  return pictures.find((picture) => picture.src === from)?.alt ?? '';
 }
 
 function Framed({ print, words, sizes }: { print: PrintSource; words: Words; sizes: string }) {
+  if (print.phone) {
+    return (
+      <span className="work-phone" style={{ '--ratio': print.ratio } as CSSProperties}>
+        <span className="work-screen">
+          <Image src={print.src} alt={altOf(print, words)} lang={words.lang} fill sizes={sizes} loading="lazy" />
+        </span>
+      </span>
+    );
+  }
   return (
     <span className="work-frame">
       <span className="work-print" style={{ '--ratio': print.ratio } as CSSProperties}>
@@ -34,14 +43,10 @@ function Framed({ print, words, sizes }: { print: PrintSource; words: Words; siz
 export default function Print({ piece, words }: { piece: Piece; words: Words }) {
   if (piece.screens) {
     return (
-      <span className="work-frame work-frame--screens" style={{ '--screens': piece.screens.length } as CSSProperties}>
+      <span className="work-frame work-frame--screens" data-project={words.project.slug}>
         {piece.screens.map(([prototype, light]) => {
-          const print = { src: `/images/previews/${prototype}-${light}.webp`, ratio: '392 / 800', prototype };
-          return (
-            <span key={print.src} className="work-screen">
-              <Image src={print.src} alt={altOf(print, words)} lang={words.lang} width={392} height={800} sizes="(max-width: 767px) 28vw, 15vw" loading="lazy" />
-            </span>
-          );
+          const print = { src: `/images/previews/${prototype}-${light}.webp`, ratio: '392 / 800', prototype, phone: true };
+          return <Framed key={print.src} print={print} words={words} sizes="(max-width: 767px) 28vw, 15vw" />;
         })}
       </span>
     );

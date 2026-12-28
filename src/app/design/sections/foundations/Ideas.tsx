@@ -11,7 +11,7 @@ import WorldIdea from '../../shared/WorldIdea';
 
 /** What a visitor understands after playing. */
 const MEANING: Record<WorldId, string> = {
-  original: 'A tangled project becomes one line, and the steps of the work lie along it.',
+  original: 'A crowded screen is cleared up until only what matters is left, one step of the work at a time.',
   nebula: 'Many voices find an order when you ask them better questions, and the order leads to one decision.',
   multiverse: 'One thought can wear any look. That is what a design system is for.',
   trisolaris: 'People, business and technology pull on every product. A product owner keeps them in balance.',

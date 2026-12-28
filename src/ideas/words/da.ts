@@ -3,11 +3,31 @@ import { inArabic } from './samples';
 
 const da: IdeaWords = {
   original: {
-    title: 'Ethvert projekt begynder som en knude.',
-    hint: 'Træk i tråden.',
+    title: 'Ethvert projekt begynder overfyldt.',
+    hint: 'Træk i skyderen, så bliver det klart.',
     steps: ['Lyt', 'Afgræns', 'Beslut', 'Skab', 'Lær'],
-    grip: 'Enden af tråden',
-    done: 'Det var én tråd hele tiden. Sådan arbejder jeg.',
+    notes: [
+      'Først væk med pop op-vinduer og advarsler.',
+      'Så alt det, der kun sælger.',
+      'Én tydelig handling, ikke fem.',
+      'Nu er der plads til selve ordren.',
+    ],
+    drag: 'Træk',
+    slider: 'Hvor meget skærmen viser',
+    to: 'Det vigtige',
+    choose: 'Vælg en skærm',
+    frames: { web: 'Web', mobile: 'Mobil' },
+    screen: { title: 'Din ordre er på vej.', body: 'Den kommer i dag mellem 14 og 16.', action: 'Følg den' },
+    order: {
+      heading: 'Din ordre', things: ['Bordlampe', 'Kaffekop'], prices: ['89 €', '14 €'], total: 'I alt', sum: '103 €',
+    },
+    noise: {
+      alert: 'Opdater appen nu', cookies: 'Vi bruger cookies', accept: 'Accepter', promo: '20 % rabat i dag', fresh: 'Nyt',
+      extras: ['Tilbud', 'Inviter', 'Premium', 'Hjælp'],
+      nav: ['Nyheder', 'Udsalg', 'Mærker'], search: 'Søg', upsell: 'Prøv Premium gratis',
+      more: 'Måske kan du også lide', others: ['Vase', 'Stol', 'Ur'],
+    },
+    done: 'Samme skærm, kun det vigtige. Sådan arbejder jeg.',
   },
   nebula: {
     title: 'Tre hundrede mennesker. Én beslutning.',
