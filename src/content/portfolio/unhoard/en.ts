@@ -87,6 +87,22 @@ const study: CaseStudy = {
             { icon: 'event', label: 'A daily puzzle that works offline' },
           ],
         },
+        {
+          type: 'prose',
+          paragraphs: [
+            'The pins are back too, as a second game called Pull the Pin. It has 36 boards of gems, lava and water, and this time it follows exact rules, with no physics and no chance.',
+          ],
+        },
+        {
+          type: 'gallery',
+          orientation: 'portrait',
+          items: [
+            { src: '/images/portfolio/unhoard/games.jpg', alt: 'The game picker: a card for Sliding Shelves with a small board, stars earned and a gold Play button', caption: 'Choose a game' },
+            { src: '/images/portfolio/unhoard/pins-home.jpg', alt: 'The Pull the Pin levels: numbered gold coins on a panel for each den, with level 14 next', caption: 'Pull the Pin' },
+            { src: '/images/portfolio/unhoard/pins-hoard.jpg', alt: 'Pull the Pin, level 14: lava, water and gems held by pins above two owls and a chest', caption: 'Level 14' },
+            { src: '/images/portfolio/unhoard/pins-study.jpg', alt: 'Pull the Pin, level 32: lava, water, gems and owls in small rooms above a chest and a pit of spikes', caption: 'Level 32' },
+          ],
+        },
       ],
     },
     {
