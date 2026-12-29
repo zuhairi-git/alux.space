@@ -66,7 +66,7 @@ const study: CaseStudy = {
             { src: '/images/portfolio/horizon-racer/summit-mesa.jpg', alt: 'Summit Fever: a buggy passes a cactus in front of red mesas at sunset, with a full fuel tank', caption: 'Summit Fever, mesa' },
             { src: '/images/portfolio/horizon-racer/summit-avalanche.jpg', alt: 'Summit Fever: a buggy on snow with an avalanche 12 metres behind it', caption: 'Summit Fever, avalanche' },
             { src: '/images/portfolio/horizon-racer/halo-city.jpg', alt: 'Halo City: pods queue on two ramps below a glowing ring road, with a floating city behind', caption: 'Halo City' },
-            { src: '/images/portfolio/horizon-racer/parkside.jpg', alt: 'Parkside: cars sliding out of a car park onto a one-way road, 5 of 11 out', caption: 'Parkside' },
+            { src: '/images/portfolio/horizon-racer/parkside.jpg', alt: 'Parkside: a packed car park at midnight under a full moon, with three sweepers circling it and 4 of 22 cars out', caption: 'Parkside' },
           ],
         },
       ],
@@ -86,7 +86,7 @@ const study: CaseStudy = {
           type: 'gallery',
           orientation: 'landscape',
           items: [
-            { src: '/images/portfolio/horizon-racer/high-country-race.jpg', alt: 'High Country in landscape: fourth of six cars in a tight pack on a long left bend at 177 km/h', caption: 'High Country, landscape' },
+            { src: '/images/portfolio/horizon-racer/high-country-race.jpg', alt: 'High Country in landscape: an orange supercar drifting on nitro at 292 km/h between giant glowing mushrooms, first of six under two moons', caption: 'High Country, landscape' },
             { src: '/images/portfolio/horizon-racer/halo-city-wide.jpg', alt: 'Halo City in landscape: twin ramps feed pods onto the ring, 6 of 20 merged', caption: 'Halo City, landscape' },
           ],
         },
