@@ -22,7 +22,7 @@ const study: CaseStudy = {
           lead: true,
           paragraphs: [
             'The app opens on three doors. Hollow County: Fracture is a road-trip horror story. Neon Tide is an open city by the sea. Blockout is a battle royale where you build your own cover. They look and play nothing alike, and ==they run on the same engine.==',
-            'Every person, car, street, texture and sound is made by code while the game runs. The only pictures in the app are the cards on the opening screen, and those are printed from the games’ own scenes. The project is young and still growing, so this study describes what can be played today and says what is only planned.',
+            'Every person, car, street, texture and sound is made by code while the game runs. The only pictures in the app are the cards on the opening screen and the clothes on the shop’s rail, and those are printed from the games’ own scenes. The project is young and still growing, so this study describes what can be played today and says what is only planned.',
           ],
         },
         {
@@ -30,7 +30,7 @@ const study: CaseStudy = {
           items: [
             { value: '3', label: 'Games in one app', source: 'measured' },
             { value: '3', label: 'Realities in Fracture', source: 'measured' },
-            { value: '24', label: 'Story endings so far', source: 'measured' },
+            { value: '92', label: 'Story endings', source: 'measured' },
             { value: '6', label: 'Platforms from one build', source: 'measured' },
           ],
         },
@@ -79,9 +79,22 @@ const study: CaseStudy = {
           ],
         },
         {
+          type: 'gallery',
+          orientation: 'landscape',
+          ratio: '16/10',
+          items: [
+            { src: '/images/portfolio/hollow-county/case-files.jpg', alt: 'The Case Files screen: a notebook page listing the cases as ideas to try, beside the first case, The Longest Red Light, with a hand-drawn map', caption: 'Twenty cases, one list of ideas' },
+            { src: '/images/portfolio/hollow-county/case-lawn.jpg', alt: 'Dana stands on a lawn at night before a peeling red hall with lit windows, among strings of lamps and guests in evening dress', caption: 'Five Accounts of the Same Garden, in Prime' },
+            { src: '/images/portfolio/hollow-county/case-river.jpg', alt: 'Dana steers a small boat down a wide river at dusk with her friends sitting in the bow', caption: 'Where the River Wears Thin, in Prime' },
+            { src: '/images/portfolio/hollow-county/case-arch.jpg', alt: 'Dana, Jo and Wes at a stone arch under pink clouds, drawn as anime, with a lane of tall hedges behind it', caption: 'Five Accounts of the Same Garden, in Saturday Morning' },
+            { src: '/images/portfolio/hollow-county/case-train.jpg', alt: 'A train carriage drawn as a comic: the words Clank, Knock Knock and Fweeeee hang in the air, and a sign reads Don’t give her your name', caption: 'Whistle Stop, in Comic-Ink' },
+            { src: '/images/portfolio/hollow-county/case-road.jpg', alt: 'The station wagon from behind on an empty desert road, drawn as a comic with printed dots in the sky', caption: 'Her Coat on the Stone, in Comic-Ink' },
+          ],
+        },
+        {
           type: 'note',
           label: 'Where it stands',
-          text: 'Case Night, Free Roam and five of twenty planned Case Files can be played. The friends beside you are played by the game. Online co-op is planned and not built.',
+          text: 'Case Night, Free Roam and all twenty Case Files can be played. The friends beside you are played by the game. Online co-op is planned and not built.',
         },
       ],
     },
@@ -127,6 +140,22 @@ const study: CaseStudy = {
             { src: '/images/portfolio/hollow-county/lineup-comic.jpg', alt: 'The five friends side by side in the comic style, in loud flat colour with black outlines and dots', caption: 'The comic cast' },
           ],
         },
+        {
+          type: 'prose',
+          paragraphs: [
+            'Route 9 Thrift, the shop, has three more outfits for each of them. An outfit can be rented for three nights or kept for good, and it is paid for in trading stamps that you earn by playing. What somebody wears never changes how a night plays.',
+          ],
+        },
+        {
+          type: 'gallery',
+          orientation: 'landscape',
+          ratio: '16/10',
+          items: [
+            { src: '/images/portfolio/hollow-county/shop-prime.jpg', alt: 'The shop at night under a neon Route 9 Thrift sign: Dana stands on a round stage in a yellow raincoat, with four outfits on a rail and a price tag', caption: 'Route 9 Thrift, in Prime', wide: true },
+            { src: '/images/portfolio/hollow-county/shop-toon.jpg', alt: 'The shop as anime, with a striped awning: Marcus tries on a cream letter jacket', caption: 'Saturday Morning' },
+            { src: '/images/portfolio/hollow-county/shop-ink.jpg', alt: 'The shop as a comic page: Priya tries on a yellow top and violet trousers', caption: 'Comic-Ink' },
+          ],
+        },
       ],
     },
     {
@@ -147,7 +176,9 @@ const study: CaseStudy = {
           items: [
             { src: '/images/portfolio/hollow-county/neon-tide-driving.jpg', alt: 'Neon Tide: a pink muscle car on a wet avenue at dusk, between neon shop fronts and pedestrians', caption: 'Neon Tide, Ocean Drive' },
             { src: '/images/portfolio/hollow-county/neon-tide-menu.jpg', alt: 'The Neon Tide menu over the pastel hotels and palms of Vista Mar', caption: 'Neon Tide, menu' },
+            { src: '/images/portfolio/hollow-county/neon-tide-pier.jpg', alt: 'Neon Tide: a Ferris wheel lit in pink and white on a pier at night, between strings of coloured lights, with a small crowd under it', caption: 'Neon Tide, the pier' },
             { src: '/images/portfolio/hollow-county/blockout-drop.jpg', alt: 'Blockout: gliding down to a green island, 51 metres above the ground', caption: 'Blockout, the drop' },
+            { src: '/images/portfolio/hollow-county/blockout-fight.jpg', alt: 'Blockout: aiming a burst rifle at another player on a path below a village of brick domes', caption: 'Blockout, a fight' },
             { src: '/images/portfolio/hollow-county/blockout-creative.jpg', alt: 'Blockout creative mode: placing a wall beside a brick building, with a see-through preview', caption: 'Blockout, creative' },
           ],
         },
