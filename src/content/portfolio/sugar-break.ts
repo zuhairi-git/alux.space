@@ -37,7 +37,7 @@ const project: Project = {
     da: 'Fire søde spil i én app: smadr en mur, match på brættet, klatr mod himlen og skyd slik mod tårne. Én fælles pung, to komplette udtryk og genererede baner, der tjekkes for en vej igennem.',
   },
   metrics: [{ text: { en: '4 Games · 302 Automated Tests' }, source: 'measured' }],
-  highlights: ['Android · Desktop · Web'],
+  highlights: ['Android'],
 };
 
 export default project;

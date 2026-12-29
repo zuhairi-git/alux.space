@@ -9,7 +9,7 @@ const study: CaseStudy = {
     { icon: 'category', label: 'Project Type', value: 'Logic puzzle game' },
     { icon: 'schedule', label: 'Timeline', value: 'July – December 2026 · 28 commits' },
     { icon: 'build', label: 'Stack', value: 'Kotlin, Compose Multiplatform, Canvas, Kotlin/Wasm' },
-    { icon: 'devices', label: 'Platforms', value: 'Android, desktop, web (installable)' },
+    { icon: 'devices', label: 'Platforms', value: 'Android' },
   ],
   actions: {},
   chapters: [

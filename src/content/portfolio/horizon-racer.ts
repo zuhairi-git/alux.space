@@ -37,7 +37,7 @@ const project: Project = {
     da: 'Fem spil bag én garage: racing på landet og i byen, en bakkeklatring med fysik og to hurtige trafikpuslespil. 149 løb og baner, 21 køretøjer, og alle billeder og lyde skabes af koden.',
   },
   metrics: [{ text: { en: '149 Events · 21 Vehicles' }, source: 'measured' }],
-  highlights: ['Android · Windows · Web'],
+  highlights: ['Android'],
 };
 
 export default project;

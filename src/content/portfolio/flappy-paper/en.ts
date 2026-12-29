@@ -9,7 +9,7 @@ const study: CaseStudy = {
     { icon: 'category', label: 'Project Type', value: 'One-tap arcade game' },
     { icon: 'schedule', label: 'Timeline', value: 'July – December 2026 · 112 commits' },
     { icon: 'build', label: 'Stack', value: 'Kotlin 2.2, Compose Multiplatform 1.7, Koin, Kotlin/Wasm' },
-    { icon: 'devices', label: 'Platforms', value: 'Android, Windows / macOS / Linux, web browser' },
+    { icon: 'devices', label: 'Platforms', value: 'Android' },
   ],
   actions: {
     store: {
@@ -27,7 +27,7 @@ const study: CaseStudy = {
           lead: true,
           paragraphs: [
             'A paper plane, a tap to lift it, and a world that is ==folded, cut and layered like a craft table.== The mechanic is as small as a game can be, so everything else has to carry the experience: the worlds, the hazards, the light and the weather.',
-            'Seven worlds, eight characters, all scenery and hazards drawn as vector code. There are no image or audio files in the game. It runs from one Kotlin Multiplatform codebase on Android, desktop and in the browser.',
+            'Seven worlds, eight characters, all scenery and hazards drawn as vector code. There are no image or audio files in the game. It is written in Kotlin Multiplatform and offered on Android.',
           ],
         },
         {

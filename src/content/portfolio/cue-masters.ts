@@ -37,7 +37,7 @@ const project: Project = {
     da: 'Ottebold, nibold og snooker i fire verdener, der deler én motor. Borde med turneringsmål, onlinespil via QR-invitation, ti sprog og 408 automatiske tests.',
   },
   metrics: [{ text: { en: '3 Games · 4 Worlds' }, source: 'measured' }],
-  highlights: ['Web · Android · Windows'],
+  highlights: ['Android'],
 };
 
 export default project;

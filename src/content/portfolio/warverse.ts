@@ -37,7 +37,7 @@ const project: Project = {
     da: 'Fem slag, tre verdener, ét spil: led en hær, flyv et jagerfly, overlev de smittede, eller jag fra en destroyer eller ubåd. Verdenen ændrer alt, du ser, og ingen af reglerne.',
   },
   metrics: [{ text: { en: '5 Battles · 3 Worlds' }, source: 'measured' }],
-  highlights: ['Web · Desktop · Mobile'],
+  highlights: ['Android'],
 };
 
 export default project;

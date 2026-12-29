@@ -36,8 +36,8 @@ const project: Project = {
     es: 'Una app, tres juegos: una historia de terror en carretera cuyas reglas cambian con el estilo visual, una ciudad abierta y un battle royale en el que se construye. Todo modelo, textura y sonido nace del código. En desarrollo.',
     da: 'Én app, tre spil: en gyserhistorie på landevejen, hvor reglerne skifter med stilen, en åben by og en battle royale, hvor du bygger. Alle modeller, overflader og lyde skabes i kode. Under udvikling.',
   },
-  metrics: [{ text: { en: '3 Games · 6 Platforms' }, source: 'measured' }],
-  highlights: ['Web · Desktop · Mobile'],
+  metrics: [{ text: { en: '3 Games · 20 Cases' }, source: 'measured' }],
+  highlights: ['Android'],
 };
 
 export default project;

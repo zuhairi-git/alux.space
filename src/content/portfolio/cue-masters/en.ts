@@ -6,10 +6,10 @@ const study: CaseStudy = {
   appIcon: '/images/portfolio/cue-masters/icon.png',
   roles: ['Game Design', 'Product Design', 'Physics & Feel', 'Design Systems', 'Online Play', 'Accessibility'],
   facts: [
-    { icon: 'category', label: 'Project Type', value: 'Pool and snooker game for phone, tablet, desktop and TV' },
+    { icon: 'category', label: 'Project Type', value: 'Pool and snooker game for phone, tablet and TV' },
     { icon: 'schedule', label: 'Timeline', value: 'November – December 2026 · 109 commits' },
     { icon: 'build', label: 'Stack', value: 'TypeScript, Babylon.js 8, Canvas 2D, Vite, Tauri 2, Node WebSockets' },
-    { icon: 'devices', label: 'Platforms', value: 'Web (installable), Android, Windows' },
+    { icon: 'devices', label: 'Platforms', value: 'Android' },
   ],
   actions: {
     store: {

@@ -9,7 +9,7 @@ const study: CaseStudy = {
     { icon: 'category', label: 'Project Type', value: 'Converter, reference and learning app' },
     { icon: 'schedule', label: 'Timeline', value: 'July – December 2026 · 22 commits' },
     { icon: 'build', label: 'Stack', value: 'Kotlin 2.2, Compose Multiplatform 1.7, Material 3' },
-    { icon: 'devices', label: 'Platforms', value: 'Android, desktop (Windows, macOS, Linux)' },
+    { icon: 'devices', label: 'Platforms', value: 'Android' },
   ],
   actions: {
     store: {

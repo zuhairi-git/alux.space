@@ -37,7 +37,7 @@ const project: Project = {
     da: 'Køkkenkrus som små helte gennem 100 baner og 8 epoker: 16 helte, 55 våben og en udbetalingsplade, afbalanceret af tests, der spiller hele kampagnen, med tre billedverdener og ét gemt spil.',
   },
   metrics: [{ text: { en: '100 Stages · 16 Heroes' }, source: 'measured' }],
-  highlights: ['Android · Desktop'],
+  highlights: ['Android'],
 };
 
 export default project;

@@ -9,7 +9,7 @@ const study: CaseStudy = {
     { icon: 'category', label: 'Project Type', value: 'Free-to-play casual action RPG' },
     { icon: 'schedule', label: 'Timeline', value: 'July – December 2026 · 105 commits' },
     { icon: 'build', label: 'Stack', value: 'Kotlin 2.2, Compose Multiplatform 1.7, Blender for one art world' },
-    { icon: 'devices', label: 'Platforms', value: 'Android, desktop (Windows, macOS, Linux)' },
+    { icon: 'devices', label: 'Platforms', value: 'Android' },
   ],
   actions: {
     store: {

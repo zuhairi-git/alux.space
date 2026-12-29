@@ -6,10 +6,10 @@ const study: CaseStudy = {
   appIcon: '/images/portfolio/drone-drift/icon.png',
   roles: ['Game Design', 'Product Design', 'Kotlin Multiplatform', 'Art Direction', 'Audio & VFX', 'Store Release'],
   facts: [
-    { icon: 'category', label: 'Project Type', value: 'Arcade shooter and real-time strategy for phone, tablet and desktop' },
+    { icon: 'category', label: 'Project Type', value: 'Arcade shooter and real-time strategy for phone and tablet' },
     { icon: 'schedule', label: 'Timeline', value: 'July – December 2026 · 233 commits' },
     { icon: 'build', label: 'Stack', value: 'Kotlin 2.2, Compose Multiplatform 1.7, Canvas, Blender' },
-    { icon: 'devices', label: 'Platforms', value: 'Android (Google Play), Windows (Microsoft Store MSIX)' },
+    { icon: 'devices', label: 'Platforms', value: 'Android' },
   ],
   actions: {
     store: {
@@ -27,7 +27,7 @@ const study: CaseStudy = {
           lead: true,
           paragraphs: [
             'The app opens on a choice of two games. In Drone Drift you fly a drone up the screen while its battery drains, so ==every pickup, kill and dodge is a decision about time.== In Drone Dominion you take small toy islands base by base, sending tanks, hovercraft and drones against one to three rivals.',
-            'There is no game engine underneath. The simulations, the renderer and the sound are written in Kotlin and drawn with Compose, from one codebase that ships to Android and the Microsoft Store.',
+            'There is no game engine underneath. The simulations, the renderer and the sound are written in Kotlin and drawn with Compose, and the game ships on Google Play.',
           ],
         },
         {
@@ -211,7 +211,7 @@ const study: CaseStudy = {
         },
         {
           type: 'note',
-          label: 'Shipping to the Microsoft Store',
+          label: 'Packaging for the Microsoft Store',
           text: 'The Compose desktop build cannot produce a Store package, so a hand-written AppxManifest and a script wrap its output into an MSIX. The display name has to match the reserved Store title exactly, colon included, or validation fails.',
         },
         {

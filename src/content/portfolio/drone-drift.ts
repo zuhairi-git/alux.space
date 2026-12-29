@@ -28,7 +28,7 @@ const project: Project = {
     da: 'Arkadeskydespil og strategi',
   },
   summary: {
-    en: 'Two games in one app: a vertical shooter where your battery is the clock, and Drone Dominion, a real-time fight for toy islands. 36 levels, 100 battlefields and three art styles, packaged for Google Play and the Microsoft Store.',
+    en: 'Two games in one app: a vertical shooter where your battery is the clock, and Drone Dominion, a real-time fight for toy islands. 36 levels, 100 battlefields and three art styles, on Google Play.',
     fi: 'Kaksi peliä yhdessä sovelluksessa: pystysuuntainen räiskintä, jossa akku on kello, ja Drone Dominion, reaaliaikainen taistelu lelusaarista. 36 tasoa, 100 taistelukenttää ja kolme taidetyyliä.',
     ar: 'لعبتان في تطبيق واحد: لعبة إطلاق نار عمودية تكون فيها البطارية هي الساعة، وDrone Dominion، معركة آنية للسيطرة على جزر من الألعاب. 36 مرحلة و100 ساحة معركة وثلاثة أساليب فنية.',
     sv: 'Två spel i en app: ett vertikalt skjutspel där batteriet är klockan, och Drone Dominion, en kamp i realtid om leksaksöar. 36 banor, 100 slagfält och tre bildstilar.',
@@ -37,7 +37,7 @@ const project: Project = {
     da: 'To spil i én app: et vertikalt skydespil, hvor batteriet er uret, og Drone Dominion, en kamp i realtid om legetøjsøer. 36 baner, 100 slagmarker og tre stilarter.',
   },
   metrics: [{ text: { en: '36 Levels · 100 Battlefields' }, source: 'measured' }],
-  highlights: ['Android · Windows'],
+  highlights: ['Android'],
 };
 
 export default project;

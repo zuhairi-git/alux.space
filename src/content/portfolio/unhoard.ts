@@ -37,7 +37,7 @@ const project: Project = {
     da: 'Skub en hylde, og alt på den følger med. 48 opgaver og en ny hver dag, alle løst fuldstændigt ved søgning, så den korteste løsning er bevist, med gratis fortryd og uden ur.',
   },
   metrics: [{ text: { en: '48 Puzzles, All Proven' }, source: 'measured' }],
-  highlights: ['Android · Desktop · Web'],
+  highlights: ['Android'],
 };
 
 export default project;

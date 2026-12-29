@@ -9,9 +9,14 @@ const study: CaseStudy = {
     { icon: 'category', label: 'Project Type', value: 'Three single-player 3D games in one app' },
     { icon: 'schedule', label: 'Timeline', value: 'December 2026 · 48 commits · in active development' },
     { icon: 'build', label: 'Stack', value: 'TypeScript, three.js (WebGL 2), Vite, Electron, Capacitor' },
-    { icon: 'devices', label: 'Platforms', value: 'Web, Windows, macOS, Linux, Android, iOS' },
+    { icon: 'devices', label: 'Platforms', value: 'Android, in beta' },
   ],
-  actions: {},
+  actions: {
+    store: {
+      label: 'Get the beta on Google Play',
+      href: 'https://play.google.com/store/apps/details?id=mini.worlld.hollowcountry',
+    },
+  },
   chapters: [
     {
       key: 'overview',
@@ -31,7 +36,7 @@ const study: CaseStudy = {
             { value: '3', label: 'Games in one app', source: 'measured' },
             { value: '3', label: 'Realities in Fracture', source: 'measured' },
             { value: '92', label: 'Story endings', source: 'measured' },
-            { value: '6', label: 'Platforms from one build', source: 'measured' },
+            { value: '20', label: 'Cases to solve', source: 'measured' },
           ],
         },
         {

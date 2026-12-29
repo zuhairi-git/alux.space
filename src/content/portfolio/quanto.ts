@@ -37,7 +37,7 @@ const project: Project = {
     da: 'En enhedsomregner uden net, der vokser til en verden at udforske: 17 kategorier, vidensbank, lande og læringsspil, der kan slås fra.',
   },
   metrics: [{ text: { en: '17 Categories · 95 Units' }, source: 'measured' }],
-  highlights: ['Android · Desktop'],
+  highlights: ['Android'],
 };
 
 export default project;
