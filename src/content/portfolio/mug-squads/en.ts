@@ -7,7 +7,7 @@ const study: CaseStudy = {
   roles: ['Game Design', 'Systems & Economy Design', 'Character Art', 'Kotlin Multiplatform'],
   facts: [
     { icon: 'category', label: 'Project Type', value: 'Free-to-play casual action RPG' },
-    { icon: 'schedule', label: 'Timeline', value: 'July – December 2026 · 105 commits' },
+    { icon: 'schedule', label: 'Timeline', value: 'July – December 2026 · 116 commits' },
     { icon: 'build', label: 'Stack', value: 'Kotlin 2.2, Compose Multiplatform 1.7, Blender for one art world' },
     { icon: 'devices', label: 'Platforms', value: 'Android' },
   ],
@@ -58,7 +58,7 @@ const study: CaseStudy = {
           type: 'gallery',
           orientation: 'portrait',
           items: [
-            { src: '/images/portfolio/mug-squads/01-arena.jpg', alt: 'Arena fight under an erupting volcano: Big Mug, with hammer and shield, meets two enemies on wave 1 of 15', caption: 'Arena' },
+            { src: '/images/portfolio/mug-squads/01-arena.jpg', alt: 'Big Mug, with hammer and shield, blows an enemy apart on a frozen lake: a fireball and flying armour, and wave 1 is cleared', caption: 'Arena' },
             { src: '/images/portfolio/mug-squads/03-payout.jpg', alt: 'Payout board: balls fall through gates from ×2 to ×8, past one ÷2 gate, into a smiling cup', caption: 'Payout board' },
             { src: '/images/portfolio/mug-squads/02-hero-deck.jpg', alt: 'Skill pick after wave 1: Tempered Glaze, Cool Head and Light Footing, with a reroll offer', caption: 'Skill pick' },
             { src: '/images/portfolio/mug-squads/06-eras.jpg', alt: 'The Modern Era page with its trial, its technology bonus and the enemies it fields', caption: 'Eras' },
@@ -105,7 +105,7 @@ const study: CaseStudy = {
           paragraphs: [
             'The game first used licensed art. It was replaced entirely with characters drawn in code on one shared skeleton, in a “fired toy” style: one line, one light, and material that says the role. Every figure must stay recognisable at 44 dp.',
             'The Realistic world has since taken the next step. Its mugs and weapons are modelled in Blender as real toys, rendered to images and moved by the same skeleton, so a fight plays exactly as before. Cartoon and Multiverse are still drawn in code.',
-            'Shapes are built once, so a fight allocates nothing per frame. Nine knockout animations are chosen by the weapon that landed the last blow, and haptics separate a light tick on navigation from a heavy thud on big hits. More than 50 sound effects are synthesized without an audio file, and the mugs speak through the device’s own voice in six languages.',
+            'Shapes are built once, so a fight allocates nothing per frame. Every beaten enemy goes up in a fireball baked from a 3D fluid simulation, with its own armour thrown out of the blast, and haptics separate a light tick on navigation from a heavy thud on big hits. More than 50 sound effects are synthesized without an audio file, and the mugs speak through the device’s own voice in six languages.',
           ],
         },
         {
@@ -123,8 +123,8 @@ const study: CaseStudy = {
           orientation: 'portrait',
           items: [
             { src: '/images/portfolio/mug-squads/11-worlds.jpg', alt: 'World picker showing the same mug in the Realistic and Cartoon worlds', caption: 'World picker' },
-            { src: '/images/portfolio/mug-squads/12-second-era.jpg', alt: 'A fight in front of a rainy castle in the Realistic world', caption: 'Castle, Realistic' },
-            { src: '/images/portfolio/mug-squads/13-multiverse.jpg', alt: 'The volcano fight again in the Multiverse world, as a red comic with halftone sky', caption: 'Volcano, Multiverse' },
+            { src: '/images/portfolio/mug-squads/12-second-era.jpg', alt: 'A fight on an Italian square, with a bell tower and a cathedral dome, in the Realistic world', caption: 'Piazza, Realistic' },
+            { src: '/images/portfolio/mug-squads/13-multiverse.jpg', alt: 'A fight outside a Roman arena in the Multiverse world, as a pink comic with halftone dots', caption: 'Roman arena, Multiverse' },
             { src: '/images/portfolio/mug-squads/09-final-fight.jpg', alt: 'The final fight against the Bitter Dregs on a space station above the Earth', caption: 'Final fight' },
             { src: '/images/portfolio/mug-squads/07-upgrades.jpg', alt: 'Upgrade stats for damage, health, armor and attack speed, with coin costs', caption: 'Upgrades' },
             { src: '/images/portfolio/mug-squads/05-collection.jpg', alt: 'Mug collection showing 9 of 16 heroes, with filters by class', caption: 'Collection' },

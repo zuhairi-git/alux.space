@@ -7,7 +7,7 @@ const project: Project = {
   state: 'published',
   cover: '/images/portfolio/drone-drift/cover.jpg',
   icon: 'rocket_launch',
-  keywords: ['drone', 'drift', 'overcharge', 'dominion', 'strategy', 'game', 'arcade', 'shooter', 'kotlin', 'compose', 'multiplatform', 'android', 'windows'],
+  keywords: ['drone', 'drift', 'overcharge', 'dominion', 'dungeon', 'strategy', 'game', 'arcade', 'shooter', 'kotlin', 'compose', 'multiplatform', 'android', 'windows'],
   translated: ['en'],
   title: {
     en: 'Drone Drift: Overcharge',
@@ -28,15 +28,15 @@ const project: Project = {
     da: 'Arkadeskydespil og strategi',
   },
   summary: {
-    en: 'Two games in one app: a vertical shooter where your battery is the clock, and Drone Dominion, a real-time fight for toy islands. 36 levels, 100 battlefields and three art styles, on Google Play.',
-    fi: 'Kaksi peliä yhdessä sovelluksessa: pystysuuntainen räiskintä, jossa akku on kello, ja Drone Dominion, reaaliaikainen taistelu lelusaarista. 36 tasoa, 100 taistelukenttää ja kolme taidetyyliä.',
-    ar: 'لعبتان في تطبيق واحد: لعبة إطلاق نار عمودية تكون فيها البطارية هي الساعة، وDrone Dominion، معركة آنية للسيطرة على جزر من الألعاب. 36 مرحلة و100 ساحة معركة وثلاثة أساليب فنية.',
-    sv: 'Två spel i en app: ett vertikalt skjutspel där batteriet är klockan, och Drone Dominion, en kamp i realtid om leksaksöar. 36 banor, 100 slagfält och tre bildstilar.',
-    de: 'Zwei Spiele in einer App: ein vertikaler Shooter, in dem der Akku die Uhr ist, und Drone Dominion, ein Echtzeitkampf um Spielzeuginseln. 36 Level, 100 Schlachtfelder und drei Grafikstile.',
-    es: 'Dos juegos en una app: un shooter vertical en el que la batería es el reloj, y Drone Dominion, una lucha en tiempo real por islas de juguete. 36 niveles, 100 campos de batalla y tres estilos de arte.',
-    da: 'To spil i én app: et vertikalt skydespil, hvor batteriet er uret, og Drone Dominion, en kamp i realtid om legetøjsøer. 36 baner, 100 slagmarker og tre stilarter.',
+    en: 'Three games in one app: a vertical shooter where your battery is the clock, Drone Dominion, a real-time fight for toy islands, and Drone Dungeon, a dive into caverns. 36 levels, 100 battlefields, 24 caverns and three art styles, on Google Play.',
+    fi: 'Kolme peliä yhdessä sovelluksessa: pystysuuntainen räiskintä, jossa akku on kello, Drone Dominion, reaaliaikainen taistelu lelusaarista, ja Drone Dungeon, sukellus luoliin. 36 tasoa, 100 taistelukenttää, 24 luolaa ja kolme taidetyyliä.',
+    ar: 'ثلاث ألعاب في تطبيق واحد: لعبة إطلاق نار عمودية تكون فيها البطارية هي الساعة، وDrone Dominion، معركة آنية للسيطرة على جزر من الألعاب، وDrone Dungeon، غوص في أعماق الكهوف. 36 مرحلة و100 ساحة معركة و24 كهفاً وثلاثة أساليب فنية.',
+    sv: 'Tre spel i en app: ett vertikalt skjutspel där batteriet är klockan, Drone Dominion, en kamp i realtid om leksaksöar, och Drone Dungeon, en dykning ner i grottor. 36 banor, 100 slagfält, 24 grottor och tre bildstilar.',
+    de: 'Drei Spiele in einer App: ein vertikaler Shooter, in dem der Akku die Uhr ist, Drone Dominion, ein Echtzeitkampf um Spielzeuginseln, und Drone Dungeon, ein Tauchflug in Höhlen. 36 Level, 100 Schlachtfelder, 24 Höhlen und drei Grafikstile.',
+    es: 'Tres juegos en una app: un shooter vertical en el que la batería es el reloj, Drone Dominion, una lucha en tiempo real por islas de juguete, y Drone Dungeon, un descenso a las cavernas. 36 niveles, 100 campos de batalla, 24 cavernas y tres estilos de arte.',
+    da: 'Tre spil i én app: et vertikalt skydespil, hvor batteriet er uret, Drone Dominion, en kamp i realtid om legetøjsøer, og Drone Dungeon, et dyk ned i huler. 36 baner, 100 slagmarker, 24 huler og tre stilarter.',
   },
-  metrics: [{ text: { en: '36 Levels · 100 Battlefields' }, source: 'measured' }],
+  metrics: [{ text: { en: '36 Levels · 100 Battlefields · 24 Caverns' }, source: 'measured' }],
   highlights: ['Android'],
 };
 
