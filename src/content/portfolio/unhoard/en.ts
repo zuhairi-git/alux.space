@@ -11,7 +11,12 @@ const study: CaseStudy = {
     { icon: 'build', label: 'Stack', value: 'Kotlin, Compose Multiplatform, Canvas, Kotlin/Wasm' },
     { icon: 'devices', label: 'Platforms', value: 'Android' },
   ],
-  actions: {},
+  actions: {
+    video: {
+      label: 'Watch the video',
+      href: 'https://www.youtube.com/shorts/t6io9v8wS48',
+    },
+  },
   chapters: [
     {
       key: 'overview',

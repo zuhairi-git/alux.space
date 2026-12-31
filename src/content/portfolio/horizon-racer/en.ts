@@ -16,6 +16,10 @@ const study: CaseStudy = {
       label: 'Get it on Google Play',
       href: 'https://play.google.com/store/apps/details?id=mini.worlld.horizonracer',
     },
+    video: {
+      label: 'Watch the video',
+      href: 'https://www.youtube.com/shorts/6v9J4TUFn-k',
+    },
   },
   chapters: [
     {

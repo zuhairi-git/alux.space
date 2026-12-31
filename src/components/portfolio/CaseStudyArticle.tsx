@@ -49,6 +49,7 @@ export default function CaseStudyArticle({ slug, locale }: { slug: ProjectSlug; 
 
   const actions: HeroAction[] = [];
   if (study.actions.store) actions.push(study.actions.store);
+  if (study.actions.video) actions.push(study.actions.video);
   if (interactive && study.actions.prototype) {
     actions.push({ label: study.actions.prototype, href: `#${interactive.key}` });
   }

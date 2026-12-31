@@ -16,6 +16,10 @@ const study: CaseStudy = {
       label: 'Get it on Google Play',
       href: 'https://play.google.com/store/apps/details?id=mini.worlld.quanto',
     },
+    video: {
+      label: 'Watch the video',
+      href: 'https://www.youtube.com/shorts/nYgCfMStwAA',
+    },
   },
   chapters: [
     {
