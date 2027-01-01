@@ -13,7 +13,7 @@ const study: CaseStudy = {
   ],
   actions: {
     video: {
-      label: 'Watch the video',
+      label: 'Watch on YouTube',
       href: 'https://www.youtube.com/shorts/t6io9v8wS48',
     },
   },

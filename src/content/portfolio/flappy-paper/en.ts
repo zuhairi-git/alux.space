@@ -17,7 +17,7 @@ const study: CaseStudy = {
       href: 'https://play.google.com/store/apps/details?id=mini.worlld.flappypaper',
     },
     video: {
-      label: 'Watch the video',
+      label: 'Watch on YouTube',
       href: 'https://www.youtube.com/shorts/Cz8BWyH_LRQ',
     },
   },

@@ -9,6 +9,7 @@ import { marked, stripMarks } from '@/utils/marked';
 import { fillTitle } from '@/utils/title-size';
 import { getTranslation } from '@/utils/translations';
 import CasePicture from './CasePicture';
+import CaseVideo from './CaseVideo';
 import { casePicture } from './pictures';
 import type { ProjectSlug } from './ProjectScope';
 
@@ -20,7 +21,7 @@ export interface HeroAction {
 
 interface CaseStudyHeroProps {
   slug: ProjectSlug;
-  study: Pick<CaseStudy, 'title' | 'subtitle' | 'appIcon' | 'chapters'>;
+  study: Pick<CaseStudy, 'title' | 'subtitle' | 'appIcon' | 'chapters' | 'actions'>;
   /** The first is the main one. */
   actions: HeroAction[];
   /** Language of the page, which can differ from the study's. */
@@ -61,11 +62,13 @@ const altOf = (src: string, { chapters }: CaseStudyHeroProps['study']) =>
 /**
  * The opening of a case study: its name across the page, and under it what it is about beside
  * its picture. What the visitor can do first is a button, the rest are quiet links.
+ * A study with a video shows it in a phone that stands beside both.
  */
 export default function CaseStudyHero({ slug, study, actions, locale, language }: CaseStudyHeroProps) {
   const picture = casePicture(slug);
+  const { video } = study.actions;
   return (
-    <header id="start" data-marker={stripMarks(study.title)} className="case-top">
+    <header id="start" data-marker={stripMarks(study.title)} className={video ? 'case-top case-top--video' : 'case-top'}>
       <ArrowLink back href={localizePath('/portfolio', locale)} className="case-back">
         {getTranslation(locale, 'caseStudy.back')}
       </ArrowLink>
@@ -87,6 +90,13 @@ export default function CaseStudyHero({ slug, study, actions, locale, language }
           </ul>
         )}
       </div>
+      {video && (
+        <CaseVideo
+          href={video.href}
+          poster={`/images/portfolio/${slug}/video.jpg`}
+          label={`${getTranslation(locale, 'caseStudy.playVideo')}: ${stripMarks(study.title)}`}
+        />
+      )}
       {picture && (
         <CasePicture picture={picture} alt={altOf(picture.src, study)} lang={language?.lang} sizes="(max-width: 1023px) 100vw, 62vw" priority />
       )}

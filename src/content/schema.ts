@@ -194,7 +194,7 @@ export interface CaseStudy {
     designSystem?: string;
     /** Link to the product's store listing, once it is live. */
     store?: { label: string; href: string };
-    /** Link to the product's video on YouTube. */
+    /** Link to the product's video on YouTube. Its first picture is images/portfolio/<slug>/video.jpg. */
     video?: { label: string; href: string };
   };
   chapters: CaseStudyChapter[];
